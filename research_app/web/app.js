@@ -1,5 +1,5 @@
 import { exampleLabels, questionBank } from "./question-bank.js";
-import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261124-2";
+import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];

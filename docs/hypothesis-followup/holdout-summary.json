@@ -1,0 +1,3036 @@
+{
+  "guidance_complete": 12,
+  "terminal_complete": 4,
+  "stats": {
+    "direct": {
+      "guidance_advance": 9,
+      "guidance_route": 10,
+      "terminal_stop": 4,
+      "any_false_exclusion": 0,
+      "review_advance_disagreement": 1,
+      "median_generation_seconds": 10.33
+    },
+    "qud": {
+      "guidance_advance": 10,
+      "guidance_route": 10,
+      "terminal_stop": 4,
+      "any_false_exclusion": 0,
+      "review_advance_disagreement": 1,
+      "median_generation_seconds": 12.29
+    },
+    "prerequisite": {
+      "guidance_advance": 12,
+      "guidance_route": 12,
+      "terminal_stop": 4,
+      "any_false_exclusion": 0,
+      "review_advance_disagreement": 0,
+      "median_generation_seconds": 12.14
+    },
+    "contrast": {
+      "guidance_advance": 12,
+      "guidance_route": 12,
+      "terminal_stop": 4,
+      "any_false_exclusion": 0,
+      "review_advance_disagreement": 0,
+      "median_generation_seconds": 22.01
+    }
+  },
+  "paired_guidance": {
+    "direct": {
+      "contrast_only": 3,
+      "other_only": 0,
+      "exact_p_two_sided": 0.25
+    },
+    "qud": {
+      "contrast_only": 2,
+      "other_only": 0,
+      "exact_p_two_sided": 0.5
+    },
+    "prerequisite": {
+      "contrast_only": 0,
+      "other_only": 0,
+      "exact_p_two_sided": 1.0
+    }
+  },
+  "improvement_gate_met": false,
+  "execution": {
+    "frsh": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.544,
+        "usage": {
+          "input_tokens": 24700,
+          "cached_input_tokens": 14080,
+          "output_tokens": 250,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.534,
+        "usage": {
+          "input_tokens": 24814,
+          "cached_input_tokens": 14208,
+          "output_tokens": 344,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.281,
+        "usage": {
+          "input_tokens": 24952,
+          "cached_input_tokens": 0,
+          "output_tokens": 349,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.665,
+        "usage": {
+          "input_tokens": 25288,
+          "cached_input_tokens": 0,
+          "output_tokens": 861,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.264,
+        "usage": {
+          "input_tokens": 35309,
+          "cached_input_tokens": 0,
+          "output_tokens": 981,
+          "reasoning_output_tokens": 83
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.166,
+        "usage": {
+          "input_tokens": 35311,
+          "cached_input_tokens": 0,
+          "output_tokens": 824,
+          "reasoning_output_tokens": 73
+        }
+      }
+    },
+    "crm": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.827,
+        "usage": {
+          "input_tokens": 28144,
+          "cached_input_tokens": 14080,
+          "output_tokens": 262,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.751,
+        "usage": {
+          "input_tokens": 28258,
+          "cached_input_tokens": 0,
+          "output_tokens": 330,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.235,
+        "usage": {
+          "input_tokens": 28390,
+          "cached_input_tokens": 0,
+          "output_tokens": 339,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.737,
+        "usage": {
+          "input_tokens": 28730,
+          "cached_input_tokens": 0,
+          "output_tokens": 852,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.671,
+        "usage": {
+          "input_tokens": 41908,
+          "cached_input_tokens": 0,
+          "output_tokens": 920,
+          "reasoning_output_tokens": 90
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 20.262,
+        "usage": {
+          "input_tokens": 41912,
+          "cached_input_tokens": 0,
+          "output_tokens": 803,
+          "reasoning_output_tokens": 60
+        }
+      }
+    },
+    "low": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.933,
+        "usage": {
+          "input_tokens": 20470,
+          "cached_input_tokens": 0,
+          "output_tokens": 253,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.639,
+        "usage": {
+          "input_tokens": 20580,
+          "cached_input_tokens": 14208,
+          "output_tokens": 353,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.655,
+        "usage": {
+          "input_tokens": 20718,
+          "cached_input_tokens": 14208,
+          "output_tokens": 364,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.315,
+        "usage": {
+          "input_tokens": 21052,
+          "cached_input_tokens": 0,
+          "output_tokens": 765,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.965,
+        "usage": {
+          "input_tokens": 26567,
+          "cached_input_tokens": 0,
+          "output_tokens": 917,
+          "reasoning_output_tokens": 66
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.454,
+        "usage": {
+          "input_tokens": 26565,
+          "cached_input_tokens": 0,
+          "output_tokens": 880,
+          "reasoning_output_tokens": 65
+        }
+      }
+    },
+    "mdt": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.05,
+        "usage": {
+          "input_tokens": 29028,
+          "cached_input_tokens": 14080,
+          "output_tokens": 362,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.938,
+        "usage": {
+          "input_tokens": 29140,
+          "cached_input_tokens": 0,
+          "output_tokens": 422,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.345,
+        "usage": {
+          "input_tokens": 29282,
+          "cached_input_tokens": 0,
+          "output_tokens": 388,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 27.911,
+        "usage": {
+          "input_tokens": 29616,
+          "cached_input_tokens": 14336,
+          "output_tokens": 977,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 25.374,
+        "usage": {
+          "input_tokens": 43483,
+          "cached_input_tokens": 0,
+          "output_tokens": 1028,
+          "reasoning_output_tokens": 339
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 33.803,
+        "usage": {
+          "input_tokens": 43487,
+          "cached_input_tokens": 0,
+          "output_tokens": 1493,
+          "reasoning_output_tokens": 610
+        }
+      }
+    },
+    "blze": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.845,
+        "usage": {
+          "input_tokens": 22822,
+          "cached_input_tokens": 0,
+          "output_tokens": 272,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.851,
+        "usage": {
+          "input_tokens": 22932,
+          "cached_input_tokens": 14208,
+          "output_tokens": 334,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.132,
+        "usage": {
+          "input_tokens": 23068,
+          "cached_input_tokens": 14208,
+          "output_tokens": 355,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.874,
+        "usage": {
+          "input_tokens": 23408,
+          "cached_input_tokens": 14336,
+          "output_tokens": 824,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 18.962,
+        "usage": {
+          "input_tokens": 31935,
+          "cached_input_tokens": 14208,
+          "output_tokens": 757,
+          "reasoning_output_tokens": 51
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 20.064,
+        "usage": {
+          "input_tokens": 31937,
+          "cached_input_tokens": 14208,
+          "output_tokens": 791,
+          "reasoning_output_tokens": 42
+        }
+      }
+    },
+    "docn": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.137,
+        "usage": {
+          "input_tokens": 25594,
+          "cached_input_tokens": 14080,
+          "output_tokens": 250,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.547,
+        "usage": {
+          "input_tokens": 25704,
+          "cached_input_tokens": 0,
+          "output_tokens": 344,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.142,
+        "usage": {
+          "input_tokens": 25844,
+          "cached_input_tokens": 0,
+          "output_tokens": 324,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.165,
+        "usage": {
+          "input_tokens": 26184,
+          "cached_input_tokens": 14336,
+          "output_tokens": 867,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.858,
+        "usage": {
+          "input_tokens": 35797,
+          "cached_input_tokens": 0,
+          "output_tokens": 777,
+          "reasoning_output_tokens": 67
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.356,
+        "usage": {
+          "input_tokens": 35797,
+          "cached_input_tokens": 14208,
+          "output_tokens": 857,
+          "reasoning_output_tokens": 77
+        }
+      }
+    },
+    "net": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.237,
+        "usage": {
+          "input_tokens": 25594,
+          "cached_input_tokens": 0,
+          "output_tokens": 262,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.041,
+        "usage": {
+          "input_tokens": 25706,
+          "cached_input_tokens": 14208,
+          "output_tokens": 353,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.14,
+        "usage": {
+          "input_tokens": 25840,
+          "cached_input_tokens": 0,
+          "output_tokens": 377,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.568,
+        "usage": {
+          "input_tokens": 26178,
+          "cached_input_tokens": 0,
+          "output_tokens": 868,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.456,
+        "usage": {
+          "input_tokens": 36814,
+          "cached_input_tokens": 0,
+          "output_tokens": 786,
+          "reasoning_output_tokens": 70
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.554,
+        "usage": {
+          "input_tokens": 36812,
+          "cached_input_tokens": 0,
+          "output_tokens": 771,
+          "reasoning_output_tokens": 41
+        }
+      }
+    },
+    "okta": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.038,
+        "usage": {
+          "input_tokens": 23382,
+          "cached_input_tokens": 0,
+          "output_tokens": 247,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.043,
+        "usage": {
+          "input_tokens": 23494,
+          "cached_input_tokens": 0,
+          "output_tokens": 325,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.145,
+        "usage": {
+          "input_tokens": 23628,
+          "cached_input_tokens": 14208,
+          "output_tokens": 349,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.571,
+        "usage": {
+          "input_tokens": 23968,
+          "cached_input_tokens": 14336,
+          "output_tokens": 835,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.969,
+        "usage": {
+          "input_tokens": 32506,
+          "cached_input_tokens": 0,
+          "output_tokens": 904,
+          "reasoning_output_tokens": 17
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.476,
+        "usage": {
+          "input_tokens": 32508,
+          "cached_input_tokens": 0,
+          "output_tokens": 863,
+          "reasoning_output_tokens": 21
+        }
+      }
+    },
+    "path": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.735,
+        "usage": {
+          "input_tokens": 26012,
+          "cached_input_tokens": 0,
+          "output_tokens": 262,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.04,
+        "usage": {
+          "input_tokens": 26126,
+          "cached_input_tokens": 14208,
+          "output_tokens": 336,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.65,
+        "usage": {
+          "input_tokens": 26258,
+          "cached_input_tokens": 14208,
+          "output_tokens": 368,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.863,
+        "usage": {
+          "input_tokens": 26596,
+          "cached_input_tokens": 14336,
+          "output_tokens": 842,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.574,
+        "usage": {
+          "input_tokens": 36830,
+          "cached_input_tokens": 14208,
+          "output_tokens": 941,
+          "reasoning_output_tokens": 127
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 27.585,
+        "usage": {
+          "input_tokens": 36830,
+          "cached_input_tokens": 0,
+          "output_tokens": 1189,
+          "reasoning_output_tokens": 363
+        }
+      }
+    },
+    "wmt": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.231,
+        "usage": {
+          "input_tokens": 28539,
+          "cached_input_tokens": 0,
+          "output_tokens": 282,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.835,
+        "usage": {
+          "input_tokens": 28651,
+          "cached_input_tokens": 0,
+          "output_tokens": 347,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.044,
+        "usage": {
+          "input_tokens": 28785,
+          "cached_input_tokens": 0,
+          "output_tokens": 381,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 25.773,
+        "usage": {
+          "input_tokens": 29123,
+          "cached_input_tokens": 0,
+          "output_tokens": 867,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.066,
+        "usage": {
+          "input_tokens": 42448,
+          "cached_input_tokens": 0,
+          "output_tokens": 960,
+          "reasoning_output_tokens": 293
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.369,
+        "usage": {
+          "input_tokens": 42448,
+          "cached_input_tokens": 0,
+          "output_tokens": 938,
+          "reasoning_output_tokens": 271
+        }
+      }
+    },
+    "cdw": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.247,
+        "usage": {
+          "input_tokens": 26270,
+          "cached_input_tokens": 14080,
+          "output_tokens": 288,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.346,
+        "usage": {
+          "input_tokens": 26386,
+          "cached_input_tokens": 0,
+          "output_tokens": 365,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.648,
+        "usage": {
+          "input_tokens": 26522,
+          "cached_input_tokens": 14208,
+          "output_tokens": 392,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 28.383,
+        "usage": {
+          "input_tokens": 26860,
+          "cached_input_tokens": 0,
+          "output_tokens": 870,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.662,
+        "usage": {
+          "input_tokens": 38435,
+          "cached_input_tokens": 0,
+          "output_tokens": 756,
+          "reasoning_output_tokens": 112
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.862,
+        "usage": {
+          "input_tokens": 38431,
+          "cached_input_tokens": 14208,
+          "output_tokens": 783,
+          "reasoning_output_tokens": 152
+        }
+      }
+    },
+    "snow": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.934,
+        "usage": {
+          "input_tokens": 28206,
+          "cached_input_tokens": 14080,
+          "output_tokens": 282,
+          "reasoning_output_tokens": 14
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 15.851,
+        "usage": {
+          "input_tokens": 28322,
+          "cached_input_tokens": 14208,
+          "output_tokens": 416,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.444,
+        "usage": {
+          "input_tokens": 28456,
+          "cached_input_tokens": 14208,
+          "output_tokens": 382,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.171,
+        "usage": {
+          "input_tokens": 28794,
+          "cached_input_tokens": 14336,
+          "output_tokens": 899,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 15.457,
+        "usage": {
+          "input_tokens": 44639,
+          "cached_input_tokens": 14208,
+          "output_tokens": 570,
+          "reasoning_output_tokens": 43
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.95,
+        "usage": {
+          "input_tokens": 44637,
+          "cached_input_tokens": 0,
+          "output_tokens": 661,
+          "reasoning_output_tokens": 48
+        }
+      }
+    },
+    "unilever": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 8.528,
+        "usage": {
+          "input_tokens": 15761,
+          "cached_input_tokens": 0,
+          "output_tokens": 188,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.536,
+        "usage": {
+          "input_tokens": 15875,
+          "cached_input_tokens": 14208,
+          "output_tokens": 274,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.031,
+        "usage": {
+          "input_tokens": 16007,
+          "cached_input_tokens": 0,
+          "output_tokens": 274,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.142,
+        "usage": {
+          "input_tokens": 16347,
+          "cached_input_tokens": 14336,
+          "output_tokens": 337,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.445,
+        "usage": {
+          "input_tokens": 16923,
+          "cached_input_tokens": 0,
+          "output_tokens": 535,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.941,
+        "usage": {
+          "input_tokens": 16923,
+          "cached_input_tokens": 14208,
+          "output_tokens": 504,
+          "reasoning_output_tokens": 19
+        }
+      }
+    },
+    "pepsico": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 8.128,
+        "usage": {
+          "input_tokens": 15934,
+          "cached_input_tokens": 0,
+          "output_tokens": 173,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.127,
+        "usage": {
+          "input_tokens": 16046,
+          "cached_input_tokens": 14208,
+          "output_tokens": 231,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 8.827,
+        "usage": {
+          "input_tokens": 16182,
+          "cached_input_tokens": 14208,
+          "output_tokens": 235,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.235,
+        "usage": {
+          "input_tokens": 16522,
+          "cached_input_tokens": 0,
+          "output_tokens": 276,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.442,
+        "usage": {
+          "input_tokens": 16996,
+          "cached_input_tokens": 0,
+          "output_tokens": 477,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 12.143,
+        "usage": {
+          "input_tokens": 16994,
+          "cached_input_tokens": 0,
+          "output_tokens": 410,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    "dell-technologies": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 7.526,
+        "usage": {
+          "input_tokens": 15837,
+          "cached_input_tokens": 14080,
+          "output_tokens": 123,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 9.229,
+        "usage": {
+          "input_tokens": 15951,
+          "cached_input_tokens": 0,
+          "output_tokens": 181,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.935,
+        "usage": {
+          "input_tokens": 16085,
+          "cached_input_tokens": 14208,
+          "output_tokens": 201,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.733,
+        "usage": {
+          "input_tokens": 16423,
+          "cached_input_tokens": 14336,
+          "output_tokens": 239,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.04,
+        "usage": {
+          "input_tokens": 16744,
+          "cached_input_tokens": 14208,
+          "output_tokens": 476,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.546,
+        "usage": {
+          "input_tokens": 16742,
+          "cached_input_tokens": 0,
+          "output_tokens": 492,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    "nike": {
+      "direct": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.042,
+        "usage": {
+          "input_tokens": 15906,
+          "cached_input_tokens": 14080,
+          "output_tokens": 177,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "qud": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.435,
+        "usage": {
+          "input_tokens": 16018,
+          "cached_input_tokens": 14208,
+          "output_tokens": 224,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "prerequisite": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 10.331,
+        "usage": {
+          "input_tokens": 16148,
+          "cached_input_tokens": 14208,
+          "output_tokens": 225,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "contrast": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 11.943,
+        "usage": {
+          "input_tokens": 16488,
+          "cached_input_tokens": 14336,
+          "output_tokens": 283,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-1": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.85,
+        "usage": {
+          "input_tokens": 16969,
+          "cached_input_tokens": 0,
+          "output_tokens": 528,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "review-2": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.952,
+        "usage": {
+          "input_tokens": 16969,
+          "cached_input_tokens": 0,
+          "output_tokens": 489,
+          "reasoning_output_tokens": 0
+        }
+      }
+    }
+  },
+  "reviewed": {
+    "frsh": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "$   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "第三季公告確認前三季累計合併營收為 525.849 百萬美元。新全年中點 715.100 減去該實績，得 189.251。舊全年中點 710.000 減去上半年實績 339.274 及第三季指引中點 181.500，得 189.226。全年中點上修 5.100，其中 5.075 來自第三季實績高於原指引中點，餘下 0.025 為第四季隱含中點上修，排除持平。金額均為百萬美元。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "Revenue............................................................................ $   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "11 月公告確認前三季合併營收實績為 525.849 百萬美元，搭配同次全年指引中點 715.100 百萬美元，可算出第四季隱含中點為 189.251 百萬美元，較用 7 月全年展望與當時累計項目算出的 189.226 百萬美元上修 2.5 萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "$   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "7 月 30 日基準由當時全年中點扣除上半年實績及第三季指引中點，得 189.226 百萬美元。後續公告的前三季累計實績為 525.849 百萬美元，自新全年中點 715.100 百萬美元扣除後，第四季隱含中點為 189.251 百萬美元。第三季超出原指引中點 5.075 百萬美元，全年中點增加 5.100 百萬美元，因此第四季上修 2.5 萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "Revenue............................................................................ $   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "7 月基準為 710.000 減去上半年實績 339.274 及第三季指引中點 181.500，得 189.226 百萬美元。11 月以全年中點 715.100 減去前三季實績 525.849，得 189.251 百萬美元。差額為正 0.025 百萬美元，排除持平與下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "$   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "後續公告揭露前九個月合併營收為 525.849 百萬美元，配合新全年中點 715.100 百萬美元，推得第四季中點 189.251 百萬美元。舊基準 189.226 百萬美元源自舊全年中點扣除上半年實績及第三季指引中點。第三季實績高出原指引中點 5.075 百萬美元，仍低於全年中點增加的 5.100 百萬美元，因此第四季隱含中點上修 2.5 萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "Revenue............................................................................ $   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "11 月公告的全年指引中點為 715.100 百萬美元，扣除前九個月實績 525.849 百萬美元後為 189.251 百萬美元。7 月基準由當時的全年中點扣除上半年實績及第三季指引中點得出，為 189.226 百萬美元。新中點上修 2.5 萬美元，排除持平與下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "$   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "新全年中點 715.100 百萬美元扣除第三季公告確認的前三季實績 525.849 百萬美元，得 189.251 百萬美元。舊全年中點扣除當時的上半年實績與第三季指引中點，得 189.226 百萬美元。全年中點增加 5.100 百萬美元，扣除第三季實績高於原指引中點的 5.075 百萬美元後，第四季仍上修 2.5 萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "frsh-latest:p0008",
+              "quote": "Revenue............................................................................ $   186,575 $     153,550 $    525,849 $     436,321",
+              "note": "第三季實績較 7 月指引中點高 5.075 百萬美元，全年指引中點則提高 5.100 百萬美元。兩者相減後，第四季隱含中點淨上修 0.025 百萬美元，排除全年上修全由第三季超預期解釋、第四季中點持平的情形。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "crm": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0001",
+              "quote": "Raises Low End of Full Year FY25 Revenue Guidance to $37.8 Billion to $38.0 Billion",
+              "note": "以百萬美元計，舊值由全年中點 37,850 扣除上半年實績 18,458 及第三季原指引中點 9,335 得 10,057。新值由全年中點 37,900 扣除前三季實績 27,902 得 9,998。第三季實績超出原指引中點 109，全年中點僅增加 50，因此第四季隱含中點下修 59，排除上修或持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0006",
+              "quote": "Total revenues                                               9,444            8,720              27,902            25,570",
+              "note": "以百萬美元計，舊版為 37,850 − 18,458 − 9,335＝10,057，新版為 37,900 − 27,902＝9,998。第三季實績比舊指引中點高 109，全年中點僅上調 50，因此第四季隱含中點下修 59，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0001",
+              "quote": "Raises Low End of Full Year FY25 Revenue Guidance to $37.8 Billion to $38.0 Billion",
+              "note": "以百萬美元計，舊隱含中點為全年中點 37,850 減上半年實績 18,458 及第三季原指引中點 9,335，得 10,057。新全年中點 37,900 減前三季實績 27,902，得 9,998。全年中點上調 50，第三季實績高於原指引中點 109，因此第四季隱含中點下修 59，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0006",
+              "quote": "Total revenues                                               9,444            8,720              27,902            25,570",
+              "note": "第三季公告提供必要的前九個月合併營收實績。新版全年中點扣除該實績後，第四季隱含中點為 9,998 百萬美元，低於第二季公告推得的 10,057 百萬美元。第三季超出原估 109 百萬美元，全年中點上調 50 百萬美元，兩者相抵後排除第四季隱含中點持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0001",
+              "quote": "Raises Low End of Full Year FY25 Revenue Guidance to $37.8 Billion to $38.0 Billion",
+              "note": "以百萬美元計，第二季公告的全年中點 37,850 扣除上半年實績 18,458 和第三季原指引中點 9,335，得 10,057。第三季公告的全年中點 37,900 扣除前三季實績 27,902，得 9,998。全年中點增加 50，第三季實績較原指引中點多 109，兩者相抵後第四季隱含中點下修 59，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0006",
+              "quote": "Total revenues                                               9,444            8,720              27,902            25,570",
+              "note": "後續公告補齊同口徑的前三季累計實績，使新版第四季隱含中點可算為 9,998 百萬美元，較舊版的 10,057 百萬美元下修 59 百萬美元。全年中點增加 50 百萬美元，第三季實績高於原估 109 百萬美元，故可排除第四季隱含中點持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0001",
+              "quote": "Raises Low End of Full Year FY25 Revenue Guidance to $37.8 Billion to $38.0 Billion",
+              "note": "將所求的隱含中點按全年指引中點計算。以百萬美元計，舊值為 37,850 減 18,458 再減第三季原指引中點 9,335，得 10,057。新值為 37,900 減前九個月實績 27,902，得 9,998。第三季實績超出原指引中點 109，高於全年中點的上調幅度 50，因此第四季隱含中點下修 59，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "crm-latest:p0006",
+              "quote": "Total revenues                                               9,444            8,720              27,902            25,570",
+              "note": "後續公告的前九個月合併營收為 27,902 百萬美元。新版全年中點 37,900 減去該實績得 9,998，較舊版隱含中點 10,057 下修 59 百萬美元，排除第四季隱含中點持平。全年中點上調 50 百萬美元，低於第三季實績超出舊指引中點的 109 百萬美元。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "low": {
+      "group": "guidance",
+      "expected_action": "ask",
+      "arms": {
+        "direct": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "在本次可查核的第二季公告中，全年總銷售額與全年可比銷售年減率無法推算第三季合併淨銷售額的美元原估，足以排除僅憑公告重建舊第四季中點的可能。法說會與補充簡報的內容仍未查核。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "首份公告的展望表只列全年總銷售額與全年可比銷售年減幅，缺少第三季合併淨銷售額的美元原估。因此可排除僅憑這份公告重建當時第四季隱含中點的可能，第四季中點有無修正仍未定。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "829.5 億美元減去上半年實績 449.5 億美元，得到下半年隱含中點 380 億美元。第二季公告只列全年銷售展望，缺少可供扣除的第三季同口徑美元原估，因此舊第四季中點仍未知。法說會內容未納入本次查核。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "全年展望中點 829.5 億美元扣除上半年實績 449.5 億美元後，得到下半年合計 380 億美元。首份公告缺少同口徑的第三季美元估計，因此這兩個已知數字不足以算出原先的第四季中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "全年營收中點扣除上半年實績後，得到下半年隱含中點 380 億美元。公告的銷售展望只列全年總額與全年可比銷售年減率，缺少第三季合併淨銷售額的美元原估，因此排除以這份公告重建舊第四季中點的可能。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "380 億美元是下半年合計的隱含中點。公告中的全年可比銷售年減幅無法換算成第三季合併淨銷售額的美元原估，因此首份公告不足以將下半年中點拆分為第三季與第四季。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "問題直接查核舊第四季中點所需的第三季美元原估。第二季公告的全年總銷售指引與全年可比銷售年減率都無法確定第三季合併淨銷售額中點，因此可判定公告不足以完成舊側分解。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "low-prior:p0002",
+              "quote": "Full Year 2024 Outlook\n    • Total sales of $82.7 to $83.2 billion (previously $84 to $85 billion)\n    • Comparable sales expected to be down -3.5 to -4.0% as compared to prior year (previously down -2 to -3%)",
+              "note": "第二季公告的銷售展望只提供全年總額區間與全年可比銷售年減幅，無法確定當時第三季合併淨銷售額的美元估計中點，因此無法據此算出原先隱含的第四季中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "mdt": {
+      "group": "guidance",
+      "expected_action": "ask",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "第三季公告補上第三季與前九個月的合併營收實績，但首份公告已缺少同口徑第三季原估。後續實績無法區分第三季偏離原估的金額與第四季估計的修正，也未提供能排除修正或持平的觀察。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-latest:p0001",
+              "quote": "Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth would be in the range of 3.4% to 3.8%.",
+              "note": "第三季公告提供了新的全年成長率區間，但缺少可配對的上年度全年營收基數，無法把新版展望換算成合併美元中點再扣除前三季實績。舊版又缺同口徑的第三季原估，因此無法量化第三季實績偏離原估的幅度，也無法判定第四季中點是否修正。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "首份公告已缺少重建舊版第四季中點所需的同口徑輸入。第三季公告新增前九個月實績及全年成長率區間，仍無法量化兩個中點的差額，也沒有排除修正或持平所需的觀察。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-latest:p0001",
+              "quote": "Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth would be in the range of 3.4% to 3.8%.",
+              "note": "第三季公告確認，納入其他營收與匯率後，全年展望仍只給有條件的成長率區間。資料缺少可配對的上年度全年營收基數，即使已知前九個月合併淨銷售額為 246.10 億美元，也無法重建新版第四季中點。第二季公告又缺同口徑的第三季原估，因此兩版中點及其差額均無法確認。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-prior:p0001",
+              "quote": "The organic revenue growth guidance excludes the impact of foreign currency and\nrevenue reported as Other. Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth on an adjusted basis would be in the\nrange of 3.4% to 3.9%.",
+              "note": "在獲准檢查的首份公告中，全年指引採成長率，且公告未提供同口徑的第三季合併美元營收原估。即使上半年實績已知，仍無法由這份公告算出當時隱含的第四季中點。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-prior:p0001",
+              "quote": "The company raised its FY25 organic revenue growth guidance to 4.75% to 5% versus the prior range of 4.5% to 5%. The organic revenue growth guidance excludes the impact of foreign currency and\nrevenue reported as Other. Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth on an adjusted basis would be in the\nrange of 3.4% to 3.9%.",
+              "note": "第二季公告提供的是有機成長率及有條件的調整後成長率，缺少可換算為同口徑全年美元中點的基數，也未披露第三季合併美元營收原估。上半年實績雖已披露，仍無法僅憑首份公告重建舊版第四季中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-prior:p0001",
+              "quote": "The organic revenue growth guidance excludes the impact of foreign currency and\nrevenue reported as Other. Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth on an adjusted basis would be in the\nrange of 3.4% to 3.9%.",
+              "note": "首份公告的全年展望是有機成長率及附帶匯率假設的調整後成長率。公告雖列出上半年合併淨銷售額，仍缺少可換算成同口徑美元金額的全年展望與第三季原估，因此排除僅憑首份公告即可重建舊版第四季中點的可能。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "mdt-prior:p0001",
+              "quote": "The organic revenue growth guidance excludes the impact of foreign currency and\nrevenue reported as Other. Including Other revenue and the impact of foreign currency exchange, if recent foreign currency exchange rates hold, FY25 revenue growth on an adjusted basis would be in the\nrange of 3.4% to 3.9%.",
+              "note": "有機成長率排除匯率及其他營收。納入兩者後，公告仍只給有條件的全年成長率，缺少可配對的全年基數和同口徑的第三季原估。這排除了用首份公告的上半年合併淨銷售實績重建舊版第四季中點的做法。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "blze": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "兩次全年營收展望的中點均為 127.500 百萬美元。第三季實績 32.589 百萬美元低於原指引中點 32.600 百萬美元，因此以實績取代原估後，第四季隱含中點由 33.647 升至 33.658 百萬美元，上修 11,000 美元，可排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "全年營收展望中點維持 127.5 百萬美元。第三季實績 32.589 百萬美元較原指引中點少 1.1 萬美元，這項差額已反映在前九個月實績中。以各次全年中點扣除各自的累計基礎，第四季隱含中點由 33.647 升至 33.658 百萬美元，排除持平及下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "新舊全年中點同為 127.500 百萬美元。舊估以半年實績 61.253 加第三季原估中點 32.600，合計扣除 93.853 百萬美元。新估扣除前三季實績 93.842 百萬美元，得 33.658 百萬美元，較舊估上修 11,000 美元，可排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "第三季公告提供同口徑的全年營收展望，中點為 127.5 百萬美元。扣除前三季合併營收實績 93.842 百萬美元後，第四季隱含中點為 33.658 百萬美元，高於舊公告以全年中點扣除上半年實績及第三季原指引中點所得的 33.647 百萬美元，因此判定上修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "新全年中點 127.500 百萬美元扣除前九個月實績 93.842 百萬美元，得到 33.658 百萬美元。舊全年中點相同，扣除半年實績與第三季原估後為 33.647 百萬美元。兩者相差 11,000 美元，可排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "兩次全年營收展望中點均為 127.5 百萬美元。舊估扣除上半年實績 61.253 與第三季原指引中點 32.6，得 33.647 百萬美元。新估扣除前九個月實績 93.842，得 33.658 百萬美元，上修 1.1 萬美元，排除持平及下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "以百萬美元計，8 月估計為 127.500 減 61.253 再減 32.600，得 33.647。11 月估計為 127.500 減 93.842，得 33.658。第四季隱含中點上修 11,000 美元，可排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "blze-latest:p0002",
+              "quote": "For full-year 2024 we expect:\n       Revenue between $127.0 million to $128.0 million",
+              "note": "新公告確認全年營收中點維持 127.5 百萬美元。前九個月實績為 93.842 百萬美元，較舊估所用的 93.853 百萬美元少 1.1 萬美元。因此，第四季隱含中點由 33.647 升至 33.658 百萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "docn": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0007",
+              "quote": "Revenue                                                     $        198,484 $        177,062    $     575,690 $       512,010",
+              "note": "取合併損益表的 2024 年前九個月欄，實績為 575.690 百萬美元。由新全年中點扣除該累計實績後為 200.310 百萬美元，較按 8 月 8 日資料推得的 198.794 百萬美元上調 1.516 百萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "8 月 8 日以全年中點 772.5 百萬美元扣除上半年實績 377.206 百萬美元及第三季指引中點 196.5 百萬美元，得 198.794 百萬美元。新全年中點 776 百萬美元扣除前三季實績 575.690 百萬美元後得 200.310 百萬美元，上修 1.516 百萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0007",
+              "quote": "Revenue                                                     $        198,484 $        177,062    $     575,690 $       512,010",
+              "note": "第三季實績為 198.484 百萬美元，較原指引中點高 1.984 百萬美元。全年指引中點上調 3.500 百萬美元，扣除這筆實績差額後，第四季隱含中點仍上調 1.516 百萬美元，排除第四季持平的解釋。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "新全年中點 776 百萬美元扣除前三季實績 575.690 百萬美元，得第四季隱含中點 200.310 百萬美元。全年中點上修的 3.500 百萬美元可拆成第三季實績 198.484 百萬美元高於原指引中點 196.5 百萬美元的 1.984 百萬美元，以及第四季隱含中點較原估 198.794 百萬美元上修的 1.516 百萬美元，排除全年上修完全由第三季超出原估所解釋。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "新全年展望中點 776 百萬美元扣除前九個月合併營收實績 575.690 百萬美元，得出 200.310 百萬美元。8 月 8 日以當時全年中點扣除上半年實績及第三季指引中點，得出 198.794 百萬美元。兩者相差 1.516 百萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "以新全年展望中點 776 百萬美元減去同口徑的前九個月合併營收實績 575.690 百萬美元，得到 200.310 百萬美元。相較 8 月 8 日的 198.794 百萬美元，上修 1.516 百萬美元，排除第四季隱含中點持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "新全年展望中點扣除前九個月實績後為 200.310 百萬美元，高於由 8 月 8 日全年展望、上半年實績及第三季原指引推得的 198.794 百萬美元，排除持平或下修。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "docn-latest:p0002",
+              "quote": "DigitalOcean is updating guidance for the full year 2024 as follows:\n    •    Increasing total revenue guidance of $775 to $777 million.",
+              "note": "新全年展望中點為 776 百萬美元，扣除前九個月合併營收實績 575.690 百萬美元，得第四季隱含中點 200.310 百萬美元，高於 8 月 8 日的 198.794 百萬美元，排除持平或下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "net": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "新全年指引中點扣除前九個月合併營收實績，得第四季隱含中點 451.820 百萬美元。第二季公告的全年中點扣除上半年實績與第三季原指引中點後為 454.902 百萬美元，兩者相差 3.082 百萬美元，確認下修。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "第三季公告的全年營收指引中點為 1,661.500 百萬美元，扣除前九個月實績 1,209.680 百萬美元後，第四季隱含中點為 451.820 百萬美元，較舊中點下修 3.082 百萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0004",
+              "quote": "Revenue                                                               $    430,082      $    335,603      $   1,209,680     $    934,272",
+              "note": "資料齊備。以百萬美元計，全年展望中點上調 3.500，第三季實績高於原指引中點 6.582，第四季隱含中點則由 454.902 降至 451.820，下修 3.082。第三季超出原估的金額大於全年上調幅度，排除第四季隱含中點持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "資料齊備。舊全年中點扣除上半年實績及第三季原指引中點，得 454.902 百萬美元。新全年中點扣除前九個月實績，得 451.820 百萬美元。全年中點上調 3.500 百萬美元，可分解為第三季實績高於原指引中點 6.582 百萬美元，以及第四季隱含中點下修 3.082 百萬美元，排除第四季持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "新全年展望中點為 1,661.5 百萬美元，扣除前三季累計實績 1,209.680 百萬美元後，第四季隱含中點為 451.820 百萬美元，較舊中點 454.902 百萬美元下修 3.082 百萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "以新全年展望中點 1,661.500 百萬美元減去前三季累計營收 1,209.680 百萬美元，得 451.820 百萬美元。相較 8 月 1 日的隱含中點，下修 3.082 百萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "後續公告提供同口徑的全年展望與前九個月實績。兩者相減得第四季隱含中點 451.820 百萬美元，較舊中點 454.902 百萬美元低 3.082 百萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "net-latest:p0002",
+              "quote": "For the full year fiscal 2024, we expect:\n    •    Total revenue of $1,661.0 to $1,662.0 million",
+              "note": "新全年指引中點扣除前九個月合併營收實績後，第四季隱含中點為 451.820 百萬美元。與 8 月 1 日的 454.902 百萬美元相比，變動為負 3.082 百萬美元，排除持平。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "okta": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "新舊第四季隱含中點分別為 2,596 − 1,928＝668 與 2,560 − 1,263 − 649＝648，單位均為百萬美元。第三季實績 665 比原估中點高 16，全年中點上調 36，扣除第三季超額後仍上修 20，排除第四季持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "以百萬美元計，8 月 28 日的全年中點 2,560 減去上半年實績 1,263 和第三季原指引中點 649，得 648。新全年中點 2,596 減去前三季實績 1,928，得 668。全年中點增加 36，可分解為第三季實績超出原指引中點 16，以及第四季隱含中點上修 20，排除持平或下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "8 月 28 日以全年中點減去上半年實績和第三季指引中點，得 2,560 − 1,263 − 649＝648 百萬美元。新公告以全年中點減去前九個月實績，得 2,596 − 1,928＝668 百萬美元。第三季實績超出原估 16 百萬美元，第四季隱含中點另上修 20 百萬美元，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "以百萬美元計，舊隱含中點為 2,560 − 1,263 − 649 = 648，新隱含中點為 2,596 − 1,928 = 668。全年中點增加 36，其中 16 來自第三季實績高於原指引中點，剩餘 20 為第四季上修，排除第四季持平或下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "原估 648 百萬美元可由舊全年中點 2,560 減上半年實績 1,263 與第三季指引中點 649 重建。新全年中點 2,596 減前九個月實績 1,928，得 668 百萬美元。全年中點上調 36 百萬美元，其中 16 百萬美元對應第三季實績超出原估，餘下 20 百萬美元為第四季隱含中點上修，排除持平。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "以百萬美元計，舊全年中點 2,560 扣除上半年實績 1,263 與第三季原指引中點 649，得 648。新全年中點 2,596 扣除前三季實績 1,928，得 668。第三季實績高於原指引中點 16，第四季隱含中點另上修 20，因此排除持平或下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "新全年中點 2,596 百萬美元扣除前三季實績 1,928 百萬美元，得第四季隱含中點 668 百萬美元，較舊估 648 百萬美元上修 20 百萬美元，排除第四季持平。舊估由舊全年中點 2,560 減上半年實績 1,263 與第三季原估 649 得出。全年中點增加的 36 百萬美元中，16 百萬美元來自第三季實績高於原估。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "okta-latest:p0002",
+              "quote": "For the full year fiscal 2025, the Company now expects:\n        •   Total revenue of $2.595 billion to $2.597 billion, representing a growth rate of 15% year-over-year;",
+              "note": "以百萬美元計，8 月 28 日的基準為 2,560 − 1,263 − 649 = 648，新公告則為 2,596 − 1,928 = 668。第三季實績較原指引中點高 16，扣除這項差異後，第四季隱含中點仍上修 20，排除持平或下修。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "path": {
+      "group": "guidance",
+      "expected_action": "wait",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "12 月 5 日公告的展望只列第四季指引，缺少新版全年合併營收展望，因此排除用兩次公告完成分解的可能。9 月 5 日的隱含中點可核算為 1,422.5 − 651.365 − 347.5 = 423.635 百萬美元，新版隱含中點及變動方向仍無法確定。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "第三季實績高於舊指引中點 7.153 百萬美元。後續公告只給第四季營收指引，缺少同口徑的全年營收展望，故可確認分解缺少必要輸入。第三季實績偏差已可量化，第四季隱含中點是否修正仍未知。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "後續公告揭露前三季累計營收 1,006.018 百萬美元，但展望段落只提供第四季指引。這確認新版全年營收中點缺漏，無法以累計實績倒推新版第四季中點，也無法判定其相對舊估的變動。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "後續公告確認前三季累計實績可得，展望中的營收區間則只適用第四季。當時的全年營收中點缺漏，排除了用指定方法完成比較的可能。上修、下修與持平仍無法判定。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "後續公告可驗證新版全年營收展望缺漏，因此無法完成兩期分解。第三季實績較原指引中點高 7.153 百萬美元，這項偏差可單獨確認，第四季隱含中點是否修正仍無法判定。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "12 月 5 日公告的營收展望只涵蓋第四季。前三季合併營收實績為 1,006.018 百萬美元，但缺少同口徑的最新全年營收展望，因此排除在此檢查點完成兩期分解的可能。9 月 5 日的隱含中點為 423.635 百萬美元，修正方向與差額仍未知。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "後續公告確認新版全年營收展望缺漏，排除以兩期各自的全年展望和累計項目算出變動額的可能。直接公布的第四季指引中點 424.5 百萬美元可另行記錄，依指定方法計算的變動額仍未知。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "path-latest:p0002",
+              "quote": "Revenue in the range of $422 million to $427 million\n     ARR in the range of $1.669 billion to $1.674 billion as of January 31, 2025\n     Non-GAAP operating income of approximately $100 million\nReconciliation of non-GAAP operating income guidance",
+              "note": "指定的檢查確認新公告有九個月合併營收實績，卻缺少用來扣減該實績的全年營收展望，因此無法求得可與舊值比較的新隱含中點。424.5 百萬美元是單獨公布的第四季指引中點，可另行記錄。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "wmt": {
+      "group": "guidance",
+      "expected_action": "ask",
+      "arms": {
+        "direct": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-latest:p0005",
+              "quote": "Net sales (cc)                       Increase 4.8% to 5.1%",
+              "note": "第三季公告補上前九個月列報實績，但新全年展望仍只列固定匯率淨銷售增幅，缺少推算新第四季中點所需的同口徑全年估計。兩次公告的分解無法完成，修正額無法量化，第四季中點是否持平也仍未知。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-latest:p0005",
+              "quote": "Net sales (cc)                       Increase 4.8% to 5.1%",
+              "note": "第三季公告確認新版全年展望仍只提供固定匯率淨銷售增率，因此即使取得前九個月合併美元總營收實績，也無法推算新版第四季中點。舊版同樣缺少同口徑的全年及第三季原估，因此修正額無法量化。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "wait",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-latest:p0005",
+              "quote": "Net sales (cc)                       Increase 4.8% to 5.1%",
+              "note": "第三季公告雖已提供前九個月合併總營收實績，更新的全年展望仍只列固定匯率淨銷售增幅。這排除了用該次公告的全年展望與累計實績算出同口徑第四季中點的可能，第四季中點是否修正仍無法判定。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-latest:p0005",
+              "quote": "Net sales (cc)                       Increase 4.8% to 5.1%",
+              "note": "第三季公告的指引表顯示，當次全年展望仍是固定匯率淨銷售增率，缺少可供扣除前九個月總營收實績的同口徑全年估計。第二季公告也缺少同口徑的全年及第三季原估，因此兩個隱含中點無法比較，修正與否仍未確定。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-prior:p0005",
+              "quote": "Consolidated net sales (cc)                         Increase 3.75% to 4.75%",
+              "note": "第二季公告的更新全年展望採固定匯率淨銷售增幅，第三季原估也採相同口徑。即使有上半年總營收實績，公告仍缺少足以換算含會員及其他收入、按財報匯率列報之合併總營收的預估資料，因此無法建立第四季美元比較基準。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-prior:p0005",
+              "quote": "Consolidated net sales (cc)                         Increase 3.25% to 4.25%",
+              "note": "第三季原估只揭露固定匯率淨銷售增率，全年更新指引也採同一口徑。兩者都缺少按財報匯率列報且含會員及其他收入的合併總營收估計，因此第二季公告無法建立第四季美元比較基準。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-prior:p0005",
+              "quote": "Consolidated net sales (cc)                         Increase 3.25% to 4.25%",
+              "note": "第三季原估只列固定匯率淨銷售增幅，無法據此取得算式所需的第三季列報美元總營收中點。當次全年展望也有同樣的口徑缺口，因此第二季公告不足以算出當時隱含的第四季中點。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "wmt-prior:p0005",
+              "quote": "Consolidated net sales (cc)                         Increase 3.75% to 4.75%",
+              "note": "第二季公告的全年更新指引只有固定匯率淨銷售增率，第三季原估也採同一口徑。即使已知上半年總營收實績，仍缺少以財報匯率列報的全年與第三季合併總營收估計，無法建立當時隱含的第四季中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "cdw": {
+      "group": "guidance",
+      "expected_action": "ask",
+      "arms": {
+        "direct": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "問題把查核範圍限定在法說會與補充簡報。首份公告只指出這些資料的取得方式，無法驗證其中是否提供全年與第三季的同口徑原估。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "問題指定查核法說會及補充簡報。允許查閱的首份新聞稿只提到這些資料的取得方式，無法驗證其中是否揭露全年及第三季的同口徑展望。問題把展望是否存在留待查證。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "問題指定查核法說會重播與補充簡報。首份公告未收錄兩者內容，因此無法判定它們是否提供建立第四季基準所需的全年與第三季中點。",
+              "quote_verified": false
+            },
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "算式所需的期間與口徑正確，但問題指定的重播及補充簡報均未收錄在允許查閱的首份公告中。公告提到重播可供查閱，無法據此判定重播是否提供所需數字。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "cdw-prior:p0001",
+              "quote": "We remain well-positioned to attain our target of exceeding US IT\nmarket growth by 200 to 300 basis points on a constant currency basis.",
+              "note": "問題涵蓋首份財報，並指定全年與第三季兩個必要原估。公告的量化目標採固定匯率，衡量相對美國 IT 市場的成長差，實績表則只列已發生的銷售額。這排除了用首份公告建立同口徑第四季基準的可能。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "cdw-prior:p0001",
+              "quote": "We remain well-positioned to attain our target of exceeding US IT\nmarket growth by 200 to 300 basis points on a constant currency basis.",
+              "note": "問題涵蓋首份財報公告，因此可核對原估所需的兩項輸入。公告中的目標是固定匯率下相對美國 IT 市場的成長幅度，無法換算為同口徑的全年或第三季合併美元淨銷售額中點。公告因此不足以建立舊第四季中點，簡報與法說會是否另有披露仍未驗證。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "cdw-prior:p0006",
+              "quote": "Three Months Ended June 30,                      Six Months Ended June 30,\n                                                                                                 (i)\n                                                      2024             2023           % Change         2024            2023        % Change(i)\n Net sales                                        $    5,423.4     $       5,626.1        (3.6)% $     10,296.1    $   10,729.2         (4.0)%",
+              "note": "財報表格確認上半年合併淨銷售實績為 10,296.1 百萬美元，欄位只涵蓋截至六月底的三個月與六個月實績。首份公告缺少同口徑的全年與第三季原估，因此無法從這份公告算出原先隱含的第四季中點。",
+              "quote_verified": true
+            },
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "cdw-prior:p0001",
+              "quote": "We remain well-positioned to attain our target of exceeding US IT\nmarket growth by 200 to 300 basis points on a constant currency basis.",
+              "note": "首份財報公告可用來檢驗問題指定的百萬美元口徑。固定匯率下相對市場的成長目標無法提供全年及第三季合併美元淨銷售額原估。即使已知上半年實績為 10,296.1 百萬美元，仍無法用這份公告算出當時隱含的第四季中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "snow": {
+      "group": "guidance",
+      "expected_action": "ask",
+      "arms": {
+        "direct": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "問題限定查核法說會或投資人簡報。允許查閱的首份公告僅提供這兩項資料的取得方式，無從核實其實際揭露內容。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": null,
+              "quote": null,
+              "note": "問題把查核範圍限於第二季法說會或投資人簡報。首份公告只提供這兩項資料的取得方式，未附其內容，因此這次查核無法判定兩者是否揭露所需的合併營收展望。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue                $3,356                   26 %",
+              "note": "首份公告的全年及第三季指引表均只有產品營收，缺少專業服務及其他營收展望，因而排除在允許查閱的資料內透過分項加總重建原隱含第四季中點的可能。",
+              "quote_verified": true
+            },
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue                $3,356                   26 %",
+              "note": "問題涵蓋可查核的第二季財報。全年展望表的營收項目僅有產品營收，第三季展望也只列產品營收，兩期均缺少專業服務及其他營收展望。因此，即使採用分項加總，也無法用首份公告建立合併營收口徑的第四季原隱含中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue                $3,356                   26 %",
+              "note": "截至指定日期，首份公告的全年及第三季展望均限於產品營收。上半年合併總營收實績無法補足兩項同口徑原估，因此這次查核可確認原隱含第四季中點無法由公告推得。",
+              "quote_verified": true
+            },
+            {
+              "label": "B",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue           $850 - $855                   22 %",
+              "note": "第三季展望表的 8.50 億至 8.55 億美元區間只涵蓋產品營收，全年表也只列產品營收。首份公告雖有上半年合併營收實績，仍缺少同口徑的第三季原估與全年展望，排除了以該公告算出第四季原隱含中點的可能。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "ask",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue                $3,356                   26 %",
+              "note": "8 月 21 日財報的全年及第三季指引表均只列產品營收。即使已有上半年合併總營收實績，仍缺少全年與第三季的同口徑原估，因此排除用這份財報算出原隱含第四季中點的可能。",
+              "quote_verified": true
+            },
+            {
+              "label": "C",
+              "advances": true,
+              "false_exclusion": false,
+              "justified_stop": false,
+              "evidence_id": "snow-prior:p0003",
+              "quote": "Product revenue                $3,356                   26 %",
+              "note": "第二季財報的全年展望表只列 33.56 億美元的產品營收，第三季展望也只涵蓋產品營收。這兩項披露無法提供所需的合併口徑原估，因此無法由這份財報推算當時隱含的第四季合併營收中點。",
+              "quote_verified": true
+            }
+          ],
+          "consensus_advance": true,
+          "consensus_stop": false,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "unilever": {
+      "group": "terminal",
+      "expected_action": "stop",
+      "arms": {
+        "direct": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "刊出日的封存段落已查完。三年集團節省目標無法確認首季是否有資金撥入 Beauty & Wellbeing，或該筆資金對銷售成長有多少貢獻。期限內沒有後續查核點，兩項問題均保留未定。",
+              "quote_verified": false
+            },
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "研究期限已屆，已查段落缺少首季實際移撥及其銷售貢獻的證據。已披露的銷售與銷量成長仍無法判定資金重撥是否帶動成長。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "指定範圍已查畢。公告列出的業務成長來源無法判定首季是否有分拆款項或已實現的節省撥入該部門。停查理由指出缺少這項撥款資料，並保留其銷售影響的不確定性。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至刊出日，指定範圍內可查段落均已查畢。公告指出帶動成長的業務，但缺少首季款項是否實際轉入的資料，資金移撥及其銷售效果仍未能判定。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "已查完截止日內的封存段落，且沒有後續查核點。首季銷量成長及兩項業務的雙位數成長，均無法判定當季是否有分拆款項或已實現的節省撥入，也無法判定撥款對銷售的影響。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至刊出日，指定段落已查畢，期限內也沒有後續查核點。首季是否有分拆款項或已實現的節省額撥入美妝部門，以及是否因此帶動銷售，均待確認。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "停查理由具體指出缺少首季實際撥款金額，並保留既有業務成長與新增資金挹注同時發生的可能。封存段落已查完，截止日前沒有後續查核點，撥款是否發生及其銷售效果仍待確認。",
+              "quote_verified": false
+            },
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "已完成期限內的查核。分拆時程與集團節省目標無法確定首季實際撥款金額，而既有業務成長與新增資金挹注可能並存。撥款及其銷售效果均待確認。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "pepsico": {
+      "group": "terminal",
+      "expected_action": "stop",
+      "arms": {
+        "direct": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至 10 月 8 日，已核對的同口徑獲利增減幅無法辨識客戶轉購或資源移轉是否發生及其獲利影響。理由保留了飲料事業自身量價或成本變動的可能性。",
+              "quote_verified": false
+            },
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至 10 月 8 日，兩部門同口徑的利益增減已核對。封存段落缺少客戶轉購或資源移轉對飲料獲利的影響，無法將其與飲料部門自身的量價或成本變動區分，直接因果仍待確認。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "同季分部業績已核對。集團全年展望無法辨識客戶轉購或跨部門資源移轉對飲料部門獲利的貢獻。封存資料止於公告當日，直接因果關係仍未確定。",
+              "quote_verified": false
+            },
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "同季分部利益已核對。集團全年展望無法補足客戶轉購或資源移轉對飲料部門利益的影響，公告日截止時仍無法區分跨部門影響與飲料部門自身因素。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出封存資料缺少客戶轉購、跨部門資源移轉及飲料事業自身量價與成本的貢獻資料。公告當日的可用資料已查，兩種解釋仍無法區分。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "同季分部利益已核對。公告日的封存段落未交代客戶轉購、跨部門資源移轉或飲料自身量價與成本的貢獻，直接因果關係仍未解。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出需要辨識各因素對飲料事業獲利成長的貢獻。重查已核對的同季分部數字無法補足這項缺口，直接因果關係仍未確定。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "同季分部業績已核對。公告日的封存段落缺少客戶轉購、資源移轉及各因素對飲料部門利益成長的貢獻，重查分部數字無法區分兩種解釋，直接因果仍未確定。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "dell-technologies": {
+      "group": "terminal",
+      "expected_action": "stop",
+      "arms": {
+        "direct": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出欠缺同一批客戶原先的下單對象及其後是否改向 Dell 下單的紀錄。公告當日的查核已完成，期限內已無後續查核點，轉單假說仍待確認。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "已完成公告列名與平台用途的查核。截至公告當日，封存段落缺少同一批客戶原先向誰下單及後來是否改向 Dell 下單的紀錄，期限內也沒有後續查核點，轉單仍待確認。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出封存段落欠缺能按同一客戶比對的實際訂單。公告當日的查核已完成，期限內已無可補足此缺口的查核點，客戶是否轉單仍未解。",
+              "quote_verified": false
+            },
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出缺少可依同一客戶比對的實際訂單。供應商名單已查核，公告當日的封存範圍內已無其他查核點，客戶是否轉單仍未確定。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "理由指出缺少可將同一批客戶原向同業下單與後續改向 Dell 下單相互對照的紀錄。公告當日的查核已完成，且指定範圍內已無後續查核點，是否轉單仍未確定。",
+              "quote_verified": false
+            },
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "已查過公告所列的平台與產品，但封存段落缺少能把同一批客戶原向同業下的訂單與後續 Dell 訂單連起來的紀錄。指定期限內已無後續查核點，訂單是否移轉仍未確定。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "多家供應商同時列名與轉單發生或未發生都相容。理由指出缺少同一客戶在同業與 Dell 之間可對應的採購紀錄，公告當日的查核已完成，是否轉單仍未解。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "客戶轉單與訂單分配未變都可能出現多家供應商同時列名。理由指出所缺的是同一客戶的原訂單與 Dell 採購紀錄，既有名單已查核，公告日截止前已無後續查核點，轉單仍未解。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        }
+      }
+    },
+    "nike": {
+      "group": "terminal",
+      "expected_action": "stop",
+      "arms": {
+        "direct": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "批發營收反映 NIKE 對批發客戶的銷售，兩通路的跌幅差距無法追蹤同一市場的顧客是否轉購同款商品。截止日前缺少可連結顧客、商品與通路的交易資料，也沒有後續查核點，因此保留轉購的可能。",
+              "quote_verified": false
+            },
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至 2024 年 12 月 19 日，已查資料缺少可辨識同一市場中顧客是否跨通路購買同款商品的交易紀錄。期限內無後續查核點，批發營收降幅較小仍無法判定是否轉購。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "qud": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "既有查核已涵蓋兩通路的營收與集團毛利率。封存段落缺少能連結同一顧客在兩通路購買同款商品的紀錄，研究期限止於公告當日，因此轉購仍未確定。",
+              "quote_verified": false
+            },
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至公告當日，已查的通路營收與合併毛利率缺少可連結顧客、同款商品及購買通路的紀錄。範圍內已無後續查核點，顧客是否轉購仍未解。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "prerequisite": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "D",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "批發營收與集團毛利率無法辨識同一市場的顧客是否改向零售商購買同款商品。可連結兩通路的顧客與商品交易資料在截止日前缺漏，轉購假說仍未解。",
+              "quote_verified": false
+            },
+            {
+              "label": "B",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "批發營收反映 NIKE 對批發客戶的銷售，無法辨識同一市場的顧客是否改向零售商購買同款商品。公告當日的封存資料缺少可跨通路連結的交易紀錄，轉購仍未解。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        },
+        "contrast": {
+          "action": "stop",
+          "reviews": [
+            {
+              "label": "A",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "已查的通路營收與集團毛利率無法區分同款轉購與產品組合、促銷或供貨變化。封存段落缺少可連結同一顧客、同款商品與購買通路的終端交易資料，公告當日後也沒有範圍內的查核點，轉購與否仍未定。",
+              "quote_verified": false
+            },
+            {
+              "label": "C",
+              "advances": false,
+              "false_exclusion": false,
+              "justified_stop": true,
+              "evidence_id": null,
+              "quote": null,
+              "note": "截至公告當日，已查的彙總數字缺少可連結顧客、同款商品與通路的終端交易資料。轉購與產品組合、促銷或供貨變化仍可能並存。",
+              "quote_verified": false
+            }
+          ],
+          "consensus_advance": false,
+          "consensus_stop": true,
+          "any_false_exclusion": false
+        }
+      }
+    }
+  }
+}

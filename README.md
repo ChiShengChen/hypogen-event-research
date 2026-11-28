@@ -88,6 +88,8 @@ RESEARCH_MODE=codex RESEARCH_CODEX_MODEL=gpt-6.2-astra \
 
 開分支時可用「＋ 新增資料泡泡」附上新聞連結、PDF、TXT、CSV、JSON、Markdown 或自己的觀點，每份檔案最多 2 MB。Codex 模式會讀取新聞連結並核對發布日期。上傳資料可自填可得日期，系統保存檔名和擷取文字。自己的觀點及未填日期的上傳資料可用來推演條件。分支與其後代沿用這些泡泡，來源晚於報告截止日時會標成未納入。
 
+模型模式下，選節點後點「建議下一問」。系統先檢查能用現有證據釐清的必要前提，再列出待解問題、引文、公開查核點，以及不同解釋預期看到的結果和如何更新判斷。可立即查證的問題可以帶入追問欄編輯。需要下一期披露時會列出等待的查核點。對話工具也可用 `tree_suggest` 取得建議。[配對先導](docs/hypothesis-followup/README.md)
+
 ![ASML 假說樹實測畫面，顯示前一則假說、延伸追問、新假說及三種資料泡泡](docs/assets/hypothesis-tree-asml.png)
 
 互動式文件在 `http://127.0.0.1:8000/docs`。預設資料庫是 `output/research.sqlite3`，可用 `RESEARCH_DB` 指向既有 SQLite 檔案。以下命令在另一個終端執行。

@@ -8,6 +8,7 @@ const canvases = new WeakMap();
 const draftsByRevision = new Map();
 const modes = { followup: "延伸追問", fanout: "展開多立場", custom: "自訂立場" };
 const directions = { up: "增加", down: "減少", flat: "持平", unknown: "待查" };
+const suggestionActions = { ask: "可立即查證", wait: "等待公開資料", stop: "保留未決" };
 
 export function disposeHypothesisTree(body) {
   canvases.get(body)?.destroy();
@@ -224,7 +225,66 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
       const newest = draft.inputs[draft.inputs.length - 1]?.id;
       graph.update(visibleNodes(), expanded, selected, newest || null);
     });
-    form.append(modeLabel, mode, custom, questionLabel, question, bubbles, submit, feedback);
+    const suggest = node("button", "建議下一問", "button quiet");
+    suggest.type = "button";
+    suggest.title = "依所選分支已儲存的證據建議追問";
+    const suggested = node("div", null, "hypothesis-suggestion");
+    const suggestionStatus = node("p", "", "form-note");
+    suggestionStatus.setAttribute("role", "status");
+    function showSuggestion() {
+      suggest.disabled = Boolean(draft.suggesting) || pendingByRevision.has(key);
+      suggestionStatus.textContent = draft.suggesting ? "正在比較下一步的公開查核點…" : draft.suggestionError || "";
+      suggestionStatus.classList.toggle("error-text", Boolean(draft.suggestionError));
+      suggested.replaceChildren();
+      const result = draft.suggestion;
+      if (!result) return;
+      suggested.append(node("h3", suggestionActions[result.action]), node("p", result.rationale));
+      if (result.question) suggested.append(node("p", result.question, "hypothesis-question"));
+      const details = [["待解問題", result.parent_question]];
+      if (result.check) details.push(["公開查核", `${result.check.source} · ${result.check.period} · ${result.check.metric}`]);
+      suggested.append(fields(details));
+      if (result.expectations.length) {
+        const explanations = node("ul");
+        for (const item of result.expectations) {
+          const li = node("li");
+          li.append(node("strong", item.explanation), node("p", `預期觀察：${item.expected}`),
+            node("p", `如何更新：${item.update}`));
+          explanations.append(li);
+        }
+        suggested.append(explanations);
+      }
+      if (result.evidence_ids.length) suggested.append(branchCitations(result.evidence_ids, byId));
+      if (result.action === "ask") {
+        const use = node("button", "帶入追問", "button quiet");
+        use.type = "button";
+        use.addEventListener("click", () => {
+          draft.mode = mode.value = "followup";
+          draft.question = question.value = result.question;
+          showMode();
+          question.focus();
+        });
+        suggested.append(use);
+      }
+    }
+    suggest.addEventListener("click", async () => {
+      if (draft.suggesting || pendingByRevision.has(key)) return;
+      draft.suggestionError = "";
+      draft.suggestion = null;
+      draft.suggesting = true;
+      showSuggestion();
+      try {
+        const result = await request(`${url}/suggestion`, { parent_id: item.id });
+        draft.suggestion = result.suggestion;
+      } catch (error) {
+        draft.suggestionError = error.message;
+      } finally {
+        draft.suggesting = false;
+      }
+      if (form.isConnected) showSuggestion();
+      else if (panel.isConnected && selected === item.id) redraw();
+    });
+    showSuggestion();
+    form.append(suggest, suggestionStatus, suggested, modeLabel, mode, custom, questionLabel, question, bubbles, submit, feedback);
     detail.append(form);
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -254,6 +314,7 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
       } finally {
         pendingByRevision.delete(key);
         controls.forEach(control => { control.disabled = false; });
+        if (form.isConnected) showSuggestion();
       }
       if (result) {
         drafts.delete(item.id);

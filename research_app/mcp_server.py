@@ -95,6 +95,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
                 "attachments_max_bytes": 2_097_152,
                 "search_modes": ["off", "historical_replay", "live"] if engine["mode"] == "codex" else ["off"],
                 "branch_modes": ["followup", "fanout", "custom"] if engine["mode"] != "fixture" else [],
+                "question_suggestions": engine["mode"] != "fixture",
                 "guidance_modes": {"report": ["quotes"] + (["filing"] if engine["mode"] != "fixture" else []),
                                    "archived": ["extract", "astra"] + (["veto"] if (ROOT / "output/guidance-veto-comparison/dev-replay.json").is_file() else [])},
                 "benchmark_archives": list(benchmarks.ARCHIVES), "benchmark_fresh": ["v9_equal_recovery"]}
@@ -141,6 +142,12 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         """List saved hypotheses and branch nodes for this exact report revision."""
         result = await request("GET", revision_path(report_id, revision) + "/hypothesis-tree")
         return {"report_id": report_id, "revision": revision, **result}
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def tree_suggest(report_id: ReportID, revision: Revision, parent_id: str) -> dict[str, Any]:
+        """Suggest a next research question and what observations would change each competing explanation."""
+        path = revision_path(report_id, revision) + "/hypothesis-tree/suggestion"
+        return await request("POST", path, body={"parent_id": parent_id})
 
     @mcp.tool()
     async def tree_branch(report_id: ReportID, revision: Revision, parent_id: str,

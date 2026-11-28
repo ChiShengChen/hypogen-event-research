@@ -11,6 +11,7 @@ from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from .adapters import AdapterError, configured_adapter
 from .earnings import EarningsError
+from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -152,6 +153,11 @@ def create_app(store=None, adapter=None):
     def extend_hypothesis_tree(id: str, v: int, question: TreeQuestion,
                                db=Depends(storage), engine=Depends(generator)):
         return db.extend_hypothesis_tree(id, v, question, engine)
+
+    @app.post("/reports/{id}/revisions/{v}/hypothesis-tree/suggestion")
+    def suggest_hypothesis_question(id: str, v: int, body: SuggestionRequest,
+                                    db=Depends(storage), engine=Depends(generator)):
+        return db.suggest_hypothesis_question(id, v, body.parent_id, engine)
 
     @app.get("/reports/{id}/revisions/{v}/earnings")
     def earnings_status(id: str, v: int, db=Depends(storage)):

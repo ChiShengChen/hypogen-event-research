@@ -10,7 +10,8 @@ from pydantic import ValidationError
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
-from .hypothesis_tree import TREE_PROMPT, TreeDraft
+from .hypothesis_questions import QuestionDraft
+from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
 from .schema import Answer, DetailedAnswer, DriverDraft, Hypotheses
 
@@ -235,6 +236,9 @@ class ModelAdapter:
 
     def branch_hypotheses(self, context):
         return self._generate(TreeDraft, TREE_PROMPT, context)
+
+    def suggest_question(self, context):
+        return self._generate(QuestionDraft, SUGGESTION_PROMPT, context)
 
     def answer(self, context, question):
         assessment = context.get("assessment", {})

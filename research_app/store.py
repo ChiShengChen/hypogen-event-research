@@ -17,7 +17,8 @@ from .full_revision import (
     FILING_SELECTION_PROMPT, FilingExtraction, check_filing_revision, filing_citation, parse_filing,
     _source_url,
 )
-from .hypothesis_tree import branch_context, branch_path, result_nodes, seed_nodes
+from .hypothesis_questions import no_question, verify_question
+from .hypothesis_tree import branch_context, branch_path, result_nodes, seed_nodes, selected_context
 from .hypothesis_inputs import NewsInput, prepare_inputs, resolve_links
 from .research import (
     FORMULA_VERSION, REPORT_VERSION, apply_financial_scenario, build_report, company_key, document_evidence,
@@ -195,6 +196,40 @@ class Store:
 
     def hypothesis_tree(self, report_id, revision):
         return {"nodes": self._hypothesis_nodes(self.revision(report_id, revision))}
+
+    def suggest_hypothesis_question(self, report_id, revision, parent_id, adapter):
+        report = self.revision(report_id, revision)
+        nodes = self._hypothesis_nodes(report)
+        try:
+            path = branch_path(nodes, parent_id)
+        except KeyError as exc:
+            raise MissingReport("此版本找不到指定的假說節點") from exc
+        generate = getattr(adapter, "suggest_question", None)
+        if not callable(generate):
+            raise AdapterError("建議研究問題需要 Codex CLI 或模型 API 模式")
+
+        parent = path[-1]
+        related_ids = {node["id"] for node in path}
+        context = selected_context(report, path)
+        available_ids = {row["id"] for row in context["evidence"]}
+        family = {parent_id, parent["parent_id"]}
+        peers = [node for node in nodes if node.get("case") and node["id"] not in related_ids
+                 and (node["parent_id"] in family or node["id"].startswith("scenario:"))
+                 and set(node["case"]["evidence_ids"]) <= available_ids]
+        peers.sort(key=lambda node: node["parent_id"] not in family)
+        context.update(
+            prior_questions=[node["question"] for node in nodes if node.get("question") and
+                             (node["id"] in related_ids or node["parent_id"] == parent_id)],
+            related_hypotheses=[node["case"] for node in peers[:8]],
+            selected_node={field: parent[field] for field in ("title", "stance", "premise", "gaps") if field in parent},
+        )
+        if context["evidence"]:
+            suggestion = verify_question(generate(context), context)
+        else:
+            suggestion = no_question(report["event_text"], "此版本沒有可用的點時證據來定位下一個公開查核點。")
+        citations = [row for row in context["evidence"] if row["id"] in suggestion.evidence_ids]
+        return {"report_id": report_id, "revision": revision, "parent_id": parent_id, "as_of": report["as_of"],
+                "suggestion": suggestion.model_dump(mode="json"), "citations": citations}
 
     def extend_hypothesis_tree(self, report_id, revision, query, adapter):
         report = self.revision(report_id, revision)

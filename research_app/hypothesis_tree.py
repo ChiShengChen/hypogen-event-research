@@ -6,10 +6,23 @@ from uuid import uuid4
 from pydantic import Field, model_validator
 
 from .hypothesis_inputs import BranchInput
+from .hypothesis_questions import QUESTION_PROMPT
 from .scenario_research import STANCE_LABELS, ScenarioCase, Stance, case_supported
 from .schema import Nonempty, Schema
 
 ROOT = "root"
+
+PREREQUISITE_FIRST = (
+    " Before choosing a future checkpoint, look for necessary prerequisites that can be checked in the "
+    "current snapshot. If an inference requires a comparable historical baseline, a disclosed order, a "
+    "completed milestone, or another earlier fact whose scope or existence is uncertain, check that first "
+    "when the result would change whether the later comparison is possible. Contrasting a verified baseline "
+    "with a baseline that the available disclosure cannot establish is a valid next check. A later report "
+    "cannot ordinarily repair a missing historical forecast or confirm a past premise retrospectively. "
+    "Select wait only when there is a plausible public route to resolve the question and no presently "
+    "testable prerequisite would make waiting uninformative. Prefer the closest discriminating checkpoint."
+)
+SUGGESTION_PROMPT = QUESTION_PROMPT + PREREQUISITE_FIRST
 
 
 class TreeQuestion(Schema):
@@ -84,14 +97,13 @@ def branch_path(nodes, parent_id):
     return path[::-1]
 
 
-def branch_context(report, path, query, inputs=()):
+def selected_context(report, path, inputs=()):
     branch = []
     for item in path[-6:]:
         case = item.get("case", {})
         branch.append({key: item[key] for key in ("title", "stance", "question", "gaps") if key in item} |
                       {key: case[key] for key in ("conditions", "mechanism", "prediction", "falsifier")
                        if key in case})
-    parent = path[-1]
     selected_case = next((node["case"] for node in reversed(path) if "case" in node), None)
     inherited = [row for node in path for row in node.get("inputs", []) if row["status"] != "excluded"]
     inherited_kept = {row["id"]: row for row in inherited[-8:]}
@@ -108,6 +120,13 @@ def branch_context(report, path, query, inputs=()):
         "ancestor_context": branch,
         "selected_hypothesis": selected_case,
         "conditional_inputs": [row for row in branch_inputs if row["status"] == "context"],
+    }
+
+
+def branch_context(report, path, query, inputs=()):
+    parent = path[-1]
+    return {
+        **selected_context(report, path, inputs),
         "mode": query.mode,
         "question": query.question,
         "selected_stance": query.stance or parent.get("stance"),

@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 
 from research_app.adapters import ScenarioCodex
 from research_app.api import create_app
+from research_app.hypothesis_questions import QuestionDraft
 from research_app.hypothesis_tree import TreeDraft
 from research_app.store import Store, encode
 
@@ -129,3 +130,54 @@ def test_branch_inputs_keep_dated_evidence_and_opinions_separate(tmp_path):
         assert not any(row["id"] == group["inputs"][3]["id"] for row in adapter.contexts[-1]["evidence"])
     saved = Store(store.path).hypothesis_tree("test", 1)["nodes"]
     assert next(node for node in saved if node["id"] == group["id"])["inputs"] == group["inputs"]
+
+
+def test_next_question_reads_selected_branch_without_saving_or_using_other_inputs(tmp_path):
+    report = json.loads(Path("docs/guidance-table/scenario-draft.json").read_text())
+    store = Store(tmp_path / "suggest.sqlite")
+    with store.connection() as db:
+        db.execute("INSERT INTO runs VALUES ('test', 'run', 'key', '{}')")
+        db.execute("INSERT INTO revisions VALUES ('test', 1, NULL, ?)", (encode(report),))
+
+    class WithSuggestion(BranchRecorder):
+        proposed = "同批設備驗收是否轉至下季？"
+        reference = "asml-q3:guidance"
+
+        def suggest_question(self, context):
+            self.suggestion_context = context
+            return QuestionDraft(action="ask", question=self.proposed, parent_question="訂單是否持續？",
+                                 rationale="區分驗收時點與需求改變。", evidence_ids=[self.reference],
+                                 check={"source": "公司財報", "metric": "同批設備驗收", "period": "本季至下季"},
+                                 expectations=[
+                                     {"explanation": "驗收遞延", "expected": "同批設備改至下季", "update": "收入移到下季"},
+                                     {"explanation": "需求下修", "expected": "訂單取消或縮量", "update": "下修全年營收"},
+                                 ])
+
+    adapter = WithSuggestion(report)
+    url = "/reports/test/revisions/1/hypothesis-tree"
+    parent = "scenario:bull:0"
+    with TestClient(create_app(store, adapter)) as client:
+        other = client.post(url, json={"parent_id": "root", "mode": "custom", "stance": "旁支",
+                                       "question": "旁支假設", "inputs": [{"kind": "opinion", "text": "旁支資料"}]})
+        assert other.status_code == 200
+        existing = client.get(url).json()["nodes"]
+        response = client.post(url + "/suggestion", json={"parent_id": parent})
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["suggestion"]["action"] == "ask"
+        assert [row["id"] for row in result["citations"]] == [adapter.reference]
+        context = adapter.suggestion_context
+        assert context["selected_hypothesis"] == report["stance_cases"][0]["cases"][0]
+        assert context["related_hypotheses"] and context["conditional_inputs"] == []
+        assert other.json()["nodes"][1]["case"] not in context["related_hypotheses"]
+        assert client.get(url).json()["nodes"] == existing
+
+        branch = client.post(url, json={"parent_id": parent, "mode": "followup", "question": adapter.proposed})
+        assert branch.status_code == 200
+        adapter.proposed = "同批設備驗收是否轉至下季?"
+        repeat = client.post(url + "/suggestion", json={"parent_id": parent}).json()
+        assert repeat["suggestion"]["action"] == "stop" and repeat["suggestion"]["question"] is None
+        adapter.reference = "asml-q4:actual"
+        ungrounded = client.post(url + "/suggestion", json={"parent_id": parent}).json()
+        assert ungrounded["suggestion"]["action"] == "stop" and ungrounded["citations"] == []
+        assert client.post(url + "/suggestion", json={"parent_id": "missing"}).status_code == 404
