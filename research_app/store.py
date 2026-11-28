@@ -17,6 +17,9 @@ from .full_revision import (
     FILING_SELECTION_PROMPT, FilingExtraction, check_filing_revision, filing_citation, parse_filing,
     _source_url,
 )
+from .hypothesis_questions import no_question, verify_question
+from .hypothesis_tree import branch_context, branch_path, result_nodes, seed_nodes, selected_context
+from .hypothesis_inputs import NewsInput, prepare_inputs, resolve_links
 from .research import (
     FORMULA_VERSION, REPORT_VERSION, apply_financial_scenario, build_report, company_key, document_evidence,
     render, render_followups,
@@ -64,6 +67,15 @@ class Store:
                     report_id TEXT NOT NULL, revision INTEGER NOT NULL, kind TEXT NOT NULL,
                     action_key TEXT NOT NULL, recorded_at TEXT NOT NULL, payload TEXT NOT NULL,
                     PRIMARY KEY (report_id, revision, kind, action_key),
+                    FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
+                );
+                CREATE TABLE IF NOT EXISTS hypothesis_nodes (
+                    sequence INTEGER PRIMARY KEY,
+                    report_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    node_id TEXT NOT NULL,
+                    payload TEXT NOT NULL,
+                    UNIQUE (report_id, revision, node_id),
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
             """)
@@ -139,6 +151,26 @@ class Store:
             raise MissingReport("找不到研究任務")
         return self.result(row)
 
+    def find_reports(self, query, limit):
+        with self.connection() as db:
+            db.create_function("company_key", 1, lambda value: company_key(value or ""), deterministic=True)
+            db.row_factory = sqlite3.Row
+            rows = db.execute("""
+                SELECT runs.report_id, revisions.revision,
+                       json_extract(revisions.report, '$.target') AS target,
+                       json_extract(revisions.report, '$.as_of') AS as_of,
+                       substr(json_extract(runs.event, '$.event_text'), 1, 240) AS event_text
+                FROM runs JOIN revisions ON revisions.report_id = runs.report_id
+                  AND revisions.revision = (SELECT MAX(latest.revision) FROM revisions AS latest
+                                            WHERE latest.report_id = runs.report_id)
+                WHERE :query = '' OR instr(company_key(target), :query) > 0
+                   OR instr(company_key(json_extract(runs.event, '$.event_text')), :query) > 0
+                ORDER BY CASE WHEN :query != '' AND company_key(target) = :query THEN 0 ELSE 1 END,
+                         runs.rowid DESC
+                LIMIT :limit
+            """, {"query": company_key(query), "limit": limit}).fetchall()
+        return [dict(row) for row in rows]
+
     def revision(self, report_id, revision):
         with self.connection() as db:
             row = db.execute("""
@@ -153,6 +185,80 @@ class Store:
         with self.connection() as db:
             payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
         return Event.model_validate_json(payload)
+
+    def _hypothesis_nodes(self, report):
+        with self.connection() as db:
+            saved = db.execute(
+                "SELECT payload FROM hypothesis_nodes WHERE report_id = ? AND revision = ? ORDER BY sequence",
+                (report["report_id"], report["revision"]),
+            ).fetchall()
+        return seed_nodes(report) + [json.loads(row[0]) for row in saved]
+
+    def hypothesis_tree(self, report_id, revision):
+        return {"nodes": self._hypothesis_nodes(self.revision(report_id, revision))}
+
+    def suggest_hypothesis_question(self, report_id, revision, parent_id, adapter):
+        report = self.revision(report_id, revision)
+        nodes = self._hypothesis_nodes(report)
+        try:
+            path = branch_path(nodes, parent_id)
+        except KeyError as exc:
+            raise MissingReport("此版本找不到指定的假說節點") from exc
+        generate = getattr(adapter, "suggest_question", None)
+        if not callable(generate):
+            raise AdapterError("建議研究問題需要 Codex CLI 或模型 API 模式")
+
+        parent = path[-1]
+        related_ids = {node["id"] for node in path}
+        context = selected_context(report, path)
+        available_ids = {row["id"] for row in context["evidence"]}
+        family = {parent_id, parent["parent_id"]}
+        peers = [node for node in nodes if node.get("case") and node["id"] not in related_ids
+                 and (node["parent_id"] in family or node["id"].startswith("scenario:"))
+                 and set(node["case"]["evidence_ids"]) <= available_ids]
+        peers.sort(key=lambda node: node["parent_id"] not in family)
+        context.update(
+            prior_questions=[node["question"] for node in nodes if node.get("question") and
+                             (node["id"] in related_ids or node["parent_id"] == parent_id)],
+            related_hypotheses=[node["case"] for node in peers[:8]],
+            selected_node={field: parent[field] for field in ("title", "stance", "premise", "gaps") if field in parent},
+        )
+        if context["evidence"]:
+            suggestion = verify_question(generate(context), context)
+        else:
+            suggestion = no_question(report["event_text"], "此版本沒有可用的點時證據來定位下一個公開查核點。")
+        citations = [row for row in context["evidence"] if row["id"] in suggestion.evidence_ids]
+        return {"report_id": report_id, "revision": revision, "parent_id": parent_id, "as_of": report["as_of"],
+                "suggestion": suggestion.model_dump(mode="json"), "citations": citations}
+
+    def extend_hypothesis_tree(self, report_id, revision, query, adapter):
+        report = self.revision(report_id, revision)
+        try:
+            path = branch_path(self._hypothesis_nodes(report), query.parent_id)
+        except KeyError as exc:
+            raise MissingReport("此版本找不到指定的假說節點") from exc
+        generate = getattr(adapter, "branch_hypotheses", None)
+        if not callable(generate):
+            raise AdapterError("產生假說分支需要 Codex CLI 或模型 API 模式")
+        findings = {}
+        urls = list(dict.fromkeys(item.url for item in query.inputs if isinstance(item, NewsInput)))
+        search = getattr(adapter, "search", None)
+        if urls and callable(search):
+            try:
+                findings = resolve_links(search, urls, query.question, report["as_of"])
+            except AdapterError:
+                # The user may continue with the parent and other available inputs.
+                findings = {}
+        inputs = prepare_inputs(query, report["as_of"], findings)
+        context = branch_context(report, path, query, inputs)
+        draft = generate(context)
+        nodes = result_nodes(report, path, query, draft, context, company_key, inputs)
+        with self.connection() as db:
+            db.executemany(
+                "INSERT INTO hypothesis_nodes (report_id, revision, node_id, payload) VALUES (?, ?, ?, ?)",
+                [(report_id, revision, item["id"], encode(item)) for item in nodes],
+            )
+        return {"nodes": nodes, "selected_id": nodes[0]["id"]}
 
     def save_child(self, report_id, parent_revision, report):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
@@ -390,7 +496,8 @@ class Store:
         with self.connection() as db:
             rows = db.execute(
                 "SELECT kind, action_key, recorded_at, payload FROM earnings_log "
-                "WHERE report_id=? AND revision=? ORDER BY recorded_at, rowid",
+                "WHERE report_id=? AND revision=? AND kind IN ('forecast', 'resolution', 'review') "
+                "ORDER BY recorded_at, rowid",
                 (report_id, revision),
             ).fetchall()
         logs = {"forecast": {}, "resolution": {}, "review": {}}

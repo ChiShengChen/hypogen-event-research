@@ -36,6 +36,41 @@ python -m research_app.demo
 
 示範將原稿、情境子版、逐行差異及 SQLite 資料庫寫入 `output/demo/`。預設使用可重現的 `fixture` 模式。停工案以 600 批建稿，追問改成 300 批，單季 EPS 增量從 +0.048 元改為 −0.024 元，損益兩平量為 400 批。可用 `--output` 指定目錄。
 
+## 在 Codex 對話使用 Hypogen
+
+Hypogen 提供本機 MCP 工具。從 Codex CLI 或 IDE 對話即可建稿、追問、附資料與跑評測。MCP 直接呼叫既有 API 的應用物件，使用和工作台相同的 SQLite 檔案。開啟 MCP 時無需另啟瀏覽器或 Uvicorn。
+
+在專案根目錄啟用已安裝 `requirements.txt` 的 Python 環境，再註冊 MCP 與 Skills。`RESEARCH_DB` 設成工作台實際使用的絕對路徑，即可從對話查到原有的報告。
+
+```bash
+codex mcp add hypogen \
+  --env "PYTHONPATH=$PWD" \
+  --env "RESEARCH_DB=$PWD/output/research.sqlite3" \
+  --env RESEARCH_MODE=codex \
+  --env RESEARCH_CODEX_MODEL=gpt-6.2-astra \
+  -- "$(command -v python)" -m research_app.mcp_server
+
+skill_dir="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skill_dir"
+for skill in "$PWD"/skills/hypogen-*; do
+  ln -sT "$skill" "$skill_dir/$(basename "$skill")"
+done
+```
+
+在 Codex 的 `config.toml` 中，把 `tool_timeout_sec = 600` 放在現有的 `[mcp_servers.hypogen]` 區段，讓完整公告與研究生成有足夠時間。開新對話後可直接說下表的範例，或用 `$hypogen-*` 指定 Skill。`codex mcp list` 可確認工具註冊。
+
+| Skill | 對話範例 |
+|---|---|
+| [`$hypogen-research`](skills/hypogen-research/SKILL.md) | 「找上次的 ASML 報告，整理多空劇本與題目沒點名的供應鏈機會。」 |
+| [`$hypogen-branch`](skills/hypogen-branch/SKILL.md) | 「從剛才的空方假說往下追。把『客戶延後驗收』當成我的假設，參考我附的 PDF。」 |
+| [`$hypogen-guidance`](skills/hypogen-guidance/SKILL.md) | 「用這份原始公告核對營收相對封存現估的剩餘差額，列出財季和原文。」 |
+| [`$hypogen-earnings`](skills/hypogen-earnings/SKILL.md) | 「把這份 CSV 匯入為截至指定日期的共識，再查看基準情境。」 |
+| [`$hypogen-benchmark`](skills/hypogen-benchmark/SKILL.md) | 「用封存回傳重播 Freshworks，對照純 Astra 與新版驗證器。」 |
+
+附件工具從 `output/mcp-inbox/` 收件，可用 `HYPOGEN_INBOX` 指定其他目錄。將使用者指定的檔案放入後，對話用 `attachment_id` 引用。假說分支沿用原報告截止時點。重送同一份建稿或分支時使用原 `request_id`，已完成的請求會回傳原結果。
+
+新的指引核對可讀已定位的引文或完整單份 HTML。跨公告工具目前以封存案例與本機公告快照重播 `extract`、純 Astra 或已封存的 Veto 比較。V9 四案可用 `benchmark_start` 啟動，或提供原 `job_id` 續跑。輸出寫入 `output/mcp-jobs/`，封存重播不會發出新模型呼叫。
+
 ## 瀏覽器工作台與 API
 
 先用 `codex login status` 確認本機 Codex CLI 已透過 ChatGPT 登入，再啟動工作台。
@@ -48,6 +83,14 @@ RESEARCH_MODE=codex RESEARCH_CODEX_MODEL=gpt-6.2-astra \
 打開 `http://127.0.0.1:8000/`。左側案例與 10 題題庫使用 ASML 2024 Q3 財報、NVIDIA H20 申報及 Intel High-NA EUV 等真實歷史事件，附公司或 SEC 原始來源。採用公告日期的來源標示為歷史回放代理。選題後先確認建稿，再送出預填的追問。使用 Codex 模式時，模型透過本機 CLI 的現有登入執行。
 
 工作台可送件、查證據、追問、切換版本與下載 Markdown。只有提供可重算財務輸入的報告才能重算批量。未設定 Codex 模式時，可預覽真實案例的公開證據。原始報告和版本保存在 SQLite。
+
+在任一報告開啟「假說樹」，從畫布選取立場或假說節點。拖曳空白處平移，滾輪或雙指縮放，拖曳卡片移動節點。窄畫面或全覽比例太小時會先聚焦所選節點。「全覽」縮放到可見分支，「排版」恢復自動排列。卡片位置保存於此瀏覽器。可以展開多立場、輸入自訂立場及要檢驗的假設，或沿目前節點追問。每次生成保存問題、分支、條件及引文，重新載入後仍可繼續。分支深度不限，模型每次使用最近的路徑與自訂立場，並沿用所選版本的點時證據。
+
+開分支時可用「＋ 新增資料泡泡」附上新聞連結、PDF、TXT、CSV、JSON、Markdown 或自己的觀點，每份檔案最多 2 MB。Codex 模式會讀取新聞連結並核對發布日期。上傳資料可自填可得日期，系統保存檔名和擷取文字。自己的觀點及未填日期的上傳資料可用來推演條件。分支與其後代沿用這些泡泡，來源晚於報告截止日時會標成未納入。
+
+模型模式下，選節點後點「建議下一問」。系統先檢查能用現有證據釐清的必要前提，再列出待解問題、引文、公開查核點，以及不同解釋預期看到的結果和如何更新判斷。可立即查證的問題可以帶入追問欄編輯。需要下一期披露時會列出等待的查核點。對話工具也可用 `tree_suggest` 取得建議。[配對先導](docs/hypothesis-followup/README.md)
+
+![ASML 假說樹實測畫面，顯示前一則假說、延伸追問、新假說及三種資料泡泡](docs/assets/hypothesis-tree-asml.png)
 
 互動式文件在 `http://127.0.0.1:8000/docs`。預設資料庫是 `output/research.sqlite3`，可用 `RESEARCH_DB` 指向既有 SQLite 檔案。以下命令在另一個終端執行。
 
@@ -344,6 +387,12 @@ python -m benchmarks.v9_equal_recovery --out output/v9-equal-recovery-new --phas
 
 [事件 JSON](research_app/examples/asml-earnings.json) 可直接送到 `POST /events`。其中 `earnings_plan` 鎖定事件時點、各類基準、當次披露及季度假設。款項用原幣，毛利率用小數比例，季度 EPS 以稀釋股數重算。事件前基準及其證據必須在事件前可取得。預期差只比較同指標、期別、分部、會計口徑與幣別，取各類最近一版。
 
+#### 財報預估修正稿
+
+在 Codex 對話用 `$hypogen-earnings`，例如「使用 ASML 盈利報告的第二版，對照第一版，匯出 2024 Q4 的預估修正稿」。`revision_memo_create` 凍結一個財季的舊估、現估、點時共識與證據。附上新指引引文或完整 HTML 時，核對合格才試算到最近邊界。試算沿用現估的費用、毛利率、稅項及股數，分部配置須另填假設。跨頁封存案例可附上倒推中點和原始欄位，保存公司原始指引與倒推結果的口徑差異。`revision_memo_export` 產生單頁 HTML 與含公式的 XLSX，收入、稅項和 EPS 可重算。
+
+修正稿會列一條主要財務傳導及替代解釋。排序優先考慮有現季基準模型歸因的連動，保留可核對的公開來源和失效條件。缺少合併口徑或可比指引時，報告列出缺口。Excel 檔可供分析師試算，簽核鎖定的是系統儲存的修正稿指紋。 [API、簽核與盲評流程](docs/revision-memo.md)
+
 可提供研究員填寫的空方、基準、多方假設，也可令 `generate_drivers` 為 `true` 並傳空的 `drivers`，讓 Astra 在已凍結的資料內草擬。程式把已符合收入認列條件的台數和單台收入分開計算。年度 P/E 先用同財年季度的稅後盈利差除以年度稀釋股數，再分解盈利與倍數影響。
 
 | 操作 | API |
@@ -552,6 +601,10 @@ python -m benchmarks.earnings_execution --phase holdout
 #### 跨頁表頭與合併營收列核對
 
 先導三組各 **3/4**，新版零誤調。保留集新版 **8/8**、現版 `98e9139` **6/8**、純 Astra **4/8**，24 次呼叫全數完成。新版正負例各 **4/4**、零誤調，達到本輪封存的改善與領先門檻。Salesforce 先導仍因同名百分比表誤拒有效營收。 [評測、失分與完整產物](docs/guidance-table/README.md)
+
+#### 跨公告差額的取值忠實度
+
+歷史 Harness 回傳有 **6 次精確誤差抵消**。新批七家發行人的完整公告審計中，Astra 和 Claude 各 **7/7** 同時通過差額與完整取值評分，兩個模型的精確抵消均為 **0/7**。 [研究報告與可重跑資料](research/operand-faithfulness/README.md) · [同公告對照待辦](research/operand-faithfulness/TODO.md)
 
 ## 專案結構
 

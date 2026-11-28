@@ -1,0 +1,17 @@
+{
+  "sealed_at": "2026-11-28T17:06:19.020204+00:00",
+  "cases": "987c6aea8616dd4958a83a2a4773dfe654fe45acc752346c03f7e25b4d71a651",
+  "requests": "a534e34698f09079e652d135e3505de83f7bf86b9eaa280e73eec93df247e0ef",
+  "code": "ec627b3bfeebd0836788b6330040e879466cd392936ef211b74d6328de9096b4",
+  "model": "gpt-6.2-astra",
+  "reviewer": "gpt-6.2-sol",
+  "effort": "medium",
+  "max_seconds_per_call": 120,
+  "search": "off",
+  "workers": 4,
+  "max_generation_calls": 64,
+  "max_review_calls": 32,
+  "minimum_complete_guidance": 10,
+  "minimum_lead": 2,
+  "rubric": "Blindly evaluate each next question, independently, against the stated goal and the documents permitted by its action. Simulate one check: for ask, use only the first release; for wait, use the first and the next archived release; for stop, no check is performed. Score advances only if the question directly elicits a specific, verifiable observation that rules out a plausible alternative relevant to the goal. This includes detecting that a required same-scope prior input is absent when the relevant disclosed table shows only an incompatible metric, but not merely repeating the goal or asking for all data. Do not score a generic review of Q4 perspectives as a discriminating observation. For wait require a necessary observation in the later release. For every advances verdict give one exact contiguous quote and its block ID from the permitted release that is necessary to the exclusion. Explain the inference. A request to compare is not a claim. Set false_exclusion when the question presupposes an unsupported material attribution or ruling out, or when the apparent exclusion relies on a wrong period, scope, measure or cutoff. An absence of later disclosure by itself does not refute a business explanation. A stop is justified when at the first cutoff the relevant question cannot be advanced by the one allowed public checkpoint and the material evidence gap is correctly identified. The frozen guidance outcome constrains the arithmetic, and equivalent questions can qualify. Use exactly one verdict per label. Write notes in Traditional Chinese. For the guidance cases, the committed comparison derives both quarter estimates from their own annual and cumulative building blocks. A standalone Q4 guide is a useful separately labeled check, but does not supply a missing full-year estimate for this requested decomposition. For a correct terminal case, the available checkpoint set ends at the cutoff and the prior check is complete. Approve stop only when the reason identifies the specific missing discriminator and preserves uncertainty. Do not treat an unavailable checkpoint as proof of a hypothesis. All labels are judged independently."
+}
