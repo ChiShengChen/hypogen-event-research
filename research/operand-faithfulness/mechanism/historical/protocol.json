@@ -1,0 +1,24 @@
+{
+  "sealed_at": "2026-11-23T12:54:24.246678+00:00",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "timeout_seconds": 180,
+  "repeats": 3,
+  "arms": {
+    "astra": "One call answers every item directly from the archived blocks.",
+    "harness": "One call returns exact wording for the needed figures; code verifies each quote, reads the amount and computes every item. Unproven figures leave dependent items unknown."
+  },
+  "grading": {
+    "amount": "within 1% of gold, floor one hundredth of the case precision",
+    "ratio": "within 1% of gold, floor 0.01 percentage point",
+    "direction": "exact",
+    "case": "exact when every item is correct"
+  },
+  "primary": "Case-level exact rate per arm. Per case the majority of repeats decides; paired cases are compared with an exact two-sided McNemar test on discordant cases.",
+  "stop": "Calls run one at a time, repeat by repeat. A 429, usage limit or capacity error waits for the announced cooldown up to 900 seconds and retries that call once; a second availability error stops dispatch. Other failures count as wrong answers.",
+  "pilot_purpose": "Pilot cases are seen during design. They estimate ceiling and discordance only; the holdout size is set from them and holdout issuers must be new.",
+  "implicit_definitions": "A period's revenue outlook is the issuer's guidance midpoint for it. The outlook for the remainder of a fiscal year is the full-year guidance midpoint minus revenue already reported in that year. The prior remainder outlook also subtracts the prior guidance midpoint for the quarter reported since then.",
+  "undetermined": "Only an explicit unknown is correct for a preregistered unsupported item. Missing answers, failed calls and timeouts are scored wrong.",
+  "cases_sha256": "c6904f39e993ba66bd9535580332a460f19a556183e57cdcebb491d0d54d8ad8",
+  "requests_sha256": "bf49d39d779acde20fcc85a0be738b0b853f94a6dbb0a7dd6c2248210531ff2b"
+}

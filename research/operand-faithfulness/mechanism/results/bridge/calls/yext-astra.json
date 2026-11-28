@@ -1,0 +1,62 @@
+{
+  "case": "yext",
+  "arm": "astra",
+  "status": "completed",
+  "started_at": "2026-11-23T19:25:28.154428+00:00",
+  "request_sha256": "2a495567bd511a0188775711f4d9b153eb79ba45d532223ebfc003f57bb0e976",
+  "call": "astra",
+  "queued_at": "2026-11-23T19:25:28.119422+00:00",
+  "queued_epoch": 1795461928.1194391,
+  "queue_seconds": 0.022,
+  "preparation_seconds": 0.015,
+  "prompt_bytes": 121259,
+  "returncode": 0,
+  "cli_elapsed_seconds": 11.632,
+  "output": {
+    "answers": [
+      {
+        "item": "implied_remainder_prior",
+        "value": "113373000"
+      },
+      {
+        "item": "implied_remainder_new",
+        "value": "112684000"
+      },
+      {
+        "item": "implied_remainder_change",
+        "value": "-689000"
+      },
+      {
+        "item": "implied_remainder",
+        "value": "lowered"
+      }
+    ],
+    "evidence_ids": [
+      "yext-prior:p0007",
+      "yext-prior:p0013",
+      "yext-latest:p0007",
+      "yext-latest:p0013"
+    ],
+    "reason": "以千美元計，前次全年指引中點 420500 扣除上半年實際營收 193877 及第三季指引中點 113250，得出隱含第四季營收 113373。最新全年指引中點 420550 扣除前三季實際營收 307866，得出 112684，較前次下調 689 千美元。"
+  },
+  "answers": {
+    "implied_remainder_prior": "113373000",
+    "implied_remainder_new": "112684000",
+    "implied_remainder_change": "-689000",
+    "implied_remainder": "lowered"
+  },
+  "elapsed_seconds": 11.636,
+  "usage": {
+    "input_tokens": 42175,
+    "cached_input_tokens": 0,
+    "output_tokens": 262,
+    "reasoning_output_tokens": 30
+  },
+  "event_seconds": {
+    "thread.started": 0.524,
+    "turn.started": 1.188,
+    "item.completed": 11.298,
+    "turn.completed": 11.307
+  },
+  "finished_at": "2026-11-23T19:25:39.795498+00:00"
+}

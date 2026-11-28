@@ -1,0 +1,62 @@
+{
+  "case": "infa",
+  "arm": "astra",
+  "status": "completed",
+  "started_at": "2026-11-23T19:23:36.591320+00:00",
+  "request_sha256": "268a3cb82de8a93c28296222901befcdd5c756f67f84abec85e97521e4541d98",
+  "call": "astra",
+  "queued_at": "2026-11-23T19:23:36.422508+00:00",
+  "queued_epoch": 1795461816.422535,
+  "queue_seconds": 0.109,
+  "preparation_seconds": 0.06,
+  "prompt_bytes": 102580,
+  "returncode": 0,
+  "cli_elapsed_seconds": 9.524,
+  "output": {
+    "answers": [
+      {
+        "item": "implied_remainder_prior",
+        "value": "460768000"
+      },
+      {
+        "item": "implied_remainder_new",
+        "value": "458287000"
+      },
+      {
+        "item": "implied_remainder_change",
+        "value": "-2481000"
+      },
+      {
+        "item": "implied_remainder",
+        "value": "lowered"
+      }
+    ],
+    "evidence_ids": [
+      "infa-prior:p0002",
+      "infa-prior:p0003",
+      "infa-latest:p0002",
+      "infa-latest:p0003"
+    ],
+    "reason": "兩次全年營收指引中點均為 1670000000 美元。七月扣除上半年實績 789232000 美元及第三季指引中點 420000000 美元，得第四季隱含營收 460768000 美元。十月扣除前三季實績 1211713000 美元，得 458287000 美元，較七月減少 2481000 美元。"
+  },
+  "answers": {
+    "implied_remainder_prior": "460768000",
+    "implied_remainder_new": "458287000",
+    "implied_remainder_change": "-2481000",
+    "implied_remainder": "lowered"
+  },
+  "elapsed_seconds": 9.527,
+  "usage": {
+    "input_tokens": 40390,
+    "cached_input_tokens": 0,
+    "output_tokens": 239,
+    "reasoning_output_tokens": 0
+  },
+  "event_seconds": {
+    "thread.started": 0.18,
+    "turn.started": 1.242,
+    "item.completed": 9.176,
+    "turn.completed": 9.182
+  },
+  "finished_at": "2026-11-23T19:23:46.120450+00:00"
+}

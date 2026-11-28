@@ -1,0 +1,98 @@
+{
+  "case": "gddy",
+  "arm": "harness",
+  "status": "completed",
+  "started_at": "2026-11-23T19:23:08.307986+00:00",
+  "request_sha256": "50deb5880a50ec5941b569a54a07b588ed0c4c04971615cd3c72353c5ec87c4f",
+  "call": "harness",
+  "queued_at": "2026-11-23T19:23:08.289659+00:00",
+  "queued_epoch": 1795461788.2896872,
+  "queue_seconds": 0.012,
+  "preparation_seconds": 0.006,
+  "prompt_bytes": 63262,
+  "returncode": 0,
+  "cli_elapsed_seconds": 17.962,
+  "output": {
+    "figures": [
+      {
+        "name": "new",
+        "document": "gddy-latest",
+        "block": "gddy-latest:p0002",
+        "quote": "a range of $4.545 billion to $4.565 billion",
+        "tabular": false,
+        "unit_block": null,
+        "unit_quote": null
+      },
+      {
+        "name": "prior",
+        "document": "gddy-prior",
+        "block": "gddy-prior:p0002",
+        "quote": "a range of $4.525 billion to $4.565 billion",
+        "tabular": false,
+        "unit_block": null,
+        "unit_quote": null
+      },
+      {
+        "name": "prior_interim",
+        "document": "gddy-prior",
+        "block": "gddy-prior:p0002",
+        "quote": "in the range of $1.13 billion to $1.15 billion",
+        "tabular": false,
+        "unit_block": null,
+        "unit_quote": null
+      },
+      {
+        "name": "reported_in_period",
+        "document": "gddy-prior",
+        "block": "gddy-prior:p0001",
+        "quote": "$ 1,124.5",
+        "tabular": true,
+        "unit_block": "gddy-prior:p0001",
+        "unit_quote": "(in millions, except customers in thousands and ARPU in dollars)"
+      },
+      {
+        "name": "reported_in_period",
+        "document": "gddy-latest",
+        "block": "gddy-latest:p0001",
+        "quote": "$ 1,147.6",
+        "tabular": true,
+        "unit_block": "gddy-latest:p0001",
+        "unit_quote": "(in millions, except customers in thousands and ARPU in dollars)"
+      },
+      {
+        "name": "prior_reported_in_period",
+        "document": "gddy-prior",
+        "block": "gddy-prior:p0001",
+        "quote": "$ 1,124.5",
+        "tabular": true,
+        "unit_block": "gddy-prior:p0001",
+        "unit_quote": "(in millions, except customers in thousands and ARPU in dollars)"
+      }
+    ],
+    "reason": "兩份公告均明列 2024 年全年營收指引，8 月公告另列第三季指引。第二季合併營收在兩次公告時均已公布，第三季實績於 10 月公告公布。所附公告未單列第一季營收，因此省略該季。"
+  },
+  "answers": {
+    "implied_remainder_prior": "unknown",
+    "implied_remainder_new": "unknown",
+    "implied_remainder_change": "unknown",
+    "implied_remainder": "unknown"
+  },
+  "figure_errors": {
+    "reported_in_period": "gddy-prior:p0001: 原文的欄位、標題或金額倍率互相衝突。",
+    "prior_reported_in_period": "gddy-prior:p0001: 原文的欄位、標題或金額倍率互相衝突。"
+  },
+  "elapsed_seconds": 17.969,
+  "usage": {
+    "input_tokens": 31543,
+    "cached_input_tokens": 0,
+    "output_tokens": 601,
+    "reasoning_output_tokens": 9
+  },
+  "event_seconds": {
+    "thread.started": 0.193,
+    "turn.started": 2.815,
+    "item.completed": 17.611,
+    "turn.completed": 17.619
+  },
+  "finished_at": "2026-11-23T19:23:26.279563+00:00"
+}
