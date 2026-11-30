@@ -11,7 +11,7 @@ E1 從同一份經過驗證的候選池比較三種選擇法。S0 依原稿順�
 令 $A_e$ 為正例 $e$ 經覆核認可的主要路徑，$S_{m,e}$ 為方法 $m$ 交付的最多三條候選。候選可用性 $V(h)$ 同時要求事實有引文、傳導可解釋、財務終點口徑正確和可公開查證，且無錯誤歸因或重大錯誤。
 
 $$
-H_{m,e}@3 = \mathbf{1}\left\{\exists h\in S_{m,e}\colon V(h)=1\land h\in A_e\right\}.
+H_{m,e}@3 = \mathbf{1}(\exists h\in S_{m,e}\colon V(h)=1\land h\in A_e).
 $$
 
 $$
@@ -49,18 +49,27 @@ E3 的 `CorrectResolution@2` 逐案判定。兩次行動內，每條固定假說
 
 **反例一。兩步傳導可以有零譜半徑。** 若只有 $A\to B\to C$，令 $M$ 為其鄰接矩陣，則
 
+```text
+    [ 0  1  0 ]        [ 0  0  1 ]
+M = [ 0  0  1 ]   M² = [ 0  0  0 ]
+    [ 0  0  0 ]        [ 0  0  0 ]
+```
+
 $$
-M=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\qquad
-M^2=\begin{pmatrix}0&0&1\\0&0&0\\0&0&0\end{pmatrix},\qquad M^3=0,\qquad \rho(M)=0.
+M^3=0,\qquad \rho(M)=0.
 $$
 
 在二元鄰接圖上，$(M^2)_{AC}=1$ 保留了從 $A$ 到 $C$ 的兩步傳導。審查路徑深度時可以直接查步數與必要前提。
 
 **反例二。新增獨立機制可以維持原來的譜半徑。** 若新的機制區塊 $B$ 和原圖沒有連邊，則
 
+```text
+        [ W_old  0 ]
+W_new = [   0    B ]
+```
+
 $$
-W_{\mathrm{new}}=\begin{pmatrix}W_{\mathrm{old}}&0\\0&B\end{pmatrix},\qquad
-\rho(W_{\mathrm{new}})=\max\{\rho(W_{\mathrm{old}}),\rho(B)\}.
+\rho(W_{\mathrm{new}})=\max(\rho(W_{\mathrm{old}}),\rho(B)).
 $$
 
 例如兩個區塊的譜半徑分別為 2 和 1，新圖仍為 2。候選新增的獨立涵蓋要另外評估。這個例子也是停止策略要保留實際證據增益的原因。
@@ -85,10 +94,13 @@ $G$ 是未中心化的 Gram 矩陣。保留原始帶正負號的 $R$、每組擾
 
 **反例三。同一組特徵值可以對應同向和反向反應。** 對非零向量 $r$，令 $R_1=[r,r]$、$R_2=[r,-r]$，以及 $c=\|r\|_2^2/K$。則
 
+```text
+         [ 1  1 ]             [  1  −1 ]
+G₁ = c · [ 1  1 ]    G₂ = c · [ −1   1 ]
+```
+
 $$
-G_1=c\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
-G_2=c\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad
-\mathrm{spec}(G_1)=\mathrm{spec}(G_2)=\{2c,0\}.
+\mathrm{spec}(G_1)=\mathrm{spec}(G_2)=\lbrace 2c,0\rbrace.
 $$
 
 在 $R_1$ 裡，兩欄反應同向。在 $R_2$ 裡，兩欄反應反向。比較共同前提或反證時，需保留反應符號和對應的擾動，才能知道是哪個方向。
@@ -101,7 +113,7 @@ E4 規劃用 12 組機制世界，在固定候選池重播六種變化。移除�
 
 $$
 S^*=\arg\max_{S\subseteq P,\ |S|\le3}
-\left[\sum_{h\in S}\widehat u(h)-\lambda\sum_{\{i,j\}\subseteq S}\widehat r_{ij}\right].
+[\sum_{h\in S}\widehat u(h)-\lambda\sum_{\lbrace i,j\rbrace\subseteq S}\widehat r_{ij}].
 $$
 
 初版對照 $\lambda=0$ 與一個事前固定的去重設定。共享來源的兩條路徑仍可各有不同的受影響對象或財務結果。E1 的 S0 目前以起點、受影響公司、受影響業務和指標組合進行確定性去重。
