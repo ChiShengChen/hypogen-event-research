@@ -11,8 +11,11 @@ E1 從同一份經過驗證的候選池比較三種選擇法。S0 依原稿順�
 令 $A_e$ 為正例 $e$ 經覆核認可的主要路徑，$S_{m,e}$ 為方法 $m$ 交付的最多三條候選。候選可用性 $V(h)$ 同時要求事實有引文、傳導可解釋、財務終點口徑正確和可公開查證，且無錯誤歸因或重大錯誤。
 
 $$
-H_{m,e}@3 = \mathbf{1}\{\exists h\in S_{m,e}\colon V(h)=1\land h\in A_e\},\qquad
-\operatorname{SupportedPrincipalHit@3}(m)=\frac{\sum_{e\in E_+}H_{m,e}@3}{|E_+|}.
+H_{m,e}@3 = \mathbf{1}\left\{\exists h\in S_{m,e}\colon V(h)=1\land h\in A_e\right\}.
+$$
+
+$$
+\mathrm{SupportedPrincipalHit@3}(m)=\frac{\sum_{e\in E_+}H_{m,e}@3}{|E_+|}.
 $$
 
 分母 $E_+$ 包含所有事先分派的正例。生成或選擇失敗計為未命中。仍缺覆核的已交付案例列為待判。只比較兩組都完成的案例時，另標成配對分母。
@@ -65,7 +68,7 @@ $$
 節點重要性以**對指定目標的介入損失**表示。設 $s$ 為基準狀態，$I_i$ 為預先定義的介入，$V_y$ 為目標 $y$ 的效用，數值愈大代表結果愈好。
 
 $$
-\operatorname{Criticality}(i;y)=V_y(s)-V_y\bigl(I_i(s)\bigr).
+\mathrm{Criticality}(i;y)=V_y(s)-V_y\bigl(I_i(s)\bigr).
 $$
 
 例如在合成環境撤掉一項必要前提，再衡量對特定財務結論的影響。撤掉一份引文所量到的是判斷對資訊的依賴。真實世界的因果解讀需要相應的介入與識別依據。
@@ -85,7 +88,7 @@ $G$ 是未中心化的 Gram 矩陣。保留原始帶正負號的 $R$、每組擾
 $$
 G_1=c\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad
 G_2=c\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad
-\operatorname{spec}(G_1)=\operatorname{spec}(G_2)=\{2c,0\}.
+\mathrm{spec}(G_1)=\mathrm{spec}(G_2)=\{2c,0\}.
 $$
 
 在 $R_1$ 裡，兩欄反應同向。在 $R_2$ 裡，兩欄反應反向。比較共同前提或反證時，需保留反應符號和對應的擾動，才能知道是哪個方向。
@@ -106,7 +109,7 @@ $$
 查證行動 $a$ 的淨價值用 `VOC` 表示。$E_a$ 是可能取得的證據，$V(D)$ 衡量目前的研究效用，$c(a)$ 以同尺度計入查證成本。
 
 $$
-\operatorname{VOC}(a)=\mathbb{E}[V(D\cup E_a)]-V(D)-c(a).
+\mathrm{VOC}(a)=\mathbb{E}[V(D\cup E_a)]-V(D)-c(a).
 $$
 
 E3 現行重播以預算、可得行動與固定假說判定計分。若之後測試 VOC 或譜特徵作為停止條件，應在相同預算下比較正確結案率、誤排除和有效查證，並保留每一步當時可見的資料。
@@ -114,7 +117,7 @@ E3 現行重播以預算、可得行動與固定假說判定計分。若之後�
 全局目標是在約束內最大化正例命中。$\theta$ 表示候選生成與選擇方法，$\epsilon$、$B$、$q$ 分別是錯誤歸因容忍值、成本上限與完成率下限，應在新確認集開封前固定。
 
 $$
-\max_\theta\ \mathbb{E}[\operatorname{SupportedPrincipalHit@3}(\theta)]
+\max_\theta\ \mathbb{E}[\mathrm{SupportedPrincipalHit@3}(\theta)]
 \quad\text{subject to}\quad
 \mathrm{AttributionError}(\theta)\le\epsilon,\quad C(\theta)\le B,\quad \mathrm{Completion}(\theta)\ge q.
 $$
