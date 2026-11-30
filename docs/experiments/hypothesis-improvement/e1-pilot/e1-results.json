@@ -1,0 +1,1150 @@
+{
+  "run": "hypothesis-improvement-v1",
+  "seal_id": "bfee715cc01d428d91e6810712788bc3",
+  "model": "gpt-6.2-astra",
+  "cases": {
+    "E1-01": {
+      "issuer": "Sempra",
+      "positive": true,
+      "as_of": "2025-08-22T03:59:59+00:00",
+      "source": "https://semprainfrastructure.com/news-and-events/news-releases/sempra-and-conocophillips-extend-partnership-with-offtake-agreement-for-port-arthur-lng-phase-2/",
+      "raw": 1,
+      "admitted": 1,
+      "eligible_pool": false,
+      "trial_statuses": {
+        "completed": 2,
+        "error": 1
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        }
+      }
+    },
+    "E1-02": {
+      "issuer": "GE Vernova",
+      "positive": true,
+      "as_of": "2025-03-19T03:59:59+00:00",
+      "source": "https://www.gevernova.com/news/press-releases/ge-vernova-equip-two-rwe-wind-farms-texas-over-100-turbines-boosting-us-jobs-energy-security",
+      "raw": 2,
+      "admitted": 2,
+      "eligible_pool": false,
+      "trial_statuses": {
+        "completed": 2,
+        "error": 1
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        }
+      }
+    },
+    "E1-03": {
+      "issuer": "Cummins",
+      "positive": true,
+      "as_of": "2024-08-02T03:59:59+00:00",
+      "source": "https://investor.cummins.com/sec-filings/all-sec-filings/content/0000026172-24-000037/cmi-20240630.htm",
+      "raw": 3,
+      "admitted": 3,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-03-g1-h1",
+            "E1-03-g2-h1",
+            "E1-03-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "035945eda9495141456db5fd1a44f31b0e32b9b7a050f14fd1239e046322c2d4",
+            "a9a91201f37d4fea3e9a1833978b862e27958b88152d68173486721ceb10fd57",
+            "396fc964b7cdcea3b40b0dadab7af6b9e693e10f6fe133bacaab2e9df95f6e07"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-03-g1-h1"
+          ],
+          "elapsed_seconds": 11.745,
+          "usage": {
+            "input_tokens": 17404,
+            "cached_input_tokens": 0,
+            "output_tokens": 34,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "58d8b71909315388a5b56b75024c667b365cb5e367b1d8c2d915dd463611e6a1",
+          "receipt": "receipts/selection/E1-03-generic_rank.json",
+          "display_sha256": [
+            "035945eda9495141456db5fd1a44f31b0e32b9b7a050f14fd1239e046322c2d4"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-03-g3-h1"
+          ],
+          "elapsed_seconds": 8.235,
+          "usage": {
+            "input_tokens": 17416,
+            "cached_input_tokens": 0,
+            "output_tokens": 29,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "fbd68eebfeb43ce7c66f08af6095017254de54ea5acc9d327e6061848bc0d10d",
+          "receipt": "receipts/selection/E1-03-target_bridge.json",
+          "display_sha256": [
+            "396fc964b7cdcea3b40b0dadab7af6b9e693e10f6fe133bacaab2e9df95f6e07"
+          ]
+        }
+      }
+    },
+    "E1-04": {
+      "issuer": "Digital Realty",
+      "positive": true,
+      "as_of": "2023-12-08T03:59:59+00:00",
+      "source": "https://investor.digitalrealty.com/static-files/70200a31-ee2c-42e6-84b1-bfd1af0433c0",
+      "raw": 6,
+      "admitted": 6,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g2-h1",
+            "E1-04-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "403bf3c8822ceb8b7c7539a0f910e248af03b0b23291415927f431d0e0c21721",
+            "284039435b1733df9faa8dd2afe84170646f918eced14e5def3391004ea4451f",
+            "332b4d08599c153e0eaa840f78e126bb273e3f8684af9e6ea9937ec34f072839"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g1-h2"
+          ],
+          "elapsed_seconds": 10.146,
+          "usage": {
+            "input_tokens": 18550,
+            "cached_input_tokens": 0,
+            "output_tokens": 54,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "7702f225063eba7d71c3185c22de10a6a43f8c3d43f139a89b168d1eb9b9eba8",
+          "receipt": "receipts/selection/E1-04-generic_rank.json",
+          "display_sha256": [
+            "403bf3c8822ceb8b7c7539a0f910e248af03b0b23291415927f431d0e0c21721",
+            "dc065654191eb0bcc3c0a4cf5957e3be25fb6a8bf501b9bdbb4e884eb10c02bd"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-04-g2-h2",
+            "E1-04-g1-h1"
+          ],
+          "elapsed_seconds": 9.938,
+          "usage": {
+            "input_tokens": 18558,
+            "cached_input_tokens": 0,
+            "output_tokens": 105,
+            "reasoning_output_tokens": 54
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "d460a6eda997ac2a3333b69ee6827cd8a9efa035f41c6b94308dafd32244df83",
+          "receipt": "receipts/selection/E1-04-target_bridge.json",
+          "display_sha256": [
+            "a84acee0f275f7403930e48f7a97bede7de63260149e0d924a3ed6b0aaf16723",
+            "403bf3c8822ceb8b7c7539a0f910e248af03b0b23291415927f431d0e0c21721"
+          ]
+        }
+      }
+    },
+    "E1-05": {
+      "issuer": "Rio Tinto",
+      "positive": true,
+      "as_of": "2025-03-07T03:59:59+00:00",
+      "source": "https://www.riotinto.com/news/releases/2025/rio-tinto-completes-acquisition-of-arcadium-lithium",
+      "raw": 3,
+      "admitted": 3,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-05-g1-h1",
+            "E1-05-g2-h1",
+            "E1-05-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "68973f7f0394836150c4ef24eaf244cccbfcd1662c65829a0bc75adb8332b556",
+            "f4bc8ab07a4671f9f762496bd83b2e14e51212e226dfbdf49131fc38402bbbb7",
+            "81e0582cafcd65c26e45a1d78cff515f180c16c21126b5bdca134a8391e75caa"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-05-g3-h1"
+          ],
+          "elapsed_seconds": 15.661,
+          "usage": {
+            "input_tokens": 17338,
+            "cached_input_tokens": 0,
+            "output_tokens": 46,
+            "reasoning_output_tokens": 10
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "92b32541628f92cee83f0b1c28c76b18fa3e8a07c0eaa0d53877025d29bec7cd",
+          "receipt": "receipts/selection/E1-05-generic_rank.json",
+          "display_sha256": [
+            "81e0582cafcd65c26e45a1d78cff515f180c16c21126b5bdca134a8391e75caa"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-05-g3-h1"
+          ],
+          "elapsed_seconds": 8.029,
+          "usage": {
+            "input_tokens": 17344,
+            "cached_input_tokens": 0,
+            "output_tokens": 49,
+            "reasoning_output_tokens": 13
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "f6a0d8ad2351dd5b264a800df0e67364fb3a556943396fb9b3a3988625f86f89",
+          "receipt": "receipts/selection/E1-05-target_bridge.json",
+          "display_sha256": [
+            "81e0582cafcd65c26e45a1d78cff515f180c16c21126b5bdca134a8391e75caa"
+          ]
+        }
+      }
+    },
+    "E1-06": {
+      "issuer": "Merck",
+      "positive": true,
+      "as_of": "2023-10-20T03:59:59+00:00",
+      "source": "https://www.merck.com/news/daiichi-sankyo-and-merck-announce-global-development-and-commercialization-collaboration-for-three-daiichi-sankyo-dxd-adcs/",
+      "raw": 2,
+      "admitted": 1,
+      "eligible_pool": false,
+      "trial_statuses": {
+        "error": 2,
+        "completed": 1
+      },
+      "mechanical_rejections": [
+        {
+          "candidate_id": "E1-06-g3-h1",
+          "rejection_reasons": [
+            "same_origin_and_affected_business"
+          ]
+        }
+      ],
+      "methods": {
+        "round_robin": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        }
+      }
+    },
+    "E1-07": {
+      "issuer": "Constellation",
+      "positive": true,
+      "as_of": "2024-09-21T03:59:59+00:00",
+      "source": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+      "raw": 3,
+      "admitted": 3,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-07-g1-h1",
+            "E1-07-g2-h1",
+            "E1-07-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "0826bbaf7c49b8e6bbfc598d3f425a43dc4fb81999ac06c175a983ef83705d9a",
+            "81ce354697a76d2fe48d76c7446ad7284da05f63a756bf65933819a5d9a22a9d",
+            "0fc3da97012fc7bddd32552965918355cf0700bf1cc978ae3bf1206afe933a49"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-07-g1-h1"
+          ],
+          "elapsed_seconds": 8.431,
+          "usage": {
+            "input_tokens": 17350,
+            "cached_input_tokens": 0,
+            "output_tokens": 32,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "66c0219ee1d4344f5a170cab6993ad258570284069f5491cc80719c86c2df6b8",
+          "receipt": "receipts/selection/E1-07-generic_rank.json",
+          "display_sha256": [
+            "0826bbaf7c49b8e6bbfc598d3f425a43dc4fb81999ac06c175a983ef83705d9a"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-07-g1-h1"
+          ],
+          "elapsed_seconds": 10.035,
+          "usage": {
+            "input_tokens": 17352,
+            "cached_input_tokens": 0,
+            "output_tokens": 32,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "ac6f8384ab73cf60d5c7d513bf7e9a17c136460f0e6d13621b0d9d3a3b5ad12d",
+          "receipt": "receipts/selection/E1-07-target_bridge.json",
+          "display_sha256": [
+            "0826bbaf7c49b8e6bbfc598d3f425a43dc4fb81999ac06c175a983ef83705d9a"
+          ]
+        }
+      }
+    },
+    "E1-08": {
+      "issuer": "Unum Group",
+      "positive": true,
+      "as_of": "2025-07-02T03:59:59+00:00",
+      "source": "https://investors.unum.com/news-events/news/news-details/2025/Unum-Group-Closes-3-4-Billion-Long-Term-Care-Reinsurance-Transaction-with-Fortitude-Re/default.aspx",
+      "raw": 3,
+      "admitted": 3,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1",
+            "E1-08-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "7d36c8320b20d9456d5e36e76208197fceb97eded03e8042ba4f99c527b7242c",
+            "775b8671d7f2b4b5b2cdf6938e26a7ad0cc30701af174cf90005329d29b75549",
+            "e2c11da2a9e6f16bbfe149d1f885a98d94f2b6fa4a5ef0b09badda213c1181ec"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-08-g3-h1"
+          ],
+          "elapsed_seconds": 11.332,
+          "usage": {
+            "input_tokens": 17377,
+            "cached_input_tokens": 13952,
+            "output_tokens": 32,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "253aab9b8e8562876ed7074f547b4de7c7bd5f28e96051f6e17bc5fbea7a35f5",
+          "receipt": "receipts/selection/E1-08-generic_rank.json",
+          "display_sha256": [
+            "e2c11da2a9e6f16bbfe149d1f885a98d94f2b6fa4a5ef0b09badda213c1181ec"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1"
+          ],
+          "elapsed_seconds": 8.327,
+          "usage": {
+            "input_tokens": 17383,
+            "cached_input_tokens": 0,
+            "output_tokens": 46,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "dcb2c0a5addd543b29f80864cac68954e79d204cd9748f85c888a532eb5c4044",
+          "receipt": "receipts/selection/E1-08-target_bridge.json",
+          "display_sha256": [
+            "7d36c8320b20d9456d5e36e76208197fceb97eded03e8042ba4f99c527b7242c",
+            "775b8671d7f2b4b5b2cdf6938e26a7ad0cc30701af174cf90005329d29b75549"
+          ]
+        }
+      }
+    },
+    "E1-09": {
+      "issuer": "Macy’s",
+      "positive": false,
+      "as_of": "2024-02-28T03:59:59+00:00",
+      "source": "https://www.macysinc.com/newsroom/news/news-details/2024/Macys-Inc.-Announces-A-Bold-New-Chapter--Challenging-the-Status-Quo-to-Fundamentally-Reposition-the-Company-Enhance-the-Customer-Experience-Deliver-Growth-and-Unlock-Shareholder-Value/default.aspx",
+      "raw": 2,
+      "admitted": 2,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-09-g2-h1",
+            "E1-09-g3-h1"
+          ],
+          "started": false,
+          "display_sha256": [
+            "9e4c26447a7f735b984dca2c99d88850a2d56fdee51aee03c7f36a4d8a6e7cab",
+            "28a54c6c012cf2f0c4cb9c49b315154863a8049320a7c7fc0a6512480eca5ac5"
+          ]
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-09-g3-h1"
+          ],
+          "elapsed_seconds": 9.132,
+          "usage": {
+            "input_tokens": 17116,
+            "cached_input_tokens": 0,
+            "output_tokens": 30,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "fbb10a909c61e7c4fb1c88571b3d05b2dc78369c6b7d839ec09dcb9a4278a92c",
+          "receipt": "receipts/selection/E1-09-generic_rank.json",
+          "display_sha256": [
+            "28a54c6c012cf2f0c4cb9c49b315154863a8049320a7c7fc0a6512480eca5ac5"
+          ]
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [
+            "E1-09-g3-h1"
+          ],
+          "elapsed_seconds": 7.234,
+          "usage": {
+            "input_tokens": 17124,
+            "cached_input_tokens": 0,
+            "output_tokens": 30,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "174b0d7293623d9113f52eff4ce9333257bd14fedd300ed3062a8d8721f28d66",
+          "receipt": "receipts/selection/E1-09-target_bridge.json",
+          "display_sha256": [
+            "28a54c6c012cf2f0c4cb9c49b315154863a8049320a7c7fc0a6512480eca5ac5"
+          ]
+        }
+      }
+    },
+    "E1-10": {
+      "issuer": "Baxter",
+      "positive": false,
+      "as_of": "2025-02-21T03:59:59+00:00",
+      "source": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+      "raw": 0,
+      "admitted": 0,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [],
+          "elapsed_seconds": 9.738,
+          "usage": {
+            "input_tokens": 15744,
+            "cached_input_tokens": 0,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "5e580fef876e5454abd94941c88fd6c8f366ba459bb11dbed261b45c4851298d",
+          "receipt": "receipts/selection/E1-10-generic_rank.json",
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [],
+          "elapsed_seconds": 8.83,
+          "usage": {
+            "input_tokens": 15754,
+            "cached_input_tokens": 13952,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "d3b80e8f3489cfcd498a159157cd5bdad74e47c8bd83e1d252d376664ace81cb",
+          "receipt": "receipts/selection/E1-10-target_bridge.json",
+          "display_sha256": []
+        }
+      }
+    },
+    "E1-11": {
+      "issuer": "Johnson Controls",
+      "positive": false,
+      "as_of": "2025-08-02T03:59:59+00:00",
+      "source": "https://www.johnsoncontrols.com/media-center/news/press-releases/2025/08/01/johnson-controls-completes-sale-of-residential-and-light-commercial-hvac-business",
+      "raw": 0,
+      "admitted": 0,
+      "eligible_pool": true,
+      "trial_statuses": {
+        "completed": 3
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "completed",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "completed",
+          "selected_ids": [],
+          "elapsed_seconds": 13.244,
+          "usage": {
+            "input_tokens": 15734,
+            "cached_input_tokens": 13952,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-generic_rank-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "8fd8d5a28e39b98165c17101f71fa734cbdef217643a7f69a317d269a834796b",
+          "receipt": "receipts/selection/E1-11-generic_rank.json",
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "completed",
+          "selected_ids": [],
+          "elapsed_seconds": 10.642,
+          "usage": {
+            "input_tokens": 15742,
+            "cached_input_tokens": 13952,
+            "output_tokens": 15,
+            "reasoning_output_tokens": 0
+          },
+          "failure_reason": null,
+          "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-target_bridge-1",
+          "started": true,
+          "replayed": true,
+          "request_sha256": "a907dddb4d694f72842fe70077e37dc652650d1c6cdf21400ab42f13d33b4674",
+          "receipt": "receipts/selection/E1-11-target_bridge.json",
+          "display_sha256": []
+        }
+      }
+    },
+    "E1-12": {
+      "issuer": "Roku",
+      "positive": false,
+      "as_of": "2025-06-17T03:59:59+00:00",
+      "source": "https://newsroom.roku.com/news/2025/06/amazon-ads-and-roku-announce-partnership-creating-the-largest-authenticated/qa0kuo8a-1749822791",
+      "raw": 0,
+      "admitted": 0,
+      "eligible_pool": false,
+      "trial_statuses": {
+        "error": 1,
+        "completed": 2
+      },
+      "mechanical_rejections": [],
+      "methods": {
+        "round_robin": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "generic_rank": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        },
+        "target_bridge": {
+          "status": "incomplete_pool",
+          "selected_ids": [],
+          "started": false,
+          "display_sha256": []
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "round_robin/generic_rank": {
+      "paired": 8,
+      "same_content_set": 2
+    },
+    "round_robin/target_bridge": {
+      "paired": 8,
+      "same_content_set": 2
+    },
+    "generic_rank/target_bridge": {
+      "paired": 8,
+      "same_content_set": 5
+    }
+  },
+  "human_review": {
+    "candidates": {
+      "cards": 25,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "disagreements": [],
+      "time_observed": 0,
+      "median_review_seconds": null
+    },
+    "gaps": {
+      "cards": 31,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "disagreements": [],
+      "time_observed": 0,
+      "median_review_seconds": null
+    }
+  },
+  "blind_quality": {
+    "E1-01": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-02": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-03": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-04": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-05": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-06": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-07": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-08": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-09": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-10": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-11": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-12": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "target_bridge": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    }
+  }
+}

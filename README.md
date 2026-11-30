@@ -145,6 +145,8 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+財務傳導假說可離線重建原始候選、驗證去留、發布及評審結果，也可從固定候選池重播選擇方法。[E0／E1 實驗與指令](docs/experiments/hypothesis-improvement/README.md)
+
 ### 自動搜尋與公開查核點
 
 啟動 API 時設定 `RESEARCH_MODE=codex`。正常建稿時可自動搜尋發行人原始資料、補查發布時點或更正，再搜尋上游供應商、下游客戶、替代供應商與同業。供應鏈公司分析直接出現在第一份報告。每家公司列出產品範圍、來源支持的關係、事件傳導、財務重要性與公開查核點。

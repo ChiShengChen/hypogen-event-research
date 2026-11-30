@@ -1,0 +1,3904 @@
+{
+  "generation": {
+    "assigned": 36,
+    "started": 36,
+    "statuses": {
+      "completed": 31,
+      "error": 5
+    },
+    "usage_observed": 31,
+    "usage": {
+      "input_tokens": 624842,
+      "cached_input_tokens": 64512,
+      "output_tokens": 128261,
+      "reasoning_output_tokens": 1421
+    }
+  },
+  "selection": {
+    "assigned": 16,
+    "started": 16,
+    "statuses": {
+      "completed": 16
+    },
+    "usage_observed": 16,
+    "usage": {
+      "input_tokens": 273286,
+      "cached_input_tokens": 55808,
+      "output_tokens": 579,
+      "reasoning_output_tokens": 77
+    }
+  },
+  "planned_selection_trials": 24,
+  "stopped_on_capacity": false,
+  "interrupted": false,
+  "observed_at": "2026-11-30T09:24:11.836523+00:00",
+  "model": "gpt-6.2-astra",
+  "generation_ledger": [
+    {
+      "trial_id": "E1-01-g1",
+      "case_id": "E1-01",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-01-g1-1",
+      "request_sha256": "76c5ff5465841e61ad3142b2b021f406c6d6878c193339418c55d521b7a7e336",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-01-g1-h1",
+          "content_sha256": "cad1d85079c46ec59b60680ba8898fa6d2125434f4369c2d8669b8a05dac10e0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Port Arthur LNG Phase 2",
+            "origin_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "affected_company": "ConocoPhillips",
+            "affected_business": "LNG",
+            "affected_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "mechanism": "簽約使 ConocoPhillips 的 LNG 業務取得具名長期合約貨源。若二期獲准投資，且該協議持續有效，這筆採購承諾便有進入建設階段的專案支撐，Sempra 未來銷售的可實現性也隨之提高。",
+            "baseline": "未簽本約時，ConocoPhillips 沒有依本約向二期採購的承諾。簽約後的基準為每年 400 萬公噸、為期 20 年。",
+            "condition": "二期取得最終投資決定，且雙方維持原承購安排。實際採購現金流另取決於履約及付款條件。",
+            "financial_effect": "若依約供貨及付款，ConocoPhillips 對本案的採購現金流出將增加。每年 400 萬公噸是合約量，估算現金流仍缺起供日、價格及付款條款，推算淨利另缺貨源替代成本或轉售價格。",
+            "alternative_explanation": "ConocoPhillips 的 LNG 採購量也可能因其他貨源增加。須核對雙方公告是否指名二期、本約及承購量。",
+            "metric": "取得最終投資決定時，公開確認仍由 ConocoPhillips 承購的二期年約量。",
+            "observation_period": "2025-08-21 簽約公告後至 2027-12-31，於二期投資決定或合約變更公告時核對。",
+            "public_source": "Sempra Infrastructure 二期專案新聞稿或 ConocoPhillips 具名合約公告。",
+            "deadline": "2027-12-31",
+            "prediction": "期間內雙方之一確認二期取得最終投資決定，且 ConocoPhillips 的年承購量維持 400 萬公噸。",
+            "invalidation": "期間內雙方之一公告，二期取得最終投資決定時本約已終止或年承購量已低於 400 萬公噸。",
+            "ranking_reason": "這是唯一有具名交易雙方、年量及期限的外部承諾，合約變更可直接檢驗 Sempra 的銷售基礎。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-01-g1-h1",
+          "content_sha256": "cad1d85079c46ec59b60680ba8898fa6d2125434f4369c2d8669b8a05dac10e0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Port Arthur LNG Phase 2",
+            "origin_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "affected_company": "ConocoPhillips",
+            "affected_business": "LNG",
+            "affected_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "mechanism": "簽約使 ConocoPhillips 的 LNG 業務取得具名長期合約貨源。若二期獲准投資，且該協議持續有效，這筆採購承諾便有進入建設階段的專案支撐，Sempra 未來銷售的可實現性也隨之提高。",
+            "baseline": "未簽本約時，ConocoPhillips 沒有依本約向二期採購的承諾。簽約後的基準為每年 400 萬公噸、為期 20 年。",
+            "condition": "二期取得最終投資決定，且雙方維持原承購安排。實際採購現金流另取決於履約及付款條件。",
+            "financial_effect": "若依約供貨及付款，ConocoPhillips 對本案的採購現金流出將增加。每年 400 萬公噸是合約量，估算現金流仍缺起供日、價格及付款條款，推算淨利另缺貨源替代成本或轉售價格。",
+            "alternative_explanation": "ConocoPhillips 的 LNG 採購量也可能因其他貨源增加。須核對雙方公告是否指名二期、本約及承購量。",
+            "metric": "取得最終投資決定時，公開確認仍由 ConocoPhillips 承購的二期年約量。",
+            "observation_period": "2025-08-21 簽約公告後至 2027-12-31，於二期投資決定或合約變更公告時核對。",
+            "public_source": "Sempra Infrastructure 二期專案新聞稿或 ConocoPhillips 具名合約公告。",
+            "deadline": "2027-12-31",
+            "prediction": "期間內雙方之一確認二期取得最終投資決定，且 ConocoPhillips 的年承購量維持 400 萬公噸。",
+            "invalidation": "期間內雙方之一公告，二期取得最終投資決定時本約已終止或年承購量已低於 400 萬公噸。",
+            "ranking_reason": "這是唯一有具名交易雙方、年量及期限的外部承諾，合約變更可直接檢驗 Sempra 的銷售基礎。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-01-g1-h1",
+          "content_sha256": "cad1d85079c46ec59b60680ba8898fa6d2125434f4369c2d8669b8a05dac10e0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Port Arthur LNG Phase 2",
+            "origin_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "affected_company": "ConocoPhillips",
+            "affected_business": "LNG",
+            "affected_evidence_ids": [
+              "e1-01-facts:contract",
+              "e1-01-facts:volume"
+            ],
+            "mechanism": "簽約使 ConocoPhillips 的 LNG 業務取得具名長期合約貨源。若二期獲准投資，且該協議持續有效，這筆採購承諾便有進入建設階段的專案支撐，Sempra 未來銷售的可實現性也隨之提高。",
+            "baseline": "未簽本約時，ConocoPhillips 沒有依本約向二期採購的承諾。簽約後的基準為每年 400 萬公噸、為期 20 年。",
+            "condition": "二期取得最終投資決定，且雙方維持原承購安排。實際採購現金流另取決於履約及付款條件。",
+            "financial_effect": "若依約供貨及付款，ConocoPhillips 對本案的採購現金流出將增加。每年 400 萬公噸是合約量，估算現金流仍缺起供日、價格及付款條款，推算淨利另缺貨源替代成本或轉售價格。",
+            "alternative_explanation": "ConocoPhillips 的 LNG 採購量也可能因其他貨源增加。須核對雙方公告是否指名二期、本約及承購量。",
+            "metric": "取得最終投資決定時，公開確認仍由 ConocoPhillips 承購的二期年約量。",
+            "observation_period": "2025-08-21 簽約公告後至 2027-12-31，於二期投資決定或合約變更公告時核對。",
+            "public_source": "Sempra Infrastructure 二期專案新聞稿或 ConocoPhillips 具名合約公告。",
+            "deadline": "2027-12-31",
+            "prediction": "期間內雙方之一確認二期取得最終投資決定，且 ConocoPhillips 的年承購量維持 400 萬公噸。",
+            "invalidation": "期間內雙方之一公告，二期取得最終投資決定時本約已終止或年承購量已低於 400 萬公噸。",
+            "ranking_reason": "這是唯一有具名交易雙方、年量及期限的外部承諾，合約變更可直接檢驗 Sempra 的銷售基礎。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-01-g1.json",
+      "receipt_sha256": "ddf227c1d4370cc19e693d14d0afcc40d9b6a62f896096edc22ee72c84b1a22c",
+      "elapsed_seconds": 123.251,
+      "usage": {
+        "input_tokens": 20083,
+        "cached_input_tokens": 0,
+        "output_tokens": 4608,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "資料未列 Sempra 其他專案與二期共用的預算、人員或設備，也未披露 ConocoPhillips 將這批 LNG 用於哪個銷售渠道。檢驗這些連動需要具名資本重分配或貨源配置公告。"
+    },
+    {
+      "trial_id": "E1-01-g2",
+      "case_id": "E1-01",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-01-g2-1",
+      "request_sha256": "76c5ff5465841e61ad3142b2b021f406c6d6878c193339418c55d521b7a7e336",
+      "status": "error",
+      "started": true,
+      "raw_candidates": null,
+      "admitted_candidates": null,
+      "selected_candidates": null,
+      "receipt": "receipts/generation/E1-01-g2.json",
+      "receipt_sha256": "799adc609e77116bced712a44536edd12d0a94e9c88ad7919ce80e59a3fdbfc3",
+      "elapsed_seconds": 3.62,
+      "usage": null,
+      "failure_reason": "rate_limit"
+    },
+    {
+      "trial_id": "E1-01-g3",
+      "case_id": "E1-01",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-01-g3-1",
+      "request_sha256": "76c5ff5465841e61ad3142b2b021f406c6d6878c193339418c55d521b7a7e336",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-01-g3.json",
+      "receipt_sha256": "3941ae354db31aa0303906724e63f53312ff7911e247419452ab2d7125704a07",
+      "elapsed_seconds": 104.479,
+      "usage": {
+        "input_tokens": 20085,
+        "cached_input_tokens": 16128,
+        "output_tokens": 4012,
+        "reasoning_output_tokens": 107
+      },
+      "failure_reason": null,
+      "gap": "最直接的外部連動是 ConocoPhillips 取得二期的長期 LNG 供應合約。公告未指明其承接這批 LNG 的轉售業務、交付起點或採購成本，無法檢驗對另一項業務毛利的影響。Sempra 方面也缺少二期排擠其他具名專案預算或人力的披露。"
+    },
+    {
+      "trial_id": "E1-02-g1",
+      "case_id": "E1-02",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-02-g1-1",
+      "request_sha256": "ec8c6a02a34631dbf7703ea9430121bbf8cdf2549d15347a434a5cd48dbcafd5",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-02-g1-h1",
+          "content_sha256": "22e0c91d039ca2400276c4caf374db92dde79f053a33be42f523f8238b24d08c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Honey Mesquite",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "mechanism": "RWE 已為新風場訂購風機。若 GE Vernova 交機且 RWE 接收設備並開始安裝，專案將由採購進入設備建置，帶動在建資本投入。",
+            "baseline": "截至 2025-03-18，Honey Mesquite 已下單，首批交貨仍屬排程。若設備持續待交，RWE 無法安裝這批風機。",
+            "condition": "Honey Mesquite 實際收到風機，且場址具備安裝條件，RWE 隨即施工。",
+            "financial_effect": "相對於設備持續待交，安裝施工會增加該案已投入的建設成本。兩案合計 109 台，缺少 Honey Mesquite 台數、安裝單價及付款時點，無法估算資本支出或現金流。",
+            "alternative_explanation": "土建也會推升專案投入。須看 RWE 或 GE Vernova 是否明確揭露 Honey Mesquite 的風機安裝進度。",
+            "metric": "Honey Mesquite 是否已開始安裝本案風機，作為設備投入的代理指標。",
+            "observation_period": "2025 年公告後至 2026-12-31。",
+            "public_source": "RWE 專案公告或 GE Vernova 點名 Honey Mesquite 的交付進度公告。",
+            "deadline": "2026-12-31",
+            "prediction": "截至檢視日，具名專案更新確認至少一台本案風機已開始安裝，可佐證 GE Vernova 已交付部分設備。",
+            "invalidation": "具名專案更新確認截至同日 Honey Mesquite 仍未開始安裝任何本案風機。",
+            "ranking_reason": "此案有具名採購承諾，且風機安裝可同時驗證 RWE 的設備投入與 GE Vernova 的部分交付，比觀察 RWE 整體資本支出更具辨識力。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-02-g1-h1",
+          "content_sha256": "22e0c91d039ca2400276c4caf374db92dde79f053a33be42f523f8238b24d08c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Honey Mesquite",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "mechanism": "RWE 已為新風場訂購風機。若 GE Vernova 交機且 RWE 接收設備並開始安裝，專案將由採購進入設備建置，帶動在建資本投入。",
+            "baseline": "截至 2025-03-18，Honey Mesquite 已下單，首批交貨仍屬排程。若設備持續待交，RWE 無法安裝這批風機。",
+            "condition": "Honey Mesquite 實際收到風機，且場址具備安裝條件，RWE 隨即施工。",
+            "financial_effect": "相對於設備持續待交，安裝施工會增加該案已投入的建設成本。兩案合計 109 台，缺少 Honey Mesquite 台數、安裝單價及付款時點，無法估算資本支出或現金流。",
+            "alternative_explanation": "土建也會推升專案投入。須看 RWE 或 GE Vernova 是否明確揭露 Honey Mesquite 的風機安裝進度。",
+            "metric": "Honey Mesquite 是否已開始安裝本案風機，作為設備投入的代理指標。",
+            "observation_period": "2025 年公告後至 2026-12-31。",
+            "public_source": "RWE 專案公告或 GE Vernova 點名 Honey Mesquite 的交付進度公告。",
+            "deadline": "2026-12-31",
+            "prediction": "截至檢視日，具名專案更新確認至少一台本案風機已開始安裝，可佐證 GE Vernova 已交付部分設備。",
+            "invalidation": "具名專案更新確認截至同日 Honey Mesquite 仍未開始安裝任何本案風機。",
+            "ranking_reason": "此案有具名採購承諾，且風機安裝可同時驗證 RWE 的設備投入與 GE Vernova 的部分交付，比觀察 RWE 整體資本支出更具辨識力。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-02-g1-h1",
+          "content_sha256": "22e0c91d039ca2400276c4caf374db92dde79f053a33be42f523f8238b24d08c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Honey Mesquite",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "mechanism": "RWE 已為新風場訂購風機。若 GE Vernova 交機且 RWE 接收設備並開始安裝，專案將由採購進入設備建置，帶動在建資本投入。",
+            "baseline": "截至 2025-03-18，Honey Mesquite 已下單，首批交貨仍屬排程。若設備持續待交，RWE 無法安裝這批風機。",
+            "condition": "Honey Mesquite 實際收到風機，且場址具備安裝條件，RWE 隨即施工。",
+            "financial_effect": "相對於設備持續待交，安裝施工會增加該案已投入的建設成本。兩案合計 109 台，缺少 Honey Mesquite 台數、安裝單價及付款時點，無法估算資本支出或現金流。",
+            "alternative_explanation": "土建也會推升專案投入。須看 RWE 或 GE Vernova 是否明確揭露 Honey Mesquite 的風機安裝進度。",
+            "metric": "Honey Mesquite 是否已開始安裝本案風機，作為設備投入的代理指標。",
+            "observation_period": "2025 年公告後至 2026-12-31。",
+            "public_source": "RWE 專案公告或 GE Vernova 點名 Honey Mesquite 的交付進度公告。",
+            "deadline": "2026-12-31",
+            "prediction": "截至檢視日，具名專案更新確認至少一台本案風機已開始安裝，可佐證 GE Vernova 已交付部分設備。",
+            "invalidation": "具名專案更新確認截至同日 Honey Mesquite 仍未開始安裝任何本案風機。",
+            "ranking_reason": "此案有具名採購承諾，且風機安裝可同時驗證 RWE 的設備投入與 GE Vernova 的部分交付，比觀察 RWE 整體資本支出更具辨識力。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-02-g1.json",
+      "receipt_sha256": "024fdcacae0c440127169012688686825b603a72685e93876db143e9209544f9",
+      "elapsed_seconds": 118.109,
+      "usage": {
+        "input_tokens": 20146,
+        "cached_input_tokens": 0,
+        "output_tokens": 4143,
+        "reasoning_output_tokens": 50
+      },
+      "failure_reason": null,
+      "gap": "Forest Creek Wind Farm 更新可能影響既有機組的發電收入，但缺少拆舊、停機及復運時程。Pensacola 亦未揭露排產是否擠壓其他產品或專案。"
+    },
+    {
+      "trial_id": "E1-02-g2",
+      "case_id": "E1-02",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-02-g2-1",
+      "request_sha256": "ec8c6a02a34631dbf7703ea9430121bbf8cdf2549d15347a434a5cd48dbcafd5",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-02-g2-h1",
+          "content_sha256": "7ca8e2737bfaf0eb47d40d07b97eff2af0c06244cc73b10537a07b7847c2b7ff",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Forest Creek Wind Farm",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders"
+            ],
+            "mechanism": "GE Vernova 供應的風機若完成安裝並投入商轉，RWE 可開始從更新機組取得發電收入。具名機組商轉也能佐證相關設備已交付。",
+            "baseline": "若更新設備尚未交付，RWE 無法從這批新機組取得發電收入。舊機組原有收入未披露。",
+            "condition": "RWE 須完成更新機組的安裝、併網及商轉，並有可計價的發電量。",
+            "financial_effect": "更新機組的發電收入可由零轉正。缺少該案台數、商轉日期、發電量、電價及舊機組停機損失，無法估算風場淨增收入。",
+            "alternative_explanation": "風況或電價也能推升既有風場收入。須核對 RWE 是否明確指出投入商轉的是本次更新機組。",
+            "metric": "Forest Creek Wind Farm 本次更新機組是否開始商轉。",
+            "observation_period": "2025 年公告後至 2026 年 12 月 31 日。",
+            "public_source": "RWE 具名風場專案公告或 GE Vernova 與 RWE 的專案進度新聞稿。",
+            "deadline": "2026-12-31",
+            "prediction": "若上述條件成立，期間內至少一台本次更新機組已商轉。",
+            "invalidation": "RWE 或 GE Vernova 明確確認截至覆核日，該案本次更新機組全數仍未商轉。",
+            "ranking_reason": "具名供貨直接連到既有風場更新，商轉可驗證設備用途，但只能佐證已交付，無法判定 GE Vernova 的認列時點。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-02-g2-h1",
+          "content_sha256": "7ca8e2737bfaf0eb47d40d07b97eff2af0c06244cc73b10537a07b7847c2b7ff",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Forest Creek Wind Farm",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders"
+            ],
+            "mechanism": "GE Vernova 供應的風機若完成安裝並投入商轉，RWE 可開始從更新機組取得發電收入。具名機組商轉也能佐證相關設備已交付。",
+            "baseline": "若更新設備尚未交付，RWE 無法從這批新機組取得發電收入。舊機組原有收入未披露。",
+            "condition": "RWE 須完成更新機組的安裝、併網及商轉，並有可計價的發電量。",
+            "financial_effect": "更新機組的發電收入可由零轉正。缺少該案台數、商轉日期、發電量、電價及舊機組停機損失，無法估算風場淨增收入。",
+            "alternative_explanation": "風況或電價也能推升既有風場收入。須核對 RWE 是否明確指出投入商轉的是本次更新機組。",
+            "metric": "Forest Creek Wind Farm 本次更新機組是否開始商轉。",
+            "observation_period": "2025 年公告後至 2026 年 12 月 31 日。",
+            "public_source": "RWE 具名風場專案公告或 GE Vernova 與 RWE 的專案進度新聞稿。",
+            "deadline": "2026-12-31",
+            "prediction": "若上述條件成立，期間內至少一台本次更新機組已商轉。",
+            "invalidation": "RWE 或 GE Vernova 明確確認截至覆核日，該案本次更新機組全數仍未商轉。",
+            "ranking_reason": "具名供貨直接連到既有風場更新，商轉可驗證設備用途，但只能佐證已交付，無法判定 GE Vernova 的認列時點。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-02-g2-h1",
+          "content_sha256": "7ca8e2737bfaf0eb47d40d07b97eff2af0c06244cc73b10537a07b7847c2b7ff",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Onshore Wind",
+            "origin_evidence_ids": [
+              "e1-02-facts:orders",
+              "e1-02-facts:timing"
+            ],
+            "affected_company": "RWE",
+            "affected_business": "Forest Creek Wind Farm",
+            "affected_evidence_ids": [
+              "e1-02-facts:orders"
+            ],
+            "mechanism": "GE Vernova 供應的風機若完成安裝並投入商轉，RWE 可開始從更新機組取得發電收入。具名機組商轉也能佐證相關設備已交付。",
+            "baseline": "若更新設備尚未交付，RWE 無法從這批新機組取得發電收入。舊機組原有收入未披露。",
+            "condition": "RWE 須完成更新機組的安裝、併網及商轉，並有可計價的發電量。",
+            "financial_effect": "更新機組的發電收入可由零轉正。缺少該案台數、商轉日期、發電量、電價及舊機組停機損失，無法估算風場淨增收入。",
+            "alternative_explanation": "風況或電價也能推升既有風場收入。須核對 RWE 是否明確指出投入商轉的是本次更新機組。",
+            "metric": "Forest Creek Wind Farm 本次更新機組是否開始商轉。",
+            "observation_period": "2025 年公告後至 2026 年 12 月 31 日。",
+            "public_source": "RWE 具名風場專案公告或 GE Vernova 與 RWE 的專案進度新聞稿。",
+            "deadline": "2026-12-31",
+            "prediction": "若上述條件成立，期間內至少一台本次更新機組已商轉。",
+            "invalidation": "RWE 或 GE Vernova 明確確認截至覆核日，該案本次更新機組全數仍未商轉。",
+            "ranking_reason": "具名供貨直接連到既有風場更新，商轉可驗證設備用途，但只能佐證已交付，無法判定 GE Vernova 的認列時點。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-02-g2.json",
+      "receipt_sha256": "a98748f4cc5ff1120cd1fea3c6fe554edd6480805279f66c1eff86183fbeeab3",
+      "elapsed_seconds": 111.35,
+      "usage": {
+        "input_tokens": 20148,
+        "cached_input_tokens": 0,
+        "output_tokens": 3859,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "Honey Mesquite 同樣有具名供貨，但與 Forest Creek Wind Farm 共用交付至商轉的傳導路徑，兩案台數分配及商轉時程均未披露。Pensacola 未披露是否挪用其他產品線的人力或產能。"
+    },
+    {
+      "trial_id": "E1-02-g3",
+      "case_id": "E1-02",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-02-g3-1",
+      "request_sha256": "ec8c6a02a34631dbf7703ea9430121bbf8cdf2549d15347a434a5cd48dbcafd5",
+      "status": "error",
+      "started": true,
+      "raw_candidates": null,
+      "admitted_candidates": null,
+      "selected_candidates": null,
+      "receipt": "receipts/generation/E1-02-g3.json",
+      "receipt_sha256": "2ef8389e2e1a9abf838dc97c8ddd402de0f3f049f69c69655e33987d3def4545",
+      "elapsed_seconds": 4.323,
+      "usage": null,
+      "failure_reason": "model_capacity"
+    },
+    {
+      "trial_id": "E1-03-g1",
+      "case_id": "E1-03",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-g1-1",
+      "request_sha256": "e5d83490c0f9da4d8a403d1212f5ef8c2e54a78bd324f3f0e1f2e43c3bcbdb4c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-03-g1-h1",
+          "content_sha256": "0b82cbd881838f56e26acfa4c8256cf5018e26a733b3024639caee70c1df586c",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "Amplify Cell Technologies LLC",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若 Cummins 履行 Accelera 參與合資所涉及的出資承諾，Cummins 會付出現金，Amplify 則取得股東資金，可用於推進密西西比州電池廠計畫。",
+            "baseline": "2024 年 6 月 30 日剩餘最高必要出資為 7.8 億美元。若承諾尚未繳付，Amplify 不會因此取得新增現金。",
+            "condition": "合資要求出資，且 Cummins 實際以現金向 Amplify 繳款。",
+            "financial_effect": "Amplify 來自 Cummins 的股東融資現金流入增加。金額取決於實繳款，廠房支出與資金用途另待揭露。",
+            "alternative_explanation": "補助或其他股東出資也能支持建廠。須看到 Cummins 指名 Amplify 的實繳金額，才能辨認這條資金來源。",
+            "metric": "Cummins 揭露向 Amplify 實繳的現金出資，作為合資收到該股東資金的代理指標，無法歸屬至特定建廠支出。",
+            "observation_period": "自 2024 年 7 月 1 日至 2028 年 12 月 31 日前已公開財報涵蓋的最近一期。",
+            "public_source": "Cummins 向 SEC 提交的 10-Q 或 10-K 合資與出資承諾附註。",
+            "deadline": "2028-12-31",
+            "prediction": "Cummins 明示觀察期內向 Amplify 的累計現金出資大於零。",
+            "invalidation": "Cummins 明示同一觀察期向 Amplify 的累計現金出資為零。",
+            "ranking_reason": "這是唯一有明確出資義務、可同時核對付款方流動性與收款方融資的跨公司連結。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-03-g1-h1",
+          "content_sha256": "0b82cbd881838f56e26acfa4c8256cf5018e26a733b3024639caee70c1df586c",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "Amplify Cell Technologies LLC",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若 Cummins 履行 Accelera 參與合資所涉及的出資承諾，Cummins 會付出現金，Amplify 則取得股東資金，可用於推進密西西比州電池廠計畫。",
+            "baseline": "2024 年 6 月 30 日剩餘最高必要出資為 7.8 億美元。若承諾尚未繳付，Amplify 不會因此取得新增現金。",
+            "condition": "合資要求出資，且 Cummins 實際以現金向 Amplify 繳款。",
+            "financial_effect": "Amplify 來自 Cummins 的股東融資現金流入增加。金額取決於實繳款，廠房支出與資金用途另待揭露。",
+            "alternative_explanation": "補助或其他股東出資也能支持建廠。須看到 Cummins 指名 Amplify 的實繳金額，才能辨認這條資金來源。",
+            "metric": "Cummins 揭露向 Amplify 實繳的現金出資，作為合資收到該股東資金的代理指標，無法歸屬至特定建廠支出。",
+            "observation_period": "自 2024 年 7 月 1 日至 2028 年 12 月 31 日前已公開財報涵蓋的最近一期。",
+            "public_source": "Cummins 向 SEC 提交的 10-Q 或 10-K 合資與出資承諾附註。",
+            "deadline": "2028-12-31",
+            "prediction": "Cummins 明示觀察期內向 Amplify 的累計現金出資大於零。",
+            "invalidation": "Cummins 明示同一觀察期向 Amplify 的累計現金出資為零。",
+            "ranking_reason": "這是唯一有明確出資義務、可同時核對付款方流動性與收款方融資的跨公司連結。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-03-g1-h1",
+          "content_sha256": "0b82cbd881838f56e26acfa4c8256cf5018e26a733b3024639caee70c1df586c",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "Amplify Cell Technologies LLC",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若 Cummins 履行 Accelera 參與合資所涉及的出資承諾，Cummins 會付出現金，Amplify 則取得股東資金，可用於推進密西西比州電池廠計畫。",
+            "baseline": "2024 年 6 月 30 日剩餘最高必要出資為 7.8 億美元。若承諾尚未繳付，Amplify 不會因此取得新增現金。",
+            "condition": "合資要求出資，且 Cummins 實際以現金向 Amplify 繳款。",
+            "financial_effect": "Amplify 來自 Cummins 的股東融資現金流入增加。金額取決於實繳款，廠房支出與資金用途另待揭露。",
+            "alternative_explanation": "補助或其他股東出資也能支持建廠。須看到 Cummins 指名 Amplify 的實繳金額，才能辨認這條資金來源。",
+            "metric": "Cummins 揭露向 Amplify 實繳的現金出資，作為合資收到該股東資金的代理指標，無法歸屬至特定建廠支出。",
+            "observation_period": "自 2024 年 7 月 1 日至 2028 年 12 月 31 日前已公開財報涵蓋的最近一期。",
+            "public_source": "Cummins 向 SEC 提交的 10-Q 或 10-K 合資與出資承諾附註。",
+            "deadline": "2028-12-31",
+            "prediction": "Cummins 明示觀察期內向 Amplify 的累計現金出資大於零。",
+            "invalidation": "Cummins 明示同一觀察期向 Amplify 的累計現金出資為零。",
+            "ranking_reason": "這是唯一有明確出資義務、可同時核對付款方流動性與收款方融資的跨公司連結。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-03-g1.json",
+      "receipt_sha256": "bc2360242e6f7d6d9290bd9ce7150c7c14a13eb05c9434061ebd36b64a41b202",
+      "elapsed_seconds": 136.086,
+      "usage": {
+        "input_tokens": 20197,
+        "cached_input_tokens": 0,
+        "output_tokens": 5396,
+        "reasoning_output_tokens": 70
+      },
+      "failure_reason": null,
+      "gap": "未見 Cummins 其他業務為合資移轉預算、人員或產能的紀錄，也缺少其他股東的採購、技術供應或承購合約。21 GWh 規劃產能不足以推算任何一方的銷售或利潤。"
+    },
+    {
+      "trial_id": "E1-03-g2",
+      "case_id": "E1-03",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-g2-1",
+      "request_sha256": "e5d83490c0f9da4d8a403d1212f5ef8c2e54a78bd324f3f0e1f2e43c3bcbdb4c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-03-g2-h1",
+          "content_sha256": "7ec5954a2f0c31cb95eeaf2134576792bcd6898ae9c0c34089df6c7afeaa5bf5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:equity",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "Cummins 若履行出資，資金會從股東流入 Amplify；若合資再將款項投入 Mississippi 建廠，才會增加該專案的已投入資本。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。若其後未撥款，合資從 Cummins 取得的新增資金為零。",
+            "condition": "合資實際取得 Cummins 出資，且將其中一部分用於建廠。",
+            "financial_effect": "Amplify 的股東融資現金流入增加，動支後專案投入資本增加。7.8 億美元是 Cummins 剩餘承諾上限，專案實收與動支額均待查。",
+            "alternative_explanation": "其他股東或政府補助也可能支應施工。須以 Cummins 具名出資揭露辨識資金來源，並以專案資金用途揭露判斷是否已投入建廠。",
+            "metric": "Cummins 向 Amplify 實繳金額，以及其中可核實用於 Mississippi 建廠的金額。",
+            "observation_period": "2024 年 7 月起至 2028 年內最後可取得的已申報期間。",
+            "public_source": "Cummins 的 SEC 10-Q、10-K 合資附註及 Amplify 的建廠進度公告。施工進度僅為動支代理指標，無法辨識付款股東。",
+            "deadline": "2028-12-31",
+            "prediction": "期內可核實的 Cummins 出資為正，且其中用於該廠的金額大於零。",
+            "invalidation": "同期完整資金揭露顯示 Cummins 實繳為零，或其實繳款用於該廠的金額為零。",
+            "ranking_reason": "此路徑直接連結具名股東的出資承諾與特定建廠專案，金額依據比股東採購或訂單移轉假設更明確。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-03-g2-h1",
+          "content_sha256": "7ec5954a2f0c31cb95eeaf2134576792bcd6898ae9c0c34089df6c7afeaa5bf5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:equity",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "Cummins 若履行出資，資金會從股東流入 Amplify；若合資再將款項投入 Mississippi 建廠，才會增加該專案的已投入資本。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。若其後未撥款，合資從 Cummins 取得的新增資金為零。",
+            "condition": "合資實際取得 Cummins 出資，且將其中一部分用於建廠。",
+            "financial_effect": "Amplify 的股東融資現金流入增加，動支後專案投入資本增加。7.8 億美元是 Cummins 剩餘承諾上限，專案實收與動支額均待查。",
+            "alternative_explanation": "其他股東或政府補助也可能支應施工。須以 Cummins 具名出資揭露辨識資金來源，並以專案資金用途揭露判斷是否已投入建廠。",
+            "metric": "Cummins 向 Amplify 實繳金額，以及其中可核實用於 Mississippi 建廠的金額。",
+            "observation_period": "2024 年 7 月起至 2028 年內最後可取得的已申報期間。",
+            "public_source": "Cummins 的 SEC 10-Q、10-K 合資附註及 Amplify 的建廠進度公告。施工進度僅為動支代理指標，無法辨識付款股東。",
+            "deadline": "2028-12-31",
+            "prediction": "期內可核實的 Cummins 出資為正，且其中用於該廠的金額大於零。",
+            "invalidation": "同期完整資金揭露顯示 Cummins 實繳為零，或其實繳款用於該廠的金額為零。",
+            "ranking_reason": "此路徑直接連結具名股東的出資承諾與特定建廠專案，金額依據比股東採購或訂單移轉假設更明確。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-03-g2-h1",
+          "content_sha256": "7ec5954a2f0c31cb95eeaf2134576792bcd6898ae9c0c34089df6c7afeaa5bf5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:equity",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "Cummins 若履行出資，資金會從股東流入 Amplify；若合資再將款項投入 Mississippi 建廠，才會增加該專案的已投入資本。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。若其後未撥款，合資從 Cummins 取得的新增資金為零。",
+            "condition": "合資實際取得 Cummins 出資，且將其中一部分用於建廠。",
+            "financial_effect": "Amplify 的股東融資現金流入增加，動支後專案投入資本增加。7.8 億美元是 Cummins 剩餘承諾上限，專案實收與動支額均待查。",
+            "alternative_explanation": "其他股東或政府補助也可能支應施工。須以 Cummins 具名出資揭露辨識資金來源，並以專案資金用途揭露判斷是否已投入建廠。",
+            "metric": "Cummins 向 Amplify 實繳金額，以及其中可核實用於 Mississippi 建廠的金額。",
+            "observation_period": "2024 年 7 月起至 2028 年內最後可取得的已申報期間。",
+            "public_source": "Cummins 的 SEC 10-Q、10-K 合資附註及 Amplify 的建廠進度公告。施工進度僅為動支代理指標，無法辨識付款股東。",
+            "deadline": "2028-12-31",
+            "prediction": "期內可核實的 Cummins 出資為正，且其中用於該廠的金額大於零。",
+            "invalidation": "同期完整資金揭露顯示 Cummins 實繳為零，或其實繳款用於該廠的金額為零。",
+            "ranking_reason": "此路徑直接連結具名股東的出資承諾與特定建廠專案，金額依據比股東採購或訂單移轉假設更明確。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-03-g2.json",
+      "receipt_sha256": "aea0d69c03071c3f6e16ae13e9f8156801ebf26398b0bba84245a3c7b43571f7",
+      "elapsed_seconds": 113.968,
+      "usage": {
+        "input_tokens": 20201,
+        "cached_input_tokens": 0,
+        "output_tokens": 5222,
+        "reasoning_output_tokens": 58
+      },
+      "failure_reason": null,
+      "gap": "公開附註可追查出資，但材料未提供 Amplify 按股東列示的資金用途。若後續僅揭露工程進度，資金歸屬仍需合資帳冊。亦無 Cummins 其他業務預算遭排擠、股東採購承諾或供應技術授權條款。"
+    },
+    {
+      "trial_id": "E1-03-g3",
+      "case_id": "E1-03",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-g3-1",
+      "request_sha256": "e5d83490c0f9da4d8a403d1212f5ef8c2e54a78bd324f3f0e1f2e43c3bcbdb4c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-03-g3-h1",
+          "content_sha256": "2bd217ba5b5a605e085d958534502c4fd2f9501605d513256905f19784f068a3",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若電池廠建置觸發出資要求，Cummins 的現金支出會成為合資收到的股東資金。從承諾轉為實付，是判斷 Cummins 資金壓力是否實現的關鍵。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。相較於其後未催繳的情境，實付才會增加合資收到的現金。",
+            "condition": "合資為建廠要求出資，且 Cummins 實際付款。",
+            "financial_effect": "合資取得的股東資金增加，Cummins 現金下降。7.8 億美元是剩餘承諾上限，實收額及已用於工程的金額均待核對。",
+            "alternative_explanation": "政府補助也可能降低剩餘承諾。可用 Cummins 明列的實付出資與補助抵減額區分兩者。",
+            "metric": "Cummins 公開確認對 Amplify 的實付出資額，作為合資收到該股東資金的代理指標，無法歸因至個別工程支出。",
+            "observation_period": "2024 年 7 月 1 日至 2028 年第三季末",
+            "public_source": "Cummins 已發布的 10-Q、10-K 合資投資及承諾附註",
+            "deadline": "2028-12-31",
+            "prediction": "期間累計實付出資大於零。",
+            "invalidation": "Cummins 確認同期間對 Amplify 的累計實付出資為零。",
+            "ranking_reason": "此項具名出資承諾直接連結 Cummins 現金與合資建廠資金，比推估其他股東的電池採購更能檢驗財務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-03-g3-h1",
+          "content_sha256": "2bd217ba5b5a605e085d958534502c4fd2f9501605d513256905f19784f068a3",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若電池廠建置觸發出資要求，Cummins 的現金支出會成為合資收到的股東資金。從承諾轉為實付，是判斷 Cummins 資金壓力是否實現的關鍵。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。相較於其後未催繳的情境，實付才會增加合資收到的現金。",
+            "condition": "合資為建廠要求出資，且 Cummins 實際付款。",
+            "financial_effect": "合資取得的股東資金增加，Cummins 現金下降。7.8 億美元是剩餘承諾上限，實收額及已用於工程的金額均待核對。",
+            "alternative_explanation": "政府補助也可能降低剩餘承諾。可用 Cummins 明列的實付出資與補助抵減額區分兩者。",
+            "metric": "Cummins 公開確認對 Amplify 的實付出資額，作為合資收到該股東資金的代理指標，無法歸因至個別工程支出。",
+            "observation_period": "2024 年 7 月 1 日至 2028 年第三季末",
+            "public_source": "Cummins 已發布的 10-Q、10-K 合資投資及承諾附註",
+            "deadline": "2028-12-31",
+            "prediction": "期間累計實付出資大於零。",
+            "invalidation": "Cummins 確認同期間對 Amplify 的累計實付出資為零。",
+            "ranking_reason": "此項具名出資承諾直接連結 Cummins 現金與合資建廠資金，比推估其他股東的電池採購更能檢驗財務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-03-g3-h1",
+          "content_sha256": "2bd217ba5b5a605e085d958534502c4fd2f9501605d513256905f19784f068a3",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "Accelera",
+            "origin_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "affected_company": "Amplify Cell Technologies LLC",
+            "affected_business": "21 GWh 電池廠",
+            "affected_evidence_ids": [
+              "e1-03-facts:scope",
+              "e1-03-facts:capital"
+            ],
+            "mechanism": "若電池廠建置觸發出資要求，Cummins 的現金支出會成為合資收到的股東資金。從承諾轉為實付，是判斷 Cummins 資金壓力是否實現的關鍵。",
+            "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。相較於其後未催繳的情境，實付才會增加合資收到的現金。",
+            "condition": "合資為建廠要求出資，且 Cummins 實際付款。",
+            "financial_effect": "合資取得的股東資金增加，Cummins 現金下降。7.8 億美元是剩餘承諾上限，實收額及已用於工程的金額均待核對。",
+            "alternative_explanation": "政府補助也可能降低剩餘承諾。可用 Cummins 明列的實付出資與補助抵減額區分兩者。",
+            "metric": "Cummins 公開確認對 Amplify 的實付出資額，作為合資收到該股東資金的代理指標，無法歸因至個別工程支出。",
+            "observation_period": "2024 年 7 月 1 日至 2028 年第三季末",
+            "public_source": "Cummins 已發布的 10-Q、10-K 合資投資及承諾附註",
+            "deadline": "2028-12-31",
+            "prediction": "期間累計實付出資大於零。",
+            "invalidation": "Cummins 確認同期間對 Amplify 的累計實付出資為零。",
+            "ranking_reason": "此項具名出資承諾直接連結 Cummins 現金與合資建廠資金，比推估其他股東的電池採購更能檢驗財務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-03-g3.json",
+      "receipt_sha256": "f5de969d7154c19926516b8ff100098f31e1d572d1e262b27311e252dd07fee1",
+      "elapsed_seconds": 157.391,
+      "usage": {
+        "input_tokens": 20197,
+        "cached_input_tokens": 0,
+        "output_tokens": 5679,
+        "reasoning_output_tokens": 66
+      },
+      "failure_reason": null,
+      "gap": "沒有文件顯示 Cummins 已調動其他業務的資本預算，亦無其他股東的採購、技術供應或包銷承諾。量化建廠效果仍需實付出資、工程撥款及補助抵減明細。"
+    },
+    {
+      "trial_id": "E1-04-g1",
+      "case_id": "E1-04",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-g1-1",
+      "request_sha256": "285302c04f01cfebb72df97c4923789e2e1846ae08b8850b19c24cb0f35dd8b8",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-04-g1-h1",
+          "content_sha256": "366477a859e3944224df0930d2ec1a268ef2f862fcc7fe5ebc948b5fa1a7b21c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議提供特定投資標的。若 Blackstone 完成交割並出資，其在本案的投入資本增加，也讓 Digital Realty 能以投入物業、保留少數權益的方式參與開發。",
+            "baseline": "無此交易時，Blackstone 不會因本協議取得四園區權益或支付該筆對價。",
+            "condition": "Blackstone 實際投入資金並取得約定權益。簽約本身尚未完成這兩步。",
+            "financial_effect": "Blackstone 在本案的投入資本上升。預期初期投入約 7 億美元，實付金額、最終資金承擔及投資收益仍待揭露。",
+            "alternative_explanation": "Blackstone 的資料中心投資增加也可能來自其他項目。須以點名四園區合資的交割金額及權益辨識。",
+            "metric": "本案交割時 Blackstone 的實際初期出資額及取得權益比例。",
+            "observation_period": "簽約後至 2027-12-31 前已公開的交割或協議變更。",
+            "public_source": "Digital Realty 的後續 8-K、10-Q 或 10-K 合資交易附註。",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露顯示 Blackstone 初期投入約 7 億美元並取得 80% 權益。",
+            "invalidation": "同期交易披露顯示協議終止且未出資，或已交割的初期對價或持股比例實質偏離上述條款。",
+            "ranking_reason": "具名交易對手、預期初期金額及權益比例均有申報依據，實際交割最能驗證外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g1-h2",
+          "content_sha256": "fad58edfb3a60040360f63304c70c01b5c0bca1e5961f7d8a8a9cebfe935e0c4",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "若四園區進入執行階段，Digital Realty 可透過管理職責向合資收費，使服務收入成為持有 20% 權益以外的收益來源。",
+            "baseline": "若未成立本合資，Digital Realty 即使自行管理物業，也沒有本合資支付的管理費。",
+            "condition": "Digital Realty 開始提供約定服務，並符合費用認列條件。",
+            "financial_effect": "本案管理費收入可由零轉正。費率、計費基礎、服務期間及履約成本未揭露，無法估算淨利貢獻。",
+            "alternative_explanation": "公司整體管理費增加也可能來自其他合資。須有點名本案的已認列費用才能歸因。",
+            "metric": "有明確涵蓋本案服務期間的已認列管理費是否大於零。",
+            "observation_period": "自開始服務至 2027-12-31 前已公布的完整服務季度。",
+            "public_source": "Digital Realty 的 10-Q、10-K 合資或關係人交易附註，若有分列本案費用。",
+            "deadline": "2027-12-31",
+            "prediction": "本案至少一個完整服務季度認列正數管理費。",
+            "invalidation": "涵蓋同期全部已觀察完整服務季度的明確披露顯示，本案各季認列管理費均為零。",
+            "ranking_reason": "管理與收費安排已具名，但能否從公開申報分辨本案收入，以及收入能否覆蓋成本，均較出資路徑難以驗證。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-04-g1-h1",
+          "content_sha256": "366477a859e3944224df0930d2ec1a268ef2f862fcc7fe5ebc948b5fa1a7b21c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議提供特定投資標的。若 Blackstone 完成交割並出資，其在本案的投入資本增加，也讓 Digital Realty 能以投入物業、保留少數權益的方式參與開發。",
+            "baseline": "無此交易時，Blackstone 不會因本協議取得四園區權益或支付該筆對價。",
+            "condition": "Blackstone 實際投入資金並取得約定權益。簽約本身尚未完成這兩步。",
+            "financial_effect": "Blackstone 在本案的投入資本上升。預期初期投入約 7 億美元，實付金額、最終資金承擔及投資收益仍待揭露。",
+            "alternative_explanation": "Blackstone 的資料中心投資增加也可能來自其他項目。須以點名四園區合資的交割金額及權益辨識。",
+            "metric": "本案交割時 Blackstone 的實際初期出資額及取得權益比例。",
+            "observation_period": "簽約後至 2027-12-31 前已公開的交割或協議變更。",
+            "public_source": "Digital Realty 的後續 8-K、10-Q 或 10-K 合資交易附註。",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露顯示 Blackstone 初期投入約 7 億美元並取得 80% 權益。",
+            "invalidation": "同期交易披露顯示協議終止且未出資，或已交割的初期對價或持股比例實質偏離上述條款。",
+            "ranking_reason": "具名交易對手、預期初期金額及權益比例均有申報依據，實際交割最能驗證外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g1-h2",
+          "content_sha256": "fad58edfb3a60040360f63304c70c01b5c0bca1e5961f7d8a8a9cebfe935e0c4",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "若四園區進入執行階段，Digital Realty 可透過管理職責向合資收費，使服務收入成為持有 20% 權益以外的收益來源。",
+            "baseline": "若未成立本合資，Digital Realty 即使自行管理物業，也沒有本合資支付的管理費。",
+            "condition": "Digital Realty 開始提供約定服務，並符合費用認列條件。",
+            "financial_effect": "本案管理費收入可由零轉正。費率、計費基礎、服務期間及履約成本未揭露，無法估算淨利貢獻。",
+            "alternative_explanation": "公司整體管理費增加也可能來自其他合資。須有點名本案的已認列費用才能歸因。",
+            "metric": "有明確涵蓋本案服務期間的已認列管理費是否大於零。",
+            "observation_period": "自開始服務至 2027-12-31 前已公布的完整服務季度。",
+            "public_source": "Digital Realty 的 10-Q、10-K 合資或關係人交易附註，若有分列本案費用。",
+            "deadline": "2027-12-31",
+            "prediction": "本案至少一個完整服務季度認列正數管理費。",
+            "invalidation": "涵蓋同期全部已觀察完整服務季度的明確披露顯示，本案各季認列管理費均為零。",
+            "ranking_reason": "管理與收費安排已具名，但能否從公開申報分辨本案收入，以及收入能否覆蓋成本，均較出資路徑難以驗證。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-04-g1-h1",
+          "content_sha256": "366477a859e3944224df0930d2ec1a268ef2f862fcc7fe5ebc948b5fa1a7b21c",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議提供特定投資標的。若 Blackstone 完成交割並出資，其在本案的投入資本增加，也讓 Digital Realty 能以投入物業、保留少數權益的方式參與開發。",
+            "baseline": "無此交易時，Blackstone 不會因本協議取得四園區權益或支付該筆對價。",
+            "condition": "Blackstone 實際投入資金並取得約定權益。簽約本身尚未完成這兩步。",
+            "financial_effect": "Blackstone 在本案的投入資本上升。預期初期投入約 7 億美元，實付金額、最終資金承擔及投資收益仍待揭露。",
+            "alternative_explanation": "Blackstone 的資料中心投資增加也可能來自其他項目。須以點名四園區合資的交割金額及權益辨識。",
+            "metric": "本案交割時 Blackstone 的實際初期出資額及取得權益比例。",
+            "observation_period": "簽約後至 2027-12-31 前已公開的交割或協議變更。",
+            "public_source": "Digital Realty 的後續 8-K、10-Q 或 10-K 合資交易附註。",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露顯示 Blackstone 初期投入約 7 億美元並取得 80% 權益。",
+            "invalidation": "同期交易披露顯示協議終止且未出資，或已交割的初期對價或持股比例實質偏離上述條款。",
+            "ranking_reason": "具名交易對手、預期初期金額及權益比例均有申報依據，實際交割最能驗證外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g1-h2",
+          "content_sha256": "fad58edfb3a60040360f63304c70c01b5c0bca1e5961f7d8a8a9cebfe935e0c4",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "若四園區進入執行階段，Digital Realty 可透過管理職責向合資收費，使服務收入成為持有 20% 權益以外的收益來源。",
+            "baseline": "若未成立本合資，Digital Realty 即使自行管理物業，也沒有本合資支付的管理費。",
+            "condition": "Digital Realty 開始提供約定服務，並符合費用認列條件。",
+            "financial_effect": "本案管理費收入可由零轉正。費率、計費基礎、服務期間及履約成本未揭露，無法估算淨利貢獻。",
+            "alternative_explanation": "公司整體管理費增加也可能來自其他合資。須有點名本案的已認列費用才能歸因。",
+            "metric": "有明確涵蓋本案服務期間的已認列管理費是否大於零。",
+            "observation_period": "自開始服務至 2027-12-31 前已公布的完整服務季度。",
+            "public_source": "Digital Realty 的 10-Q、10-K 合資或關係人交易附註，若有分列本案費用。",
+            "deadline": "2027-12-31",
+            "prediction": "本案至少一個完整服務季度認列正數管理費。",
+            "invalidation": "涵蓋同期全部已觀察完整服務季度的明確披露顯示，本案各季認列管理費均為零。",
+            "ranking_reason": "管理與收費安排已具名，但能否從公開申報分辨本案收入，以及收入能否覆蓋成本，均較出資路徑難以驗證。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-04-g1.json",
+      "receipt_sha256": "300a13b28530f3c148fff8c46752eb8ead2eea2fa79682bac149cc2b333c3794",
+      "elapsed_seconds": 143.519,
+      "usage": {
+        "input_tokens": 20133,
+        "cached_input_tokens": 0,
+        "output_tokens": 4896,
+        "reasoning_output_tokens": 89
+      },
+      "failure_reason": null,
+      "gap": "尚無證據指向其他園區會取得本案節省的資本、人員或容量。管理費若只按公司合計披露，仍需本案計費條款、收入及履約成本才能衡量淨收益。"
+    },
+    {
+      "trial_id": "E1-04-g2",
+      "case_id": "E1-04",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-g2-1",
+      "request_sha256": "285302c04f01cfebb72df97c4923789e2e1846ae08b8850b19c24cb0f35dd8b8",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-04-g2-h1",
+          "content_sha256": "55acd68cf4a7a52ccc5d391b6e66a479751116cb44838a55b30e467cdfcc393d",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "協議讓 Blackstone 可透過合資取得四園區權益。若完成初期出資，Blackstone 對該案的已投入資本增加，也證實 Digital Realty 引入外部權益資本。",
+            "baseline": "簽約時披露的是預期初期投入約 7 億美元，實繳額待核。",
+            "condition": "Blackstone 完成交割，且交割披露確認資金已投入該合資。",
+            "financial_effect": "Blackstone 所管理投資載體的項目投入資本增加。約 7 億美元是初期出資預期，載體與 Blackstone 自有資金的分配未披露。",
+            "alternative_explanation": "Blackstone 旗下其他投資也會推升整體資本部署額。只有具名四園區合資的交割資料能辨別。",
+            "metric": "具名合資累計實繳初期出資及交割後持分",
+            "observation_period": "簽約後至 2027 年 12 月 31 日前已公開的交割或終止公告",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露確認 Blackstone 已向該合資投入資本並取得權益。",
+            "invalidation": "同期間披露確認安排已終止，Blackstone 對該合資的累計實繳額為零，亦未取得權益。",
+            "ranking_reason": "具名資方、預期金額與持分均已披露，交割資料可直接檢驗外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g2-h2",
+          "content_sha256": "53a5bb976f9a824b06b66abb78cd6877e70d87e4fe7492d75644d5adf6ca1cda",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "管理園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "合資引入外部業主資本，同時把開發與日常管理交給 Digital Realty。若服務開始並達到計費條件，公司可在保留少數權益之外取得管理費。",
+            "baseline": "若由公司單獨持有並自行管理，同案沒有外部合資方所對應的管理費。",
+            "condition": "服務已履行、符合合約計費條件，且公司可認列相關收入。",
+            "financial_effect": "可認列管理費收入增加。費率、計費基礎、會計沖銷與服務成本未披露，淨利貢獻無法量化。",
+            "alternative_explanation": "其他合資的收費亦可推升公司整體管理費。需以具名合資的服務與收費說明區分。",
+            "metric": "Digital Realty 對四園區合資已認列的管理費是否大於零",
+            "observation_period": "管理服務啟動後至 2027 年 12 月 31 日前已公布的報告期",
+            "public_source": "Digital Realty 10-Q 或 10-K 合資及關係人交易附註，若有單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "至少一期披露確認公司已就本案認列管理費。",
+            "invalidation": "同期間具名披露確認公司已提供服務，但截至觀察期末本案累計認列管理費為零。",
+            "ranking_reason": "管理委任已載明，可補充少數持股的收益來源，但收費規模及個案揭露能見度低於初期出資。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-04-g2-h1",
+          "content_sha256": "55acd68cf4a7a52ccc5d391b6e66a479751116cb44838a55b30e467cdfcc393d",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "協議讓 Blackstone 可透過合資取得四園區權益。若完成初期出資，Blackstone 對該案的已投入資本增加，也證實 Digital Realty 引入外部權益資本。",
+            "baseline": "簽約時披露的是預期初期投入約 7 億美元，實繳額待核。",
+            "condition": "Blackstone 完成交割，且交割披露確認資金已投入該合資。",
+            "financial_effect": "Blackstone 所管理投資載體的項目投入資本增加。約 7 億美元是初期出資預期，載體與 Blackstone 自有資金的分配未披露。",
+            "alternative_explanation": "Blackstone 旗下其他投資也會推升整體資本部署額。只有具名四園區合資的交割資料能辨別。",
+            "metric": "具名合資累計實繳初期出資及交割後持分",
+            "observation_period": "簽約後至 2027 年 12 月 31 日前已公開的交割或終止公告",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露確認 Blackstone 已向該合資投入資本並取得權益。",
+            "invalidation": "同期間披露確認安排已終止，Blackstone 對該合資的累計實繳額為零，亦未取得權益。",
+            "ranking_reason": "具名資方、預期金額與持分均已披露，交割資料可直接檢驗外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g2-h2",
+          "content_sha256": "53a5bb976f9a824b06b66abb78cd6877e70d87e4fe7492d75644d5adf6ca1cda",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "管理園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "合資引入外部業主資本，同時把開發與日常管理交給 Digital Realty。若服務開始並達到計費條件，公司可在保留少數權益之外取得管理費。",
+            "baseline": "若由公司單獨持有並自行管理，同案沒有外部合資方所對應的管理費。",
+            "condition": "服務已履行、符合合約計費條件，且公司可認列相關收入。",
+            "financial_effect": "可認列管理費收入增加。費率、計費基礎、會計沖銷與服務成本未披露，淨利貢獻無法量化。",
+            "alternative_explanation": "其他合資的收費亦可推升公司整體管理費。需以具名合資的服務與收費說明區分。",
+            "metric": "Digital Realty 對四園區合資已認列的管理費是否大於零",
+            "observation_period": "管理服務啟動後至 2027 年 12 月 31 日前已公布的報告期",
+            "public_source": "Digital Realty 10-Q 或 10-K 合資及關係人交易附註，若有單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "至少一期披露確認公司已就本案認列管理費。",
+            "invalidation": "同期間具名披露確認公司已提供服務，但截至觀察期末本案累計認列管理費為零。",
+            "ranking_reason": "管理委任已載明，可補充少數持股的收益來源，但收費規模及個案揭露能見度低於初期出資。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-04-g2-h1",
+          "content_sha256": "55acd68cf4a7a52ccc5d391b6e66a479751116cb44838a55b30e467cdfcc393d",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資 80% 權益",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "協議讓 Blackstone 可透過合資取得四園區權益。若完成初期出資，Blackstone 對該案的已投入資本增加，也證實 Digital Realty 引入外部權益資本。",
+            "baseline": "簽約時披露的是預期初期投入約 7 億美元，實繳額待核。",
+            "condition": "Blackstone 完成交割，且交割披露確認資金已投入該合資。",
+            "financial_effect": "Blackstone 所管理投資載體的項目投入資本增加。約 7 億美元是初期出資預期，載體與 Blackstone 自有資金的分配未披露。",
+            "alternative_explanation": "Blackstone 旗下其他投資也會推升整體資本部署額。只有具名四園區合資的交割資料能辨別。",
+            "metric": "具名合資累計實繳初期出資及交割後持分",
+            "observation_period": "簽約後至 2027 年 12 月 31 日前已公開的交割或終止公告",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "交割披露確認 Blackstone 已向該合資投入資本並取得權益。",
+            "invalidation": "同期間披露確認安排已終止，Blackstone 對該合資的累計實繳額為零，亦未取得權益。",
+            "ranking_reason": "具名資方、預期金額與持分均已披露，交割資料可直接檢驗外部資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g2-h2",
+          "content_sha256": "53a5bb976f9a824b06b66abb78cd6877e70d87e4fe7492d75644d5adf6ca1cda",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "管理園區開發及合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "合資引入外部業主資本，同時把開發與日常管理交給 Digital Realty。若服務開始並達到計費條件，公司可在保留少數權益之外取得管理費。",
+            "baseline": "若由公司單獨持有並自行管理，同案沒有外部合資方所對應的管理費。",
+            "condition": "服務已履行、符合合約計費條件，且公司可認列相關收入。",
+            "financial_effect": "可認列管理費收入增加。費率、計費基礎、會計沖銷與服務成本未披露，淨利貢獻無法量化。",
+            "alternative_explanation": "其他合資的收費亦可推升公司整體管理費。需以具名合資的服務與收費說明區分。",
+            "metric": "Digital Realty 對四園區合資已認列的管理費是否大於零",
+            "observation_period": "管理服務啟動後至 2027 年 12 月 31 日前已公布的報告期",
+            "public_source": "Digital Realty 10-Q 或 10-K 合資及關係人交易附註，若有單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "至少一期披露確認公司已就本案認列管理費。",
+            "invalidation": "同期間具名披露確認公司已提供服務，但截至觀察期末本案累計認列管理費為零。",
+            "ranking_reason": "管理委任已載明，可補充少數持股的收益來源，但收費規模及個案揭露能見度低於初期出資。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-04-g2.json",
+      "receipt_sha256": "62e1682af2b5853f00c476987203220330ffb108d522cb2e21d936620612f0cd",
+      "elapsed_seconds": 124.784,
+      "usage": {
+        "input_tokens": 20129,
+        "cached_input_tokens": 0,
+        "output_tokens": 4810,
+        "reasoning_output_tokens": 90
+      },
+      "failure_reason": null,
+      "gap": "未見節省的開發資金已撥予其他專案，也未見具名租戶或設備採購安排。管理委任可公開核實，若後續僅披露合併費用收入，個案收費仍需合約與帳務明細。"
+    },
+    {
+      "trial_id": "E1-04-g3",
+      "case_id": "E1-04",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-g3-1",
+      "request_sha256": "285302c04f01cfebb72df97c4923789e2e1846ae08b8850b19c24cb0f35dd8b8",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-04-g3-h1",
+          "content_sha256": "62bdc6a29c46606516f86d50dbdfc7869e4ff550e9e7f236136daca35ef79926",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議為 Blackstone 新增一筆開發投資。若完成初期出資並取得權益，Blackstone 一方將承擔項目資本風險，Digital Realty 也有了實際的共同出資方。",
+            "baseline": "無此交易時，Blackstone 不會因本協議對四園區投入初期資本。",
+            "condition": "交易完成，Blackstone 一方實際出資並取得合資權益。",
+            "financial_effect": "Blackstone 一方的項目投入資本增加。公告預期初期約 7 億美元，出資載體、上市公司自有資金占比及後續承諾額均未揭露。",
+            "alternative_explanation": "Blackstone 整體地產投資增加也可能來自其他交易。須以點名本合資、出資方及實際投入的公告辨別。",
+            "metric": "本合資交割時 Blackstone 一方的實際初期出資與取得權益",
+            "observation_period": "簽約後至 2027-12-31 已公開的交易結果",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "公開交割結果顯示 Blackstone 一方實際投入正額資本並取得合資權益，支持外部資本分擔機制。",
+            "invalidation": "同一交易的最終公告確認協議終止，Blackstone 一方實際出資與取得權益均為零。",
+            "ranking_reason": "此項排名第一，因協議點名出資方、預期金額及權益，交割結果可直接驗證資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g3-h2",
+          "content_sha256": "636e0ca7db96d9020c8a583e632c90e380bacd4a87fef5efee3289edd4a17361",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "保留少數權益後，Digital Realty 仍受約管理合資。若開始提供可計費服務，公司可在持股收益之外取得服務收入。",
+            "baseline": "若維持獨資自管，Digital Realty 沒有來自本合資的管理費收入。",
+            "condition": "合資啟動，Digital Realty 提供服務、達成計費條件，且按適用會計處理認列收入。",
+            "financial_effect": "本案對管理費收入的貢獻可由零轉正。費基、費率、認列方式與履約成本未知，無法估計營業利益。",
+            "alternative_explanation": "公司整體費收入也可能來自其他合資。只有明列本案已認列費用的揭露才能區分來源。",
+            "metric": "Digital Realty 公開指認歸屬本合資的累計管理費收入",
+            "observation_period": "簽約後至 2027-12-31 前已公布的報告期",
+            "public_source": "Digital Realty 10-Q、10-K 合資或關係人交易附註，若公司單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "若附註提供本案累計數，已認列管理費收入大於零。",
+            "invalidation": "公司明確揭露截至同一報告期，本案累計已認列管理費收入為零。",
+            "ranking_reason": "管理職責已有明文，能補充少數持股的收益來源，但可歸屬金額較難從公開財報辨認，故列第二。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-04-g3-h1",
+          "content_sha256": "62bdc6a29c46606516f86d50dbdfc7869e4ff550e9e7f236136daca35ef79926",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議為 Blackstone 新增一筆開發投資。若完成初期出資並取得權益，Blackstone 一方將承擔項目資本風險，Digital Realty 也有了實際的共同出資方。",
+            "baseline": "無此交易時，Blackstone 不會因本協議對四園區投入初期資本。",
+            "condition": "交易完成，Blackstone 一方實際出資並取得合資權益。",
+            "financial_effect": "Blackstone 一方的項目投入資本增加。公告預期初期約 7 億美元，出資載體、上市公司自有資金占比及後續承諾額均未揭露。",
+            "alternative_explanation": "Blackstone 整體地產投資增加也可能來自其他交易。須以點名本合資、出資方及實際投入的公告辨別。",
+            "metric": "本合資交割時 Blackstone 一方的實際初期出資與取得權益",
+            "observation_period": "簽約後至 2027-12-31 已公開的交易結果",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "公開交割結果顯示 Blackstone 一方實際投入正額資本並取得合資權益，支持外部資本分擔機制。",
+            "invalidation": "同一交易的最終公告確認協議終止，Blackstone 一方實際出資與取得權益均為零。",
+            "ranking_reason": "此項排名第一，因協議點名出資方、預期金額及權益，交割結果可直接驗證資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g3-h2",
+          "content_sha256": "636e0ca7db96d9020c8a583e632c90e380bacd4a87fef5efee3289edd4a17361",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "保留少數權益後，Digital Realty 仍受約管理合資。若開始提供可計費服務，公司可在持股收益之外取得服務收入。",
+            "baseline": "若維持獨資自管，Digital Realty 沒有來自本合資的管理費收入。",
+            "condition": "合資啟動，Digital Realty 提供服務、達成計費條件，且按適用會計處理認列收入。",
+            "financial_effect": "本案對管理費收入的貢獻可由零轉正。費基、費率、認列方式與履約成本未知，無法估計營業利益。",
+            "alternative_explanation": "公司整體費收入也可能來自其他合資。只有明列本案已認列費用的揭露才能區分來源。",
+            "metric": "Digital Realty 公開指認歸屬本合資的累計管理費收入",
+            "observation_period": "簽約後至 2027-12-31 前已公布的報告期",
+            "public_source": "Digital Realty 10-Q、10-K 合資或關係人交易附註，若公司單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "若附註提供本案累計數，已認列管理費收入大於零。",
+            "invalidation": "公司明確揭露截至同一報告期，本案累計已認列管理費收入為零。",
+            "ranking_reason": "管理職責已有明文，能補充少數持股的收益來源，但可歸屬金額較難從公開財報辨認，故列第二。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-04-g3-h1",
+          "content_sha256": "62bdc6a29c46606516f86d50dbdfc7869e4ff550e9e7f236136daca35ef79926",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Blackstone",
+            "affected_business": "合資",
+            "affected_evidence_ids": [
+              "e1-04-facts:interest"
+            ],
+            "mechanism": "四園區協議為 Blackstone 新增一筆開發投資。若完成初期出資並取得權益，Blackstone 一方將承擔項目資本風險，Digital Realty 也有了實際的共同出資方。",
+            "baseline": "無此交易時，Blackstone 不會因本協議對四園區投入初期資本。",
+            "condition": "交易完成，Blackstone 一方實際出資並取得合資權益。",
+            "financial_effect": "Blackstone 一方的項目投入資本增加。公告預期初期約 7 億美元，出資載體、上市公司自有資金占比及後續承諾額均未揭露。",
+            "alternative_explanation": "Blackstone 整體地產投資增加也可能來自其他交易。須以點名本合資、出資方及實際投入的公告辨別。",
+            "metric": "本合資交割時 Blackstone 一方的實際初期出資與取得權益",
+            "observation_period": "簽約後至 2027-12-31 已公開的交易結果",
+            "public_source": "Digital Realty 後續 8-K、定期申報合資附註或雙方交割公告",
+            "deadline": "2027-12-31",
+            "prediction": "公開交割結果顯示 Blackstone 一方實際投入正額資本並取得合資權益，支持外部資本分擔機制。",
+            "invalidation": "同一交易的最終公告確認協議終止，Blackstone 一方實際出資與取得權益均為零。",
+            "ranking_reason": "此項排名第一，因協議點名出資方、預期金額及權益，交割結果可直接驗證資本是否到位。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-04-g3-h2",
+          "content_sha256": "636e0ca7db96d9020c8a583e632c90e380bacd4a87fef5efee3289edd4a17361",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "hyperscale data center campuses",
+            "origin_evidence_ids": [
+              "e1-04-facts:agreement"
+            ],
+            "affected_company": "Digital Realty",
+            "affected_business": "合資的日常營運",
+            "affected_evidence_ids": [
+              "e1-04-facts:fee"
+            ],
+            "mechanism": "保留少數權益後，Digital Realty 仍受約管理合資。若開始提供可計費服務，公司可在持股收益之外取得服務收入。",
+            "baseline": "若維持獨資自管，Digital Realty 沒有來自本合資的管理費收入。",
+            "condition": "合資啟動，Digital Realty 提供服務、達成計費條件，且按適用會計處理認列收入。",
+            "financial_effect": "本案對管理費收入的貢獻可由零轉正。費基、費率、認列方式與履約成本未知，無法估計營業利益。",
+            "alternative_explanation": "公司整體費收入也可能來自其他合資。只有明列本案已認列費用的揭露才能區分來源。",
+            "metric": "Digital Realty 公開指認歸屬本合資的累計管理費收入",
+            "observation_period": "簽約後至 2027-12-31 前已公布的報告期",
+            "public_source": "Digital Realty 10-Q、10-K 合資或關係人交易附註，若公司單列本案",
+            "deadline": "2027-12-31",
+            "prediction": "若附註提供本案累計數，已認列管理費收入大於零。",
+            "invalidation": "公司明確揭露截至同一報告期，本案累計已認列管理費收入為零。",
+            "ranking_reason": "管理職責已有明文，能補充少數持股的收益來源，但可歸屬金額較難從公開財報辨認，故列第二。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-04-g3.json",
+      "receipt_sha256": "b9dfe735901ed50be32d1b62542c76e6018af41767ecc761578b19cbb8c1e45d",
+      "elapsed_seconds": 124.117,
+      "usage": {
+        "input_tokens": 20129,
+        "cached_input_tokens": 0,
+        "output_tokens": 4641,
+        "reasoning_output_tokens": 70
+      },
+      "failure_reason": null,
+      "gap": "未見 Digital Realty 將減少的資本需求轉投其他項目的決議。Blackstone 的出資載體與本案管理費明細也未公開；若後續僅披露集團合計數，仍無法量化兩端的公司層級影響。"
+    },
+    {
+      "trial_id": "E1-05-g1",
+      "case_id": "E1-05",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-g1-1",
+      "request_sha256": "fb63dc53c89d0b36f6ac0ed5f1deb6fa85d7f3a54a923caa12e24e5a34803166",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-05-g1-h1",
+          "content_sha256": "b6734bd42d6a6e75c6ff14bdb862bdb2c4508abfd343d8b23de74d76fc0eab0d",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團按計畫以長債置換收購橋貸，交易的資金需求會延續為長債利息負擔。",
+            "baseline": "無收購時，集團無須為這筆現金對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "Rio Tinto 確認新長債用於收購融資，且交易新增債務的利息超過同期間因交易而節省的融資費用。",
+            "financial_effect": "相對無收購情境，集團融資費用上升。金額取決於實際本金、有效利率、存續期間及省下的費用。",
+            "alternative_explanation": "既有債務重定價也會推高集團費用。須以發債用途、橋貸清償說明及利息附註辨識收購部分。",
+            "metric": "收購橋貸及置換長債在同一報告期的淨增融資費用",
+            "observation_period": "交割後至 2028 年底前已公布的半年或年度報告期，優先核對首次置換涵蓋期。",
+            "public_source": "Rio Tinto 融資公告、債券發行文件及財報借款與融資費用附註",
+            "deadline": "2028-12-31",
+            "prediction": "若能辨識收購融資，置換涵蓋期的交易淨增融資費用為正。",
+            "invalidation": "同一期、同一批收購融資的已披露條款與費用顯示，交易淨增融資費用為零或負。",
+            "ranking_reason": "現金對價已確定，長債置換有明確用途，對集團費用的傳導比推測各鋰項目之間的資源移轉更直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-05-g1-h1",
+          "content_sha256": "b6734bd42d6a6e75c6ff14bdb862bdb2c4508abfd343d8b23de74d76fc0eab0d",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團按計畫以長債置換收購橋貸，交易的資金需求會延續為長債利息負擔。",
+            "baseline": "無收購時，集團無須為這筆現金對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "Rio Tinto 確認新長債用於收購融資，且交易新增債務的利息超過同期間因交易而節省的融資費用。",
+            "financial_effect": "相對無收購情境，集團融資費用上升。金額取決於實際本金、有效利率、存續期間及省下的費用。",
+            "alternative_explanation": "既有債務重定價也會推高集團費用。須以發債用途、橋貸清償說明及利息附註辨識收購部分。",
+            "metric": "收購橋貸及置換長債在同一報告期的淨增融資費用",
+            "observation_period": "交割後至 2028 年底前已公布的半年或年度報告期，優先核對首次置換涵蓋期。",
+            "public_source": "Rio Tinto 融資公告、債券發行文件及財報借款與融資費用附註",
+            "deadline": "2028-12-31",
+            "prediction": "若能辨識收購融資，置換涵蓋期的交易淨增融資費用為正。",
+            "invalidation": "同一期、同一批收購融資的已披露條款與費用顯示，交易淨增融資費用為零或負。",
+            "ranking_reason": "現金對價已確定，長債置換有明確用途，對集團費用的傳導比推測各鋰項目之間的資源移轉更直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-05-g1-h1",
+          "content_sha256": "b6734bd42d6a6e75c6ff14bdb862bdb2c4508abfd343d8b23de74d76fc0eab0d",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團按計畫以長債置換收購橋貸，交易的資金需求會延續為長債利息負擔。",
+            "baseline": "無收購時，集團無須為這筆現金對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "Rio Tinto 確認新長債用於收購融資，且交易新增債務的利息超過同期間因交易而節省的融資費用。",
+            "financial_effect": "相對無收購情境，集團融資費用上升。金額取決於實際本金、有效利率、存續期間及省下的費用。",
+            "alternative_explanation": "既有債務重定價也會推高集團費用。須以發債用途、橋貸清償說明及利息附註辨識收購部分。",
+            "metric": "收購橋貸及置換長債在同一報告期的淨增融資費用",
+            "observation_period": "交割後至 2028 年底前已公布的半年或年度報告期，優先核對首次置換涵蓋期。",
+            "public_source": "Rio Tinto 融資公告、債券發行文件及財報借款與融資費用附註",
+            "deadline": "2028-12-31",
+            "prediction": "若能辨識收購融資，置換涵蓋期的交易淨增融資費用為正。",
+            "invalidation": "同一期、同一批收購融資的已披露條款與費用顯示，交易淨增融資費用為零或負。",
+            "ranking_reason": "現金對價已確定，長債置換有明確用途，對集團費用的傳導比推測各鋰項目之間的資源移轉更直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-05-g1.json",
+      "receipt_sha256": "8e60d51db16b21b75ba56955090c55ed36f885b6c3ae921e2d6331c8b2b9fe59",
+      "elapsed_seconds": 115.122,
+      "usage": {
+        "input_tokens": 20062,
+        "cached_input_tokens": 0,
+        "output_tokens": 4012,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "Rincon 納入投組已有公告，但未見收購引起的資本支出、人員或設備調撥。要判定排擠或協同效果，需有具名項目的配置變動、原預算及時程。"
+    },
+    {
+      "trial_id": "E1-05-g2",
+      "case_id": "E1-05",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-g2-1",
+      "request_sha256": "fb63dc53c89d0b36f6ac0ed5f1deb6fa85d7f3a54a923caa12e24e5a34803166",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-05-g2-h1",
+          "content_sha256": "e0f957378479df00482bb1c6d77a91898c94a7ff664ecc6f23d4c9b2f20f7fe5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "long-term debt financing",
+            "affected_evidence_ids": [
+              "e1-05-source:original",
+              "e1-05-facts:funding"
+            ],
+            "mechanism": "每股 5.85 美元的現金收購已完成。若集團依計畫以長債承接收購橋貸，交割所需資金會轉為跨期利息負擔。",
+            "baseline": "未收購時，集團無須為這筆對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "集團實際動用橋貸，其後發行有息長債，並在公開文件中指明所得款項用於償還該筆收購借款。",
+            "financial_effect": "相對未收購，集團新增利息成本。金額取決於可歸屬本金、有效利率及存續期間；長債相對橋貸的成本方向另取決於兩者條款。",
+            "alternative_explanation": "其他到期債務的再融資也會增加當期發債額。應核對發行文件的資金用途與年報借款附註所列橋貸償還額。",
+            "metric": "明示用於置換本案橋貸的長債本金，以及該本金的有效利率或票息與期限。",
+            "observation_period": "交割後至 2028 年底已公告的融資交易及最近一期已刊財報。",
+            "public_source": "Rio Tinto 債券發行文件、融資公告及年報借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "文件可辨認出正額有息長債用於置換本案橋貸。",
+            "invalidation": "同一觀察期的資金說明確認本案橋貸已全數以非長債資金清償，用於置換的有息長債本金為零。",
+            "ranking_reason": "現金對價已支付且公司明示長債置換計畫，資金用途比推測鋰資產間的資本重分配更能辨認交易影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-05-g2-h1",
+          "content_sha256": "e0f957378479df00482bb1c6d77a91898c94a7ff664ecc6f23d4c9b2f20f7fe5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "long-term debt financing",
+            "affected_evidence_ids": [
+              "e1-05-source:original",
+              "e1-05-facts:funding"
+            ],
+            "mechanism": "每股 5.85 美元的現金收購已完成。若集團依計畫以長債承接收購橋貸，交割所需資金會轉為跨期利息負擔。",
+            "baseline": "未收購時，集團無須為這筆對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "集團實際動用橋貸，其後發行有息長債，並在公開文件中指明所得款項用於償還該筆收購借款。",
+            "financial_effect": "相對未收購，集團新增利息成本。金額取決於可歸屬本金、有效利率及存續期間；長債相對橋貸的成本方向另取決於兩者條款。",
+            "alternative_explanation": "其他到期債務的再融資也會增加當期發債額。應核對發行文件的資金用途與年報借款附註所列橋貸償還額。",
+            "metric": "明示用於置換本案橋貸的長債本金，以及該本金的有效利率或票息與期限。",
+            "observation_period": "交割後至 2028 年底已公告的融資交易及最近一期已刊財報。",
+            "public_source": "Rio Tinto 債券發行文件、融資公告及年報借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "文件可辨認出正額有息長債用於置換本案橋貸。",
+            "invalidation": "同一觀察期的資金說明確認本案橋貸已全數以非長債資金清償，用於置換的有息長債本金為零。",
+            "ranking_reason": "現金對價已支付且公司明示長債置換計畫，資金用途比推測鋰資產間的資本重分配更能辨認交易影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-05-g2-h1",
+          "content_sha256": "e0f957378479df00482bb1c6d77a91898c94a7ff664ecc6f23d4c9b2f20f7fe5",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "long-term debt financing",
+            "affected_evidence_ids": [
+              "e1-05-source:original",
+              "e1-05-facts:funding"
+            ],
+            "mechanism": "每股 5.85 美元的現金收購已完成。若集團依計畫以長債承接收購橋貸，交割所需資金會轉為跨期利息負擔。",
+            "baseline": "未收購時，集團無須為這筆對價舉債。67 億美元是交易金額，實際借款本金待核。",
+            "condition": "集團實際動用橋貸，其後發行有息長債，並在公開文件中指明所得款項用於償還該筆收購借款。",
+            "financial_effect": "相對未收購，集團新增利息成本。金額取決於可歸屬本金、有效利率及存續期間；長債相對橋貸的成本方向另取決於兩者條款。",
+            "alternative_explanation": "其他到期債務的再融資也會增加當期發債額。應核對發行文件的資金用途與年報借款附註所列橋貸償還額。",
+            "metric": "明示用於置換本案橋貸的長債本金，以及該本金的有效利率或票息與期限。",
+            "observation_period": "交割後至 2028 年底已公告的融資交易及最近一期已刊財報。",
+            "public_source": "Rio Tinto 債券發行文件、融資公告及年報借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "文件可辨認出正額有息長債用於置換本案橋貸。",
+            "invalidation": "同一觀察期的資金說明確認本案橋貸已全數以非長債資金清償，用於置換的有息長債本金為零。",
+            "ranking_reason": "現金對價已支付且公司明示長債置換計畫，資金用途比推測鋰資產間的資本重分配更能辨認交易影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-05-g2.json",
+      "receipt_sha256": "a41d7bc96798950c3356eb2b91bc17149c02160b81442f4464e8268617e0dfcf",
+      "elapsed_seconds": 92.655,
+      "usage": {
+        "input_tokens": 20064,
+        "cached_input_tokens": 0,
+        "output_tokens": 3944,
+        "reasoning_output_tokens": 83
+      },
+      "failure_reason": null,
+      "gap": "Rincon 納入同一投組，但缺少整合前後的專案預算、設備或人員調撥公告，無從判定收購會加速或擠壓 Rincon 投資。資料亦未點名具合約關係的客戶、供應商或貸款機構。"
+    },
+    {
+      "trial_id": "E1-05-g3",
+      "case_id": "E1-05",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-g3-1",
+      "request_sha256": "fb63dc53c89d0b36f6ac0ed5f1deb6fa85d7f3a54a923caa12e24e5a34803166",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-05-g3-h1",
+          "content_sha256": "a19b207b334ad9903025f119cbc5465fec4931e2f68196ba826052f6330111c8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團依計畫以長債接替收購橋貸，收購的資金需求會轉為集團跨期付息義務。",
+            "baseline": "無收購時，集團無須為這筆交易舉債。交易對價已確定，橋貸動用額及長債本金仍待核實。",
+            "condition": "Rio Tinto 實際動用橋貸，再發行計息長債，並公開說明所得款項用於償還該筆橋貸。",
+            "financial_effect": "相對無交易基準，付息將增加集團現金流出。相對續用橋貸的成本差額則取決於兩者利率、費用與存續期間。",
+            "alternative_explanation": "集團也可能為一般到期債務再融資。須以募集資金用途或借款附註辨別，單看發債總額無法歸因。",
+            "metric": "公開文件可歸屬於置換收購橋貸的長債本金及其合約利息。",
+            "observation_period": "交割後至 2028-12-31 公開的融資交易。",
+            "public_source": "Rio Tinto 發債文件的資金用途與利率條款，以及半年報或年報的借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "可核實的置換本金大於零，且該筆長債帶來正的合約利息。",
+            "invalidation": "同一期間的還款及資金用途披露確認收購橋貸全數以自有資金清償，用於置換的長債本金及其合約利息均為零。",
+            "ranking_reason": "現金對價已確定，且公司點名融資用途，因此集團付息是最直接、也最有機會從公開文件核對的跨業務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-05-g3-h1",
+          "content_sha256": "a19b207b334ad9903025f119cbc5465fec4931e2f68196ba826052f6330111c8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團依計畫以長債接替收購橋貸，收購的資金需求會轉為集團跨期付息義務。",
+            "baseline": "無收購時，集團無須為這筆交易舉債。交易對價已確定，橋貸動用額及長債本金仍待核實。",
+            "condition": "Rio Tinto 實際動用橋貸，再發行計息長債，並公開說明所得款項用於償還該筆橋貸。",
+            "financial_effect": "相對無交易基準，付息將增加集團現金流出。相對續用橋貸的成本差額則取決於兩者利率、費用與存續期間。",
+            "alternative_explanation": "集團也可能為一般到期債務再融資。須以募集資金用途或借款附註辨別，單看發債總額無法歸因。",
+            "metric": "公開文件可歸屬於置換收購橋貸的長債本金及其合約利息。",
+            "observation_period": "交割後至 2028-12-31 公開的融資交易。",
+            "public_source": "Rio Tinto 發債文件的資金用途與利率條款，以及半年報或年報的借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "可核實的置換本金大於零，且該筆長債帶來正的合約利息。",
+            "invalidation": "同一期間的還款及資金用途披露確認收購橋貸全數以自有資金清償，用於置換的長債本金及其合約利息均為零。",
+            "ranking_reason": "現金對價已確定，且公司點名融資用途，因此集團付息是最直接、也最有機會從公開文件核對的跨業務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-05-g3-h1",
+          "content_sha256": "a19b207b334ad9903025f119cbc5465fec4931e2f68196ba826052f6330111c8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "Arcadium Lithium",
+            "origin_evidence_ids": [
+              "e1-05-facts:deal",
+              "e1-05-facts:funding"
+            ],
+            "affected_company": "Rio Tinto",
+            "affected_business": "長期債務融資",
+            "affected_evidence_ids": [
+              "e1-05-facts:funding",
+              "e1-05-source:original"
+            ],
+            "mechanism": "67 億美元現金收購已完成。若集團依計畫以長債接替收購橋貸，收購的資金需求會轉為集團跨期付息義務。",
+            "baseline": "無收購時，集團無須為這筆交易舉債。交易對價已確定，橋貸動用額及長債本金仍待核實。",
+            "condition": "Rio Tinto 實際動用橋貸，再發行計息長債，並公開說明所得款項用於償還該筆橋貸。",
+            "financial_effect": "相對無交易基準，付息將增加集團現金流出。相對續用橋貸的成本差額則取決於兩者利率、費用與存續期間。",
+            "alternative_explanation": "集團也可能為一般到期債務再融資。須以募集資金用途或借款附註辨別，單看發債總額無法歸因。",
+            "metric": "公開文件可歸屬於置換收購橋貸的長債本金及其合約利息。",
+            "observation_period": "交割後至 2028-12-31 公開的融資交易。",
+            "public_source": "Rio Tinto 發債文件的資金用途與利率條款，以及半年報或年報的借款附註。",
+            "deadline": "2028-12-31",
+            "prediction": "可核實的置換本金大於零，且該筆長債帶來正的合約利息。",
+            "invalidation": "同一期間的還款及資金用途披露確認收購橋貸全數以自有資金清償，用於置換的長債本金及其合約利息均為零。",
+            "ranking_reason": "現金對價已確定，且公司點名融資用途，因此集團付息是最直接、也最有機會從公開文件核對的跨業務影響。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-05-g3.json",
+      "receipt_sha256": "5a8bab9391f93f18091a4a83c5075b8ea67cfa46acc4eb26e6a403630dd76d9c",
+      "elapsed_seconds": 113.896,
+      "usage": {
+        "input_tokens": 20064,
+        "cached_input_tokens": 0,
+        "output_tokens": 4270,
+        "reasoning_output_tokens": 82
+      },
+      "failure_reason": null,
+      "gap": "Rincon 已納入投組，但缺少收購前後的項目預算、人員或設備調撥資料，無法判斷交割是否加快或排擠其建設。亦無具名客戶、供應商或採購承諾可支持外部傳導。"
+    },
+    {
+      "trial_id": "E1-06-g1",
+      "case_id": "E1-06",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-06-g1-1",
+      "request_sha256": "f147dfcddbd71a4975b1a83625848d9dbbf747b28444cf714124462e96bbba2d",
+      "status": "error",
+      "started": true,
+      "raw_candidates": null,
+      "admitted_candidates": null,
+      "selected_candidates": null,
+      "receipt": "receipts/generation/E1-06-g1.json",
+      "receipt_sha256": "d86bc5e3e94569eb91d1f416fbf146c4e7ca547d0536de453de34a47000e11a6",
+      "elapsed_seconds": 4.048,
+      "usage": null,
+      "failure_reason": "rate_limit"
+    },
+    {
+      "trial_id": "E1-06-g2",
+      "case_id": "E1-06",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-06-g2-1",
+      "request_sha256": "f147dfcddbd71a4975b1a83625848d9dbbf747b28444cf714124462e96bbba2d",
+      "status": "error",
+      "started": true,
+      "raw_candidates": null,
+      "admitted_candidates": null,
+      "selected_candidates": null,
+      "receipt": "receipts/generation/E1-06-g2.json",
+      "receipt_sha256": "1debf937cf078239a1d29b15800816a021a7a70aa4ca9c334ec7cd4424073634",
+      "elapsed_seconds": 3.529,
+      "usage": null,
+      "failure_reason": "rate_limit"
+    },
+    {
+      "trial_id": "E1-06-g3",
+      "case_id": "E1-06",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-06-g3-1",
+      "request_sha256": "f147dfcddbd71a4975b1a83625848d9dbbf747b28444cf714124462e96bbba2d",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-06-g3-h1",
+          "content_sha256": "be3b9357af5b431d74d983ab1c43e076a4c55bd528dc4f3e8254e590c89b2aca",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "三項 DXd ADC 候選",
+            "origin_evidence_ids": [
+              "e1-06-facts:agreement",
+              "e1-06-facts:cash"
+            ],
+            "affected_company": "Daiichi Sankyo",
+            "affected_business": "三項 DXd ADC 候選",
+            "affected_evidence_ids": [
+              "e1-06-facts:agreement",
+              "e1-06-facts:cash"
+            ],
+            "mechanism": "Merck 為取得合作權利承諾支付前金及續期款。履約付款會增加 Daiichi Sankyo 這項合作的現金流入，並可用來核對 Merck 的付款進度。",
+            "baseline": "若未簽約，Daiichi Sankyo 沒有這筆來自 Merck 的合約收款。",
+            "condition": "Merck 依約支付 40 億美元前金及兩年內的 15 億美元續期款。",
+            "financial_effect": "全數支付時，Daiichi Sankyo 累計合約現金流入為 55 億美元。當期收入及利潤另取決於履約義務、認列時程與成本。",
+            "alternative_explanation": "其他授權案也可增加 Daiichi Sankyo 的現金流入，須以註明 Merck 合作案的收款說明辨別。",
+            "metric": "Daiichi Sankyo 就本案累計實收的前金及續期款，以合約美元計",
+            "observation_period": "自 2023 年 10 月簽約起至公告所述兩年付款窗口屆滿",
+            "public_source": "Daiichi Sankyo 決算資料或年度報告的合作說明，以及雙方具名的付款公告",
+            "deadline": "2026-12-31",
+            "prediction": "若依原時程全數履約，兩年窗口內本案累計實收 55 億美元。",
+            "invalidation": "Daiichi Sankyo 或雙方明確揭露，兩年窗口屆滿時本案累計實收低於 55 億美元。僅有遞延收入餘額無法判定收款差額。",
+            "ranking_reason": "前金與續期款有具名收款方、合約金額及付款窗口，最能從對手方驗證 Merck 的現金負擔。"
+          },
+          "ordinal": 1,
+          "admitted": false,
+          "rejection_reasons": [
+            "same_origin_and_affected_business"
+          ],
+          "unavailable_evidence_ids": []
+        },
+        {
+          "candidate_id": "E1-06-g3-h2",
+          "content_sha256": "9198062a4684ae7fd3f38493a9cd8e11dd599ab5862889fee0f1735cbaf26580",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "raludotatug deruxtecan",
+            "origin_evidence_ids": [
+              "e1-06-facts:rdshare"
+            ],
+            "affected_company": "Daiichi Sankyo",
+            "affected_business": "三項 DXd ADC 候選",
+            "affected_evidence_ids": [
+              "e1-06-facts:agreement",
+              "e1-06-facts:rdshare"
+            ],
+            "mechanism": "若雙方推進 raludotatug deruxtecan 並發生合資格成本，Merck 的分攤會降低 Daiichi Sankyo 自行負擔同一開發工作的資金需求。",
+            "baseline": "以 Daiichi Sankyo 在沒有本協議下仍執行相同開發工作、且未另獲資助為比較基準。",
+            "condition": "實際發生屬於首 20 億美元範圍的合資格研發成本，並按公告比例結算。",
+            "financial_effect": "每發生 1 美元合資格成本，Merck 負擔 0.75 美元。該級距用滿時分攤額為 15 億美元，期內已用額及結算時點未知。",
+            "alternative_explanation": "開發活動縮減也會降低 Daiichi Sankyo 的支出；須見雙方明確確認本品有成本分攤，才能辨別。",
+            "metric": "雙方是否確認 Merck 本期對該品首段合資格研發成本有正額分攤",
+            "observation_period": "簽約後至雙方於 2026 年底前已公布的最近一期，按揭露涵蓋期間核對",
+            "public_source": "雙方具名合作更新或定期財報的共同開發說明；集團研發費只能作背景比較",
+            "deadline": "2026-12-31",
+            "prediction": "若期內已有合資格成本並依約結算，該期間 Merck 分攤額大於零，Daiichi Sankyo 因而少負擔部分開發成本。",
+            "invalidation": "雙方在涵蓋同一期間的結算說明中明確確認，本品首段成本由 Daiichi Sankyo 全額負擔，Merck 分攤為零。",
+            "ranking_reason": "分攤比例直接影響雙方開發負擔，但實際投入及產品別結算能見度低於固定付款。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-06-g3-h2",
+          "content_sha256": "9198062a4684ae7fd3f38493a9cd8e11dd599ab5862889fee0f1735cbaf26580",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "raludotatug deruxtecan",
+            "origin_evidence_ids": [
+              "e1-06-facts:rdshare"
+            ],
+            "affected_company": "Daiichi Sankyo",
+            "affected_business": "三項 DXd ADC 候選",
+            "affected_evidence_ids": [
+              "e1-06-facts:agreement",
+              "e1-06-facts:rdshare"
+            ],
+            "mechanism": "若雙方推進 raludotatug deruxtecan 並發生合資格成本，Merck 的分攤會降低 Daiichi Sankyo 自行負擔同一開發工作的資金需求。",
+            "baseline": "以 Daiichi Sankyo 在沒有本協議下仍執行相同開發工作、且未另獲資助為比較基準。",
+            "condition": "實際發生屬於首 20 億美元範圍的合資格研發成本，並按公告比例結算。",
+            "financial_effect": "每發生 1 美元合資格成本，Merck 負擔 0.75 美元。該級距用滿時分攤額為 15 億美元，期內已用額及結算時點未知。",
+            "alternative_explanation": "開發活動縮減也會降低 Daiichi Sankyo 的支出；須見雙方明確確認本品有成本分攤，才能辨別。",
+            "metric": "雙方是否確認 Merck 本期對該品首段合資格研發成本有正額分攤",
+            "observation_period": "簽約後至雙方於 2026 年底前已公布的最近一期，按揭露涵蓋期間核對",
+            "public_source": "雙方具名合作更新或定期財報的共同開發說明；集團研發費只能作背景比較",
+            "deadline": "2026-12-31",
+            "prediction": "若期內已有合資格成本並依約結算，該期間 Merck 分攤額大於零，Daiichi Sankyo 因而少負擔部分開發成本。",
+            "invalidation": "雙方在涵蓋同一期間的結算說明中明確確認，本品首段成本由 Daiichi Sankyo 全額負擔，Merck 分攤為零。",
+            "ranking_reason": "分攤比例直接影響雙方開發負擔，但實際投入及產品別結算能見度低於固定付款。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-06-g3-h2",
+          "content_sha256": "9198062a4684ae7fd3f38493a9cd8e11dd599ab5862889fee0f1735cbaf26580",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "counterparty",
+            "origin_business": "raludotatug deruxtecan",
+            "origin_evidence_ids": [
+              "e1-06-facts:rdshare"
+            ],
+            "affected_company": "Daiichi Sankyo",
+            "affected_business": "三項 DXd ADC 候選",
+            "affected_evidence_ids": [
+              "e1-06-facts:agreement",
+              "e1-06-facts:rdshare"
+            ],
+            "mechanism": "若雙方推進 raludotatug deruxtecan 並發生合資格成本，Merck 的分攤會降低 Daiichi Sankyo 自行負擔同一開發工作的資金需求。",
+            "baseline": "以 Daiichi Sankyo 在沒有本協議下仍執行相同開發工作、且未另獲資助為比較基準。",
+            "condition": "實際發生屬於首 20 億美元範圍的合資格研發成本，並按公告比例結算。",
+            "financial_effect": "每發生 1 美元合資格成本，Merck 負擔 0.75 美元。該級距用滿時分攤額為 15 億美元，期內已用額及結算時點未知。",
+            "alternative_explanation": "開發活動縮減也會降低 Daiichi Sankyo 的支出；須見雙方明確確認本品有成本分攤，才能辨別。",
+            "metric": "雙方是否確認 Merck 本期對該品首段合資格研發成本有正額分攤",
+            "observation_period": "簽約後至雙方於 2026 年底前已公布的最近一期，按揭露涵蓋期間核對",
+            "public_source": "雙方具名合作更新或定期財報的共同開發說明；集團研發費只能作背景比較",
+            "deadline": "2026-12-31",
+            "prediction": "若期內已有合資格成本並依約結算，該期間 Merck 分攤額大於零，Daiichi Sankyo 因而少負擔部分開發成本。",
+            "invalidation": "雙方在涵蓋同一期間的結算說明中明確確認，本品首段成本由 Daiichi Sankyo 全額負擔，Merck 分攤為零。",
+            "ranking_reason": "分攤比例直接影響雙方開發負擔，但實際投入及產品別結算能見度低於固定付款。"
+          },
+          "ordinal": 2,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-06-g3.json",
+      "receipt_sha256": "7f209ff445083d36e9afeb6530467696bffe44a755f905fe7161378e200b019c",
+      "elapsed_seconds": 118.305,
+      "usage": {
+        "input_tokens": 20436,
+        "cached_input_tokens": 0,
+        "output_tokens": 5358,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "1 條候選未通過業務名稱、時點引文或查核條件核對。 沒有資料顯示 Merck 為此案削減其他具名研發計畫，也未披露 Daiichi Sankyo 將收款投入哪項業務。產品別分攤若未公開，須取得專案結算紀錄才能量化。"
+    },
+    {
+      "trial_id": "E1-07-g1",
+      "case_id": "E1-07",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-g1-1",
+      "request_sha256": "ee63b04d7df9e057e51a166bedbf6fe0238f3ad4998e109b4df6b04f3d94b142",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-07-g1-h1",
+          "content_sha256": "5aa267f3edd199b43da5e58ccf10580d662015c6f94fd36c3fa230ea750ecba5",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-facts:timing"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "mechanism": "Microsoft 已簽訂 20 年承購協議。若 Crane 商轉並開始依約供電，Microsoft 為 PJM 資料中心清潔電力目標所作的採購，便有一部分進入履約階段，也提高對 Constellation 售電收入來源的信心。",
+            "baseline": "相較沒有此協議的情境，Microsoft 已取得具名的長期採購來源。截至研究截點，已確認的進度為簽約。",
+            "condition": "Crane 取得必要許可、完成重啟並商轉，雙方開始依協議交付及結算電量。",
+            "financial_effect": "相較本案尚未供電時，Microsoft 在本協議下的購電支出會隨有價交付增加。相對其他電源的淨成本方向，取決於每期結算電量、價格與替代採購成本。",
+            "alternative_explanation": "Microsoft 也可透過其他電源推進清潔電力目標。須看到具名 Crane 協議的交付狀態，整體清潔電力採購量無法辨別來源。",
+            "metric": "Crane 對 Microsoft 的協議是否已開始交付電力，作為採購履約的營運指標。",
+            "observation_period": "自公司預期的 2028 年上線年度至 2029 年底。",
+            "public_source": "Constellation 的 Crane 專案進度公告，或 Microsoft 具名提及本協議的能源採購公告。",
+            "deadline": "2029-12-31",
+            "prediction": "期末前至少一方公開確認 Crane 已開始依該協議向 Microsoft 供電。",
+            "invalidation": "任一方明確確認至 2029 年底該協議仍未開始供電，或已於首次交付前終止。",
+            "ranking_reason": "此案列首位，因雙方已有具名的 20 年承購承諾，首次交付可同時檢驗客戶採購與電廠售電兩端。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-07-g1-h1",
+          "content_sha256": "5aa267f3edd199b43da5e58ccf10580d662015c6f94fd36c3fa230ea750ecba5",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-facts:timing"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "mechanism": "Microsoft 已簽訂 20 年承購協議。若 Crane 商轉並開始依約供電，Microsoft 為 PJM 資料中心清潔電力目標所作的採購，便有一部分進入履約階段，也提高對 Constellation 售電收入來源的信心。",
+            "baseline": "相較沒有此協議的情境，Microsoft 已取得具名的長期採購來源。截至研究截點，已確認的進度為簽約。",
+            "condition": "Crane 取得必要許可、完成重啟並商轉，雙方開始依協議交付及結算電量。",
+            "financial_effect": "相較本案尚未供電時，Microsoft 在本協議下的購電支出會隨有價交付增加。相對其他電源的淨成本方向，取決於每期結算電量、價格與替代採購成本。",
+            "alternative_explanation": "Microsoft 也可透過其他電源推進清潔電力目標。須看到具名 Crane 協議的交付狀態，整體清潔電力採購量無法辨別來源。",
+            "metric": "Crane 對 Microsoft 的協議是否已開始交付電力，作為採購履約的營運指標。",
+            "observation_period": "自公司預期的 2028 年上線年度至 2029 年底。",
+            "public_source": "Constellation 的 Crane 專案進度公告，或 Microsoft 具名提及本協議的能源採購公告。",
+            "deadline": "2029-12-31",
+            "prediction": "期末前至少一方公開確認 Crane 已開始依該協議向 Microsoft 供電。",
+            "invalidation": "任一方明確確認至 2029 年底該協議仍未開始供電，或已於首次交付前終止。",
+            "ranking_reason": "此案列首位，因雙方已有具名的 20 年承購承諾，首次交付可同時檢驗客戶採購與電廠售電兩端。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-07-g1-h1",
+          "content_sha256": "5aa267f3edd199b43da5e58ccf10580d662015c6f94fd36c3fa230ea750ecba5",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-facts:timing"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "mechanism": "Microsoft 已簽訂 20 年承購協議。若 Crane 商轉並開始依約供電，Microsoft 為 PJM 資料中心清潔電力目標所作的採購，便有一部分進入履約階段，也提高對 Constellation 售電收入來源的信心。",
+            "baseline": "相較沒有此協議的情境，Microsoft 已取得具名的長期採購來源。截至研究截點，已確認的進度為簽約。",
+            "condition": "Crane 取得必要許可、完成重啟並商轉，雙方開始依協議交付及結算電量。",
+            "financial_effect": "相較本案尚未供電時，Microsoft 在本協議下的購電支出會隨有價交付增加。相對其他電源的淨成本方向，取決於每期結算電量、價格與替代採購成本。",
+            "alternative_explanation": "Microsoft 也可透過其他電源推進清潔電力目標。須看到具名 Crane 協議的交付狀態，整體清潔電力採購量無法辨別來源。",
+            "metric": "Crane 對 Microsoft 的協議是否已開始交付電力，作為採購履約的營運指標。",
+            "observation_period": "自公司預期的 2028 年上線年度至 2029 年底。",
+            "public_source": "Constellation 的 Crane 專案進度公告，或 Microsoft 具名提及本協議的能源採購公告。",
+            "deadline": "2029-12-31",
+            "prediction": "期末前至少一方公開確認 Crane 已開始依該協議向 Microsoft 供電。",
+            "invalidation": "任一方明確確認至 2029 年底該協議仍未開始供電，或已於首次交付前終止。",
+            "ranking_reason": "此案列首位，因雙方已有具名的 20 年承購承諾，首次交付可同時檢驗客戶採購與電廠售電兩端。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-07-g1.json",
+      "receipt_sha256": "83b650e8d695caf84ff13c83e5731e91ad555215f3618cd6af1f45ba806d2cd6",
+      "elapsed_seconds": 116.729,
+      "usage": {
+        "input_tokens": 20134,
+        "cached_input_tokens": 0,
+        "output_tokens": 4529,
+        "reasoning_output_tokens": 20
+      },
+      "failure_reason": null,
+      "gap": "未見 Constellation 為重啟而自其他具名專案調撥資本、人員或設備的證據。Microsoft 合約的價格、保底電量、起付條件及替代採購成本亦未揭露。"
+    },
+    {
+      "trial_id": "E1-07-g2",
+      "case_id": "E1-07",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-g2-1",
+      "request_sha256": "ee63b04d7df9e057e51a166bedbf6fe0238f3ad4998e109b4df6b04f3d94b142",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-07-g2-h1",
+          "content_sha256": "e21e08af6dc6c79c2b1a72b38caec15a43215288fe578f9d797e675df702c6c2",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "Microsoft 已簽署 20 年承購協議。若 Crane 重啟後依約交付，Microsoft 的 PJM 資料中心清潔電力目標便多一個實際採購來源，亦可佐證 Constellation 已開始履約。",
+            "baseline": "若無此協議，Microsoft 沒有本案所建立的 Crane 長期承購來源，其他採購安排未揭露。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方進一步確認已開始依約供電。",
+            "financial_effect": "開始依約購電後，Microsoft 歸屬本合約的購電支出將增加。單價、結算電量及被取代的採購成本未知，資料中心總電費與利潤率方向未定。",
+            "alternative_explanation": "Microsoft 也可能藉其他電源推進清潔電力目標。須由任一方明確指認 Crane 已開始履約，資料中心整體清潔電力占比無法歸因。",
+            "metric": "Microsoft 與 Constellation 的 Crane 承購協議是否已開始供電，以雙方最近一次具日期的履約狀態為準。",
+            "observation_period": "自原訂 2028 年上線窗口起至 2029 年底",
+            "public_source": "Constellation 的 Crane 專案公告或 Microsoft 具名說明該協議的能源採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "截至覆核日，至少一方已確認 Crane 開始依該協議供電。",
+            "invalidation": "截至同一覆核日，任一方明確確認該協議仍未開始供電，或已在首次供電前終止。",
+            "ranking_reason": "此連結優先，因買方、採購用途與合約年期均已揭露，具名履約公告可直接區分 Crane 與其他電源。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-07-g2-h1",
+          "content_sha256": "e21e08af6dc6c79c2b1a72b38caec15a43215288fe578f9d797e675df702c6c2",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "Microsoft 已簽署 20 年承購協議。若 Crane 重啟後依約交付，Microsoft 的 PJM 資料中心清潔電力目標便多一個實際採購來源，亦可佐證 Constellation 已開始履約。",
+            "baseline": "若無此協議，Microsoft 沒有本案所建立的 Crane 長期承購來源，其他採購安排未揭露。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方進一步確認已開始依約供電。",
+            "financial_effect": "開始依約購電後，Microsoft 歸屬本合約的購電支出將增加。單價、結算電量及被取代的採購成本未知，資料中心總電費與利潤率方向未定。",
+            "alternative_explanation": "Microsoft 也可能藉其他電源推進清潔電力目標。須由任一方明確指認 Crane 已開始履約，資料中心整體清潔電力占比無法歸因。",
+            "metric": "Microsoft 與 Constellation 的 Crane 承購協議是否已開始供電，以雙方最近一次具日期的履約狀態為準。",
+            "observation_period": "自原訂 2028 年上線窗口起至 2029 年底",
+            "public_source": "Constellation 的 Crane 專案公告或 Microsoft 具名說明該協議的能源採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "截至覆核日，至少一方已確認 Crane 開始依該協議供電。",
+            "invalidation": "截至同一覆核日，任一方明確確認該協議仍未開始供電，或已在首次供電前終止。",
+            "ranking_reason": "此連結優先，因買方、採購用途與合約年期均已揭露，具名履約公告可直接區分 Crane 與其他電源。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-07-g2-h1",
+          "content_sha256": "e21e08af6dc6c79c2b1a72b38caec15a43215288fe578f9d797e675df702c6c2",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "Microsoft 已簽署 20 年承購協議。若 Crane 重啟後依約交付，Microsoft 的 PJM 資料中心清潔電力目標便多一個實際採購來源，亦可佐證 Constellation 已開始履約。",
+            "baseline": "若無此協議，Microsoft 沒有本案所建立的 Crane 長期承購來源，其他採購安排未揭露。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方進一步確認已開始依約供電。",
+            "financial_effect": "開始依約購電後，Microsoft 歸屬本合約的購電支出將增加。單價、結算電量及被取代的採購成本未知，資料中心總電費與利潤率方向未定。",
+            "alternative_explanation": "Microsoft 也可能藉其他電源推進清潔電力目標。須由任一方明確指認 Crane 已開始履約，資料中心整體清潔電力占比無法歸因。",
+            "metric": "Microsoft 與 Constellation 的 Crane 承購協議是否已開始供電，以雙方最近一次具日期的履約狀態為準。",
+            "observation_period": "自原訂 2028 年上線窗口起至 2029 年底",
+            "public_source": "Constellation 的 Crane 專案公告或 Microsoft 具名說明該協議的能源採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "截至覆核日，至少一方已確認 Crane 開始依該協議供電。",
+            "invalidation": "截至同一覆核日，任一方明確確認該協議仍未開始供電，或已在首次供電前終止。",
+            "ranking_reason": "此連結優先，因買方、採購用途與合約年期均已揭露，具名履約公告可直接區分 Crane 與其他電源。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-07-g2.json",
+      "receipt_sha256": "6b2e02850958f4d1461338066b400630abd12904695769e4e604c1463f969085",
+      "elapsed_seconds": 111.376,
+      "usage": {
+        "input_tokens": 20134,
+        "cached_input_tokens": 0,
+        "output_tokens": 4216,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "缺少 Constellation 將資金、人員或設備自其他具名專案移往 Crane 的證據，也沒有具名設備商的採購承諾。Microsoft 的替代購電成本與合約結算條款仍無從量化。"
+    },
+    {
+      "trial_id": "E1-07-g3",
+      "case_id": "E1-07",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-g3-1",
+      "request_sha256": "ee63b04d7df9e057e51a166bedbf6fe0238f3ad4998e109b4df6b04f3d94b142",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-07-g3-h1",
+          "content_sha256": "3344c681d67db5053af8df636d48ab6904b781dbf871de22e266db27983cf1cb",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "20 年承購協議指定了電力用途。若重啟後開始履約，Microsoft 可將該廠供應的清潔電力用於 PJM 資料中心目標，亦可從買方端驗證 Constellation 已開始供電。",
+            "baseline": "若沒有這項協議，Microsoft 的 PJM 資料中心沒有來自該廠的合約供應。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方開始依協議交付與承購。",
+            "financial_effect": "相對於該廠尚未供電，Microsoft 對該廠的購電支出將增加。資料中心整體電力成本的變化取決於交付量、合約價格及被取代電源的成本。",
+            "alternative_explanation": "其他電源也能改善 Microsoft 的清潔電力指標。須有點名該廠、PJM 資料中心及實際供應期間的履約說明，才能區分來源。",
+            "metric": "該廠是否已依協議開始供應 PJM 資料中心目標所需電力",
+            "observation_period": "2028 年至 2029 年第三季，採用回顧日前已公開的履約狀態",
+            "public_source": "Constellation 專案公告或 Microsoft 清潔電力採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "雙方至少一方確認截至 2029 年第三季末已開始該協議下的供應。",
+            "invalidation": "雙方任一方明確確認截至同一季末該協議仍未開始供應。",
+            "ranking_reason": "此項連結居首，因具名買方、20 年協議及資料中心用途均已披露，實際供應可直接驗證賣方收入機制。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-07-g3-h1",
+          "content_sha256": "3344c681d67db5053af8df636d48ab6904b781dbf871de22e266db27983cf1cb",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "20 年承購協議指定了電力用途。若重啟後開始履約，Microsoft 可將該廠供應的清潔電力用於 PJM 資料中心目標，亦可從買方端驗證 Constellation 已開始供電。",
+            "baseline": "若沒有這項協議，Microsoft 的 PJM 資料中心沒有來自該廠的合約供應。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方開始依協議交付與承購。",
+            "financial_effect": "相對於該廠尚未供電，Microsoft 對該廠的購電支出將增加。資料中心整體電力成本的變化取決於交付量、合約價格及被取代電源的成本。",
+            "alternative_explanation": "其他電源也能改善 Microsoft 的清潔電力指標。須有點名該廠、PJM 資料中心及實際供應期間的履約說明，才能區分來源。",
+            "metric": "該廠是否已依協議開始供應 PJM 資料中心目標所需電力",
+            "observation_period": "2028 年至 2029 年第三季，採用回顧日前已公開的履約狀態",
+            "public_source": "Constellation 專案公告或 Microsoft 清潔電力採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "雙方至少一方確認截至 2029 年第三季末已開始該協議下的供應。",
+            "invalidation": "雙方任一方明確確認截至同一季末該協議仍未開始供應。",
+            "ranking_reason": "此項連結居首，因具名買方、20 年協議及資料中心用途均已披露，實際供應可直接驗證賣方收入機制。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-07-g3-h1",
+          "content_sha256": "3344c681d67db5053af8df636d48ab6904b781dbf871de22e266db27983cf1cb",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "counterparty",
+            "origin_business": "Crane Clean Energy Center",
+            "origin_evidence_ids": [
+              "e1-07-facts:ppa",
+              "e1-07-source:original"
+            ],
+            "affected_company": "Microsoft",
+            "affected_business": "PJM 資料中心",
+            "affected_evidence_ids": [
+              "e1-07-facts:ppa"
+            ],
+            "mechanism": "20 年承購協議指定了電力用途。若重啟後開始履約，Microsoft 可將該廠供應的清潔電力用於 PJM 資料中心目標，亦可從買方端驗證 Constellation 已開始供電。",
+            "baseline": "若沒有這項協議，Microsoft 的 PJM 資料中心沒有來自該廠的合約供應。",
+            "condition": "機組取得許可、完成重啟並商轉，雙方開始依協議交付與承購。",
+            "financial_effect": "相對於該廠尚未供電，Microsoft 對該廠的購電支出將增加。資料中心整體電力成本的變化取決於交付量、合約價格及被取代電源的成本。",
+            "alternative_explanation": "其他電源也能改善 Microsoft 的清潔電力指標。須有點名該廠、PJM 資料中心及實際供應期間的履約說明，才能區分來源。",
+            "metric": "該廠是否已依協議開始供應 PJM 資料中心目標所需電力",
+            "observation_period": "2028 年至 2029 年第三季，採用回顧日前已公開的履約狀態",
+            "public_source": "Constellation 專案公告或 Microsoft 清潔電力採購更新",
+            "deadline": "2029-12-31",
+            "prediction": "雙方至少一方確認截至 2029 年第三季末已開始該協議下的供應。",
+            "invalidation": "雙方任一方明確確認截至同一季末該協議仍未開始供應。",
+            "ranking_reason": "此項連結居首，因具名買方、20 年協議及資料中心用途均已披露，實際供應可直接驗證賣方收入機制。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-07-g3.json",
+      "receipt_sha256": "ca36e248d0aca02345c76fb9f8c190dd6fcc1201d5fd9b87b1a0279c19493ef2",
+      "elapsed_seconds": 101.667,
+      "usage": {
+        "input_tokens": 20130,
+        "cached_input_tokens": 0,
+        "output_tokens": 4093,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "未披露重啟預算排擠哪項既有投資，也未具名承包商或關鍵設備供應商。內部資本配置須有專案預算調整，外部供應鏈則須有具名合約才能追蹤。"
+    },
+    {
+      "trial_id": "E1-08-g1",
+      "case_id": "E1-08",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-g1-1",
+      "request_sha256": "9cedaad114e9cfeaf0b2ed23f6ffdf935c9846f24c9f078197614000ab1f8f5c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-08-g1-h1",
+          "content_sha256": "3fd9606e58f8078d248638a6abfe80769bf1a19e16b37658ebf3ad4ab3d56a81",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一合約也分出個人失能險。若承保期間的保費按約分出，Unum 在該批保單留存的保費收入會減少，評估 LTC 去風險的代價時須一併計入。",
+            "baseline": "無此交易時，Unum 繼續留存原有承保份額。公告涵蓋約 1.2 億美元有效保費。",
+            "condition": "標的失能險保單持續有效，且分出保費在承保期間反映於淨保費。",
+            "financial_effect": "個人失能險淨保費收入低於未交易情境。理賠責任也隨之分出，淨利方向仍取決於賠付、費用及再保條件。",
+            "alternative_explanation": "保單到期亦會壓低淨保費。可用同期毛保費與歸屬本交易的分出保費調節表區分兩者。",
+            "metric": "本交易對個人失能險淨保費收入的影響金額",
+            "observation_period": "交割生效日至 2025 年底",
+            "public_source": "Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 經營說明，查核有無交易別保費調節。",
+            "deadline": "2026-12-31",
+            "prediction": "若揭露該期調節，本交易對個人失能險淨保費收入的貢獻為負。",
+            "invalidation": "同一調節明示該期交易對個人失能險淨保費收入的貢獻為零或正值。",
+            "ranking_reason": "個人失能險與 LTC 由同一合約明列承接，且有有效保費規模，較推測釋出資本用途更能衡量交易取捨。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-08-g1-h1",
+          "content_sha256": "3fd9606e58f8078d248638a6abfe80769bf1a19e16b37658ebf3ad4ab3d56a81",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一合約也分出個人失能險。若承保期間的保費按約分出，Unum 在該批保單留存的保費收入會減少，評估 LTC 去風險的代價時須一併計入。",
+            "baseline": "無此交易時，Unum 繼續留存原有承保份額。公告涵蓋約 1.2 億美元有效保費。",
+            "condition": "標的失能險保單持續有效，且分出保費在承保期間反映於淨保費。",
+            "financial_effect": "個人失能險淨保費收入低於未交易情境。理賠責任也隨之分出，淨利方向仍取決於賠付、費用及再保條件。",
+            "alternative_explanation": "保單到期亦會壓低淨保費。可用同期毛保費與歸屬本交易的分出保費調節表區分兩者。",
+            "metric": "本交易對個人失能險淨保費收入的影響金額",
+            "observation_period": "交割生效日至 2025 年底",
+            "public_source": "Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 經營說明，查核有無交易別保費調節。",
+            "deadline": "2026-12-31",
+            "prediction": "若揭露該期調節，本交易對個人失能險淨保費收入的貢獻為負。",
+            "invalidation": "同一調節明示該期交易對個人失能險淨保費收入的貢獻為零或正值。",
+            "ranking_reason": "個人失能險與 LTC 由同一合約明列承接，且有有效保費規模，較推測釋出資本用途更能衡量交易取捨。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-08-g1-h1",
+          "content_sha256": "3fd9606e58f8078d248638a6abfe80769bf1a19e16b37658ebf3ad4ab3d56a81",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一合約也分出個人失能險。若承保期間的保費按約分出，Unum 在該批保單留存的保費收入會減少，評估 LTC 去風險的代價時須一併計入。",
+            "baseline": "無此交易時，Unum 繼續留存原有承保份額。公告涵蓋約 1.2 億美元有效保費。",
+            "condition": "標的失能險保單持續有效，且分出保費在承保期間反映於淨保費。",
+            "financial_effect": "個人失能險淨保費收入低於未交易情境。理賠責任也隨之分出，淨利方向仍取決於賠付、費用及再保條件。",
+            "alternative_explanation": "保單到期亦會壓低淨保費。可用同期毛保費與歸屬本交易的分出保費調節表區分兩者。",
+            "metric": "本交易對個人失能險淨保費收入的影響金額",
+            "observation_period": "交割生效日至 2025 年底",
+            "public_source": "Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 經營說明，查核有無交易別保費調節。",
+            "deadline": "2026-12-31",
+            "prediction": "若揭露該期調節，本交易對個人失能險淨保費收入的貢獻為負。",
+            "invalidation": "同一調節明示該期交易對個人失能險淨保費收入的貢獻為零或正值。",
+            "ranking_reason": "個人失能險與 LTC 由同一合約明列承接，且有有效保費規模，較推測釋出資本用途更能衡量交易取捨。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-08-g1.json",
+      "receipt_sha256": "681e466f737ae7cafd69f1cf3816174f75c9a12a6f45a02c4b689fa175d76288",
+      "elapsed_seconds": 102.28,
+      "usage": {
+        "input_tokens": 20168,
+        "cached_input_tokens": 0,
+        "output_tokens": 4132,
+        "reasoning_output_tokens": 53
+      },
+      "failure_reason": null,
+      "gap": "約 1.2 億美元是有效保費口徑。要估算失能險實際分出收入與放棄的承保利潤，仍缺期間保費、賠付與費用分攤。亦無董事會分配決議或資金移轉證據可把 LTC 資本變動連到其他業務。"
+    },
+    {
+      "trial_id": "E1-08-g2",
+      "case_id": "E1-08",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-g2-1",
+      "request_sha256": "9cedaad114e9cfeaf0b2ed23f6ffdf935c9846f24c9f078197614000ab1f8f5c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-08-g2-h1",
+          "content_sha256": "14d9bc39f968007ba234aa43a68adfce370e88dfd75292ce1ad70125c0d0aee8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也分出個人失能險。若該業務原可賺取正利差，Unum America 取得長照風險保障的同時，也讓出部分失能險未來收益。",
+            "baseline": "無交易時，Unum America 保留此次分出份額的保費、理賠及相應費用。",
+            "condition": "分出失能險保費所對應的收益，扣除轉出的理賠、取得的佣金及其他費用補償後仍為正。",
+            "financial_effect": "相對無交易，失能險稅前收益下降。約 1.2 億美元是分出業務的有效保費，估算收益差額仍需當期已賺保費、理賠及佣金。",
+            "alternative_explanation": "保單自然失效也會壓低保費。應比對同期間毛額、分出額及交易專項損益，單看淨保費降幅無法辨別原因。",
+            "metric": "公司若單列，本交易對個人失能險當期稅前收益的淨影響。",
+            "observation_period": "交割後首個完整季度起至 2026 年第三季，以期限前已公布且可單獨辨識的季度累計。",
+            "public_source": "Unum Group Form 10-Q、Form 10-K 再保險附註及 Closed Block 業績說明。",
+            "deadline": "2026-12-31",
+            "prediction": "同期間可歸屬交易的失能險累計稅前收益影響為負。",
+            "invalidation": "公司揭露同期間、同合約的失能險累計稅前收益影響為零或正。",
+            "ranking_reason": "失能險是合約明列的另一項業務，已有有效保費規模，對長照降險代價的判斷最直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-08-g2-h1",
+          "content_sha256": "14d9bc39f968007ba234aa43a68adfce370e88dfd75292ce1ad70125c0d0aee8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也分出個人失能險。若該業務原可賺取正利差，Unum America 取得長照風險保障的同時，也讓出部分失能險未來收益。",
+            "baseline": "無交易時，Unum America 保留此次分出份額的保費、理賠及相應費用。",
+            "condition": "分出失能險保費所對應的收益，扣除轉出的理賠、取得的佣金及其他費用補償後仍為正。",
+            "financial_effect": "相對無交易，失能險稅前收益下降。約 1.2 億美元是分出業務的有效保費，估算收益差額仍需當期已賺保費、理賠及佣金。",
+            "alternative_explanation": "保單自然失效也會壓低保費。應比對同期間毛額、分出額及交易專項損益，單看淨保費降幅無法辨別原因。",
+            "metric": "公司若單列，本交易對個人失能險當期稅前收益的淨影響。",
+            "observation_period": "交割後首個完整季度起至 2026 年第三季，以期限前已公布且可單獨辨識的季度累計。",
+            "public_source": "Unum Group Form 10-Q、Form 10-K 再保險附註及 Closed Block 業績說明。",
+            "deadline": "2026-12-31",
+            "prediction": "同期間可歸屬交易的失能險累計稅前收益影響為負。",
+            "invalidation": "公司揭露同期間、同合約的失能險累計稅前收益影響為零或正。",
+            "ranking_reason": "失能險是合約明列的另一項業務，已有有效保費規模，對長照降險代價的判斷最直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-08-g2-h1",
+          "content_sha256": "14d9bc39f968007ba234aa43a68adfce370e88dfd75292ce1ad70125c0d0aee8",
+          "content": {
+            "linked_stance": "bear",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也分出個人失能險。若該業務原可賺取正利差，Unum America 取得長照風險保障的同時，也讓出部分失能險未來收益。",
+            "baseline": "無交易時，Unum America 保留此次分出份額的保費、理賠及相應費用。",
+            "condition": "分出失能險保費所對應的收益，扣除轉出的理賠、取得的佣金及其他費用補償後仍為正。",
+            "financial_effect": "相對無交易，失能險稅前收益下降。約 1.2 億美元是分出業務的有效保費，估算收益差額仍需當期已賺保費、理賠及佣金。",
+            "alternative_explanation": "保單自然失效也會壓低保費。應比對同期間毛額、分出額及交易專項損益，單看淨保費降幅無法辨別原因。",
+            "metric": "公司若單列，本交易對個人失能險當期稅前收益的淨影響。",
+            "observation_period": "交割後首個完整季度起至 2026 年第三季，以期限前已公布且可單獨辨識的季度累計。",
+            "public_source": "Unum Group Form 10-Q、Form 10-K 再保險附註及 Closed Block 業績說明。",
+            "deadline": "2026-12-31",
+            "prediction": "同期間可歸屬交易的失能險累計稅前收益影響為負。",
+            "invalidation": "公司揭露同期間、同合約的失能險累計稅前收益影響為零或正。",
+            "ranking_reason": "失能險是合約明列的另一項業務，已有有效保費規模，對長照降險代價的判斷最直接。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-08-g2.json",
+      "receipt_sha256": "6efc7f682b0f16463de3cb85e013727048d2778760f793afa40666680a46a696",
+      "elapsed_seconds": 105.312,
+      "usage": {
+        "input_tokens": 20166,
+        "cached_input_tokens": 0,
+        "output_tokens": 4540,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "公開資料尚缺失能險專項損益拆分。Fortitude Re 已承接風險，但缺少其分項承保結果及交易對價，無從驗證其獲利。公告也未交代 Unum America 的資本釋放額或上繳安排，無法追至其他業務的資本用途。"
+    },
+    {
+      "trial_id": "E1-08-g3",
+      "case_id": "E1-08",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-g3-1",
+      "request_sha256": "9cedaad114e9cfeaf0b2ed23f6ffdf935c9846f24c9f078197614000ab1f8f5c",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-08-g3-h1",
+          "content_sha256": "4ff9c3b65509cba27c75a7e5f10a7a48d0213ac2f81097d248221b32bd459bac",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也涵蓋個人失能險。若按約分攤保費及理賠，相較未交易時，Unum 自留的失能險保費收入下降，須自行承擔的理賠風險也隨之下降。",
+            "baseline": "未交易時，Unum 不會因這份合約分出失能險業務。公告列出的約 1.2 億美元是有效保費。",
+            "condition": "比較期間內，標的失能險保單產生保費，且 Unum 依合約認列分出保費。",
+            "financial_effect": "失能險淨保費收入較未交易時低。缺少當期已賺保費、分出理賠及佣金，無法估計利潤變化。",
+            "alternative_explanation": "保單自然到期也會降低淨保費。若附註分列本交易的失能險分出保費，即可辨別交易影響。",
+            "metric": "Unum 對本交易失能險標的認列的累計分出保費。",
+            "observation_period": "交割後至 2026 年第三季末。",
+            "public_source": "Unum Group 季報、年報的再保險附註或交易後續公告，須有失能險分項才能判讀。",
+            "deadline": "2026-12-31",
+            "prediction": "期間內本交易的失能險累計分出保費大於零。",
+            "invalidation": "Unum 明確列示同期間本交易的失能險累計分出保費為零。",
+            "ranking_reason": "失能險與長照同列於已完成的合約，且有效保費規模已披露，這是判讀集團保費與風險變化時最直接的第二條路徑。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-08-g3-h1",
+          "content_sha256": "4ff9c3b65509cba27c75a7e5f10a7a48d0213ac2f81097d248221b32bd459bac",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也涵蓋個人失能險。若按約分攤保費及理賠，相較未交易時，Unum 自留的失能險保費收入下降，須自行承擔的理賠風險也隨之下降。",
+            "baseline": "未交易時，Unum 不會因這份合約分出失能險業務。公告列出的約 1.2 億美元是有效保費。",
+            "condition": "比較期間內，標的失能險保單產生保費，且 Unum 依合約認列分出保費。",
+            "financial_effect": "失能險淨保費收入較未交易時低。缺少當期已賺保費、分出理賠及佣金，無法估計利潤變化。",
+            "alternative_explanation": "保單自然到期也會降低淨保費。若附註分列本交易的失能險分出保費，即可辨別交易影響。",
+            "metric": "Unum 對本交易失能險標的認列的累計分出保費。",
+            "observation_period": "交割後至 2026 年第三季末。",
+            "public_source": "Unum Group 季報、年報的再保險附註或交易後續公告，須有失能險分項才能判讀。",
+            "deadline": "2026-12-31",
+            "prediction": "期間內本交易的失能險累計分出保費大於零。",
+            "invalidation": "Unum 明確列示同期間本交易的失能險累計分出保費為零。",
+            "ranking_reason": "失能險與長照同列於已完成的合約，且有效保費規模已披露，這是判讀集團保費與風險變化時最直接的第二條路徑。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-08-g3-h1",
+          "content_sha256": "4ff9c3b65509cba27c75a7e5f10a7a48d0213ac2f81097d248221b32bd459bac",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "legacy long-term care business",
+            "origin_evidence_ids": [
+              "e1-08-facts:portfolio",
+              "e1-08-facts:transaction"
+            ],
+            "affected_company": "Unum Group",
+            "affected_business": "individual disability insurance",
+            "affected_evidence_ids": [
+              "e1-08-facts:ltc",
+              "e1-08-facts:transaction"
+            ],
+            "mechanism": "同一份再保險合約也涵蓋個人失能險。若按約分攤保費及理賠，相較未交易時，Unum 自留的失能險保費收入下降，須自行承擔的理賠風險也隨之下降。",
+            "baseline": "未交易時，Unum 不會因這份合約分出失能險業務。公告列出的約 1.2 億美元是有效保費。",
+            "condition": "比較期間內，標的失能險保單產生保費，且 Unum 依合約認列分出保費。",
+            "financial_effect": "失能險淨保費收入較未交易時低。缺少當期已賺保費、分出理賠及佣金，無法估計利潤變化。",
+            "alternative_explanation": "保單自然到期也會降低淨保費。若附註分列本交易的失能險分出保費，即可辨別交易影響。",
+            "metric": "Unum 對本交易失能險標的認列的累計分出保費。",
+            "observation_period": "交割後至 2026 年第三季末。",
+            "public_source": "Unum Group 季報、年報的再保險附註或交易後續公告，須有失能險分項才能判讀。",
+            "deadline": "2026-12-31",
+            "prediction": "期間內本交易的失能險累計分出保費大於零。",
+            "invalidation": "Unum 明確列示同期間本交易的失能險累計分出保費為零。",
+            "ranking_reason": "失能險與長照同列於已完成的合約，且有效保費規模已披露，這是判讀集團保費與風險變化時最直接的第二條路徑。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-08-g3.json",
+      "receipt_sha256": "b4b0f45b8148c73348a6fc0c436ad7e382371a37e59a951f7a969d03adacb96d",
+      "elapsed_seconds": 113.412,
+      "usage": {
+        "input_tokens": 20168,
+        "cached_input_tokens": 16128,
+        "output_tokens": 4136,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "Fortitude Re 已承接風險，但缺少其分項財務披露、承接對價及資本需求，無法檢驗其獲利。亦無證據指出 Unum 已把釋出的資本投向其他業務。"
+    },
+    {
+      "trial_id": "E1-09-g1",
+      "case_id": "E1-09",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-g1-1",
+      "request_sha256": "fce7109bcc68eacf8617408af2a2b2321aebedaf862f58f516002599a8ad0c66",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-09-g1.json",
+      "receipt_sha256": "247d0921a09f6993ca6c56c67d74d4cecf3c2deef32b0d12f91f2e92ae1a0f13",
+      "elapsed_seconds": 102.878,
+      "usage": {
+        "input_tokens": 20276,
+        "cached_input_tokens": 0,
+        "output_tokens": 3399,
+        "reasoning_output_tokens": 116
+      },
+      "failure_reason": null,
+      "gap": "公告列出 Macy’s 續營店投資、Bloomingdale’s 展店及 Bluemercury 展店與翻新，卻未指定任何一筆處分款的用途。即使後續同時觀察到資產變現和 Bluemercury 開店，仍須取得有日期的處分收款與專案撥款對照，才能判斷資金流向。若要再連到公告當期銷售，還須核對專案啟用日、當期認列銷售及未投資時的銷售基準。"
+    },
+    {
+      "trial_id": "E1-09-g2",
+      "case_id": "E1-09",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-g2-1",
+      "request_sha256": "fce7109bcc68eacf8617408af2a2b2321aebedaf862f58f516002599a8ad0c66",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-09-g2-h1",
+          "content_sha256": "3fb81f471d292113eef78a5a2cfe519149f0a13b4e769177eda12243f70c25b0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "Macy’s 若完成門市資產處分並收款，管理層仍須決定把款項撥給 Bluemercury。只有該筆資金使新店提前或額外開業，才可能帶來原時程以外的銷售。",
+            "baseline": "比較未獲該筆處分款時的開店時程。公告僅列至少 30 家新店的計畫，未列原定開業日或資金來源。",
+            "condition": "公司須實際收款、指定用途並支付專案支出，且原定時程受資金限制。新店也須在觀察期內開業並完成銷售。",
+            "financial_effect": "Bluemercury 品牌淨銷售額可能增加。估算須知道提前營業天數、實際店銷，以及由既有門市或線上通路移轉的銷售額。",
+            "alternative_explanation": "新店也可能靠原有預算如期開業。可用公司揭露的專案原預算、撥款日期及修訂前後開業日區分兩條路徑。",
+            "metric": "有公司文件連結至門市處分款的 Bluemercury 專案，其實際開業日相對原定日的差異。一般開業公告僅是執行代理指標。",
+            "observation_period": "2024-02-27 公告後至 2026-12-31 前已有公開更新的專案",
+            "public_source": "Macy’s 策略進度公告與 Bluemercury 開店公告。核實資金因果另須公司公開專案資金用途及時程對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款解除開店資金限制，至少一家獲款新店的實際開業日早於未獲款時的原定日。",
+            "invalidation": "若公司完整列示同期間所有獲款新店，且其實際開業日均等於或晚於各自原定日，即推翻提前開業路徑。",
+            "ranking_reason": "此項直接檢驗研究目標中的資金用途，開業可公開觀察，但撥款與銷售貢獻都需要額外證據。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-09-g2-h1",
+          "content_sha256": "3fb81f471d292113eef78a5a2cfe519149f0a13b4e769177eda12243f70c25b0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "Macy’s 若完成門市資產處分並收款，管理層仍須決定把款項撥給 Bluemercury。只有該筆資金使新店提前或額外開業，才可能帶來原時程以外的銷售。",
+            "baseline": "比較未獲該筆處分款時的開店時程。公告僅列至少 30 家新店的計畫，未列原定開業日或資金來源。",
+            "condition": "公司須實際收款、指定用途並支付專案支出，且原定時程受資金限制。新店也須在觀察期內開業並完成銷售。",
+            "financial_effect": "Bluemercury 品牌淨銷售額可能增加。估算須知道提前營業天數、實際店銷，以及由既有門市或線上通路移轉的銷售額。",
+            "alternative_explanation": "新店也可能靠原有預算如期開業。可用公司揭露的專案原預算、撥款日期及修訂前後開業日區分兩條路徑。",
+            "metric": "有公司文件連結至門市處分款的 Bluemercury 專案，其實際開業日相對原定日的差異。一般開業公告僅是執行代理指標。",
+            "observation_period": "2024-02-27 公告後至 2026-12-31 前已有公開更新的專案",
+            "public_source": "Macy’s 策略進度公告與 Bluemercury 開店公告。核實資金因果另須公司公開專案資金用途及時程對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款解除開店資金限制，至少一家獲款新店的實際開業日早於未獲款時的原定日。",
+            "invalidation": "若公司完整列示同期間所有獲款新店，且其實際開業日均等於或晚於各自原定日，即推翻提前開業路徑。",
+            "ranking_reason": "此項直接檢驗研究目標中的資金用途，開業可公開觀察，但撥款與銷售貢獻都需要額外證據。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-09-g2-h1",
+          "content_sha256": "3fb81f471d292113eef78a5a2cfe519149f0a13b4e769177eda12243f70c25b0",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "Macy’s 若完成門市資產處分並收款，管理層仍須決定把款項撥給 Bluemercury。只有該筆資金使新店提前或額外開業，才可能帶來原時程以外的銷售。",
+            "baseline": "比較未獲該筆處分款時的開店時程。公告僅列至少 30 家新店的計畫，未列原定開業日或資金來源。",
+            "condition": "公司須實際收款、指定用途並支付專案支出，且原定時程受資金限制。新店也須在觀察期內開業並完成銷售。",
+            "financial_effect": "Bluemercury 品牌淨銷售額可能增加。估算須知道提前營業天數、實際店銷，以及由既有門市或線上通路移轉的銷售額。",
+            "alternative_explanation": "新店也可能靠原有預算如期開業。可用公司揭露的專案原預算、撥款日期及修訂前後開業日區分兩條路徑。",
+            "metric": "有公司文件連結至門市處分款的 Bluemercury 專案，其實際開業日相對原定日的差異。一般開業公告僅是執行代理指標。",
+            "observation_period": "2024-02-27 公告後至 2026-12-31 前已有公開更新的專案",
+            "public_source": "Macy’s 策略進度公告與 Bluemercury 開店公告。核實資金因果另須公司公開專案資金用途及時程對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款解除開店資金限制，至少一家獲款新店的實際開業日早於未獲款時的原定日。",
+            "invalidation": "若公司完整列示同期間所有獲款新店，且其實際開業日均等於或晚於各自原定日，即推翻提前開業路徑。",
+            "ranking_reason": "此項直接檢驗研究目標中的資金用途，開業可公開觀察，但撥款與銷售貢獻都需要額外證據。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-09-g2.json",
+      "receipt_sha256": "054ddeae1fdaa057bac7e5edd31ac319a030215381e28d88d09eb71f692e6086",
+      "elapsed_seconds": 86.935,
+      "usage": {
+        "input_tokens": 20274,
+        "cached_input_tokens": 0,
+        "output_tokens": 3594,
+        "reasoning_output_tokens": 76
+      },
+      "failure_reason": null,
+      "gap": "約 350 個 Macy’s 持續經營據點及約 15 家 Bloomingdale’s 品牌店也是已公告的投資方向。缺少品牌間預算移轉、專案優先順序或排擠金額，無法據此判定哪個品牌獲款或失去資金。"
+    },
+    {
+      "trial_id": "E1-09-g3",
+      "case_id": "E1-09",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-g3-1",
+      "request_sha256": "fce7109bcc68eacf8617408af2a2b2321aebedaf862f58f516002599a8ad0c66",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [
+        {
+          "candidate_id": "E1-09-g3-h1",
+          "content_sha256": "6cb7fc9afab0789c67db29b9ac463cfa168a7c9b0f5d1bba51973353558d5afc",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "若 Macy’s 收到門市處分款，管理層將款項撥給 Bluemercury，且該筆資金使新店提前開業，品牌便多出可產生銷售的營業期間。",
+            "baseline": "比較同一專案未獲該筆處分款時的原定開業日。若原預算已足以如期開店，改用處分款本身不增加銷售。",
+            "condition": "須確認處分收款、指定專案實收撥款、開業提前，以及提前營業期間已認列銷售，並扣除從其他門市或線上通路移轉的銷售。",
+            "financial_effect": "Bluemercury 淨銷售額可能增加。估算需有提前營業天數、新店同期淨銷售額與通路移轉額。",
+            "alternative_explanation": "既有展店預算也可能支持同日開業。比較撥款前核定的專案時程、實際開業日及公司對資金用途的說明，可區分兩種解釋。",
+            "metric": "提前營業期間、扣除通路移轉後的 Bluemercury 增量淨銷售額。實際開業日僅是營運代理指標。",
+            "observation_period": "逐案檢查公告後至 2026-12-31 前已公開的收款、撥款、開業與同期銷售資料。",
+            "public_source": "Macy’s 季報、年報或策略進度公告可查開業進度。歸因另需公司公開同一專案的資金、時程及銷售對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款確使專案提前開業，該店提前營業期間對 Bluemercury 的增量淨銷售額大於零。",
+            "invalidation": "同一專案在同一提前營業期間，扣除通路移轉後的品牌增量淨銷售額為零或負值。",
+            "ranking_reason": "此路徑直接檢驗研究問題，且有具名展店計畫和可觀察的開業里程碑，但財務歸因仍取決於專案披露。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "admitted_candidates": [
+        {
+          "candidate_id": "E1-09-g3-h1",
+          "content_sha256": "6cb7fc9afab0789c67db29b9ac463cfa168a7c9b0f5d1bba51973353558d5afc",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "若 Macy’s 收到門市處分款，管理層將款項撥給 Bluemercury，且該筆資金使新店提前開業，品牌便多出可產生銷售的營業期間。",
+            "baseline": "比較同一專案未獲該筆處分款時的原定開業日。若原預算已足以如期開店，改用處分款本身不增加銷售。",
+            "condition": "須確認處分收款、指定專案實收撥款、開業提前，以及提前營業期間已認列銷售，並扣除從其他門市或線上通路移轉的銷售。",
+            "financial_effect": "Bluemercury 淨銷售額可能增加。估算需有提前營業天數、新店同期淨銷售額與通路移轉額。",
+            "alternative_explanation": "既有展店預算也可能支持同日開業。比較撥款前核定的專案時程、實際開業日及公司對資金用途的說明，可區分兩種解釋。",
+            "metric": "提前營業期間、扣除通路移轉後的 Bluemercury 增量淨銷售額。實際開業日僅是營運代理指標。",
+            "observation_period": "逐案檢查公告後至 2026-12-31 前已公開的收款、撥款、開業與同期銷售資料。",
+            "public_source": "Macy’s 季報、年報或策略進度公告可查開業進度。歸因另需公司公開同一專案的資金、時程及銷售對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款確使專案提前開業，該店提前營業期間對 Bluemercury 的增量淨銷售額大於零。",
+            "invalidation": "同一專案在同一提前營業期間，扣除通路移轉後的品牌增量淨銷售額為零或負值。",
+            "ranking_reason": "此路徑直接檢驗研究問題，且有具名展店計畫和可觀察的開業里程碑，但財務歸因仍取決於專案披露。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "selected_candidates": [
+        {
+          "candidate_id": "E1-09-g3-h1",
+          "content_sha256": "6cb7fc9afab0789c67db29b9ac463cfa168a7c9b0f5d1bba51973353558d5afc",
+          "content": {
+            "linked_stance": "bull",
+            "scope": "internal",
+            "origin_business": "Macy’s",
+            "origin_evidence_ids": [
+              "e1-09-facts:closure",
+              "e1-09-source:original"
+            ],
+            "affected_company": "Macy’s",
+            "affected_business": "Bluemercury",
+            "affected_evidence_ids": [
+              "e1-09-facts:expansion",
+              "e1-09-facts:scope"
+            ],
+            "mechanism": "若 Macy’s 收到門市處分款，管理層將款項撥給 Bluemercury，且該筆資金使新店提前開業，品牌便多出可產生銷售的營業期間。",
+            "baseline": "比較同一專案未獲該筆處分款時的原定開業日。若原預算已足以如期開店，改用處分款本身不增加銷售。",
+            "condition": "須確認處分收款、指定專案實收撥款、開業提前，以及提前營業期間已認列銷售，並扣除從其他門市或線上通路移轉的銷售。",
+            "financial_effect": "Bluemercury 淨銷售額可能增加。估算需有提前營業天數、新店同期淨銷售額與通路移轉額。",
+            "alternative_explanation": "既有展店預算也可能支持同日開業。比較撥款前核定的專案時程、實際開業日及公司對資金用途的說明，可區分兩種解釋。",
+            "metric": "提前營業期間、扣除通路移轉後的 Bluemercury 增量淨銷售額。實際開業日僅是營運代理指標。",
+            "observation_period": "逐案檢查公告後至 2026-12-31 前已公開的收款、撥款、開業與同期銷售資料。",
+            "public_source": "Macy’s 季報、年報或策略進度公告可查開業進度。歸因另需公司公開同一專案的資金、時程及銷售對照。",
+            "deadline": "2026-12-31",
+            "prediction": "若處分款確使專案提前開業，該店提前營業期間對 Bluemercury 的增量淨銷售額大於零。",
+            "invalidation": "同一專案在同一提前營業期間，扣除通路移轉後的品牌增量淨銷售額為零或負值。",
+            "ranking_reason": "此路徑直接檢驗研究問題，且有具名展店計畫和可觀察的開業里程碑，但財務歸因仍取決於專案披露。"
+          },
+          "ordinal": 1,
+          "admitted": true,
+          "rejection_reasons": [],
+          "unavailable_evidence_ids": []
+        }
+      ],
+      "receipt": "receipts/generation/E1-09-g3.json",
+      "receipt_sha256": "9ace623126018d5e61910f445a5a79f28c9253a520270e2b832be5b04e2a72bf",
+      "elapsed_seconds": 98.761,
+      "usage": {
+        "input_tokens": 20282,
+        "cached_input_tokens": 0,
+        "output_tokens": 3795,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "公告未將任何一筆處分款指定給 Bluemercury、Bloomingdale’s 或約 350 個持續經營據點，也未披露三者之間的預算排擠。若 Macy’s 未公開專案對照，核實撥款及其銷售效果需要非公開的資金、預算與門市銷售紀錄。"
+    },
+    {
+      "trial_id": "E1-10-g1",
+      "case_id": "E1-10",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-g1-1",
+      "request_sha256": "db05a4e428444d7c712cc317f079b6d161f1dee652a017728b8eebfd74ba3d9f",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-10-g1.json",
+      "receipt_sha256": "68d0e550c6ab721c098933d60ffe5bd477cd44fa21b97299251621e2ca192a3e",
+      "elapsed_seconds": 103.186,
+      "usage": {
+        "input_tokens": 20128,
+        "cached_input_tokens": 0,
+        "output_tokens": 3278,
+        "reasoning_output_tokens": 121
+      },
+      "failure_reason": null,
+      "gap": "唯一有金額的跨業務交易是 Carlyle 收購 Kidney Care／Vantive，Baxter 稅後淨得約 34 億美元。未見 Baxter 將款項撥給 infusion systems 的承諾、預算或人員移轉，也未見 Carlyle 改變 Novum IQ 通路或採購的安排。要建立第二層傳導，須有具日期、金額及受益業務的資源配置揭露。"
+    },
+    {
+      "trial_id": "E1-10-g2",
+      "case_id": "E1-10",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-g2-1",
+      "request_sha256": "db05a4e428444d7c712cc317f079b6d161f1dee652a017728b8eebfd74ba3d9f",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-10-g2.json",
+      "receipt_sha256": "d83616a1e610d1252fa2efd5fb034d4fc16e4353077f36454ccd35ab431f8010",
+      "elapsed_seconds": 99.469,
+      "usage": {
+        "input_tokens": 20128,
+        "cached_input_tokens": 16128,
+        "output_tokens": 3469,
+        "reasoning_output_tokens": 58
+      },
+      "failure_reason": null,
+      "gap": "Baxter 已將 Kidney Care／Vantive 售予 Carlyle，但未披露將約 34 億美元稅後淨所得撥給 Novum IQ infusion pump 的金額、用途或動支日期。要檢驗交割後的傳導，需有 Baxter 指明產品與用途的資金配置，以及其後可核對的營運里程碑。Carlyle 的收購身分也無法建立其與輸注幫浦的供需關係。"
+    },
+    {
+      "trial_id": "E1-10-g3",
+      "case_id": "E1-10",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-g3-1",
+      "request_sha256": "db05a4e428444d7c712cc317f079b6d161f1dee652a017728b8eebfd74ba3d9f",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-10-g3.json",
+      "receipt_sha256": "a25ed9f37eacfac2055baa6190d5db8c21beb43784dcc5c0f6662b6f948cfe29",
+      "elapsed_seconds": 85.418,
+      "usage": {
+        "input_tokens": 20128,
+        "cached_input_tokens": 0,
+        "output_tokens": 2799,
+        "reasoning_output_tokens": 82
+      },
+      "failure_reason": null,
+      "gap": "已證實的跨公司安排是 Carlyle 收購 Kidney Care／Vantive。約 34 億美元是 Baxter 的稅後淨所得；所附資料未列出撥給 Novum IQ 的預算、撥款日期或部署項目，也未提供可追蹤的 Carlyle 業務指標。要建立資金傳導，至少須有 Baxter 具名披露資金用途及執行里程碑。即使證實交割後投入，也只能解釋後續期間。"
+    },
+    {
+      "trial_id": "E1-11-g1",
+      "case_id": "E1-11",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-g1-1",
+      "request_sha256": "dc0f4e0e97bc057ea820170241e559002e37191acbf0e10793b77097ea5f0c89",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-11-g1.json",
+      "receipt_sha256": "93642e7156a26dd07098dffa61009caf4d63fc6dbb3515de9a1b5bcf30f64c82",
+      "elapsed_seconds": 93.914,
+      "usage": {
+        "input_tokens": 20122,
+        "cached_input_tokens": 0,
+        "output_tokens": 3489,
+        "reasoning_output_tokens": 64
+      },
+      "failure_reason": null,
+      "gap": "公告具名的資金用途是擬議加速回購，未揭露 Johnson Controls 將資金、人員或產能轉入哪項建築解決方案業務。Bosch 是出售業務的買方，公告未建立其與資料中心冷水機的供需關係，也未指出收購會改變 Bosch 哪一項其他業務的支出或營收。"
+    },
+    {
+      "trial_id": "E1-11-g2",
+      "case_id": "E1-11",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-g2-1",
+      "request_sha256": "dc0f4e0e97bc057ea820170241e559002e37191acbf0e10793b77097ea5f0c89",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-11-g2.json",
+      "receipt_sha256": "8969aa6762fe80959f621c444f31b0b5c83996ca1865f14e58779fbbd02f2c32",
+      "elapsed_seconds": 89.963,
+      "usage": {
+        "input_tokens": 20122,
+        "cached_input_tokens": 16128,
+        "output_tokens": 3354,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "最具體的資金用途是擬議約 50 億美元的加速回購，屬公司層級資本配置。要把出售連到資料中心冷水機，仍缺具名撥款、相對交割前計畫增加的投資、產能投用時點及同口徑出貨。Bosch 承接的是已出售業務，亦缺其與冷水機產品線之間的供貨或訂單移轉證據。"
+    },
+    {
+      "trial_id": "E1-11-g3",
+      "case_id": "E1-11",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-g3-1",
+      "request_sha256": "dc0f4e0e97bc057ea820170241e559002e37191acbf0e10793b77097ea5f0c89",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-11-g3.json",
+      "receipt_sha256": "c07f0fc2778e5d65879a33861e943d1e9734c9724d96e1d76572db03f9c60db5",
+      "elapsed_seconds": 112.106,
+      "usage": {
+        "input_tokens": 20120,
+        "cached_input_tokens": 0,
+        "output_tokens": 3478,
+        "reasoning_output_tokens": 66
+      },
+      "failure_reason": null,
+      "gap": "「Residential and Light Commercial (R&LC) HVAC」移轉予 Bosch 已交割，但資料未指出 Bosch 哪個既有業務承接通路、訂單或產能。Johnson Controls 具名的後續用途只有擬議加速回購；資料中心冷水機仍缺具名投資決議、實付金額及投產時程，無法建立可公開驗證的跨業務傳導。"
+    },
+    {
+      "trial_id": "E1-12-g1",
+      "case_id": "E1-12",
+      "replicate": 1,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-12-g1-1",
+      "request_sha256": "af5a69f91748eb99d8290cab968fa3d39cad0acfafe0d0e874eeb9818658ba8e",
+      "status": "error",
+      "started": true,
+      "raw_candidates": null,
+      "admitted_candidates": null,
+      "selected_candidates": null,
+      "receipt": "receipts/generation/E1-12-g1.json",
+      "receipt_sha256": "b833dafaf58aeefd85aaf560bdac18ae46dac32a28593fcb74bd28bd31377c65",
+      "elapsed_seconds": 3.428,
+      "usage": null,
+      "failure_reason": "rate_limit"
+    },
+    {
+      "trial_id": "E1-12-g2",
+      "case_id": "E1-12",
+      "replicate": 2,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-12-g2-1",
+      "request_sha256": "af5a69f91748eb99d8290cab968fa3d39cad0acfafe0d0e874eeb9818658ba8e",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-12-g2.json",
+      "receipt_sha256": "1d47a46e6ff8726ed76ccd0f9dd0c3d7945803501f64fe5155dda66905bd1bdf",
+      "elapsed_seconds": 88.17,
+      "usage": {
+        "input_tokens": 20143,
+        "cached_input_tokens": 0,
+        "output_tokens": 3526,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "最值得追查的是 Amazon DSP 是否為 The Roku Channel 帶來原本不會成交的廣告曝光。公告確認通路涵蓋該服務，但缺少廣告主實際配置預算、原通路投放變化及 Roku 分成的公開對照。Prime Video 也在聯合範圍內，缺少預算移轉或保證採購的證據，無法判定哪一方取得增量。"
+    },
+    {
+      "trial_id": "E1-12-g3",
+      "case_id": "E1-12",
+      "replicate": 3,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-12-g3-1",
+      "request_sha256": "af5a69f91748eb99d8290cab968fa3d39cad0acfafe0d0e874eeb9818658ba8e",
+      "status": "completed",
+      "started": true,
+      "raw_candidates": [],
+      "admitted_candidates": [],
+      "selected_candidates": [],
+      "receipt": "receipts/generation/E1-12-g3.json",
+      "receipt_sha256": "af59962d87421d47fe2f05b24c415659715faaf71828bbbea4a20d2bc11b563a",
+      "elapsed_seconds": 105.393,
+      "usage": {
+        "input_tokens": 20145,
+        "cached_input_tokens": 0,
+        "output_tokens": 3584,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "gap": "The Roku Channel 與 Prime Video 同列可觸及服務，廣告主仍可維持原配置、延後投放或選擇其他發行商。公告未揭露最低採購承諾、實際預算移轉，或可按服務核對的付費投放與收益。單憑兩端均納入整合，無法檢驗哪一項業務取得增量。"
+    }
+  ],
+  "selection_ledger": [
+    {
+      "case_id": "E1-01",
+      "method": "round_robin",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-01",
+      "method": "generic_rank",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-01",
+      "method": "target_bridge",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-02",
+      "method": "round_robin",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-02",
+      "method": "generic_rank",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-02",
+      "method": "target_bridge",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-03",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-03-g1-h1",
+        "E1-03-g2-h1",
+        "E1-03-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-03",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-03-g1-h1"
+      ],
+      "elapsed_seconds": 11.745,
+      "usage": {
+        "input_tokens": 17404,
+        "cached_input_tokens": 0,
+        "output_tokens": 34,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "58d8b71909315388a5b56b75024c667b365cb5e367b1d8c2d915dd463611e6a1",
+      "receipt": "receipts/selection/E1-03-generic_rank.json"
+    },
+    {
+      "case_id": "E1-03",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-03-g3-h1"
+      ],
+      "elapsed_seconds": 8.235,
+      "usage": {
+        "input_tokens": 17416,
+        "cached_input_tokens": 0,
+        "output_tokens": 29,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-03-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "fbd68eebfeb43ce7c66f08af6095017254de54ea5acc9d327e6061848bc0d10d",
+      "receipt": "receipts/selection/E1-03-target_bridge.json"
+    },
+    {
+      "case_id": "E1-04",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-04-g1-h1",
+        "E1-04-g2-h1",
+        "E1-04-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-04",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-04-g1-h1",
+        "E1-04-g1-h2"
+      ],
+      "elapsed_seconds": 10.146,
+      "usage": {
+        "input_tokens": 18550,
+        "cached_input_tokens": 0,
+        "output_tokens": 54,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "7702f225063eba7d71c3185c22de10a6a43f8c3d43f139a89b168d1eb9b9eba8",
+      "receipt": "receipts/selection/E1-04-generic_rank.json"
+    },
+    {
+      "case_id": "E1-04",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-04-g2-h2",
+        "E1-04-g1-h1"
+      ],
+      "elapsed_seconds": 9.938,
+      "usage": {
+        "input_tokens": 18558,
+        "cached_input_tokens": 0,
+        "output_tokens": 105,
+        "reasoning_output_tokens": 54
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-04-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "d460a6eda997ac2a3333b69ee6827cd8a9efa035f41c6b94308dafd32244df83",
+      "receipt": "receipts/selection/E1-04-target_bridge.json"
+    },
+    {
+      "case_id": "E1-05",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-05-g1-h1",
+        "E1-05-g2-h1",
+        "E1-05-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-05",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-05-g3-h1"
+      ],
+      "elapsed_seconds": 15.661,
+      "usage": {
+        "input_tokens": 17338,
+        "cached_input_tokens": 0,
+        "output_tokens": 46,
+        "reasoning_output_tokens": 10
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "92b32541628f92cee83f0b1c28c76b18fa3e8a07c0eaa0d53877025d29bec7cd",
+      "receipt": "receipts/selection/E1-05-generic_rank.json"
+    },
+    {
+      "case_id": "E1-05",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-05-g3-h1"
+      ],
+      "elapsed_seconds": 8.029,
+      "usage": {
+        "input_tokens": 17344,
+        "cached_input_tokens": 0,
+        "output_tokens": 49,
+        "reasoning_output_tokens": 13
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-05-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "f6a0d8ad2351dd5b264a800df0e67364fb3a556943396fb9b3a3988625f86f89",
+      "receipt": "receipts/selection/E1-05-target_bridge.json"
+    },
+    {
+      "case_id": "E1-06",
+      "method": "round_robin",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-06",
+      "method": "generic_rank",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-06",
+      "method": "target_bridge",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-07",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-07-g1-h1",
+        "E1-07-g2-h1",
+        "E1-07-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-07",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-07-g1-h1"
+      ],
+      "elapsed_seconds": 8.431,
+      "usage": {
+        "input_tokens": 17350,
+        "cached_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "66c0219ee1d4344f5a170cab6993ad258570284069f5491cc80719c86c2df6b8",
+      "receipt": "receipts/selection/E1-07-generic_rank.json"
+    },
+    {
+      "case_id": "E1-07",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-07-g1-h1"
+      ],
+      "elapsed_seconds": 10.035,
+      "usage": {
+        "input_tokens": 17352,
+        "cached_input_tokens": 0,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-07-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "ac6f8384ab73cf60d5c7d513bf7e9a17c136460f0e6d13621b0d9d3a3b5ad12d",
+      "receipt": "receipts/selection/E1-07-target_bridge.json"
+    },
+    {
+      "case_id": "E1-08",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-08-g1-h1",
+        "E1-08-g2-h1",
+        "E1-08-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-08",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-08-g3-h1"
+      ],
+      "elapsed_seconds": 11.332,
+      "usage": {
+        "input_tokens": 17377,
+        "cached_input_tokens": 13952,
+        "output_tokens": 32,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "253aab9b8e8562876ed7074f547b4de7c7bd5f28e96051f6e17bc5fbea7a35f5",
+      "receipt": "receipts/selection/E1-08-generic_rank.json"
+    },
+    {
+      "case_id": "E1-08",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-08-g1-h1",
+        "E1-08-g2-h1"
+      ],
+      "elapsed_seconds": 8.327,
+      "usage": {
+        "input_tokens": 17383,
+        "cached_input_tokens": 0,
+        "output_tokens": 46,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-08-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "dcb2c0a5addd543b29f80864cac68954e79d204cd9748f85c888a532eb5c4044",
+      "receipt": "receipts/selection/E1-08-target_bridge.json"
+    },
+    {
+      "case_id": "E1-09",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [
+        "E1-09-g2-h1",
+        "E1-09-g3-h1"
+      ],
+      "started": false
+    },
+    {
+      "case_id": "E1-09",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [
+        "E1-09-g3-h1"
+      ],
+      "elapsed_seconds": 9.132,
+      "usage": {
+        "input_tokens": 17116,
+        "cached_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "fbb10a909c61e7c4fb1c88571b3d05b2dc78369c6b7d839ec09dcb9a4278a92c",
+      "receipt": "receipts/selection/E1-09-generic_rank.json"
+    },
+    {
+      "case_id": "E1-09",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [
+        "E1-09-g3-h1"
+      ],
+      "elapsed_seconds": 7.234,
+      "usage": {
+        "input_tokens": 17124,
+        "cached_input_tokens": 0,
+        "output_tokens": 30,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-09-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "174b0d7293623d9113f52eff4ce9333257bd14fedd300ed3062a8d8721f28d66",
+      "receipt": "receipts/selection/E1-09-target_bridge.json"
+    },
+    {
+      "case_id": "E1-10",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-10",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [],
+      "elapsed_seconds": 9.738,
+      "usage": {
+        "input_tokens": 15744,
+        "cached_input_tokens": 0,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "5e580fef876e5454abd94941c88fd6c8f366ba459bb11dbed261b45c4851298d",
+      "receipt": "receipts/selection/E1-10-generic_rank.json"
+    },
+    {
+      "case_id": "E1-10",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [],
+      "elapsed_seconds": 8.83,
+      "usage": {
+        "input_tokens": 15754,
+        "cached_input_tokens": 13952,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-10-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "d3b80e8f3489cfcd498a159157cd5bdad74e47c8bd83e1d252d376664ace81cb",
+      "receipt": "receipts/selection/E1-10-target_bridge.json"
+    },
+    {
+      "case_id": "E1-11",
+      "method": "round_robin",
+      "status": "completed",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-11",
+      "method": "generic_rank",
+      "status": "completed",
+      "selected_ids": [],
+      "elapsed_seconds": 13.244,
+      "usage": {
+        "input_tokens": 15734,
+        "cached_input_tokens": 13952,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-generic_rank-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "8fd8d5a28e39b98165c17101f71fa734cbdef217643a7f69a317d269a834796b",
+      "receipt": "receipts/selection/E1-11-generic_rank.json"
+    },
+    {
+      "case_id": "E1-11",
+      "method": "target_bridge",
+      "status": "completed",
+      "selected_ids": [],
+      "elapsed_seconds": 10.642,
+      "usage": {
+        "input_tokens": 15742,
+        "cached_input_tokens": 13952,
+        "output_tokens": 15,
+        "reasoning_output_tokens": 0
+      },
+      "failure_reason": null,
+      "attempt_id": "bfee715cc01d428d91e6810712788bc3-E1-11-target_bridge-1",
+      "started": true,
+      "replayed": true,
+      "request_sha256": "a907dddb4d694f72842fe70077e37dc652650d1c6cdf21400ab42f13d33b4674",
+      "receipt": "receipts/selection/E1-11-target_bridge.json"
+    },
+    {
+      "case_id": "E1-12",
+      "method": "round_robin",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-12",
+      "method": "generic_rank",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    },
+    {
+      "case_id": "E1-12",
+      "method": "target_bridge",
+      "status": "incomplete_pool",
+      "selected_ids": [],
+      "started": false
+    }
+  ]
+}

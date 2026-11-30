@@ -127,7 +127,7 @@ class RankedBusinessLinkageGeneration(BusinessLinkageGeneration):
     hypothesis_extension = BusinessLinkageGeneration.hypothesis_extension + ranking_instruction
 
 
-def validate_linkages(generated, report, evidence, key, *, note_missing=True):
+def validate_linkages(generated, report, evidence, key, *, note_missing=True, audit=None):
     cutoff = datetime.fromisoformat(report["as_of"])
     try:
         horizon = date.fromisoformat(report["horizon"])
@@ -139,22 +139,41 @@ def validate_linkages(generated, report, evidence, key, *, note_missing=True):
     target = key(report["target"])
     accepted, seen = [], set()
     rejected = 0
-    for path in generated.business_linkages:
+    for ordinal, path in enumerate(generated.business_linkages, 1):
         origin_refs = set(path.origin_evidence_ids)
         affected_refs = set(path.affected_evidence_ids)
         company = key(path.affected_company)
         origin, affected = key(path.origin_business), key(path.affected_business)
         dedupe = (origin, company, affected, key(path.metric))
-        if (
-            not all((origin, affected, company)) or origin == affected or dedupe in seen
-            or (origin_refs | affected_refs) - sources.keys()
-            or not any(origin in key(sources[ref]) for ref in origin_refs)
-            or not any(affected in key(sources[ref]) for ref in affected_refs)
-            or (company == target) != (path.scope == "internal")
-            or (path.scope == "counterparty" and not any(company in key(sources[ref]) for ref in affected_refs))
-            or path.deadline < cutoff.date() or (horizon is not None and path.deadline > horizon)
-            or key(path.prediction) == key(path.invalidation)
-        ):
+        reasons = []
+        if not all((origin, affected, company)):
+            reasons.append("empty_normalized_name")
+        if origin == affected:
+            reasons.append("same_origin_and_affected_business")
+        if dedupe in seen:
+            reasons.append("duplicate_mechanism_key")
+        unavailable = (origin_refs | affected_refs) - sources.keys()
+        if unavailable:
+            reasons.append("ineligible_or_missing_evidence")
+        else:
+            if not any(origin in key(sources[ref]) for ref in origin_refs):
+                reasons.append("origin_name_absent")
+            if not any(affected in key(sources[ref]) for ref in affected_refs):
+                reasons.append("affected_name_absent")
+            if path.scope == "counterparty" and not any(company in key(sources[ref]) for ref in affected_refs):
+                reasons.append("counterparty_name_absent")
+        if (company == target) != (path.scope == "internal"):
+            reasons.append("company_scope_mismatch")
+        if path.deadline < cutoff.date():
+            reasons.append("deadline_before_cutoff")
+        if horizon is not None and path.deadline > horizon:
+            reasons.append("deadline_after_horizon")
+        if key(path.prediction) == key(path.invalidation):
+            reasons.append("prediction_matches_invalidation")
+        if audit is not None:
+            audit.append({"ordinal": ordinal, "admitted": not reasons, "rejection_reasons": reasons,
+                          "unavailable_evidence_ids": sorted(unavailable)})
+        if reasons:
             rejected += 1
             continue
         seen.add(dedupe)
