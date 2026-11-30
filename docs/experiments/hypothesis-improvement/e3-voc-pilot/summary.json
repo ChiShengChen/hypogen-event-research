@@ -1,0 +1,58 @@
+{
+  "manifest": {
+    "dataset_sha256": "4812706e29009449eaec9348556843b8178a054b161e7bf9dbe56b9a06159f96",
+    "code_sha256": "39984b067834b05c95e1ef3a1d4d9c795473585cf8b5dc98b48edc6a8901544b",
+    "replay_sha256": "98df301908570f17b3a8d277b2a470cd004e2c8847959969e7ed9efa20935d1f",
+    "track": "synthetic",
+    "arms": [
+      "Q0",
+      "Q1",
+      "Q2"
+    ],
+    "model": "gpt-6.2-astra",
+    "maximum_calls": 7,
+    "maximum_actions": 2,
+    "check_cost": 0.1,
+    "wait_cost": 0.05,
+    "per_call_timeout_seconds": 200,
+    "minimum_start_spacing_seconds": 152,
+    "gate": "Q2 > Q1 exact resolutions, no extra false exclusions"
+  },
+  "calls_started": 7,
+  "usage": {
+    "input_tokens": 129469,
+    "cached_input_tokens": 0,
+    "output_tokens": 9906,
+    "reasoning_output_tokens": 0
+  },
+  "methods": {
+    "Q0": {
+      "cases": 6,
+      "correct": 2,
+      "false_exclusions": 0,
+      "actions": 0,
+      "effective_checks": 0,
+      "duplicate": 0,
+      "cost": 0
+    },
+    "Q1": {
+      "cases": 6,
+      "correct": 6,
+      "false_exclusions": 0,
+      "actions": 6,
+      "effective_checks": 5,
+      "duplicate": 0,
+      "cost": 0.55
+    },
+    "Q2": {
+      "cases": 6,
+      "correct": 6,
+      "false_exclusions": 0,
+      "actions": 6,
+      "effective_checks": 5,
+      "duplicate": 0,
+      "cost": 0.55
+    }
+  },
+  "go_to_archival": false
+}

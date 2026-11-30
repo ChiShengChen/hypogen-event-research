@@ -1,0 +1,1075 @@
+{
+  "scope": "frozen_e1_development",
+  "source_manifest_sha256": "889f0f06b7eb4dd372d0478ba655cb1151a447bd21beb8dd9733f27d61e1c541",
+  "pools_sha256": "fc04e6991d804220c5ff2fc59895bcab133fe0f2fa31d579d02bcce2263a2d76",
+  "lambda": 0.35,
+  "utility_prior": "inverse S0 rank",
+  "perturbations": "one visible evidence span removed at a time",
+  "max_selected": 3,
+  "implementation_sha256": "c7b550200408031d16e9f903badaed67a35ffc782baf45178e2a72238b275856",
+  "model_calls_started": 0,
+  "cases": {
+    "E1-01": {
+      "issuer": "Sempra",
+      "positive": true,
+      "methods": {
+        "s0": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "overlap": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "gram": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "spectral": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        }
+      }
+    },
+    "E1-02": {
+      "issuer": "GE Vernova",
+      "positive": true,
+      "methods": {
+        "s0": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "overlap": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "gram": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "spectral": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        }
+      }
+    },
+    "E1-03": {
+      "issuer": "Cummins",
+      "positive": true,
+      "candidate_order": [
+        "E1-03-g1-h1",
+        "E1-03-g2-h1",
+        "E1-03-g3-h1"
+      ],
+      "removed_evidence_ids": [
+        "e1-03-facts:capital",
+        "e1-03-facts:equity",
+        "e1-03-facts:scope",
+        "e1-03-source:original"
+      ],
+      "response": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "gram": [
+        [
+          0.125,
+          0.125,
+          0.125
+        ],
+        [
+          0.125,
+          0.1875,
+          0.125
+        ],
+        [
+          0.125,
+          0.125,
+          0.125
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          0.8164965809277261,
+          1.0
+        ],
+        [
+          0.8164965809277261,
+          1.0,
+          0.8164965809277261
+        ],
+        [
+          1.0,
+          0.8164965809277261,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          0.6666666666666666,
+          1.0
+        ],
+        [
+          0.6666666666666666,
+          1.0,
+          0.6666666666666666
+        ],
+        [
+          1.0,
+          0.6666666666666666,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-03-g1-h1",
+            "E1-03-g2-h1",
+            "E1-03-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-03-g1-h1",
+            "E1-03-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.6666666666666666,
+          "utility": 1.2666666666666666,
+          "response_radius": 1.8164965809277263,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-03-g1-h1",
+            "E1-03-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.7415816237971964,
+          "utility": 1.2404464316709813,
+          "response_radius": 1.8164965809277263,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-03-g1-h1",
+            "E1-03-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.7415816237971964,
+          "utility": 1.2404464316709813,
+          "response_radius": 1.8164965809277263,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-04": {
+      "issuer": "Digital Realty",
+      "positive": true,
+      "candidate_order": [
+        "E1-04-g1-h1",
+        "E1-04-g2-h1",
+        "E1-04-g3-h1",
+        "E1-04-g1-h2",
+        "E1-04-g2-h2",
+        "E1-04-g3-h2"
+      ],
+      "removed_evidence_ids": [
+        "e1-04-facts:agreement",
+        "e1-04-facts:fee",
+        "e1-04-facts:interest",
+        "e1-04-source:original"
+      ],
+      "response": [
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          -1.0,
+          -1.0,
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "gram": [
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.5,
+          0.5,
+          0.5
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333,
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g2-h1",
+            "E1-04-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g2-h1",
+            "E1-04-g1-h2"
+          ],
+          "gain": 1.75,
+          "redundancy": 1.6666666666666665,
+          "utility": 1.1666666666666667,
+          "response_radius": 2.366025403784439,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-04-g1-h1",
+            "E1-04-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-05": {
+      "issuer": "Rio Tinto",
+      "positive": true,
+      "candidate_order": [
+        "E1-05-g1-h1",
+        "E1-05-g2-h1",
+        "E1-05-g3-h1"
+      ],
+      "removed_evidence_ids": [
+        "e1-05-facts:capacity",
+        "e1-05-facts:deal",
+        "e1-05-facts:funding",
+        "e1-05-source:original"
+      ],
+      "response": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      ],
+      "gram": [
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-05-g1-h1",
+            "E1-05-g2-h1",
+            "E1-05-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-05-g1-h1",
+            "E1-05-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-05-g1-h1",
+            "E1-05-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-05-g1-h1",
+            "E1-05-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-06": {
+      "issuer": "Merck",
+      "positive": true,
+      "methods": {
+        "s0": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "overlap": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "gram": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "spectral": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        }
+      }
+    },
+    "E1-07": {
+      "issuer": "Constellation",
+      "positive": true,
+      "candidate_order": [
+        "E1-07-g1-h1",
+        "E1-07-g2-h1",
+        "E1-07-g3-h1"
+      ],
+      "removed_evidence_ids": [
+        "e1-07-facts:capacity",
+        "e1-07-facts:ppa",
+        "e1-07-facts:timing",
+        "e1-07-source:original"
+      ],
+      "response": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5,
+          -1.0,
+          -1.0
+        ],
+        [
+          -0.5,
+          0.0,
+          0.0
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      ],
+      "gram": [
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        [
+          0.1875,
+          0.3125,
+          0.3125
+        ],
+        [
+          0.1875,
+          0.3125,
+          0.3125
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          0.7745966692414834,
+          0.7745966692414834
+        ],
+        [
+          0.7745966692414834,
+          1.0,
+          1.0
+        ],
+        [
+          0.7745966692414834,
+          1.0,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        [
+          0.6666666666666666,
+          1.0,
+          1.0
+        ],
+        [
+          0.6666666666666666,
+          1.0,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-07-g1-h1",
+            "E1-07-g2-h1",
+            "E1-07-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-07-g1-h1",
+            "E1-07-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.6666666666666666,
+          "utility": 1.2666666666666666,
+          "response_radius": 1.7745966692414834,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-07-g1-h1",
+            "E1-07-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.720631667954075,
+          "utility": 1.2477789162160737,
+          "response_radius": 1.7745966692414834,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-07-g1-h1",
+            "E1-07-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 0.720631667954075,
+          "utility": 1.2477789162160737,
+          "response_radius": 1.7745966692414834,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-08": {
+      "issuer": "Unum Group",
+      "positive": true,
+      "candidate_order": [
+        "E1-08-g1-h1",
+        "E1-08-g2-h1",
+        "E1-08-g3-h1"
+      ],
+      "removed_evidence_ids": [
+        "e1-08-facts:ltc",
+        "e1-08-facts:portfolio",
+        "e1-08-facts:transaction",
+        "e1-08-source:original"
+      ],
+      "response": [
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "gram": [
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ],
+        [
+          0.1875,
+          0.1875,
+          0.1875
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1",
+            "E1-08-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-08-g1-h1",
+            "E1-08-g2-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-09": {
+      "issuer": "Macy’s",
+      "positive": false,
+      "candidate_order": [
+        "E1-09-g2-h1",
+        "E1-09-g3-h1"
+      ],
+      "removed_evidence_ids": [
+        "e1-09-facts:closure",
+        "e1-09-facts:expansion",
+        "e1-09-facts:scope",
+        "e1-09-source:original"
+      ],
+      "response": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ],
+      "gram": [
+        [
+          0.25,
+          0.25
+        ],
+        [
+          0.25,
+          0.25
+        ]
+      ],
+      "correlation": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "overlap": [
+        [
+          1.0,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ]
+      ],
+      "methods": {
+        "s0": {
+          "selected_ids": [
+            "E1-09-g2-h1",
+            "E1-09-g3-h1"
+          ],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [
+            "E1-09-g2-h1",
+            "E1-09-g3-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [
+            "E1-09-g2-h1",
+            "E1-09-g3-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [
+            "E1-09-g2-h1",
+            "E1-09-g3-h1"
+          ],
+          "gain": 1.5,
+          "redundancy": 1.0,
+          "utility": 1.15,
+          "response_radius": 2.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-10": {
+      "issuer": "Baxter",
+      "positive": false,
+      "candidate_order": [],
+      "removed_evidence_ids": [
+        "e1-10-facts:performance",
+        "e1-10-facts:sale",
+        "e1-10-facts:scope",
+        "e1-10-source:original"
+      ],
+      "response": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "gram": [],
+      "correlation": [],
+      "overlap": [],
+      "methods": {
+        "s0": {
+          "selected_ids": [],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0.0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0.0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-11": {
+      "issuer": "Johnson Controls",
+      "positive": false,
+      "candidate_order": [],
+      "removed_evidence_ids": [
+        "e1-11-facts:allocation",
+        "e1-11-facts:disposal",
+        "e1-11-facts:scope",
+        "e1-11-source:original"
+      ],
+      "response": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "gram": [],
+      "correlation": [],
+      "overlap": [],
+      "methods": {
+        "s0": {
+          "selected_ids": [],
+          "status": "completed"
+        },
+        "overlap": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        },
+        "gram": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0.0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        },
+        "spectral": {
+          "selected_ids": [],
+          "gain": 0,
+          "redundancy": 0.0,
+          "utility": 0.0,
+          "response_radius": 0.0,
+          "status": "completed"
+        }
+      }
+    },
+    "E1-12": {
+      "issuer": "Roku",
+      "positive": false,
+      "methods": {
+        "s0": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "overlap": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "gram": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        },
+        "spectral": {
+          "status": "incomplete_pool",
+          "selected_ids": []
+        }
+      }
+    }
+  }
+}

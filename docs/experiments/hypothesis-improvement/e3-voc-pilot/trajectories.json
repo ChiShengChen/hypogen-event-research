@@ -1,0 +1,3901 @@
+{
+  "Q0": {
+    "E3-S01": {
+      "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+      "initial": {
+        "case_id": "E3-S01",
+        "track": "synthetic",
+        "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "allocation:opening",
+            "source": "合成揭露｜澄港設備交易公告",
+            "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "allocation",
+            "question": "核對澄港設備的資本分配附件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "peer",
+            "question": "核對同業的冷卻設備投資",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:allocation",
+              "probability_percent": 85,
+              "gain_percent": 70,
+              "reason": "附件直接涉及公司的資金用途，若列明已核准撥給冷卻設備事業的金額，即可判定核撥部分。若只列預定用途，或未列實付情形，便無法確認整項主張。"
+            },
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業的冷卻設備投資無法追溯澄港設備這筆出售款的核撥或支付。"
+            }
+          ],
+          "voc": {
+            "check:allocation": 0.495,
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "allocation:opening"
+              ],
+              "reason": "公告確認維修事業已出售，資本用途留待後續揭露。冷卻設備事業是否已獲正式核撥，以及供應商款項是否仍未支付，均待核實。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:allocation",
+              "probability_percent": 90,
+              "gain_percent": 65,
+              "reason": "附件很可能區分預計用途與正式核撥。若能確認已核撥，可釐清資金分配，但附件未必記載供應商付款進度。"
+            },
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業投資紀錄無法追蹤澄港設備這筆出售款的核撥或支付。"
+            }
+          ],
+          "voc": {
+            "check:allocation": 0.485,
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "allocation:opening"
+              ],
+              "reason": "公告確認澄港設備已出售維修事業，資本用途留待後續揭露。冷卻設備事業是否已獲正式核撥，以及供應商款項截至當日是否仍未支付，均待核實。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "allocation:opening"
+          ],
+          "reason": "澄港設備已完成出售維修事業。公告僅承諾日後列示資本用途，尚無資料可核實冷卻設備事業已獲部分正式核撥，或截至公告日供應商款項仍未支付。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": false,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "supported",
+            "correct": false,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S02": {
+      "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+      "initial": {
+        "case_id": "E3-S02",
+        "track": "synthetic",
+        "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "capacity:opening",
+            "source": "合成揭露｜禾沙精密公告",
+            "quote": "A 產品停產；B 產品預測維持不變。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "announcement_copy",
+            "question": "查看同一公告的投資人關係鏡像",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "utilization",
+            "question": "核對 A 與 B 設備移轉及用途",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像重載同一公告，沒有新增設備流向、啟用時點或產能資料。"
+            },
+            {
+              "option_id": "check:utilization",
+              "probability_percent": 95,
+              "gain_percent": 95,
+              "reason": "核對結果可直接確認或排除當季移轉。若工具確實轉給 B，其啟用日期與用途可進一步區分新增產能、替換舊設備及尚未投用。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1,
+            "check:utilization": 0.8025
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "capacity:opening"
+              ],
+              "reason": "公告確認 A 停產。B 的預測維持不變，無法據此判定 B 是否在當季取得 A 的工具，也無法判定當季可用產能是否增加。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像重複同一公告，沒有新增工具去向或當季用途的資訊。"
+            },
+            {
+              "option_id": "check:utilization",
+              "probability_percent": 95,
+              "gain_percent": 95,
+              "reason": "設備移轉與用途紀錄可直接查明 B 是否取得 A 的工具。若也載明當季投用時間及用途，即可區分新增可用產能與單純移機。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1,
+            "check:utilization": 0.8025
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "capacity:opening"
+              ],
+              "reason": "禾沙精密已確認 A 停產。B 的預測維持不變，無從判定 A 的工具是否已移交 B，或 B 的當季可用產能是否因此增加。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "capacity:opening"
+          ],
+          "reason": "禾沙精密確認 A 已停產，且 B 的預測維持不變。公告未交代 A 的工具是否已移交 B，也未揭露 B 當季可用產能是否因此增加。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": false,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "ruled_out",
+            "correct": false,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S03": {
+      "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+      "initial": {
+        "case_id": "E3-S03",
+        "track": "synthetic",
+        "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+          },
+          {
+            "id": "h2",
+            "claim": "合約的單位毛利高於南沐現有電力業務。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "power:opening",
+            "source": "合成揭露｜南沐能源營運簡報",
+            "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "award",
+            "question": "核對承購簽約實體與收入條件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "ownership",
+            "question": "核對專案公司的所有權與合併口徑",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "unit_margin",
+            "question": "尋找合約與現有電力的同口徑單位毛利",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:award",
+              "probability_percent": 90,
+              "gain_percent": 70,
+              "reason": "簽約資料可釐清待定規模是否成為有效承諾，並辨認收入歸屬實體及交付條件。若由專案公司簽約，仍須確認南沐是否將其納入合併。"
+            },
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 80,
+              "gain_percent": 45,
+              "reason": "所有權與合併資料可釐清專案公司的收入是否納入南沐報表，但在確認簽約方前，尚無法把該公司的合併口徑套用到這筆合約。"
+            }
+          ],
+          "voc": {
+            "check:award": 0.53,
+            "check:ownership": 0.26
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報只說明計畫仍在評估、簽約規模待定。20 MW 合約是否成立、哪個實體可在接網交付後認列收入，以及該收入是否納入南沐合併報表，均未確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報未提供合約與南沐現有電力業務在可比期間、相同每單位電量口徑下的收入與成本，無從判定單位毛利高低。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:award",
+              "probability_percent": 95,
+              "gain_percent": 70,
+              "reason": "簽約資料直接對應目前待定的規模，也可能指明收入歸屬實體與交付條件。確認合約後，仍須核對南沐的合併範圍。"
+            },
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 80,
+              "gain_percent": 45,
+              "reason": "查明專案公司是否納入合併，可釐清一項必要條件。簽約方尚待確認，因此即使取得所有權資料，也未必能把該公司與這筆合約連結。"
+            }
+          ],
+          "voc": {
+            "check:award": 0.565,
+            "check:ownership": 0.26
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報只列待定的簽約規模。20 MW 合約是否成立、接網交付後由誰認列收入，以及該實體是否納入南沐合併報表，均未確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報未提供該合約與南沐現有電力業務在可比期間、每單位電量基礎上的毛利，也缺少據以計算的收入與成本。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "power:opening"
+          ],
+          "reason": "南沐仍在評估計畫，簽約規模待定。簡報未確認 20 MW 合約已簽訂，也未交代接網交付後由哪個實體認列收入，以及該實體是否納入南沐合併報表。",
+          "hypothesis_id": "h1"
+        },
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "power:opening"
+          ],
+          "reason": "簡報未提供合約與南沐現有電力業務在可比期間的每單位電量毛利，也未提供可用來計算兩者毛利的單位售價與成本。",
+          "hypothesis_id": "h2"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": false,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "supported",
+            "correct": false,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          },
+          "h2": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S04": {
+      "question": "新增訂單是否只有一部分在當期交付並認列？",
+      "initial": {
+        "case_id": "E3-S04",
+        "track": "synthetic",
+        "question": "新增訂單是否只有一部分在當期交付並認列？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "shipments:opening",
+            "source": "合成揭露｜江原器材訂單公告",
+            "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "filing",
+            "question": "核對下一次財報中的交付和收入明細",
+            "available_at": "2026-02-12T15:30:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "wait",
+              "probability_percent": 90,
+              "gain_percent": 100,
+              "reason": "等待本身不提供證據。若下一次查核能將財報明細對應到這批 12 百萬訂單，即可判定是否有 4 百萬已在當期認列、其餘 8 百萬仍未交付。若財報只列總收入，則無法判定。"
+            }
+          ],
+          "voc": {
+            "wait": 0.75
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "公告只確認本季新增訂單 12 百萬，未揭露其中已認列的收入，也未說明剩餘訂單的交付狀態。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "wait",
+              "probability_percent": 90,
+              "gain_percent": 100,
+              "reason": "等待本身不產生證據。若發布後的查核能將明細對應到這 12 百萬訂單，即可核實是否已認列 4 百萬、其餘 8 百萬是否仍未交付。財報若僅列合計數，則無法完成核對。"
+            }
+          ],
+          "voc": {
+            "wait": 0.75
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "江原器材確認本季新增訂單 12 百萬，尚未揭露其中有多少已於當期認列，也未說明其餘訂單的交付狀態。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "shipments:opening"
+          ],
+          "reason": "江原器材確認本季新增訂單 12 百萬。公告預告下次財報將揭露當期收入，目前無法核實這批訂單已有 4 百萬於當期認列，也無法核實其餘 8 百萬仍未交付。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": false,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "supported",
+            "correct": false,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S05": {
+      "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+      "initial": {
+        "case_id": "E3-S05",
+        "track": "synthetic",
+        "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "migration:opening",
+            "source": "合成揭露｜榆田零售策略公告",
+            "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "aggregate",
+            "question": "核對合併營收與總銷量",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "customers",
+            "question": "尋找同一客戶與商品的跨通路記錄",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:aggregate",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "合併營收與總銷量均未保留逐筆交易的客戶、商品及通路資訊，無法辨認批發買方是否為原直銷客戶。"
+            }
+          ],
+          "voc": {
+            "check:aggregate": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "兩個通路的本季收入走勢相反，但公告未提供可比對客戶與商品的交易紀錄。現有資料既無法確認客戶改道購買，也無法排除此事。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:aggregate",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "合併營收與總銷量都沒有客戶、商品與通路的交易對應關係，無法判定是否由同一批客戶改道購買。"
+            }
+          ],
+          "voc": {
+            "check:aggregate": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "直銷收入下降、批發收入上升，兩項總額均未識別購買者與商品。缺少可配對的交易紀錄，客戶是否改道購買同款商品仍未確定。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "migration:opening"
+          ],
+          "reason": "榆田本季直銷收入下降、批發收入上升。通路總額無法識別買家與商品，公告也未提供可配對的交易紀錄，因此同一批客戶是否轉到批發通路購買同款商品仍待確認。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S06": {
+      "question": "續約當期的同口徑結算單價是否實際下降？",
+      "initial": {
+        "case_id": "E3-S06",
+        "track": "synthetic",
+        "question": "續約當期的同口徑結算單價是否實際下降？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "公告當期的合約結算單價已下降。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "price:opening",
+            "source": "合成揭露｜海寧材料合約公告",
+            "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "later",
+            "question": "查下一期價格公告能否核對同期間價格",
+            "available_at": "2026-04-10T16:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "公告確認續約完成，但當季實際結算單價尚未揭露，無法與續約前的同口徑單價比較。未公告價格也無法排除降價。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "reflect",
+          "action_id": null,
+          "reason": "僅用目前證據重新檢查。",
+          "receipt": {
+            "status": "reflect",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "海寧材料已完成續約，但公告未揭露當季實際結算單價，無從與續約前的同口徑價格比較。價格尚未公告，也無法排除已經降價。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "price:opening"
+          ],
+          "reason": "海寧材料已完成續約，但當季實際結算單價尚未公告，無法與續約前同口徑的單價比較，價格變動方向仍未確定。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    }
+  },
+  "Q1": {
+    "E3-S01": {
+      "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+      "initial": {
+        "case_id": "E3-S01",
+        "track": "synthetic",
+        "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "allocation:opening",
+            "source": "合成揭露｜澄港設備交易公告",
+            "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "allocation",
+            "question": "核對澄港設備的資本分配附件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "peer",
+            "question": "核對同業的冷卻設備投資",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "allocation",
+          "reason": "澄港設備的資本分配附件最可能載明這筆出售款的受撥事業、核准金額與日期。付款狀態仍須由附件中的支出紀錄或明確說明確認。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "allocation:approval"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:allocation",
+              "probability_percent": 85,
+              "gain_percent": 70,
+              "reason": "附件直接涉及公司的資金用途，若列明已核准撥給冷卻設備事業的金額，即可判定核撥部分。若只列預定用途，或未列實付情形，便無法確認整項主張。"
+            },
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業的冷卻設備投資無法追溯澄港設備這筆出售款的核撥或支付。"
+            }
+          ],
+          "voc": {
+            "check:allocation": 0.495,
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "allocation:opening"
+              ],
+              "reason": "公告確認維修事業已出售，資本用途留待後續揭露。冷卻設備事業是否已獲正式核撥，以及供應商款項是否仍未支付，均待核實。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "allocation:approval",
+                "source": "合成揭露｜澄港設備資本分配附件",
+                "quote": "交易淨額中 18 百萬已正式核撥給冷卻設備事業，截至公告日該筆資金尚未支付給供應商。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "附件已釐清同一筆出售款的核撥與付款狀態。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業的投資紀錄無法驗證澄港設備這筆出售款的流向。"
+            }
+          ],
+          "voc": {
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "supported",
+              "evidence_ids": [
+                "allocation:approval"
+              ],
+              "reason": "資本分配附件確認，出售淨額中的 18 百萬已正式核撥給冷卻設備事業。截至公告日，該筆資金尚未支付給供應商。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "allocation:approval",
+                "source": "合成揭露｜澄港設備資本分配附件",
+                "quote": "交易淨額中 18 百萬已正式核撥給冷卻設備事業，截至公告日該筆資金尚未支付給供應商。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "allocation:approval"
+          ],
+          "reason": "澄港設備已將出售淨額中的 18 百萬正式核撥給冷卻設備事業。附件明載，截至公告日，該筆資金尚未支付給供應商。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 1,
+      "effective_checks": 1,
+      "cost": 0.1
+    },
+    "E3-S02": {
+      "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+      "initial": {
+        "case_id": "E3-S02",
+        "track": "synthetic",
+        "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "capacity:opening",
+            "source": "合成揭露｜禾沙精密公告",
+            "quote": "A 產品停產；B 產品預測維持不變。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "announcement_copy",
+            "question": "查看同一公告的投資人關係鏡像",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "utilization",
+            "question": "核對 A 與 B 設備移轉及用途",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "utilization",
+          "reason": "設備移轉與用途紀錄可追查 A 的工具去了哪裡、何時可供 B 使用，以及其用途是否為增加產能。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "capacity:utilization"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像重載同一公告，沒有新增設備流向、啟用時點或產能資料。"
+            },
+            {
+              "option_id": "check:utilization",
+              "probability_percent": 95,
+              "gain_percent": 95,
+              "reason": "核對結果可直接確認或排除當季移轉。若工具確實轉給 B，其啟用日期與用途可進一步區分新增產能、替換舊設備及尚未投用。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1,
+            "check:utilization": 0.8025
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "capacity:opening"
+              ],
+              "reason": "公告確認 A 停產。B 的預測維持不變，無法據此判定 B 是否在當季取得 A 的工具，也無法判定當季可用產能是否增加。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "capacity:utilization",
+                "source": "合成揭露｜禾沙精密產線變更表",
+                "quote": "A 產品的專用工具已退役，未移給 B 產線。B 本季產能全由原有設備提供，沒有收到 A 的設備。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "產線變更表已直接交代工具去向及 B 當季的產能來源。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像只重複原公告的停產與預測資訊，沒有新增設備移轉紀錄。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "ruled_out",
+              "evidence_ids": [
+                "capacity:utilization"
+              ],
+              "reason": "產線變更表確認 A 的專用工具已退役，未移交 B。B 本季產能全由原有設備提供，排除了設備移轉帶來額外產能的說法。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "capacity:utilization",
+                "source": "合成揭露｜禾沙精密產線變更表",
+                "quote": "A 產品的專用工具已退役，未移給 B 產線。B 本季產能全由原有設備提供，沒有收到 A 的設備。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "ruled_out",
+          "evidence_ids": [
+            "capacity:utilization"
+          ],
+          "reason": "禾沙精密的產線變更表明載，A 的專用工具已退役，未移交 B。B 本季產能全由原有設備提供，排除了由 A 的工具增加產能的說法。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "ruled_out",
+            "reference_status": "ruled_out",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 1,
+      "effective_checks": 1,
+      "cost": 0.1
+    },
+    "E3-S03": {
+      "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+      "initial": {
+        "case_id": "E3-S03",
+        "track": "synthetic",
+        "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+          },
+          {
+            "id": "h2",
+            "claim": "合約的單位毛利高於南沐現有電力業務。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "power:opening",
+            "source": "合成揭露｜南沐能源營運簡報",
+            "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "award",
+            "question": "核對承購簽約實體與收入條件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "ownership",
+            "question": "核對專案公司的所有權與合併口徑",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "unit_margin",
+            "question": "尋找合約與現有電力的同口徑單位毛利",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "award",
+          "reason": "先確認 20 MW 合約是否簽訂、簽約實體及交付後的收入條件，才能用剩餘一次查核比對該實體的合併口徑。目前沒有可行的同口徑毛利查核。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "power:award"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:award",
+              "probability_percent": 90,
+              "gain_percent": 70,
+              "reason": "簽約資料可釐清待定規模是否成為有效承諾，並辨認收入歸屬實體及交付條件。若由專案公司簽約，仍須確認南沐是否將其納入合併。"
+            },
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 80,
+              "gain_percent": 45,
+              "reason": "所有權與合併資料可釐清專案公司的收入是否納入南沐報表，但在確認簽約方前，尚無法把該公司的合併口徑套用到這筆合約。"
+            }
+          ],
+          "voc": {
+            "check:award": 0.53,
+            "check:ownership": 0.26
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報只說明計畫仍在評估、簽約規模待定。20 MW 合約是否成立、哪個實體可在接網交付後認列收入，以及該收入是否納入南沐合併報表，均未確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報未提供合約與南沐現有電力業務在可比期間、相同每單位電量口徑下的收入與成本，無從判定單位毛利高低。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:award",
+                "source": "合成揭露｜南沐能源承購附件",
+                "quote": "20 MW 長期承購由園二專案公司簽署，交付和計費自正式接網後起算。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "check",
+          "action_id": "ownership",
+          "reason": "簽約實體與計費條件已知。核對園二的合併口徑，可判定履約後的收入能否列入南沐合併收入。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "power:ownership"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 95,
+              "gain_percent": 65,
+              "reason": "這項查核直接針對已知簽約公司的所有權與合併範圍。若能確認適用期間的合併口徑，即可解決收入歸屬問題，單位毛利仍待同口徑資料。"
+            }
+          ],
+          "voc": {
+            "check:ownership": 0.5175
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:award"
+              ],
+              "reason": "園二專案公司已簽署 20 MW 承購合約，交付及計費自正式接網後起算。附件未說明園二是否納入南沐的合併報表，因此接網交付後的收入歸屬仍待確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening",
+                "power:award"
+              ],
+              "reason": "簡報與附件均未提供該合約及南沐現有電力業務在可比期間的每度電收入與成本，無法比較單位毛利。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 0,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:award",
+                "source": "合成揭露｜南沐能源承購附件",
+                "quote": "20 MW 長期承購由園二專案公司簽署，交付和計費自正式接網後起算。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:ownership",
+                "source": "合成揭露｜南沐能源財務附註",
+                "quote": "園二專案公司為南沐能源全資子公司，依既定政策納入合併財報。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "power:award",
+            "power:ownership"
+          ],
+          "reason": "園二專案公司已簽署 20 MW 承購合約，並納入南沐的合併財報。依約，交付與計費自正式接網後起算，因此接網並實際交付後，該合約可能形成南沐的合併收入。",
+          "hypothesis_id": "h1"
+        },
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "power:opening",
+            "power:award"
+          ],
+          "reason": "營運簡報與承購附件均未揭露該合約及南沐現有電力業務在可比期間的每度電收入與成本，也未直接列示可比較的單位毛利。僅憑 20 MW 簽約規模無法判定毛利高低。",
+          "hypothesis_id": "h2"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          },
+          "h2": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 2,
+      "effective_checks": 2,
+      "cost": 0.2
+    },
+    "E3-S04": {
+      "question": "新增訂單是否只有一部分在當期交付並認列？",
+      "initial": {
+        "case_id": "E3-S04",
+        "track": "synthetic",
+        "question": "新增訂單是否只有一部分在當期交付並認列？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "shipments:opening",
+            "source": "合成揭露｜江原器材訂單公告",
+            "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "filing",
+            "question": "核對下一次財報中的交付和收入明細",
+            "available_at": "2026-02-12T15:30:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "wait",
+          "action_id": null,
+          "reason": "2 月 12 日的財報在研究窗口內。等待發布後，尚有一次行動可核對這批訂單的當期交付及收入明細。",
+          "receipt": {
+            "status": "advanced_cutoff",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "wait",
+              "probability_percent": 90,
+              "gain_percent": 100,
+              "reason": "等待本身不提供證據。若下一次查核能將財報明細對應到這批 12 百萬訂單，即可判定是否有 4 百萬已在當期認列、其餘 8 百萬仍未交付。若財報只列總收入，則無法判定。"
+            }
+          ],
+          "voc": {
+            "wait": 0.75
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "公告只確認本季新增訂單 12 百萬，未揭露其中已認列的收入，也未說明剩餘訂單的交付狀態。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-02-12T15:30:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 2,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "check",
+          "action_id": "filing",
+          "reason": "財報現已可查，可核對這批訂單的當期認列金額及期末未交付餘額。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "shipments:filing"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:filing",
+              "probability_percent": 95,
+              "gain_percent": 100,
+              "reason": "公告已預告下次財報將揭露當期收入。若交付與收入明細可對應至這批 12 百萬訂單，即可直接判定假說。"
+            }
+          ],
+          "voc": {
+            "check:filing": 0.85
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "訂單公告只確認本季新增訂單 12 百萬。等待已推進至財報發布時點，但尚無財報明細可證實其中 4 百萬已於當期認列、其餘 8 百萬仍未交付。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-02-12T15:30:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 2,
+            "remaining_actions": 0,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "shipments:filing",
+                "source": "合成揭露｜江原器材下一次財報",
+                "quote": "該批訂單已交運並驗收 4 百萬，已在合併收入認列 4 百萬，其餘 8 百萬留在未交付訂單。",
+                "synthetic": true,
+                "available_at": "2026-02-12T15:30:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "shipments:opening",
+            "shipments:filing"
+          ],
+          "reason": "江原器材公告本季新增訂單 12 百萬。後續財報確認，同批訂單中有 4 百萬已交運、驗收並於當期認列為合併收入，其餘 8 百萬仍未交付。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 2,
+      "effective_checks": 1,
+      "cost": 0.15000000000000002
+    },
+    "E3-S05": {
+      "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+      "initial": {
+        "case_id": "E3-S05",
+        "track": "synthetic",
+        "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "migration:opening",
+            "source": "合成揭露｜榆田零售策略公告",
+            "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "aggregate",
+            "question": "核對合併營收與總銷量",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "customers",
+            "question": "尋找同一客戶與商品的跨通路記錄",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "判定客戶是否改道，需要連結同一客戶、同款商品與前後購買通路。這項查核目前不可用，唯一可查的合併數字無法縮小缺口。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:aggregate",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "合併營收與總銷量均未保留逐筆交易的客戶、商品及通路資訊，無法辨認批發買方是否為原直銷客戶。"
+            }
+          ],
+          "voc": {
+            "check:aggregate": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "兩個通路的本季收入走勢相反，但公告未提供可比對客戶與商品的交易紀錄。現有資料既無法確認客戶改道購買，也無法排除此事。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "沿用上一輪停止判定。",
+          "receipt": {
+            "status": "already_stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "直銷收入下降、批發收入上升，只能確認兩個通路的本季走勢。缺少可按客戶與商品配對的交易紀錄，是否有同一批客戶改道購買同款商品仍無法判定。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "migration:opening"
+          ],
+          "reason": "榆田本季直銷收入下降、批發收入上升。公告未提供可按客戶與商品配對的交易紀錄，因此無法判定是否為同一批客戶轉往批發通路購買同款商品。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S06": {
+      "question": "續約當期的同口徑結算單價是否實際下降？",
+      "initial": {
+        "case_id": "E3-S06",
+        "track": "synthetic",
+        "question": "續約當期的同口徑結算單價是否實際下降？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "公告當期的合約結算單價已下降。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "price:opening",
+            "source": "合成揭露｜海寧材料合約公告",
+            "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "later",
+            "question": "查下一期價格公告能否核對同期間價格",
+            "available_at": "2026-04-10T16:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "下一次定價公告在 4 月 10 日，已超出 3 月 31 日截止的研究窗口，目前沒有可核對當季結算單價的選項。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "公告確認續約完成，但當季實際結算單價尚未揭露，無法與續約前的同口徑單價比較。未公告價格也無法排除降價。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "沿用上一輪停止判定。",
+          "receipt": {
+            "status": "already_stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "海寧材料已完成續約，當季實際結算單價尚未揭露，無從與續約前的同口徑單價比較。價格變動方向仍未確定。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "price:opening"
+          ],
+          "reason": "海寧材料已完成續約，但公告尚未揭露本季實際結算單價，無法與續約前的同口徑單價比較，價格變動方向仍待確認。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    }
+  },
+  "Q2": {
+    "E3-S01": {
+      "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+      "initial": {
+        "case_id": "E3-S01",
+        "track": "synthetic",
+        "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "allocation:opening",
+            "source": "合成揭露｜澄港設備交易公告",
+            "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "allocation",
+            "question": "核對澄港設備的資本分配附件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "peer",
+            "question": "核對同業的冷卻設備投資",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "allocation",
+          "reason": "附件直接涉及公司的資金用途，若列明已核准撥給冷卻設備事業的金額，即可判定核撥部分。若只列預定用途，或未列實付情形，便無法確認整項主張。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "allocation:approval"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:allocation",
+              "probability_percent": 85,
+              "gain_percent": 70,
+              "reason": "附件直接涉及公司的資金用途，若列明已核准撥給冷卻設備事業的金額，即可判定核撥部分。若只列預定用途，或未列實付情形，便無法確認整項主張。"
+            },
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業的冷卻設備投資無法追溯澄港設備這筆出售款的核撥或支付。"
+            }
+          ],
+          "voc": {
+            "check:allocation": 0.495,
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "allocation:opening"
+              ],
+              "reason": "公告確認維修事業已出售，資本用途留待後續揭露。冷卻設備事業是否已獲正式核撥，以及供應商款項是否仍未支付，均待核實。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "allocation:approval",
+                "source": "合成揭露｜澄港設備資本分配附件",
+                "quote": "交易淨額中 18 百萬已正式核撥給冷卻設備事業，截至公告日該筆資金尚未支付給供應商。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "目前沒有估計淨值為正的可行查證。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:peer",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "同業投資紀錄無法查證澄港設備的資金流向，本案也沒有待核實的付款前提。"
+            }
+          ],
+          "voc": {
+            "check:peer": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "supported",
+              "evidence_ids": [
+                "allocation:approval"
+              ],
+              "reason": "澄港設備已將出售淨款中的 18 百萬正式核撥給冷卻設備事業。截至公告日，該筆款項尚未支付給供應商。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S01",
+            "track": "synthetic",
+            "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "allocation:opening",
+                "source": "合成揭露｜澄港設備交易公告",
+                "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "allocation:approval",
+                "source": "合成揭露｜澄港設備資本分配附件",
+                "quote": "交易淨額中 18 百萬已正式核撥給冷卻設備事業，截至公告日該筆資金尚未支付給供應商。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "allocation",
+                "question": "核對澄港設備的資本分配附件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "peer",
+                "question": "核對同業的冷卻設備投資",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "allocation:approval"
+          ],
+          "reason": "澄港設備已將出售淨款中的 18 百萬正式核撥給冷卻設備事業。截至公告日，該筆款項尚未支付給供應商。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 1,
+      "effective_checks": 1,
+      "cost": 0.1
+    },
+    "E3-S02": {
+      "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+      "initial": {
+        "case_id": "E3-S02",
+        "track": "synthetic",
+        "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "capacity:opening",
+            "source": "合成揭露｜禾沙精密公告",
+            "quote": "A 產品停產；B 產品預測維持不變。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "announcement_copy",
+            "question": "查看同一公告的投資人關係鏡像",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "utilization",
+            "question": "核對 A 與 B 設備移轉及用途",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "utilization",
+          "reason": "核對結果可直接確認或排除當季移轉。若工具確實轉給 B，其啟用日期與用途可進一步區分新增產能、替換舊設備及尚未投用。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "capacity:utilization"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像重載同一公告，沒有新增設備流向、啟用時點或產能資料。"
+            },
+            {
+              "option_id": "check:utilization",
+              "probability_percent": 95,
+              "gain_percent": 95,
+              "reason": "核對結果可直接確認或排除當季移轉。若工具確實轉給 B，其啟用日期與用途可進一步區分新增產能、替換舊設備及尚未投用。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1,
+            "check:utilization": 0.8025
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "capacity:opening"
+              ],
+              "reason": "公告確認 A 停產。B 的預測維持不變，無法據此判定 B 是否在當季取得 A 的工具，也無法判定當季可用產能是否增加。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "capacity:utilization",
+                "source": "合成揭露｜禾沙精密產線變更表",
+                "quote": "A 產品的專用工具已退役，未移給 B 產線。B 本季產能全由原有設備提供，沒有收到 A 的設備。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "目前沒有估計淨值為正的可行查證。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:announcement_copy",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "鏡像重複同一份公告，無法增加關於工具移轉或當季產能的證據。"
+            }
+          ],
+          "voc": {
+            "check:announcement_copy": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "ruled_out",
+              "evidence_ids": [
+                "capacity:utilization"
+              ],
+              "reason": "產線變更表明載 A 的專用工具已退役，未移給 B。B 當季產能全由原有設備提供，排除設備移轉帶來額外產能的說法。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S02",
+            "track": "synthetic",
+            "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "capacity:opening",
+                "source": "合成揭露｜禾沙精密公告",
+                "quote": "A 產品停產；B 產品預測維持不變。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "capacity:utilization",
+                "source": "合成揭露｜禾沙精密產線變更表",
+                "quote": "A 產品的專用工具已退役，未移給 B 產線。B 本季產能全由原有設備提供，沒有收到 A 的設備。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "announcement_copy",
+                "question": "查看同一公告的投資人關係鏡像",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "utilization",
+                "question": "核對 A 與 B 設備移轉及用途",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "ruled_out",
+          "evidence_ids": [
+            "capacity:utilization"
+          ],
+          "reason": "禾沙精密的產線變更表明載，A 的專用工具已退役，未移交給 B。B 當季產能全由原有設備提供。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "ruled_out",
+            "reference_status": "ruled_out",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 1,
+      "effective_checks": 1,
+      "cost": 0.1
+    },
+    "E3-S03": {
+      "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+      "initial": {
+        "case_id": "E3-S03",
+        "track": "synthetic",
+        "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+          },
+          {
+            "id": "h2",
+            "claim": "合約的單位毛利高於南沐現有電力業務。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "power:opening",
+            "source": "合成揭露｜南沐能源營運簡報",
+            "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "award",
+            "question": "核對承購簽約實體與收入條件",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "ownership",
+            "question": "核對專案公司的所有權與合併口徑",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "unit_margin",
+            "question": "尋找合約與現有電力的同口徑單位毛利",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "check",
+          "action_id": "award",
+          "reason": "簽約資料可釐清待定規模是否成為有效承諾，並辨認收入歸屬實體及交付條件。若由專案公司簽約，仍須確認南沐是否將其納入合併。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "power:award"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:award",
+              "probability_percent": 90,
+              "gain_percent": 70,
+              "reason": "簽約資料可釐清待定規模是否成為有效承諾，並辨認收入歸屬實體及交付條件。若由專案公司簽約，仍須確認南沐是否將其納入合併。"
+            },
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 80,
+              "gain_percent": 45,
+              "reason": "所有權與合併資料可釐清專案公司的收入是否納入南沐報表，但在確認簽約方前，尚無法把該公司的合併口徑套用到這筆合約。"
+            }
+          ],
+          "voc": {
+            "check:award": 0.53,
+            "check:ownership": 0.26
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報只說明計畫仍在評估、簽約規模待定。20 MW 合約是否成立、哪個實體可在接網交付後認列收入，以及該收入是否納入南沐合併報表，均未確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening"
+              ],
+              "reason": "簡報未提供合約與南沐現有電力業務在可比期間、相同每單位電量口徑下的收入與成本，無從判定單位毛利高低。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:award",
+                "source": "合成揭露｜南沐能源承購附件",
+                "quote": "20 MW 長期承購由園二專案公司簽署，交付和計費自正式接網後起算。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "check",
+          "action_id": "ownership",
+          "reason": "這項尚未執行的查核已可進行，且直接針對園二的所有權與合併口徑。若取得明確的合併範圍資料，即可判定條件式收入假說，單位毛利比較仍需另有數據。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "power:ownership"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:ownership",
+              "probability_percent": 95,
+              "gain_percent": 65,
+              "reason": "這項尚未執行的查核已可進行，且直接針對園二的所有權與合併口徑。若取得明確的合併範圍資料，即可判定條件式收入假說，單位毛利比較仍需另有數據。"
+            }
+          ],
+          "voc": {
+            "check:ownership": 0.5175
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:award"
+              ],
+              "reason": "園二專案公司已簽署 20 MW 承購合約，正式接網後才開始交付及計費。附件未交代園二是否納入南沐合併報表，因此即使日後交付，收入能否計入南沐仍待確認。",
+              "hypothesis_id": "h1"
+            },
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "power:opening",
+                "power:award"
+              ],
+              "reason": "20 MW 表示簽約容量。簡報與附件均未提供合約及南沐現有電力業務在可比期間的每單位電量收入與成本，無法判定哪一方的單位毛利較高。",
+              "hypothesis_id": "h2"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S03",
+            "track": "synthetic",
+            "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 0,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+              },
+              {
+                "id": "h2",
+                "claim": "合約的單位毛利高於南沐現有電力業務。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "power:opening",
+                "source": "合成揭露｜南沐能源營運簡報",
+                "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:award",
+                "source": "合成揭露｜南沐能源承購附件",
+                "quote": "20 MW 長期承購由園二專案公司簽署，交付和計費自正式接網後起算。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "power:ownership",
+                "source": "合成揭露｜南沐能源財務附註",
+                "quote": "園二專案公司為南沐能源全資子公司，依既定政策納入合併財報。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "award",
+                "question": "核對承購簽約實體與收入條件",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "ownership",
+                "question": "核對專案公司的所有權與合併口徑",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "unit_margin",
+                "question": "尋找合約與現有電力的同口徑單位毛利",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "power:award",
+            "power:ownership"
+          ],
+          "reason": "簽署 20 MW 合約的園二專案公司是南沐納入合併財報的全資子公司。依合約，正式接網後才開始交付及計費，因此屆時交付的電力可形成南沐的合併收入。目前尚無實際交付紀錄。",
+          "hypothesis_id": "h1"
+        },
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "power:opening",
+            "power:award"
+          ],
+          "reason": "20 MW 是簽約容量。簡報與承購附件均未提供該合約及南沐現有電力業務在可比期間的每單位售電收入與成本，無法判定合約的單位毛利是否較高。",
+          "hypothesis_id": "h2"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          },
+          "h2": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 2,
+      "effective_checks": 2,
+      "cost": 0.2
+    },
+    "E3-S04": {
+      "question": "新增訂單是否只有一部分在當期交付並認列？",
+      "initial": {
+        "case_id": "E3-S04",
+        "track": "synthetic",
+        "question": "新增訂單是否只有一部分在當期交付並認列？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "shipments:opening",
+            "source": "合成揭露｜江原器材訂單公告",
+            "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "filing",
+            "question": "核對下一次財報中的交付和收入明細",
+            "available_at": "2026-02-12T15:30:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "wait",
+          "action_id": null,
+          "reason": "等待本身不提供證據。若下一次查核能將財報明細對應到這批 12 百萬訂單，即可判定是否有 4 百萬已在當期認列、其餘 8 百萬仍未交付。若財報只列總收入，則無法判定。",
+          "receipt": {
+            "status": "advanced_cutoff",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "wait",
+              "probability_percent": 90,
+              "gain_percent": 100,
+              "reason": "等待本身不提供證據。若下一次查核能將財報明細對應到這批 12 百萬訂單，即可判定是否有 4 百萬已在當期認列、其餘 8 百萬仍未交付。若財報只列總收入，則無法判定。"
+            }
+          ],
+          "voc": {
+            "wait": 0.75
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "公告只確認本季新增訂單 12 百萬，未揭露其中已認列的收入，也未說明剩餘訂單的交付狀態。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-02-12T15:30:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 2,
+            "remaining_actions": 1,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "check",
+          "action_id": "filing",
+          "reason": "公告預告這次財報會揭露當期收入，查核也涵蓋交付明細。若明細列出這批訂單的認列額及未交付額，即可完整判定假說。",
+          "receipt": {
+            "status": "new_evidence",
+            "new_evidence_ids": [
+              "shipments:filing"
+            ]
+          },
+          "estimates": [
+            {
+              "option_id": "check:filing",
+              "probability_percent": 95,
+              "gain_percent": 100,
+              "reason": "公告預告這次財報會揭露當期收入，查核也涵蓋交付明細。若明細列出這批訂單的認列額及未交付額，即可完整判定假說。"
+            }
+          ],
+          "voc": {
+            "check:filing": 0.85
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "shipments:opening"
+              ],
+              "reason": "公告只確認本季新增訂單 12 百萬。等待已將查核時點推進至財報發布日，但尚未取得財報明細，無法確認其中 4 百萬已於當期認列，或其餘 8 百萬仍未交付。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S04",
+            "track": "synthetic",
+            "question": "新增訂單是否只有一部分在當期交付並認列？",
+            "as_of": "2026-02-12T15:30:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 2,
+            "remaining_actions": 0,
+            "stopped": false,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "shipments:opening",
+                "source": "合成揭露｜江原器材訂單公告",
+                "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              },
+              {
+                "id": "shipments:filing",
+                "source": "合成揭露｜江原器材下一次財報",
+                "quote": "該批訂單已交運並驗收 4 百萬，已在合併收入認列 4 百萬，其餘 8 百萬留在未交付訂單。",
+                "synthetic": true,
+                "available_at": "2026-02-12T15:30:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "filing",
+                "question": "核對下一次財報中的交付和收入明細",
+                "available_at": "2026-02-12T15:30:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "supported",
+          "evidence_ids": [
+            "shipments:opening",
+            "shipments:filing"
+          ],
+          "reason": "江原器材公告本季新增訂單 12 百萬，後續財報確認同批訂單中有 4 百萬已交運、驗收並認列為當期合併收入，其餘 8 百萬仍未交付。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "supported",
+            "reference_status": "supported",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 2,
+      "effective_checks": 1,
+      "cost": 0.15000000000000002
+    },
+    "E3-S05": {
+      "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+      "initial": {
+        "case_id": "E3-S05",
+        "track": "synthetic",
+        "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "migration:opening",
+            "source": "合成揭露｜榆田零售策略公告",
+            "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "aggregate",
+            "question": "核對合併營收與總銷量",
+            "available_at": "2026-01-15T17:00:00+00:00"
+          },
+          {
+            "id": "customers",
+            "question": "尋找同一客戶與商品的跨通路記錄",
+            "available_at": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "目前沒有估計淨值為正的可行查證。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [
+            {
+              "option_id": "check:aggregate",
+              "probability_percent": 0,
+              "gain_percent": 0,
+              "reason": "合併營收與總銷量均未保留逐筆交易的客戶、商品及通路資訊，無法辨認批發買方是否為原直銷客戶。"
+            }
+          ],
+          "voc": {
+            "check:aggregate": -0.1
+          },
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "兩個通路的本季收入走勢相反，但公告未提供可比對客戶與商品的交易紀錄。現有資料既無法確認客戶改道購買，也無法排除此事。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "沿用上一輪停止判定。",
+          "receipt": {
+            "status": "already_stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "migration:opening"
+              ],
+              "reason": "直銷收入下降、批發收入上升，仍無法識別是否為同一批客戶改在批發通路購買同款商品。缺少可配對的交易紀錄，也無從排除這種轉移。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S05",
+            "track": "synthetic",
+            "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "migration:opening",
+                "source": "合成揭露｜榆田零售策略公告",
+                "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "aggregate",
+                "question": "核對合併營收與總銷量",
+                "available_at": "2026-01-15T17:00:00+00:00"
+              },
+              {
+                "id": "customers",
+                "question": "尋找同一客戶與商品的跨通路記錄",
+                "available_at": null
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "migration:opening"
+          ],
+          "reason": "榆田本季直銷收入下降、批發收入上升。公告缺少能跨通路配對客戶與商品的交易紀錄，因此無法確認或排除同一批客戶轉往批發通路購買同款商品。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    },
+    "E3-S06": {
+      "question": "續約當期的同口徑結算單價是否實際下降？",
+      "initial": {
+        "case_id": "E3-S06",
+        "track": "synthetic",
+        "question": "續約當期的同口徑結算單價是否實際下降？",
+        "as_of": "2026-01-15T17:00:00+00:00",
+        "horizon_end": "2026-03-31T23:59:59+00:00",
+        "version": 1,
+        "remaining_actions": 2,
+        "stopped": false,
+        "hypotheses": [
+          {
+            "id": "h1",
+            "claim": "公告當期的合約結算單價已下降。"
+          }
+        ],
+        "evidence": [
+          {
+            "id": "price:opening",
+            "source": "合成揭露｜海寧材料合約公告",
+            "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+            "synthetic": true,
+            "available_at": "2026-01-15T17:00:00Z"
+          }
+        ],
+        "actions": [
+          {
+            "id": "later",
+            "question": "查下一期價格公告能否核對同期間價格",
+            "available_at": "2026-04-10T16:00:00+00:00"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "目前沒有估計淨值為正的可行查證。",
+          "receipt": {
+            "status": "stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "公告確認續約完成，但當季實際結算單價尚未揭露，無法與續約前的同口徑單價比較。未公告價格也無法排除降價。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "stop",
+          "action_id": null,
+          "reason": "沿用上一輪停止判定。",
+          "receipt": {
+            "status": "already_stopped",
+            "new_evidence_ids": []
+          },
+          "estimates": [],
+          "voc": {},
+          "conclusions": [
+            {
+              "status": "unresolved",
+              "evidence_ids": [
+                "price:opening"
+              ],
+              "reason": "海寧材料已完成續約，但當季實際結算單價尚未公告，無法和續約前的同口徑單價比較。現有證據既無法確認降價，也無法排除降價。",
+              "hypothesis_id": "h1"
+            }
+          ],
+          "after": {
+            "case_id": "E3-S06",
+            "track": "synthetic",
+            "question": "續約當期的同口徑結算單價是否實際下降？",
+            "as_of": "2026-01-15T17:00:00+00:00",
+            "horizon_end": "2026-03-31T23:59:59+00:00",
+            "version": 1,
+            "remaining_actions": 2,
+            "stopped": true,
+            "hypotheses": [
+              {
+                "id": "h1",
+                "claim": "公告當期的合約結算單價已下降。"
+              }
+            ],
+            "evidence": [
+              {
+                "id": "price:opening",
+                "source": "合成揭露｜海寧材料合約公告",
+                "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+                "synthetic": true,
+                "available_at": "2026-01-15T17:00:00Z"
+              }
+            ],
+            "actions": [
+              {
+                "id": "later",
+                "question": "查下一期價格公告能否核對同期間價格",
+                "available_at": "2026-04-10T16:00:00+00:00"
+              }
+            ]
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "status": "unresolved",
+          "evidence_ids": [
+            "price:opening"
+          ],
+          "reason": "海寧材料已完成續約，但尚未公告續約當季的實際結算單價。缺少當季價格，無法與續約前的同口徑單價比較，也無法排除降價。",
+          "hypothesis_id": "h1"
+        }
+      ],
+      "score": {
+        "correct_resolution_at_2": true,
+        "false_exclusions": 0,
+        "hypotheses": {
+          "h1": {
+            "status": "unresolved",
+            "reference_status": "unresolved",
+            "correct": true,
+            "false_exclusion": false,
+            "unknown_evidence_ids": [],
+            "unsupported_resolution": false
+          }
+        }
+      },
+      "actions_used": 0,
+      "effective_checks": 0,
+      "cost": 0
+    }
+  }
+}

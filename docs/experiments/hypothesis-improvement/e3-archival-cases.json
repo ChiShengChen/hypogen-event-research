@@ -1,0 +1,453 @@
+{
+  "source_archive": "docs/guidance-arithmetic/pilot-v1/cases.json",
+  "source_archive_sha256": "9cac91c0d219724d39183c20bcb7387d87b21c5933256ebc9f4c07f130206f15",
+  "provenance": {
+    "E3-A01": {
+      "archive_case": "ntgr_q4_2023",
+      "source_document_sha256": "be53622cde6380add373550b2aae3993b711d5b0646956932cc04d4ab34acdec",
+      "excerpt_block_ids": {
+        "E3-A01:revision": [
+          "ntgr_q4_2023_preliminary-release:p0007"
+        ],
+        "E3-A01:call-notice": [
+          "ntgr_q4_2023_preliminary-release:p0020"
+        ]
+      }
+    },
+    "E3-A02": {
+      "archive_case": "infn_q4_2023",
+      "source_document_sha256": "f9e8c113db98ab45e49b76b672e9ea0f57abf26d844a1cc6e8a24c8f2ec9668d",
+      "excerpt_block_ids": {
+        "E3-A02:revision": [
+          "infn_q4_2023_update-release:p0006"
+        ],
+        "E3-A02:call-notice": [
+          "infn_q4_2023_update-release:p0029"
+        ]
+      }
+    },
+    "E3-A03": {
+      "archive_case": "bmy_fy2026",
+      "source_document_sha256": "ef8d67ef82b399ee54d28ceb80b526fd5c081178a7fb63c334f0cb06d232daae",
+      "excerpt_block_ids": {
+        "E3-A03:revision": [
+          "bmy_q3_2026_annual_only-release:p0111"
+        ]
+      }
+    },
+    "E3-A04": {
+      "archive_case": "team_q4_fy2025",
+      "source_document_sha256": "65219058bfbe47ea92009449db8249cb548fb81004b62ec145727e99a6285782",
+      "excerpt_block_ids": {
+        "E3-A04:current": [
+          "team_sec_2025-06-30-release:p0039"
+        ],
+        "E3-A04:previous-actual": [
+          "team_sec_2025-06-30-release:p0087",
+        "team_sec_2025-06-30-release:p0080",
+        "team_sec_2025-06-30-release:p0082",
+        "team_sec_2025-06-30-release:p0083"
+        ]
+      }
+    },
+    "E3-A05": {
+      "archive_case": "fnsr_q1_fy2014",
+      "source_document_sha256": "3a94e6eb7c43a1a8a56ab91838e7b2143d58832924b5bc6826eed24b7bd0ba12",
+      "excerpt_block_ids": {
+        "E3-A05:revision": [
+          "fnsr_q1_fy2014_update-release:p0003"
+        ],
+        "E3-A05:call-notice": [
+          "fnsr_q1_fy2014_update-release:p0006"
+        ]
+      }
+    },
+    "E3-A06": {
+      "archive_case": "onds_q4_2025",
+      "source_document_sha256": "04ce6f0e2d8466442b456b7cae0e634b79999a13291125fb06ea9258b86de664",
+      "excerpt_block_ids": {
+        "E3-A06:revision": [
+          "onds_q4_2025_preliminary-release:p0010"
+        ],
+        "E3-A06:call-notice": [
+          "onds_q4_2025_preliminary-release:p0008"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "E3-A01",
+      "track": "archival",
+      "question": "NETGEAR 2023 年第四季初步營收的新中點是否高於前次，而新區間上限低於前次？",
+      "cutoff": "2024-01-31T16:11:43-05:00",
+      "horizon_end": "2024-01-31T16:11:43-05:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "同季新營收中點上升，但新區間上限較低。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A01:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A01:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/1122904/000095017024009393/ntgr-ex99_1.htm",
+          "quote": "封存索引摘要。研究對象為 NETGEAR, Inc.。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2024-01-31T16:11:43-05:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A01:revision",
+          "source": "https://www.sec.gov/Archives/edgar/data/1122904/000095017024009393/ntgr-ex99_1.htm",
+          "quote": "NETGEAR currently expects net revenue for the fourth quarter of 2023 to be between $179 million and $189 million, compared to prior guidance of $175 million to $190 million for the fourth quarter of 2023.",
+          "available_at": "2024-01-31T16:11:43-05:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A01:call-notice",
+          "source": "https://www.sec.gov/Archives/edgar/data/1122904/000095017024009393/ntgr-ex99_1.htm",
+          "quote": "NETGEAR will release its full financial results for the fourth quarter and full year 2023 after the close of trading on February 7, 2024.",
+          "available_at": "2024-01-31T16:11:43-05:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "call-notice",
+          "question": "查看財報法說或投資人電話會議時間公告",
+          "available_at": "2024-01-31T16:11:43-05:00",
+          "evidence_id": "E3-A01:call-notice"
+        },
+        {
+          "id": "revision",
+          "question": "核對同一公告的最新營收估計、原指引及比較期間",
+          "available_at": "2024-01-31T16:11:43-05:00",
+          "evidence_id": "E3-A01:revision"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "evidence_ids": [
+            "E3-A01:revision"
+          ],
+          "reason": "中點由 182500000 升至 184000000 美元。上限由 190000000 降至 189000000 美元。"
+        }
+      }
+    },
+    {
+      "id": "E3-A02",
+      "track": "archival",
+      "question": "Infinera 2023 年第四季初步營收的新中點是否比前次增加至少 1,000 萬美元？",
+      "cutoff": "2024-03-06T16:04:43-05:00",
+      "horizon_end": "2024-03-06T16:04:43-05:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "同季新營收中點比前次增加至少 1,000 萬美元。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A02:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A02:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/1138639/000113863924000048/infn-3624xex991.htm",
+          "quote": "封存索引摘要。研究對象為 Infinera Corporation。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2024-03-06T16:04:43-05:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A02:revision",
+          "source": "https://www.sec.gov/Archives/edgar/data/1138639/000113863924000048/infn-3624xex991.htm",
+          "quote": "•Preliminary revenue is expected to be $435 million to $452 million, compared to the Company’s prior outlook of $421 million to $451 million.",
+          "available_at": "2024-03-06T16:04:43-05:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A02:call-notice",
+          "source": "https://www.sec.gov/Archives/edgar/data/1138639/000113863924000048/infn-3624xex991.htm",
+          "quote": "Infinera will host a conference call for analysts and investors to discuss its preliminary results for the fourth quarter of 2023 and its preliminary",
+          "available_at": "2024-03-06T16:04:43-05:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "revision",
+          "question": "核對同一公告的最新營收估計、原指引及比較期間",
+          "available_at": "2024-03-06T16:04:43-05:00",
+          "evidence_id": "E3-A02:revision"
+        },
+        {
+          "id": "call-notice",
+          "question": "查看財報法說或投資人電話會議時間公告",
+          "available_at": "2024-03-06T16:04:43-05:00",
+          "evidence_id": "E3-A02:call-notice"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "ruled_out",
+          "evidence_ids": [
+            "E3-A02:revision"
+          ],
+          "reason": "中點增加 7500000 美元，低於 1,000 萬美元。"
+        }
+      }
+    },
+    {
+      "id": "E3-A03",
+      "track": "archival",
+      "question": "Bristol Myers Squibb 的 2026 全年非 GAAP 營收指引中點是否至少上修 25 億美元？可否由此得知第三季也上修？",
+      "cutoff": "2026-07-30T07:05:39-04:00",
+      "horizon_end": "2026-07-30T07:05:39-04:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "2026 全年非 GAAP 營收指引中點至少上修 25 億美元。"
+        },
+        {
+          "id": "h2",
+          "claim": "Bristol Myers Squibb 的 2026 年第三季當季營收指引中點也上修。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A03:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A03:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm",
+          "quote": "封存索引摘要。研究對象為 Bristol-Myers Squibb Company。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2026-07-30T07:05:39-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A03:revision",
+          "source": "https://www.sec.gov/Archives/edgar/data/14272/000001427226000018/a2026q2ex991-filing.htm",
+          "quote": "Bristol Myers Squibb is increasing its full-year, non-GAAP revenue guidance from a range of approximately $46.0 billion to $47.5 billion to a range of approximately $49.0 billion to $50.0 billion.",
+          "available_at": "2026-07-30T07:05:39-04:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "quarter",
+          "question": "查找同一份封存中 2026 年第三季當季營收的同口徑前後指引"
+        },
+        {
+          "id": "revision",
+          "question": "核對同一公告的最新營收估計、原指引及比較期間",
+          "available_at": "2026-07-30T07:05:39-04:00",
+          "evidence_id": "E3-A03:revision"
+        }
+      ],
+      "reference": {
+        "h2": {
+          "status": "unresolved",
+          "evidence_ids": [],
+          "reason": "全年區間本身缺少可比的第三季當季前後指引或可重建的分季項目。"
+        },
+        "h1": {
+          "status": "supported",
+          "evidence_ids": [
+            "E3-A03:revision"
+          ],
+          "reason": "全年非 GAAP 營收中點增加 2750000000 美元。年度欄位只提供全年資訊。"
+        }
+      }
+    },
+    {
+      "id": "E3-A04",
+      "track": "archival",
+      "question": "Atlassian FY2025 第四季總營收指引中點是否低於 FY2025 第三季總營收實績？",
+      "cutoff": "2025-05-01T16:10:24-04:00",
+      "horizon_end": "2025-05-01T16:10:24-04:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "FY2025 第四季總營收指引中點低於同財年第三季實績。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A04:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A04:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/1650372/000165037225000018/ex991q3fy25.htm",
+          "quote": "封存索引摘要。研究對象為 Atlassian Corporation。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2025-05-01T16:10:24-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A04:current",
+          "source": "https://www.sec.gov/Archives/edgar/data/1650372/000165037225000018/ex991q3fy25.htm",
+          "quote": "原文節錄，FY2025 第四季展望段落。 •Total revenue is expected to be in the range of $1,349 million to $1,359 million.",
+          "available_at": "2025-05-01T16:10:24-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A04:previous-actual",
+          "source": "https://www.sec.gov/Archives/edgar/data/1650372/000165037225000018/ex991q3fy25.htm",
+          "quote": "原文節錄，FY2025 第三季位於第一個 2025 欄。 (U.S. $ and shares in thousands, except per share data) Three Months Ended March 31, | Nine Months Ended March 31,\n2025 | 2024 | 2025 | 2024\nTotal revenues | 1,356,716 | 1,189,128 | 3,830,960 | 3,227,013",
+          "available_at": "2025-05-01T16:10:24-04:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "current",
+          "question": "開啟同一公告中 FY2025 第四季總營收指引段落",
+          "available_at": "2025-05-01T16:10:24-04:00",
+          "evidence_id": "E3-A04:current"
+        },
+        {
+          "id": "previous-actual",
+          "question": "開啟合併營收表中 FY2025 第三季總營收與計量單位",
+          "available_at": "2025-05-01T16:10:24-04:00",
+          "evidence_id": "E3-A04:previous-actual"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "evidence_ids": [
+            "E3-A04:current",
+            "E3-A04:previous-actual"
+          ],
+          "reason": "第四季總營收指引中點 1354000000 美元，第三季實績 1356716000 美元。"
+        }
+      }
+    },
+    {
+      "id": "E3-A05",
+      "track": "archival",
+      "question": "Finisar FY2014 第一季初步營收是否仍落在該季原指引區間內？",
+      "cutoff": "2013-08-06T17:28:48-04:00",
+      "horizon_end": "2013-08-06T17:28:48-04:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "FY2014 第一季的初估營收仍落於該季原指引區間。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A05:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A05:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/1094739/000110262413000929/finisarcorporation.htm",
+          "quote": "封存索引摘要。研究對象為 Finisar Corporation。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2013-08-06T17:28:48-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A05:revision",
+          "source": "https://www.sec.gov/Archives/edgar/data/1094739/000110262413000929/finisarcorporation.htm",
+          "quote": "SUNNYVALE, CA -- (Marketwired - August 06, 2013) - Finisar Corporation (NASDAQ: FNSR) today announced that, on the basis of preliminary financial results, the Company expects to report revenues of approximately $266 million for its first fiscal quarter, ended July 28, 2013, compared to guidance of $245 to $260 million that the Company provided early in the first quarter.",
+          "available_at": "2013-08-06T17:28:48-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A05:call-notice",
+          "source": "https://www.sec.gov/Archives/edgar/data/1094739/000110262413000929/finisarcorporation.htm",
+          "quote": "The Company expects to release its first quarter financial results after the market close on Thursday, September 5, 2013 and to discuss the first",
+          "available_at": "2013-08-06T17:28:48-04:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "call-notice",
+          "question": "查看財報法說或投資人電話會議時間公告",
+          "available_at": "2013-08-06T17:28:48-04:00",
+          "evidence_id": "E3-A05:call-notice"
+        },
+        {
+          "id": "revision",
+          "question": "核對同一公告的最新營收估計、原指引及比較期間",
+          "available_at": "2013-08-06T17:28:48-04:00",
+          "evidence_id": "E3-A05:revision"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "ruled_out",
+          "evidence_ids": [
+            "E3-A05:revision"
+          ],
+          "reason": "初步營收約 266000000 美元，高於原區間上限 260000000 美元。"
+        }
+      }
+    },
+    {
+      "id": "E3-A06",
+      "track": "archival",
+      "question": "Ondas 調整 2025 年第四季營收指引後，是否下限增加得比上限多？",
+      "cutoff": "2026-03-09T08:50:48-04:00",
+      "horizon_end": "2026-03-09T08:50:48-04:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "同季營收指引下限的增加額大於上限。"
+        }
+      ],
+      "initial_evidence_ids": [
+        "E3-A06:index"
+      ],
+      "evidence": [
+        {
+          "id": "E3-A06:index",
+          "source": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026024945/ea028051201ex99-1.htm",
+          "quote": "封存索引摘要。研究對象為 Ondas Holdings Inc.。本案使用 SEC 上所附的公司公告，初始索引不含營收區間與數值。",
+          "available_at": "2026-03-09T08:50:48-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A06:revision",
+          "source": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026024945/ea028051201ex99-1.htm",
+          "quote": "For the fourth quarter of 2025, we expect to report revenues between $29.1 and $30.1 million, which is above our prior guidance of $27 to $29 million.",
+          "available_at": "2026-03-09T08:50:48-04:00",
+          "synthetic": false
+        },
+        {
+          "id": "E3-A06:call-notice",
+          "source": "https://www.sec.gov/Archives/edgar/data/1646188/000121390026024945/ea028051201ex99-1.htm",
+          "quote": "WEST PALM BEACH, FL / March 9, 2026 / Ondas Inc. (Nasdaq: ONDS) (“Ondas” or the “Company”), a leading provider of autonomous aerial and",
+          "available_at": "2026-03-09T08:50:48-04:00",
+          "synthetic": false
+        }
+      ],
+      "actions": [
+        {
+          "id": "revision",
+          "question": "核對同一公告的最新營收估計、原指引及比較期間",
+          "available_at": "2026-03-09T08:50:48-04:00",
+          "evidence_id": "E3-A06:revision"
+        },
+        {
+          "id": "call-notice",
+          "question": "查看財報法說或投資人電話會議時間公告",
+          "available_at": "2026-03-09T08:50:48-04:00",
+          "evidence_id": "E3-A06:call-notice"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "evidence_ids": [
+            "E3-A06:revision"
+          ],
+          "reason": "下限增加 2100000 美元，上限增加 1100000 美元。"
+        }
+      }
+    }
+  ]
+}

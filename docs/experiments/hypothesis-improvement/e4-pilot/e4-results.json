@@ -1,0 +1,663 @@
+{
+  "scope": "frozen_e1_development",
+  "source_manifest_sha256": "889f0f06b7eb4dd372d0478ba655cb1151a447bd21beb8dd9733f27d61e1c541",
+  "pools_sha256": "fc04e6991d804220c5ff2fc59895bcab133fe0f2fa31d579d02bcce2263a2d76",
+  "lambda": 0.35,
+  "utility_prior": "inverse S0 rank",
+  "perturbations": "one visible evidence span removed at a time",
+  "max_selected": 3,
+  "implementation_sha256": "c7b550200408031d16e9f903badaed67a35ffc782baf45178e2a72238b275856",
+  "model_calls_started": 0,
+  "review": {
+    "source": "simulated_experts_subagents_adjudicated",
+    "blind_packet_sha256": "1161e93fbc354c0dc0052396a31a7fe3db7d0a3a3dac7d6384b2ca93e7020f27",
+    "adjudication_sha256": "a5d45bfed454fa2824d311cb42ee2fe10dd0b42194e4b5548bf18d16f541e674",
+    "candidate_labels": 25,
+    "agreement_gap_labels": 31,
+    "families": "within-case reviewer partition agreement"
+  },
+  "summary": {
+    "s0": {
+      "completed": 8,
+      "selected": 17,
+      "changed_from_s0": [],
+      "different_from_overlap": [
+        "E1-03",
+        "E1-04",
+        "E1-05",
+        "E1-07",
+        "E1-08"
+      ],
+      "positive_hit": {
+        "yes": 2,
+        "pending": 0,
+        "total": 8
+      },
+      "negative_success": {
+        "yes": 3,
+        "pending": 0,
+        "total": 4
+      },
+      "valid_distinct_at_3": {
+        "mean": 0.6666666666666666,
+        "cases": 6
+      },
+      "valid_precision_at_3": {
+        "mean": 0.8611111111111112,
+        "cases": 6
+      }
+    },
+    "overlap": {
+      "completed": 8,
+      "selected": 13,
+      "changed_from_s0": [
+        "E1-03",
+        "E1-04",
+        "E1-05",
+        "E1-07",
+        "E1-08"
+      ],
+      "different_from_overlap": [],
+      "positive_hit": {
+        "yes": 3,
+        "pending": 0,
+        "total": 8
+      },
+      "negative_success": {
+        "yes": 3,
+        "pending": 0,
+        "total": 4
+      },
+      "valid_distinct_at_3": {
+        "mean": 0.8333333333333334,
+        "cases": 6
+      },
+      "valid_precision_at_3": {
+        "mean": 0.8611111111111112,
+        "cases": 6
+      }
+    },
+    "gram": {
+      "completed": 8,
+      "selected": 12,
+      "changed_from_s0": [
+        "E1-03",
+        "E1-04",
+        "E1-05",
+        "E1-07",
+        "E1-08"
+      ],
+      "different_from_overlap": [
+        "E1-04"
+      ],
+      "positive_hit": {
+        "yes": 2,
+        "pending": 0,
+        "total": 8
+      },
+      "negative_success": {
+        "yes": 3,
+        "pending": 0,
+        "total": 4
+      },
+      "valid_distinct_at_3": {
+        "mean": 0.6666666666666666,
+        "cases": 6
+      },
+      "valid_precision_at_3": {
+        "mean": 0.8333333333333334,
+        "cases": 6
+      }
+    },
+    "spectral": {
+      "completed": 8,
+      "selected": 12,
+      "changed_from_s0": [
+        "E1-03",
+        "E1-04",
+        "E1-05",
+        "E1-07",
+        "E1-08"
+      ],
+      "different_from_overlap": [
+        "E1-04"
+      ],
+      "positive_hit": {
+        "yes": 2,
+        "pending": 0,
+        "total": 8
+      },
+      "negative_success": {
+        "yes": 3,
+        "pending": 0,
+        "total": 4
+      },
+      "valid_distinct_at_3": {
+        "mean": 0.6666666666666666,
+        "cases": 6
+      },
+      "valid_precision_at_3": {
+        "mean": 0.8333333333333334,
+        "cases": 6
+      }
+    }
+  },
+  "quality": {
+    "E1-01": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-02": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-03": {
+      "raw_oracle_hit": true,
+      "admitted_oracle_hit": true,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "gram": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        }
+      }
+    },
+    "E1-04": {
+      "raw_oracle_hit": true,
+      "admitted_oracle_hit": true,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": true,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.6666666666666666
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 2,
+          "valid_precision_at_3": 0.6666666666666666
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": true,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": true,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        }
+      }
+    },
+    "E1-05": {
+      "raw_oracle_hit": true,
+      "admitted_oracle_hit": true,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "gram": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        }
+      }
+    },
+    "E1-06": {
+      "raw_oracle_hit": true,
+      "admitted_oracle_hit": true,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-07": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 1.0
+        }
+      }
+    },
+    "E1-08": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": 1.0
+        }
+      }
+    },
+    "E1-09": {
+      "raw_oracle_hit": true,
+      "admitted_oracle_hit": true,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        },
+        "gram": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": true,
+          "oracle_selection_loss": false,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 1,
+          "valid_precision_at_3": 0.5
+        }
+      }
+    },
+    "E1-10": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-11": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": true,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": true,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E1-12": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "s0": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "gram": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "spectral": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": false,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    }
+  }
+}

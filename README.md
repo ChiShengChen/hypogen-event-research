@@ -145,11 +145,11 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
-財務傳導評測沿著原稿、機械放行和最終輸出追查失分。E1 固定候選池比較選擇方法，E2b 固定證據比較生成契約，E3 在封存環境測試兩次查證內能否正確更新假說。[實驗與重播指令](docs/experiments/hypothesis-improvement/README.md)
+財務傳導評測沿著原稿、機械放行和最終輸出追查失分。E1 固定候選池比較選擇方法，E2b 固定證據比較生成契約，E3 比較依必要前提及 VOC 選擇查證後，能否在兩步內正確更新假說。[實驗與重播指令](docs/experiments/hypothesis-improvement/README.md)
 
 主要指標 `SupportedPrincipalHit@3` 是分派正例中，前三條至少有一條通過品質檢查並命中主要財務路徑的比例。另記不同的有效機制數、負例錯誤歸因、完成率和實際呼叫用量。問句深度依聚焦、辨別力、查證性和判斷更新各給 0–2 分，合計 0–8。評測保留人工、子代理模擬與合成腳本各自的判定來源。[公式與計分分母](docs/experiments/hypothesis-improvement/README.md#評測公式與分母)
 
-圍棋筆記中的有向傳導矩陣、節點介入損失、擾動矩陣、譜半徑反例、候選集合效用及查證價值公式，集中記在實驗文件。[圍棋筆記中的公式與反例](docs/experiments/hypothesis-improvement/README.md#圍棋筆記中的公式與反例)
+圍棋筆記中的公式集中記在實驗文件。E4 已將集合效用、擾動矩陣、Gram 相似度和譜半徑用於封存候選排序。這批加入 Gram 或譜半徑後都比單用重疊少命中一個正例。[圍棋筆記中的公式與反例](docs/experiments/hypothesis-improvement/README.md#圍棋筆記中的公式與反例) · [E4 排序與重播](docs/experiments/hypothesis-improvement/README.md#e4-公式排序重播)
 
 ### 自動搜尋與公開查核點
 
