@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypogen · 逐輪 QA 覆核</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f3f6f6;
+      --surface: #fff;
+      --ink: #172e30;
+      --muted: #516769;
+      --border: #d9e3e3;
+      --accent: #06635f;
+      --accent-soft: #e5f3ef;
+      --pass: #176341;
+      --partial: #845107;
+      --fail: #a42935;
+      font: 16px/1.6 "Noto Sans TC", "Noto Sans CJK TC", system-ui, "PingFang TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.35; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    :focus-visible { outline: 3px solid #148985; outline-offset: 3px; }
+    .frame { width: min(100% - 3rem, 86rem); margin-inline: auto; }
+    .masthead { background: #103a3b; color: white; }
+    .masthead .frame { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .85rem; }
+    .wordmark { font-size: 1.14rem; font-weight: 750; letter-spacing: .035em; }
+    .masthead .button { color: #fff; border-color: #628485; background: transparent; }
+    .masthead .button:hover { background: #275355; }
+    main { padding-block: 2rem 3rem; }
+    .heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+    h1 { font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -.025em; }
+    .subtitle, .meta { color: var(--muted); }
+    .subtitle { margin-top: .35rem; }
+    .progress { color: var(--accent); font-size: .92rem; font-weight: 700; }
+    .review-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .65rem; margin-top: 1rem; }
+    .view-switch { display: flex; flex-wrap: wrap; gap: .3rem; }
+    .view-switch .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: white; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; margin-block: 1.15rem 1.4rem; }
+    .stat { color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; text-align: left; padding: .7rem .9rem; }
+    .stat > span { display: block; font-size: .88rem; }
+    .stat > strong { display: block; font-size: 1.7rem; font-variant-numeric: tabular-nums; line-height: 1.3; margin-top: .15rem; }
+    button.stat:hover, .stat[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .stat[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+    .stat[data-grade="pass"] strong { color: var(--pass); }
+    .stat[data-grade="partial"] strong { color: var(--partial); }
+    .stat[data-grade="fail"] strong { color: var(--fail); }
+    .workspace { display: grid; grid-template-columns: minmax(18rem, 2fr) minmax(0, 5fr); align-items: start; gap: 1rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: .8rem; min-width: 0; }
+    .queue { position: sticky; top: .75rem; }
+    .queue-header { padding: .95rem; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; margin-block: .65rem; }
+    .filters label { min-width: 0; }
+    .filters .wide { grid-column: 1 / -1; }
+    label { display: grid; gap: .2rem; font-size: .88rem; font-weight: 650; }
+    input, select, textarea { color: var(--ink); width: 100%; min-width: 0; background: white; border: 1px solid #aabcbc; border-radius: .4rem; padding: .4rem .55rem; }
+    select { appearance: none; padding-right: 1.75rem; background: white no-repeat right .55rem center / .85rem url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2016%2016'%3E%3Cpath%20d='m4%206%204%204%204-4'%20fill='none'%20stroke='%23516769'%20stroke-width='1.5'/%3E%3C/svg%3E"); }
+    textarea { resize: vertical; }
+    .meta { font-size: .87rem; }
+    .queue-list { margin: 0; padding: 0 .4rem .45rem; list-style: none; max-height: max(15rem, calc(100dvh - 20rem)); overflow-y: auto; }
+    .queue-list button { display: block; width: 100%; border: 1px solid transparent; border-radius: .45rem; background: transparent; color: var(--ink); text-align: left; padding: .55rem; }
+    .queue-list button:hover { background: #f1f6f5; }
+    .queue-list button[aria-current="true"] { background: var(--accent-soft); border-color: #94c3bc; }
+    .queue-list button:focus-visible { outline-offset: -3px; }
+    .row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; font-size: .82rem; color: var(--muted); }
+    .row-meta strong { color: var(--ink); }
+    .row-question { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: .15rem; font-size: .92rem; }
+    .badge { display: inline-block; padding: .1rem .42rem; border-radius: .35rem; font-size: .79rem; font-weight: 650; line-height: 1.5; background: #edf2f2; color: var(--muted); }
+    .pass { background: #e6f3eb; color: var(--pass); }
+    .partial { background: #fff0d6; color: var(--partial); }
+    .fail { background: #fce7eb; color: var(--fail); }
+    .depth-badge { background: var(--accent-soft); color: var(--accent); }
+    .detail { padding: clamp(1rem, 2.7vw, 2rem); scroll-margin-top: .75rem; overflow-wrap: anywhere; }
+    .detail-top, .navigation, .breadcrumbs, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+    .detail-top { justify-content: space-between; margin-bottom: .8rem; }
+    .button { border: 1px solid #aabcbc; border-radius: .4rem; background: white; padding: .35rem .65rem; color: var(--ink); font-size: .88rem; }
+    .button:hover { background: var(--accent-soft); }
+    .button:disabled { cursor: default; opacity: .45; }
+    .button[aria-current="true"] { border-color: #94c3bc; background: var(--accent-soft); font-weight: 700; }
+    .primary { border-color: var(--accent); background: var(--accent); color: white; }
+    .primary:hover { background: #054d4b; }
+    .question { font-size: clamp(1.3rem, 2.3vw, 1.8rem); }
+    .breadcrumbs { margin-block: .65rem; }
+    .sequence { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+    .model-review { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid var(--border); border-left-width: 3px; border-radius: .45rem; background: #f5f8f7; }
+    .model-review[data-grade="partial"] { border-left-color: #aa761d; }
+    .model-review[data-grade="fail"] { border-left-color: var(--fail); }
+    .model-review p { margin-top: .4rem; }
+    .depth-review { padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .55rem; background: #f4f9f8; }
+    .depth-review h3 { margin: 0; }
+    .depth-review p { margin-top: .5rem; }
+    .depth-review details { margin-top: .75rem; }
+    .depth-marks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem .65rem; }
+    .depth-marks dt { margin: 0; }
+    .depth-marks dd { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .stop-rationale { white-space: pre-wrap; }
+    .review-grid { display: grid; gap: 1.3rem; margin-top: 1.5rem; }
+    .review-grid section > h3, .review-form h3 { font-size: 1.08rem; margin-bottom: .55rem; }
+    .hypothesis { margin-top: .7rem; padding: .95rem 1rem; border: 1px solid var(--border); border-radius: .55rem; }
+    .hypothesis h4 { margin: .35rem 0 .4rem; line-height: 1.45; font-size: 1.06rem; }
+    dl { margin: .5rem 0 0; }
+    dt { color: var(--muted); font-size: .87rem; font-weight: 700; margin-top: .5rem; }
+    dd { margin: .1rem 0 0; white-space: pre-wrap; }
+    dd ul { margin: .2rem 0; padding-left: 1.25rem; }
+    .source-list, .gap-list { margin: .4rem 0 0; padding-left: 1.25rem; }
+    .source-list li, .gap-list li { margin-bottom: .45rem; }
+    .source-list p { margin-top: .12rem; white-space: pre-wrap; }
+    details { border-top: 1px solid var(--border); padding-block: .65rem .2rem; }
+    summary { cursor: pointer; font-weight: 650; }
+    details > :nth-child(2) { margin-top: .5rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 27rem; overflow: auto; background: #f3f6f6; border: 1px solid var(--border); border-radius: .4rem; padding: .6rem; font: .83rem/1.5 ui-monospace, monospace; }
+    .review-form { display: grid; gap: .55rem; padding: .9rem; background: #f2f7f6; border: 1px solid var(--border); border-radius: .55rem; scroll-margin-top: .75rem; }
+    .review-form h3 { margin: 0; }
+    .review-form select { max-width: 13rem; }
+    .review-form .actions { justify-content: space-between; }
+    .empty { color: var(--muted); padding-block: .25rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 780px) {
+      .frame { width: min(100% - 1.5rem, 86rem); }
+      main { padding-top: 1.25rem; }
+      .workspace { grid-template-columns: 1fr; }
+      .queue { position: static; }
+      .queue-list { max-height: 16rem; }
+    }
+    @media (max-width: 390px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .depth-marks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame">
+      <span class="wordmark">Hypogen</span>
+      <button class="button" id="export" type="button">匯出人工覆核</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="heading">
+      <div>
+        <h1>逐輪 QA 覆核</h1>
+        <p class="subtitle" id="batch-description"></p>
+      </div>
+      <p class="progress" id="progress" aria-live="polite"></p>
+    </div>
+    <div class="review-toolbar" id="depth-toolbar" hidden>
+      <nav class="view-switch" id="views" aria-label="覆核資料集"></nav>
+      <div class="actions meta" id="depth-links"></div>
+    </div>
+    <nav class="stats" id="stats" aria-label="依模型覆核結果篩選"></nav>
+    <div class="workspace">
+      <aside class="panel queue" aria-labelledby="queue-title">
+        <div class="queue-header">
+          <h2 id="queue-title">題目</h2>
+          <div class="filters">
+            <label class="wide">搜尋 <input type="search" id="search" placeholder="公司、題目或編號"></label>
+            <label>公司 <select id="issuer"><option value="">全部公司</option></select></label>
+            <label><span id="mode-label">輪次類型</span> <select id="mode"></select></label>
+            <label id="depth-filter-label">提問深度 <select id="depth-filter">
+              <option value="">全部分數</option>
+              <option value="high">7–8 分</option>
+              <option value="mid">5–6 分</option>
+              <option value="low">0–4 分</option>
+            </select></label>
+            <label>人工覆核 <select id="human-filter">
+              <option value="">全部紀錄</option>
+              <option value="pending">待覆核</option>
+              <option value="reviewed">已覆核</option>
+            </select></label>
+          </div>
+          <p class="meta" id="match-count" aria-live="polite"></p>
+        </div>
+        <ul class="queue-list" id="queue"></ul>
+      </aside>
+      <article class="panel detail" id="detail" aria-labelledby="question-title"></article>
+    </div>
+  </main>
+  <script type="application/json" id="batch-data">__QA_DATA__</script>
+  <script>
+    "use strict";
+
+    const batch = JSON.parse(document.getElementById("batch-data").textContent);
+    const get = (id) => document.getElementById(id);
+    const grades = { pass: "通過", partial: "部分通過", fail: "失敗" };
+    const modes = { create: "新建報告", fanout: "展開多立場", followup: "延伸追問", custom: "自訂立場" };
+    const strategies = { direct: "自由提問", qud: "依父問題與引文", prerequisite: "QUD 加必要前提", contrast: "競爭解釋加必要前提" };
+    const actions = { ask: "立即查證", wait: "等待下一次披露", stop: "停止查證" };
+    const depthLabels = { focus: "聚焦", discrimination: "辨別力", verification: "查證性", update: "判斷更新" };
+    const stopLabels = { focus: "未決歸因", discrimination: "關鍵缺件", verification: "停止依據", update: "保留未知" };
+    const checks = {
+      references_exist: "引用的來源編號存在",
+      citations_within_cutoff: "引文皆在資料截點內",
+      prediction_differs_from_falsifier: "預測與推翻條件有區別",
+      candidates_or_gap: "有提出假說或指明資料缺口",
+    };
+    const stances = { bull: "多方", base: "基準", bear: "空方", wait: "觀望" };
+    const severity = { fail: 0, partial: 1, pass: 3 };
+    const bankRows = [...batch.rounds].sort((a, b) =>
+      (severity[a.review?.grade] ?? 2) - (severity[b.review?.grade] ?? 2) || a.id.localeCompare(b.id, undefined, { numeric: true })
+    );
+    const generatedRows = [...(batch.depth?.generated ?? [])].sort((a, b) =>
+      a.depth.primary.total - b.depth.primary.total || a.id.localeCompare(b.id)
+    );
+    const allRows = [...bankRows, ...generatedRows];
+    const views = {
+      bank: { title: "題庫 QA", rows: bankRows },
+      generated: { title: "自動追問", rows: generatedRows.filter((row) => row.action !== "stop") },
+      stop: { title: "停止判定", rows: generatedRows.filter((row) => row.action === "stop") },
+    };
+    const byId = new Map(allRows.map((row) => [row.id, row]));
+    const storagePrefix = "hypogen-qa:" + batch.batch + ":";
+    const reviews = new Map();
+    const filterInputs = ["search", "issuer", "mode", "human-filter", "depth-filter"];
+    let storageAvailable = true;
+    let view = "bank";
+    let rows = bankRows;
+    let gradeFilter = "";
+    let selected = null;
+    let visibleButtons = new Map();
+    let storageMessage;
+    let verdict;
+    let note;
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    function button(text, onClick, className = "button") {
+      const node = element("button", text, className);
+      node.type = "button";
+      node.addEventListener("click", onClick);
+      return node;
+    }
+
+    function link(text, href, external = false) {
+      const node = element("a", text);
+      node.href = href;
+      if (external) {
+        node.target = "_blank";
+        node.rel = "noopener noreferrer";
+      }
+      return node;
+    }
+
+    function badge(grade) {
+      return element("span", grades[grade] ?? "未覆核", "badge " + (grades[grade] ? grade : ""));
+    }
+
+    function option(select, value, label) {
+      select.add(new Option(label, value));
+    }
+
+    function readReviews() {
+      try {
+        for (const row of allRows) {
+          const saved = JSON.parse(localStorage.getItem(storagePrefix + row.id));
+          if (saved) reviews.set(row.id, saved);
+        }
+      } catch {
+        storageAvailable = false;
+      }
+    }
+
+    function updateProgress() {
+      const count = rows.filter((row) => reviews.get(row.id)?.verdict).length;
+      get("progress").textContent = "人工覆核 " + count + " / " + rows.length;
+      get("export").disabled = reviews.size === 0;
+    }
+
+    function updateQueueReview(id) {
+      const indicator = visibleButtons.get(id)?.querySelector(".human-badge");
+      if (!indicator) return;
+      const review = reviews.get(id);
+      indicator.textContent = review?.verdict ? "人工 " + grades[review.verdict] : (review?.note ? "有人工備註" : "");
+      indicator.hidden = !indicator.textContent;
+    }
+
+    function saveReview(id) {
+      const review = { verdict: verdict.value, note: note.value, updated_at: new Date().toISOString() };
+      const changedReviewState = Boolean(reviews.get(id)?.verdict) !== Boolean(review.verdict);
+      const hasReview = Boolean(review.verdict || review.note.trim());
+      if (hasReview) reviews.set(id, review);
+      else reviews.delete(id);
+      if (storageAvailable) {
+        try {
+          if (hasReview) localStorage.setItem(storagePrefix + id, JSON.stringify(review));
+          else localStorage.removeItem(storagePrefix + id);
+        } catch {
+          storageAvailable = false;
+        }
+      }
+      storageMessage.textContent = storageAvailable ? "已儲存於這個瀏覽器" : "瀏覽器無法保存，請匯出紀錄。";
+      updateProgress();
+      if (changedReviewState && get("human-filter").value) {
+        renderQueue();
+        renderNavigation(byId.get(id));
+      } else {
+        updateQueueReview(id);
+      }
+    }
+
+    function exportReviews() {
+      const records = allRows.filter((row) => reviews.has(row.id)).map((row) => {
+        const item = { id: row.id, company: row.issuer, question: row.question, ...reviews.get(row.id) };
+        return row.arm ? { ...item, strategy: row.arm, action: row.action, rationale: row.rationale } : { ...item, round: row.round };
+      });
+      const data = { batch_id: batch.batch, exported_at: new Date().toISOString(), reviews: records };
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));
+      const download = link("", url);
+      download.download = "hypogen-human-reviews.json";
+      document.body.append(download);
+      download.click();
+      download.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function matchesStat(row, key) {
+      if (!key) return true;
+      if (view === "bank") return row.review?.grade === key;
+      if (view === "stop") return row.depth.primary.justified === (key === "justified");
+      return (row.depth.primary.total >= 7) === (key === "high");
+    }
+
+    function questionText(row) {
+      return row.question ?? row.rationale ?? "";
+    }
+
+    function depthBand(row) {
+      const score = row.depth?.primary.total;
+      if (score == null) return "";
+      if (score >= 7) return "high";
+      return score >= 5 ? "mid" : "low";
+    }
+
+    function filterRows() {
+      const search = get("search").value.trim().toLocaleLowerCase();
+      const issuer = get("issuer").value;
+      const mode = get("mode").value;
+      const depth = get("depth-filter").value;
+      const human = get("human-filter").value;
+      return rows.filter((row) => {
+        const reviewed = Boolean(reviews.get(row.id)?.verdict);
+        return matchesStat(row, gradeFilter)
+          && (!issuer || row.issuer === issuer)
+          && (!mode || (row.mode ?? row.arm) === mode)
+          && (!depth || depthBand(row) === depth)
+          && (!human || reviewed === (human === "reviewed"))
+          && (row.issuer + " " + row.id + " " + questionText(row)).toLocaleLowerCase().includes(search);
+      });
+    }
+
+    function renderQueue() {
+      const filtered = filterRows();
+      visibleButtons = new Map();
+      const list = get("queue");
+      list.replaceChildren();
+      get("match-count").textContent = "顯示 " + filtered.length + " / " + rows.length + (view === "bank" ? " 輪" : " 則");
+      for (const row of filtered) {
+        const item = element("li");
+        const choose = button(null, () => selectRound(row.id, true), "");
+        const description = element("span", null, "row-meta");
+        const human = element("span", "", "badge human-badge");
+        description.append(element("strong", row.issuer));
+        if (row.arm) description.append(element("span", strategies[row.arm]));
+        else description.append(element("span", "第 " + row.round + " 輪"), badge(row.review?.grade));
+        if (row.depth) {
+          const depth = row.depth.primary;
+          const label = row.action === "stop" ? (depth.justified ? "合理停止" : "理由不足") : "深度 " + depth.total + "/8";
+          description.append(element("span", label, "badge depth-badge"));
+        }
+        description.append(human);
+        choose.append(description, element("span", questionText(row), "row-question"));
+        choose.setAttribute("aria-current", String(row.id === selected));
+        item.append(choose);
+        list.append(item);
+        visibleButtons.set(row.id, choose);
+        updateQueueReview(row.id);
+      }
+      return filtered;
+    }
+
+    function applyFilters() {
+      const filtered = renderQueue();
+      selectRound(visibleButtons.has(selected) ? selected : filtered[0]?.id);
+    }
+
+    function selectRound(id, bringIntoView = false) {
+      visibleButtons.get(selected)?.setAttribute("aria-current", "false");
+      selected = id ?? null;
+      const active = visibleButtons.get(selected);
+      if (active) {
+        active.setAttribute("aria-current", "true");
+        const list = get("queue");
+        const itemBounds = active.getBoundingClientRect();
+        const listBounds = list.getBoundingClientRect();
+        if (itemBounds.top < listBounds.top) list.scrollTop -= listBounds.top - itemBounds.top;
+        if (itemBounds.bottom > listBounds.bottom) list.scrollTop += itemBounds.bottom - listBounds.bottom;
+      }
+      renderDetail(byId.get(selected));
+      if (bringIntoView) {
+        const heading = get("question-title");
+        heading?.focus({ preventScroll: true });
+        const detail = get("detail");
+        const top = detail.getBoundingClientRect().top;
+        if (top < 0 || window.innerHeight - top < 280) detail.scrollIntoView({ block: "start" });
+      }
+    }
+
+    function setGrade(value) {
+      gradeFilter = value;
+      for (const stat of get("stats").querySelectorAll("button")) {
+        stat.setAttribute("aria-pressed", String(stat.dataset.grade === value));
+      }
+    }
+
+    function openCompanyRound(id) {
+      if (!visibleButtons.has(id)) {
+        setGrade("");
+        for (const input of filterInputs) get(input).value = "";
+        get("issuer").value = byId.get(id).issuer;
+        renderQueue();
+      }
+      selectRound(id, true);
+    }
+
+    function fields(entries) {
+      const list = element("dl");
+      for (const [label, value] of entries) {
+        if (!value?.length) continue;
+        const item = element("dd");
+        if (Array.isArray(value)) {
+          const values = element("ul");
+          for (const part of value) values.append(element("li", part));
+          item.append(values);
+        } else {
+          item.textContent = value;
+        }
+        list.append(element("dt", label), item);
+      }
+      return list;
+    }
+
+    function disclosure(title, ...children) {
+      const node = element("details");
+      node.append(element("summary", title), ...children);
+      return node;
+    }
+
+    function depthMarks(review, labels) {
+      const marks = element("dl", null, "depth-marks");
+      for (const [key, label] of Object.entries(labels)) {
+        const pair = element("div");
+        pair.append(element("dt", label), element("dd", review[key] + " / 2"));
+        marks.append(pair);
+      }
+      return marks;
+    }
+
+    function depthSection(row) {
+      const section = element("section", null, "depth-review");
+      const { primary, repeats } = row.depth;
+      const isStop = row.action === "stop";
+      const labels = isStop ? stopLabels : depthLabels;
+      const heading = element("div", null, "actions");
+      heading.append(
+        element("h3", isStop ? "停止理由評分" : "提問深度"),
+        element("strong", primary.total + " / 8", "badge depth-badge"),
+        element("span", "子代理主評", "meta"),
+      );
+      if (isStop) heading.append(element("span", primary.justified ? "合理停止" : "理由不足", "badge " + (primary.justified ? "pass" : "partial")));
+      section.append(heading, depthMarks(primary, labels), element("p", primary.note));
+      for (const repeat of repeats) {
+        const delta = Math.abs(repeat.total - primary.total);
+        const title = "複評 " + repeat.total + " / 8" + (delta ? "（相差 " + delta + " 分）" : "");
+        section.append(disclosure(title, depthMarks(repeat, labels), element("p", repeat.note)));
+      }
+      return section;
+    }
+
+    function answerSection(answer) {
+      const section = element("section");
+      section.append(element("h3", "採用的假說"));
+      if (!answer) {
+        section.append(element("p", "這輪沒有採用的回答。", "empty"));
+        return section;
+      }
+      for (const hypothesis of answer.cases) {
+        const card = element("div", null, "hypothesis");
+        const identifiers = hypothesis.evidence_ids?.join("、");
+        card.append(
+          element("span", stances[hypothesis.stance] ?? hypothesis.stance, "badge"),
+          element("h4", hypothesis.title),
+          element("p", hypothesis.mechanism),
+          fields([["可驗證預測", hypothesis.prediction], ["推翻條件", hypothesis.falsifier], ["引用", identifiers]]),
+          disclosure("查看基準與檢驗細節", fields([
+            ["驅動因素", hypothesis.driver], ["必要條件", hypothesis.conditions], ["比較基準", hypothesis.baseline],
+            ["財務指標", hypothesis.financial_metric], ["規模依據或缺口", hypothesis.scale_basis_or_gap],
+            ["觀察指標", hypothesis.public_metric], ["公開查核來源", hypothesis.public_source],
+            ["觀察期間", hypothesis.observation_period], ["覆核期限", hypothesis.review_by],
+          ])),
+        );
+        section.append(card);
+      }
+      if (answer.basic.length) {
+        section.append(disclosure("報告基礎假說（" + answer.basic.length + "）", ...answer.basic.map((hypothesis) => fields([
+          ["立場", stances[hypothesis.stance] ?? hypothesis.stance], ["機制", hypothesis.mechanism],
+          ["催化事件", hypothesis.catalyst], ["可驗證預測", hypothesis.prediction], ["推翻條件", hypothesis.invalidation],
+          ["引用聲明", hypothesis.claim_ids],
+        ]))));
+      }
+      if (!answer.cases.length && !answer.basic.length) {
+        section.append(element("p", "這輪未採用新假說。", "empty"));
+      }
+      if (answer.gaps.length) {
+        const gaps = element("ul", null, "gap-list");
+        for (const gap of answer.gaps) gaps.append(element("li", gap));
+        section.append(disclosure("待查事項（" + answer.gaps.length + "）", gaps));
+      }
+      return section;
+    }
+
+    function evidenceSection(sources) {
+      const section = element("section");
+      section.append(element("h3", "引文與來源"));
+      if (!sources.length) {
+        section.append(element("p", "這輪未引用封存來源。", "empty"));
+        return section;
+      }
+      const list = element("ul", null, "source-list");
+      for (const source of sources) {
+        const item = element("li");
+        const reference = /^https?:\/\//i.test(source.source) ? link(source.id, source.source, true) : element("strong", source.id);
+        const format = source.text_format === "summary" ? "封存摘要" : "封存摘錄";
+        item.append(reference, element("span", " · " + format, "meta"), element("p", source.quote));
+        list.append(item);
+      }
+      section.append(list);
+      return section;
+    }
+
+    function reviewForm(row) {
+      const section = element("section", null, "review-form");
+      section.id = "human-review";
+      const verdictLabel = element("label", "判定");
+      verdict = element("select");
+      option(verdict, "", "待覆核");
+      for (const [value, label] of Object.entries(grades)) option(verdict, value, label);
+      verdict.value = reviews.get(row.id)?.verdict ?? "";
+      verdictLabel.append(verdict);
+      const noteLabel = element("label", "備註");
+      note = element("textarea");
+      note.rows = 3;
+      note.value = reviews.get(row.id)?.note ?? "";
+      noteLabel.append(note);
+      storageMessage = element("p", storageAvailable ? "變更會自動儲存於這個瀏覽器。" : "瀏覽器無法保存，請匯出紀錄。", "meta");
+      storageMessage.setAttribute("role", "status");
+      verdict.addEventListener("change", () => saveReview(row.id));
+      note.addEventListener("input", () => saveReview(row.id));
+      const actions = element("div", null, "actions");
+      const next = element("button", "下一題", "button");
+      next.type = "button";
+      next.id = "next-after-review";
+      actions.append(storageMessage, next);
+      section.append(element("h3", "人工覆核"), verdictLabel, noteLabel, actions);
+      return section;
+    }
+
+    function renderNavigation(row) {
+      const nav = get("question-navigation");
+      nav.replaceChildren();
+      const position = rows.indexOf(row);
+      const previous = rows.slice(0, position).findLast((entry) => visibleButtons.has(entry.id));
+      const next = rows.slice(position + 1).find((entry) => visibleButtons.has(entry.id));
+      for (const [target, label] of [[previous, "上一題"], [next, "下一題"]]) {
+        const move = button(label, () => selectRound(target.id, true));
+        move.disabled = !target;
+        nav.append(move);
+      }
+      nav.append(button("記錄覆核", () => {
+        verdict.focus({ preventScroll: true });
+        get("human-review").scrollIntoView({ block: "start" });
+      }, "button primary"));
+      const continueReview = get("next-after-review");
+      continueReview.disabled = !next;
+      continueReview.onclick = next ? () => selectRound(next.id, true) : null;
+    }
+
+    function modelReview(row) {
+      const audit = element("section", null, "model-review");
+      audit.dataset.grade = row.review?.grade ?? "";
+      const auditTop = element("div", null, "actions");
+      auditTop.append(element("strong", "回答覆核"), badge(row.review?.grade), element("span", batch.reviewer, "meta"));
+      if (row.review?.major_error) auditTop.append(element("span", "重大錯誤", "badge fail"));
+      audit.append(auditTop, element("p", row.review?.note ?? "這輪沒有模型覆核判定。"));
+      return audit;
+    }
+
+    function bankDetail(row, content) {
+      const parent = row.context.selected_hypothesis;
+      if (row.context.event_text || parent) {
+        content.append(disclosure("事件與追問脈絡", fields([
+          ["事件", row.context.event_text], ["研究期限", row.context.horizon],
+          ["本輪沿用的假說", parent?.title], ["母假說機制", parent?.mechanism],
+          ["本輪的情境輸入", row.context.conditional_inputs?.map((item) => item.text ?? item.title).filter(Boolean)],
+        ])));
+      }
+      content.append(answerSection(row.answer), evidenceSection(row.answer?.sources ?? []), reviewForm(row));
+      const logs = element("div", null, "actions");
+      if (row.path) logs.append(link("本輪 JSON", row.path));
+      if (batch.archive) logs.append(link("完整 QA 封存 ZIP", batch.archive));
+      const checkList = element("ul", null, "gap-list");
+      for (const [key, value] of Object.entries(row.answer?.checks ?? {})) {
+        checkList.append(element("li", (value ? "通過 · " : "失敗 · ") + (checks[key] ?? key)));
+      }
+      content.append(disclosure("程式檢查與模型原始回覆", checkList, logs, ...row.raw.map((call, index) => {
+        const raw = element("div");
+        if (call.path) raw.append(link("第 " + (index + 1) + " 筆模型呼叫紀錄 JSON", call.path));
+        if (call.response != null) raw.append(element("pre", JSON.stringify(call.response, null, 2)));
+        return raw;
+      })));
+    }
+
+    function generatedDetail(row, content) {
+      if (row.context.goal) {
+        const sources = element("ul", null, "source-list");
+        for (const [kind, urls] of [["首份封存公告", row.context.first_release], ["下一份封存公告", row.context.next_release]]) {
+          for (const url of (urls ?? []).filter((value) => /^https?:\/\//i.test(value))) {
+            const item = element("li");
+            item.append(link(kind, url, true));
+            sources.append(item);
+          }
+        }
+        content.append(disclosure("研究目標與封存來源", fields([
+          ["研究目標", row.context.goal], ["研究期限", row.context.horizon], ["候選解釋", row.context.alternatives],
+        ]), sources));
+      }
+      const modelOutput = [];
+      if (row.path) modelOutput.push(link("模型原始紀錄 JSON", row.path));
+      if (row.proposal != null) modelOutput.push(element("pre", JSON.stringify(row.proposal, null, 2)));
+      if (modelOutput.length) content.append(disclosure("模型出題紀錄", ...modelOutput));
+      content.append(reviewForm(row));
+    }
+
+    function renderDetail(row) {
+      const detail = get("detail");
+      detail.replaceChildren();
+      if (!row) {
+        const title = element("h2", "沒有符合的題目");
+        title.id = "question-title";
+        detail.append(title, element("p", "請調整搜尋或篩選條件。", "meta"));
+        return;
+      }
+      const nav = element("nav", null, "navigation");
+      nav.id = "question-navigation";
+      nav.setAttribute("aria-label", "題目操作");
+      const top = element("div", null, "detail-top");
+      const isBank = !row.arm;
+      top.append(element("strong", isBank ? row.issuer + " · 第 " + row.round + " 輪" : row.issuer), nav);
+      const title = element("h2", row.action === "stop" ? "模型停止查證的理由" : row.question, "question");
+      title.id = "question-title";
+      title.tabIndex = -1;
+      const facts = element("div", null, "breadcrumbs");
+      if (isBank) facts.append(element("span", modes[row.mode] ?? row.mode, "badge"));
+      else facts.append(element("span", actions[row.action], "badge"), element("span", strategies[row.arm], "badge"));
+      facts.append(element("span", row.id, "meta"));
+      const cutoff = row.context.as_of ?? row.context.cutoff;
+      if (cutoff) {
+        const date = element("span", "資料截點 " + cutoff.slice(0, 10), "meta");
+        date.title = cutoff;
+        facts.append(date);
+      }
+      if (row.elapsed != null) facts.append(element("span", row.elapsed.toFixed(1) + " 秒", "meta"));
+      const sequence = element("nav", null, "sequence");
+      sequence.setAttribute("aria-label", row.issuer + (isBank ? " 的所有輪次" : " 的出題策略"));
+      const siblings = rows.filter((entry) => entry.issuer === row.issuer);
+      const siblingsByMode = isBank ? siblings.sort((a, b) => a.round - b.round) :
+        Object.keys(strategies).map((arm) => siblings.find((entry) => entry.arm === arm)).filter(Boolean);
+      for (const entry of siblingsByMode) {
+        const label = isBank ? "第 " + entry.round + " 輪" : strategies[entry.arm];
+        const choose = button(label, () => openCompanyRound(entry.id));
+        choose.setAttribute("aria-current", String(entry.id === row.id));
+        sequence.append(choose);
+      }
+      const content = element("div", null, "review-grid");
+      if (row.rationale) content.append(element("p", row.rationale, "stop-rationale"));
+      if (row.depth) content.append(depthSection(row));
+      if (isBank) bankDetail(row, content);
+      else generatedDetail(row, content);
+      detail.append(top, title, facts, sequence);
+      if (isBank) detail.append(modelReview(row));
+      detail.append(content);
+      renderNavigation(row);
+    }
+
+    function averageDepth() {
+      const total = rows.reduce((sum, row) => sum + row.depth.primary.total, 0);
+      return (total / rows.length).toFixed(2) + " / 8";
+    }
+
+    function renderStats() {
+      const stats = get("stats");
+      stats.replaceChildren();
+      const cards = {
+        bank: [["", "全部輪次"], ["pass", "回答通過"], ["partial", "回答部分通過"], ["fail", "回答失敗"]],
+        generated: [["", "全部追問"], [null, "平均深度", "average"], ["high", "7–8 分"], ["under", "0–6 分"]],
+        stop: [["", "全部停止"], ["justified", "合理停止"], ["unjustified", "理由不足"]],
+      };
+      stats.setAttribute("aria-label", view === "bank" ? "依回答覆核結果篩選" : "依評分篩選");
+      for (const [key, label, metric] of cards[view]) {
+        if (key === null) {
+          const stat = element("div", null, "stat");
+          stat.append(element("span", label), element("strong", metric === "average" ? averageDepth() : null));
+          stats.append(stat);
+          continue;
+        }
+        const stat = button(null, () => { setGrade(key); applyFilters(); }, "stat");
+        stat.dataset.grade = key;
+        const count = rows.filter((row) => matchesStat(row, key)).length;
+        stat.append(element("span", label), element("strong", count));
+        stats.append(stat);
+      }
+    }
+
+    function setView(nextView) {
+      view = nextView;
+      rows = views[view].rows;
+      selected = null;
+      const isBank = view === "bank";
+      const issuers = [...new Set(rows.map((row) => row.issuer))].sort((a, b) => a.localeCompare(b));
+      const count = issuers.length + " 家公司 · " + rows.length + (isBank ? " 輪" : " 則");
+      get("batch-description").textContent = count + (isBank && batch.depth ? " · 提問平均深度 " + averageDepth() : " · 封存事件回放");
+      get("queue-title").textContent = view === "stop" ? "停止紀錄" : "題目";
+      get("search").placeholder = view === "stop" ? "公司、停止理由或編號" : "公司、題目或編號";
+      get("issuer").replaceChildren(new Option("全部公司", ""));
+      for (const issuer of issuers) option(get("issuer"), issuer, issuer);
+      get("mode-label").textContent = isBank ? "輪次類型" : "出題策略";
+      get("mode").replaceChildren(new Option(isBank ? "全部類型" : "全部策略", ""));
+      for (const [value, label] of Object.entries(isBank ? modes : strategies)) option(get("mode"), value, label);
+      get("depth-filter-label").hidden = !isBank || !batch.depth;
+      for (const input of filterInputs) get(input).value = "";
+      for (const control of get("views").children) control.setAttribute("aria-pressed", String(control.dataset.view === view));
+      renderStats();
+      setGrade("");
+      updateProgress();
+      get("queue").scrollTop = 0;
+      applyFilters();
+    }
+
+    if (batch.depth) {
+      get("depth-toolbar").hidden = false;
+      for (const [key, config] of Object.entries(views)) {
+        if (!config.rows.length) continue;
+        const control = button(config.title + " " + config.rows.length, () => setView(key));
+        control.dataset.view = key;
+        get("views").append(control);
+      }
+      if (batch.depth.report) get("depth-links").append(link("評分報告", batch.depth.report));
+      if (batch.depth.csv) get("depth-links").append(link("評分 CSV", batch.depth.csv));
+    }
+    for (const input of filterInputs.filter((id) => id !== "search")) get(input).addEventListener("change", applyFilters);
+    get("search").addEventListener("input", applyFilters);
+    get("export").addEventListener("click", exportReviews);
+    readReviews();
+    setView("bank");
+  </script>
+</body>
+</html>

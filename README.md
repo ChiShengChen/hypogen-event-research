@@ -90,6 +90,8 @@ RESEARCH_MODE=codex RESEARCH_CODEX_MODEL=gpt-6.2-astra \
 
 模型模式下，選節點後點「建議下一問」。系統先檢查能用現有證據釐清的必要前提，再列出待解問題、引文、公開查核點，以及不同解釋預期看到的結果和如何更新判斷。可立即查證的問題可以帶入追問欄編輯。需要下一期披露時會列出等待的查核點。對話工具也可用 `tree_suggest` 取得建議。[配對先導](docs/hypothesis-followup/README.md)
 
+100 題逐輪 QA、48 則自動追問及 16 則停止判定可在離線覆核頁檢閱。頁面保留每題評分、理由、原始結構化模型輸出及人工備註功能。[下載與評分說明](docs/hypothesis-qa/README.md)
+
 ![ASML 假說樹實測畫面，顯示前一則假說、延伸追問、新假說及三種資料泡泡](docs/assets/hypothesis-tree-asml.png)
 
 互動式文件在 `http://127.0.0.1:8000/docs`。預設資料庫是 `output/research.sqlite3`，可用 `RESEARCH_DB` 指向既有 SQLite 檔案。以下命令在另一個終端執行。
