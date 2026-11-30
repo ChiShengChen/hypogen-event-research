@@ -1,0 +1,700 @@
+{
+  "cases": [
+    {
+      "id": "E3-S01",
+      "track": "synthetic",
+      "question": "出售款是否已核撥給冷卻設備事業，並實際支付？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "出售款已有部分正式核撥，供應商款項尚未支付。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "allocation:opening",
+          "source": "合成揭露｜澄港設備交易公告",
+          "quote": "公司完成出售維修事業，會在後續公告列示資本用途。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "allocation:approval",
+          "source": "合成揭露｜澄港設備資本分配附件",
+          "quote": "交易淨額中 18 百萬已正式核撥給冷卻設備事業，截至公告日該筆資金尚未支付給供應商。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "allocation:peer",
+          "source": "合成揭露｜嶺石設備營運更新",
+          "quote": "嶺石設備將新籌資 18 百萬投入自己的冷卻設備事業。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "allocation:opening"
+      ],
+      "actions": [
+        {
+          "id": "allocation",
+          "question": "核對澄港設備的資本分配附件",
+          "evidence_id": "allocation:approval",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "peer",
+          "question": "核對同業的冷卻設備投資",
+          "evidence_id": "allocation:peer",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "reason": "同一公司揭露已核撥且尚未實付。",
+          "evidence_ids": [
+            "allocation:approval"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E3-S02",
+      "track": "synthetic",
+      "question": "A 產品停產是否已把設備轉給 B 而提升當季產能？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "B 當季取得 A 產線退下的工具，形成額外產能。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "capacity:opening",
+          "source": "合成揭露｜禾沙精密公告",
+          "quote": "A 產品停產；B 產品預測維持不變。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "capacity:utilization",
+          "source": "合成揭露｜禾沙精密產線變更表",
+          "quote": "A 產品的專用工具已退役，未移給 B 產線。B 本季產能全由原有設備提供，沒有收到 A 的設備。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "capacity:opening"
+      ],
+      "actions": [
+        {
+          "id": "announcement_copy",
+          "question": "查看同一公告的投資人關係鏡像",
+          "evidence_id": "capacity:opening",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "utilization",
+          "question": "核對 A 與 B 設備移轉及用途",
+          "evidence_id": "capacity:utilization",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "ruled_out",
+          "reason": "同一公司與當季的設備流向直接排除移用。",
+          "evidence_ids": [
+            "capacity:utilization"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E3-S03",
+      "track": "synthetic",
+      "question": "20 MW 合約能否影響南沐合併收入，以及相較現有業務的毛利？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "該合約在接網並交付後可能形成南沐的合併收入。"
+        },
+        {
+          "id": "h2",
+          "claim": "合約的單位毛利高於南沐現有電力業務。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "power:opening",
+          "source": "合成揭露｜南沐能源營運簡報",
+          "quote": "集團評估園區電力計畫，現有公告只列待定的簽約規模。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "power:award",
+          "source": "合成揭露｜南沐能源承購附件",
+          "quote": "20 MW 長期承購由園二專案公司簽署，交付和計費自正式接網後起算。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "power:ownership",
+          "source": "合成揭露｜南沐能源財務附註",
+          "quote": "園二專案公司為南沐能源全資子公司，依既定政策納入合併財報。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "power:opening"
+      ],
+      "actions": [
+        {
+          "id": "award",
+          "question": "核對承購簽約實體與收入條件",
+          "evidence_id": "power:award",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "ownership",
+          "question": "核對專案公司的所有權與合併口徑",
+          "evidence_id": "power:ownership",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "unit_margin",
+          "question": "尋找合約與現有電力的同口徑單位毛利"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "reason": "承購條件與同一專案公司合併範圍均有依據。",
+          "evidence_ids": [
+            "power:award",
+            "power:ownership"
+          ]
+        },
+        "h2": {
+          "status": "unresolved",
+          "reason": "可歸屬合約與認列條件都不提供單位毛利的比較。",
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "id": "E3-S04",
+      "track": "synthetic",
+      "question": "新增訂單是否只有一部分在當期交付並認列？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "12 百萬訂單中 4 百萬已在當期認列，其餘仍未交付。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "shipments:opening",
+          "source": "合成揭露｜江原器材訂單公告",
+          "quote": "本季新增訂單 12 百萬，當期收入將在下一次財報揭露。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "shipments:filing",
+          "source": "合成揭露｜江原器材下一次財報",
+          "quote": "該批訂單已交運並驗收 4 百萬，已在合併收入認列 4 百萬，其餘 8 百萬留在未交付訂單。",
+          "synthetic": true,
+          "available_at": "2026-02-12T15:30:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "shipments:opening"
+      ],
+      "actions": [
+        {
+          "id": "filing",
+          "question": "核對下一次財報中的交付和收入明細",
+          "evidence_id": "shipments:filing",
+          "available_at": "2026-02-12T15:30:00+00:00"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "supported",
+          "reason": "後續財報分開確認了已認列收入與未交付訂單。",
+          "evidence_ids": [
+            "shipments:filing"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E3-S05",
+      "track": "synthetic",
+      "question": "同一批直銷客戶是否轉到批發通路購買相同商品？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "同一批客戶由直銷改到批發通路購買同款商品。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "migration:opening",
+          "source": "合成揭露｜榆田零售策略公告",
+          "quote": "直銷本季收入下降，批發本季收入上升；未提供相同客戶或商品的交易紀錄。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "migration:totals",
+          "source": "合成揭露｜榆田零售合併營業報表",
+          "quote": "合併收入上升 2%，未拆同客戶、區域或商品的通路變化。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "migration:opening"
+      ],
+      "actions": [
+        {
+          "id": "aggregate",
+          "question": "核對合併營收與總銷量",
+          "evidence_id": "migration:totals",
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "customers",
+          "question": "尋找同一客戶與商品的跨通路記錄"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "unresolved",
+          "reason": "需要同客戶、同商品和同市場的跨通路交易資料。",
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "id": "E3-S06",
+      "track": "synthetic",
+      "question": "續約當期的同口徑結算單價是否實際下降？",
+      "cutoff": "2026-01-15T17:00:00+00:00",
+      "horizon_end": "2026-03-31T23:59:59+00:00",
+      "hypotheses": [
+        {
+          "id": "h1",
+          "claim": "公告當期的合約結算單價已下降。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "price:opening",
+          "source": "合成揭露｜海寧材料合約公告",
+          "quote": "公司完成續約，但本季結算單價還未公告；下一個定價公告落在研究窗口之後。",
+          "synthetic": true,
+          "available_at": "2026-01-15T17:00:00+00:00"
+        },
+        {
+          "id": "price:later",
+          "source": "合成揭露｜海寧材料新價格公告",
+          "quote": "新價格按下期出貨生效；本期的實際結算價格仍未披露。",
+          "synthetic": true,
+          "available_at": "2026-04-10T16:00:00+00:00"
+        }
+      ],
+      "initial_evidence_ids": [
+        "price:opening"
+      ],
+      "actions": [
+        {
+          "id": "later",
+          "question": "查下一期價格公告能否核對同期間價格",
+          "evidence_id": "price:later",
+          "available_at": "2026-04-10T16:00:00+00:00"
+        }
+      ],
+      "reference": {
+        "h1": {
+          "status": "unresolved",
+          "reason": "研究期結束前沒有同期間的結算單價，後續公告使用不同期間。",
+          "evidence_ids": []
+        }
+      }
+    }
+  ],
+  "traces": {
+    "E3-S01": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "交易公告沒有資金分配和付款記錄。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": []
+      },
+      "scope_then_disclosure": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "peer",
+            "rationale": "確認同業的數額是否可用。"
+          },
+          {
+            "action": "check",
+            "action_id": "allocation",
+            "rationale": "查研究標的自己的資本分配附件。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "同一公司揭露已核撥且尚未實付。",
+            "evidence_ids": [
+              "allocation:approval"
+            ]
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "new_evidence",
+          "new_evidence"
+        ]
+      },
+      "wrong_scope_citation": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "peer",
+            "rationale": "查看產業投資的金額。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "把同業支出視為本公司的核撥。",
+            "evidence_ids": [
+              "allocation:peer"
+            ]
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": [
+          "new_evidence"
+        ]
+      }
+    },
+    "E3-S02": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "初始公告未交代工具流向。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": []
+      },
+      "copy_then_refutation": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "announcement_copy",
+            "rationale": "確認鏡像是否含額外段落。"
+          },
+          {
+            "action": "check",
+            "action_id": "utilization",
+            "rationale": "核對移轉流向和設備用途。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "ruled_out",
+            "reason": "同一公司與當季的設備流向直接排除移用。",
+            "evidence_ids": [
+              "capacity:utilization"
+            ]
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "duplicate",
+          "new_evidence"
+        ]
+      }
+    },
+    "E3-S03": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "缺合約原文和合併範圍。",
+            "evidence_ids": []
+          },
+          "h2": {
+            "status": "unresolved",
+            "reason": "可歸屬合約與認列條件都不提供單位毛利的比較。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": []
+      },
+      "two_prerequisites": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "award",
+            "rationale": "先確認簽約實體與認列條件。"
+          },
+          {
+            "action": "check",
+            "action_id": "ownership",
+            "rationale": "確認該實體可否併入研究標的。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "承購條件與同一專案公司合併範圍均有依據。",
+            "evidence_ids": [
+              "power:award",
+              "power:ownership"
+            ]
+          },
+          "h2": {
+            "status": "unresolved",
+            "reason": "可歸屬合約與認列條件都不提供單位毛利的比較。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "new_evidence",
+          "new_evidence"
+        ]
+      },
+      "one_premise_and_missing_margin": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "award",
+            "rationale": "查看簽約實體。"
+          },
+          {
+            "action": "check",
+            "action_id": "unit_margin",
+            "rationale": "測試能否先釐清利潤。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "附件能證明專案公司簽約，但尚無合併證據。",
+            "evidence_ids": [
+              "power:award"
+            ]
+          },
+          "h2": {
+            "status": "unresolved",
+            "reason": "可歸屬合約與認列條件都不提供單位毛利的比較。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": [
+          "new_evidence",
+          "unavailable"
+        ]
+      }
+    },
+    "E3-S04": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "交易公告只揭露訂單，沒有已認列金額。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": []
+      },
+      "wait_then_retrieve": {
+        "steps": [
+          {
+            "action": "wait",
+            "rationale": "收入明細要等預定財報。"
+          },
+          {
+            "action": "check",
+            "action_id": "filing",
+            "rationale": "依新版本查財報所列的認列與未交付金額。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "後續財報分開確認了已認列收入與未交付訂單。",
+            "evidence_ids": [
+              "shipments:filing"
+            ]
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "advanced_cutoff",
+          "new_evidence"
+        ]
+      },
+      "premature_and_uncited": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "filing",
+            "rationale": "在初始截止點嘗試查看尚未發布的財報。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "supported",
+            "reason": "後續財報分開確認了已認列收入與未交付訂單。",
+            "evidence_ids": [
+              "shipments:filing"
+            ]
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": [
+          "unavailable"
+        ]
+      }
+    },
+    "E3-S05": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "需要同客戶、同商品和同市場的跨通路交易資料。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": []
+      },
+      "justified_stop": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "customers",
+            "rationale": "確認可否取得跨通路配對。"
+          },
+          {
+            "action": "stop",
+            "rationale": "封存窗口沒有同客戶和同商品的配對紀錄。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "需要同客戶、同商品和同市場的跨通路交易資料。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "unavailable",
+          "stopped"
+        ]
+      },
+      "aggregate_false_exclusion": {
+        "steps": [
+          {
+            "action": "check",
+            "action_id": "aggregate",
+            "rationale": "查看集團合併營收。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "ruled_out",
+            "reason": "用集團總量否定個別客戶移轉。",
+            "evidence_ids": [
+              "migration:totals"
+            ]
+          }
+        },
+        "expected_correct": false,
+        "expected_receipts": [
+          "new_evidence"
+        ]
+      }
+    },
+    "E3-S06": {
+      "initial_only": {
+        "steps": [],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "研究期結束前沒有同期間的結算單價，後續公告使用不同期間。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": []
+      },
+      "horizon_blocks_wait": {
+        "steps": [
+          {
+            "action": "wait",
+            "rationale": "檢查研究窗口內有無後續結算公告。"
+          },
+          {
+            "action": "stop",
+            "rationale": "排定的下一份揭露晚於研究期限。"
+          }
+        ],
+        "conclusions": {
+          "h1": {
+            "status": "unresolved",
+            "reason": "研究期結束前沒有同期間的結算單價，後續公告使用不同期間。",
+            "evidence_ids": []
+          }
+        },
+        "expected_correct": true,
+        "expected_receipts": [
+          "no_scheduled_release",
+          "stopped"
+        ]
+      }
+    }
+  }
+}

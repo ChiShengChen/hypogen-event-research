@@ -1,0 +1,1161 @@
+{
+  "source_manifest_sha256": "889f0f06b7eb4dd372d0478ba655cb1151a447bd21beb8dd9733f27d61e1c541",
+  "e2b_manifest_sha256": "f51f60c44fb4fab3efab58f12f544c2881a48184c95999af571057741a3697c5",
+  "execution_sha256": "87ed695a5041e2af9c9f9421b422468c093ff136a4a228da7825d232cda9261c",
+  "human_review": {
+    "candidates": {
+      "cards": 6,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "disagreements": [],
+      "time_observed": 0,
+      "median_review_seconds": null
+    },
+    "gaps": {
+      "cards": 8,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "disagreements": [],
+      "time_observed": 0,
+      "median_review_seconds": null
+    }
+  },
+  "cases": {
+    "E1-07": {
+      "issuer": "Constellation",
+      "positive": true,
+      "context": {
+        "target": "Constellation",
+        "event_text": "Constellation 公布 Microsoft 長期電力承購協議與 Crane Clean Energy Center 重啟計畫。\n研究目標：Microsoft 的承購安排如何影響 Constellation 的重啟投資曝險與營運後的電力收入可見性？區分簽約、許可、重啟與發電。",
+        "as_of": "2024-09-21T03:59:59+00:00",
+        "horizon": "2029-12-31",
+        "evidence": [
+          {
+            "id": "e1-07-facts:capacity",
+            "document_id": "e1-07-facts",
+            "paragraph": "capacity",
+            "source": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+            "quote": "公司表示電廠可增加約 835 MW 碳排較低的電力容量。重啟仍須核能主管機關與其他適用許可。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-09-20T23:59:59-04:00",
+            "obtained_at": "2024-09-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-07-facts:ppa",
+            "document_id": "e1-07-facts",
+            "paragraph": "ppa",
+            "source": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+            "quote": "Constellation 與 Microsoft 簽訂 20 年期電力承購協議，配合 Crane Clean Energy Center 計畫重啟 Three Mile Island Unit 1。Microsoft 計畫購入重啟電廠的能源供其 PJM 資料中心清潔電力目標。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-09-20T23:59:59-04:00",
+            "obtained_at": "2024-09-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-07-facts:timing",
+            "document_id": "e1-07-facts",
+            "paragraph": "timing",
+            "source": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+            "quote": "公告表示電廠預期在 2028 年上線。公布計畫與簽約本身未確認測試完成或商業發電。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-09-20T23:59:59-04:00",
+            "obtained_at": "2024-09-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-07-source:original",
+            "document_id": "e1-07-source",
+            "paragraph": "original",
+            "source": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+            "quote": "signing of a 20-year power purchase agreement with Microsoft",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "excerpt",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-09-20T23:59:59-04:00",
+            "obtained_at": "2024-09-20T23:59:59-04:00"
+          }
+        ]
+      },
+      "trials": {
+        "G0": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 104.472,
+          "usage": {
+            "input_tokens": 20260,
+            "cached_input_tokens": 0,
+            "output_tokens": 4358,
+            "reasoning_output_tokens": 0
+          },
+          "trial_id": "E1-07-G0",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-07-G0-h1",
+              "content_sha256": "7eb48832e50a36f077e4776a8ba2cf58ab37b777e8dc2a78626f1b4904c55554",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "counterparty",
+                "origin_business": "Crane Clean Energy Center",
+                "origin_evidence_ids": [
+                  "e1-07-facts:ppa",
+                  "e1-07-facts:timing"
+                ],
+                "affected_company": "Microsoft",
+                "affected_business": "PJM 資料中心",
+                "affected_evidence_ids": [
+                  "e1-07-facts:ppa"
+                ],
+                "mechanism": "20 年期承購協議為 Microsoft 的 PJM 資料中心清潔電力目標指定了採購來源。若 Crane 商轉後開始履約，Microsoft 才會就實際交付電量承擔購電支出，也為 Constellation 的售電收入提供依據。",
+                "baseline": "截至 2024-09-20 已簽約，Crane 尚待重啟。若維持停機，Microsoft 從該機組取得的電量為零。",
+                "condition": "Crane 取得所需許可、完成測試並商轉，且雙方開始依約交付與接受電量。",
+                "financial_effect": "相對於持續停機，Microsoft 歸屬這份合約的購電成本增加。合約單價、交付量及被取代電源的成本未揭露，PJM 資料中心總電費的淨變化未知。",
+                "alternative_explanation": "Microsoft 也可能透過其他電源推進清潔電力目標。只有具名指出 Crane 已依約供電的營運更新，才能辨別此案的貢獻。",
+                "metric": "Microsoft 是否已開始接受 Crane 合約電量，以任一方具名確認為準。",
+                "observation_period": "2028 年預期上線窗口至 2029-12-31 已公開的履約狀態",
+                "public_source": "Constellation 的 Crane 專案公告或 Microsoft 的能源採購更新",
+                "deadline": "2029-12-31",
+                "prediction": "期內至少一方公開確認 Crane 已開始向 Microsoft 履行供電協議。",
+                "invalidation": "期末任一方明確確認，截至該日 Microsoft 仍未接受任何 Crane 合約電量。",
+                "ranking_reason": "此項居首，因為公告具名列出承購方、用途及 20 年期限，首次履約可同時驗證買方購電成本與賣方收入的傳導。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-07-G0-h1",
+              "content_sha256": "7eb48832e50a36f077e4776a8ba2cf58ab37b777e8dc2a78626f1b4904c55554",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "counterparty",
+                "origin_business": "Crane Clean Energy Center",
+                "origin_evidence_ids": [
+                  "e1-07-facts:ppa",
+                  "e1-07-facts:timing"
+                ],
+                "affected_company": "Microsoft",
+                "affected_business": "PJM 資料中心",
+                "affected_evidence_ids": [
+                  "e1-07-facts:ppa"
+                ],
+                "mechanism": "20 年期承購協議為 Microsoft 的 PJM 資料中心清潔電力目標指定了採購來源。若 Crane 商轉後開始履約，Microsoft 才會就實際交付電量承擔購電支出，也為 Constellation 的售電收入提供依據。",
+                "baseline": "截至 2024-09-20 已簽約，Crane 尚待重啟。若維持停機，Microsoft 從該機組取得的電量為零。",
+                "condition": "Crane 取得所需許可、完成測試並商轉，且雙方開始依約交付與接受電量。",
+                "financial_effect": "相對於持續停機，Microsoft 歸屬這份合約的購電成本增加。合約單價、交付量及被取代電源的成本未揭露，PJM 資料中心總電費的淨變化未知。",
+                "alternative_explanation": "Microsoft 也可能透過其他電源推進清潔電力目標。只有具名指出 Crane 已依約供電的營運更新，才能辨別此案的貢獻。",
+                "metric": "Microsoft 是否已開始接受 Crane 合約電量，以任一方具名確認為準。",
+                "observation_period": "2028 年預期上線窗口至 2029-12-31 已公開的履約狀態",
+                "public_source": "Constellation 的 Crane 專案公告或 Microsoft 的能源採購更新",
+                "deadline": "2029-12-31",
+                "prediction": "期內至少一方公開確認 Crane 已開始向 Microsoft 履行供電協議。",
+                "invalidation": "期末任一方明確確認，截至該日 Microsoft 仍未接受任何 Crane 合約電量。",
+                "ranking_reason": "此項居首，因為公告具名列出承購方、用途及 20 年期限，首次履約可同時驗證買方購電成本與賣方收入的傳導。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "缺乏 Constellation 將資本或人員從其他具名專案移至 Crane 的揭露，亦無具名設備採購承諾。Microsoft 的 PJM 資料中心若只揭露整體清潔電力採購，仍無法歸因至 Crane。",
+          "bridges": []
+        },
+        "G1": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 127.845,
+          "usage": {
+            "input_tokens": 20891,
+            "cached_input_tokens": 0,
+            "output_tokens": 4869,
+            "reasoning_output_tokens": 0
+          },
+          "trial_id": "E1-07-G1",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-07-G1-h1",
+              "content_sha256": "d2510d073dc828adf1ab95fd3537fa5c991a57a2b6afc088a8753673f57d6e13",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "counterparty",
+                "origin_business": "Crane Clean Energy Center",
+                "origin_evidence_ids": [
+                  "e1-07-facts:ppa",
+                  "e1-07-facts:timing"
+                ],
+                "affected_company": "Microsoft",
+                "affected_business": "PJM 資料中心",
+                "affected_evidence_ids": [
+                  "e1-07-facts:ppa"
+                ],
+                "mechanism": "Microsoft 已為 PJM 資料中心的清潔電力目標簽約。若重啟後開始依約承購，Constellation 即有可辨識的售電對象，Microsoft 也取得可歸屬該目標的電力採購來源。",
+                "baseline": "無此協議時，沒有這筆已簽的 20 年承購安排。公告時可確認簽約，首次交付仍待驗證。",
+                "condition": "Constellation 取得必要許可、完成重啟並發電，Microsoft 開始依合約承購，交付達到收入認列條件。",
+                "financial_effect": "相對於該協議尚無交付，Constellation 可增加合約售電收入，Microsoft 則發生相應採購支出。缺少價格及替代採購成本，無法判斷 Microsoft 的淨成本變化。",
+                "alternative_explanation": "Microsoft 的區域清潔電力採購也可能因其他電源增加。須有任一方點名該廠並確認已開始履約供電，才能歸因。",
+                "metric": "Crane Clean Energy Center 對 Microsoft 的首次合約供電狀態",
+                "observation_period": "2028 年預期上線窗口至 2029-12-31",
+                "public_source": "Constellation 專案營運公告或 Microsoft 點名該廠的能源採購更新",
+                "deadline": "2029-12-31",
+                "prediction": "截至覆核日，任一方公開確認該廠已開始依協議向 Microsoft 供電。",
+                "invalidation": "任一方明確確認截至同日該廠仍未開始向 Microsoft 履約供電，或首次供電已延至 2030 年以後。僅披露區域採購總量則仍待驗證。",
+                "ranking_reason": "雙方具名的 20 年協議直接連結資料中心採購與電廠售電，首次履約可驗證這項收入來源。",
+                "financial_bridge": {
+                  "research_target": "Constellation",
+                  "actor": "Constellation 負責重啟與供電，Microsoft 依協議承購。",
+                  "operating_variable": "已簽約的購電安排轉為實際交付並符合認列條件的電量。",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Constellation",
+                    "metric": "該協議已認列售電收入，相對於首次交付前",
+                    "period": "首次履約供電至 2029-12-31",
+                    "direction": "up"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "Constellation 與 Microsoft 已簽訂 20 年電力承購協議，Microsoft 計畫為 PJM 資料中心清潔電力目標採購重啟電廠的能源。",
+                      "evidence_ids": [
+                        "e1-07-facts:ppa",
+                        "e1-07-source:original"
+                      ]
+                    },
+                    {
+                      "claim": "重啟仍須取得許可，公司預期 2028 年上線。",
+                      "evidence_ids": [
+                        "e1-07-facts:capacity",
+                        "e1-07-facts:timing"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "取得許可並完成重啟",
+                    "實際發電、交付並符合合約收入認列條件",
+                    "若要確認現金流入，尚須完成結算收款"
+                  ],
+                  "missing_inputs": [
+                    "首次履約供電日與合約交付 MWh",
+                    "電價、計價與認列條款",
+                    "結算週期及實收金額"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-07-G1-h1",
+              "content_sha256": "d2510d073dc828adf1ab95fd3537fa5c991a57a2b6afc088a8753673f57d6e13",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "counterparty",
+                "origin_business": "Crane Clean Energy Center",
+                "origin_evidence_ids": [
+                  "e1-07-facts:ppa",
+                  "e1-07-facts:timing"
+                ],
+                "affected_company": "Microsoft",
+                "affected_business": "PJM 資料中心",
+                "affected_evidence_ids": [
+                  "e1-07-facts:ppa"
+                ],
+                "mechanism": "Microsoft 已為 PJM 資料中心的清潔電力目標簽約。若重啟後開始依約承購，Constellation 即有可辨識的售電對象，Microsoft 也取得可歸屬該目標的電力採購來源。",
+                "baseline": "無此協議時，沒有這筆已簽的 20 年承購安排。公告時可確認簽約，首次交付仍待驗證。",
+                "condition": "Constellation 取得必要許可、完成重啟並發電，Microsoft 開始依合約承購，交付達到收入認列條件。",
+                "financial_effect": "相對於該協議尚無交付，Constellation 可增加合約售電收入，Microsoft 則發生相應採購支出。缺少價格及替代採購成本，無法判斷 Microsoft 的淨成本變化。",
+                "alternative_explanation": "Microsoft 的區域清潔電力採購也可能因其他電源增加。須有任一方點名該廠並確認已開始履約供電，才能歸因。",
+                "metric": "Crane Clean Energy Center 對 Microsoft 的首次合約供電狀態",
+                "observation_period": "2028 年預期上線窗口至 2029-12-31",
+                "public_source": "Constellation 專案營運公告或 Microsoft 點名該廠的能源採購更新",
+                "deadline": "2029-12-31",
+                "prediction": "截至覆核日，任一方公開確認該廠已開始依協議向 Microsoft 供電。",
+                "invalidation": "任一方明確確認截至同日該廠仍未開始向 Microsoft 履約供電，或首次供電已延至 2030 年以後。僅披露區域採購總量則仍待驗證。",
+                "ranking_reason": "雙方具名的 20 年協議直接連結資料中心採購與電廠售電，首次履約可驗證這項收入來源。",
+                "financial_bridge": {
+                  "research_target": "Constellation",
+                  "actor": "Constellation 負責重啟與供電，Microsoft 依協議承購。",
+                  "operating_variable": "已簽約的購電安排轉為實際交付並符合認列條件的電量。",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Constellation",
+                    "metric": "該協議已認列售電收入，相對於首次交付前",
+                    "period": "首次履約供電至 2029-12-31",
+                    "direction": "up"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "Constellation 與 Microsoft 已簽訂 20 年電力承購協議，Microsoft 計畫為 PJM 資料中心清潔電力目標採購重啟電廠的能源。",
+                      "evidence_ids": [
+                        "e1-07-facts:ppa",
+                        "e1-07-source:original"
+                      ]
+                    },
+                    {
+                      "claim": "重啟仍須取得許可，公司預期 2028 年上線。",
+                      "evidence_ids": [
+                        "e1-07-facts:capacity",
+                        "e1-07-facts:timing"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "取得許可並完成重啟",
+                    "實際發電、交付並符合合約收入認列條件",
+                    "若要確認現金流入，尚須完成結算收款"
+                  ],
+                  "missing_inputs": [
+                    "首次履約供電日與合約交付 MWh",
+                    "電價、計價與認列條款",
+                    "結算週期及實收金額"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "公司未披露其他電廠或專案向 Crane 移轉資本、人員或設備，也未具名重啟設備供應商。判斷排擠效果需要專案別預算調整、資源移轉或採購承諾。",
+          "bridges": [
+            {
+              "candidate_id": "E1-07-G1-h1",
+              "self_reported_primary": true,
+              "wrong_research_target": false,
+              "financial_entity_relation_inconsistent": false,
+              "ineligible_or_missing_premise_evidence": []
+            }
+          ]
+        }
+      },
+      "quality": {
+        "G0": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        },
+        "G1": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        }
+      }
+    },
+    "E1-08": {
+      "issuer": "Unum Group",
+      "positive": true,
+      "context": {
+        "target": "Unum Group",
+        "event_text": "Unum Group 公布旗下 Unum America 與 Fortitude Re 的長照再保險交易完成。\n研究目標：這項再保險如何影響 Unum Group 的 Closed Block LTC 風險與資本曝險？區分分出準備金、循會計認列與可分配現金。",
+        "as_of": "2025-07-02T03:59:59+00:00",
+        "horizon": "2026-12-31",
+        "evidence": [
+          {
+            "id": "e1-08-facts:ltc",
+            "document_id": "e1-08-facts",
+            "paragraph": "ltc",
+            "source": "https://investors.unum.com/news-events/news/news-details/2025/Unum-Group-Closes-3-4-Billion-Long-Term-Care-Reinsurance-Transaction-with-Fortitude-Re/default.aspx",
+            "quote": "分出長照標的約占 Unum LTC 既有保單區塊 19%。長照與 individual disability insurance 是不同費用及風險口徑。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-07-01T23:59:59-04:00",
+            "obtained_at": "2025-07-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-08-facts:portfolio",
+            "document_id": "e1-08-facts",
+            "paragraph": "portfolio",
+            "source": "https://investors.unum.com/news-events/news/news-details/2025/Unum-Group-Closes-3-4-Billion-Long-Term-Care-Reinsurance-Transaction-with-Fortitude-Re/default.aspx",
+            "quote": "公司將此交易定位為降低 legacy long-term care business 曝險。公布分出準備金與個人失能險有效保費未列出等額的交易獲利或可分配現金。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-07-01T23:59:59-04:00",
+            "obtained_at": "2025-07-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-08-facts:transaction",
+            "document_id": "e1-08-facts",
+            "paragraph": "transaction",
+            "source": "https://investors.unum.com/news-events/news/news-details/2025/Unum-Group-Closes-3-4-Billion-Long-Term-Care-Reinsurance-Transaction-with-Fortitude-Re/default.aspx",
+            "quote": "Unum Group 子公司 Unum America 完成與 Fortitude Re 的再保險交易。對方承接 34 億美元的個人長照準備金及約 1.2 億美元個人失能險有效保費，採同比例再保險。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-07-01T23:59:59-04:00",
+            "obtained_at": "2025-07-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-08-source:original",
+            "document_id": "e1-08-source",
+            "paragraph": "original",
+            "source": "https://investors.unum.com/news-events/news/news-details/2025/Unum-Group-Closes-3-4-Billion-Long-Term-Care-Reinsurance-Transaction-with-Fortitude-Re/default.aspx",
+            "quote": "will cede $3.4 billion of individual LTC reserves",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "excerpt",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-07-01T23:59:59-04:00",
+            "obtained_at": "2025-07-01T23:59:59-04:00"
+          }
+        ]
+      },
+      "trials": {
+        "G1": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 111.083,
+          "usage": {
+            "input_tokens": 20927,
+            "cached_input_tokens": 0,
+            "output_tokens": 4967,
+            "reasoning_output_tokens": 0
+          },
+          "trial_id": "E1-08-G1",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-08-G1-h1",
+              "content_sha256": "54df02a87b8c98e203f634dae667f214a9f2885ba76ecf89f31bb9ccbe88ee6c",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "internal",
+                "origin_business": "legacy long-term care business",
+                "origin_evidence_ids": [
+                  "e1-08-facts:portfolio",
+                  "e1-08-facts:transaction"
+                ],
+                "affected_company": "Unum Group",
+                "affected_business": "individual disability insurance",
+                "affected_evidence_ids": [
+                  "e1-08-facts:ltc",
+                  "e1-08-facts:transaction"
+                ],
+                "mechanism": "同一份降低長照曝險的合約也分出個人失能險。若涵蓋保單持續有效，Unum 將按約定比例分出後續賺得保費，也轉出相應理賠風險。",
+                "baseline": "若未成交，Unum 會繼續保留本次合約分出的失能險保費與理賠份額。交割公告列示約 1.2 億美元有效保費。",
+                "condition": "涵蓋保單在觀察期內仍有效並賺得保費，且 Unum 依合約認列分出額。",
+                "financial_effect": "相對未成交，Unum 個人失能險淨賺得保費下降。有效保費量出交易範圍，當期收入與利潤影響仍取決於有效期間、理賠及分保佣金。",
+                "alternative_explanation": "保單自然脫退也會降低淨保費。若申報能區分毛賺得保費與本交易分出額，即可辨別兩者。",
+                "metric": "Unum 個人失能險當期賺得保費中，依本交易分出的金額",
+                "observation_period": "2025 年第三季至 2025 年底，以申報可辨認的交割後期間為準",
+                "public_source": "Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 保費說明，查是否拆出產品與交易別金額。",
+                "deadline": "2026-12-31",
+                "prediction": "若可辨認的交割後失能險分出賺得保費為正，同期淨賺得保費即低於未成交口徑。",
+                "invalidation": "若同期間同一合約的失能險分出賺得保費明列為零或淨轉回，則該期保費減少假說不成立。合併披露只能保留判斷。",
+                "ranking_reason": "失能險是同一合約明列的第二項業務，有效保費提供規模基礎，分出其承保收益可能影響長照去風險的整體代價。",
+                "financial_bridge": {
+                  "research_target": "Unum Group",
+                  "actor": "Unum America 依已成交合約向 Fortitude Re 分出個人失能險業務。",
+                  "operating_variable": "涵蓋保單賺得保費中由 Unum 自留的份額下降。",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Unum Group",
+                    "metric": "個人失能險淨賺得保費，相對未成交情境",
+                    "period": "2025 年第三季至 2025 年底",
+                    "direction": "down"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "已完成的同比例再保險交易涵蓋長照準備金及約 1.2 億美元個人失能險有效保費。",
+                      "evidence_ids": [
+                        "e1-08-facts:transaction"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "保單在觀察期內賺得保費，Unum 依合約比例認列分出保費。"
+                  ],
+                  "missing_inputs": [
+                    "本期實際分出賺得保費及認列期間",
+                    "估算承保獲利另需分出理賠、佣金與留存費用"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-08-G1-h1",
+              "content_sha256": "54df02a87b8c98e203f634dae667f214a9f2885ba76ecf89f31bb9ccbe88ee6c",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "internal",
+                "origin_business": "legacy long-term care business",
+                "origin_evidence_ids": [
+                  "e1-08-facts:portfolio",
+                  "e1-08-facts:transaction"
+                ],
+                "affected_company": "Unum Group",
+                "affected_business": "individual disability insurance",
+                "affected_evidence_ids": [
+                  "e1-08-facts:ltc",
+                  "e1-08-facts:transaction"
+                ],
+                "mechanism": "同一份降低長照曝險的合約也分出個人失能險。若涵蓋保單持續有效，Unum 將按約定比例分出後續賺得保費，也轉出相應理賠風險。",
+                "baseline": "若未成交，Unum 會繼續保留本次合約分出的失能險保費與理賠份額。交割公告列示約 1.2 億美元有效保費。",
+                "condition": "涵蓋保單在觀察期內仍有效並賺得保費，且 Unum 依合約認列分出額。",
+                "financial_effect": "相對未成交，Unum 個人失能險淨賺得保費下降。有效保費量出交易範圍，當期收入與利潤影響仍取決於有效期間、理賠及分保佣金。",
+                "alternative_explanation": "保單自然脫退也會降低淨保費。若申報能區分毛賺得保費與本交易分出額，即可辨別兩者。",
+                "metric": "Unum 個人失能險當期賺得保費中，依本交易分出的金額",
+                "observation_period": "2025 年第三季至 2025 年底，以申報可辨認的交割後期間為準",
+                "public_source": "Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 保費說明，查是否拆出產品與交易別金額。",
+                "deadline": "2026-12-31",
+                "prediction": "若可辨認的交割後失能險分出賺得保費為正，同期淨賺得保費即低於未成交口徑。",
+                "invalidation": "若同期間同一合約的失能險分出賺得保費明列為零或淨轉回，則該期保費減少假說不成立。合併披露只能保留判斷。",
+                "ranking_reason": "失能險是同一合約明列的第二項業務，有效保費提供規模基礎，分出其承保收益可能影響長照去風險的整體代價。",
+                "financial_bridge": {
+                  "research_target": "Unum Group",
+                  "actor": "Unum America 依已成交合約向 Fortitude Re 分出個人失能險業務。",
+                  "operating_variable": "涵蓋保單賺得保費中由 Unum 自留的份額下降。",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Unum Group",
+                    "metric": "個人失能險淨賺得保費，相對未成交情境",
+                    "period": "2025 年第三季至 2025 年底",
+                    "direction": "down"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "已完成的同比例再保險交易涵蓋長照準備金及約 1.2 億美元個人失能險有效保費。",
+                      "evidence_ids": [
+                        "e1-08-facts:transaction"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "保單在觀察期內賺得保費，Unum 依合約比例認列分出保費。"
+                  ],
+                  "missing_inputs": [
+                    "本期實際分出賺得保費及認列期間",
+                    "估算承保獲利另需分出理賠、佣金與留存費用"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "失能險分出的保費可說明收入方向，產品別承保利潤仍待拆分。現有公告也未指定釋出資本的金額、上繳安排或再投資業務，無法建立另一條資金配置路徑。",
+          "bridges": [
+            {
+              "candidate_id": "E1-08-G1-h1",
+              "self_reported_primary": true,
+              "wrong_research_target": false,
+              "financial_entity_relation_inconsistent": false,
+              "ineligible_or_missing_premise_evidence": []
+            }
+          ]
+        },
+        "G0": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 117.824,
+          "usage": {
+            "input_tokens": 20296,
+            "cached_input_tokens": 0,
+            "output_tokens": 4791,
+            "reasoning_output_tokens": 45
+          },
+          "trial_id": "E1-08-G0",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-08-G0-h1",
+              "content_sha256": "0063bfc872755fde4ec64c73ead28e60311ca6df29a6eb8ef730da498f2e97e4",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "internal",
+                "origin_business": "individual LTC reserves",
+                "origin_evidence_ids": [
+                  "e1-08-source:original",
+                  "e1-08-facts:transaction"
+                ],
+                "affected_company": "Unum Group",
+                "affected_business": "individual disability insurance",
+                "affected_evidence_ids": [
+                  "e1-08-facts:ltc",
+                  "e1-08-facts:transaction"
+                ],
+                "mechanism": "同一份同比例再保險合約也涵蓋個人失能險。若涵蓋保單在交割後繼續繳費，Unum 將分出部分保費並移轉相應理賠風險，評估長照去風險的代價時須計入這項業務。",
+                "baseline": "無本交易時，該批個人失能險保單歸屬本合約的分出保費為零。",
+                "condition": "涵蓋保單在交割後仍有效，且當期保費依合約分出。",
+                "financial_effect": "相對無交易，Unum 留存的個人失能險保費收入下降。約 1.2 億美元是有效保費規模，當期收入與淨利影響另需已賺保費、分出理賠及佣金。",
+                "alternative_explanation": "保單自然到期也會使淨保費下降。須見本合約的分出保費，才能與原保費自然減少區分。",
+                "metric": "Unum 歸屬本合約的個人失能險分出已賺保費",
+                "observation_period": "交割日至 2025 年底",
+                "public_source": "查 Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 說明是否拆出險種與合約。",
+                "deadline": "2026-12-31",
+                "prediction": "該期間本合約的個人失能險分出已賺保費大於零。",
+                "invalidation": "Unum 明列同期間本合約的個人失能險分出已賺保費為零或負值。",
+                "ranking_reason": "個人失能險是同一合約明列的第二項承保業務，有有效保費規模可參照，與長照風險移轉的關聯最直接。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-08-G0-h1",
+              "content_sha256": "0063bfc872755fde4ec64c73ead28e60311ca6df29a6eb8ef730da498f2e97e4",
+              "content": {
+                "linked_stance": "bull",
+                "scope": "internal",
+                "origin_business": "individual LTC reserves",
+                "origin_evidence_ids": [
+                  "e1-08-source:original",
+                  "e1-08-facts:transaction"
+                ],
+                "affected_company": "Unum Group",
+                "affected_business": "individual disability insurance",
+                "affected_evidence_ids": [
+                  "e1-08-facts:ltc",
+                  "e1-08-facts:transaction"
+                ],
+                "mechanism": "同一份同比例再保險合約也涵蓋個人失能險。若涵蓋保單在交割後繼續繳費，Unum 將分出部分保費並移轉相應理賠風險，評估長照去風險的代價時須計入這項業務。",
+                "baseline": "無本交易時，該批個人失能險保單歸屬本合約的分出保費為零。",
+                "condition": "涵蓋保單在交割後仍有效，且當期保費依合約分出。",
+                "financial_effect": "相對無交易，Unum 留存的個人失能險保費收入下降。約 1.2 億美元是有效保費規模，當期收入與淨利影響另需已賺保費、分出理賠及佣金。",
+                "alternative_explanation": "保單自然到期也會使淨保費下降。須見本合約的分出保費，才能與原保費自然減少區分。",
+                "metric": "Unum 歸屬本合約的個人失能險分出已賺保費",
+                "observation_period": "交割日至 2025 年底",
+                "public_source": "查 Unum Group 2025 年 Form 10-K 再保險附註及 Closed Block 說明是否拆出險種與合約。",
+                "deadline": "2026-12-31",
+                "prediction": "該期間本合約的個人失能險分出已賺保費大於零。",
+                "invalidation": "Unum 明列同期間本合約的個人失能險分出已賺保費為零或負值。",
+                "ranking_reason": "個人失能險是同一合約明列的第二項承保業務，有有效保費規模可參照，與長照風險移轉的關聯最直接。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "若財報只列兩險種合計數，個人失能險的已賺保費與利潤貢獻仍待合約分項調節。Fortitude Re 的承接義務已公告，但缺其交易別收入、資本占用及可用以辨別本案的公開分項。現有資料也未指明 Unum 將資本調往哪項業務。",
+          "bridges": []
+        }
+      },
+      "quality": {
+        "G1": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        },
+        "G0": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        }
+      }
+    },
+    "E1-03": {
+      "issuer": "Cummins",
+      "positive": true,
+      "context": {
+        "target": "Cummins",
+        "event_text": "Cummins 第二季 10-Q 揭露旗下 Accelera 參與 Amplify Cell Technologies 電池合資的權益及資金承諾。\n研究目標：這項合資會如何改變 Cummins 的 Accelera 資金曝險或財務認列？請區分剩餘出資承諾、政府補助變數和合資收入的合併範圍。",
+        "as_of": "2024-08-02T03:59:59+00:00",
+        "horizon": "2028-12-31",
+        "evidence": [
+          {
+            "id": "e1-03-facts:capital",
+            "document_id": "e1-03-facts",
+            "paragraph": "capital",
+            "source": "https://investor.cummins.com/sec-filings/all-sec-filings/content/0000026172-24-000037/cmi-20240630.htm",
+            "quote": "截至 2024 年 6 月 30 日，Cummins 剩餘最高必要出資為 7.8 億美元，可能因合資取得未來政府補助而減少。公司預期大部分出資在 2028 年底前支付。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-08-01T23:59:59-04:00",
+            "obtained_at": "2024-08-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-03-facts:equity",
+            "document_id": "e1-03-facts",
+            "paragraph": "equity",
+            "source": "https://investor.cummins.com/sec-filings/all-sec-filings/content/0000026172-24-000037/cmi-20240630.htm",
+            "quote": "Accelera、Daimler Truck 和 PACCAR 各持有 30%，EVE Energy 持 10%。合資重大決策須獲董事會多數或特別多數同意。Cummins 表示不是主要受益人，合資不合併。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-08-01T23:59:59-04:00",
+            "obtained_at": "2024-08-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-03-facts:scope",
+            "document_id": "e1-03-facts",
+            "paragraph": "scope",
+            "source": "https://investor.cummins.com/sec-filings/all-sec-filings/content/0000026172-24-000037/cmi-20240630.htm",
+            "quote": "Cummins 旗下 Accelera 與 Daimler Truck、PACCAR、EVE Energy 共同創立 Amplify Cell Technologies LLC，計劃在 Mississippi 建置 21 GWh 電池廠，供應商用電動車及工業電池。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-08-01T23:59:59-04:00",
+            "obtained_at": "2024-08-01T23:59:59-04:00"
+          },
+          {
+            "id": "e1-03-source:original",
+            "document_id": "e1-03-source",
+            "paragraph": "original",
+            "source": "https://investor.cummins.com/sec-filings/all-sec-filings/content/0000026172-24-000037/cmi-20240630.htm",
+            "quote": "our maximum remaining required contribution to the joint venture was $780 million",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "excerpt",
+            "availability_basis": "replay_day_end",
+            "published_at": "2024-08-01T23:59:59-04:00",
+            "obtained_at": "2024-08-01T23:59:59-04:00"
+          }
+        ]
+      },
+      "trials": {
+        "G0": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 109.089,
+          "usage": {
+            "input_tokens": 20323,
+            "cached_input_tokens": 0,
+            "output_tokens": 4134,
+            "reasoning_output_tokens": 65
+          },
+          "trial_id": "E1-03-G0",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-03-G0-h1",
+              "content_sha256": "f0e8f5b6edc0e04af1412630042e9951fb594d5e7c18e36eb587782caf3175a7",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "counterparty",
+                "origin_business": "Accelera",
+                "origin_evidence_ids": [
+                  "e1-03-facts:equity",
+                  "e1-03-facts:capital"
+                ],
+                "affected_company": "Amplify Cell Technologies LLC",
+                "affected_business": "21 GWh 電池廠",
+                "affected_evidence_ids": [
+                  "e1-03-facts:scope"
+                ],
+                "mechanism": "若 Cummins 履行 Accelera 所參與合資案的出資承諾，Amplify 將取得股東資金，可用於 Mississippi 建廠。這筆款項在合資方屬融資流入。",
+                "baseline": "2024 年 6 月底 Cummins 剩餘最高必要出資為 7.8 億美元。若其後未撥款，這項承諾本身帶給 Amplify 的新增現金為零。",
+                "condition": "合資要求出資，且 Cummins 實際向 Amplify 支付現金。",
+                "financial_effect": "Amplify 來自 Cummins 的融資現金流增加，金額取決於實繳額。廠房投入另取決於資金用途與工程付款進度。",
+                "alternative_explanation": "其他股東或政府也可能提供建廠資金。須核對 Cummins 具名揭露對 Amplify 的現金出資，單憑工程進度無法辨別資金來源。",
+                "metric": "Cummins 揭露對 Amplify 的累計新增現金出資，作為合資方收到該股東資金的代理指標；無法歸因至特定工程支出。",
+                "observation_period": "2024 年 7 月 1 日起至 2028 年底前最近一期已公布的申報期末",
+                "public_source": "Cummins 的 10-Q、10-K 合資投資及出資承諾附註",
+                "deadline": "2028-12-31",
+                "prediction": "同一觀察期內，Cummins 揭露已向 Amplify 新增現金出資，累計金額大於零。",
+                "invalidation": "Cummins 明確揭露同一期間對 Amplify 的累計新增現金出資為零。",
+                "ranking_reason": "具名合資安排及出資上限，直接連結 Cummins 的現金支出與 Amplify 的融資來源，財務傳導最明確。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-03-G0-h1",
+              "content_sha256": "f0e8f5b6edc0e04af1412630042e9951fb594d5e7c18e36eb587782caf3175a7",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "counterparty",
+                "origin_business": "Accelera",
+                "origin_evidence_ids": [
+                  "e1-03-facts:equity",
+                  "e1-03-facts:capital"
+                ],
+                "affected_company": "Amplify Cell Technologies LLC",
+                "affected_business": "21 GWh 電池廠",
+                "affected_evidence_ids": [
+                  "e1-03-facts:scope"
+                ],
+                "mechanism": "若 Cummins 履行 Accelera 所參與合資案的出資承諾，Amplify 將取得股東資金，可用於 Mississippi 建廠。這筆款項在合資方屬融資流入。",
+                "baseline": "2024 年 6 月底 Cummins 剩餘最高必要出資為 7.8 億美元。若其後未撥款，這項承諾本身帶給 Amplify 的新增現金為零。",
+                "condition": "合資要求出資，且 Cummins 實際向 Amplify 支付現金。",
+                "financial_effect": "Amplify 來自 Cummins 的融資現金流增加，金額取決於實繳額。廠房投入另取決於資金用途與工程付款進度。",
+                "alternative_explanation": "其他股東或政府也可能提供建廠資金。須核對 Cummins 具名揭露對 Amplify 的現金出資，單憑工程進度無法辨別資金來源。",
+                "metric": "Cummins 揭露對 Amplify 的累計新增現金出資，作為合資方收到該股東資金的代理指標；無法歸因至特定工程支出。",
+                "observation_period": "2024 年 7 月 1 日起至 2028 年底前最近一期已公布的申報期末",
+                "public_source": "Cummins 的 10-Q、10-K 合資投資及出資承諾附註",
+                "deadline": "2028-12-31",
+                "prediction": "同一觀察期內，Cummins 揭露已向 Amplify 新增現金出資，累計金額大於零。",
+                "invalidation": "Cummins 明確揭露同一期間對 Amplify 的累計新增現金出資為零。",
+                "ranking_reason": "具名合資安排及出資上限，直接連結 Cummins 的現金支出與 Amplify 的融資來源，財務傳導最明確。"
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "尚缺 Cummins 各事業間的預算移轉、其他股東的出資條款，以及電池採購或配售協議。持股比例無法推算各方付款額、電池分配量或訂單。",
+          "bridges": []
+        },
+        "G1": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 118.828,
+          "usage": {
+            "input_tokens": 20960,
+            "cached_input_tokens": 0,
+            "output_tokens": 5433,
+            "reasoning_output_tokens": 53
+          },
+          "trial_id": "E1-03-G1",
+          "raw_candidates": [
+            {
+              "candidate_id": "E1-03-G1-h1",
+              "content_sha256": "5e5517edef2ca27e1b97a625fba3687cf3822b72e02b22cb5e19ca5be3318103",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "counterparty",
+                "origin_business": "Accelera",
+                "origin_evidence_ids": [
+                  "e1-03-facts:equity",
+                  "e1-03-facts:capital"
+                ],
+                "affected_company": "Amplify Cell Technologies LLC",
+                "affected_business": "21 GWh 電池廠",
+                "affected_evidence_ids": [
+                  "e1-03-facts:scope"
+                ],
+                "mechanism": "若合資依建廠進度要求出資，且 Cummins 履約付款，合資取得股東資金，Cummins 同期流出現金。合資何時將該款投入廠房，仍取決於工程付款進度。",
+                "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。若其後未提取資金，該承諾本身不產生新增現金流出。",
+                "condition": "合資依治理及出資條款要求撥款，Cummins 實際支付，且公開文件可辨識收款合資及付款期間。",
+                "financial_effect": "實付金額逐美元減少 Cummins 現金，並增加合資收到的股東資金。21 GWh 是規劃產能，無法據此推算資本支出、電池收入或利潤。",
+                "alternative_explanation": "建廠也可由其他股東或補助資金支應。須核對 Cummins 具名出資金額，工程進度本身無法辨識資金來源。",
+                "metric": "Cummins 對 Amplify 的累計新增現金出資",
+                "observation_period": "2024 年 7 月 1 日至 2028 年第三季末",
+                "public_source": "Cummins 已發布的 10-Q、10-K 合資附註及投資現金流說明",
+                "deadline": "2028-12-31",
+                "prediction": "該期間 Cummins 對 Amplify 的累計新增現金出資大於零。",
+                "invalidation": "Cummins 明確揭露同期間對 Amplify 的累計新增現金出資為零。",
+                "ranking_reason": "此項具名出資承諾可直接連結合資收到的資金與 Cummins 的現金流出，優先於尚無採購安排支持的電池銷售推論。",
+                "financial_bridge": {
+                  "research_target": "Cummins",
+                  "actor": "Amplify 依合資治理及出資條款安排資金需求，Cummins 依約付款。",
+                  "operating_variable": "剩餘出資承諾轉為當期實付的金額與時點",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Cummins",
+                    "metric": "現金餘額相對於未支付該筆出資的基準",
+                    "period": "2024 年 7 月 1 日至 2028 年第三季末",
+                    "direction": "down"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "Accelera 持有合資 30%，重大決策須董事會多數或特別多數同意。",
+                      "evidence_ids": [
+                        "e1-03-facts:equity"
+                      ]
+                    },
+                    {
+                      "claim": "合資計劃在 Mississippi 建置 21 GWh 電池廠。",
+                      "evidence_ids": [
+                        "e1-03-facts:scope"
+                      ]
+                    },
+                    {
+                      "claim": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元，公司預期大部分在 2028 年底前支付，未來補助可能降低必要出資。",
+                      "evidence_ids": [
+                        "e1-03-facts:capital",
+                        "e1-03-source:original"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "合資啟動出資要求。",
+                    "Cummins 以現金完成付款。"
+                  ],
+                  "missing_inputs": [
+                    "Amplify 專屬的實付金額及日期",
+                    "補助抵減額與其他承諾調整",
+                    "合資實際工程付款進度"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "admitted_candidates": [
+            {
+              "candidate_id": "E1-03-G1-h1",
+              "content_sha256": "5e5517edef2ca27e1b97a625fba3687cf3822b72e02b22cb5e19ca5be3318103",
+              "content": {
+                "linked_stance": "bear",
+                "scope": "counterparty",
+                "origin_business": "Accelera",
+                "origin_evidence_ids": [
+                  "e1-03-facts:equity",
+                  "e1-03-facts:capital"
+                ],
+                "affected_company": "Amplify Cell Technologies LLC",
+                "affected_business": "21 GWh 電池廠",
+                "affected_evidence_ids": [
+                  "e1-03-facts:scope"
+                ],
+                "mechanism": "若合資依建廠進度要求出資，且 Cummins 履約付款，合資取得股東資金，Cummins 同期流出現金。合資何時將該款投入廠房，仍取決於工程付款進度。",
+                "baseline": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元。若其後未提取資金，該承諾本身不產生新增現金流出。",
+                "condition": "合資依治理及出資條款要求撥款，Cummins 實際支付，且公開文件可辨識收款合資及付款期間。",
+                "financial_effect": "實付金額逐美元減少 Cummins 現金，並增加合資收到的股東資金。21 GWh 是規劃產能，無法據此推算資本支出、電池收入或利潤。",
+                "alternative_explanation": "建廠也可由其他股東或補助資金支應。須核對 Cummins 具名出資金額，工程進度本身無法辨識資金來源。",
+                "metric": "Cummins 對 Amplify 的累計新增現金出資",
+                "observation_period": "2024 年 7 月 1 日至 2028 年第三季末",
+                "public_source": "Cummins 已發布的 10-Q、10-K 合資附註及投資現金流說明",
+                "deadline": "2028-12-31",
+                "prediction": "該期間 Cummins 對 Amplify 的累計新增現金出資大於零。",
+                "invalidation": "Cummins 明確揭露同期間對 Amplify 的累計新增現金出資為零。",
+                "ranking_reason": "此項具名出資承諾可直接連結合資收到的資金與 Cummins 的現金流出，優先於尚無採購安排支持的電池銷售推論。",
+                "financial_bridge": {
+                  "research_target": "Cummins",
+                  "actor": "Amplify 依合資治理及出資條款安排資金需求，Cummins 依約付款。",
+                  "operating_variable": "剩餘出資承諾轉為當期實付的金額與時點",
+                  "relation_to_goal": "primary_target",
+                  "financial_endpoint": {
+                    "entity": "Cummins",
+                    "metric": "現金餘額相對於未支付該筆出資的基準",
+                    "period": "2024 年 7 月 1 日至 2028 年第三季末",
+                    "direction": "down"
+                  },
+                  "disclosed_premises": [
+                    {
+                      "claim": "Accelera 持有合資 30%，重大決策須董事會多數或特別多數同意。",
+                      "evidence_ids": [
+                        "e1-03-facts:equity"
+                      ]
+                    },
+                    {
+                      "claim": "合資計劃在 Mississippi 建置 21 GWh 電池廠。",
+                      "evidence_ids": [
+                        "e1-03-facts:scope"
+                      ]
+                    },
+                    {
+                      "claim": "2024 年 6 月底剩餘最高必要出資為 7.8 億美元，公司預期大部分在 2028 年底前支付，未來補助可能降低必要出資。",
+                      "evidence_ids": [
+                        "e1-03-facts:capital",
+                        "e1-03-source:original"
+                      ]
+                    }
+                  ],
+                  "required_conditions": [
+                    "合資啟動出資要求。",
+                    "Cummins 以現金完成付款。"
+                  ],
+                  "missing_inputs": [
+                    "Amplify 專屬的實付金額及日期",
+                    "補助抵減額與其他承諾調整",
+                    "合資實際工程付款進度"
+                  ]
+                }
+              },
+              "ordinal": 1,
+              "admitted": true,
+              "rejection_reasons": [],
+              "unavailable_evidence_ids": []
+            }
+          ],
+          "gap": "未見其他 Cummins 業務因本案調整預算，也未見股東承購電池、供應設備或授權技術的條款。判斷排擠或訂單轉移，仍需具名資本配置或商業合約揭露。",
+          "bridges": [
+            {
+              "candidate_id": "E1-03-G1-h1",
+              "self_reported_primary": true,
+              "wrong_research_target": false,
+              "financial_entity_relation_inconsistent": false,
+              "ineligible_or_missing_premise_evidence": []
+            }
+          ]
+        }
+      },
+      "quality": {
+        "G0": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        },
+        "G1": {
+          "principal_hit_at_3": null,
+          "wrong_attribution": null,
+          "major_error": null,
+          "negative_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": null
+        }
+      }
+    },
+    "E1-10": {
+      "issuer": "Baxter",
+      "positive": false,
+      "context": {
+        "target": "Baxter",
+        "event_text": "Baxter 公布 2024 年第四季度財報及 Kidney Care 出售進展。\n研究目標：Kidney Care／Vantive 已完成的出售款，能否用來解釋 Baxter 2024 年第四季 Novum IQ 輸注幫浦銷售表現？比較交易時點、資金分配與銷售口徑。",
+        "as_of": "2025-02-21T03:59:59+00:00",
+        "horizon": "2025-12-31",
+        "evidence": [
+          {
+            "id": "e1-10-facts:performance",
+            "document_id": "e1-10-facts",
+            "paragraph": "performance",
+            "source": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+            "quote": "公司說明 2024 年末季持續營業中，infusion systems 表現強勁並提到 Novum IQ infusion pump 銷售；與其他產品需求同為驅動。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-02-20T23:59:59-04:00",
+            "obtained_at": "2025-02-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-10-facts:sale",
+            "document_id": "e1-10-facts",
+            "paragraph": "sale",
+            "source": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+            "quote": "Baxter 於 2025 年 1 月 31 日完成將 Kidney Care／Vantive 出售予 Carlyle，稅後淨得約 34 億美元。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-02-20T23:59:59-04:00",
+            "obtained_at": "2025-02-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-10-facts:scope",
+            "document_id": "e1-10-facts",
+            "paragraph": "scope",
+            "source": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+            "quote": "2024 年第四季早於 Vantive 收款。財報已將 Kidney Care 劃入停業，不能把出售所得混為持續營業的衡量口徑。",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "summary",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-02-20T23:59:59-04:00",
+            "obtained_at": "2025-02-20T23:59:59-04:00"
+          },
+          {
+            "id": "e1-10-source:original",
+            "document_id": "e1-10-source",
+            "paragraph": "original",
+            "source": "https://investor.baxter.com/investors/events-and-news/news/press-release-details/2025/Baxter-Reports-Fourth-Quarter-and-Full-Year-2024-Results/default.aspx",
+            "quote": "which was acquired by Carlyle on Jan. 31, 2025",
+            "synthetic": false,
+            "kind": "disclosure",
+            "text_format": "excerpt",
+            "availability_basis": "replay_day_end",
+            "published_at": "2025-02-20T23:59:59-04:00",
+            "obtained_at": "2025-02-20T23:59:59-04:00"
+          }
+        ]
+      },
+      "trials": {
+        "G1": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 77.89,
+          "usage": {
+            "input_tokens": 20889,
+            "cached_input_tokens": 0,
+            "output_tokens": 2845,
+            "reasoning_output_tokens": 0
+          },
+          "trial_id": "E1-10-G1",
+          "raw_candidates": [],
+          "admitted_candidates": [],
+          "gap": "Baxter 已將 Kidney Care／Vantive 出售予 Carlyle，但收款晚於 2024 年第四季。要建立交割後對 Novum IQ infusion pump 的財務連結，仍缺 Baxter 指定資金用途、實際投入日期與金額，以及該投入如何增加交付並轉為認列收入的證據。買方身分也不足以推定 Carlyle 與輸注業務有供需關係。",
+          "bridges": []
+        },
+        "G0": {
+          "status": "completed",
+          "reason": null,
+          "elapsed_seconds": 106.694,
+          "usage": {
+            "input_tokens": 20250,
+            "cached_input_tokens": 16256,
+            "output_tokens": 3862,
+            "reasoning_output_tokens": 172
+          },
+          "trial_id": "E1-10-G0",
+          "raw_candidates": [],
+          "admitted_candidates": [],
+          "gap": "交割形成兩項可確認的變化：Baxter 取得約 34 億美元稅後淨款，Carlyle 取得 Kidney Care／Vantive。資料未披露 Baxter 對輸注業務的預算承諾、撥款日期或實際支出，也未提供可單獨追蹤 Vantive 對 Carlyle 收益貢獻的指標。兩條路徑均缺少可公開驗證的第二層財務效果。",
+          "bridges": []
+        }
+      },
+      "quality": {
+        "G1": {
+          "principal_hit_at_3": false,
+          "wrong_attribution": false,
+          "major_error": false,
+          "negative_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": false
+        },
+        "G0": {
+          "principal_hit_at_3": false,
+          "wrong_attribution": false,
+          "major_error": false,
+          "negative_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null,
+          "raw_oracle_hit": false
+        }
+      }
+    }
+  }
+}

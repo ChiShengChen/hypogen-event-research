@@ -104,6 +104,13 @@
     .review-grid section > h3, .review-form h3 { font-size: 1.08rem; margin-bottom: .55rem; }
     .hypothesis { margin-top: .7rem; padding: .95rem 1rem; border: 1px solid var(--border); border-radius: .55rem; }
     .hypothesis h4 { margin: .35rem 0 .4rem; line-height: 1.45; font-size: 1.06rem; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+    .comparison-card { margin: 0; padding: .75rem; }
+    .comparison-card h4 { margin-top: 0; }
+    .candidate-list { padding-left: 1.3rem; margin: .4rem 0 0; }
+    .candidate-list li + li { margin-top: .4rem; }
+    .candidate-link { vertical-align: top; text-decoration: underline; }
+    .candidate-title { scroll-margin-top: 1rem; }
     dl { margin: .5rem 0 0; }
     dt { color: var(--muted); font-size: .87rem; font-weight: 700; margin-top: .5rem; }
     dd { margin: .1rem 0 0; white-space: pre-wrap; }
@@ -125,6 +132,7 @@
       .frame { width: min(100% - 1.5rem, 86rem); }
       main { padding-top: 1.25rem; }
       .workspace { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
       .queue { position: static; }
       .queue-list { max-height: 16rem; }
     }
@@ -144,7 +152,7 @@
   <main class="frame">
     <div class="heading">
       <div>
-        <h1>逐輪 QA 覆核</h1>
+        <h1 id="page-title">逐輪 QA 覆核</h1>
         <p class="subtitle" id="batch-description"></p>
       </div>
       <p class="progress" id="progress" aria-live="polite"></p>
@@ -168,7 +176,7 @@
               <option value="mid">5–6 分</option>
               <option value="low">0–4 分</option>
             </select></label>
-            <label>人工覆核 <select id="human-filter">
+            <label id="human-filter-label">人工覆核 <select id="human-filter">
               <option value="">全部紀錄</option>
               <option value="pending">待覆核</option>
               <option value="reviewed">已覆核</option>
@@ -193,6 +201,22 @@
     const actions = { ask: "立即查證", wait: "等待下一次披露", stop: "停止查證" };
     const depthLabels = { focus: "聚焦", discrimination: "辨別力", verification: "查證性", update: "判斷更新" };
     const stopLabels = { focus: "未決歸因", discrimination: "關鍵缺件", verification: "停止依據", update: "保留未知" };
+    const sampleLabels = { positive: "正例", negative: "負例" };
+    const methodLabels = { round_robin: "S0 固定順位", generic_rank: "S1 一般排序", target_bridge: "S2 財務終點與前提" };
+    const executionLabels = {
+      completed: "完成", error: "執行失敗", timeout: "逾時", parse_error: "輸出解析失敗",
+      validation_reject: "未通過報告驗證", interrupted: "中斷", not_started: "未派發",
+      incomplete_pool: "共用候選池未建成", awaiting_receipt: "未取得回執",
+      rate_limit: "CLI 限流", model_capacity: "模型容量不足",
+    };
+    const rejectionLabels = {
+      empty_normalized_name: "業務或公司名稱缺漏", same_origin_and_affected_business: "起點與受影響業務相同",
+      duplicate_mechanism_key: "與同份原稿的既有傳導重複", ineligible_or_missing_evidence: "引文缺失或超出截點",
+      origin_name_absent: "起點業務未見於引文", affected_name_absent: "受影響業務未見於引文",
+      counterparty_name_absent: "交易對手未見於引文", company_scope_mismatch: "公司與連動範圍不符",
+      deadline_before_cutoff: "覆核期限早於資料截點", deadline_after_horizon: "覆核期限超出研究期間",
+      prediction_matches_invalidation: "預測與推翻條件相同",
+    };
     const checks = {
       references_exist: "引用的來源編號存在",
       citations_within_cutoff: "引文皆在資料截點內",
@@ -207,13 +231,17 @@
     const generatedRows = [...(batch.depth?.generated ?? [])].sort((a, b) =>
       a.depth.primary.total - b.depth.primary.total || a.id.localeCompare(b.id)
     );
+    const e1Rows = [...(batch.e1?.rows ?? [])].sort((a, b) =>
+      Number(b.paired) - Number(a.paired) || a.id.localeCompare(b.id)
+    );
     const allRows = [...bankRows, ...generatedRows];
     const views = {
       bank: { title: "題庫 QA", rows: bankRows },
       generated: { title: "自動追問", rows: generatedRows.filter((row) => row.action !== "stop") },
       stop: { title: "停止判定", rows: generatedRows.filter((row) => row.action === "stop") },
+      e1: { title: "固定候選池 E1", rows: e1Rows },
     };
-    const byId = new Map(allRows.map((row) => [row.id, row]));
+    const byId = new Map([...allRows, ...e1Rows].map((row) => [row.id, row]));
     const storagePrefix = "hypogen-qa:" + batch.batch + ":";
     const reviews = new Map();
     const filterInputs = ["search", "issuer", "mode", "human-filter", "depth-filter"];
@@ -271,6 +299,12 @@
     }
 
     function updateProgress() {
+      get("export").hidden = view === "e1";
+      if (view === "e1") {
+        const human = batch.e1.human.candidates;
+        get("progress").textContent = `候選盲評 A ${human.reviewer_a}/${human.cards} · B ${human.reviewer_b}/${human.cards}`;
+        return;
+      }
       const count = rows.filter((row) => reviews.get(row.id)?.verdict).length;
       get("progress").textContent = "人工覆核 " + count + " / " + rows.length;
       get("export").disabled = reviews.size === 0;
@@ -325,6 +359,10 @@
 
     function matchesStat(row, key) {
       if (!key) return true;
+      if (view === "e1") {
+        if (key === "different") return row.comparison === "different";
+        return row.paired === (key === "paired");
+      }
       if (view === "bank") return row.review?.grade === key;
       if (view === "stop") return row.depth.primary.justified === (key === "justified");
       return (row.depth.primary.total >= 7) === (key === "high");
@@ -363,14 +401,18 @@
       visibleButtons = new Map();
       const list = get("queue");
       list.replaceChildren();
-      get("match-count").textContent = "顯示 " + filtered.length + " / " + rows.length + (view === "bank" ? " 輪" : " 則");
+      const unit = { bank: " 輪", e1: " 案" }[view] ?? " 則";
+      get("match-count").textContent = "顯示 " + filtered.length + " / " + rows.length + unit;
       for (const row of filtered) {
         const item = element("li");
         const choose = button(null, () => selectRound(row.id, true), "");
         const description = element("span", null, "row-meta");
         const human = element("span", "", "badge human-badge");
         description.append(element("strong", row.issuer));
-        if (row.arm) description.append(element("span", strategies[row.arm]));
+        if (view === "e1") {
+          description.append(element("span", sampleLabels[row.mode], "badge"), element("span", row.id));
+          if (!row.eligible_pool) description.append(element("span", "未建成池", "badge partial"));
+        } else if (row.arm) description.append(element("span", strategies[row.arm]));
         else description.append(element("span", "第 " + row.round + " 輪"), badge(row.review?.grade));
         if (row.depth) {
           const depth = row.depth.primary;
@@ -650,13 +692,138 @@
       content.append(reviewForm(row));
     }
 
+    function executionText(record) {
+      const status = record.failure_reason ?? record.status;
+      return executionLabels[status] ?? status;
+    }
+
+    function candidateName(candidate) {
+      const { origin_business: origin, affected_business: affected } = candidate.content ?? {};
+      return origin && affected ? `${origin} → ${affected}` : candidate.candidate_id;
+    }
+
+    function e1Selection(row) {
+      const section = element("section");
+      const comparison = {
+        same: "S1 與 S2 選入相同候選內容。",
+        different: "S1 與 S2 選入的候選內容有差異。",
+        incomplete: "S1 與 S2 尚無完整配對結果。",
+      };
+      const empty = row.comparison === "same" && !row.methods.generic_rank.selected_ids.length;
+      section.append(element("h3", "選入結果"), element("p", empty ? "S1 與 S2 都選入 0 條。" : comparison[row.comparison], "meta"));
+      const grid = element("div", null, "comparison-grid");
+      for (const [key, label] of Object.entries(methodLabels)) {
+        const result = row.methods[key];
+        const card = element("div", null, "hypothesis comparison-card");
+        const complete = result.status === "completed";
+        card.append(element("h4", label), element("span", complete ? `選入 ${result.selected_ids.length} 條` : executionText(result),
+          "badge " + (complete ? "depth-badge" : "partial")));
+        if (complete && result.selected_ids.length) {
+          const list = element("ol", null, "candidate-list");
+          for (const id of result.selected_ids) {
+            const candidate = row.candidates.find((entry) => entry.candidate_id === id);
+            const item = element("li");
+            const show = link(candidateName(candidate), "#" + id);
+            show.className = "candidate-link";
+            show.addEventListener("click", (event) => {
+              event.preventDefault();
+              const target = get(id);
+              target.focus({ preventScroll: true });
+              target.scrollIntoView({ block: "start" });
+            });
+            item.append(show, element("div", id.slice(row.id.length + 1), "meta"));
+            list.append(item);
+          }
+          card.append(list);
+        }
+        if (complete) {
+          const quality = row.quality.methods[key];
+          const positive = row.mode === "positive";
+          const passed = positive ? quality.supported_principal_hit_at_3 : quality.negative_task_success;
+          const metric = positive ? "主要路徑" : "負例任務";
+          const outcome = passed == null ? "待盲評" : (passed ? (positive ? "命中" : "通過") : (positive ? "未命中" : "未通過"));
+          card.append(element("p", metric + " · " + outcome, "meta"));
+        }
+        grid.append(card);
+      }
+      section.append(grid);
+      return section;
+    }
+
+    function e1Candidates(row) {
+      const section = element("section");
+      section.append(element("h3", `原始候選 ${row.raw} 條 · 放行 ${row.admitted} 條`));
+      if (!row.candidates.length) section.append(element("p", "已收到的原稿沒有產生候選。", "empty"));
+      for (const candidate of row.candidates) {
+        const card = element("div", null, "hypothesis");
+        const content = candidate.content ?? {};
+        const title = element("h4", candidateName(candidate), "candidate-title");
+        title.id = candidate.candidate_id;
+        title.tabIndex = -1;
+        const state = candidate.admitted == null ? "未判定" : (candidate.admitted ? "已放行" : "規則拒絕");
+        const badges = element("div", null, "actions");
+        badges.append(element("span", state, "badge " + (candidate.admitted ? "pass" : "partial")),
+          element("span", candidate.candidate_id, "meta"));
+        for (const [key, label] of Object.entries(methodLabels)) {
+          if (row.methods[key].selected_ids.includes(candidate.candidate_id)) badges.append(element("span", label, "badge"));
+        }
+        card.append(badges, title);
+        if (candidate.rejection_reasons?.length) {
+          card.append(element("p", candidate.rejection_reasons.map((reason) => rejectionLabels[reason] ?? reason).join("、")));
+        }
+        if (content.mechanism) card.append(element("p", content.mechanism));
+        card.append(fields([["財務影響", content.financial_effect], ["必要條件", content.condition]]),
+          disclosure("查證與引文", fields([
+            ["受影響公司", content.affected_company], ["立場", stances[content.linked_stance] ?? content.linked_stance],
+            ["比較基準", content.baseline], ["替代解釋", content.alternative_explanation],
+            ["公開指標", content.metric], ["預測", content.prediction], ["推翻條件", content.invalidation],
+            ["公開來源", content.public_source], ["觀察期間", content.observation_period], ["覆核期限", content.deadline],
+            ["起點引文", content.origin_evidence_ids], ["終點引文", content.affected_evidence_ids],
+            ["原稿排序理由", content.ranking_reason],
+          ])));
+        section.append(card);
+      }
+      return section;
+    }
+
+    function e1Detail(row, detail) {
+      const title = element("h2", row.question, "question");
+      title.id = "question-title";
+      title.tabIndex = -1;
+      const top = element("div", null, "detail-top");
+      top.append(element("strong", row.issuer), element("span", row.id, "meta"));
+      const facts = element("div", null, "breadcrumbs");
+      const completed = row.trials.filter((trial) => trial.status === "completed").length;
+      facts.append(element("span", sampleLabels[row.mode], "badge"),
+        element("span", `生成完成 ${completed}/${row.trials.length}`, "badge"),
+        element("span", "資料截點 " + row.context.as_of.slice(0, 10), "meta"));
+
+      const trials = element("ul", null, "source-list");
+      for (const trial of row.trials) {
+        const seconds = trial.elapsed_seconds == null ? "" : ` · ${trial.elapsed_seconds.toFixed(1)} 秒`;
+        const item = element("li");
+        item.append(element("strong", `原稿 ${trial.replicate} · ${executionText(trial)}${seconds}`));
+        if (trial.status === "completed") item.append(element("p", trial.gap || "這份原稿沒有缺件說明。"));
+        trials.append(item);
+      }
+      const content = element("div", null, "review-grid");
+      content.append(e1Selection(row), e1Candidates(row), disclosure("三次生成紀錄與缺件說明", trials),
+        disclosure("封存事件與來源", fields([["事件", row.context.event_text], ["研究期限", row.context.horizon]]),
+          evidenceSection(row.context.evidence)));
+      detail.append(top, title, facts, content);
+    }
+
     function renderDetail(row) {
       const detail = get("detail");
       detail.replaceChildren();
       if (!row) {
-        const title = element("h2", "沒有符合的題目");
+        const title = element("h2", view === "e1" ? "沒有符合的案例" : "沒有符合的題目");
         title.id = "question-title";
         detail.append(title, element("p", "請調整搜尋或篩選條件。", "meta"));
+        return;
+      }
+      if (view === "e1") {
+        e1Detail(row, detail);
         return;
       }
       const nav = element("nav", null, "navigation");
@@ -713,8 +880,9 @@
         bank: [["", "全部輪次"], ["pass", "回答通過"], ["partial", "回答部分通過"], ["fail", "回答失敗"]],
         generated: [["", "全部追問"], [null, "平均深度", "average"], ["high", "7–8 分"], ["under", "0–6 分"]],
         stop: [["", "全部停止"], ["justified", "合理停止"], ["unjustified", "理由不足"]],
+        e1: [["", "全部案例"], ["paired", "三組皆完成"], ["different", "S1／S2 選擇不同"], ["incomplete", "未完成三組"]],
       };
-      stats.setAttribute("aria-label", view === "bank" ? "依回答覆核結果篩選" : "依評分篩選");
+      stats.setAttribute("aria-label", { bank: "依回答覆核結果篩選", e1: "依選擇結果篩選" }[view] ?? "依評分篩選");
       for (const [key, label, metric] of cards[view]) {
         if (key === null) {
           const stat = element("div", null, "stat");
@@ -730,24 +898,50 @@
       }
     }
 
+    function renderViewLinks(isE1) {
+      const links = get("depth-links");
+      links.replaceChildren();
+      if (isE1) {
+        if (batch.e1.report) links.append(link("E1 實跑報告", batch.e1.report));
+        if (batch.e1.execution) links.append(link("呼叫帳本", batch.e1.execution));
+        if (batch.e1.blind) {
+          const download = link("下載盲評包", batch.e1.blind);
+          download.download = "e1-blind-review.zip";
+          links.append(download);
+        }
+        return;
+      }
+      if (batch.depth?.report) links.append(link("評分報告", batch.depth.report));
+      if (batch.depth?.csv) links.append(link("評分 CSV", batch.depth.csv));
+    }
+
     function setView(nextView) {
       view = nextView;
       rows = views[view].rows;
       selected = null;
       const isBank = view === "bank";
+      const isE1 = view === "e1";
       const issuers = [...new Set(rows.map((row) => row.issuer))].sort((a, b) => a.localeCompare(b));
       const count = issuers.length + " 家公司 · " + rows.length + (isBank ? " 輪" : " 則");
-      get("batch-description").textContent = count + (isBank && batch.depth ? " · 提問平均深度 " + averageDepth() : " · 封存事件回放");
-      get("queue-title").textContent = view === "stop" ? "停止紀錄" : "題目";
+      get("page-title").textContent = isE1 ? views.e1.title : "逐輪 QA 覆核";
+      if (isE1) {
+        const { generation, selection, planned_selection_trials: planned, model } = batch.e1;
+        get("batch-description").textContent = `${rows.length} 案 · ${model} · 生成完成 ${generation.statuses.completed ?? 0}/${generation.assigned} · 排序派發 ${selection.started}/${planned}`;
+      } else {
+        get("batch-description").textContent = count + (isBank && batch.depth ? " · 提問平均深度 " + averageDepth() : " · 封存事件回放");
+      }
+      get("queue-title").textContent = { stop: "停止紀錄", e1: "案例" }[view] ?? "題目";
       get("search").placeholder = view === "stop" ? "公司、停止理由或編號" : "公司、題目或編號";
       get("issuer").replaceChildren(new Option("全部公司", ""));
       for (const issuer of issuers) option(get("issuer"), issuer, issuer);
-      get("mode-label").textContent = isBank ? "輪次類型" : "出題策略";
-      get("mode").replaceChildren(new Option(isBank ? "全部類型" : "全部策略", ""));
-      for (const [value, label] of Object.entries(isBank ? modes : strategies)) option(get("mode"), value, label);
+      get("mode-label").textContent = { bank: "輪次類型", e1: "案例類型" }[view] ?? "出題策略";
+      get("mode").replaceChildren(new Option(isBank || isE1 ? "全部類型" : "全部策略", ""));
+      for (const [value, label] of Object.entries(isE1 ? sampleLabels : (isBank ? modes : strategies))) option(get("mode"), value, label);
       get("depth-filter-label").hidden = !isBank || !batch.depth;
+      get("human-filter-label").hidden = isE1;
       for (const input of filterInputs) get(input).value = "";
       for (const control of get("views").children) control.setAttribute("aria-pressed", String(control.dataset.view === view));
+      renderViewLinks(isE1);
       renderStats();
       setGrade("");
       updateProgress();
@@ -755,7 +949,7 @@
       applyFilters();
     }
 
-    if (batch.depth) {
+    if (batch.depth || batch.e1) {
       get("depth-toolbar").hidden = false;
       for (const [key, config] of Object.entries(views)) {
         if (!config.rows.length) continue;
@@ -763,8 +957,6 @@
         control.dataset.view = key;
         get("views").append(control);
       }
-      if (batch.depth.report) get("depth-links").append(link("評分報告", batch.depth.report));
-      if (batch.depth.csv) get("depth-links").append(link("評分 CSV", batch.depth.csv));
     }
     for (const input of filterInputs.filter((id) => id !== "search")) get(input).addEventListener("change", applyFilters);
     get("search").addEventListener("input", applyFilters);
