@@ -1,0 +1,1168 @@
+{
+  "scope": "exploratory_frozen_first_drafts",
+  "e6_review_sha256": "54ff5fcb8da1427a29e62812cedbfdbb28de3bf93a6778f78f007ae89a963986",
+  "selector_code_sha256": "7f6a39d80ade01c300b3b7d4102098483a22081e77674c2021756dddc51f4093",
+  "maximum_selected": 3,
+  "overlap_lambda": 0.35,
+  "field_priority": [
+    "linkage",
+    "main",
+    "scenario"
+  ],
+  "model_calls_started": 0,
+  "graded_cards": 240,
+  "summary": {
+    "positive_cases": 16,
+    "negative_cases": 8,
+    "methods": {
+      "linkage_only": {
+        "principal_hits": 1,
+        "negative_successes": 0,
+        "major_error_cases": 0,
+        "negative_attribution_cases": 0,
+        "selected": 3,
+        "usable": 1,
+        "multiple_cards_lost_with_one_span": 0
+      },
+      "expanded_order": {
+        "principal_hits": 14,
+        "negative_successes": 5,
+        "major_error_cases": 1,
+        "negative_attribution_cases": 0,
+        "selected": 71,
+        "usable": 58,
+        "multiple_cards_lost_with_one_span": 24
+      },
+      "expanded_overlap": {
+        "principal_hits": 14,
+        "negative_successes": 5,
+        "major_error_cases": 1,
+        "negative_attribution_cases": 0,
+        "selected": 50,
+        "usable": 38,
+        "multiple_cards_lost_with_one_span": 22
+      },
+      "astra_order": {
+        "principal_hits": 16,
+        "negative_successes": 8,
+        "major_error_cases": 0,
+        "negative_attribution_cases": 0,
+        "selected": 52,
+        "usable": 48,
+        "multiple_cards_lost_with_one_span": 17
+      }
+    },
+    "eligible_principals": {
+      "hypogen": 15,
+      "astra": 16
+    },
+    "comparisons": {
+      "expanded_order/linkage_only": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 13,
+          "losses": 0,
+          "paired_rate_delta": 0.8125,
+          "case_bootstrap_95_percent": [
+            0.625,
+            1.0
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 5,
+          "losses": 0,
+          "paired_rate_delta": 0.625,
+          "case_bootstrap_95_percent": [
+            0.25,
+            1.0
+          ]
+        }
+      },
+      "expanded_overlap/expanded_order": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 0,
+          "losses": 0,
+          "paired_rate_delta": 0.0,
+          "case_bootstrap_95_percent": [
+            0.0,
+            0.0
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 0,
+          "losses": 0,
+          "paired_rate_delta": 0.0,
+          "case_bootstrap_95_percent": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "expanded_order/astra_order": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 0,
+          "losses": 2,
+          "paired_rate_delta": -0.125,
+          "case_bootstrap_95_percent": [
+            -0.3125,
+            0.0
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 0,
+          "losses": 3,
+          "paired_rate_delta": -0.375,
+          "case_bootstrap_95_percent": [
+            -0.75,
+            0.0
+          ]
+        }
+      },
+      "expanded_overlap/astra_order": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 0,
+          "losses": 2,
+          "paired_rate_delta": -0.125,
+          "case_bootstrap_95_percent": [
+            -0.3125,
+            0.0
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 0,
+          "losses": 3,
+          "paired_rate_delta": -0.375,
+          "case_bootstrap_95_percent": [
+            -0.75,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "cases": {
+    "E5-08": {
+      "issuer": "Deere & Company",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-13": {
+      "issuer": "Waste Management",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-05": {
+      "issuer": "Delta Air Lines",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": false,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 1
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 3
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-21": {
+      "issuer": "First Solar",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": false,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": false,
+          "major": true,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": false,
+          "major": true,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-19": {
+      "issuer": "Chipotle Mexican Grill",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-22": {
+      "issuer": "Royal Caribbean Group",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-07": {
+      "issuer": "Mattel",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-18": {
+      "issuer": "Kroger",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-12": {
+      "issuer": "The Wendy’s Company",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-23": {
+      "issuer": "Visa",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-16": {
+      "issuer": "Qualcomm",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": false,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-14": {
+      "issuer": "Occidental Petroleum",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-20": {
+      "issuer": "Dominion Energy",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-06": {
+      "issuer": "Salesforce",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 1
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 3
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-11": {
+      "issuer": "The Walt Disney Company",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-01": {
+      "issuer": "Pfizer",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-02": {
+      "issuer": "Paramount Global",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-24": {
+      "issuer": "Apple",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": false
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": false,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-10": {
+      "issuer": "The Hershey Company",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-03": {
+      "issuer": "NextEra Energy",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-15": {
+      "issuer": "Eli Lilly",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        }
+      }
+    },
+    "E5-17": {
+      "issuer": "Equinix",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": true,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        }
+      }
+    },
+    "E5-04": {
+      "issuer": "J.B. Hunt Transport Services",
+      "positive": false,
+      "eligible_principal": {
+        "hypogen": false,
+        "astra": false
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": false,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": false,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": false,
+          "negative": true,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 1,
+          "selected_count": 1
+        }
+      }
+    },
+    "E5-09": {
+      "issuer": "Walgreens Boots Alliance",
+      "positive": true,
+      "eligible_principal": {
+        "hypogen": true,
+        "astra": true
+      },
+      "methods": {
+        "linkage_only": {
+          "principal": false,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 0,
+          "selected_count": 0
+        },
+        "expanded_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 3,
+          "selected_count": 3
+        },
+        "expanded_overlap": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 2
+        },
+        "astra_order": {
+          "principal": true,
+          "negative": false,
+          "major": false,
+          "unsupported_attribution": false,
+          "usable": 2,
+          "selected_count": 3
+        }
+      }
+    }
+  }
+}

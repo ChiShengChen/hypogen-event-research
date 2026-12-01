@@ -1,4 +1,4 @@
-# 財務傳導假說評測 E0–E6
+# 財務傳導假說評測 E0–E7
 
 E0 從已封存的 [V10 連動評測](../../linkage-depth/README.md) 和 [V11 排序評測](../../linkage-rank/README.md) 重建原始候選、規則保留、發布與既有模型評分。舊先導與保留集在本實驗一律屬開發資料。直接 Astra 的歷史輸出走不同發布規則，其產品驗證欄保留未知。同一份收據在後期回歸重用時，仍可回溯到第一次推論。
 
@@ -41,7 +41,7 @@ E3 的 `CorrectResolution@2` 逐案判定。兩次行動內，每條固定假說
 
 ## 圍棋筆記中的公式與反例
 
-這些公式分別量測傳導圖的結構、假說對證據的反應、個別節點的重要性，以及下一次查證的價值。E1 使用固定順位去重與模型排序，E2b 使用同證據配對。E3 在兩步查證環境測試用 VOC 選行動。E4 已把集合效用、擾動反應、Gram 矩陣和其正規化子矩陣的譜半徑接到候選排序重播。有向圖 $W$ 與節點介入損失仍列在研究設計。
+這些公式分別量測傳導圖的結構、假說對證據的反應、個別節點的重要性，以及下一次查證的價值。E1 使用固定順位去重與模型排序，E2b 使用同證據配對。E3 在兩步查證環境測試用 VOC 選行動。E4 把集合效用、擾動反應、Gram 矩陣和其正規化子矩陣的譜半徑接到候選排序重播。E7 用節點介入損失診斷引文遮蔽對交付集合的影響。有向財務傳導圖 $W$ 仍列在研究設計。
 
 ### 有向傳導圖與節點重要性
 
@@ -255,6 +255,41 @@ python -m benchmarks.hypothesis_improvement_e5_model_review --out "$e5_replay_di
 python -m benchmarks.hypothesis_improvement_e6 --phase model-review --out "$e6_replay_dir" --e5-root "$e5_replay_dir"
 python -m benchmarks.hypothesis_improvement_e6_main --out "$e6_replay_dir/main-hypotheses" --e5-root "$e5_replay_dir" --e6-root "$e6_replay_dir"
 ```
+
+## E7 跨欄候選恢復
+
+沿用 E6 的 24 案與每組同一份首稿，將跨業務、主假說及多立場放進可比較的候選池。每方法至多交付三條，另保留原缺件說明。原稿中的事實主張 ID 解析成當時可見的原文段落，無來源的假設可留作條件，每條候選仍須有至少一個可見引文且引用須可解析。程式先寫入候選選擇，再核對 E6 的 12 筆匿名覆核收據與 240 張卡；新增模型呼叫為零。
+
+固定順位按跨業務、主假說、多立場的順序交付。重疊排序以同一候選池和順序為起點，沿用 E4 的 $1/i$ 起始效用、Jaccard 引文／條件重疊與 $\lambda=0.35$。純 Astra 首稿也用相同引文規則、欄位順序與交付上限。
+
+E7 將節點介入損失用於引用完整性的診斷。$D$ 為可見段落，$V_S(D)$ 為已選集合 $S$ 中仍具備全部聲明引文的候選條數。將段落 $e$ 或文件 $e$ 所屬的引文集合 $D_e$ 遮住後，計算
+
+$$
+\mathrm{Criticality}(e;S)=V_S(D)-V_S(D\setminus D_e).
+$$
+
+程式對每段與每份文件保留損失條數和最壞情況。這個分數量測交付候選對所列引文的共同依賴。候選命中沿用完整證據下的模型裁定。
+
+| 方法 | 正例命中 | 負例成功 | 重大錯誤案 | 選入／可用候選 | 遮一段影響多條的案數 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hypogen 跨業務欄 | 1／16 | 0／8 | 0 | 3／1 | 0 |
+| Hypogen 跨欄固定順位 | 14／16 | 5／8 | 1 | 71／58 | 24 |
+| Hypogen 跨欄重疊排序 | 14／16 | 5／8 | 1 | 50／38 | 22 |
+| 純 Astra 跨欄固定順位 | 16／16 | 8／8 | 0 | 52／48 | 17 |
+
+跨欄組補回 13 案的主要路徑，包括 Disney 的 Hulu 追加款。Hypogen 全候選池在 15 個正例有可用主要路徑。First Solar 的首稿缺少符合評分的主要路徑，Hershey 的主要路徑在多立場，兩種跨欄排序都未選入。重疊組少選 21 條，正例與負例的逐案成功集合相同。這批沿用既有模型覆核，定位屬探索性診斷。
+
+```bash
+e5_replay_dir=$(mktemp -d)
+e6_replay_dir=$(mktemp -d)
+unzip -q docs/experiments/hypothesis-improvement/e5-confirmation/e5-replay.zip -d "$e5_replay_dir"
+unzip -q docs/experiments/hypothesis-improvement/e6-comparison/e6-replay.zip -d "$e6_replay_dir"
+python -m benchmarks.hypothesis_improvement_e7 --e5-root "$e5_replay_dir" --e6-root "$e6_replay_dir"
+```
+
+預設輸出 `output/hypothesis-improvement-e7/`，包括逐案候選與引文介入、模型評分及同案差值。
+
+[E7 逐案報告](e7-replay/e7-report.md) · [選擇與引文介入](e7-replay/selection.json) · [評分與配對差值](e7-replay/e7-results.json)
 
 ## 離線重播
 
