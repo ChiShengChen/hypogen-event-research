@@ -147,6 +147,8 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+[假說品質與下一問深度配對比較（2026-12-01）](docs/experiments/hypothesis-quality-depth/README.md)：8 案新推論、兩輪匿名模型覆核；可配對假說均分為 Hypogen 10.90/12、直接 Astra 11.30/12，下一問為 7.86/8 與 7.71/8。附方法規格、逐案數值摘要與重播程式；完整原始資料另行交付研究者，本輪未證明全面品質領先。
+
 財務傳導評測沿著原稿、機械放行和最終輸出追查失分。E1 固定候選池比較選擇方法，E2b 固定證據比較生成契約，E3 比較依必要前提及 VOC 選擇查證後，能否在兩步內正確更新假說。[實驗與重播指令](docs/experiments/hypothesis-improvement/README.md)
 
 主要指標 `SupportedPrincipalHit@3` 是分派正例中，前三條至少有一條通過品質檢查並命中主要財務路徑的比例。另記不同的有效機制數、負例錯誤歸因、完成率和實際呼叫用量。問句深度依聚焦、辨別力、查證性和判斷更新各給 0–2 分，合計 0–8。評測保留人工、子代理模擬與合成腳本各自的判定來源。[公式與計分分母](docs/experiments/hypothesis-improvement/README.md#評測公式與分母)
