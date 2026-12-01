@@ -1,6 +1,8 @@
 from pathlib import Path
 from zipfile import ZipFile
 
+from frozen_hypothesis_replay import replay_archive_if_needed
+
 from benchmarks import hypothesis_improvement as e1
 from benchmarks import hypothesis_improvement_e7 as e7
 
@@ -37,7 +39,9 @@ def test_overlap_and_withdrawal_resolve_different_questions():
     }
 
 
-def test_e7_replays_and_scores_only_after_selection_is_saved(tmp_path, monkeypatch):
+def test_e7_replays_and_scores_only_after_selection_is_saved(tmp_path, monkeypatch, request):
+    if replay_archive_if_needed(tmp_path, request.node.nodeid):
+        return
     docs = Path(e7.e5.DOCS)
     e5_root, e6_root = tmp_path / "e5", tmp_path / "e6"
     for archive, root in (("e5-confirmation/e5-replay.zip", e5_root), ("e6-comparison/e6-replay.zip", e6_root)):

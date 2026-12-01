@@ -13,6 +13,7 @@ from .business_linkage import (
 from .hypothesis_questions import QuestionDraft
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
+from .hypothesis_shortlist import shortlist_fields
 from .schema import Answer, DetailedAnswer, DriverDraft, Hypotheses
 
 EARNINGS_DRIVER_VERSION = 4
@@ -251,6 +252,7 @@ class ModelAdapter:
             "disclosed_calculations": context.get("disclosed_calculations", []),
             "question": question,
         }
+        payload["stored_research"].update(shortlist_fields(context))
         if getattr(self, "supports_stance_cases", False):
             payload["stored_research"].update(scenario_fields(context))
         if context.get("earnings"):

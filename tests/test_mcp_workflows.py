@@ -41,6 +41,9 @@ def test_conversation_writes_into_same_report_and_deduplicates_branch(tmp_path):
     server = create_server(db, adapter, inbox=inbox)
     created = call(server, "report_create", event=example, request_id=uuid4().hex)
     report_id = created["report_id"]
+    shortlist = created["report"]["hypothesis_shortlist"]
+    assert shortlist["selected_ids"]
+    assert shortlist == db.revision(report_id, 1)["hypothesis_shortlist"]
     assert call(server, "report_find", query="asml")["reports"][0]["report_id"] == report_id
     attachment = call(server, "attachment_add", filename="notes.txt")
     with pytest.raises(ToolError, match="單一檔名"):

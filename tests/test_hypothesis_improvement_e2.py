@@ -4,6 +4,8 @@ from zipfile import ZipFile
 
 import pytest
 
+from frozen_hypothesis_replay import replay_archive_if_needed
+
 from benchmarks import hypothesis_improvement as e1
 from benchmarks import hypothesis_improvement_e2 as e2
 from benchmarks import hypothesis_improvement_e2_eval as evaluation
@@ -16,7 +18,9 @@ ARCHIVE = (Path(__file__).resolve().parents[1]
            / "docs/experiments/hypothesis-improvement/e1-pilot/e1-replay.zip")
 
 
-def test_e2_pair_keeps_frozen_context_and_the_original_v12_prompt(tmp_path):
+def test_e2_pair_keeps_frozen_context_and_the_original_v12_prompt(tmp_path, request):
+    if replay_archive_if_needed(tmp_path, request.node.nodeid):
+        return
     source = tmp_path / "e1"
     with ZipFile(ARCHIVE) as archive:
         archive.extractall(source)

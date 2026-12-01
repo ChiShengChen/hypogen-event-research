@@ -118,7 +118,8 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         if view == "full":
             return result
         fields = ("report_id", "revision", "parent_revision", "target", "event_text", "as_of", "horizon", "claims",
-                  "hypotheses", "stance_cases", "assessment", "business_linkages", "business_linkage_gap", "evidence")
+                  "hypotheses", "hypothesis_shortlist", "stance_cases", "assessment", "business_linkages",
+                  "business_linkage_gap", "evidence")
         return {name: result[name] for name in fields if name in result}
 
     @mcp.tool()

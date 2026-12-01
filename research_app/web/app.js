@@ -178,6 +178,79 @@ function evidenceLinks(refs = []) {
   return links;
 }
 
+function hypothesisShortlistBlock(report) {
+  const fragment = document.createDocumentFragment();
+  const shortlist = report.hypothesis_shortlist;
+  if (!shortlist) return fragment;
+
+  const sourceLabels = { business_linkages: "連動業務", hypotheses: "主假說", stance_cases: "多立場情境" };
+  const stanceLabels = { ...stances, base: "基準" };
+  const candidates = shortlist.candidates || [];
+  const byId = new Map(candidates.map((candidate) => [candidate.id, candidate]));
+  const selected = [...new Set(shortlist.selected_ids || [])].map((id) => byId.get(id)).filter(Boolean);
+  const selectedIds = new Set(selected.map((candidate) => candidate.id));
+  const remaining = candidates.filter((candidate) => !selectedIds.has(candidate.id));
+  const section = node("section", null, "hypothesis-shortlist");
+  section.setAttribute("aria-label", "跨欄假說清單");
+  section.append(heading("跨欄假說清單", `先列 ${selected.length} 條 · 共 ${candidates.length} 條候選`),
+    node("p", "依原稿欄位順序整理；完整候選與原始假說保留。", "small"),
+    node("p", "引用可追溯，推論待覆核。", "form-note"));
+
+  const sourceLocation = (path) => {
+    const parts = String(path).split("/").filter(Boolean);
+    const label = sourceLabels[parts[0]];
+    if (!label || !/^\d+$/.test(parts[1] || "")) return label || "原稿";
+    const index = Number(parts[1]) + 1;
+    return parts[0] === "stance_cases" && parts[2] === "cases" && /^\d+$/.test(parts[3] || "")
+      ? `${label}第 ${index} 組 · 第 ${Number(parts[3]) + 1} 條`
+      : `${label}第 ${index} 條`;
+  };
+  const cards = (rows) => {
+    const items = node("div", null, "cards");
+    for (const candidate of rows) {
+      const source = sourceLabels[candidate.source_field] || "原稿假說";
+      const stance = stanceLabels[candidate.stance] || candidate.stance || "待確認立場";
+      const item = node("article", null, "item");
+      item.dataset.shortlistId = candidate.id;
+      const head = node("div", null, "item-header");
+      head.append(node("h3", candidate.title || `${stance} · ${source}`),
+        node("span", `${source} · ${stance}`, "badge"));
+      const locations = [...new Set((candidate.source_paths || []).map(sourceLocation))];
+      item.append(head, fields([
+        ["研究標的", candidate.target], ["研究期間", candidate.horizon],
+        ["傳導機制", candidate.mechanism], ["條件／查核時機", candidate.condition],
+        ["比較基準", candidate.baseline], ["財務影響", candidate.financial_effect],
+        ["可驗證預測", candidate.prediction], ["推翻條件", candidate.invalidation],
+        ["公開查核", candidate.public_check], ["原稿位置", locations.join("；")],
+        ["待查假設", (candidate.assumption_ids || []).join("、")],
+      ]));
+      if (candidate.evidence_ids?.length) item.append(node("p", "來源證據", "small"), evidenceLinks(candidate.evidence_ids));
+      items.append(item);
+    }
+    return items;
+  };
+
+  if (selected.length) section.append(cards(selected));
+  else section.append(node("p", candidates.length
+    ? "本版本尚未指定先列假說，可展開查看全部候選。"
+    : "本版本尚無可列出的跨欄假說，請查看下方原始假說與待查事項。", "notice"));
+  if (remaining.length) {
+    const more = node("details", null, "item");
+    more.append(node("summary", `查看${selected.length ? "其餘" : "全部"} ${remaining.length} 條候選`), cards(remaining));
+    section.append(more);
+  }
+  if (shortlist.gaps?.length) {
+    const gaps = node("div", null, "notice");
+    gaps.append(node("h3", "來源待查事項"));
+    for (const gap of shortlist.gaps) {
+      if (gap.text) gaps.append(node("p", `${sourceLabels[gap.source_field] || "原稿"}：${gap.text}`));
+    }
+    section.append(gaps);
+  }
+  fragment.append(section);
+  return fragment;
+}
+
 function opportunityBlock(report) {
   const { trade_opportunities: ideas = [], trade_opportunities_gap: gap } = report.assessment || {};
   const fragment = document.createDocumentFragment();
@@ -258,6 +331,7 @@ function renderOverview(body, report) {
   const intro = node("div", null, "thesis");
   intro.append(node("h2", "核心判斷"), node("p", assessment.thesis || "查閱報告全文以取得原始研究結論。"));
   body.append(intro, fields([["首要待查", assessment.key_gap], ["下一步", assessment.next_check]]));
+  body.append(hypothesisShortlistBlock(report));
   if (report.hypotheses?.length) {
     body.append(heading("多空假說"));
     const items = node("div", null, "cards");
@@ -440,7 +514,7 @@ function renderEarnings(body, report) {
     renderReport(child);
   };
   body.append(heading("盈利預估", `${currency} 百萬／EPS 為每股`));
-  body.append(businessLinkageBlock(report), scenarioBlock(report));
+  body.append(hypothesisShortlistBlock(report), businessLinkageBlock(report), scenarioBlock(report));
   for (const quarter of earnings.quarters) {
     body.append(node("h3", quarter.period_end));
     const table = node("table", null, "compare");

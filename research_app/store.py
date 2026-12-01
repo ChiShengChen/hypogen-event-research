@@ -20,9 +20,10 @@ from .full_revision import (
 from .hypothesis_questions import no_question, verify_question
 from .hypothesis_tree import branch_context, branch_path, result_nodes, seed_nodes, selected_context
 from .hypothesis_inputs import NewsInput, prepare_inputs, resolve_links
+from .hypothesis_shortlist import build_shortlist, shortlist_fields
 from .research import (
     FORMULA_VERSION, REPORT_VERSION, apply_financial_scenario, build_report, company_key, document_evidence,
-    render, render_followups,
+    render,
 )
 from .revision_bridge import RevisionQuote, RevisionRequest, evaluate_revision
 from .schema import EarningsPlan, Event, FinancialInputs, ForecastRegistration, MetricKey
@@ -262,6 +263,9 @@ class Store:
 
     def save_child(self, report_id, parent_revision, report):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
+        data["hypothesis_shortlist"] = build_shortlist(data)
+        data["report_version"] = REPORT_VERSION
+        data["markdown"] = render(data)
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
             revision = db.execute(
@@ -316,7 +320,7 @@ class Store:
             audit["citations"] = [filing_citation(document, block) for block in blocks if block["id"] in refs]
             audit["evidence_ids"] = [item["id"] for item in audit["citations"]]
         return {"as_of": report["as_of"], "report_revision": revision, "incumbent": point["revenue"], "audit": audit,
-                **linkage_fields(report), **scenario_fields(report)}
+                **linkage_fields(report), **scenario_fields(report), **shortlist_fields(report)}
 
     def revenue_revision_check(self, report_id, revision, request):
         report, plan, key, point = self.earnings_revision_inputs(report_id, revision, request.period_end)
@@ -355,7 +359,8 @@ class Store:
                     for metric in ("revenue", "operating_income", "eps")
                 }
         return {"as_of": report["as_of"], "report_revision": revision, "audit": audit,
-                "financial_impact": financial_impact, **linkage_fields(report), **scenario_fields(report)}
+                "financial_impact": financial_impact, **linkage_fields(report), **scenario_fields(report),
+                **shortlist_fields(report)}
 
     def earnings_branch(self, report_id, branch):
         parent = self.revision(report_id, branch.parent_revision)
@@ -425,7 +430,6 @@ class Store:
                                      else parent["earnings"].get("driver_origin", "input"))
         report = {**parent, "earnings": earnings, "revision_kind": kind}
         report["earnings_parent_revision"] = parent["revision"]
-        report["markdown"] = render(report)
         child = self.save_child(report_id, parent["revision"], report)
         return self.revision(report_id, child)
 
@@ -510,7 +514,7 @@ class Store:
                                   "overdue" if datetime.fromisoformat(forecast["deadline"]) < now else "pending")
         return {"report_id": report_id, "revision": revision, "earnings": report.get("earnings"),
                 "forecasts": list(logs["forecast"].values()), "reviews": list(logs["review"].values()),
-                **linkage_fields(report), **scenario_fields(report)}
+                **linkage_fields(report), **scenario_fields(report), **shortlist_fields(report)}
 
     @staticmethod
     def checked_answer(adapter, report, question):
@@ -555,14 +559,14 @@ class Store:
             initial.update(linkage_fields(parent))
 
         def finish_initial(**extra):
-            result = {**initial, **extra}
+            result = {**initial, **shortlist_fields(parent), **extra}
             if initial.get("business_linkages") and initial["business_linkages"] != parent.get("business_linkages"):
                 followup = {"parent_revision": question.parent_revision, "question": question.question,
                             "answer": initial, "added_evidence_ids": []}
                 report = {**parent, **linkage_fields(initial), "revision_kind": "linkage_follow_up",
                           "evidence_followups": [*parent.get("evidence_followups", []), followup]}
-                report["markdown"] = render(report)
                 result["child_revision"] = self.save_child(report_id, question.parent_revision, report)
+                result.update(shortlist_fields(self.revision(report_id, result["child_revision"])))
             return result
 
         if question.evidence_search == "off" or not initial["gaps"]:
@@ -599,14 +603,10 @@ class Store:
         original_followups = parent.get("evidence_followups", [])
         report["evidence_followups"] = [*original_followups, followup]
         report["revision_kind"] = "evidence_follow_up"
-        if can_refresh:
-            report["markdown"] = render(report)
-        else:
-            report["markdown"] = parent["markdown"] + render_followups({
-                "evidence": report["evidence"], "evidence_followups": [followup],
-            })
         child = self.save_child(report_id, question.parent_revision, report)
-        return {**linkage_fields(report), **refined, "child_revision": child, "evidence_search": {"status": "published", **audit}}
+        return {**linkage_fields(report), **refined,
+                **shortlist_fields(self.revision(report_id, child)),
+                "child_revision": child, "evidence_search": {"status": "published", **audit}}
 
     def question(self, report_id, question, adapter):
         parent = self.revision(report_id, question.parent_revision)
@@ -617,7 +617,8 @@ class Store:
             raise ValueError("此版本缺少可重算的財務參數")
         previous_inputs = FinancialInputs.model_validate(parent["model_inputs"])
         inputs = previous_inputs.model_copy(update=question.overrides.model_dump())
-        if parent.get("report_version") == REPORT_VERSION:
+        # V9 adds a derived cross-field view; V8 financial branches remain model-free.
+        if parent.get("report_version") in {8, REPORT_VERSION}:
             report = apply_financial_scenario(parent, inputs)
         else:
             report = build_report(self.event(report_id), adapter, inputs, discovery=parent.get("discovery"))
@@ -648,7 +649,6 @@ class Store:
         report["branch_summary"] = {
             "parent_revision": question.parent_revision, "prior_lots": previous_inputs.lots,
         }
-        report["markdown"] = render(report)
         revision = self.save_child(report_id, question.parent_revision, report)
         return {
             "child_revision": revision, "changes": changes, "incremental_eps_delta": str(eps_delta),
@@ -664,5 +664,6 @@ class Store:
             "evidence_ids": [inputs.evidence_id],
             "gaps": report["valuation"]["gaps"],
             **linkage_fields(report), **scenario_fields(report),
+            **shortlist_fields(self.revision(report_id, revision)),
             **opportunity_fields(report),
         }
