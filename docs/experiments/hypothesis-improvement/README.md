@@ -1,4 +1,4 @@
-# 財務傳導假說評測 E0–E4
+# 財務傳導假說評測 E0–E6
 
 E0 從已封存的 [V10 連動評測](../../linkage-depth/README.md) 和 [V11 排序評測](../../linkage-rank/README.md) 重建原始候選、規則保留、發布與既有模型評分。舊先導與保留集在本實驗一律屬開發資料。直接 Astra 的歷史輸出走不同發布規則，其產品驗證欄保留未知。同一份收據在後期回歸重用時，仍可回溯到第一次推論。
 
@@ -172,6 +172,89 @@ python -m benchmarks.hypothesis_improvement_e4 --e1-root output/hypothesis-impro
 | 譜半徑 | 12 | 2／8 | 3／4 |
 
 8 個案例的共用池完整，其餘的執行缺件留在分母。Gram 與譜半徑兩組相對重疊組只在 Digital Realty 改變選擇。該案的管理費路徑與 Blackstone 出資路徑共用合資公告的起點引文。加入管理費路徑讓重疊組的集合效用增加約 0.017，讓 Gram 組的集合效用下降約 0.042。後者因此少選了一條已獲模擬盲裁認可的主要路徑。這是既有開發集的排序診斷。假說原稿、推論深度和查證策略維持封存版本。
+
+## E5 固定候選池確認先導
+
+24 個事件包含 16 個正例與 8 個證據不足、口徑錯置或歸因誘餌例。每案有獨立發行人與事件家族，沿用 E1 的原文摘要、短摘錄和日末回放規則。每條來源都留實際取得時間、歷史可得日和段落雜湊，公告日末是保守的歷史回放截點。[案例、來源與參考判定](e5-confirmation/case-input.json)
+
+交叉查核排除了舊 QA 的 Adobe／Figma、UPS 最大客戶貨量和服務探針的 IBM／HashiCorp，替換案在其原始分派開始前凍結。修訂封存保留最早的中斷收據，並以原試次代號沿用三份未受影響、請求雜湊完全相同的已完成原稿。
+
+每案以相同的 V12 生成請求獨立執行三次，統一經過機械放行。S0 按原稿順位去重，S1 沿用 E1 一般排序請求，重疊組沿用 E4 的集合效用和 0.35 權重。三組最多交付三條，保留同一份第一輪缺件說明。共用原稿最多 72 次推論，S1 每個完整候選池再用一次，合計最多 96 次，固定同一模型、推理強度與逾時上限。候選、選擇與評分可分開重播。
+
+命中率以全數分派正例為分母。負例同時檢查正確缺件、錯誤歸因和重大錯誤。盲評包涵蓋原始及放行候選，兩位研究員分別填寫理由並保留匿名代號。分歧交由第三位研究員裁定。報告逐案顯示原稿、放行和選後是否有主要路徑，記錄模型用量及同一事件的命中勝負。24 案用於估計差異與不確定性。主要分數衡量截點證據可支持的路徑，前瞻財務預測的準確度另行驗證。
+
+```bash
+python -m benchmarks.hypothesis_improvement_e5 --phase seal
+python -m benchmarks.hypothesis_improvement_e5 --phase run
+python -m benchmarks.hypothesis_improvement_e5 --phase replay
+python -m benchmarks.hypothesis_improvement_e5_report
+```
+
+執行與重播結果在 `output/hypothesis-improvement-e5/`。續跑使用同一個封存、保留既有試次收據，派發未開始的試次。報告程式匯出兩份匿名覆核包，回收 CSV 存入輸出目錄下的 `blind-review/` 再執行。裁定表範本在同一報告目錄，完成後以 `candidate-c.csv`、`gap-c.csv` 存入 `blind-review/`，第三位研究員須使用獨立代號。
+
+模型模擬初評用 `gpt-6.2-sol` 讀取同一套匿名卡、點時證據和封存參考。每四案一次呼叫，整輪最多六次。程式檢查逐卡編號與當時可見的引文，將得分、理由、收據及未決欄位保存至 `model-review/`。人工表單和模型初評各自在原目錄記錄。
+
+E5 完成 72 次生成、24 次模型排序與 6 次模型評分。24 案有 4 個放行後的候選池有內容。單輪模型初評覆蓋 10 張候選及 72 張缺件卡，固定順位、模型排序、重疊組的正例命中依序為 3／16、2／16、3／16，負例成功均為 2／8。12 個正例在原稿就缺少可用主要路徑，另外 1 案的路徑未放行。重疊組與固定順位命中同樣三案，少交付 Salesforce 的一條候選。人工表單已匯出，正式評分待回收。
+
+[E5 執行報告](e5-confirmation/e5-report.md) · [模型初評及逐卡理由](e5-confirmation/model-review/e5-model-report.md) · [離線重播資料](e5-confirmation/e5-replay.zip)
+
+```bash
+python -m benchmarks.hypothesis_improvement_e5_model_review
+```
+
+## E6 與純 Astra 的端到端比較
+
+同一批 24 個封存事件從相同研究題目、截點與證據起跑。兩組用相同 Astra、推理強度及單次逾時上限，最多三次生成，每案最多交付三條。Hypogen 固定使用 V12、機械驗證與 E4 的重疊排序，直接沿用 E5 的原稿和選擇。這組配置在 E5 評分前凍結。純 Astra 使用直接研究提示，三份原稿按順位交錯去重。第一份純 Astra 原稿另保留作單次參照。
+
+這一比較的起點是已供應同一套點時資料，終點是交付證據支持的財務傳導假說。實際搜尋、跨輪查證與長時前瞻預測各有不同的評測資料。兩組有相同呼叫與時間上限，實耗詞元與失敗另列。
+
+候選合成一套匿名卡，由同一批評審按相同標準覆核。實務門檻是 16 個正例中至少多命中兩案，8 個負例的成功數維持，重大錯誤數至多相同。逐案記原稿可支持的路徑、交付命中及差值區間。人工結果和單輪模型模擬初評各自附評分理由。
+
+```bash
+python -m benchmarks.hypothesis_improvement_e6 --phase seal
+python -m benchmarks.hypothesis_improvement_e6 --phase run
+python -m benchmarks.hypothesis_improvement_e6 --phase report
+python -m benchmarks.hypothesis_improvement_e6 --phase model-review
+```
+
+預設目錄 `output/hypothesis-improvement-e6/` 保存兩組公開證據雜湊、純 Astra 逐輪原稿和選擇、聯合匿名覆核包與兩種評分帳本。
+
+兩組各完成 72 次生成，聯合模型初評完成 12 次，覆蓋 99 張候選與 144 張缺件卡。跨業務候選的正例命中為 Hypogen 3／16、純 Astra 三次與單次皆 16／16。負例成功依序為 1／8、8／8、8／8，三組候選重大錯誤均為 0／24。Hypogen 的入池前原稿有 4 案含主要路徑，其中 Dominion Energy 的候選因起點與終點業務相同被擋。人工盲評表已匯出，評分待回收。
+
+跨業務欄位會漏掉已出現在其他欄位的直接傳導。Disney 案的 V12 首稿主假說已有 Hulu 追加款對現金、GAAP 淨利歸屬及調整後 EPS 的解釋，跨業務候選欄為空。另做探索性首稿盲評，沿用兩組各第一份原稿。分別計共同主假說欄和整份首稿交付的假說及缺件，納入 Hypogen 的多立場案例。評分在跨業務候選結果產出後加做，兩組都沿用相同生成預算。
+
+```bash
+python -m benchmarks.hypothesis_improvement_e6_main
+```
+
+補充盲評保存至 `output/hypothesis-improvement-e6/main-hypotheses/`，含逐案結果、逐卡理由及評分回執。
+
+補充盲評完成 12 次模型呼叫，涵蓋 240 張卡。每組沿用各案第一份生成，正例命中計算該口徑內是否至少有一條證據支持的主要路徑。完整首稿計入多立場案例、財務傳導候選與缺件說明。
+
+| 首稿口徑 | Hypogen 正例／負例／重大錯誤 | 純 Astra 正例／負例／重大錯誤 |
+| --- | --- | --- |
+| 共同主假說欄 | 14／16、5／8、1／24 | 10／16、8／8、0／24 |
+| 首稿全部假說與缺件 | 15／16、6／8、1／24 | 16／16、8／8、0／24 |
+
+共同主假說欄的正例配對有 6 案只有 Hypogen 命中，2 案只有純 Astra 命中，差 25 個百分點，95% 事件抽樣區間為 −6.25 至 56.25 個百分點。整份首稿把純 Astra 放在財務傳導欄的主要路徑也計入，Hypogen 相對差 −6.25 個百分點，區間為 −18.75 至 0。First Solar 案的模型評審標記一條 Hypogen 主假說把跨年收款誤當成前三季一定有入帳。這些分數屬探索性單輪模型盲評。
+
+[E6 跨業務候選報告](e6-comparison/e6-report.md) · [完整首稿補充報告](e6-comparison/main-hypotheses/report.md) · [離線重播資料](e6-comparison/e6-replay.zip)
+
+### 重播已發布的 E5 與 E6
+
+以下指令使用 ZIP 內的公開案例、既有收據及匿名卡片。新目錄中的人工覆核表從空白開始，原模型評分可離線重建。提供研究員的覆核包在各報告中另有下載連結。
+
+```bash
+e5_replay_dir=$(mktemp -d)
+e6_replay_dir=$(mktemp -d)
+unzip -q docs/experiments/hypothesis-improvement/e5-confirmation/e5-replay.zip -d "$e5_replay_dir"
+unzip -q docs/experiments/hypothesis-improvement/e6-comparison/e6-replay.zip -d "$e6_replay_dir"
+python -m benchmarks.hypothesis_improvement_e5 --phase replay --out "$e5_replay_dir"
+python -m benchmarks.hypothesis_improvement_e5_report --out "$e5_replay_dir"
+python -m benchmarks.hypothesis_improvement_e5_model_review --out "$e5_replay_dir"
+python -m benchmarks.hypothesis_improvement_e6 --phase model-review --out "$e6_replay_dir" --e5-root "$e5_replay_dir"
+python -m benchmarks.hypothesis_improvement_e6_main --out "$e6_replay_dir/main-hypotheses" --e5-root "$e5_replay_dir" --e6-root "$e6_replay_dir"
+```
 
 ## 離線重播
 

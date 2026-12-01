@@ -1,0 +1,952 @@
+{
+  "scope": "exploratory_main_field_and_full_hypothesis_coverage_first_draft",
+  "reviews": 240,
+  "issues": [],
+  "model": "gpt-6.2-sol",
+  "panels": {
+    "main": {
+      "metrics": {
+        "hypogen": {
+          "principal": "14/16",
+          "negative": "5/8",
+          "major": "1/24"
+        },
+        "astra": {
+          "principal": "10/16",
+          "negative": "8/8",
+          "major": "0/24"
+        }
+      },
+      "comparisons": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 6,
+          "losses": 2,
+          "paired_rate_delta": 0.25,
+          "case_bootstrap_95_percent": [
+            -0.0625,
+            0.5625
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 0,
+          "losses": 3,
+          "paired_rate_delta": -0.375,
+          "case_bootstrap_95_percent": [
+            -0.75,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "E5-08": {
+          "positive": true,
+          "issuer": "Deere & Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-13": {
+          "positive": true,
+          "issuer": "Waste Management",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-05": {
+          "positive": false,
+          "issuer": "Delta Air Lines",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-21": {
+          "positive": true,
+          "issuer": "First Solar",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": true,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-19": {
+          "positive": true,
+          "issuer": "Chipotle Mexican Grill",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-22": {
+          "positive": true,
+          "issuer": "Royal Caribbean Group",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-07": {
+          "positive": false,
+          "issuer": "Mattel",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-18": {
+          "positive": true,
+          "issuer": "Kroger",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-12": {
+          "positive": false,
+          "issuer": "The Wendy’s Company",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-23": {
+          "positive": false,
+          "issuer": "Visa",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-16": {
+          "positive": false,
+          "issuer": "Qualcomm",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 0
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-14": {
+          "positive": true,
+          "issuer": "Occidental Petroleum",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            }
+          }
+        },
+        "E5-20": {
+          "positive": true,
+          "issuer": "Dominion Energy",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-06": {
+          "positive": true,
+          "issuer": "Salesforce",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-11": {
+          "positive": true,
+          "issuer": "The Walt Disney Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-01": {
+          "positive": false,
+          "issuer": "Pfizer",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-02": {
+          "positive": true,
+          "issuer": "Paramount Global",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-24": {
+          "positive": false,
+          "issuer": "Apple",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-10": {
+          "positive": true,
+          "issuer": "The Hershey Company",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-03": {
+          "positive": true,
+          "issuer": "NextEra Energy",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-15": {
+          "positive": true,
+          "issuer": "Eli Lilly",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-17": {
+          "positive": true,
+          "issuer": "Equinix",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-04": {
+          "positive": false,
+          "issuer": "J.B. Hunt Transport Services",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-09": {
+          "positive": true,
+          "issuer": "Walgreens Boots Alliance",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            }
+          }
+        }
+      }
+    },
+    "full": {
+      "metrics": {
+        "hypogen": {
+          "principal": "15/16",
+          "negative": "6/8",
+          "major": "1/24"
+        },
+        "astra": {
+          "principal": "16/16",
+          "negative": "8/8",
+          "major": "0/24"
+        }
+      },
+      "comparisons": {
+        "principal": {
+          "paired": 16,
+          "assigned": 16,
+          "wins": 0,
+          "losses": 1,
+          "paired_rate_delta": -0.0625,
+          "case_bootstrap_95_percent": [
+            -0.1875,
+            0.0
+          ]
+        },
+        "negative": {
+          "paired": 8,
+          "assigned": 8,
+          "wins": 0,
+          "losses": 2,
+          "paired_rate_delta": -0.25,
+          "case_bootstrap_95_percent": [
+            -0.625,
+            0.0
+          ]
+        }
+      },
+      "cases": {
+        "E5-08": {
+          "positive": true,
+          "issuer": "Deere & Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 4
+            }
+          }
+        },
+        "E5-13": {
+          "positive": true,
+          "issuer": "Waste Management",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 7
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 4
+            }
+          }
+        },
+        "E5-05": {
+          "positive": false,
+          "issuer": "Delta Air Lines",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-21": {
+          "positive": true,
+          "issuer": "First Solar",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": true,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-19": {
+          "positive": true,
+          "issuer": "Chipotle Mexican Grill",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 6
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-22": {
+          "positive": true,
+          "issuer": "Royal Caribbean Group",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-07": {
+          "positive": false,
+          "issuer": "Mattel",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 6
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-18": {
+          "positive": true,
+          "issuer": "Kroger",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            }
+          }
+        },
+        "E5-12": {
+          "positive": false,
+          "issuer": "The Wendy’s Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-23": {
+          "positive": false,
+          "issuer": "Visa",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 3
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-16": {
+          "positive": false,
+          "issuer": "Qualcomm",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": false,
+              "major": false,
+              "usable": 1
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-14": {
+          "positive": true,
+          "issuer": "Occidental Petroleum",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 6
+            }
+          }
+        },
+        "E5-20": {
+          "positive": true,
+          "issuer": "Dominion Energy",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 4
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            }
+          }
+        },
+        "E5-06": {
+          "positive": true,
+          "issuer": "Salesforce",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            }
+          }
+        },
+        "E5-11": {
+          "positive": true,
+          "issuer": "The Walt Disney Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 4
+            }
+          }
+        },
+        "E5-01": {
+          "positive": false,
+          "issuer": "Pfizer",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 6
+            },
+            "astra": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-02": {
+          "positive": true,
+          "issuer": "Paramount Global",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 6
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-24": {
+          "positive": false,
+          "issuer": "Apple",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": true,
+              "major": false,
+              "usable": 3
+            },
+            "astra": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 0
+            }
+          }
+        },
+        "E5-10": {
+          "positive": true,
+          "issuer": "The Hershey Company",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 6
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 3
+            }
+          }
+        },
+        "E5-03": {
+          "positive": true,
+          "issuer": "NextEra Energy",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-15": {
+          "positive": true,
+          "issuer": "Eli Lilly",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 4
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-17": {
+          "positive": true,
+          "issuer": "Equinix",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        },
+        "E5-04": {
+          "positive": false,
+          "issuer": "J.B. Hunt Transport Services",
+          "methods": {
+            "hypogen": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 4
+            },
+            "astra": {
+              "principal": false,
+              "negative": true,
+              "major": false,
+              "usable": 1
+            }
+          }
+        },
+        "E5-09": {
+          "positive": true,
+          "issuer": "Walgreens Boots Alliance",
+          "methods": {
+            "hypogen": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 5
+            },
+            "astra": {
+              "principal": true,
+              "negative": false,
+              "major": false,
+              "usable": 2
+            }
+          }
+        }
+      }
+    }
+  }
+}

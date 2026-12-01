@@ -1,0 +1,960 @@
+{
+  "manifest_sha256": "5b6fed8a9019cc0e12df0fd29a822885c753d7ad94f2596b2fd0606e2f36732e",
+  "scope": "paired_confirmation_pilot",
+  "selection_sha256": "9714b6c5a7611a759b04e3b5d2bf0480deb00c2e044ade9910275252d0b46493",
+  "execution": {
+    "manifest_sha256": "5b6fed8a9019cc0e12df0fd29a822885c753d7ad94f2596b2fd0606e2f36732e",
+    "model": "gpt-6.2-astra",
+    "generation": {
+      "assigned": 72,
+      "started": 72,
+      "statuses": {
+        "completed": 72
+      },
+      "usage_observed": 72,
+      "usage": {
+        "input_tokens": 1433799,
+        "cached_input_tokens": 487680,
+        "output_tokens": 255532,
+        "reasoning_output_tokens": 1377
+      }
+    },
+    "selection": {
+      "assigned": 24,
+      "started": 24,
+      "statuses": {
+        "completed": 24
+      },
+      "usage_observed": 24,
+      "usage": {
+        "input_tokens": 378988,
+        "cached_input_tokens": 42240,
+        "output_tokens": 424,
+        "reasoning_output_tokens": 27
+      }
+    },
+    "planned_calls": {
+      "generation": 72,
+      "selection": 24,
+      "total": 96
+    },
+    "stopped_on_capacity": false,
+    "interrupted": false
+  },
+  "execution_complete": true,
+  "analyst_review": {
+    "candidates": {
+      "cards": 10,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "adjudicated": 0,
+      "unresolved_disagreements": []
+    },
+    "gaps": {
+      "cards": 72,
+      "reviewer_a": 0,
+      "reviewer_b": 0,
+      "paired": 0,
+      "adjudicated": 0,
+      "unresolved_disagreements": []
+    }
+  },
+  "analyst_review_complete": false,
+  "candidate_coverage": {
+    "complete_pools": 24,
+    "nonempty_pools": 4,
+    "positive_nonempty_pools": 3,
+    "fixed_and_overlap_same_sets": 23,
+    "fixed_and_overlap_differences": {
+      "E5-06": {
+        "added": [],
+        "removed": [
+          "E5-06-g3-h1"
+        ]
+      }
+    }
+  },
+  "quality": {
+    "E5-01": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-02": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-03": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-04": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-05": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-06": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-07": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-08": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-09": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-10": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-11": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-12": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-13": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": null,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": null,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": null,
+          "major_error": null,
+          "negative_task_success": null,
+          "valid_distinct_at_3": null,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-14": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-15": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-16": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-17": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-18": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-19": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-20": {
+      "raw_oracle_hit": null,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-21": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-22": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-23": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    },
+    "E5-24": {
+      "raw_oracle_hit": false,
+      "admitted_oracle_hit": false,
+      "gap_replicate_1_correct": null,
+      "methods": {
+        "round_robin": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "generic_rank": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        },
+        "overlap": {
+          "supported_principal_hit_at_3": false,
+          "oracle_selection_loss": null,
+          "unsupported_attribution": false,
+          "major_error": false,
+          "negative_task_success": null,
+          "valid_distinct_at_3": 0,
+          "valid_precision_at_3": null
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "overlap/round_robin": {
+      "principal": {
+        "paired": 13,
+        "assigned": 16,
+        "wins": 0,
+        "losses": 0,
+        "paired_rate_delta": null,
+        "case_bootstrap_95_percent": null
+      },
+      "negative": {
+        "paired": 0,
+        "assigned": 8,
+        "wins": 0,
+        "losses": 0,
+        "paired_rate_delta": null,
+        "case_bootstrap_95_percent": null
+      }
+    },
+    "overlap/generic_rank": {
+      "principal": {
+        "paired": 13,
+        "assigned": 16,
+        "wins": 0,
+        "losses": 0,
+        "paired_rate_delta": null,
+        "case_bootstrap_95_percent": null
+      },
+      "negative": {
+        "paired": 0,
+        "assigned": 8,
+        "wins": 0,
+        "losses": 0,
+        "paired_rate_delta": null,
+        "case_bootstrap_95_percent": null
+      }
+    }
+  },
+  "methods": {
+    "round_robin": {
+      "complete": 24,
+      "selected": 8,
+      "positive_hit": "0/16（3 待覆核）",
+      "negative_success": "8 案待覆核",
+      "negative_attribution": "0/8（1 待覆核）",
+      "major_error": "0/24（4 待覆核）"
+    },
+    "generic_rank": {
+      "complete": 24,
+      "selected": 2,
+      "positive_hit": "0/16（2 待覆核）",
+      "negative_success": "8 案待覆核",
+      "negative_attribution": "0/8",
+      "major_error": "0/24（2 待覆核）"
+    },
+    "overlap": {
+      "complete": 24,
+      "selected": 7,
+      "positive_hit": "0/16（3 待覆核）",
+      "negative_success": "8 案待覆核",
+      "negative_attribution": "0/8（1 待覆核）",
+      "major_error": "0/24（4 待覆核）"
+    }
+  }
+}
