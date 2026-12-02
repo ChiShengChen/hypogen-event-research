@@ -147,6 +147,8 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+[自主迭代規約（2026-12-02）](docs/experiments/autonomous-iteration/README.md)：固定有界工作輪次、強 Astra 對照、假說品質／問題深度共同驗收、未見確認資料及 PR／合併規則。下一步復用兩步查證執行器，補真實來源與更新裁定；目前尚未達標，也未新增跑分。此文件不是已啟用的排程服務，執行狀態以排程與逐輪紀錄為準。
+
 [原目標完整度檢查 P2b（2026-12-02）](docs/experiments/goal-completeness/README.md)：新增保存報告的目標檢查 CLI 與文字對應驗證。四案相對一般修訂的目標涵蓋增加 0.0694/2、研究可用性持平、可否證性下降 0.1250/2，未通過事前共同門檻。保留兩臂對照、逐案／逐輪結果及可重播紀錄，維持可選用研究功能。
 
 [觀測契約與有界修訂 P2（2026-12-02）](docs/experiments/observation-contract/README.md)：新增保存假說的有界修訂 CLI 與兩階段封存評測。四個診斷案例中，Hypogen 的 F＋U 由原稿 2.125/4 提升至直接修訂 3.625/4；契約修訂為 3.042/4，主比較較直接修訂差 0.583。完整保留負結果、兩臂對照及支持範圍限制，尚未採用為 production 預設。
