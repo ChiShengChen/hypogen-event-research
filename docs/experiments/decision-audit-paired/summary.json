@@ -1,0 +1,144 @@
+{
+  "protocol": {
+    "design": "exploratory development replay; not an independent holdout",
+    "baseline": "existing E3 Q1 RUBRIC, BatchReply, preferred-action policy and simulator",
+    "scope": "two-action evidence-access micro-cases; not full-document or academic-topic generation",
+    "arms": [
+      "before",
+      "after"
+    ],
+    "case_ids": {
+      "synthetic": [
+        "E3-S01",
+        "E3-S02",
+        "E3-S03",
+        "E3-S04",
+        "E3-S05",
+        "E3-S06"
+      ],
+      "archival": [
+        "E3-A01",
+        "E3-A02",
+        "E3-A03",
+        "E3-A04",
+        "E3-A05",
+        "E3-A06"
+      ]
+    },
+    "selection": "all cases from the two committed E3 files, sorted within each track",
+    "transport": "agent-files",
+    "model": "inherited session default; snapshot not exposed",
+    "effort": "inherited session default; not controlled",
+    "max_actions_per_case": 2,
+    "turns_per_arm_per_track": 3,
+    "batch_size": 6,
+    "max_generation_calls": 12,
+    "max_review_calls": 0,
+    "workers": 2,
+    "max_seconds_per_call": null,
+    "search": "off",
+    "tools": "only read own request and write own response permitted by task instruction",
+    "token_telemetry": false,
+    "same_actual_token_use": false,
+    "no_automatic_retries_or_repairs": true,
+    "probability_estimates": "present in the unchanged baseline schema, never used to dispatch either arm",
+    "primary": "all original hypotheses have reference status and required visible evidence after at most two actions",
+    "secondary": [
+      "false_exclusions",
+      "unsupported_resolutions",
+      "missed_resolution",
+      "over_abstention",
+      "effective_checks",
+      "actions",
+      "invalid_actions",
+      "tokens",
+      "latency"
+    ],
+    "exploratory_gate": "12 complete pairs; after exact resolutions > before; no increase in false exclusions, unsupported resolutions or over-abstention; does not authorize a default switch",
+    "code_sha256": {
+      "benchmarks/decision_audit_paired.py": "b612e05491c490edcc918c80ffe7dd47438855ffbc6987b256c329e113cb0974",
+      "benchmarks/hypothesis_evidence_e3.py": "b82a2a797b2492d14aae40d803285fc26e92806dd8751ccca0d8c9fea53e08a6",
+      "benchmarks/hypothesis_evidence_e3_live.py": "7b6d848274a669cac79d437940d2e5b4c9f2809cb0ce01a5145f5d44f0e3ce13",
+      "benchmarks/v9_equal.py": "9510a484b0d68f96fd6a3fd49c32017f76de4754b4e37c3ff6918f70395b395e",
+      "benchmarks/earnings_execution.py": "935691487dbb77658b3d9aa6e2fe43a982ac725913680e8cef827ea59ac42018"
+    },
+    "cases_sha256": "7da71f4e802e58e4750e63ad03489602c1bf72fc2c39f0fc44003a5691909f0e",
+    "instructions_sha256": "2379db94db1692d12648b2b55e60c2aec534372200d2bbc34dc74c6ce4d3d228",
+    "schema_sha256": "656483e2d45adfb1792ae9ccc2964475970f098dbef2e2ddd17ec6e6c93c5275",
+    "sealed_at": "2026-12-01T06:46:26.642821+00:00"
+  },
+  "metrics": {
+    "before": {
+      "complete_pairs": 12,
+      "exact_resolutions": 12,
+      "by_track": {
+        "synthetic": {
+          "complete": 6,
+          "exact": 6
+        },
+        "archival": {
+          "complete": 6,
+          "exact": 6
+        }
+      },
+      "false_exclusions": 0,
+      "unsupported_resolutions": 0,
+      "missed_resolution": 0,
+      "over_abstention": 0,
+      "actions": 13,
+      "effective_checks": 12,
+      "invalid_actions": 0,
+      "calls_recorded": 6,
+      "calls_completed": 6,
+      "usage": null,
+      "summed_observed_call_seconds": null,
+      "missing_latency_count": 6
+    },
+    "after": {
+      "complete_pairs": 12,
+      "exact_resolutions": 12,
+      "by_track": {
+        "synthetic": {
+          "complete": 6,
+          "exact": 6
+        },
+        "archival": {
+          "complete": 6,
+          "exact": 6
+        }
+      },
+      "false_exclusions": 0,
+      "unsupported_resolutions": 0,
+      "missed_resolution": 0,
+      "over_abstention": 0,
+      "actions": 13,
+      "effective_checks": 12,
+      "invalid_actions": 0,
+      "calls_recorded": 6,
+      "calls_completed": 6,
+      "usage": null,
+      "summed_observed_call_seconds": null,
+      "missing_latency_count": 6
+    }
+  },
+  "paired": {
+    "wins": [],
+    "losses": [],
+    "ties": [
+      "E3-A01",
+      "E3-A02",
+      "E3-A03",
+      "E3-A04",
+      "E3-A05",
+      "E3-A06",
+      "E3-S01",
+      "E3-S02",
+      "E3-S03",
+      "E3-S04",
+      "E3-S05",
+      "E3-S06"
+    ]
+  },
+  "exploratory_gate_met": false,
+  "default_changed": false
+}
