@@ -2,18 +2,18 @@
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
   "status": "active",
-  "phase": "p3_prepare_real_checks",
+  "phase": "prepare_fresh_generation_check_protocol",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
-  "last_completed_iteration": 0,
-  "last_record": "iterations/0000-bootstrap.md",
+  "last_completed_iteration": 1,
+  "last_record": "iterations/0001-verified-check-value.md",
   "confirmation_attempts_started": 0,
   "confirmation_ready": false,
   "scoped_success": false,
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
-  "consecutive_non_improving_interventions": 0,
+  "consecutive_non_improving_interventions": 3,
   "scheduler_status": "managed_externally_verify_tool_receipt",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
@@ -30,19 +30,64 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-01",
-    "goal": "Reuse the E3 two-action executor with a clean direct-Astra control, actual source receipts and source-scope adjudication on fresh archival development cases.",
+    "id": "P3-02",
+    "goal": "Integrate fresh hypothesis generation, first questions and two-action source-grounded updating; freeze a strong direct-Astra control, task-level reference and new case selection rules before inference.",
+    "scope": "One opt-in integration and evaluation-readiness work unit; no new quality-improvement prompt or production default change.",
     "inspect_first": [
-      "benchmarks/hypothesis_evidence_e3.py",
-      "benchmarks/hypothesis_evidence_e3_live.py",
-      "docs/experiments/hypothesis-improvement/e3-voc-pilot/e3-voc-report.md",
-      "docs/experiments/goal-completeness/report.md"
+      "benchmarks/verified_check_core.py",
+      "benchmarks/verified_check_trial.py",
+      "research_app/hypothesis_tree.py",
+      "research_app/hypothesis_questions.py",
+      "docs/experiments/hypothesis-quality-depth/rubric.md",
+      "docs/experiments/verified-check-value/report.md"
     ],
-    "deliverable": "A frozen small P3 protocol and minimal opt-in implementation with truthful validation; run the bounded pilot only after source and baseline parity checks.",
+    "deliverable": "Opt-in fresh-generation adapter, necessary tests, prospective protocol, source sampling frame and explicit case-level Q/D/completion denominators. Live pilot remains pending until task-level reference and missing/stop rules are fixed.",
+    "prospective_pilot_budget": {
+      "development_cases_max": 6,
+      "generation_stages_per_arm": 3,
+      "fresh_hypotheses_and_first_action_in_same_stage": true,
+      "review_rounds": 2,
+      "experimental_worker_starts_including_retries_max": 8
+    },
+    "case_selection_rule": "Freeze source index, time window, ordering and task-structure eligibility before outputs; retain exclusions. No selection by Astra failures, no replacement after ceiling results, no artificial split of same-page acquisition.",
     "blocking_success_requirements": [
+      "A task-level reference independent of both arms self-selected hypotheses must replace the fixed-hypothesis reference-ID completion scorer for the new task.",
+      "Case-level Q/D aggregation and zero-candidate, missing-output, legitimate-stop and completion denominators must be fixed before live inference.",
       "No unseen confirmation cohort or sampling/precision plan has been frozen.",
-      "No new end-to-end hypothesis/question generation has been evaluated under this program.",
-      "Actual comparable model usage/cost/latency and independent source adjudication are not established."
+      "Actual comparable model usage/cost/latency and independent source adjudication are not established.",
+      "An eight-start two-arm integrated comparison does not isolate the causal contribution of individual generation, selection or question modules."
     ]
+  },
+  "last_completed_date": "2026-12-03",
+  "strategy_review": {
+    "status": "completed_after_third_non_improving_intervention",
+    "record": "iterations/0001-verified-check-value.md",
+    "included_interventions": [
+      "P2",
+      "P2b",
+      "P3-01"
+    ],
+    "counter_reconciliation": "Bootstrap initialized 0; iteration1 reconciles the full known completed history, including P2 and P2b, without changing past scores or resetting failures by renaming.",
+    "direction": "Measure fresh generated hypotheses and task-level outcomes before another algorithm intervention; preserve acceptance thresholds."
+  },
+  "latest_experiment": {
+    "id": "P3-01",
+    "data_role": "archival_development",
+    "cases": 6,
+    "fixed_hypotheses": 7,
+    "new_hypothesis_generation_requests": 0,
+    "experimental_worker_starts": 8,
+    "retries": 0,
+    "review_rounds": 2,
+    "each_round_direct_correct_cases": 6,
+    "each_round_hypogen_correct_cases": 6,
+    "each_round_direct_mean_depth_out_of_8": 7.666666666666667,
+    "each_round_hypogen_mean_depth_out_of_8": 7.833333333333333,
+    "each_round_paired_depth_delta": 0.16666666666666666,
+    "actions_per_arm": 7,
+    "pilot_gate_passed": false,
+    "report": "../verified-check-value/report.md",
+    "summary": "../verified-check-value/summary-public.json",
+    "actual_provider_telemetry": null
   }
 }
