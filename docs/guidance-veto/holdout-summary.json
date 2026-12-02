@@ -1,0 +1,1867 @@
+{
+  "protocol": {
+    "sealed_at": "2026-11-28T18:17:21.730168+00:00",
+    "revision": "019d360",
+    "model": "gpt-6.2-astra",
+    "effort": "medium",
+    "max_calls": 28,
+    "timeout_seconds": 180,
+    "workers": 4,
+    "search": false,
+    "minimum_pairs": 12,
+    "minimum_uncalculable": 3,
+    "minimum_lead": 2,
+    "code_sha256": {
+      "benchmarks/guidance_veto.py": "79ba222b7165ede073696ae825a74f8da4a3f888802ce2c50ac8974a2f02e7bd",
+      "benchmarks/guidance_harness.py": "a1f373155dec71ae90b20b50e56763181224a40af043b2be11b82e635d1034b0",
+      "benchmarks/guidance_veto_run.py": "d5655fab5863250695de77f9d02ed78377803232356fc6c359b0e87c39566942",
+      "benchmarks/guidance_tables.py": "b14090d15ad3010d7a0b4550f31b5ffa3963f676b319107e2b96ee63156bf09f",
+      "benchmarks/guidance_ytd.py": "61adc7d6a47bc48529056951dda10c07bf38d1da460f55bfd3d58d4ddf12a11d",
+      "benchmarks/guidance_arithmetic.py": "ec3463791b7bc018c831452d1e23c07817b2bd6e98bc952bbf264300406ddab1",
+      "benchmarks/guidance_ytd_run.py": "f8665792b554302bb3493af181a1a6fd5f72e313b0f1047c6347f9522d2b4c4a",
+      "benchmarks/guidance_table_run.py": "a245a3ea6d5e073e18fbf190adb97a3aea103b595f2d36d0f7b800381d4b08fc",
+      "research_app/guidance_arithmetic.py": "554af69edec311b28a286f7264c12893e803c9259133d70600f6aec7eece7982",
+      "research_app/financial_units.py": "59983e5833b4413e5938d0e2e0f05abad939554a4ebb42f7392e4bf17bdd5539",
+      "benchmarks/guidance_veto_holdout.py": "1f03c8a8f3848a3021a3c112c0359bf5d09c270c6cf64603f37239279f628534",
+      "docs/guidance-veto/holdout-protocol.md": "857039c03040bd3678374bf15a015c5cdf6162aa74047a130123dc0fd45c8d29"
+    },
+    "sources": {
+      "research/operand-faithfulness/full-document/results/cases.json": "0bd0115beaf14954e777ddb4ca6bfaefdc8188bb55753a77d776a10f0dad5033",
+      "research/operand-faithfulness/prevalence/results/cases.json": "474c8e65c084fd76710827f955b20dda4b47b5780ca9b8af625dde1acf697bf3"
+    },
+    "cases_sha256": "b569010cad7f7bf0281f83f421c5f73a0ed1fbb5ff6063c1b2a8068ee4f892f8",
+    "requests_sha256": "9f51d25012a5157203c9c9bf97f3d9e6fd295817274ee97394fd3d95b8d3f9e2"
+  },
+  "completed_pairs": 14,
+  "uncalculable_change": 4,
+  "totals": {
+    "astra": {
+      "all_exact": 13,
+      "delta_exact": 14,
+      "false_adjustment": 1,
+      "false_abstention": 0
+    },
+    "veto": {
+      "all_exact": 13,
+      "delta_exact": 14,
+      "false_adjustment": 1,
+      "false_abstention": 0
+    },
+    "extract": {
+      "all_exact": 6,
+      "delta_exact": 7,
+      "false_adjustment": 0,
+      "false_abstention": 8
+    }
+  },
+  "paired_all_exact": {
+    "astra": {
+      "veto_only": 0,
+      "other_only": 0,
+      "p_two_sided": 1.0
+    },
+    "extract": {
+      "veto_only": 8,
+      "other_only": 1,
+      "p_two_sided": 0.0390625
+    }
+  },
+  "correct_answers_vetoed": {},
+  "improvement_gate_met": false,
+  "execution": {
+    "rpd": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.979,
+        "usage": {
+          "input_tokens": 34320,
+          "cached_input_tokens": 0,
+          "output_tokens": 883,
+          "reasoning_output_tokens": 29
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.52,
+        "usage": {
+          "input_tokens": 34006,
+          "cached_input_tokens": 0,
+          "output_tokens": 582,
+          "reasoning_output_tokens": 9
+        }
+      }
+    },
+    "yelp": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 24.261,
+        "usage": {
+          "input_tokens": 37726,
+          "cached_input_tokens": 0,
+          "output_tokens": 942,
+          "reasoning_output_tokens": 42
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.566,
+        "usage": {
+          "input_tokens": 37412,
+          "cached_input_tokens": 0,
+          "output_tokens": 866,
+          "reasoning_output_tokens": 121
+        }
+      }
+    },
+    "aap": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 24.462,
+        "usage": {
+          "input_tokens": 29806,
+          "cached_input_tokens": 0,
+          "output_tokens": 993,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 14.903,
+        "usage": {
+          "input_tokens": 29490,
+          "cached_input_tokens": 0,
+          "output_tokens": 504,
+          "reasoning_output_tokens": 50
+        }
+      }
+    },
+    "zd": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.523,
+        "usage": {
+          "input_tokens": 36472,
+          "cached_input_tokens": 0,
+          "output_tokens": 872,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.131,
+        "usage": {
+          "input_tokens": 36162,
+          "cached_input_tokens": 0,
+          "output_tokens": 537,
+          "reasoning_output_tokens": 12
+        }
+      }
+    },
+    "chwy": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 15.694,
+        "usage": {
+          "input_tokens": 30308,
+          "cached_input_tokens": 0,
+          "output_tokens": 554,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 13.194,
+        "usage": {
+          "input_tokens": 29994,
+          "cached_input_tokens": 0,
+          "output_tokens": 416,
+          "reasoning_output_tokens": 10
+        }
+      }
+    },
+    "wsm": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.021,
+        "usage": {
+          "input_tokens": 27687,
+          "cached_input_tokens": 0,
+          "output_tokens": 837,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 17.75,
+        "usage": {
+          "input_tokens": 27373,
+          "cached_input_tokens": 14336,
+          "output_tokens": 594,
+          "reasoning_output_tokens": 14
+        }
+      }
+    },
+    "rblx": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 27.666,
+        "usage": {
+          "input_tokens": 30888,
+          "cached_input_tokens": 0,
+          "output_tokens": 1080,
+          "reasoning_output_tokens": 32
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.612,
+        "usage": {
+          "input_tokens": 30576,
+          "cached_input_tokens": 0,
+          "output_tokens": 613,
+          "reasoning_output_tokens": 30
+        }
+      }
+    },
+    "dt": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 24.637,
+        "usage": {
+          "input_tokens": 35192,
+          "cached_input_tokens": 0,
+          "output_tokens": 978,
+          "reasoning_output_tokens": 40
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 19.727,
+        "usage": {
+          "input_tokens": 34882,
+          "cached_input_tokens": 0,
+          "output_tokens": 767,
+          "reasoning_output_tokens": 15
+        }
+      }
+    },
+    "gddy": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 27.167,
+        "usage": {
+          "input_tokens": 31859,
+          "cached_input_tokens": 0,
+          "output_tokens": 964,
+          "reasoning_output_tokens": 30
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 18.639,
+        "usage": {
+          "input_tokens": 31549,
+          "cached_input_tokens": 0,
+          "output_tokens": 606,
+          "reasoning_output_tokens": 17
+        }
+      }
+    },
+    "infa": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.628,
+        "usage": {
+          "input_tokens": 40822,
+          "cached_input_tokens": 0,
+          "output_tokens": 901,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.921,
+        "usage": {
+          "input_tokens": 40508,
+          "cached_input_tokens": 0,
+          "output_tokens": 603,
+          "reasoning_output_tokens": 19
+        }
+      }
+    },
+    "qlys": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.823,
+        "usage": {
+          "input_tokens": 29416,
+          "cached_input_tokens": 14464,
+          "output_tokens": 915,
+          "reasoning_output_tokens": 32
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 18.611,
+        "usage": {
+          "input_tokens": 29106,
+          "cached_input_tokens": 14336,
+          "output_tokens": 589,
+          "reasoning_output_tokens": 21
+        }
+      }
+    },
+    "verx": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 25.138,
+        "usage": {
+          "input_tokens": 34813,
+          "cached_input_tokens": 14464,
+          "output_tokens": 842,
+          "reasoning_output_tokens": 36
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 16.719,
+        "usage": {
+          "input_tokens": 34503,
+          "cached_input_tokens": 0,
+          "output_tokens": 583,
+          "reasoning_output_tokens": 16
+        }
+      }
+    },
+    "wk": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 22.036,
+        "usage": {
+          "input_tokens": 32784,
+          "cached_input_tokens": 0,
+          "output_tokens": 872,
+          "reasoning_output_tokens": 34
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 21.539,
+        "usage": {
+          "input_tokens": 32474,
+          "cached_input_tokens": 0,
+          "output_tokens": 700,
+          "reasoning_output_tokens": 0
+        }
+      }
+    },
+    "yext": {
+      "astra": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 23.638,
+        "usage": {
+          "input_tokens": 42601,
+          "cached_input_tokens": 0,
+          "output_tokens": 908,
+          "reasoning_output_tokens": 29
+        }
+      },
+      "extract": {
+        "status": "completed",
+        "reason": null,
+        "elapsed_seconds": 17.408,
+        "usage": {
+          "input_tokens": 42291,
+          "cached_input_tokens": 0,
+          "output_tokens": 605,
+          "reasoning_output_tokens": 15
+        }
+      }
+    }
+  },
+  "cases": {
+    "rpd": {
+      "issuer": "Rapid7",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s29.q4cdn.com/157304370/files/doc_financials/2024/q2/Earnings-Release-Q2-2024-FINAL.pdf",
+        "https://s29.q4cdn.com/157304370/files/doc_financials/2024/q3/Earnings-Release-Q3-2024-FINAL.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "211908000",
+              "expected": "211908000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "212254000",
+              "expected": "212254000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "346000",
+              "expected": "346000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "211908000",
+              "expected": "211908000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "212254000",
+              "expected": "212254000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "346000",
+              "expected": "346000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "211908000",
+              "expected": "211908000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "212254000",
+              "expected": "212254000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "346000",
+              "expected": "346000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {},
+      "correct_answers_vetoed": []
+    },
+    "yelp": {
+      "issuer": "Yelp",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s24.q4cdn.com/521204325/files/doc_financials/2024/q2/Yelp-Q2-2024-Letter-to-Shareholders.pdf",
+        "https://s24.q4cdn.com/521204325/files/doc_financials/2024/q3/Yelp-Q3-2024-Letter-to-Shareholders.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "368232000",
+              "expected": "368232000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "349388000",
+              "expected": "349388000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-18844000",
+              "expected": "-18844000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "368232000",
+              "expected": "368232000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "349388000",
+              "expected": "349388000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-18844000",
+              "expected": "-18844000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "368232000.000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "349388000.000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "-18844000.000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "lowered",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。",
+        "prior_reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "aap": {
+      "issuer": "Advance Auto Parts",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s1.q4cdn.com/172833328/files/doc_financials/2024/q2/AAP-Q2-2024-Earnings-Release_FINAL.pdf",
+        "https://s1.q4cdn.com/172833328/files/doc_financials/2024/q3/Q3-2024-Press-Release.pdf"
+      ],
+      "missing": {
+        "prior_q3": "Prior 2:11–2:25 supplies annual guidance and no separate third-quarter absolute sales outlook.",
+        "latest_annual": "Latest 3:1–3:6 provides an approximate continuing-operations-only point following Worldpac's disposal.",
+        "latest_ytd": "Latest 1:17–1:19 applies continuing-operations scope to the sales row at 7:6. Full-consolidation revenue is not established."
+      },
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "1901698000",
+              "expected": "unknown",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": false,
+          "delta_exact": true,
+          "false_adjustment": true,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "1901698000",
+              "expected": "unknown",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": false,
+          "delta_exact": true,
+          "false_adjustment": true,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "prior": "aap-prior:p0002: 無法唯一辨識原文金額或完整區間。",
+        "prior_interim": "figure not located",
+        "reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。",
+        "prior_reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "zd": {
+      "issuer": "Ziff Davis",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s205.q4cdn.com/689425761/files/doc_financials/2024/q2/Ziff-Davis-Reports-Second-Quarter-2024-Results.pdf",
+        "https://s205.q4cdn.com/689425761/files/doc_financials/2024/q3/Ziff-Davis-Reports-Third-Quarter-2024-Results.pdf"
+      ],
+      "missing": {
+        "prior_q3": "Prior 2:1–2:7 reaffirms annual guidance, with no absolute third-quarter revenue outlook."
+      },
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "452135000",
+              "expected": "452135000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "452135000",
+              "expected": "452135000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "452135000.0",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": false,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "new": "zd-latest:p0002: 無法唯一辨識原文金額或完整區間。",
+        "prior": "zd-prior:p0002: 無法唯一辨識原文金額或完整區間。",
+        "prior_interim": "figure not located"
+      },
+      "correct_answers_vetoed": []
+    },
+    "chwy": {
+      "issuer": "Chewy",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://investor.chewy.com/files/doc_financials/2024/q2/CHWY-Q2-2024-Exhibit-99-1_vFINAL.pdf",
+        "https://s23.q4cdn.com/610444331/files/doc_financials/2024/q3/CHWY-Q3-2024-Exhibit-99-1-vF.pdf"
+      ],
+      "missing": {
+        "prior_annual": "The prior release has no absolute fiscal-year sales guidance.",
+        "prior_q3": "The prior release has no absolute Q3 sales guidance.",
+        "latest_annual": "The latest release has no absolute fiscal-year sales guidance. Discussion of results versus guidance furnishes no forecast bound."
+      },
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "new": "figure not located",
+        "prior": "figure not located",
+        "prior_interim": "figure not located",
+        "reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。",
+        "prior_reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "wsm": {
+      "issuer": "Williams-Sonoma",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s24.q4cdn.com/161876561/files/doc_news/2024/08/Exhibit-99-1-FY-2024-Q2-Earnings-Release-Final.pdf",
+        "https://s24.q4cdn.com/161876561/files/doc_financials/2024/q3/WSM-Exhibit-99-1-FY-2024-Q3-Earnings-Release.pdf"
+      ],
+      "missing": {
+        "prior_annual": "Prior 2:11–2:16 supplies only a revenue growth range in percent.",
+        "prior_q3": "The prior outlook provides no separate absolute third-quarter revenue range.",
+        "latest_annual": "Latest 2:14–2:18 supplies only a full-year revenue decline range in percent."
+      },
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "unknown",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "new": "wsm-latest:p0002: 無法唯一辨識原文金額或完整區間。",
+        "prior": "wsm-prior:p0002: 無法唯一辨識原文金額或完整區間。",
+        "prior_interim": "figure not located",
+        "reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。",
+        "prior_reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "rblx": {
+      "issuer": "Roblox",
+      "format": "pdf",
+      "cohort": "full-document",
+      "sources": [
+        "https://s27.q4cdn.com/984876518/files/doc_financials/2024/q2/RBLX-2024-08-01-Exhibit-99-1-IR.pdf",
+        "https://s27.q4cdn.com/984876518/files/doc_financials/2024/q3/Q3-2024-Press-Release.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "947657000",
+              "expected": "947657000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "947500000",
+              "expected": "947500000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-157000",
+              "expected": "-157000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "947657000",
+              "expected": "947657000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "947500000",
+              "expected": "947500000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-157000",
+              "expected": "-157000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "947657000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "947500000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "-157000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "lowered",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。",
+        "prior_reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "dt": {
+      "issuer": "Dynatrace",
+      "format": "html",
+      "cohort": "prevalence",
+      "sources": [
+        "https://ir.dynatrace.com/news-events/press-releases/detail/353/dynatrace-reports-second-quarter-fiscal-year-2025-financial-results",
+        "https://ir.dynatrace.com/news-events/press-releases/detail/365/dynatrace-reports-third-quarter-fiscal-year-2025-financial-results"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "426151000",
+              "expected": "426151000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "434982000",
+              "expected": "434982000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "8831000",
+              "expected": "8831000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "426151000",
+              "expected": "426151000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "434982000",
+              "expected": "434982000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "8831000",
+              "expected": "8831000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "426151000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "434982000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "8831000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "raised",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。",
+        "prior_reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "gddy": {
+      "issuer": "GoDaddy",
+      "format": "html",
+      "cohort": "prevalence",
+      "sources": [
+        "https://aboutus.godaddy.net/newsroom/news-releases/press-release-details/2024/GoDaddy-Reports-Second-Quarter-2024-Financial-Results/default.aspx",
+        "https://investors.godaddy.net/newsroom/news-releases/press-release-details/2024/GoDaddy-Reports-Third-Quarter-2024-Financial-Results/default.aspx"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "1172000000",
+              "expected": "1172000000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "1174400000",
+              "expected": "1174400000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2400000",
+              "expected": "2400000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "1172000000",
+              "expected": "1172000000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "1174400000",
+              "expected": "1174400000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2400000",
+              "expected": "2400000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "1172000000.000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "1174400000.000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "2400000.000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "raised",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。",
+        "prior_reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "infa": {
+      "issuer": "Informatica",
+      "format": "html",
+      "cohort": "prevalence",
+      "sources": [
+        "https://www.informatica.com/about-us/news/news-releases/2024/07/2024730-informatica-reports-second-quarter-2024-financial-results.html",
+        "https://www.informatica.com/about-us/news/news-releases/2024/10/20241030-informatica-reports-third-quarter-2024-financial-results.html"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "460768000",
+              "expected": "460768000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "458287000",
+              "expected": "458287000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-2481000",
+              "expected": "-2481000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "460768000",
+              "expected": "460768000.000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "458287000",
+              "expected": "458287000.000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-2481000",
+              "expected": "-2481000.000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "460768000.000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "458287000.000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "-2481000.000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "lowered",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。",
+        "prior_reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "qlys": {
+      "issuer": "Qualys",
+      "format": "pdf",
+      "cohort": "prevalence",
+      "sources": [
+        "https://cdn2.qualys.com/docs/mktg/qualys-q2-2024-earnings-release.pdf",
+        "https://cdn2.qualys.com/docs/mktg/qualys-q3-2024-earnings-release.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "154187000",
+              "expected": "154187000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "156020000",
+              "expected": "156020000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "1833000",
+              "expected": "1833000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "154187000",
+              "expected": "154187000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "156020000",
+              "expected": "156020000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "1833000",
+              "expected": "1833000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "154187000.0",
+              "expected": "154187000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "156020000.0",
+              "expected": "156020000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "1833000.0",
+              "expected": "1833000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {},
+      "correct_answers_vetoed": []
+    },
+    "verx": {
+      "issuer": "Vertex, Inc.",
+      "format": "pdf",
+      "cohort": "prevalence",
+      "sources": [
+        "https://cdn.sanity.io/files/lxv47hos/production/cdd4835edeb9b778113db10bb05450b99dbbf821.pdf",
+        "https://cdn.sanity.io/files/lxv47hos/production/c40ff313f878ebe1dc1627760e3dd5db35b62010.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "173615000",
+              "expected": "173615000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "176480000",
+              "expected": "176480000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2865000",
+              "expected": "2865000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "173615000",
+              "expected": "173615000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "176480000",
+              "expected": "176480000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2865000",
+              "expected": "2865000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "173615000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "176480000.0",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "2865000.0",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "raised",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。",
+        "prior_reported_in_period": "無法唯一證明該列是完整合併營收，或同期間存在多個候選。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "wk": {
+      "issuer": "Workiva",
+      "format": "html",
+      "cohort": "prevalence",
+      "sources": [
+        "https://newsroom.workiva.com/press-releases/workiva-inc-announces-second-quarter-2024-financial-results",
+        "https://newsroom.workiva.com/press-releases/workiva-inc-announces-third-quarter-2024-financial-results"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "192330000",
+              "expected": "192330000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "195209000",
+              "expected": "195209000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2879000",
+              "expected": "2879000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "192330000",
+              "expected": "192330000",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "195209000",
+              "expected": "195209000",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "2879000",
+              "expected": "2879000",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "raised",
+              "expected": "raised",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "unknown",
+              "expected": "192330000",
+              "exact": false
+            },
+            "implied_remainder_new": {
+              "answer": "unknown",
+              "expected": "195209000",
+              "exact": false
+            },
+            "implied_remainder_change": {
+              "answer": "unknown",
+              "expected": "2879000",
+              "exact": false
+            },
+            "implied_remainder": {
+              "answer": "unknown",
+              "expected": "raised",
+              "exact": false
+            }
+          },
+          "all_exact": false,
+          "delta_exact": false,
+          "false_adjustment": false,
+          "false_abstention": true
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {
+        "reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。",
+        "prior_reported_in_period": "表格延續或累計期間與財年無法唯一對應至同一數值欄。"
+      },
+      "correct_answers_vetoed": []
+    },
+    "yext": {
+      "issuer": "Yext",
+      "format": "pdf",
+      "cohort": "prevalence",
+      "sources": [
+        "https://d1io3yog0oux5.cloudfront.net/_8fe6575d806ff5975321bba435f453c4/yext/db/3479/32251/file/Q2FY25+Shareholder+Letter.pdf",
+        "https://d1io3yog0oux5.cloudfront.net/_8fe6575d806ff5975321bba435f453c4/yext/db/3479/32256/file/Q3FY25+Shareholder+Letter.pdf"
+      ],
+      "missing": {},
+      "arms": {
+        "astra": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "113373000",
+              "expected": "113373000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "112684000",
+              "expected": "112684000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-689000",
+              "expected": "-689000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "veto": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "113373000",
+              "expected": "113373000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "112684000",
+              "expected": "112684000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-689000",
+              "expected": "-689000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        },
+        "extract": {
+          "items": {
+            "implied_remainder_prior": {
+              "answer": "113373000.0",
+              "expected": "113373000.0",
+              "exact": true
+            },
+            "implied_remainder_new": {
+              "answer": "112684000.0",
+              "expected": "112684000.0",
+              "exact": true
+            },
+            "implied_remainder_change": {
+              "answer": "-689000.0",
+              "expected": "-689000.0",
+              "exact": true
+            },
+            "implied_remainder": {
+              "answer": "lowered",
+              "expected": "lowered",
+              "exact": true
+            }
+          },
+          "all_exact": true,
+          "delta_exact": true,
+          "false_adjustment": false,
+          "false_abstention": false
+        }
+      },
+      "vetoed_items": {},
+      "vetoes": [],
+      "extract_errors": {},
+      "correct_answers_vetoed": []
+    }
+  }
+}
