@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "base_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
+  "status": "prospective_engineering_policy_not_executable_verifier",
+  "confirmation_ready": false,
+  "success_claim": false,
+  "claim_scope": "Preregistered event-research tasks, evidence cutoffs, case distribution, model version and measured resource budget only",
+  "baseline": {
+    "primary": "strong_direct_astra",
+    "revision_control_when_applicable": "generic_best_revision_with_equal_opportunity",
+    "matched": ["model_snapshot", "reasoning_configuration", "evidence", "tools", "task", "output_limits", "resource_budget"],
+    "freeze_all_comparisons_before_outputs": true
+  },
+  "aggregation": {
+    "unit": "case_with_issuer_and_event_family_clustering",
+    "case_weighting": "equal_after_prefrozen_within_case_aggregation",
+    "eligibility": "task_and_independent_reference_before_arm_outputs",
+    "quality_missing": null,
+    "missing_policy": "NA_never_zero_quality; account_for_all_assigned; no_posthoc_complete_case_success_claim",
+    "legitimate_stop_question_depth": null,
+    "inappropriate_stop": "action_failure_not_excludable_success",
+    "unresolved_estimand_or_missingness_blocks_success": true
+  },
+  "co_primary": {
+    "Q": {"range": [0, 12], "minimum_improvement": 0.5, "required_lower_bound": 0.5, "normalization_divisor": 12},
+    "D": {"range": [0, 8], "minimum_improvement": 0.5, "required_lower_bound": 0.5, "normalization_divisor": 8},
+    "both_required": true,
+    "ceiling_or_insufficient_data": "not_passed; do_not_relax_after_results"
+  },
+  "guards": {
+    "E_F_U_goal_alignment": {"range": [0, 2], "minimum_observed_delta": 0, "required_lower_bound": -0.1},
+    "verified_resolution_at_2": {"minimum_observed_delta_exclusive": 0, "required_lower_bound_exclusive": 0, "ceiling_noninferiority_exception": "only_with_prefrozen_evidence_margin_and_rationale", "exception_margin": null},
+    "major_error_case_rate": {"hypogen_confirmed_error_count_max": 0, "new_error_categories_max": 0, "required_upper_bound_delta": 0.02},
+    "completion_and_appropriate_action_rate": {"minimum_observed_delta": 0, "required_lower_bound": -0.02},
+    "all_assigned_accounted": true,
+    "required_deliverables_complete": true,
+    "independent_semantic_source_adjudication": true,
+    "actual_check_receipts_required": true
+  },
+  "confirmation": {
+    "frozen_candidate_and_baseline": false,
+    "clustered_sampling_plan": null,
+    "sample_size": null,
+    "power_or_precision_plan": null,
+    "blinded_source_adjudication_plan": null,
+    "independent_ground_truth_plan": null,
+    "estimand_and_missingness_plan": null,
+    "valid_interval_or_test_method": null,
+    "comparison_family_size": null,
+    "overall_alpha": 0.05,
+    "attempt_alpha_formula": "0.05 / 2**e; e starts at 1",
+    "per_comparison_alpha_formula": "attempt_alpha / prefrozen_family_size",
+    "fresh_cohort_each_attempt": true,
+    "no_repeated_peeking": true,
+    "opened_attempt_consumes_alpha_even_if_failed": true,
+    "cannot_reset_attempt_counter_by_renaming": true,
+    "confidence_sequences_implemented": false,
+    "self_attestation_proves_success": false
+  },
+  "actual_telemetry": {
+    "required": ["model_snapshot", "reasoning_configuration", "provider_calls", "input_tokens", "output_tokens", "cost", "latency", "retries", "tool_actions"],
+    "provider_snapshot": null,
+    "frozen_numeric_resource_limits": null,
+    "unknown_policy": "null_blocks_resource_and_full_acceptance",
+    "worker_starts_are_provider_calls": false
+  },
+  "per_scheduled_iteration_limits": {
+    "interventions": 1,
+    "development_cases": 6,
+    "experimental_worker_starts_including_retries": 8,
+    "format_or_operational_retries_within_worker_cap": 2,
+    "check_or_wait_actions_per_case_per_arm": 2,
+    "new_external_paid_model_calls": 0,
+    "quota_upgrades": 0,
+    "split_runs_reset_frozen_experiment_budget": false,
+    "consecutive_failed_interventions_before_strategy_review": 3,
+    "failure_review_relaxes_acceptance": false
+  },
+  "historical_experiments_mutable": false,
+  "production_default_promotion_by_proxy_score": false,
+  "references": ["../objective-selector/formulas.md", "../hypothesis-quality-depth/rubric.md", "https://www.jmlr.org/papers/v7/demsar06a.html", "https://doi.org/10.1214/20-AOS1991"]
+}

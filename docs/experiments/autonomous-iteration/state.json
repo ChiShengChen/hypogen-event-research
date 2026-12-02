@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "program_id": "hypogen-vs-astra-autonomous-v1",
+  "status": "active",
+  "phase": "p3_prepare_real_checks",
+  "bootstrap_date": "2026-12-02",
+  "timezone": "Asia/Taipei",
+  "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
+  "last_completed_iteration": 0,
+  "last_record": "iterations/0000-bootstrap.md",
+  "confirmation_attempts_started": 0,
+  "confirmation_ready": false,
+  "scoped_success": false,
+  "new_experimental_workers_in_bootstrap": 0,
+  "new_benchmark_scores_in_bootstrap": false,
+  "consecutive_non_improving_interventions": 0,
+  "scheduler_status": "managed_externally_verify_tool_receipt",
+  "known_baseline_results": {
+    "p2b_h_goal_minus_h_plain": {
+      "cases": 4,
+      "delta_goal_coverage_out_of_2": 0.06944444444444442,
+      "delta_usefulness_out_of_2": 0.0,
+      "delta_falsifiability_out_of_2": -0.125,
+      "joint_gate_passed": false
+    },
+    "p2b_h_goal_minus_a_goal_common_cases": {
+      "cases": 2,
+      "delta_quality_out_of_12": -0.25,
+      "delta_usefulness_out_of_2": -0.25
+    }
+  },
+  "next_work_unit": {
+    "id": "P3-01",
+    "goal": "Reuse the E3 two-action executor with a clean direct-Astra control, actual source receipts and source-scope adjudication on fresh archival development cases.",
+    "inspect_first": [
+      "benchmarks/hypothesis_evidence_e3.py",
+      "benchmarks/hypothesis_evidence_e3_live.py",
+      "docs/experiments/hypothesis-improvement/e3-voc-pilot/e3-voc-report.md",
+      "docs/experiments/goal-completeness/report.md"
+    ],
+    "deliverable": "A frozen small P3 protocol and minimal opt-in implementation with truthful validation; run the bounded pilot only after source and baseline parity checks.",
+    "blocking_success_requirements": [
+      "No unseen confirmation cohort or sampling/precision plan has been frozen.",
+      "No new end-to-end hypothesis/question generation has been evaluated under this program.",
+      "Actual comparable model usage/cost/latency and independent source adjudication are not established."
+    ]
+  }
+}
