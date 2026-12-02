@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "active",
-  "phase": "preregister_v2_development_comparison",
+  "status": "blocked",
+  "phase": "p3_05_preflight_blocked",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -14,12 +14,12 @@
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
   "consecutive_non_improving_interventions": 3,
-  "scheduler_status": "managed_externally_verify_tool_receipt",
+  "scheduler_status": "pause_requested_verify_tool_receipt",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
       "delta_goal_coverage_out_of_2": 0.06944444444444442,
-      "delta_usefulness_out_of_2": 0.0,
+      "delta_usefulness_out_of_2": 0,
       "delta_falsifiability_out_of_2": -0.125,
       "joint_gate_passed": false
     },
@@ -41,7 +41,7 @@
       "docs/experiments/fresh-generation-check/protocol.json",
       "docs/experiments/autonomous-iteration/runbook.md"
     ],
-    "deliverable": "Prospective plan/version/data-role/budget seal, all raw attempts and costs, six accepted generation stages plus two blind reviews if delivery succeeds, otherwise a truthful incomplete checkpoint.",
+    "deliverable": "Resume P3-05 from preflight checkpoint: restore isolated checkout and authorized worker execution, then seal the new v2 trial before any outputs; otherwise do not start inference.",
     "new_experimental_worker_starts_max": 8,
     "count_all_failed_and_retry_starts": true,
     "new_external_paid_model_calls": 0,
@@ -134,5 +134,27 @@
     "report": "../verified-check-value/report.md",
     "summary": "../verified-check-value/summary-public.json",
     "actual_provider_telemetry": null
+  },
+  "latest_preflight": {
+    "id": "P3-05",
+    "status": "archive_integrity_verified_execution_blocked",
+    "record": "iterations/0005-p3-05-preflight.md",
+    "base_commit": "4ad42fc9af631445fec5488d6ab916dde24c11e8",
+    "new_experimental_worker_starts": 0,
+    "new_cases": 0,
+    "quality_delta": null,
+    "depth_delta": null,
+    "resolution_delta": null,
+    "source_archive_payloads_verified": 566,
+    "engineering_archive_payloads_verified": 10,
+    "full_checkout_restored": false,
+    "model_worker_available": false,
+    "trial_seal_created": false,
+    "confirmation_ready": false,
+    "blockers": [
+      "GitHub DNS resolution failed in available shell; full isolated checkout not restored",
+      "No Codex CLI or authorized model worker interface available in this run",
+      "Independent semantic adjudication and actual provider telemetry remain missing"
+    ]
   }
 }
