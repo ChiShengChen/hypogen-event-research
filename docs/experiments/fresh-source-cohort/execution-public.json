@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "record_type": "incomplete_execution_checkpoint_not_completed_score_report",
+  "work_unit": "P3-03",
+  "recorded_at": "2026-12-02T21:29:46.069731+00:00",
+  "data_role": "archival_development",
+  "requested_model": "gpt-6.2-astra",
+  "source_preconditions_passed": true,
+  "case_count": 6,
+  "common_task_targets": 16,
+  "quality_required_case_count": 6,
+  "question_required_case_count": 4,
+  "experimental_worker_starts": 2,
+  "accepted_generation_requests": 0,
+  "accepted_review_requests": 0,
+  "failed_generation_requests": 2,
+  "operational_or_format_retries": 0,
+  "delivery_complete": false,
+  "pending_workers": 0,
+  "attempts": [
+    {
+      "serial": 1,
+      "request_id": "direct_astra-s0",
+      "status": "failed",
+      "reason": "No visibly announced wait-and-check path is offered",
+      "raw_text_sha256": "84ded8f40726bbc4aeddacb9fc17d33baa17e9b40f3cedb57f44b99e89ebab29",
+      "completed_at": "2026-12-02T21:23:31.429956+00:00"
+    },
+    {
+      "serial": 2,
+      "request_id": "hypogen-s0",
+      "status": "failed",
+      "reason": "No visibly announced wait-and-check path is offered",
+      "raw_text_sha256": "347a1a56c2a00fbed8bc682ac435deea03fe695e32e34352f3651e0f4c96ceee",
+      "completed_at": "2026-12-02T21:24:31.342397+00:00"
+    }
+  ],
+  "control_field_diagnostics": {
+    "direct_astra": {
+      "raw_case_replies": 6,
+      "raw_hypothesis_cards": 12,
+      "raw_first_action_counts": {
+        "ask": 4,
+        "wait": 2
+      },
+      "unoffered_wait_cases": [
+        "FG-01",
+        "FG-02"
+      ],
+      "accepted_requests": 0,
+      "quality_semantically_scored": false
+    },
+    "hypogen": {
+      "raw_case_replies": 6,
+      "raw_hypothesis_cards": 12,
+      "raw_first_action_counts": {
+        "ask": 4,
+        "wait": 2
+      },
+      "unoffered_wait_cases": [
+        "FG-01",
+        "FG-02"
+      ],
+      "accepted_requests": 0,
+      "quality_semantically_scored": false
+    }
+  },
+  "frozen_start_cap_including_retries": 8,
+  "remaining_start_budget": 6,
+  "accepted_requests_still_required_for_original_protocol": 8,
+  "minimum_total_starts_required_now": 10,
+  "termination_reason": "The original six-generation/two-review design can no longer finish under its unchanged eight-start cap. Both failures and original outputs are preserved; no correction, redraw or replacement run was started.",
+  "comparison": {
+    "quality_delta_out_of_12": null,
+    "question_depth_delta_out_of_8": null,
+    "task_resolution_delta": null,
+    "quality_depth_or_resolution_scores_exist": false,
+    "outcome": "not_evaluable_due_to_delivery_failure",
+    "pilot_gate_passed": false,
+    "pilot_gate_evaluable": false
+  },
+  "integrity": {
+    "integrity_verified": true,
+    "semantic_verified": false,
+    "delivery_complete": false,
+    "pending_worker_records": 0
+  },
+  "source_audit_sha256": "c4881bfa2bdd61f88b6a50647e9e6ff30a885f04a3e45b088f8cce2ff6fb30d1",
+  "execution_engineering_audit_sha256": "2fa714d7f147fadce1a78261909e88603345957d7e0c4bfa1de541ed2734273d",
+  "trial_seal_sha256": "5b73d2fbe1f802d0d052e069adc2eeb7fe06da37a19885633838ac89c4f7a3d5",
+  "provider_calls": null,
+  "provider_tokens": null,
+  "provider_cost_usd": null,
+  "provider_snapshot": null,
+  "provider_inference_latency_seconds": null,
+  "provider_output_origin_verified": false,
+  "confirmation_ready": false,
+  "formal_success": false,
+  "production_default_change": false,
+  "non_improvement_counter_effect": "unchanged at3; incomplete delivery is not a fourth completed scored intervention"
+}
