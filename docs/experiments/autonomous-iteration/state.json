@@ -2,12 +2,12 @@
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
   "status": "active",
-  "phase": "assemble_fresh_generation_source_cohort",
+  "phase": "harden_generation_action_contract",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
-  "last_completed_iteration": 2,
-  "last_record": "iterations/0002-fresh-generation-readiness.md",
+  "last_completed_iteration": 3,
+  "last_record": "iterations/0003-fresh-source-cohort.md",
   "confirmation_attempts_started": 0,
   "confirmation_ready": false,
   "scoped_success": false,
@@ -30,49 +30,31 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-03",
-    "goal": "Assemble and audit six fresh archival development cases from the frozen SEC source prefix; seal data, selection and evaluation prerequisites before any inference.",
-    "scope": "One source-cohort preparation work unit; run the integrated comparison only if all preconditions are complete within the same existing budget.",
+    "id": "P3-04",
+    "goal": "Implement an explicit shared per-case action contract and replayable handling of identifiable environment-action violations without silently repairing answers or discarding unrelated case output.",
+    "scope": "One prospective engineering change, no additional live inference or restart of the failed P3-03 budget in this work unit.",
     "inspect_first": [
-      "docs/experiments/fresh-generation-check/source-selection.md",
-      "docs/experiments/fresh-generation-check/protocol.json",
-      "docs/experiments/fresh-generation-check/readiness.json",
-      "benchmarks/fresh_generation_selection.py",
+      "docs/experiments/fresh-source-cohort/report.md",
+      "docs/experiments/fresh-source-cohort/execution-public.json",
+      "benchmarks/fresh_generation_core.py",
       "benchmarks/fresh_generation_trial.py",
-      "docs/experiments/autonomous-iteration/iterations/0002-fresh-generation-readiness.md"
+      "benchmarks/fresh_generation_review.py",
+      "docs/experiments/fresh-generation-check/protocol.json"
     ],
-    "deliverable": "Private official index snapshot/retrieval receipt, historical exposure manifest, all 240 screening records, six source-backed case packets with fixed task reference and Q/D eligibility; public progress/hashes only. If prerequisites remain missing, deliver a truthful data-readiness checkpoint with no live score.",
-    "source_frame": {
-      "index_url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR1/master.idx",
-      "form_type": "8-K",
-      "candidate_prefix": 240,
-      "strata": [
-        "availability",
-        "transmission",
-        "mechanism"
-      ],
-      "cases_per_stratum": 2
-    },
-    "prospective_pilot_budget": {
-      "development_cases_max": 6,
-      "generation_stages_per_arm": 3,
-      "fresh_hypotheses_and_first_action_in_same_stage": true,
-      "review_rounds": 2,
-      "experimental_worker_starts_including_retries_max": 8
-    },
-    "case_selection_rule": "Freeze source snapshot and prior-exposure manifest before output-blind screening; keep all 240 decisions. No selection by Astra failures, no post-ceiling replacement, no artificial same-page acquisition split, and no silent frame expansion when quotas are unmet.",
-    "live_preconditions": [
-      "Recover and audit prior experimental archives for known issuer/event exclusions; do not claim exposure completeness without records.",
-      "Acquire the official index snapshot and retain its exact bytes, URL, retrieval time and hash.",
-      "Complete all fixed-prefix screening records and select the first two eligible unique cases per stratum.",
-      "Freeze primary-source receipts, conservative availability, task-level references and Q/D eligibility before model output; audit their semantics.",
-      "Validate selected filing to initial-evidence binding and at-most-two-action reference reachability.",
-      "Prepare from a clean committed implementation and seal every input before dispatch; keep unknown provider metadata null."
+    "deliverable": "Separate version/opt-in protocol, explicit allowed actions/check IDs/announced checkpoints in shared requests, immutable raw proposal with case-level failure receipts, no evidence or time advancement for illegal action, explicit action cost and guard rules, focused regression tests and non-scoring replay of actual failed control choices.",
+    "new_experimental_worker_starts_max": 0,
+    "preserve": [
+      "P3-03 original raw failed responses, frozen commit and two consumed starts",
+      "No hidden wait-to-stop repair or semantic answer redraw",
+      "No source/ref/denominator edits based on model outputs",
+      "Unknown provider usage remains null",
+      "Six-case development cohort is now exposed; no unseen-confirmation claim"
     ],
+    "next_live_trial_rule": "A future genuine intervention trial must be separately specified and sealed prospectively; these actual P3-03 failures remain incomplete and cannot be rescored as a successful run.",
     "blocking_success_requirements": [
-      "No unseen confirmation cohort or sampling/precision plan has been frozen.",
-      "Actual comparable model usage/cost/latency and independent source adjudication are not established.",
-      "An eight-start two-arm integrated comparison does not isolate each module causally or establish full-product superiority."
+      "No complete initial-quality/depth/resolution comparison exists for P3-03.",
+      "No independent truth adjudication or unseen confirmation cohort is ready.",
+      "Comparable actual provider usage/cost/latency remains unmeasured."
     ]
   },
   "last_completed_date": "2026-12-03",
@@ -88,6 +70,48 @@
     "direction": "Measure fresh generated hypotheses and task-level outcomes before another algorithm intervention; preserve acceptance thresholds."
   },
   "latest_experiment": {
+    "id": "P3-03",
+    "data_role": "archival_development",
+    "case_count": 6,
+    "common_task_targets": 16,
+    "experimental_worker_starts": 2,
+    "accepted_generation_requests": 0,
+    "accepted_reviews": 0,
+    "failed_requests": 2,
+    "retries": 0,
+    "delivery_complete": false,
+    "comparison_evaluable": false,
+    "quality_delta": null,
+    "depth_delta": null,
+    "resolution_delta": null,
+    "pilot_gate_passed": false,
+    "failure_reason": "Both s0 responses selected unoffered wait in two cases; the frozen runner rejected each whole batch. Original delivery now requires at least10 total starts against unchanged cap8.",
+    "report": "../fresh-source-cohort/report.md",
+    "summary": "../fresh-source-cohort/execution-public.json",
+    "actual_provider_telemetry": null
+  },
+  "latest_work_unit": {
+    "id": "P3-03",
+    "kind": "source_cohort_preparation_and_attempted_live_pilot",
+    "status": "data_complete_execution_incomplete",
+    "experimental_worker_starts": 2,
+    "new_benchmark_scores": false,
+    "real_cases_assembled": 6,
+    "source_records_screened": 240,
+    "main_documents_read": 239,
+    "eligible_after_dedup": 55,
+    "report": "../fresh-source-cohort/report.md",
+    "readiness": "../fresh-source-cohort/source-readiness.json",
+    "execution": "../fresh-source-cohort/execution-public.json",
+    "effect_on_non_improvement_counter": "unchanged; no complete scored comparison",
+    "integrity_verified": true,
+    "source_preconditions_passed": true,
+    "private_archive_status": "persisted_and_extracted_replay_verified_incomplete",
+    "private_archive_name": "Hypogen_P3_source_cohort_replay_20261203.zip",
+    "private_archive_sha256": "742c078f2eef424327c64ae4c9f36b99039192050b7d2047d05ed4142e0569e3",
+    "persistence": "../fresh-source-cohort/persistence.json"
+  },
+  "latest_completed_experiment": {
     "id": "P3-01",
     "data_role": "archival_development",
     "cases": 6,
@@ -106,18 +130,5 @@
     "report": "../verified-check-value/report.md",
     "summary": "../verified-check-value/summary-public.json",
     "actual_provider_telemetry": null
-  },
-  "latest_work_unit": {
-    "id": "P3-02",
-    "kind": "implementation_and_evaluation_readiness",
-    "status": "implementation_complete_live_data_pending",
-    "experimental_worker_starts": 0,
-    "new_benchmark_scores": false,
-    "real_cases_assembled": 0,
-    "source_records_screened": 0,
-    "report": "../fresh-generation-check/report.md",
-    "readiness": "../fresh-generation-check/readiness.json",
-    "effect_on_non_improvement_counter": "unchanged; no new scored intervention",
-    "software_tests_passed": 173
   }
 }
