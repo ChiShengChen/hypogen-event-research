@@ -2,12 +2,12 @@
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
   "status": "active",
-  "phase": "prepare_fresh_generation_check_protocol",
+  "phase": "assemble_fresh_generation_source_cohort",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
-  "last_completed_iteration": 1,
-  "last_record": "iterations/0001-verified-check-value.md",
+  "last_completed_iteration": 2,
+  "last_record": "iterations/0002-fresh-generation-readiness.md",
   "confirmation_attempts_started": 0,
   "confirmation_ready": false,
   "scoped_success": false,
@@ -30,18 +30,29 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-02",
-    "goal": "Integrate fresh hypothesis generation, first questions and two-action source-grounded updating; freeze a strong direct-Astra control, task-level reference and new case selection rules before inference.",
-    "scope": "One opt-in integration and evaluation-readiness work unit; no new quality-improvement prompt or production default change.",
+    "id": "P3-03",
+    "goal": "Assemble and audit six fresh archival development cases from the frozen SEC source prefix; seal data, selection and evaluation prerequisites before any inference.",
+    "scope": "One source-cohort preparation work unit; run the integrated comparison only if all preconditions are complete within the same existing budget.",
     "inspect_first": [
-      "benchmarks/verified_check_core.py",
-      "benchmarks/verified_check_trial.py",
-      "research_app/hypothesis_tree.py",
-      "research_app/hypothesis_questions.py",
-      "docs/experiments/hypothesis-quality-depth/rubric.md",
-      "docs/experiments/verified-check-value/report.md"
+      "docs/experiments/fresh-generation-check/source-selection.md",
+      "docs/experiments/fresh-generation-check/protocol.json",
+      "docs/experiments/fresh-generation-check/readiness.json",
+      "benchmarks/fresh_generation_selection.py",
+      "benchmarks/fresh_generation_trial.py",
+      "docs/experiments/autonomous-iteration/iterations/0002-fresh-generation-readiness.md"
     ],
-    "deliverable": "Opt-in fresh-generation adapter, necessary tests, prospective protocol, source sampling frame and explicit case-level Q/D/completion denominators. Live pilot remains pending until task-level reference and missing/stop rules are fixed.",
+    "deliverable": "Private official index snapshot/retrieval receipt, historical exposure manifest, all 240 screening records, six source-backed case packets with fixed task reference and Q/D eligibility; public progress/hashes only. If prerequisites remain missing, deliver a truthful data-readiness checkpoint with no live score.",
+    "source_frame": {
+      "index_url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR1/master.idx",
+      "form_type": "8-K",
+      "candidate_prefix": 240,
+      "strata": [
+        "availability",
+        "transmission",
+        "mechanism"
+      ],
+      "cases_per_stratum": 2
+    },
     "prospective_pilot_budget": {
       "development_cases_max": 6,
       "generation_stages_per_arm": 3,
@@ -49,13 +60,19 @@
       "review_rounds": 2,
       "experimental_worker_starts_including_retries_max": 8
     },
-    "case_selection_rule": "Freeze source index, time window, ordering and task-structure eligibility before outputs; retain exclusions. No selection by Astra failures, no replacement after ceiling results, no artificial split of same-page acquisition.",
+    "case_selection_rule": "Freeze source snapshot and prior-exposure manifest before output-blind screening; keep all 240 decisions. No selection by Astra failures, no post-ceiling replacement, no artificial same-page acquisition split, and no silent frame expansion when quotas are unmet.",
+    "live_preconditions": [
+      "Recover and audit prior experimental archives for known issuer/event exclusions; do not claim exposure completeness without records.",
+      "Acquire the official index snapshot and retain its exact bytes, URL, retrieval time and hash.",
+      "Complete all fixed-prefix screening records and select the first two eligible unique cases per stratum.",
+      "Freeze primary-source receipts, conservative availability, task-level references and Q/D eligibility before model output; audit their semantics.",
+      "Validate selected filing to initial-evidence binding and at-most-two-action reference reachability.",
+      "Prepare from a clean committed implementation and seal every input before dispatch; keep unknown provider metadata null."
+    ],
     "blocking_success_requirements": [
-      "A task-level reference independent of both arms self-selected hypotheses must replace the fixed-hypothesis reference-ID completion scorer for the new task.",
-      "Case-level Q/D aggregation and zero-candidate, missing-output, legitimate-stop and completion denominators must be fixed before live inference.",
       "No unseen confirmation cohort or sampling/precision plan has been frozen.",
       "Actual comparable model usage/cost/latency and independent source adjudication are not established.",
-      "An eight-start two-arm integrated comparison does not isolate the causal contribution of individual generation, selection or question modules."
+      "An eight-start two-arm integrated comparison does not isolate each module causally or establish full-product superiority."
     ]
   },
   "last_completed_date": "2026-12-03",
@@ -89,5 +106,18 @@
     "report": "../verified-check-value/report.md",
     "summary": "../verified-check-value/summary-public.json",
     "actual_provider_telemetry": null
+  },
+  "latest_work_unit": {
+    "id": "P3-02",
+    "kind": "implementation_and_evaluation_readiness",
+    "status": "implementation_complete_live_data_pending",
+    "experimental_worker_starts": 0,
+    "new_benchmark_scores": false,
+    "real_cases_assembled": 0,
+    "source_records_screened": 0,
+    "report": "../fresh-generation-check/report.md",
+    "readiness": "../fresh-generation-check/readiness.json",
+    "effect_on_non_improvement_counter": "unchanged; no new scored intervention",
+    "software_tests_passed": 173
   }
 }
