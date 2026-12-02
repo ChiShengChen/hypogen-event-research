@@ -1,0 +1,147 @@
+{
+  "study": "Fixed-pool objective selector pilot",
+  "validated_at_utc": "2026-12-02T08:24:07.815133+00:00",
+  "baseline_main_commit": "78baffa0b1ce74e87a46ddea41170c95c99dad45",
+  "generation_baseline_commit": "247584b64b300dd7c7a5e2d45f46d746bfcb9355",
+  "local_frozen_implementation_commit": "0487032a2bcb72c27ca1637b1af6ed89dc6c36b4",
+  "local_commit_note": "Local implementation checkpoint; public PR uses the same sealed file bytes and records their hashes. The protocol and all six requests were sealed before any new ratings.",
+  "seal_sha256": "a7c0b4e692e53a46e70a44459277c08a323e03229ce8b0e2ca03205d9b86446d",
+  "code_and_method_hashes": {
+    "benchmarks/hypothesis_selector.py": "e7fa4cd221508f450c280bb87ea8f046f5a3d5e49facc393eed3f819562f52d3",
+    "benchmarks/objective_selector_trial.py": "592e5e5d1054bfe032d667ddfffd1a9682c73653f115462be395e503412d01ea",
+    "docs/experiments/objective-selector/formulas.md": "7f9711786b543ae50b36d6e022a1bbb54fed42f150487f0d75344ff786650bf7",
+    "docs/experiments/objective-selector/plan.md": "c09041dac7b893f8a49630f1be4df0ec0a6a639514cf7dc9fef3172ec6f1051c",
+    "docs/experiments/objective-selector/protocol.json": "aaf1610cc163b7f2df4001e51717c48d22068ed4ff44187115d71cfcd15b8b78",
+    "docs/experiments/objective-selector/references.md": "86ad6f0df315f165c6db5c66ff4e4265dae52c67c66594b3576bfebe68ace45b",
+    "docs/experiments/objective-selector/review-rubric.md": "662fcd84568a8c3adcffa3d91c8946a0d9ecd6cda6ae3139248c115748eb9f4b"
+  },
+  "python_version": "3.12.16",
+  "checks": {
+    "sealed_files_unchanged": true,
+    "sealed_file_count": 7,
+    "original_source_file_hashes_match": true,
+    "original_source_file_count": 17,
+    "literal_candidate_pools_equal_original": true,
+    "literal_candidate_count": 68,
+    "case_contexts_equal_original": true,
+    "case_count": 8,
+    "source_order_matches_original_selected_ids": true,
+    "actual_trial_report_replay_byte_identical": true,
+    "replayed_artifacts_sha256": {
+      "summary-public.json": "c3b4941f818f56a24561baabc3428e931c228f5e1e4eea225adc02eca1d72e9e",
+      "selections.json": "33f3b46b55ab9d166cee4d6d61997c54c2ff49b15c60eeb0a5e8736f59f1c6c6",
+      "accepted/selection.json": "91a57511741bef24bfb59f33edb8457c97558b3cfd295b97fc0eb8cc1ab86c29",
+      "accepted/evaluation1.json": "835b79b25445ced852067d96a1fe5a3f82bc2b9add29577af2c3b998a9cea865",
+      "accepted/evaluation2.json": "69a1291a12a4afa4969099311bcc64a210ee42190eff717d99db071f0a28caf9"
+    },
+    "public_summary_byte_identical_to_trial_output": true,
+    "public_summary_sha256": "c3b4941f818f56a24561baabc3428e931c228f5e1e4eea225adc02eca1d72e9e",
+    "unit_tests_passed": 32,
+    "unit_test_failures": 0,
+    "production_defaults_changed": false,
+    "full_production_suite_run": false
+  },
+  "commands": [
+    {
+      "command": "python -m benchmarks.objective_selector_trial verify --out output/objective-selector-20261202",
+      "exit_code": 0,
+      "log_sha256": "976790e29ed28f57055add9b378f92985620ac96af4153bdb1794e090b167e6a"
+    },
+    {
+      "command": "python -m benchmarks.objective_selector_trial report --out output/objective-selector-20261202",
+      "exit_code": 0,
+      "log_sha256": "123f80e9ad73d10e4167489c717ac6e85f5b9f9901473075357eb9fd253ad038"
+    },
+    {
+      "command": "python -m unittest tests.test_hypothesis_selector tests.test_objective_selector_trial -v",
+      "exit_code": 0,
+      "log_sha256": "da05dd51a2f57eaef269d88decf66a289dbaf84f368614674a3302a729c352ee"
+    }
+  ],
+  "execution": {
+    "candidate_assessments": 204,
+    "selection_rounds": 1,
+    "evaluation_rounds": 2,
+    "reviewer_request_slots": 6,
+    "completed_slots": 6,
+    "request_retries": 0,
+    "new_generation_requests": 0,
+    "new_question_requests": 0,
+    "requested_model": "gpt-6.2-astra",
+    "reviewer_context": "fork_turns=none for all six workers; method labels hidden, no selector labels in evaluation packets",
+    "provider_snapshot": null,
+    "provider_calls": null,
+    "provider_tokens": null,
+    "provider_cost_usd": null,
+    "provider_inference_latency_seconds": null
+  },
+  "review_receipts": {
+    "evaluation1": {
+      "evaluation1-b1": {
+        "answer_sha256": "66a7b40bac6be307eb31be963bb42a171b80c1b46c02a1ecef0bf0ca60855d09",
+        "dispatch_sha256": "aa516ce22ca394566bf73e212ea619619c856f6a62bc11e5d1bd1c17adc3b974",
+        "request_sha256": "087a0ec6d7077dfc5f50cee5328922f0ffc647006b6928b1d223122b6e4e5a24"
+      },
+      "evaluation1-b2": {
+        "answer_sha256": "12d21274a21d14a38481cbdd505febd8d728417d9ace930342a980fb201aff98",
+        "dispatch_sha256": "9f3d143619f2b9be88d3173ba68356041f058a949207442875cbbca49d6e163e",
+        "request_sha256": "246251062d0e5dd9b8bd4d9881ca7fb44b3bef8c12b8058d75178111077a1017"
+      }
+    },
+    "evaluation2": {
+      "evaluation2-b1": {
+        "answer_sha256": "9a39106acd9bf2793ec94efae7a19236aa97be83837547ee2c845614c3d018ce",
+        "dispatch_sha256": "710ee7ea09e9fe1b5b9b3ccc6049c1d08ed5ade8cf70b7b11b2c1af57be01431",
+        "request_sha256": "fae68143141c6e4d22dbc625cea22f41dc919406ea0026bf2d57eccfc0643602"
+      },
+      "evaluation2-b2": {
+        "answer_sha256": "9c6ed33bb8d2071c8493ea4b2c0752304b6d9032802760f8b5447ed1f2aa5656",
+        "dispatch_sha256": "cc1f2274c0c0a6b70d1b81f94b4f68c92aff16db0c96676064ac6ee92d704aca",
+        "request_sha256": "f1eda9f8f7bc682f73ec10d8e57282bc2a68c4e6fca09ff994a34b3144289fc6"
+      }
+    },
+    "selection": {
+      "selection-b1": {
+        "answer_sha256": "468ddc38469ff5ca2701e87e9b5262e3ca795c5838184d68045b27744b3de160",
+        "dispatch_sha256": "3f8f6c21e8ed379c25ba6e13a67178ac7e00b6bbab8edf3083ff3157e9180454",
+        "request_sha256": "ec780fcedc6302b7a9a9f2525124ed1c1a133c482ec632d9d1c03825437ed77e"
+      },
+      "selection-b2": {
+        "answer_sha256": "ed565776efc8ff2f3ec8617844d52c21118c393e48663456c8008d848f66cdaa",
+        "dispatch_sha256": "3db5397fa9c88f35e2801f2748925883b1f29026a3f8b42c267a777ea6472faf",
+        "request_sha256": "485bb32fa8ed78e38a9978315d58555ea50b0aa7179e1a217d3c95e8c47e582f"
+      }
+    }
+  },
+  "scope": "Development-case fixed-pool selector effect; not new generation, question depth, causal truth, unseen generalization, cost efficiency or comprehensive superiority to Astra.",
+  "publication_scope": "Code, method, references, derived numeric summaries and integrity hashes only; raw source packets, requests, answers and private maps remain outside the public PR.",
+  "posthoc_evaluation_agreement": {
+    "posthoc_read_only_diagnostic": true,
+    "candidate_count": 68,
+    "axis_rating_pairs": 408,
+    "axis_disagreements": 27,
+    "axis_disagreement_fraction": 0.0661764705882353,
+    "max_absolute_axis_difference": 1,
+    "candidate_total_score_disagreements": 26,
+    "mean_absolute_total_score_difference": 0.39705882352941174,
+    "mean_signed_total_score_difference_round2_minus_round1": -0.07352941176470588,
+    "boolean_or_flag_disagreements": {
+      "goal_aligned": 1,
+      "supported_mechanism": 3,
+      "actionable_next_step": 0,
+      "major_error_flags": 0
+    },
+    "within_case_candidate_pairs": 287,
+    "same_family_relation_disagreements": 6,
+    "same_family_disagreement_fraction": 0.020905923344947737,
+    "interpretation": "Agreement between two isolated workers using the same requested model does not establish calibration or eliminate shared bias."
+  },
+  "private_replay_archive": {
+    "filename": "Hypogen_selector_replay_20261202.zip",
+    "sha256": "1dc244b231691247283dbd490fc00ba9bbce6756833344588f66a95566ade9ef",
+    "bytes": 176504,
+    "entries": 33,
+    "zip_crc_verified": true,
+    "contents": "Private source snapshot, requests, responses, dispatch, maps, accepted labels, selections, verification logs, replay README and checksums; no repository code."
+  }
+}

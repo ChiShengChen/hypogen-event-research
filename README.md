@@ -147,6 +147,8 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+[目標函數與候選選擇先導（2026-12-02）](docs/experiments/objective-selector/README.md)：在八案封存候選池上比較原順序、品質門檻、品質排序及機制去重排序；包含 P0–P4 計畫、18 個公式、原始文獻、分開評分與驗收的覆核及重播程式。Hypogen 本輪新盲評由 9.54 提升至 11.23/12，交付由 24 減至 18 條；與直接 Astra 的五案配對均分持平，但仍低於同樣套用選擇器的 Astra。這是選擇層的開發案例結果，production 預設維持既有行為。
+
 [假說品質與下一問深度配對比較（2026-12-01）](docs/experiments/hypothesis-quality-depth/README.md)：8 案新推論、兩輪匿名模型覆核；可配對假說均分為 Hypogen 10.90/12、直接 Astra 11.30/12，下一問為 7.86/8 與 7.71/8。附方法規格、逐案數值摘要與重播程式；完整原始資料另行交付研究者，本輪未證明全面品質領先。
 
 財務傳導評測沿著原稿、機械放行和最終輸出追查失分。E1 固定候選池比較選擇方法，E2b 固定證據比較生成契約，E3 比較依必要前提及 VOC 選擇查證後，能否在兩步內正確更新假說。[實驗與重播指令](docs/experiments/hypothesis-improvement/README.md)
