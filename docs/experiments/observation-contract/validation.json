@@ -1,0 +1,147 @@
+{
+  "validated_at_utc": "2026-12-02T09:25:34.886309+00:00",
+  "python_version": "3.12.16",
+  "baseline_main_commit": "734afc6550f2ce377024403587fa96ef693085ca",
+  "frozen_implementation_local_commit": "d69f1addefe87542d10d367135976103085a105b",
+  "revision_seal_sha256": "43caa6dd0964e67cd9572260c26f435b82afdbea6f043acbf9eecadfeb0dd1d6",
+  "code_and_method_hashes": {
+    "benchmarks/objective_selector_trial.py": "592e5e5d1054bfe032d667ddfffd1a9682c73653f115462be395e503412d01ea",
+    "benchmarks/observation_contract_trial.py": "30b125b80599f07a5e069e4977c75cb8e7b83dc9314a81a429af38c7d0a985b1",
+    "docs/experiments/observation-contract/formulas.md": "46902a02c2b9f6ed407a32c40d904fb93025dff182de0d35a512cca1046d528e",
+    "docs/experiments/observation-contract/plan.md": "80e8ee1a4077e45d44919797f5bef8aa585eadd5f7c593d50dd30bdf1913ff3a",
+    "docs/experiments/observation-contract/protocol.json": "2b41a2d7f54eaa6c7e4e78041fb19efa825c6d9ac82fb22b3a1f7398266f2552",
+    "docs/experiments/observation-contract/references.md": "9675cab5868fe4376fbce63236e5d022769b61bf6a1b3daf5aa61f0f0291802c",
+    "docs/experiments/observation-contract/review-rubric.md": "47e415f95e03000fe8253b3a2cfbbcd5fb31fa5d777ed1c0e8755051e41b849d",
+    "research_app/observation_contract_cli.py": "5fdb2453a2f2653fa3f75dcd7372cfcc90d4615260c8cd9cc621b996739f0cf8",
+    "research_app/observation_contracts.py": "7a8fc1c64897f4f6be363cb084284a6e04bf120cef6b2adf8a86aee19c7092fb"
+  },
+  "checks": {
+    "unit_tests_passed": 79,
+    "core_cli_and_p2_runner_tests": 47,
+    "p1_selector_regression_tests": 32,
+    "unit_test_failures": 0,
+    "parent_literals_unchanged": 12,
+    "case_contexts_unchanged": 4,
+    "p1_source_hashes_match": true,
+    "source_hash_count": 4,
+    "production_defaults_changed": false,
+    "sealed_files_unchanged": true,
+    "sealed_file_count": 9,
+    "actual_trial_report_replay_byte_identical": true,
+    "replay_artifacts_sha256": {
+      "summary-public.json": "7aac7338f9146539ec1a1b4ffed1917cdf00148ae3b5cb0360926ada697e0000",
+      "accepted/evaluation1.json": "647382aa32bf731522190acc5d6a64af06a11dff717440d2eb76329b5e8f7783",
+      "accepted/evaluation2.json": "abbc7ad0ee09023dcedd9217662a6ab67fb1f406406cc435948c319f017b086a",
+      "accepted/revisions.json": "3c626568969011051210ff83437865cc5e2e037c515595510c131aa8bd623cd8"
+    },
+    "public_summary_byte_identical_to_trial_output": true,
+    "full_production_suite_run": false
+  },
+  "test_command": "python -m unittest tests.test_observation_contracts tests.test_observation_contract_cli tests.test_observation_contract_trial tests.test_hypothesis_selector tests.test_objective_selector_trial -v",
+  "test_log_sha256": "1afc9fcc95e489c3355aac9aa79b99916ef9508d5a6c7ee4de27325ddea9f0d3",
+  "scope": "Four known diagnostic cases with fixed parents; model judgments and semantic review remain separate from structural validation.",
+  "evaluation_seal_sha256": "c394fcd9c9b356c161c31e7e2a1934dddb9f5fbdce162aa6c8d4694dc0e8adfb",
+  "public_summary_sha256": "7aac7338f9146539ec1a1b4ffed1917cdf00148ae3b5cb0360926ada697e0000",
+  "replay_command": "python -m benchmarks.observation_contract_trial report --out output/observation-contract-20261202",
+  "replay_log_sha256": "3e55e2f93ecf44326c2c33d12e7f4a4f8d0a6ce0bb992a965f6aeb78b9e03638",
+  "execution": {
+    "revision_request_slots": 4,
+    "evaluation_request_slots": 4,
+    "completed_request_slots": 8,
+    "accepted_revisions": 24,
+    "evaluated_versions": 36,
+    "evaluation_assessments": 72,
+    "request_retries": 0,
+    "new_parent_generation_requests": 0,
+    "question_requests": 0,
+    "live_evidence_checks": 0,
+    "requested_revision_model": "gpt-6.2-astra",
+    "requested_reviewer_model": "gpt-6.2-astra",
+    "worker_context": "fork_turns=none for all eight planned workers; evaluation sees no contracts, arm/method labels or prior scores",
+    "provider_snapshot": null,
+    "provider_calls": null,
+    "provider_tokens": null,
+    "provider_cost_usd": null,
+    "provider_inference_latency_seconds": null
+  },
+  "receipts": {
+    "revision": {
+      "contract_revision-b1": {
+        "answer_sha256": "9bad557c5e74d4661d3c1a2534979ca768201af82ecd0a543718af74afcd9ccb",
+        "dispatch_sha256": "068978dde1f3fe0933ed420c645aef278c337302914e48effedaeff746f78bcd",
+        "request_sha256": "826928609a3a67e1ea0753f98b2a75868266375d224af61437f63e8e0bc81a9d"
+      },
+      "contract_revision-b2": {
+        "answer_sha256": "f20782e631e97b394fd38d7b73ff1abd1282fbdef04ef46a4cca1d93524dc06c",
+        "dispatch_sha256": "74bd9e1129189da8197d438c297ff71010f90f77c6447e971a82ba9eeda5042b",
+        "request_sha256": "a128c5348d781bbe049213dd4bcc4cbba3744f09792b222040a7725e26d76e76"
+      },
+      "plain_revision-b1": {
+        "answer_sha256": "962b8d60c5755f6e4e31935272503da8c0ef1884b43a52a98c968b703a9b8c70",
+        "dispatch_sha256": "0f8da56e02b6bdc28508f20fbf842dd624cd761fe9bb825462e9a77a799a1deb",
+        "request_sha256": "c4c0c7b4078cf50bb281568da32f5a8a2d240e4fd8680256bab4e4d70c5eb7a3"
+      },
+      "plain_revision-b2": {
+        "answer_sha256": "fdca123a719abca9ba00ed0ca80d1f45bb112c43605ea3b2755ce202c9d4f76e",
+        "dispatch_sha256": "d7d128634fc1b33b71a0cf70ca49ddc791d42b8660d46fc28389543f6e03fbb0",
+        "request_sha256": "cc8be8f1b7aeab369df8b22dc8142e8a62023d0d7a664f41c293da5980b006dc"
+      }
+    },
+    "evaluation": {
+      "evaluation1": {
+        "evaluation1-b1": {
+          "answer_sha256": "0273309f3a5fd7ceebbbd5c18a10e4e06d9ee66765cb780d202c38ccb214cbb3",
+          "dispatch_sha256": "f16ace5edb3f0c0543df616cd0769d751ec6595fa01490e992fd61b68998ae88",
+          "request_sha256": "39476dfdcf1519b9fd9429a72c9205a5e782a21ce7188d364b99d75fffd4d2f7"
+        },
+        "evaluation1-b2": {
+          "answer_sha256": "618e8bfb78e2ee8d128f7d3671f36e0cdf801d15f777c5fcd009e2175d051184",
+          "dispatch_sha256": "bbef8a52e94450d1c05845ab852a10ba9b1ca9ddfb6d9b5cf1ac4a0eef7a1ab3",
+          "request_sha256": "08fa591b2c80fcbf6867053579d6bc0ff47e6c3904d91a11c6fefc22f1bccb5f"
+        }
+      },
+      "evaluation2": {
+        "evaluation2-b1": {
+          "answer_sha256": "f60416a5c86914deb50a010df50f4818a507d3ee26be60bb2d23ec55a1399f99",
+          "dispatch_sha256": "50469fce72bc58563776580a63dd7eb2c2b089c3b37884fc240ee82e38e3976d",
+          "request_sha256": "0dd3fb18b83ed1df1d7c4067ad4114a0cd33c8cc34029f369d9608b2de353129"
+        },
+        "evaluation2-b2": {
+          "answer_sha256": "aada7b4a05d2155bee896e0ae2920d656e44352a846b0354d4ab410701d7610a",
+          "dispatch_sha256": "55301193dfebfb8192d784da2ba7e70357fd36b78526b5a10f6c0140112e0f78",
+          "request_sha256": "9af324c479ebf82d86510b1a0a0387ae263269909d7e8dcd0f9769722abd2999"
+        }
+      }
+    }
+  },
+  "posthoc_evaluation_agreement": {
+    "posthoc_read_only_diagnostic": true,
+    "versions": 36,
+    "axis_pairs": 216,
+    "axis_disagreements": 25,
+    "axis_disagreement_fraction": 0.11574074074074074,
+    "total_score_disagreements": 16,
+    "total_score_mean_absolute_difference": 0.5277777777777778,
+    "mean_signed_total_score_round2_minus_round1": -0.08333333333333333,
+    "label_disagreements": {
+      "goal_alignment": 1,
+      "actionable_next_step": 0,
+      "claim_kind": 6,
+      "support_scope": 14,
+      "major_error_flags": 0
+    },
+    "interpretation": "Agreement of same-model proxy reviewers is not independent human validation, calibration or generalization."
+  },
+  "publication_scope": "Code, tests, method, formulas, references, derived numeric summaries and integrity hashes only; raw parents/evidence, requests, responses, reviewer rationales, contracts and private maps remain outside the public PR.",
+  "private_replay_archive": {
+    "filename": "Hypogen_P2_observation_contract_replay_20261202.zip",
+    "sha256": "204d792d72e049de570fd3e0a1fedfe1b2c74e6fd2ae64216522dc69aa715a98",
+    "bytes": 169872,
+    "entries": 41,
+    "zip_crc_verified": true,
+    "archive_only_data_replay_with_sealed_repository_code": true,
+    "regenerated_summary_byte_identical_to_public": true,
+    "contains_repository_code": false,
+    "contents": "Private parents/evidence, requests, responses, dispatch, mappings, accepted revisions/ratings, phase seals, verification logs, qualitative posthoc audit, replay README and checksums."
+  }
+}
