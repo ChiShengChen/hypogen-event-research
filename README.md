@@ -147,6 +147,8 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+[原目標完整度檢查 P2b（2026-12-02）](docs/experiments/goal-completeness/README.md)：新增保存報告的目標檢查 CLI 與文字對應驗證。四案相對一般修訂的目標涵蓋增加 0.0694/2、研究可用性持平、可否證性下降 0.1250/2，未通過事前共同門檻。保留兩臂對照、逐案／逐輪結果及可重播紀錄，維持可選用研究功能。
+
 [觀測契約與有界修訂 P2（2026-12-02）](docs/experiments/observation-contract/README.md)：新增保存假說的有界修訂 CLI 與兩階段封存評測。四個診斷案例中，Hypogen 的 F＋U 由原稿 2.125/4 提升至直接修訂 3.625/4；契約修訂為 3.042/4，主比較較直接修訂差 0.583。完整保留負結果、兩臂對照及支持範圍限制，尚未採用為 production 預設。
 
 [目標函數與候選選擇先導（2026-12-02）](docs/experiments/objective-selector/README.md)：在八案封存候選池上比較原順序、品質門檻、品質排序及機制去重排序；包含 P0–P4 計畫、18 個公式、原始文獻、分開評分與驗收的覆核及重播程式。Hypogen 本輪新盲評由 9.54 提升至 11.23/12，交付由 24 減至 18 條；與直接 Astra 的五案配對均分持平，但仍低於同樣套用選擇器的 Astra。這是選擇層的開發案例結果，production 預設維持既有行為。
