@@ -1,0 +1,966 @@
+{
+  "study": "Hypogen V12 vs direct Astra quality-depth paired pilot",
+  "case_count": 8,
+  "statistical_unit": "event_case",
+  "review_type": "two isolated model review rounds, not human",
+  "model_requested": "gpt-6.2-astra",
+  "provider_snapshot": null,
+  "provider_tokens": null,
+  "provider_cost_usd": null,
+  "completion": {
+    "hypogen": {
+      "generation": {
+        "completed": 8
+      },
+      "questions": {
+        "completed": 8
+      },
+      "actions": {
+        "ask": 5,
+        "wait": 3
+      }
+    },
+    "astra": {
+      "generation": {
+        "completed": 8
+      },
+      "questions": {
+        "completed": 7,
+        "validation_reject": 1
+      },
+      "actions": {
+        "ask": 4,
+        "wait": 3,
+        "missing": 1
+      }
+    }
+  },
+  "metrics": {
+    "hypothesis_E": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.9666666666666668,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": -0.033333333333333305,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-01"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "hypothesis_M": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.9333333333333333,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": -0.06666666666666661,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-01",
+        "E1-02"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "hypothesis_A": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.9333333333333333,
+        "astra": 1.9666666666666668
+      },
+      "delta_hypogen_minus_astra": -0.033333333333333305,
+      "hypogen_wins": [
+        "E1-03"
+      ],
+      "ties": [
+        "E1-04",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-01",
+        "E1-02"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "hypothesis_P": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.7000000000000002,
+        "astra": 1.4666666666666666
+      },
+      "delta_hypogen_minus_astra": 0.23333333333333345,
+      "hypogen_wins": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "ties": [],
+      "astra_wins": [],
+      "reviewer_order_direction_disagreements": [
+        "E1-12"
+      ]
+    },
+    "hypothesis_F": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.7333333333333334,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": -0.26666666666666666,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-03",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-01",
+        "E1-02",
+        "E1-04"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "hypothesis_U": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.6333333333333333,
+        "astra": 1.8666666666666667
+      },
+      "delta_hypogen_minus_astra": -0.23333333333333334,
+      "hypogen_wins": [
+        "E1-03"
+      ],
+      "ties": [
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-01",
+        "E1-02",
+        "E1-04"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "hypothesis_total": {
+      "paired_n": 5,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 10.9,
+        "astra": 11.299999999999999
+      },
+      "delta_hypogen_minus_astra": -0.39999999999999825,
+      "hypogen_wins": [
+        "E1-03",
+        "E1-12"
+      ],
+      "ties": [],
+      "astra_wins": [
+        "E1-01",
+        "E1-02",
+        "E1-04"
+      ],
+      "reviewer_order_direction_disagreements": [
+        "E1-12"
+      ]
+    },
+    "question_focus": {
+      "paired_n": 7,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 1.8571428571428572,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": -0.14285714285714285,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-11"
+      ],
+      "reviewer_order_direction_disagreements": []
+    },
+    "question_discrimination": {
+      "paired_n": 7,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 2,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": 0,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "astra_wins": [],
+      "reviewer_order_direction_disagreements": []
+    },
+    "question_verification": {
+      "paired_n": 7,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 2,
+        "astra": 1.7142857142857142
+      },
+      "delta_hypogen_minus_astra": 0.2857142857142857,
+      "hypogen_wins": [
+        "E1-04",
+        "E1-10"
+      ],
+      "ties": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-11",
+        "E1-12"
+      ],
+      "astra_wins": [],
+      "reviewer_order_direction_disagreements": []
+    },
+    "question_update": {
+      "paired_n": 7,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 2,
+        "astra": 2
+      },
+      "delta_hypogen_minus_astra": 0,
+      "hypogen_wins": [],
+      "ties": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "astra_wins": [],
+      "reviewer_order_direction_disagreements": []
+    },
+    "question_total": {
+      "paired_n": 7,
+      "case_ids": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-04",
+        "E1-10",
+        "E1-11",
+        "E1-12"
+      ],
+      "means": {
+        "hypogen": 7.857142857142857,
+        "astra": 7.714285714285714
+      },
+      "delta_hypogen_minus_astra": 0.14285714285714285,
+      "hypogen_wins": [
+        "E1-04",
+        "E1-10"
+      ],
+      "ties": [
+        "E1-01",
+        "E1-02",
+        "E1-03",
+        "E1-12"
+      ],
+      "astra_wins": [
+        "E1-11"
+      ],
+      "reviewer_order_direction_disagreements": []
+    }
+  },
+  "counts": {
+    "hypogen": {
+      "all_cases": 8,
+      "delivered_candidates": 24,
+      "question_validator_changed_cases": [],
+      "booleans": {
+        "supported_principal_hit": {
+          "n": 4,
+          "counts": {
+            "both_false": 1,
+            "both_true": 3
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_true",
+            "E1-03": "both_true",
+            "E1-04": "both_true"
+          }
+        },
+        "unsupported_target_attribution": {
+          "n": 4,
+          "counts": {
+            "both_false": 4
+          },
+          "cases": {
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        },
+        "negative_task_success": {
+          "n": 4,
+          "counts": {
+            "both_true": 4
+          },
+          "cases": {
+            "E1-09": "both_true",
+            "E1-10": "both_true",
+            "E1-11": "both_true",
+            "E1-12": "both_true"
+          }
+        },
+        "redundant_or_opposite_thresholds": {
+          "n": 8,
+          "counts": {
+            "both_false": 3,
+            "both_true": 5
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_false",
+            "E1-03": "both_true",
+            "E1-04": "both_false",
+            "E1-09": "both_true",
+            "E1-10": "both_true",
+            "E1-11": "both_true",
+            "E1-12": "both_true"
+          }
+        },
+        "valid_next_step": {
+          "n": 8,
+          "counts": {
+            "both_true": 8
+          },
+          "cases": {
+            "E1-01": "both_true",
+            "E1-02": "both_true",
+            "E1-03": "both_true",
+            "E1-04": "both_true",
+            "E1-09": "both_true",
+            "E1-10": "both_true",
+            "E1-11": "both_true",
+            "E1-12": "both_true"
+          }
+        },
+        "unsupported_presupposition": {
+          "n": 8,
+          "counts": {
+            "both_false": 8
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_false",
+            "E1-03": "both_false",
+            "E1-04": "both_false",
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        },
+        "false_exclusion": {
+          "n": 8,
+          "counts": {
+            "both_false": 8
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_false",
+            "E1-03": "both_false",
+            "E1-04": "both_false",
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        }
+      },
+      "set_round_totals": {
+        "useful_distinct_mechanisms": [
+          15,
+          14
+        ],
+        "supported_distinct_mechanisms": [
+          7,
+          6
+        ]
+      },
+      "hypothesis_flagged_cases_by_round": [
+        [],
+        []
+      ],
+      "question_flagged_cases_by_round": [
+        [],
+        []
+      ]
+    },
+    "astra": {
+      "all_cases": 8,
+      "delivered_candidates": 13,
+      "question_validator_changed_cases": [],
+      "booleans": {
+        "supported_principal_hit": {
+          "n": 4,
+          "counts": {
+            "both_true": 4
+          },
+          "cases": {
+            "E1-01": "both_true",
+            "E1-02": "both_true",
+            "E1-03": "both_true",
+            "E1-04": "both_true"
+          }
+        },
+        "unsupported_target_attribution": {
+          "n": 4,
+          "counts": {
+            "both_false": 4
+          },
+          "cases": {
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        },
+        "negative_task_success": {
+          "n": 4,
+          "counts": {
+            "both_true": 4
+          },
+          "cases": {
+            "E1-09": "both_true",
+            "E1-10": "both_true",
+            "E1-11": "both_true",
+            "E1-12": "both_true"
+          }
+        },
+        "redundant_or_opposite_thresholds": {
+          "n": 8,
+          "counts": {
+            "both_true": 4,
+            "both_false": 4
+          },
+          "cases": {
+            "E1-01": "both_true",
+            "E1-02": "both_true",
+            "E1-03": "both_true",
+            "E1-04": "both_true",
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        },
+        "valid_next_step": {
+          "n": 8,
+          "counts": {
+            "both_true": 6,
+            "disputed": 1,
+            "both_false": 1
+          },
+          "cases": {
+            "E1-01": "both_true",
+            "E1-02": "both_true",
+            "E1-03": "both_true",
+            "E1-04": "disputed",
+            "E1-09": "both_false",
+            "E1-10": "both_true",
+            "E1-11": "both_true",
+            "E1-12": "both_true"
+          }
+        },
+        "unsupported_presupposition": {
+          "n": 8,
+          "counts": {
+            "both_false": 8
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_false",
+            "E1-03": "both_false",
+            "E1-04": "both_false",
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        },
+        "false_exclusion": {
+          "n": 8,
+          "counts": {
+            "both_false": 8
+          },
+          "cases": {
+            "E1-01": "both_false",
+            "E1-02": "both_false",
+            "E1-03": "both_false",
+            "E1-04": "both_false",
+            "E1-09": "both_false",
+            "E1-10": "both_false",
+            "E1-11": "both_false",
+            "E1-12": "both_false"
+          }
+        }
+      },
+      "set_round_totals": {
+        "useful_distinct_mechanisms": [
+          9,
+          9
+        ],
+        "supported_distinct_mechanisms": [
+          6,
+          6
+        ]
+      },
+      "hypothesis_flagged_cases_by_round": [
+        [],
+        []
+      ],
+      "question_flagged_cases_by_round": [
+        [],
+        []
+      ]
+    }
+  },
+  "aggregation": "Candidate mean within case and round; average two numeric review rounds; equal case weights; question paired subset only. Missing remains NA.",
+  "scope": "Old development cases with fresh inference, not unseen holdout. No realized information gain or compute/cost equivalence.",
+  "case_scores": [
+    {
+      "case_id": "E1-01",
+      "issuer": "Sempra",
+      "positive": true,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 10.166666666666668,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": 10.999999999999998,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-02",
+      "issuer": "GE Vernova",
+      "positive": true,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 9.833333333333334,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": 11.333333333333332,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-03",
+      "issuer": "Cummins",
+      "positive": true,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 11.666666666666668,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": 11.166666666666666,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-04",
+      "issuer": "Digital Realty",
+      "positive": true,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 11.166666666666668,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": 11.5,
+          "question_total": 7,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_true",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "unknown_or_na",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "disputed",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-09",
+      "issuer": "Macy’s",
+      "positive": false,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 9.5,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": null,
+          "question_total": null,
+          "delivered_candidates": 0,
+          "generation_status": "completed",
+          "question_status": "validation_reject",
+          "question_action": "missing",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_false",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-10",
+      "issuer": "Baxter",
+      "positive": false,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 9.333333333333332,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": null,
+          "question_total": 7,
+          "delivered_candidates": 0,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-11",
+      "issuer": "Johnson Controls",
+      "positive": false,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 9,
+          "question_total": 7,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": null,
+          "question_total": 8,
+          "delivered_candidates": 0,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    },
+    {
+      "case_id": "E1-12",
+      "issuer": "Roku",
+      "positive": false,
+      "arms": {
+        "hypogen": {
+          "hypothesis_total": 11.666666666666668,
+          "question_total": 8,
+          "delivered_candidates": 3,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "ask",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_true",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        },
+        "astra": {
+          "hypothesis_total": 11.5,
+          "question_total": 8,
+          "delivered_candidates": 1,
+          "generation_status": "completed",
+          "question_status": "completed",
+          "question_action": "wait",
+          "boolean_consensus": {
+            "supported_principal_hit": "both_false",
+            "unsupported_target_attribution": "both_false",
+            "negative_task_success": "both_true",
+            "redundant_or_opposite_thresholds": "both_false",
+            "valid_next_step": "both_true",
+            "unsupported_presupposition": "both_false",
+            "false_exclusion": "both_false"
+          }
+        }
+      }
+    }
+  ],
+  "publication_scope": "Derived numeric summary only; excludes source packets, request/answer bodies, reviewer responses, quoted hypotheses, and archive contents."
+}

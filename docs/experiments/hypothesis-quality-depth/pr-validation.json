@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-01T12:22:27.840172+00:00",
+  "baseline_commit": "247584b64b300dd7c7a5e2d45f46d746bfcb9355",
+  "isolated_worktree": true,
+  "archive_checksums_verified": 224,
+  "original_experiment_answers_unchanged": 32,
+  "summary_equal_except_generated_at": true,
+  "new_model_inference": false,
+  "commands": [
+    {
+      "command": "python -m benchmarks.quality_depth_paired ingest-generation",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_paired prepare-questions",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_resume",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_paired export-review",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_review prepare",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_review ingest",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m benchmarks.quality_depth_report",
+      "exit_code": 0
+    }
+  ],
+  "validation_scope": "Artifact integrity and archived benchmark replay. Production app code unchanged.",
+  "whitespace_check": {
+    "authored_changes": "pass",
+    "sealed_rubric_exception": "Two existing Markdown hard-break lines at rubric.md:3-4 intentionally retained byte-for-byte; their original SHA-256 remains sealed."
+  },
+  "publication_scope": "Code, methodology and derived summary only. Raw archive was validated privately and is not included in this PR."
+}
