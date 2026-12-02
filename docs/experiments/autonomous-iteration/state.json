@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "active",
-  "phase": "p3_prepare_real_checks",
+  "status": "blocked",
+  "phase": "p3_01a_partial_preparation",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -19,7 +19,7 @@
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
       "delta_goal_coverage_out_of_2": 0.06944444444444442,
-      "delta_usefulness_out_of_2": 0.0,
+      "delta_usefulness_out_of_2": 0,
       "delta_falsifiability_out_of_2": -0.125,
       "joint_gate_passed": false
     },
@@ -30,19 +30,22 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-01",
-    "goal": "Reuse the E3 two-action executor with a clean direct-Astra control, actual source receipts and source-scope adjudication on fresh archival development cases.",
+    "id": "P3-01b",
+    "goal": "Recover verified private archival packet and Astra execution environment; run E3 integration and separate review before any live paired comparison.",
     "inspect_first": [
-      "benchmarks/hypothesis_evidence_e3.py",
-      "benchmarks/hypothesis_evidence_e3_live.py",
-      "docs/experiments/hypothesis-improvement/e3-voc-pilot/e3-voc-report.md",
-      "docs/experiments/goal-completeness/report.md"
+      "benchmarks/p3_source_scope.py",
+      "tests/test_p3_source_scope.py",
+      "docs/experiments/autonomous-iteration/iterations/0001-p3-source-scope.md"
     ],
-    "deliverable": "A frozen small P3 protocol and minimal opt-in implementation with truthful validation; run the bounded pilot only after source and baseline parity checks.",
     "blocking_success_requirements": [
-      "No unseen confirmation cohort or sampling/precision plan has been frozen.",
-      "No new end-to-end hypothesis/question generation has been evaluated under this program.",
-      "Actual comparable model usage/cost/latency and independent source adjudication are not established."
-    ]
-  }
+      "Private archival packet persistence failed: two AccessDeny responses.",
+      "Git clone unavailable due DNS; Codex CLI not found.",
+      "Full E3 integration, separate content review, paired protocol, independent source adjudication and actual usage not completed."
+    ],
+    "private_packet_sha256": "096f1c67a28fbbbfeed8629465f665f39e06c945bbfe082b9bbd82c59b65e2f4",
+    "new_model_workers": 0,
+    "paired_cases_evaluated": 0,
+    "formal_confirmation_attempts_started": 0
+  },
+  "last_iteration_record": "iterations/0001-p3-source-scope.md"
 }
