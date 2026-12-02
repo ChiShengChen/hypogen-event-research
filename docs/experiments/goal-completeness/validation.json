@@ -1,0 +1,180 @@
+{
+  "baseline_main_commit": "2254ff0e35e87add94b436151d4004790a43dce7",
+  "checks": {
+    "actual_trial_report_replay_byte_identical": true,
+    "case_version_counts": {
+      "E1-02": 15,
+      "E1-04": 15,
+      "E1-10": 3,
+      "E1-11": 3
+    },
+    "fixed_original_parents": 12,
+    "full_production_suite_run": false,
+    "hidden_method_arm_pairing_and_sidecars": true,
+    "identical_base_request_and_goal_spec_and_bounds": true,
+    "new_p2b_tests": 45,
+    "p2_p1_regression_tests": 79,
+    "prior_revised_cards_or_scores_included": false,
+    "production_defaults_changed": false,
+    "public_summary_byte_identical_to_trial_output": true,
+    "public_summary_scope_check": true,
+    "replay_artifacts_sha256": {
+      "accepted/evaluation1.json": "893cc1c94eff173de0592f8336bee0789346941a84a450378cdc8dd453c7bed7",
+      "accepted/evaluation2.json": "62f8f1faeff3b73f137b6092765e4650dff7233c38ef982b6e4e576728cc8273",
+      "accepted/revisions.json": "0dff7867cd028995add048538e51b25805998547e3a40b2bed42254317d13272",
+      "summary-public.json": "b773a5e2fda537b2470fc0ecdb1f4f0329491f59b5395d3fda3e118234f20f59"
+    },
+    "same_common_card_multisets_across_rounds": true,
+    "same_frozen_goal_specs_for_all_versions": true,
+    "sealed_code_and_method_files": 12,
+    "unchanged_case_contexts": 4,
+    "unit_test_failures": 0,
+    "unit_tests_passed": 124,
+    "versions_per_round": 36
+  },
+  "code_and_method_hashes": {
+    "benchmarks/goal_completeness_trial.py": "c27c726c8acf3e8d3dfdff86f67c05c2e0c36126fa6aa557476bbe514b47b5a1",
+    "benchmarks/objective_selector_trial.py": "592e5e5d1054bfe032d667ddfffd1a9682c73653f115462be395e503412d01ea",
+    "benchmarks/observation_contract_trial.py": "30b125b80599f07a5e069e4977c75cb8e7b83dc9314a81a429af38c7d0a985b1",
+    "docs/experiments/goal-completeness/formulas.md": "61ff2a48ee32e655b46c4ff4fa8898d2cd5a0d19643a7d66314c64c3f22777b4",
+    "docs/experiments/goal-completeness/plan.md": "c8cf8bed9174059f1acb8f2f301dbfa729b89b79c07170a29db62e1f6b85a2d8",
+    "docs/experiments/goal-completeness/protocol.json": "e7382a39f5471eeac020d686956046050d72a9727c99f9a33fc2eaac3778ff99",
+    "docs/experiments/goal-completeness/references.md": "40d80caf865708aac2d92520dd1a6894615916d51bab4a430200ba4f2639f47b",
+    "docs/experiments/goal-completeness/review-rubric.md": "aa79e93a53a2026488a38b95235c2905d016d3066b9ca918ffed90b2d68aec03",
+    "research_app/goal_completeness.py": "28dc94953c201c7b40bafa2f9746cd81bd9b086cffdfc0beed0818d04794000d",
+    "research_app/goal_completeness_cli.py": "825f421d1a48b3e1f6d2e7b121b9d8e3f83e5eeca6851c67ce6bbf0effa3b577",
+    "research_app/observation_contract_cli.py": "5fdb2453a2f2653fa3f75dcd7372cfcc90d4615260c8cd9cc621b996739f0cf8",
+    "research_app/observation_contracts.py": "7a8fc1c64897f4f6be363cb084284a6e04bf120cef6b2adf8a86aee19c7092fb"
+  },
+  "evaluation_seal_sha256": "d6af8e757b81bd3bbc5bb884bf74fc3ed0f4b0b5d9b46a792c7165cd7c723869",
+  "execution": {
+    "evaluation_assessments": 72,
+    "evaluation_request_slots": 4,
+    "live_evidence_checks": 0,
+    "new_parent_generation_requests": 0,
+    "provider_calls": null,
+    "provider_cost_usd": null,
+    "provider_inference_latency_seconds": null,
+    "provider_snapshot": null,
+    "provider_tokens": null,
+    "question_requests": 0,
+    "requested_reviewer_model": "gpt-6.2-astra",
+    "requested_revision_model": "gpt-6.2-astra",
+    "revision_count": 24,
+    "revision_request_slots": 4,
+    "version_count": 36
+  },
+  "frozen_implementation_local_commit": "0be2a2949c05f390dd52ca4ead49102d1ef2f792",
+  "goal_specs_sha256": "fe5a7bf589aab1d7dcd3aa513e17c532d178608b64444e52d8fcb3d7f347635f",
+  "independent_numeric_audit": {
+    "aggregates_checked": 12,
+    "agreement_versions_checked": 36,
+    "all_matched": true,
+    "auditor": "/root/p2b_protocol",
+    "case_arm_variant_round_records_checked": 48,
+    "comparisons_checked": 9,
+    "new_experimental_assessments": 0,
+    "round_comparisons_checked": 18,
+    "source": "Completed independent recomputation reported to root; no runner helper imports.",
+    "tolerance": 1e-10
+  },
+  "posthoc_evaluation_agreement": {
+    "axis_disagreements": 10,
+    "axis_pairs": 216,
+    "goal_requirement_disagreements": 7,
+    "goal_requirement_mean_absolute_difference": 0.06306306306306306,
+    "goal_requirement_pairs": 111,
+    "interpretation": "Same-model agreement is not independent human validation or truth; repeated versions and clauses are not independent cases.",
+    "label_disagreements": {
+      "actionable_next_step": 0,
+      "claim_kind": 12,
+      "goal_alignment": 0,
+      "major_error_flags": 1,
+      "support_scope": 13
+    },
+    "mean_signed_total_score_round2_minus_round1": -0.05555555555555555,
+    "posthoc_read_only_diagnostic": true,
+    "total_score_disagreements": 9,
+    "total_score_mean_absolute_difference": 0.2777777777777778,
+    "versions": 36
+  },
+  "private_replay_archive": {
+    "archive_only_data_replay_with_sealed_repository_code": true,
+    "bytes": 202010,
+    "contains_public_summary_or_report": false,
+    "contains_repository_code": false,
+    "entries": 43,
+    "filename": "Hypogen_P2b_goal_completeness_replay_20261202.zip",
+    "manifest_hashes_verified": true,
+    "readme_plain_markdown_verified": true,
+    "regenerated_summary_byte_identical_to_public": true,
+    "sha256": "81c643b6e4375ba4a024e7ca420d2b9d89a215be89d32680a0dad39038f26edb",
+    "zip_crc_verified": true
+  },
+  "public_summary_sha256": "b773a5e2fda537b2470fc0ecdb1f4f0329491f59b5395d3fda3e118234f20f59",
+  "publication_scope": "Code, tests, method, formulas, references, derived numeric summaries and integrity hashes only; original questions and goal clauses, parents/evidence, requests/responses, goal-check sidecars, reviewer rationales and private maps remain outside the public PR.",
+  "python_version": "3.12.16",
+  "receipts": {
+    "evaluation": {
+      "evaluation1": {
+        "evaluation1-b1": {
+          "answer_sha256": "0ddfe5147ae195eef36e13462d53f2e4f697109fcca1f9be632fc77661c67057",
+          "dispatch_sha256": "e27cd47fca9da02691dabace205e75cbb5d911f7bd50783b894a8510d233846b",
+          "request_sha256": "53981c6c41a5f70fd84b3cfc97b51dad8e07b326a5e1f1b0dc9db850415ab44a"
+        },
+        "evaluation1-b2": {
+          "answer_sha256": "9bdb23f1e5fd59d0608c4f80604489a8d791940adf04178ec970783e0c33b1aa",
+          "dispatch_sha256": "a5353c863ae963345659fd22125cf64579bbbb212f89b555842b9d8c44e43fbe",
+          "request_sha256": "da6851e8670c9b63337719103f9d9f122a37b8a0b525c2acb1b3a4ce5ce6bb7c"
+        }
+      },
+      "evaluation2": {
+        "evaluation2-b1": {
+          "answer_sha256": "3f8ec423a10970d852504060283cce9b3e8330b91c0a0301b98f51ede5b22dfc",
+          "dispatch_sha256": "a8e6aa3d03aa86b93ae40c87b5d0d9781c689a81229a4d32c52847b0d3494104",
+          "request_sha256": "56abed7d97b864c435bb2dc2f1b768062a8c46e394db2e3560d177c2c247bb47"
+        },
+        "evaluation2-b2": {
+          "answer_sha256": "c6947134d71e9f98dec696eb819471924c2a6bcea88facbf93a01dec93a3ab63",
+          "dispatch_sha256": "cb459ad51a3549a570c6724ed7af59e8f985deade0bf6eacd824b7a498640fb8",
+          "request_sha256": "64789721a5b08976f2b76c3c3c99ffebbffec11966ab1ae18781fc644c015d7e"
+        }
+      }
+    },
+    "revision": {
+      "goal_revision-b1": {
+        "answer_sha256": "fc9cf5743ca828858917cff64387b71da597f267807c86ec55842b364fb8dd68",
+        "dispatch_sha256": "dfa4c00d78a672e75b1304c43b14f0dd3e0d80bf991868efa8564ee2ff3e9878",
+        "request_sha256": "fc5f57f5f96e5d1c8641e286e9ed1c7696f708540cbfc80f3d061c8f8401f81f"
+      },
+      "goal_revision-b2": {
+        "answer_sha256": "d7fc693e7f37ea90c43abf223c4ccbffaa67cb691f8ee189378005737a2d137f",
+        "dispatch_sha256": "514aefc77829970aba5c60defc35bb48087f83e64d3f27e6391be19a6938b933",
+        "request_sha256": "f10888595bd602c94a1db3f9d5d5994273c09b6fdbe8fa12ac55bef902955ff6"
+      },
+      "plain_revision-b1": {
+        "answer_sha256": "eec8212a5878c6266ebde385382c1d4e3c99bb46230ea18c6d95ffbcb5289288",
+        "dispatch_sha256": "dee0b7b08246f5aec4204356b7a850ab6b32748b91243eac4596399a937bfbbe",
+        "request_sha256": "29ed317f72bca06920db06e8780aff9edb4067b05fcb10b6a47aeb120bb8538e"
+      },
+      "plain_revision-b2": {
+        "answer_sha256": "31418e8bf0a5f72cf08a420a1ffa65f3ea1e585012339faae40f4bbb06dcbd6b",
+        "dispatch_sha256": "81c793859b86aa4ec177902fe582d9b55bd019f435dad29e6a1fbe8959f49062",
+        "request_sha256": "f36297afd3901d9367be2e41f3e57b4d1828d79338c1ce8d3ba3c01d3f389878"
+      }
+    }
+  },
+  "request_retries": 0,
+  "revision_seal_sha256": "b9792a6eaa9f49f2201cb4d15128ea5ed352b4d1f3c3712d1cdbd8aa39d7cb6f",
+  "supplementary_semantic_audit": {
+    "blind_to_evaluation_scores": true,
+    "does_not_modify_scores": true,
+    "inspected_revisions": 24,
+    "not_an_additional_scoring_round": true,
+    "original_parents": 12,
+    "sha256": "cd9e86af0b7d5b168cc85ce49270ec65dc60cb73822af84351df91b5edd367df"
+  },
+  "test_command": "python -m unittest tests.test_goal_completeness tests.test_goal_completeness_cli tests.test_goal_completeness_trial tests.test_observation_contracts tests.test_observation_contract_cli tests.test_observation_contract_trial tests.test_hypothesis_selector tests.test_objective_selector_trial -v",
+  "test_log_sha256": "088e20b7839f440807a185612d76a244f86f5043f09620c36d2ae032838126c4",
+  "validated_at_utc": "2026-12-02T12:23:44.186967+00:00"
+}
