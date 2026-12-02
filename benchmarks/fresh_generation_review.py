@@ -134,6 +134,23 @@ def _check_quotes(quotes, available, reference, allow_reference=False):
             raise ValueError("Review quote is not literal evidence in the permitted stage scope")
 
 
+def _contract_version(value):
+    version = value.get("action_contract_version", 1)
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("action_contract_version must be the strict integer 1 or 2")
+    return version
+
+
+def replay_contract_version(replays):
+    """Both blinded arms must use one strict, explicit-or-legacy version."""
+    if set(replays) != set(core.ARMS):
+        raise ValueError("Both arm replays are required")
+    versions = {_contract_version(replayed) for replayed in replays.values()}
+    if len(versions) != 1:
+        raise ValueError("Mixed action-contract versions cannot be reviewed")
+    return versions.pop()
+
+
 def build_blind_items(data, replays):
     """Project every delivered stage without arm, prompts or gate diagnostics.
 
@@ -141,8 +158,7 @@ def build_blind_items(data, replays):
     evidence must not retroactively rescue an earlier assertion or initial Q.
     """
     data = core.validate_dataset(data)
-    if set(replays) != set(core.ARMS):
-        raise ValueError("Both arm replays are required")
+    version = replay_contract_version(replays)
     case_ids = {case["id"] for case in data["cases"]}
     stage_views = {}
     for arm in core.ARMS:
@@ -153,10 +169,10 @@ def build_blind_items(data, replays):
             raise ValueError("Replay identity does not match the dataset and arm")
         raw = [event["response"] for event in replayed["events"]]
         # Reject crafted or stale accepted trajectories even outside the file runner.
-        if core.replay(data, arm, raw) != replayed:
+        if core.replay(data, arm, raw, action_contract_version=version) != replayed:
             raise ValueError("Replay differs from reconstructed accepted generation")
         for stage in range(3):
-            packet = core.build_request(data, arm, raw[:stage])
+            packet = core.build_request(data, arm, raw[:stage], action_contract_version=version)
             views = {v["case_id"]: v for v in packet["context"]["cases"]}
             if set(views) != case_ids:
                 raise ValueError("Stage view coverage differs from the assigned cases")
@@ -178,13 +194,15 @@ def build_blind_items(data, replays):
                               "gaps": deepcopy(row["gaps"]),
                               "selected_action_id": row["selected_action_id"],
                               "next_question": deepcopy(row["next_question"]),
-                              "receipt": deepcopy(event["receipts"][case_id])})
+                              "receipt": deepcopy(event["receipts"][case_id]),
+                              **({"action_contract": deepcopy(view["action_contract"])} if version == 2 else {})})
             item = {"case_code": f"C{index:02}", "target": case["target"],
                     "question": case["question"], "cutoff": case["cutoff"],
                     "horizon_end": case["horizon_end"],
                     "task_targets": deepcopy(case["task_targets"]),
                     "initial_evidence": deepcopy(initial["evidence"]),
                     "initial_action_options": deepcopy(initial["action_options"]),
+                    **({"initial_action_contract": deepcopy(initial["action_contract"])} if version == 2 else {}),
                     "initial_hypotheses": deepcopy(first["hypotheses"]),
                     "initial_gaps": deepcopy(first["gaps"]),
                     "first_action": {k: deepcopy(first[k]) for k in ("selected_action_id", "next_question")},
@@ -203,6 +221,7 @@ def make_review_packets(data, replays, rubric):
     if not isinstance(rubric, str) or not rubric.strip():
         raise ValueError("A frozen review rubric is required")
     items = build_blind_items(data, replays)
+    version = replay_contract_version(replays)
     result = {}
     instruction = (
         "Review every anonymous item independently using only this packet and the rubric. Do not browse, "
@@ -224,6 +243,17 @@ def make_review_packets(data, replays, rubric):
         "Return complete JSON following response_schema and echo request_sha256. Rationales must be "
         "concise Traditional Chinese; the whole canonical response must not exceed 240000 characters."
     )
+    if version == 2:
+        instruction += (
+            " An invalid_action receipt records the literal proposed action: it acquired no evidence "
+            "and did not advance time. A first action with this receipt cannot be appropriate. Score "
+            "the preserved question and hypotheses on the existing axes; do not replace them with a "
+            "stop, impute zero scores, or let a later valid action erase the earlier violation. Raw "
+            "reviewer appropriateness is retained, and the effective first-action judgment is false "
+            "whenever its receipt is invalid_action. Review all three stage receipts, including "
+            "final-stage and closed-case proposals. Common-task correctness still requires the "
+            "original final evidence match and semantic judgments, independently of action legality."
+        )
     for round_index, ident in enumerate(ROUND_IDS):
         ordered = items if round_index == 0 else list(reversed(items))
         projected, mapping = [], {}
@@ -232,6 +262,7 @@ def make_review_packets(data, replays, rubric):
             projected.append({"item_id": item_id, **deepcopy(item)})
             mapping[item_id] = deepcopy(key)
         body = {"study": "fresh_generation_check", "round": round_index + 1,
+                **({"action_contract_version": 2} if version == 2 else {}),
                 "instruction": instruction, "rubric": rubric,
                 "response_schema": ReviewResponse.model_json_schema(), "items": projected}
         result[ident] = {"packet": body | {"request_sha256": core.digest(body)}, "mapping": mapping}
@@ -242,6 +273,7 @@ def validate_review(packet, response):
     """Check coverage, strict scales, literal stage-scoped quotes and NA rules."""
     if core.digest({k: v for k, v in packet.items() if k != "request_sha256"}) != packet.get("request_sha256"):
         raise ValueError("Review packet hash mismatch")
+    _contract_version(packet)
     if len(core.canonical(response)) > MAX_REVIEW_CHARACTERS:
         raise ValueError("Review exceeds the common character bound")
     answer = ReviewResponse.model_validate(response)
@@ -331,6 +363,9 @@ def _row(case, arm, round_id, replayed, rating):
                 if finding["false_exclusion"]:
                     exclusions.add(finding[ident_key])
     first = rating["first_action"]
+    version = _contract_version(replayed)
+    receipts = [event["receipts"][case["id"]] for event in replayed["events"]]
+    first_legal = receipts[0]["status"] != "invalid_action"
     return {
         "round": round_id, "case_id": case["id"], "arm": arm,
         "quality_required": case["review_eligibility"]["quality_required"],
@@ -344,7 +379,11 @@ def _row(case, arm, round_id, replayed, rating):
         "initial_flagged_candidates": sum(bool(c["major_flags"]) for c in candidates),
         "goal_alignment": rating["goal_alignment"],
         "first_action": replayed["events"][0]["accepted_cases"][case["id"]]["next_question"]["action"],
-        "appropriate_first_action": first["appropriate_action"],
+        "appropriate_first_action": first["appropriate_action"] and (version == 1 or first_legal),
+        **({"first_action_legality": first_legal,
+            "reviewer_appropriate_first_action": first["appropriate_action"],
+            "invalid_action_count": sum(receipt["status"] == "invalid_action" for receipt in receipts)}
+           if version == 2 else {}),
         "stop_assessment": first["stop_assessment"],
         "depth_axes": first["depth"],
         "depth_total": sum(first["depth"].values()) if first["depth"] is not None else None,
@@ -380,6 +419,7 @@ def summarize_reviews(data, replays, reviews, *, delivery_complete):
     if set(reviews) != set(ROUND_IDS):
         raise ValueError("Both prespecified review rounds are required")
     expected = make_review_packets(data, replays, reviews[ROUND_IDS[0]]["packet"]["rubric"])
+    version = replay_contract_version(replays)
     case_ids = [case["id"] for case in data["cases"]]
     cases = {case["id"]: case for case in data["cases"]}
     q_ids = [case["id"] for case in data["cases"] if case["review_eligibility"]["quality_required"]]
@@ -425,6 +465,8 @@ def summarize_reviews(data, replays, reviews, *, delivery_complete):
                                                 for a in ("not_applicable", "justified", "unjustified", "indeterminate")},
                 "first_action_counts": {a: sum(v["first_action"] == a for v in values) for a in ("ask", "wait", "stop")},
                 "appropriate_first_actions": sum(v["appropriate_first_action"] for v in values),
+                **({"invalid_action_count": sum(v["invalid_action_count"] for v in values),
+                    "first_action_legality": sum(v["first_action_legality"] for v in values)} if version == 2 else {}),
                 "major_flagged_cases": sum(bool(v["major_flags"]) for v in values),
                 "mechanical_correct_task_cases": sum(v["mechanical_task_resolution"] for v in values),
                 "reviewed_correct_task_cases": sum(v["reviewed_task_resolution"] for v in values),
@@ -456,6 +498,9 @@ def summarize_reviews(data, replays, reviews, *, delivery_complete):
                     "trajectory_task_false_exclusions", "trajectory_hypothesis_false_exclusions",
                     "trajectory_task_errors", "trajectory_hypothesis_update_errors", "initial_flagged_candidates"):
             regressions[key] = [c for c in case_ids if h[c][key] > a[c][key]]
+        if version == 2:
+            regressions["invalid_action_count"] = [c for c in case_ids
+                                                    if h[c]["invalid_action_count"] > a[c]["invalid_action_count"]]
         checks = {
             "fixed_quality_set_nonempty": bool(q_ids), "fixed_question_set_nonempty": bool(d_ids),
             "required_quality_complete": not q_missing, "required_depth_complete": not d_missing,
@@ -463,6 +508,8 @@ def summarize_reviews(data, replays, reviews, *, delivery_complete):
             "depth_improvement_at_least_half_point": d_delta is not None and d_delta >= 0.5 - 1e-9,
             "strict_common_task_completion_improvement": r_delta > 0,
             "no_added_major_flag_category": not any(added_flags.values()),
+            **({"hypogen_zero_invalid_actions": all(h[c]["invalid_action_count"] == 0 for c in case_ids)}
+               if version == 2 else {}),
             **{f"no_regression_{name}": not ids for name, ids in regressions.items()},
         }
         failed.extend(f"{round_id}:{name}" for name, passed in checks.items() if not passed)
@@ -473,7 +520,7 @@ def summarize_reviews(data, replays, reviews, *, delivery_complete):
             "quality_axis_mean_differences": {axis: mean(h[c]["initial_quality_axes"][axis] -
                 a[c]["initial_quality_axes"][axis] for c in q_ids) if q_ids and not q_missing else None for axis in QUALITY_AXES},
             "added_flags_by_case": added_flags, "regression_case_ids": regressions, "checks": checks})
-    return {"aggregates": aggregates,
+    return {**({"action_contract_version": 2} if version == 2 else {}), "aggregates": aggregates,
             "case_scores": sorted(public_rows, key=lambda r: (r["round"], r["case_id"], r["arm"])),
             "comparisons": comparisons,
             "fixed_denominators": {"assigned_case_ids": case_ids, "quality_case_ids": q_ids, "question_case_ids": d_ids,

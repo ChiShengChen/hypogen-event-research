@@ -22,6 +22,7 @@ from benchmarks.objective_selector_trial import canonical, digest, file_hash, re
 
 REPO = Path(__file__).resolve().parents[1]
 DOCS = Path("docs/experiments/fresh-generation-check")
+ACTION_DOCS = Path("docs/experiments/action-contract")
 MODEL = "gpt-6.2-astra"
 ROUND_IDS = ("review-1", "review-2")
 MAX_STARTS = 8
@@ -34,6 +35,30 @@ SEALED_FILES = [
     *[str(p.relative_to(REPO)) for p in sorted((REPO / "research_app").glob("*.py"))],
     *[str(DOCS / n) for n in ("plan.md", "protocol.json", "review-rubric.md", "formulas.md", "references.md", "source-selection.md")],
 ]
+ACTION_CONTRACT_FILES = [
+    "benchmarks/fresh_generation_actions.py",
+    *[str(ACTION_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "review-rubric.md", "references.md")],
+]
+
+
+def _contract_version(value):
+    if type(value) is not int or value not in (1, 2):
+        raise ValueError("action_contract_version must be the strict integer 1 or 2")
+    return value
+
+
+def _artifact_version(value):
+    """Absence is the original v1 format; an explicit value is always strict."""
+    return _contract_version(value.get("action_contract_version", 1))
+
+
+def _version_fields(version):
+    return {"action_contract_version": 2} if _contract_version(version) == 2 else {}
+
+
+def sealed_files(action_contract_version=1):
+    version = _contract_version(action_contract_version)
+    return SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
 
 
 def _read_utf8(path):
@@ -89,12 +114,14 @@ def history(root, arm):
 
 def _save_stage(root, data, stage):
     root = Path(root)
+    trial = read(root / "trial-seal.json")
+    version = _artifact_version(trial)
     requests, dependencies = {}, {}
     for arm in core.ARMS:
         past = history(root, arm)
         if len(past) != stage:
             raise ValueError("Both arms must complete the previous stage before advancing")
-        packet = core.build_request(data, arm, past)
+        packet = core.build_request(data, arm, past, action_contract_version=version)
         ident = request_id(arm, stage)
         path = root / "requests" / f"{ident}.json"
         write_once(path, packet)
@@ -104,7 +131,7 @@ def _save_stage(root, data, stage):
             for folder in ("responses", "events"):
                 name = f"{folder}/{old}.json"
                 dependencies[name] = file_hash(root / name)
-    value = _seal({"stage": stage, "trial_seal_sha256": read(root / "trial-seal.json")["seal_sha256"],
+    value = _seal({**_version_fields(version), "stage": stage, "trial_seal_sha256": trial["seal_sha256"],
                    "requests": requests, "dependencies": dependencies})
     write_once(root / "stage-seals" / f"stage-{stage}.json", value)
     return value
@@ -112,6 +139,7 @@ def _save_stage(root, data, stage):
 def verify_generation(root, complete=False):
     root = Path(root)
     seal, data = load_trial(root)
+    version = _artifact_version(seal)
     replays = {}
     for stage in range(core.STAGE_COUNT):
         path = root / "stage-seals" / f"stage-{stage}.json"
@@ -120,7 +148,8 @@ def verify_generation(root, complete=False):
                 raise ValueError("Generation stage has not been sealed")
             continue
         stage_seal = _check_seal(read(path))
-        if stage_seal["stage"] != stage or stage_seal["trial_seal_sha256"] != seal["seal_sha256"]:
+        if (_artifact_version(stage_seal) != version or stage_seal["stage"] != stage
+                or stage_seal["trial_seal_sha256"] != seal["seal_sha256"]):
             raise ValueError("Stage seal scope mismatch")
         expected_ids = {request_id(a, stage) for a in core.ARMS}
         if set(stage_seal["requests"]) != expected_ids:
@@ -138,13 +167,14 @@ def verify_generation(root, complete=False):
             if file_hash(saved) != stage_seal["requests"][ident]:
                 raise ValueError("Frozen generation request changed")
             past = history(root, arm)
-            if len(past) < stage or read(saved) != core.build_request(data, arm, past[:stage]):
+            if len(past) < stage or read(saved) != core.build_request(
+                    data, arm, past[:stage], action_contract_version=version):
                 raise ValueError("Generation request reconstruction mismatch")
     for arm in core.ARMS:
         past = history(root, arm)
         if complete and len(past) != core.STAGE_COUNT:
             raise ValueError("Generation response missing")
-        replayed = core.replay(data, arm, past)
+        replayed = core.replay(data, arm, past, action_contract_version=version)
         for stage, event in enumerate(replayed["events"]):
             if not (root / "stage-seals" / f"stage-{stage}.json").exists():
                 raise ValueError("Response has no preregistered stage")
@@ -176,6 +206,8 @@ def _pending(root, ident):
     rows = [r for r in dispatches(root) if r["request_id"] == ident]
     if not rows or (Path(root) / "attempt-results" / f"{rows[-1]['serial']:03}.json").exists():
         raise ValueError("A pending registered dispatch is required")
+    if _artifact_version(rows[-1]) != _artifact_version(read(Path(root) / "trial-seal.json")):
+        raise ValueError("Dispatch action-contract version mismatch")
     return rows[-1]
 
 def record_failure(root, ident, reason):
@@ -198,8 +230,10 @@ def _selection_inputs(data, selection, index_text, exclusion_text):
 
 
 def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
-            index_snapshot=None, exclusion_manifest=None):
+            index_snapshot=None, exclusion_manifest=None, action_contract_version=1):
     root = Path(root)
+    version = _contract_version(action_contract_version)
+    implementation_files = sealed_files(version)
     if root.exists():
         raise ValueError("Use a new output directory")
     if type(fixture) is not bool:
@@ -223,21 +257,21 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
         snapshots = {"selection-manifest.json": canonical(selection), "index-snapshot.txt": index_bytes,
                      "exclusion-manifest.json": exclusion_bytes}
         # A code/method commit must exist before the first real model output.
-        subprocess.run(["git", "ls-files", "--error-unmatch", *SEALED_FILES], cwd=REPO,
+        subprocess.run(["git", "ls-files", "--error-unmatch", *implementation_files], cwd=REPO,
                        check=True, capture_output=True)
-        subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *SEALED_FILES], cwd=REPO,
+        subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *implementation_files], cwd=REPO,
                        check=True, capture_output=True)
     reachability = core.reference_reachability(data)
     if not fixture and not all(row["reachable"] for row in reachability.values()):
         raise ValueError("A prefrozen common-task reference has no legal two-action evidence path")
-    hashes = {name: file_hash(REPO / name) for name in SEALED_FILES}
+    hashes = {name: file_hash(REPO / name) for name in implementation_files}
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     write_once(root / "source-snapshot.json", data)
     write_once(root / "private/reference-reachability.json", reachability)
     for name, contents in snapshots.items():
         _write_bytes_once(root / "private" / name, contents)
     private_hashes = {str(p.relative_to(root)): file_hash(p) for p in sorted((root / "private").iterdir())}
-    seal = _seal({"study": "fresh_generation_check", "version": 1, "prepared_at": utcnow(),
+    seal = _seal({**_version_fields(version), "study": "fresh_generation_check", "version": 1, "prepared_at": utcnow(),
                   "implementation_commit": commit, "dataset_sha256": core.digest(data),
                   "source_file_sha256": file_hash(root / "source-snapshot.json"), "sealed_files": hashes,
                   "private_preflight_files": private_hashes,
@@ -254,9 +288,10 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
 def load_trial(root):
     root = Path(root)
     seal = _check_seal(read(root / "trial-seal.json"))
+    version = _artifact_version(seal)
     if seal["study"] != "fresh_generation_check" or seal["version"] != 1:
         raise ValueError("Wrong study seal")
-    if set(seal["sealed_files"]) != set(SEALED_FILES):
+    if set(seal["sealed_files"]) != set(sealed_files(version)):
         raise ValueError("Sealed implementation coverage mismatch")
     if file_hash(root / "source-snapshot.json") != seal["source_file_sha256"]:
         raise ValueError("Private source snapshot changed")
@@ -310,8 +345,12 @@ def register_dispatch(root, ident, worker):
         raise ValueError("Retry budget exhausted")
     if any(r["worker"] == worker for r in rows):
         raise ValueError("Use a fresh worker identity for every registered start")
-    row = {"serial": len(rows) + 1, "request_id": ident, "worker": worker,
-           "requested_model": read(root / "trial-seal.json")["requested_model"], "request_sha256": packet["request_sha256"], "started_at": utcnow(),
+    trial = read(root / "trial-seal.json")
+    version = _artifact_version(trial)
+    if _artifact_version(packet) != version:
+        raise ValueError("Dispatch action-contract version mismatch")
+    row = {**_version_fields(version), "serial": len(rows) + 1, "request_id": ident, "worker": worker,
+           "requested_model": trial["requested_model"], "request_sha256": packet["request_sha256"], "started_at": utcnow(),
            "provider_calls": None, "provider_tokens": None, "provider_cost_usd": None,
            "provider_snapshot": None, "provider_inference_latency_seconds": None}
     write_once(root / "dispatches" / f"{row['serial']:03}.json", row)
@@ -319,7 +358,7 @@ def register_dispatch(root, ident, worker):
 
 def ingest_generation(root, ident, response_path):
     root = Path(root)
-    _, data, _ = verify_generation(root)
+    trial, data, _ = verify_generation(root)
     arm, stage = _generation_id(ident)
     past = history(root, arm)
     if len(past) != stage:
@@ -329,7 +368,7 @@ def ingest_generation(root, ident, response_path):
     write_once(root / "attempt-raw" / f"{pending['serial']:03}.json", {"response_text": raw_text})
     try:
         response = read(response_path)
-        event = core.accept_response(data, arm, past, response)
+        event = core.accept_response(data, arm, past, response, action_contract_version=_artifact_version(trial))
         if event["request_sha256"] != pending["request_sha256"]:
             raise ValueError("Dispatch/response hash mismatch")
     except (ValueError, TypeError) as error:
@@ -345,6 +384,8 @@ def ingest_generation(root, ident, response_path):
 
 def _evaluation_bundle(data, replays):
     rubric = (REPO / DOCS / "review-rubric.md").read_text(encoding="utf-8")
+    if review.replay_contract_version(replays) == 2:
+        rubric += "\n\n" + (REPO / ACTION_DOCS / "review-rubric.md").read_text(encoding="utf-8")
     return review.make_review_packets(data, replays, rubric)
 
 
@@ -360,7 +401,8 @@ def freeze_evaluation(root):
         maps[ident] = file_hash(root / "private" / f"{ident}-map.json")
     dependencies = {f"{folder}/{request_id(arm, stage)}.json": file_hash(root / folder / f"{request_id(arm, stage)}.json")
                     for folder in ("responses", "events") for arm in core.ARMS for stage in range(core.STAGE_COUNT)}
-    value = _seal({"trial_seal_sha256": trial["seal_sha256"], "requests": requests, "maps": maps,
+    value = _seal({**_version_fields(_artifact_version(trial)),
+                   "trial_seal_sha256": trial["seal_sha256"], "requests": requests, "maps": maps,
                    "generation_dependencies": dependencies})
     write_once(root / "evaluation-seal.json", value)
     return value
@@ -370,7 +412,9 @@ def load_evaluation(root):
     root = Path(root)
     trial, data, replays = verify_generation(root, complete=True)
     seal = _check_seal(read(root / "evaluation-seal.json"))
-    if seal["trial_seal_sha256"] != trial["seal_sha256"] or set(seal["requests"]) != set(ROUND_IDS) or set(seal["maps"]) != set(ROUND_IDS):
+    if (_artifact_version(seal) != _artifact_version(trial)
+            or seal["trial_seal_sha256"] != trial["seal_sha256"]
+            or set(seal["requests"]) != set(ROUND_IDS) or set(seal["maps"]) != set(ROUND_IDS)):
         raise ValueError("Evaluation seal scope mismatch")
     expected = {f"{folder}/{request_id(arm, stage)}.json" for folder in ("responses", "events")
                 for arm in core.ARMS for stage in range(core.STAGE_COUNT)}
@@ -420,6 +464,7 @@ def ingest_review(root, ident, response_path):
 
 def _attempt_summary(root, *, allow_pending=False):
     trial, _ = load_trial(root)
+    version = _artifact_version(trial)
     starts, accepted_ids, attempts = dispatches(root), set(), []
     expected_ids = {request_id(a, s) for a in core.ARMS for s in range(core.STAGE_COUNT)} | set(ROUND_IDS)
     serial_files = {f"{r['serial']:03}.json" for r in starts}
@@ -439,7 +484,10 @@ def _attempt_summary(root, *, allow_pending=False):
             stage_path = root / "stage-seals" / f"stage-{stage}.json"
             if not stage_path.exists() or row["request_id"] not in _check_seal(read(stage_path))["requests"]:
                 raise ValueError("Generation dispatch requires its frozen stage seal")
-        if row["requested_model"] != trial["requested_model"] or read(root / "requests" / f"{row['request_id']}.json")["request_sha256"] != row["request_sha256"]:
+        packet = read(root / "requests" / f"{row['request_id']}.json")
+        if (_artifact_version(row) != version or _artifact_version(packet) != version
+                or row["requested_model"] != trial["requested_model"]
+                or packet["request_sha256"] != row["request_sha256"]):
             raise ValueError("Dispatch provenance mismatch")
         result_path = root / "attempt-results" / f"{row['serial']:03}.json"
         if not result_path.exists():
@@ -500,17 +548,20 @@ def summarize(root):
     if fixture and measured["pilot_gate"]["passed"]:
         raise ValueError("Software fixture cannot pass a live development gate")
     actions = {}
+    version = review.replay_contract_version(replays)
     for arm, replayed in replays.items():
         counts = {}
-        for event in replayed["events"][:2]:
+        for event in (replayed["events"] if version == 2 else replayed["events"][:2]):
             for receipt in event["receipts"].values():
                 counts[receipt["status"]] = counts.get(receipt["status"], 0) + 1
         actions[arm] = {"receipts": counts,
                         "actions_used": sum(2 - v["remaining_actions"] for v in replayed["views"].values()),
                         "question_gate_changed_cases_by_stage": {str(e["stage"]): e["gate_changed_cases"] for e in replayed["events"]},
                         "candidate_gate_changed_cases_by_stage": {str(e["stage"]): e["candidate_gate_changed_cases"] for e in replayed["events"]}}
+        if version == 2:
+            actions[arm]["invalid_action_count"] = counts.get("invalid_action", 0)
     trial = read(root / "trial-seal.json")
-    return {**measured, "study": "fresh_generation_check", "data_role": data["scope"],
+    return {**measured, **_version_fields(version), "study": "fresh_generation_check", "data_role": data["scope"],
             "case_count": len(data["cases"]), "case_ids": [c["id"] for c in data["cases"]],
             "common_task_targets": sum(len(c["task_targets"]) for c in data["cases"]),
             "generation_request_slots": 6, "review_request_slots": 2,
@@ -537,7 +588,7 @@ def report(root):
 def verify(root):
     """Check every present accepted layer, including before a report exists."""
     root = Path(root)
-    verify_generation(root)
+    trial, _, _ = verify_generation(root)
     _, attempts, complete = _attempt_summary(root, allow_pending=True)
     has_evaluation = (root / "evaluation-seal.json").exists()
     if any(row["request_id"] in ROUND_IDS for row in attempts) and not has_evaluation:
@@ -559,7 +610,7 @@ def verify(root):
             raise ValueError("Public summary replay mismatch")
     elif (root / "summary-public.json").exists():
         raise ValueError("An incomplete trial cannot have a complete public summary")
-    return {"integrity_verified": True, "semantic_verified": False,
+    return {**_version_fields(_artifact_version(trial)), "integrity_verified": True, "semantic_verified": False,
             "delivery_complete": complete, "pending_worker_records": sum(row["status"] == "pending" for row in attempts)}
 
 
@@ -572,6 +623,7 @@ def main():
         if name == "prepare":
             command.add_argument("--dataset", type=Path, required=True)
             command.add_argument("--fixture", action="store_true")
+            command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
             command.add_argument("--selection-manifest", type=Path)
             command.add_argument("--index-snapshot", type=Path)
             command.add_argument("--exclusion-manifest", type=Path)
@@ -581,7 +633,8 @@ def main():
         if name in ("ingest", "ingest-review"): command.add_argument("--response", type=Path, required=True)
     args = parser.parse_args()
     if args.command == "prepare": value = prepare(args.dataset, args.out, fixture=args.fixture,
-        selection_manifest=args.selection_manifest, index_snapshot=args.index_snapshot, exclusion_manifest=args.exclusion_manifest)
+        selection_manifest=args.selection_manifest, index_snapshot=args.index_snapshot, exclusion_manifest=args.exclusion_manifest,
+        action_contract_version=args.action_contract_version)
     elif args.command == "advance": value = advance(args.out)
     elif args.command == "dispatch": value = register_dispatch(args.out, args.id, args.worker)
     elif args.command == "fail": value = record_failure(args.out, args.id, args.reason)

@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "work_unit": "P3-04",
+  "date": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "base_commit": "8f15df320d85b33b575efb2dfe826ebbdcb635f5",
+  "status": "implemented_engineering_verified_no_new_live_inference",
+  "default_action_contract_version": 1,
+  "opt_in_action_contract_version": 2,
+  "production_default_changed": false,
+  "combined_tests": {
+    "passed": 260,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 73.29,
+    "legacy": 173,
+    "new": 87
+  },
+  "independent_engineering_checks": {
+    "behavioral_probes_passed": 59,
+    "legacy_exact_artifacts": 18,
+    "legacy_generation_requests": 12,
+    "legacy_complete_replays": 4,
+    "legacy_review_bundles": 2,
+    "targeted_tests_passed": 4,
+    "blocking_findings": [],
+    "human_truth_adjudication": false
+  },
+  "original_failed_control_diagnostic": {
+    "scoring": false,
+    "original_proposals": 12,
+    "legal_controls": 8,
+    "invalid_controls": 4,
+    "per_arm": {
+      "direct_astra": {
+        "legal": 4,
+        "wait_not_offered": 2
+      },
+      "hypogen": {
+        "legal": 4,
+        "wait_not_offered": 2
+      }
+    },
+    "old_hash_rejections": 2,
+    "original_trial_files_unchanged": 17,
+    "original_frozen_implementation_files_unchanged": 45,
+    "native_gate_or_environment_action_calls": 0,
+    "accepted_stages": 0
+  },
+  "receipt_sha256": {
+    "p304-combined-integration-receipt.json": "d31bcae057e078d8945562f331f5f19374698da39cc4544b2bf2429e451ec73f",
+    "p304-engineering-audit.json": "8bdeed257bb474cb3afcf86230a2878901e01c93972217556d1a9fd48eb657d9",
+    "p304-original-control-diagnostic.json": "73a41874517564a8022aa43672c111f39ec53fc8eacea4f28a0343b2d55f3546"
+  },
+  "bound_method_and_code_sha256": {
+    "benchmarks/fresh_generation_core.py": "458f25a0d6ec97275785d32706f580acd30fd2c3ab53803d677b63a19ae5f21a",
+    "benchmarks/fresh_generation_actions.py": "de1ea8f009410fbc546d8e16736fcc9831fc49714445585363f96ffa2c20be5e",
+    "benchmarks/fresh_generation_review.py": "662559f1ea65a5d9ab086bc4e944d925208938d1d5b4deace187d06ecf3f1c13",
+    "benchmarks/fresh_generation_trial.py": "6ee7426d1c62018d93bb9a94dc7220ce6b124df0c72896d6544337a7b1da8d74",
+    "tests/test_fresh_generation_actions.py": "4e66415a66911ed98ccaede88b3c5a8ec0df9b4cc5f8338ecc27162aa1415b9a",
+    "tests/test_fresh_generation_action_trial.py": "5ac5bcdf5eedc440a6810ab7e983424646f42875b006c8f8a9adaebc3d205bfd",
+    "docs/experiments/action-contract/plan.md": "88d162dd83a2c0291db6754214301346142ec1bd74b1908d0aefe2efab8a68e6",
+    "docs/experiments/action-contract/protocol.json": "c78eb83cd9aae46837c837d46361a8af16c589e469ac2720f0371ec90bee52ee",
+    "docs/experiments/action-contract/formulas.md": "9bbc28fd117a733db08a19d1a66a4d10ae88a1a8907a3b8e8166b70f44ddc967",
+    "docs/experiments/action-contract/review-rubric.md": "e05bdaba6990c3dcca62027238504d6811adf523a8271c34679281935aaead08",
+    "docs/experiments/action-contract/references.md": "48c77d4f33f779f8aea499dd1e11a1da15c5751ff132e91934ff48c8f84d9ccd"
+  },
+  "experimental_worker_starts": 0,
+  "new_benchmark_scores": false,
+  "quality_delta": null,
+  "depth_delta": null,
+  "resolution_delta": null,
+  "actual_provider_telemetry": null,
+  "previous_P3_03": {
+    "experimental_worker_starts": 2,
+    "accepted_generation_requests": 0,
+    "accepted_reviews": 0,
+    "failed_requests": 2,
+    "delivery_complete": false,
+    "unchanged": true
+  },
+  "consecutive_non_improving_interventions": 3,
+  "confirmation_attempts_started": 0,
+  "confirmation_ready": false,
+  "scoped_success": false,
+  "next_work_unit": "P3-05",
+  "next_work_rule": "Separately preregister and seal a version2 development comparison; preserve P3-03 failed starts, explicitly label any six-case reuse as exposed development, do not treat it as unseen confirmation."
+}
