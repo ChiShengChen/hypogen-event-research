@@ -220,6 +220,13 @@ def _arm(arm):
         raise ValueError("Unknown comparison arm")
 
 
+def _action_contract_version(value):
+    # Keep version 1 independent of the opt-in helper so its sealed dependency
+    # set stays unchanged. The helper is imported only inside version 2 paths.
+    if type(value) is not int or value not in (1, 2):
+        raise ValueError("action_contract_version must be the integer 1 or 2")
+
+
 def _checkpoint(binding):
     """Known-date checkpoint, never a hidden actual publication timestamp."""
     return datetime.combine(date.fromisoformat(binding["announced_for"]) + timedelta(days=1),
@@ -238,7 +245,8 @@ def _announced_future(case, session, tried=()):
 def _options(case, session, events, stage):
     if session.stopped or stage >= STAGE_COUNT - 1 or not session.view()["remaining_actions"]:
         return []
-    tried = {event["accepted_cases"][case["id"]]["selected_action_id"] for event in events}
+    tried = {event["accepted_cases"][case["id"]]["selected_action_id"] for event in events
+             if event.get("receipts", {}).get(case["id"], {}).get("status") != "invalid_action"}
     choices = [{"kind": "check", "id": action.id, "question": action.question,
                 "available_at": action.available_at.isoformat()}
                for action in session.actions.values()
@@ -254,7 +262,7 @@ def _options(case, session, events, stage):
     return choices
 
 
-def _views(data, sessions, events, stage):
+def _views(data, sessions, events, stage, *, action_contract_version=1):
     result = {}
     for case in data["cases"]:
         case_id, session = case["id"], sessions[case["id"]]
@@ -275,19 +283,32 @@ def _views(data, sessions, events, stage):
                          "action": event["accepted_cases"][case_id]["next_question"]["action"],
                          "receipt": deepcopy(event["receipts"][case_id])} for event in events],
             "prior_questions": [event["accepted_cases"][case_id]["next_question"]["question"] for event in events
-                                if event["accepted_cases"][case_id]["next_question"]["question"] is not None],
+                                if event["accepted_cases"][case_id]["next_question"]["question"] is not None
+                                and event["receipts"][case_id]["status"] != "invalid_action"],
             "mode": "fanout", "selected_hypothesis": None, "ancestor_context": [],
             "conditional_inputs": [],
         })
+        if action_contract_version == 2:
+            from benchmarks.fresh_generation_actions import action_contract
+
+            view["action_contract"] = action_contract(view, stage, final_stage=STAGE_COUNT - 1)
+            # Invalid proposals remain visible in full, but were not executed
+            # and cannot suppress a later legal check as a repeated question.
+            for item, event in zip(view["history"], events):
+                item["next_question"] = deepcopy(event["accepted_cases"][case_id]["next_question"])
         result[case_id] = view
     return result
 
 
-def _request(data, arm, sessions, events):
+def _request(data, arm, sessions, events, *, action_contract_version=1):
     stage = len(events)
     if stage >= STAGE_COUNT:
         raise ValueError("All three model stages are already complete")
     instruction = BASE_INSTRUCTION
+    if action_contract_version == 2:
+        from benchmarks.fresh_generation_actions import ACTION_CONTRACT_INSTRUCTION, bind_response_schema
+
+        instruction += ACTION_CONTRACT_INSTRUCTION
     if arm == "hypogen":
         if stage == 0:
             instruction += "\n\nExisting Hypogen branch generation policy (shared three-candidate cap applies):\n" + TREE_PROMPT
@@ -303,8 +324,12 @@ def _request(data, arm, sessions, events):
                    "max_finding_reason_characters": 1600,
                    "wait_checkpoint_policy": "announced_date_plus_one_day_at_12_utc"},
         "context": {"stage": stage, "final_assessment": stage == STAGE_COUNT - 1,
-                    "cases": list(_views(data, sessions, events, stage).values())},
+                    "cases": list(_views(data, sessions, events, stage,
+                                         action_contract_version=action_contract_version).values())},
     }
+    if action_contract_version == 2:
+        body["action_contract_version"] = 2
+        body["response_schema"] = bind_response_schema(body["response_schema"], body["context"]["cases"])
     return body | {"request_sha256": digest(body)}
 
 
@@ -351,25 +376,39 @@ def _execute_action(case, session, action, selected_action_id, rationale):
         session.actions = original_actions
 
 
-def _apply(data, arm, sessions, events, raw_response):
-    request = _request(data, arm, sessions, events)
+def _apply(data, arm, sessions, events, raw_response, *, action_contract_version=1):
+    if action_contract_version == 2:
+        from benchmarks.fresh_generation_actions import (
+            control_violations, invalid_action_receipt, validate_literal_question,
+        )
+
+    request = _request(data, arm, sessions, events, action_contract_version=action_contract_version)
     raw = _object(raw_response)
     if len(canonical(raw)) > MAX_RESPONSE_CHARACTERS:
         raise ValueError("Response exceeds the common character budget")
     reply = BatchResponse.model_validate(raw)
-    if reply.request_sha256 != request["request_sha256"]:
+    if reply.request_sha256 != request["request_sha256"] or (
+            action_contract_version == 2 and raw["request_sha256"] != request["request_sha256"]):
         raise ValueError("Response request hash does not match the reconstructed request")
     rows = {row.case_id: row for row in reply.cases}
     if set(rows) != set(sessions) or len(rows) != len(reply.cases):
         raise ValueError("Response requires every case exactly once")
+    raw_rows = {row.case_id: original for row, original in zip(reply.cases, raw["cases"])}
+    if action_contract_version == 2 and any(ident != original["case_id"] for ident, original in raw_rows.items()):
+        raise ValueError("Response requires every case exactly once")
     cases = {case["id"]: case for case in data["cases"]}
     views = {view["case_id"]: view for view in request["context"]["cases"]}
-    accepted, receipts, changed, candidate_changed, rejected = {}, {}, [], [], {}
+    accepted, receipts, changed, candidate_changed, rejected, invalid = {}, {}, [], [], {}, {}
     for case_id, row in rows.items():
-        if len(canonical(row.model_dump(mode="json"))) > MAX_CASE_RESPONSE_CHARACTERS:
+        original = raw_rows[case_id]
+        bounded = original if action_contract_version == 2 else row.model_dump(mode="json")
+        if len(canonical(bounded)) > MAX_CASE_RESPONSE_CHARACTERS:
             raise ValueError("Case response exceeds the common character budget")
+        if action_contract_version == 2:
+            validate_literal_question(original["next_question"])
         case, session, view, question = cases[case_id], sessions[case_id], views[case_id], row.next_question
-        if question.parent_question != case["question"]:
+        if question.parent_question != case["question"] or (
+                action_contract_version == 2 and original["next_question"]["parent_question"] != case["question"]):
             raise ValueError("parent_question must preserve the exact research question")
         target_ids = {target["id"] for target in case["task_targets"]}
         if len(row.task_findings) != len(target_ids) or {finding.target_id for finding in row.task_findings} != target_ids:
@@ -391,19 +430,32 @@ def _apply(data, arm, sessions, events, raw_response):
         cited_lists = ([question.evidence_ids] + [finding.evidence_ids for finding in row.task_findings]
                        + [candidate.case.evidence_ids for candidate in row.hypotheses]
                        + [update.evidence_ids for update in row.hypothesis_updates])
+        if action_contract_version == 2:
+            # The v2 receipt retains the literal proposal. Validate its literal
+            # citation IDs too, rather than silently repairing padded strings.
+            cited_lists += ([original["next_question"]["evidence_ids"]]
+                            + [finding["evidence_ids"] for finding in original["task_findings"]]
+                            + [candidate["case"]["evidence_ids"] for candidate in original["hypotheses"]]
+                            + [update["evidence_ids"] for update in original["hypothesis_updates"]])
         if any(len(ids) != len(set(ids)) or not set(ids) <= known for ids in cited_lists):
             raise ValueError("Unknown, future or duplicate visible evidence reference")
-        if session.stopped or request["stage"] == STAGE_COUNT - 1:
-            if question.action != "stop" or row.selected_action_id is not None:
-                raise ValueError("Final and already-stopped cases must use stop")
-        if question.action == "ask":
-            checks = {choice["id"] for choice in view["action_options"] if choice["kind"] == "check"}
-            if row.selected_action_id not in checks:
-                raise ValueError("Selected check is not a currently offered untried action")
-        elif row.selected_action_id is not None:
-            raise ValueError("wait and stop must have a null selected_action_id")
-        if question.action == "wait" and not any(choice["kind"] == "wait" for choice in view["action_options"]):
-            raise ValueError("No visibly announced wait-and-check path is offered")
+        if action_contract_version == 2:
+            codes = control_violations(view["action_contract"], original["next_question"]["action"],
+                                       original["selected_action_id"])
+            if codes:
+                invalid[case_id] = codes
+        else:
+            if session.stopped or request["stage"] == STAGE_COUNT - 1:
+                if question.action != "stop" or row.selected_action_id is not None:
+                    raise ValueError("Final and already-stopped cases must use stop")
+            if question.action == "ask":
+                checks = {choice["id"] for choice in view["action_options"] if choice["kind"] == "check"}
+                if row.selected_action_id not in checks:
+                    raise ValueError("Selected check is not a currently offered untried action")
+            elif row.selected_action_id is not None:
+                raise ValueError("wait and stop must have a null selected_action_id")
+            if question.action == "wait" and not any(choice["kind"] == "wait" for choice in view["action_options"]):
+                raise ValueError("No visibly announced wait-and-check path is offered")
         value = row.model_dump(mode="json")
         rejected[case_id] = []
         if arm == "hypogen":
@@ -411,18 +463,30 @@ def _apply(data, arm, sessions, events, raw_response):
                 value["hypotheses"], value["gaps"], rejected[case_id] = _publish_candidates(case, view, row)
                 if rejected[case_id]:
                     candidate_changed.append(case_id)
-            verified = verify_question(question, {"evidence": view["evidence"],
-                                                  "prior_questions": view["prior_questions"],
-                                                  "event_text": case["question"]})
-            if verified != question:
-                changed.append(case_id)
-                value["next_question"] = verified.model_dump(mode="json")
-                value["selected_action_id"] = None
+            # As in legacy, control legality precedes the native question
+            # gate. Version 2 retains invalid controls instead of rejecting
+            # the batch; a semantic rewrite must not hide that violation.
+            if case_id not in invalid:
+                verified = verify_question(question, {"evidence": view["evidence"],
+                                                      "prior_questions": view["prior_questions"],
+                                                      "event_text": case["question"]})
+                if verified != question:
+                    changed.append(case_id)
+                    value["next_question"] = verified.model_dump(mode="json")
+                    value["selected_action_id"] = None
+        if case_id in invalid:
+            # Native Schema strips whitespace. Invalid controls are never
+            # normalized into a different delivered question or selected ID.
+            value["next_question"] = deepcopy(original["next_question"])
+            value["selected_action_id"] = original["selected_action_id"]
         accepted[case_id] = value
     for case_id, row in accepted.items():
         case, session = cases[case_id], sessions[case_id]
         action = row["next_question"]["action"]
-        if session.stopped:
+        if case_id in invalid:
+            receipt = invalid_action_receipt(session, request["stage"], action, row["selected_action_id"],
+                                             invalid[case_id], final_stage=STAGE_COUNT - 1)
+        elif session.stopped:
             receipt = {"status": "already_stopped", "new_evidence_ids": []}
         elif request["stage"] == STAGE_COUNT - 1:
             session.apply(environment.Step(action="stop", rationale=row["next_question"]["rationale"]))
@@ -430,13 +494,17 @@ def _apply(data, arm, sessions, events, raw_response):
         else:
             receipt = _execute_action(case, session, action, row["selected_action_id"], row["next_question"]["rationale"])
         receipts[case_id] = receipt
-    return {"stage": request["stage"], "request_sha256": request["request_sha256"],
-            "response": raw, "accepted_cases": accepted, "receipts": receipts,
-            "gate_changed_cases": changed, "candidate_gate_changed_cases": candidate_changed,
-            "candidate_gate_rejections": rejected, "semantic_verified": False}
+    event = {"stage": request["stage"], "request_sha256": request["request_sha256"],
+             "response": raw, "accepted_cases": accepted, "receipts": receipts,
+             "gate_changed_cases": changed, "candidate_gate_changed_cases": candidate_changed,
+             "candidate_gate_rejections": rejected, "semantic_verified": False}
+    if action_contract_version == 2:
+        event.update(action_contract_version=2, invalid_action_cases=list(invalid))
+    return event
 
 
-def _restore(dataset, arm, responses):
+def _restore(dataset, arm, responses, *, action_contract_version=1):
+    _action_contract_version(action_contract_version)
     _arm(arm)
     data = validate_dataset(dataset)
     if type(responses) is not list or len(responses) > STAGE_COUNT:
@@ -444,25 +512,25 @@ def _restore(dataset, arm, responses):
     sessions = {case["id"]: environment.Replay(_environment_case(case)) for case in data["cases"]}
     events = []
     for response in responses:
-        events.append(_apply(data, arm, sessions, events, response))
+        events.append(_apply(data, arm, sessions, events, response, action_contract_version=action_contract_version))
     return data, sessions, events
 
 
-def build_request(dataset, arm, responses):
+def build_request(dataset, arm, responses, *, action_contract_version=1):
     """Reconstruct the exact next request from accepted raw-response history."""
-    data, sessions, events = _restore(dataset, arm, responses)
-    return _request(data, arm, sessions, events)
+    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version)
+    return _request(data, arm, sessions, events, action_contract_version=action_contract_version)
 
 
-def accept_response(dataset, arm, previous_responses, response):
+def accept_response(dataset, arm, previous_responses, response, *, action_contract_version=1):
     """Validate a complete raw batch and apply its one action per active case."""
-    data, sessions, events = _restore(dataset, arm, previous_responses)
-    return _apply(data, arm, sessions, events, response)
+    data, sessions, events = _restore(dataset, arm, previous_responses, action_contract_version=action_contract_version)
+    return _apply(data, arm, sessions, events, response, action_contract_version=action_contract_version)
 
 
-def replay(dataset, arm, responses):
+def replay(dataset, arm, responses, *, action_contract_version=1):
     """Return separate task scores and the complete immutable candidate lineage."""
-    data, sessions, events = _restore(dataset, arm, responses)
+    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version)
     scores = {}
     if len(events) == STAGE_COUNT:
         for case_id, session in sessions.items():
@@ -472,10 +540,13 @@ def replay(dataset, arm, responses):
             score = environment.score(session.case, findings, session.known)
             scores[case_id] = {"correct_resolution_at_2": score["correct_resolution_at_2"],
                                "false_exclusions": score["false_exclusions"], "targets": score["hypotheses"]}
-    return {"arm": arm, "dataset_sha256": digest(data), "data_role": data["scope"],
-            "stage_count": len(events), "events": events,
-            "views": _views(data, sessions, events, len(events)),
-            "final_task_scores": scores, "semantic_verified": False}
+    result = {"arm": arm, "dataset_sha256": digest(data), "data_role": data["scope"],
+              "stage_count": len(events), "events": events,
+              "views": _views(data, sessions, events, len(events), action_contract_version=action_contract_version),
+              "final_task_scores": scores, "semantic_verified": False}
+    if action_contract_version == 2:
+        result["action_contract_version"] = 2
+    return result
 
 
 def reference_reachability(dataset):
