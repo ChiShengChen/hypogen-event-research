@@ -30,11 +30,13 @@ flowchart LR
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q
+python -m pytest -q tests
 python -m research_app.demo
 ```
 
 示範將原稿、情境子版、逐行差異及 SQLite 資料庫寫入 `output/demo/`。預設使用可重現的 `fixture` 模式。停工案以 600 批建稿，追問改成 300 批，單季 EPS 增量從 +0.048 元改為 −0.024 元，損益兩平量為 400 批。可用 `--output` 指定目錄。
+
+`tests/` 包含應用與 benchmark 回歸。`research/operand-faithfulness/` 的獨立研究測試另需各研究目錄的原始公告 PDF，應在備妥來源後單獨執行。
 
 ## 在 Codex 對話使用 Hypogen
 
@@ -170,6 +172,16 @@ V11 在同一次生成內先比較公告明示的合約承諾、資源移轉、�
 Codex CLI 和模型 API 建稿預設使用 V12。首稿在同一次推論內生成多方、基準、空方與觀望四個立場，每個立場最多兩條不同驅動因素或成立條件的劇本。每條列出比較基準、傳導、財務指標與方向、量化依據或待查輸入，以及同口徑的公開預測和推翻條件。條件不足的立場列待查事項。報告程式核對引用是否為當時可用的公告、覆核日期、重複機制，以及預測與推翻條件是否相同。
 
 在工作台「概觀」或「盈利」打開「多立場情境與劇本」。追問和 Markdown 匯出會讀取所選版本的劇本。舊報告可照常開啟。ASML 用本機 Astra 生成四個立場的實測稿。 [跨頁核對評測與 ASML 草稿](docs/guidance-table/README.md)
+
+#### 跨欄假說清單
+
+新報告在「概觀」、「盈利」與 Markdown 首段後顯示「跨欄假說清單」，整合已儲存的連動業務、主假說和多立場情境。清單依這三個欄位的原稿順序先列至多三項，網頁可展開其餘全部候選。每項保留來源位置、成立條件或查核時機、預測、反證與原始引文；各欄的完整研究內容仍可獨立查閱。
+
+報告 JSON 的 `hypothesis_shortlist` 保存 `version`、`selection_method`、完整 `candidates`、`selected_ids`、來源 `gaps` 和 `excluded`。候選以內容雜湊識別，`source_paths` 對應原稿的 JSON pointer。主假說的 `claim_ids` 解析為段落引文；無來源的條件假設另列於 `assumption_ids`。每條候選至少需要一筆在截止時點已公開且已取得的非虛構揭露，任何無法解析或不合時點的引用都會使該候選退出清單，原因留在 `excluded`。共用引文的不同機制仍各自保留；完全相同的來源條目可合併並保留各原稿位置。
+
+此步驟不新增模型呼叫。固定欄位順序只用來整理呈現；可解析的引文不代表已完成因果驗證，也不代表已通過人工品質評分。[E7](docs/experiments/hypothesis-improvement/e7-replay/e7-report.md) 的跨欄恢復是本功能的依據，原封存評測與選擇方法保持獨立。
+
+MCP 的 `report_get` 研究視圖與版本追問會帶入同一份清單。補證據、連動追問及盈利或批量重算另存子版時，從子版實際內容重建清單和 Markdown。已封存的原稿不回填；第 8 版的純批量重算仍沿用原假說，無需重新生成研究內容。
 
 #### 跨業務假說深度 benchmark
 

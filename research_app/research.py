@@ -5,11 +5,12 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcon
 from .adapters import AdapterError
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
+from .hypothesis_shortlist import build_shortlist
 from .scenario_research import ScenarioHypotheses, scenario_lines, verify_stance_cases
 from .schema import CompanyExposure, TradeOpportunity
 
 FORMULA_VERSION = 2
-REPORT_VERSION = 8
+REPORT_VERSION = 9
 MAX_TRADE_OPPORTUNITIES = 4
 
 SUPPLY_ROLES = {
@@ -335,6 +336,7 @@ def build_report(event, adapter, inputs=None, *, discovery=None):
         report["discovery"] = discovery
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
+    report["hypothesis_shortlist"] = build_shortlist(report)
     report["markdown"] = render(report)
     return report
 
@@ -368,6 +370,50 @@ def financial_lines(inputs, outputs, source):
         value = Decimal(outputs[key]) if key else variable_cost
         unit = f"{currency}/股" if key == "incremental_eps" else currency
         lines.append(f"| {label} | {formula} | {value:+,f} {unit} |")
+    return lines
+
+
+def shortlist_lines(report, cite):
+    shortlist = report.get("hypothesis_shortlist")
+    if shortlist is None:
+        return []
+    labels = {"business_linkages": "連動業務", "hypotheses": "主假說", "stance_cases": "多立場情境"}
+    stances = {"bull": "多方", "base": "基準", "bear": "空方", "wait": "觀望"}
+    candidates = {item["id"]: item for item in shortlist["candidates"]}
+    selected = [candidates[key] for key in shortlist["selected_ids"] if key in candidates]
+    remaining = [item for key, item in candidates.items() if key not in shortlist["selected_ids"]]
+    lines = ["", "## 跨欄假說清單", "",
+             "依原稿欄位順序整理，先列至多三項；完整候選與原始假說保留。引用可追溯，推論待覆核。", ""]
+
+    def card_lines(item):
+        source = labels.get(item["source_field"], item["source_field"])
+        title = item["title"] or f"{source} · {stances.get(item['stance'], item['stance'])}"
+        lines = [f"**{title}**（`{item['id']}`）", "",
+                 f"- 原稿位置　{source}，" + "、".join(f"`{path}`" for path in item["source_paths"]),
+                 f"- 標的／期間　{item['target']}／{item['horizon']}"]
+        for key, label in (("mechanism", "傳導機制"), ("condition", "條件／查核時機"),
+                           ("baseline", "比較基準"), ("financial_effect", "財務影響"),
+                           ("public_check", "公開查核"), ("prediction", "可驗證預測"),
+                           ("invalidation", "推翻條件")):
+            if item.get(key):
+                lines.append(f"- {label}　{item[key]}")
+        if item["assumption_ids"]:
+            lines.append("- 待查假設　" + "、".join(f"`{key}`" for key in item["assumption_ids"]))
+        lines.extend(["- 引文　" + "、".join(cite(ref) for ref in item["evidence_ids"]), ""])
+        return lines
+
+    for item in selected:
+        lines.extend(card_lines(item))
+    if not candidates:
+        lines.extend(["本版本沒有具備可解析點時揭露引文的候選；請查閱原假說與待查事項。", ""])
+    if remaining:
+        lines.extend(["### 其餘候選", ""])
+        for item in remaining:
+            lines.extend(card_lines(item))
+    if shortlist["gaps"]:
+        lines.extend(["### 待查事項", ""])
+        lines.extend(f"- {item['text']}" for item in shortlist["gaps"])
+        lines.append("")
     return lines
 
 
@@ -428,6 +474,7 @@ def render(report):
             f"{inputs['lots']:,} 批，稀釋 EPS 增量差 **"
             f"{Decimal(report['incremental_eps_delta']):+f} {inputs['currency']}/股**。"
         )
+    lines.extend(shortlist_lines(report, cite))
     if checks := assessment["public_checks"]:
         lines.extend(["", "## 公開查核點", ""])
         for check in checks:

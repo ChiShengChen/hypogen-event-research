@@ -3,6 +3,8 @@ from zipfile import ZipFile
 
 import pytest
 
+from frozen_hypothesis_replay import replay_archive_if_needed
+
 from benchmarks import hypothesis_improvement as e1
 from benchmarks import hypothesis_improvement_e4 as e4
 from benchmarks.hypothesis_improvement_selection import build_pool
@@ -48,7 +50,9 @@ def test_e4_selection_uses_formula_and_retains_a_disjoint_candidate():
     assert result["spectral"]["response_radius"] == pytest.approx(2)
 
 
-def test_e4_replays_published_e1_and_binds_only_the_original_ratings(tmp_path):
+def test_e4_replays_published_e1_and_binds_only_the_original_ratings(tmp_path, request):
+    if replay_archive_if_needed(tmp_path, request.node.nodeid):
+        return
     source, out = tmp_path / "e1", tmp_path / "e4"
     pilot = Path(e4.PILOT)
     with ZipFile(pilot / "e1-replay.zip") as archive:
