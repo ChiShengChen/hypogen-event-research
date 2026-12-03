@@ -46,6 +46,11 @@ SOURCE_FRAME_FILES = [
     "benchmarks/fresh_generation_selection_next240.py",
     str(SOURCE_FRAME_DOCS / "source-selection.md"),
 ]
+P313_SOURCE_FRAME_DOCS = Path("docs/experiments/constructive-source-preflight")
+P313_SOURCE_FRAME_FILES = [
+    "benchmarks/fresh_generation_selection_481_720.py",
+    str(P313_SOURCE_FRAME_DOCS / "source-selection.md"),
+]
 GENERATION_POLICY_FILES = [
     "benchmarks/fresh_generation_policy.py",
     *[str(POLICY_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "references.md", "policy.md")],
@@ -77,8 +82,8 @@ def _artifact_policy(value):
 
 
 def _source_frame_policy(value):
-    if type(value) is not str or value not in ("original", "p309_next240_v1"):
-        raise ValueError("source_frame_policy must be original or p309_next240_v1")
+    if type(value) is not str or value not in ("original", "p309_next240_v1", "p313_481_720_v1"):
+        raise ValueError("source_frame_policy must be original, p309_next240_v1 or p313_481_720_v1")
     return value
 
 
@@ -97,9 +102,11 @@ def sealed_files(action_contract_version=1, generation_policy="original", source
     frame = _source_frame_policy(source_frame_policy)
     policy_files = (GENERATION_POLICY_FILES if policy == "independent_antecedents_v1" else
                     CLAIM_EVIDENCE_POLICY_FILES if policy == "claim_evidence_obligations_v1" else [])
+    frame_files = (SOURCE_FRAME_FILES if frame == "p309_next240_v1" else
+                   P313_SOURCE_FRAME_FILES if frame == "p313_481_720_v1" else [])
     return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
             + policy_files
-            + (SOURCE_FRAME_FILES if frame != "original" else []))
+            + frame_files)
 
 
 def _read_utf8(path):
@@ -275,6 +282,10 @@ def record_failure(root, ident, reason):
 
 def _selection_inputs(data, selection, index_text, exclusion_text, *, source_frame_policy="original"):
     frame = _source_frame_policy(source_frame_policy)
+    if frame == "p313_481_720_v1":
+        from benchmarks.fresh_generation_selection_481_720 import validate_selection as validate_p313
+        return validate_p313(selection, index_text, exclusion_text, data,
+                             file_hash(REPO / P313_SOURCE_FRAME_DOCS / "source-selection.md"))
     if frame == "p309_next240_v1":
         from benchmarks.fresh_generation_selection_next240 import validate_selection as validate_next240
         return validate_next240(selection, index_text, exclusion_text, data,
@@ -702,7 +713,8 @@ def main():
             command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
             command.add_argument("--generation-policy", choices=(
                 "original", "independent_antecedents_v1", "claim_evidence_obligations_v1"), default="original")
-            command.add_argument("--source-frame-policy", choices=("original", "p309_next240_v1"), default="original")
+            command.add_argument("--source-frame-policy", choices=(
+                "original", "p309_next240_v1", "p313_481_720_v1"), default="original")
             command.add_argument("--selection-manifest", type=Path)
             command.add_argument("--index-snapshot", type=Path)
             command.add_argument("--exclusion-manifest", type=Path)
