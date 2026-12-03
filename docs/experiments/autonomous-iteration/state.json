@@ -2,7 +2,7 @@
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
   "status": "blocked",
-  "phase": "exclusion_checkpoint_aggregate_audit_raw_replay_and_scope_blocked",
+  "phase": "scope_matched_replay_verified_publication_boundary_blocked",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -30,13 +30,9 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-14-continuation",
-    "goal": "Recover and reconcile private inputs/receipts, source and exposure ledger, full-stage budgets and authorization; complete prospectively frozen matched-schema regression assessment without rerunning completed exposed single case.",
-    "scope": "No new private input transfer under single-case authorization; do not promote status-only tie or reuse six exposed cases as fresh. Preserve P3-13 order failure and PR #26/#28.",
-    "required_private_inputs": [
-      "original requests and outputs for reported single-case replay and six-case pilots",
-      "fixed target labels, source and exposure receipts, complete worker ledger and separate source review"
-    ],
+    "id": "scope-matched-next-design",
+    "goal": "Resolve raw archive public history exposure and prepare a clean publication path; separately preregister a nonoverlapping prospective outcome cohort with later source, fixed target order, three strata and source adjudication before model generation.",
+    "scope": "No repeat of completed O496 or 721/730 cases. No new private model transfer under single-case grant. Preserve all results; no merge of raw-archive history.",
     "new_experimental_worker_starts_max": 0,
     "new_development_cases_max": 0,
     "confirmation_ready": false,
@@ -892,6 +888,61 @@
       "Persist complete private source receipts and pass separate source content/readiness review before a new comparison."
     ],
     "future_comparison": "Separate eight-start zero-spare protocol; unchanged Q/D raw+0.5, strictdeltaR>0 and allguards; no reset of P3-10.",
+    "confirmation_ready": false,
+    "scoped_success": false
+  },
+  "scope_matched_replay_audit": {
+    "status": "raw_archive_arithmetic_verified_publication_boundary_blocked",
+    "record": "iterations/scope-matched-replay-audit.md",
+    "reviewed_head": "f4e729e3483665d44444d78c2acbddab78b1b8e8",
+    "verified_payloads": 123,
+    "source_file_hashes_verified": 6,
+    "action_receipt_hashes_verified": 12,
+    "policy_sha256": "6eec719cda7ef5eda0a3c9ecebb89148a86c70eccd71179b993ae307b75f3a1f",
+    "quality_deltas": [
+      1,
+      0.6666666666666666
+    ],
+    "depth_deltas": [
+      0.16666666666666666,
+      -0.16666666666666666
+    ],
+    "goal_deltas": [
+      0.16666666666666666,
+      -0.16666666666666666
+    ],
+    "resolution_rate_delta": 0,
+    "final_status_each_arm": [
+      18,
+      18
+    ],
+    "false_exclusion_each_arm": [
+      0,
+      6
+    ],
+    "true_exclusion_each_arm": [
+      6,
+      6
+    ],
+    "gate_passed": false,
+    "new_workers": 0,
+    "new_cases": 0,
+    "actual_provider_telemetry": null,
+    "independent_source_adjudication": false,
+    "public_archive_blob_match": true,
+    "archive_tip_removal_in_this_commit": true,
+    "history_cleanup_verified": false
+  },
+  "prior_next_work_unit_before_scope_replay_audit": {
+    "id": "P3-14-continuation",
+    "goal": "Recover and reconcile private inputs/receipts, source and exposure ledger, full-stage budgets and authorization; complete prospectively frozen matched-schema regression assessment without rerunning completed exposed single case.",
+    "scope": "No new private input transfer under single-case authorization; do not promote status-only tie or reuse six exposed cases as fresh. Preserve P3-13 order failure and PR #26/#28.",
+    "required_private_inputs": [
+      "original requests and outputs for reported single-case replay and six-case pilots",
+      "fixed target labels, source and exposure receipts, complete worker ledger and separate source review"
+    ],
+    "new_experimental_worker_starts_max": 0,
+    "new_development_cases_max": 0,
     "confirmation_ready": false,
     "scoped_success": false
   }
