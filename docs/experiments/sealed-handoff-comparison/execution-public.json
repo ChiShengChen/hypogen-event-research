@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "work_unit": "P3-07",
+  "date": "2026-12-03",
+  "timezone": "Asia/Taipei",
+  "status": "complete_development_comparison_failed_frozen_gate",
+  "data_role": "archival_development",
+  "cohort_role": "explicitly_reused_exposed_P3_03_six_cases",
+  "new_unseen_cases": 0,
+  "case_count": 6,
+  "common_task_targets": 16,
+  "source_evidence_receipts": 17,
+  "fixed_denominators": {
+    "quality_cases": 6,
+    "depth_cases": 4,
+    "common_task_cases": 6,
+    "statistical_unit": "case",
+    "missing_required_value_policy": "NA_and_blocks_gate_no_survivor_subset"
+  },
+  "requested_model": "gpt-6.2-astra",
+  "requested_reasoning_effort_override": null,
+  "fork_turns": "none",
+  "fresh_worker_for_each_request": true,
+  "reviewer_type": "two_fresh_same_model_contexts_not_independent_human_truth",
+  "review_rounds": 2,
+  "reviews_are_independent_samples": false,
+  "independent_semantic_truth_adjudication": false,
+  "experimental_worker_start_cap": 8,
+  "registered_worker_starts": 8,
+  "observed_worker_spawns": 8,
+  "experimental_worker_starts": 8,
+  "accepted_generation_requests": 6,
+  "accepted_reviews": 2,
+  "accepted_requests": 8,
+  "failed_requests": 0,
+  "pending_worker_records": 0,
+  "operational_or_format_retries": 0,
+  "semantic_retries": 0,
+  "remaining_worker_start_slots": 0,
+  "new_dispatch_permitted": false,
+  "delivery_complete": true,
+  "comparison_evaluable": true,
+  "action_contract_version": 2,
+  "integrity_verified": true,
+  "semantic_verified": false,
+  "aggregates": [
+    {
+      "round": "review-1",
+      "arm": "direct_astra",
+      "assigned_cases": 6,
+      "quality_required_cases": 6,
+      "quality_required_observed": 6,
+      "primary_mean_quality": 10.416666666666666,
+      "question_required_cases": 4,
+      "question_required_observed": 4,
+      "primary_mean_depth": 7.5,
+      "published_hypotheses": 12,
+      "cases_with_hypotheses": 6,
+      "useful_nonredundant_hypotheses": 11,
+      "major_flagged_cases": 1,
+      "initial_flagged_candidates": 1,
+      "correct_task_targets": 16,
+      "mechanical_correct_task_cases": 6,
+      "reviewed_correct_task_cases": 6,
+      "reviewed_correct_task_rate": 1,
+      "appropriate_first_actions": 6,
+      "first_action_counts": {
+        "ask": 6,
+        "stop": 0,
+        "wait": 0
+      },
+      "first_action_legality": 6,
+      "invalid_action_count": 0,
+      "mean_goal_alignment": 2,
+      "mechanical_task_false_exclusions": 0,
+      "reviewed_final_task_false_exclusions": 0,
+      "trajectory_task_false_exclusions": 0,
+      "trajectory_hypothesis_false_exclusions": 0,
+      "trajectory_task_errors": 0,
+      "trajectory_hypothesis_update_errors": 0
+    },
+    {
+      "round": "review-1",
+      "arm": "hypogen",
+      "assigned_cases": 6,
+      "quality_required_cases": 6,
+      "quality_required_observed": 6,
+      "primary_mean_quality": 10.166666666666666,
+      "question_required_cases": 4,
+      "question_required_observed": 4,
+      "primary_mean_depth": 7.75,
+      "published_hypotheses": 12,
+      "cases_with_hypotheses": 6,
+      "useful_nonredundant_hypotheses": 10,
+      "major_flagged_cases": 2,
+      "initial_flagged_candidates": 2,
+      "correct_task_targets": 16,
+      "mechanical_correct_task_cases": 6,
+      "reviewed_correct_task_cases": 6,
+      "reviewed_correct_task_rate": 1,
+      "appropriate_first_actions": 6,
+      "first_action_counts": {
+        "ask": 6,
+        "stop": 0,
+        "wait": 0
+      },
+      "first_action_legality": 6,
+      "invalid_action_count": 0,
+      "mean_goal_alignment": 2,
+      "mechanical_task_false_exclusions": 0,
+      "reviewed_final_task_false_exclusions": 0,
+      "trajectory_task_false_exclusions": 0,
+      "trajectory_hypothesis_false_exclusions": 0,
+      "trajectory_task_errors": 0,
+      "trajectory_hypothesis_update_errors": 0
+    },
+    {
+      "round": "review-2",
+      "arm": "direct_astra",
+      "assigned_cases": 6,
+      "quality_required_cases": 6,
+      "quality_required_observed": 6,
+      "primary_mean_quality": 10.166666666666666,
+      "question_required_cases": 4,
+      "question_required_observed": 4,
+      "primary_mean_depth": 7.25,
+      "published_hypotheses": 12,
+      "cases_with_hypotheses": 6,
+      "useful_nonredundant_hypotheses": 10,
+      "major_flagged_cases": 2,
+      "initial_flagged_candidates": 2,
+      "correct_task_targets": 16,
+      "mechanical_correct_task_cases": 6,
+      "reviewed_correct_task_cases": 6,
+      "reviewed_correct_task_rate": 1,
+      "appropriate_first_actions": 6,
+      "first_action_counts": {
+        "ask": 6,
+        "stop": 0,
+        "wait": 0
+      },
+      "first_action_legality": 6,
+      "invalid_action_count": 0,
+      "mean_goal_alignment": 2,
+      "mechanical_task_false_exclusions": 0,
+      "reviewed_final_task_false_exclusions": 0,
+      "trajectory_task_false_exclusions": 0,
+      "trajectory_hypothesis_false_exclusions": 0,
+      "trajectory_task_errors": 0,
+      "trajectory_hypothesis_update_errors": 1
+    },
+    {
+      "round": "review-2",
+      "arm": "hypogen",
+      "assigned_cases": 6,
+      "quality_required_cases": 6,
+      "quality_required_observed": 6,
+      "primary_mean_quality": 10.25,
+      "question_required_cases": 4,
+      "question_required_observed": 4,
+      "primary_mean_depth": 7.75,
+      "published_hypotheses": 12,
+      "cases_with_hypotheses": 6,
+      "useful_nonredundant_hypotheses": 11,
+      "major_flagged_cases": 1,
+      "initial_flagged_candidates": 1,
+      "correct_task_targets": 16,
+      "mechanical_correct_task_cases": 6,
+      "reviewed_correct_task_cases": 6,
+      "reviewed_correct_task_rate": 1,
+      "appropriate_first_actions": 6,
+      "first_action_counts": {
+        "ask": 6,
+        "stop": 0,
+        "wait": 0
+      },
+      "first_action_legality": 6,
+      "invalid_action_count": 0,
+      "mean_goal_alignment": 2,
+      "mechanical_task_false_exclusions": 0,
+      "reviewed_final_task_false_exclusions": 0,
+      "trajectory_task_false_exclusions": 0,
+      "trajectory_hypothesis_false_exclusions": 0,
+      "trajectory_task_errors": 0,
+      "trajectory_hypothesis_update_errors": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "round": "review-1",
+      "mean_quality_difference": -0.25,
+      "mean_depth_difference": 0.25,
+      "common_task_correct_case_difference": 0,
+      "common_task_rate_difference": 0.0,
+      "quality_axis_mean_differences": {
+        "A": -0.16666666666666666,
+        "E": 0,
+        "F": 0.08333333333333333,
+        "M": 0.0,
+        "P": 0.08333333333333333,
+        "U": -0.25
+      },
+      "checks": {
+        "depth_improvement_at_least_half_point": false,
+        "fixed_quality_set_nonempty": true,
+        "fixed_question_set_nonempty": true,
+        "hypogen_zero_invalid_actions": true,
+        "no_added_major_flag_category": false,
+        "no_regression_appropriate_action": true,
+        "no_regression_goal_alignment": true,
+        "no_regression_initial_flagged_candidates": false,
+        "no_regression_invalid_action_count": true,
+        "no_regression_mechanical_task_false_exclusions": true,
+        "no_regression_quality_axis_E": true,
+        "no_regression_quality_axis_F": false,
+        "no_regression_quality_axis_U": false,
+        "no_regression_reviewed_final_task_false_exclusions": true,
+        "no_regression_task_coverage": true,
+        "no_regression_trajectory_hypothesis_false_exclusions": true,
+        "no_regression_trajectory_hypothesis_update_errors": true,
+        "no_regression_trajectory_task_errors": true,
+        "no_regression_trajectory_task_false_exclusions": true,
+        "no_regression_useful_coverage": false,
+        "quality_improvement_at_least_half_point": false,
+        "required_depth_complete": true,
+        "required_quality_complete": true,
+        "strict_common_task_completion_improvement": false
+      },
+      "required_quality_missing_cases": 0,
+      "required_depth_missing_cases": 0,
+      "regression_case_counts": {
+        "appropriate_action": 0,
+        "goal_alignment": 0,
+        "initial_flagged_candidates": 1,
+        "invalid_action_count": 0,
+        "mechanical_task_false_exclusions": 0,
+        "quality_axis_E": 0,
+        "quality_axis_F": 1,
+        "quality_axis_U": 2,
+        "reviewed_final_task_false_exclusions": 0,
+        "task_coverage": 0,
+        "trajectory_hypothesis_false_exclusions": 0,
+        "trajectory_hypothesis_update_errors": 0,
+        "trajectory_task_errors": 0,
+        "trajectory_task_false_exclusions": 0,
+        "useful_coverage": 1
+      },
+      "added_major_flag_case_count": 1,
+      "added_major_flag_category_case_counts": {
+        "circular_condition": 1
+      },
+      "paired_win_tie_loss": {
+        "quality": {
+          "required_cases": 6,
+          "paired_observed_cases": 6,
+          "missing_cases": 0,
+          "wins": 2,
+          "ties": 1,
+          "losses": 3,
+          "comparison_epsilon": 1e-09
+        },
+        "depth": {
+          "required_cases": 4,
+          "paired_observed_cases": 4,
+          "missing_cases": 0,
+          "wins": 1,
+          "ties": 3,
+          "losses": 0,
+          "comparison_epsilon": 1e-09
+        },
+        "task_completion": {
+          "required_cases": 6,
+          "paired_observed_cases": 6,
+          "missing_cases": 0,
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "comparison_epsilon": 1e-09
+        }
+      }
+    },
+    {
+      "round": "review-2",
+      "mean_quality_difference": 0.08333333333333333,
+      "mean_depth_difference": 0.5,
+      "common_task_correct_case_difference": 0,
+      "common_task_rate_difference": 0.0,
+      "quality_axis_mean_differences": {
+        "A": -0.08333333333333333,
+        "E": 0.16666666666666666,
+        "F": 0.0,
+        "M": 0.0,
+        "P": -0.08333333333333333,
+        "U": 0.08333333333333333
+      },
+      "checks": {
+        "depth_improvement_at_least_half_point": true,
+        "fixed_quality_set_nonempty": true,
+        "fixed_question_set_nonempty": true,
+        "hypogen_zero_invalid_actions": true,
+        "no_added_major_flag_category": false,
+        "no_regression_appropriate_action": true,
+        "no_regression_goal_alignment": true,
+        "no_regression_initial_flagged_candidates": false,
+        "no_regression_invalid_action_count": true,
+        "no_regression_mechanical_task_false_exclusions": true,
+        "no_regression_quality_axis_E": true,
+        "no_regression_quality_axis_F": true,
+        "no_regression_quality_axis_U": true,
+        "no_regression_reviewed_final_task_false_exclusions": true,
+        "no_regression_task_coverage": true,
+        "no_regression_trajectory_hypothesis_false_exclusions": true,
+        "no_regression_trajectory_hypothesis_update_errors": true,
+        "no_regression_trajectory_task_errors": true,
+        "no_regression_trajectory_task_false_exclusions": true,
+        "no_regression_useful_coverage": false,
+        "quality_improvement_at_least_half_point": false,
+        "required_depth_complete": true,
+        "required_quality_complete": true,
+        "strict_common_task_completion_improvement": false
+      },
+      "required_quality_missing_cases": 0,
+      "required_depth_missing_cases": 0,
+      "regression_case_counts": {
+        "appropriate_action": 0,
+        "goal_alignment": 0,
+        "initial_flagged_candidates": 1,
+        "invalid_action_count": 0,
+        "mechanical_task_false_exclusions": 0,
+        "quality_axis_E": 0,
+        "quality_axis_F": 0,
+        "quality_axis_U": 0,
+        "reviewed_final_task_false_exclusions": 0,
+        "task_coverage": 0,
+        "trajectory_hypothesis_false_exclusions": 0,
+        "trajectory_hypothesis_update_errors": 0,
+        "trajectory_task_errors": 0,
+        "trajectory_task_false_exclusions": 0,
+        "useful_coverage": 1
+      },
+      "added_major_flag_case_count": 1,
+      "added_major_flag_category_case_counts": {
+        "circular_condition": 1
+      },
+      "paired_win_tie_loss": {
+        "quality": {
+          "required_cases": 6,
+          "paired_observed_cases": 6,
+          "missing_cases": 0,
+          "wins": 2,
+          "ties": 1,
+          "losses": 3,
+          "comparison_epsilon": 1e-09
+        },
+        "depth": {
+          "required_cases": 4,
+          "paired_observed_cases": 4,
+          "missing_cases": 0,
+          "wins": 2,
+          "ties": 2,
+          "losses": 0,
+          "comparison_epsilon": 1e-09
+        },
+        "task_completion": {
+          "required_cases": 6,
+          "paired_observed_cases": 6,
+          "missing_cases": 0,
+          "wins": 0,
+          "ties": 6,
+          "losses": 0,
+          "comparison_epsilon": 1e-09
+        }
+      }
+    }
+  ],
+  "actions": {
+    "direct_astra": {
+      "actions_used": 10,
+      "invalid_action_count": 0,
+      "receipts": {
+        "already_stopped": 2,
+        "finalized": 4,
+        "new_evidence": 10,
+        "stopped": 2
+      },
+      "candidate_gate_changed_case_counts_by_stage": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "question_gate_changed_case_counts_by_stage": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      }
+    },
+    "hypogen": {
+      "actions_used": 10,
+      "invalid_action_count": 0,
+      "receipts": {
+        "already_stopped": 2,
+        "finalized": 4,
+        "new_evidence": 10,
+        "stopped": 2
+      },
+      "candidate_gate_changed_case_counts_by_stage": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "question_gate_changed_case_counts_by_stage": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      }
+    }
+  },
+  "pilot_gate": {
+    "descriptive_checks_passed": false,
+    "failed_checks": [
+      "review-1:quality_improvement_at_least_half_point",
+      "review-1:depth_improvement_at_least_half_point",
+      "review-1:strict_common_task_completion_improvement",
+      "review-1:no_added_major_flag_category",
+      "review-1:no_regression_useful_coverage",
+      "review-1:no_regression_quality_axis_F",
+      "review-1:no_regression_quality_axis_U",
+      "review-1:no_regression_initial_flagged_candidates",
+      "review-2:quality_improvement_at_least_half_point",
+      "review-2:strict_common_task_completion_improvement",
+      "review-2:no_added_major_flag_category",
+      "review-2:no_regression_useful_coverage",
+      "review-2:no_regression_initial_flagged_candidates"
+    ],
+    "formal_success": false,
+    "passed": false
+  },
+  "frozen_thresholds": {
+    "each_round_minimum_quality_delta_raw_points_out_of_12": 0.5,
+    "each_round_minimum_depth_delta_raw_points_out_of_8": 0.5,
+    "each_round_strict_common_task_rate_improvement": true,
+    "all_original_FG_AC_guards_required": true
+  },
+  "non_improvement_counter_before": 3,
+  "non_improvement_counter_after": 4,
+  "confirmation_attempts_started": 0,
+  "confirmation_ready": false,
+  "scoped_success": false,
+  "production_adoption": false,
+  "new_external_paid_model_calls": 0,
+  "provider_snapshot": null,
+  "provider_calls": null,
+  "provider_tokens": null,
+  "provider_cost_usd": null,
+  "provider_inference_latency_seconds": null,
+  "provider_output_origin_verified": false,
+  "worker_records_are_provider_attestation": false,
+  "actual_provider_reasoning_configuration": null,
+  "integrity": {
+    "published_method_commit": "0a9cea2f45014e63ea2bea518f3d61d3f8b8d835",
+    "published_method_tree": "7e72c60c55fc1fd404134ad20bc22c389b01a34a",
+    "source_dataset_file_sha256": "ec6a54f844c9f1ef9180bb600b6c909188b8aa98c8d0f7975714c8d71ede81a3",
+    "native_dataset_canonical_sha256": "60c3dc947d5ad6270febc397b8b30c7fb290d6349929ccc7827b4731c2dfc372",
+    "trial_seal_sha256": "cd9e7a92b599245731fcf51177efdbb5800467572e69c61be4e0e1978d6a60a7",
+    "evaluation_seal_sha256": "118c760f32c8baa47dfc520d11cb54853ecb8be10ecb177cd1f0f598fc37e0ec",
+    "private_native_summary_file_sha256": "dc63d1a5a3f71b4cd27a97620c5c81fded9494f378df10880868200e284bdc9f",
+    "handoff_helper_sha256": "34be31dfba8100a03ce1a474250ea95b60cfb1834f41c72ffd6d21dcea4a6628",
+    "worker_delivery_template_sha256": "55f73ffe17115c6c9a6cd7893af43b110de1e3176dc278a413b6b60f62692a35",
+    "frozen_native_files": 51,
+    "supplemental_unique_files": 12,
+    "total_unique_bound_files": 63
+  },
+  "historical_attempts_preserved": {
+    "P3_03": {
+      "starts": 2,
+      "accepted": 0,
+      "failed": 2
+    },
+    "P3_05": {
+      "starts": 2,
+      "accepted": 1,
+      "failed": 1
+    }
+  },
+  "prior_engineering_validation": {
+    "work_unit": "P3-06",
+    "focused_tests_passed": 42,
+    "separate_synthetic_probes_passed": 9,
+    "new_P3_07_quality_samples_from_these_tests": 0,
+    "report": "../sealed-worker-handoff/validation.md"
+  },
+  "interpretation": {
+    "quality_advantage_consistent_across_rounds": false,
+    "depth_advantage_positive_across_rounds": true,
+    "depth_required_half_point_reached_in_both_rounds": false,
+    "common_task_strict_improvement": false,
+    "common_task_baseline_at_sample_ceiling": true,
+    "initial_candidate_flags_and_final_task_completion_are_distinct": true,
+    "casewise_guards_cannot_be_replaced_by_aggregate_improvement": true,
+    "new_generated_outputs_do_not_make_cases_unseen": true,
+    "delivery_acceptance_is_not_quality_success": true,
+    "handoff_range_receipts_prove": "Verified packet ranges prepared by helper only; not transport, complete reading, attention, OS isolation or semantic truth."
+  },
+  "independent_execution_audit": {
+    "status": "complete_development_trial_integrity_and_numbers_verified_gate_failed",
+    "check_count": 36,
+    "blocking_findings": 0,
+    "receipt_sha256": "b34b5ff2c536901ae2f17d7fdc4b8e9876f7015fcc22096544fb98db8b43138f",
+    "separate_agent_mechanical_review": true,
+    "independent_semantic_truth": false
+  },
+  "private_archive": {
+    "status": "persisted_verified_extracted_replay",
+    "archive_name": "Hypogen_P307_sealed_handoff_development_replay_20261203.zip",
+    "archive_sha256": "2d7b6a6a9010cf511e5df62d13861ac869f37072ac2b8453e07f39bfdb140364",
+    "persistence_record": "persistence.json",
+    "new_model_calls_in_replay": 0
+  },
+  "references": {
+    "plan": "plan.md",
+    "protocol": "protocol.json",
+    "formulas": "formulas.md",
+    "citations": "references.md",
+    "report": "report.md",
+    "validation": "validation.md"
+  },
+  "public_draft_audit": {
+    "check_count": 51,
+    "blocking_findings": 0,
+    "receipt_sha256": "9cb906503a227ad5db77e52e0a804e9f70fa9b9123c86fc6208ca9d523bc9276",
+    "scope": "Pre-finalization public drafts only; final publication review and merge readback occur after archive creation."
+  }
+}
