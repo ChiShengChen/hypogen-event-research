@@ -40,6 +40,11 @@ ACTION_CONTRACT_FILES = [
     "benchmarks/fresh_generation_actions.py",
     *[str(ACTION_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "review-rubric.md", "references.md")],
 ]
+SOURCE_FRAME_DOCS = Path("docs/experiments/independent-antecedent-source-preflight")
+SOURCE_FRAME_FILES = [
+    "benchmarks/fresh_generation_selection_next240.py",
+    str(SOURCE_FRAME_DOCS / "source-selection.md"),
+]
 GENERATION_POLICY_FILES = [
     "benchmarks/fresh_generation_policy.py",
     *[str(POLICY_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "references.md", "policy.md")],
@@ -66,11 +71,28 @@ def _artifact_policy(value):
     return core._generation_policy(value.get("generation_policy", "original"), _artifact_version(value))
 
 
-def sealed_files(action_contract_version=1, generation_policy="original"):
+def _source_frame_policy(value):
+    if type(value) is not str or value not in ("original", "p309_next240_v1"):
+        raise ValueError("source_frame_policy must be original or p309_next240_v1")
+    return value
+
+
+def _artifact_source_frame(value):
+    """Only absent metadata selects the original first-240 contract."""
+    return _source_frame_policy(value.get("source_frame_policy", "original"))
+
+
+def _source_frame_fields(policy):
+    return {"source_frame_policy": policy} if policy != "original" else {}
+
+
+def sealed_files(action_contract_version=1, generation_policy="original", source_frame_policy="original"):
     version = _contract_version(action_contract_version)
     policy = core._generation_policy(generation_policy, version)
+    frame = _source_frame_policy(source_frame_policy)
     return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
-            + (GENERATION_POLICY_FILES if policy != "original" else []))
+            + (GENERATION_POLICY_FILES if policy != "original" else [])
+            + (SOURCE_FRAME_FILES if frame != "original" else []))
 
 
 def _read_utf8(path):
@@ -244,17 +266,24 @@ def record_failure(root, ident, reason):
     write_once(root / "attempt-results" / f"{pending['serial']:03}.json", value)
     return value
 
-def _selection_inputs(data, selection, index_text, exclusion_text):
+def _selection_inputs(data, selection, index_text, exclusion_text, *, source_frame_policy="original"):
+    frame = _source_frame_policy(source_frame_policy)
+    if frame == "p309_next240_v1":
+        from benchmarks.fresh_generation_selection_next240 import validate_selection as validate_next240
+        return validate_next240(selection, index_text, exclusion_text, data,
+                                file_hash(REPO / SOURCE_FRAME_DOCS / "source-selection.md"))
     return validate_selection(selection, index_text, exclusion_text, data,
                               file_hash(REPO / DOCS / "source-selection.md"))
 
 
 def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
-            index_snapshot=None, exclusion_manifest=None, action_contract_version=1, generation_policy="original"):
+            index_snapshot=None, exclusion_manifest=None, action_contract_version=1, generation_policy="original",
+            source_frame_policy="original"):
     root = Path(root)
     version = _contract_version(action_contract_version)
     policy = core._generation_policy(generation_policy, version)
-    implementation_files = sealed_files(version, policy)
+    frame = _source_frame_policy(source_frame_policy)
+    implementation_files = sealed_files(version, policy, frame)
     if root.exists():
         raise ValueError("Use a new output directory")
     if type(fixture) is not bool:
@@ -274,7 +303,8 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
             raise ValueError("Live development preparation requires six cases and all selection snapshots")
         selection = read(selection_manifest)
         index_bytes, exclusion_bytes = Path(index_snapshot).read_bytes(), Path(exclusion_manifest).read_bytes()
-        _selection_inputs(data, selection, index_bytes.decode("utf-8"), exclusion_bytes.decode("utf-8"))
+        _selection_inputs(data, selection, index_bytes.decode("utf-8"), exclusion_bytes.decode("utf-8"),
+                          source_frame_policy=frame)
         snapshots = {"selection-manifest.json": canonical(selection), "index-snapshot.txt": index_bytes,
                      "exclusion-manifest.json": exclusion_bytes}
         # A code/method commit must exist before the first real model output.
@@ -292,7 +322,7 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
     for name, contents in snapshots.items():
         _write_bytes_once(root / "private" / name, contents)
     private_hashes = {str(p.relative_to(root)): file_hash(p) for p in sorted((root / "private").iterdir())}
-    seal = _seal({**_version_fields(version), **core._policy_fields(policy),
+    seal = _seal({**_version_fields(version), **core._policy_fields(policy), **_source_frame_fields(frame),
                   "study": "fresh_generation_check", "version": 1, "prepared_at": utcnow(),
                   "implementation_commit": commit, "dataset_sha256": core.digest(data),
                   "source_file_sha256": file_hash(root / "source-snapshot.json"), "sealed_files": hashes,
@@ -312,9 +342,10 @@ def load_trial(root):
     seal = _check_seal(read(root / "trial-seal.json"))
     version = _artifact_version(seal)
     policy = _artifact_policy(seal)
+    frame = _artifact_source_frame(seal)
     if seal["study"] != "fresh_generation_check" or seal["version"] != 1:
         raise ValueError("Wrong study seal")
-    if set(seal["sealed_files"]) != set(sealed_files(version, policy)):
+    if set(seal["sealed_files"]) != set(sealed_files(version, policy, frame)):
         raise ValueError("Sealed implementation coverage mismatch")
     if file_hash(root / "source-snapshot.json") != seal["source_file_sha256"]:
         raise ValueError("Private source snapshot changed")
@@ -338,7 +369,8 @@ def load_trial(root):
         raise ValueError("Common-task reference reachability changed")
     if not fixture:
         _selection_inputs(data, read(root / "private/selection-manifest.json"),
-                          _read_utf8(root / "private/index-snapshot.txt"), _read_utf8(root / "private/exclusion-manifest.json"))
+                          _read_utf8(root / "private/index-snapshot.txt"), _read_utf8(root / "private/exclusion-manifest.json"),
+                          source_frame_policy=frame)
     return seal, data
 
 
@@ -595,6 +627,7 @@ def summarize(root):
             actions[arm]["invalid_action_count"] = counts.get("invalid_action", 0)
     trial = read(root / "trial-seal.json")
     return {**measured, **_version_fields(version), **core._policy_fields(_artifact_policy(trial)),
+            **_source_frame_fields(_artifact_source_frame(trial)),
             "study": "fresh_generation_check", "data_role": data["scope"],
             "case_count": len(data["cases"]), "case_ids": [c["id"] for c in data["cases"]],
             "common_task_targets": sum(len(c["task_targets"]) for c in data["cases"]),
@@ -645,6 +678,7 @@ def verify(root):
     elif (root / "summary-public.json").exists():
         raise ValueError("An incomplete trial cannot have a complete public summary")
     return {**_version_fields(_artifact_version(trial)), **core._policy_fields(_artifact_policy(trial)),
+            **_source_frame_fields(_artifact_source_frame(trial)),
             "integrity_verified": True, "semantic_verified": False,
             "delivery_complete": complete, "pending_worker_records": sum(row["status"] == "pending" for row in attempts)}
 
@@ -660,6 +694,7 @@ def main():
             command.add_argument("--fixture", action="store_true")
             command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
             command.add_argument("--generation-policy", choices=("original", "independent_antecedents_v1"), default="original")
+            command.add_argument("--source-frame-policy", choices=("original", "p309_next240_v1"), default="original")
             command.add_argument("--selection-manifest", type=Path)
             command.add_argument("--index-snapshot", type=Path)
             command.add_argument("--exclusion-manifest", type=Path)
@@ -670,7 +705,8 @@ def main():
     args = parser.parse_args()
     if args.command == "prepare": value = prepare(args.dataset, args.out, fixture=args.fixture,
         selection_manifest=args.selection_manifest, index_snapshot=args.index_snapshot, exclusion_manifest=args.exclusion_manifest,
-        action_contract_version=args.action_contract_version, generation_policy=args.generation_policy)
+        action_contract_version=args.action_contract_version, generation_policy=args.generation_policy,
+        source_frame_policy=args.source_frame_policy)
     elif args.command == "advance": value = advance(args.out)
     elif args.command == "dispatch": value = register_dispatch(args.out, args.id, args.worker)
     elif args.command == "fail": value = record_failure(args.out, args.id, args.reason)
