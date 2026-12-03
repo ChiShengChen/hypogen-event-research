@@ -230,8 +230,10 @@ def _action_contract_version(value):
 def _generation_policy(value, action_contract_version):
     """Validate an explicit policy; never infer it from an incoming answer."""
     _action_contract_version(action_contract_version)
-    if type(value) is not str or value not in ("original", "independent_antecedents_v1"):
-        raise ValueError("generation_policy must be original or independent_antecedents_v1")
+    if type(value) is not str or value not in (
+            "original", "independent_antecedents_v1", "claim_evidence_obligations_v1"):
+        raise ValueError("generation_policy must be original, independent_antecedents_v1 "
+                         "or claim_evidence_obligations_v1")
     if value != "original" and action_contract_version != 2:
         raise ValueError("Experimental generation_policy requires action_contract_version=2")
     return value
@@ -325,13 +327,18 @@ def _request(data, arm, sessions, events, *, action_contract_version=1, generati
 
         instruction += ACTION_CONTRACT_INSTRUCTION
     if arm == "hypogen":
-        if stage == 0:
-            instruction += "\n\nExisting Hypogen branch generation policy (shared three-candidate cap applies):\n" + TREE_PROMPT
-        instruction += "\n\nExisting Hypogen question policy:\n" + SUGGESTION_PROMPT
-        if stage == 0 and generation_policy == "independent_antecedents_v1":
-            from benchmarks.fresh_generation_policy import INDEPENDENT_ANTECEDENTS_SUFFIX
+        if generation_policy == "claim_evidence_obligations_v1":
+            from benchmarks.fresh_generation_claim_evidence_policy import instruction as claim_evidence_instruction
 
-            instruction += INDEPENDENT_ANTECEDENTS_SUFFIX
+            instruction += claim_evidence_instruction(stage)
+        else:
+            if stage == 0:
+                instruction += "\n\nExisting Hypogen branch generation policy (shared three-candidate cap applies):\n" + TREE_PROMPT
+            instruction += "\n\nExisting Hypogen question policy:\n" + SUGGESTION_PROMPT
+            if stage == 0 and generation_policy == "independent_antecedents_v1":
+                from benchmarks.fresh_generation_policy import INDEPENDENT_ANTECEDENTS_SUFFIX
+
+                instruction += INDEPENDENT_ANTECEDENTS_SUFFIX
     body = {
         "version": 1, "study": "fresh_generation_check", "arm": arm, "stage": stage,
         "dataset_sha256": digest(data), "instruction": instruction,

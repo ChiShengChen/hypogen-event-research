@@ -24,6 +24,7 @@ REPO = Path(__file__).resolve().parents[1]
 DOCS = Path("docs/experiments/fresh-generation-check")
 ACTION_DOCS = Path("docs/experiments/action-contract")
 POLICY_DOCS = Path("docs/experiments/independent-antecedent-policy")
+CLAIM_EVIDENCE_DOCS = Path("docs/experiments/claim-evidence-policy")
 MODEL = "gpt-6.2-astra"
 ROUND_IDS = ("review-1", "review-2")
 MAX_STARTS = 8
@@ -48,6 +49,10 @@ SOURCE_FRAME_FILES = [
 GENERATION_POLICY_FILES = [
     "benchmarks/fresh_generation_policy.py",
     *[str(POLICY_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "references.md", "policy.md")],
+]
+CLAIM_EVIDENCE_POLICY_FILES = [
+    "benchmarks/fresh_generation_claim_evidence_policy.py",
+    *[str(CLAIM_EVIDENCE_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "references.md", "policy.md")],
 ]
 
 
@@ -90,8 +95,10 @@ def sealed_files(action_contract_version=1, generation_policy="original", source
     version = _contract_version(action_contract_version)
     policy = core._generation_policy(generation_policy, version)
     frame = _source_frame_policy(source_frame_policy)
+    policy_files = (GENERATION_POLICY_FILES if policy == "independent_antecedents_v1" else
+                    CLAIM_EVIDENCE_POLICY_FILES if policy == "claim_evidence_obligations_v1" else [])
     return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
-            + (GENERATION_POLICY_FILES if policy != "original" else [])
+            + policy_files
             + (SOURCE_FRAME_FILES if frame != "original" else []))
 
 
@@ -693,7 +700,8 @@ def main():
             command.add_argument("--dataset", type=Path, required=True)
             command.add_argument("--fixture", action="store_true")
             command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
-            command.add_argument("--generation-policy", choices=("original", "independent_antecedents_v1"), default="original")
+            command.add_argument("--generation-policy", choices=(
+                "original", "independent_antecedents_v1", "claim_evidence_obligations_v1"), default="original")
             command.add_argument("--source-frame-policy", choices=("original", "p309_next240_v1"), default="original")
             command.add_argument("--selection-manifest", type=Path)
             command.add_argument("--index-snapshot", type=Path)
