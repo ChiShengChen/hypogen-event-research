@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "blocked",
-  "phase": "p309_metadata_frame_preflight_blocked",
+  "status": "active",
+  "phase": "p309_source_readiness_complete_p310_prospective_protocol_pending",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
-  "last_completed_iteration": 8,
-  "last_record": "iterations/0008-independent-antecedent-policy.md",
+  "last_completed_iteration": 9,
+  "last_record": "iterations/0009-source-frame-preflight.md",
   "confirmation_attempts_started": 0,
   "confirmation_ready": false,
   "scoped_success": false,
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
   "consecutive_non_improving_interventions": 4,
-  "scheduler_status": "paused_confirmed_by_automation_update",
+  "scheduler_status": "active_observed_without_mutation_in_manual_continuation",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
@@ -30,38 +30,34 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-09",
-    "goal": "Prepare and freeze a new six-case archival development cohort for the opt-in independent-antecedent policy versus strong direct Astra before any new generated or rated output.",
-    "scope": "Source/data readiness only. Define input-based selection and fixed references first; preserve every previous exposed case, attempt and negative result. Do not rerun the saturated six-case cohort until Astra regresses.",
+    "id": "P3-10",
+    "goal": "Prospectively compare the existing opt-in independent-antecedent Hypogen against strong direct Astra on the final six-case P3-09 archival development cohort.",
+    "scope": "Publish and seal the complete comparison protocol before any generated/rated output. Preserve all source-review corrections, fixed inputs, earlier failures, exposed cases and negative results.",
     "inspect_first": [
-      "docs/experiments/independent-antecedent-policy/README.md",
+      "docs/experiments/independent-antecedent-source-preflight/continuation-report.md",
+      "docs/experiments/independent-antecedent-source-preflight/continuation-status.json",
+      "docs/experiments/independent-antecedent-source-preflight/continuation-persistence.json",
       "docs/experiments/independent-antecedent-policy/protocol.json",
-      "docs/experiments/sealed-handoff-comparison/report.md",
-      "docs/experiments/fresh-generation-check/source-selection.md",
-      "docs/experiments/fresh-source-cohort/source-readiness.json",
+      "docs/experiments/sealed-handoff-comparison/protocol.json",
       "docs/experiments/autonomous-iteration/runbook.md"
     ],
-    "required_private_input": "Restore current exposure and source-selection exclusions from the preserved P3-07 inputs/receipts before new sampling; missing private evidence must be reported rather than presumed recovered.",
-    "selection_constraints": [
-      "At most6new archival development cases, selected by prefrozen input properties, never known baseline failures",
-      "Record source frame, eligibility, deduplication, exclusions and every selected case before model outputs",
-      "Fix shared tasks, common targets, source scopes, evidence availability, legal actions and Q/D eligibility before generation",
-      "Keep original shared scorer and thresholds; do not manufacture unreachable tasks or restrict only one arm",
-      "Previously exposed cases remain development; archival novelty does not establish absence from model pretraining",
-      "A separate prospective complete-comparison protocol is required after data readiness; no live generation or review in this unit"
-    ],
-    "new_experimental_worker_starts_max": 0,
-    "new_external_paid_model_calls": 0,
+    "required_private_input": "Restore final readiness overlay and its four source dependencies; verify hashes and source review. Use frozen original selection/exposure inputs for this already prepared cohort, not the future-only post-preparation exclusions.",
+    "action_contract_version": 2,
+    "generation_policy": "independent_antecedents_v1",
+    "source_frame_policy": "p309_next240_v1",
     "development_cases_max": 6,
-    "deliverable": "Source-selection protocol, private source/availability receipts, six-case dataset and immutable reference/eligibility/exposure snapshots, mechanical readiness checks and source-scope review limits, private replayable preservation and public methods/hashes PR.",
+    "new_experimental_worker_starts_max_including_failures_and_retries": 8,
+    "new_external_paid_model_calls": 0,
+    "case_action_opportunities": 2,
     "confirmation_ready": false,
     "blocking_success_requirements": [
-      "New policy quality/depth/resolution effects remain unmeasured.",
-      "New source cohort and next comparison protocol are not yet prepared.",
-      "Independent source truth, confirmation design/sample size/intervals and actual provider resource telemetry remain outstanding.",
-      "The scheduled run produced only partial source preflight and then paused after source/persistence failures; inherited environment details and readiness for future execution remain unverified."
+      "New prospective live comparison has not started; Q/D/R effects remain unmeasured.",
+      "Independent external source truth, formal confirmation sampling/power/intervals and provider resource telemetry remain outstanding.",
+      "No selected case tests a legal dated wait. Archival prefix and finite identity audit limit external validity.",
+      "Current scheduler is active, but inherited future environment details and a post-reactivation scheduled execution are not verified."
     ],
-    "resume_rule": "Recover and verify the P3-09 partial private archive, reconcile all exposures (including E8 counterparties), retain ordinal 241–480 frame and screen its sources; no model generation until new versioned validator, six cases and independent scope review are ready. Do not redo or change selection based on scores."
+    "fixed_thresholds": "Each round deltaQ>=0.5 on the0-12scale and deltaD>=0.5 on the0-8scale and deltaR>0; all original casewise guards and zero Hypogen invalid actions. No post-result ceiling exception.",
+    "failure_rule": "The8-slot complete design requires8successful requests; a consumed failed slot makes completion infeasible within8. Preserve all attempts and stop new dispatch rather than resetting the budget."
   },
   "last_completed_date": "2026-12-03",
   "strategy_review": {
@@ -128,23 +124,27 @@
     "non_improvement_counter_after": 4
   },
   "latest_work_unit": {
-    "id": "P3-08",
-    "kind": "opt_in_generation_policy_engineering",
-    "status": "engineering_passed_quality_unmeasured",
+    "id": "P3-09",
+    "kind": "fixed_source_cohort_readiness_and_opt_in_validator",
+    "status": "source_readiness_accepted_live_comparison_not_started",
     "experimental_worker_starts": 0,
     "new_benchmark_scores": false,
-    "focused_tests_passed": 52,
-    "integrated_tests_passed": 263,
-    "focused_tests_are_included_in_integrated_count": true,
-    "separate_engineering_probes_passed": 8,
-    "counter_effect": "unchanged at4; engineering work does not add or reset completed quality comparisons",
-    "report": "../independent-antecedent-policy/report.md",
-    "validation": "../independent-antecedent-policy/validation.md",
-    "engineering_status": "../independent-antecedent-policy/engineering-status.json",
-    "persistence": "../independent-antecedent-policy/persistence.json",
-    "private_archive_name": "Hypogen_P308_independent_antecedent_engineering_20261203.zip",
-    "private_archive_sha256": "8ac17702224d114327e5865eaf0f367af5b4f4f74f380172dcd571f874a689ed",
-    "private_archive_status": "persisted_manifest_crc_and_source_bindings_verified"
+    "source_frame_records": 240,
+    "case_count": 6,
+    "common_task_targets": 16,
+    "fixed_quality_cases": 6,
+    "fixed_depth_cases": 6,
+    "source_receipts": 18,
+    "related_tests_passed": 170,
+    "counter_effect": "unchanged at4; source and engineering work is not a completed quality comparison",
+    "report": "../independent-antecedent-source-preflight/continuation-report.md",
+    "summary": "../independent-antecedent-source-preflight/continuation-status.json",
+    "persistence": "../independent-antecedent-source-preflight/continuation-persistence.json",
+    "private_archive_name": "Hypogen_P309_source_readiness_20261203.zip",
+    "private_archive_sha256": "b16d08e4a86a1843c1fd3d215c1eb622dccbff20f55db89f38fc85d2ce1d9c7b",
+    "private_archive_status": "all_five_required_archives_saved_read_back_crc_and_payload_hashes_verified",
+    "original_partial_archive_recovered": false,
+    "source_review_external_independent_truth": false
   },
   "latest_completed_experiment": {
     "id": "P3-07",
@@ -240,51 +240,28 @@
     "actual_provider_telemetry": null
   },
   "scheduler_observation": {
-    "observed_at": "2026-12-03T13:57:59.285000+08:00",
+    "observed_at": "2026-12-03T16:14:09.436+08:00",
     "timezone": "Asia/Taipei",
-    "is_enabled": false,
-    "schedule_status": "paused",
+    "is_enabled": true,
+    "schedule_status": "active",
     "configured_interval_hours": 6,
-    "next_configured_run": null,
-    "next_configured_occurrence_while_paused": "2026-12-03T18:45:00+08:00",
+    "next_configured_run": "2026-12-03T18:45:00+08:00",
     "timing_mode": "flexible_schedule",
-    "cadence_and_prompt_changed_by_merge_review": false,
+    "cadence_and_prompt_changed_by_manual_continuation": false,
+    "automation_updated_at": "2026-12-03T14:12:44.096+08:00",
+    "actor_of_update_verified": false,
     "environment_selection": "inherited",
     "environment_details_available": false,
-    "scheduled_execution_since_resume_verified": true,
+    "scheduled_execution_after_latest_active_update_verified": false,
     "last_scheduled_run": {
-      "scheduled_for": "2026-12-03T12:45:00+08:00",
-      "started_at": "2026-12-03T12:41:32.435511+08:00",
-      "completed_at": "2026-12-03T12:47:53.902759+08:00",
+      "scheduled_for": "2026-12-03T12:45:00.000+08:00",
+      "started_at": "2026-12-03T12:41:32.435+08:00",
+      "completed_at": "2026-12-03T12:47:53.902+08:00",
       "recorded_status": "completed",
       "outcome": "partial_source_preflight_blocked_no_new_scores"
     },
-    "current_merge_review_is_manual": true,
-    "scope": "Actual scheduler readback confirms the prior scheduled run and subsequent pause; it does not attest future runtime readiness or completed P3-09 data preparation."
-  },
-  "partial_work_unit": {
-    "id": "P3-09",
-    "status": "metadata_preflight_only_not_complete",
-    "record": "iterations/0009-source-frame-preflight.md",
-    "new_experimental_worker_starts": 0,
-    "new_cases_selected": 0,
-    "private_archive_persisted": false,
-    "private_archive_sha256": "ccb864a97d2932415200a6588bb3138515955b94a50dc0b8e53abc5d53f4985c",
-    "blockers": [
-      "Container GitHub and SEC DNS unavailable; exact first source fetch also failed via web.",
-      "Private archive upload returned AccessDeny; persistence not verified.",
-      "E8 counterparty/event identity reconciliation and semantic source screening incomplete.",
-      "Existing selection validator pins the original first-240 frame; new frame requires separately versioned opt-in validation."
-    ],
-    "publication_review": {
-      "status": "documentation_scope_reviewed",
-      "source_semantic_review_completed": false,
-      "new_frame_or_exclusion_hashes_independently_reverified": false,
-      "original_seven_payload_archive_recovered_in_merge_review": false,
-      "current_manual_git_checkout_restored": true,
-      "scheduled_environment_readiness_reverified": false,
-      "review_scope": "Published partial/blocked status, retained prior results, original index hash and 8-K count, prior archive payload counts, current scheduler observation and public privacy; no new source screening or quality experiment."
-    }
+    "current_work_is_manual": true,
+    "scope": "Current readback confirms active schedule without changing it. Earlier paused and active observations remain history; no new scheduled execution since the14:12update or future runtime readiness is claimed."
   },
   "historical_scheduler_observations": [
     {
@@ -300,6 +277,55 @@
       "environment_details_available": false,
       "scheduled_execution_since_resume_verified": false,
       "current_completed_work_was_manual": true
+    },
+    {
+      "observed_at": "2026-12-03T13:57:59.285000+08:00",
+      "timezone": "Asia/Taipei",
+      "is_enabled": false,
+      "schedule_status": "paused",
+      "configured_interval_hours": 6,
+      "next_configured_run": null,
+      "next_configured_occurrence_while_paused": "2026-12-03T18:45:00+08:00",
+      "timing_mode": "flexible_schedule",
+      "cadence_and_prompt_changed_by_merge_review": false,
+      "environment_selection": "inherited",
+      "environment_details_available": false,
+      "scheduled_execution_since_resume_verified": true,
+      "last_scheduled_run": {
+        "scheduled_for": "2026-12-03T12:45:00+08:00",
+        "started_at": "2026-12-03T12:41:32.435511+08:00",
+        "completed_at": "2026-12-03T12:47:53.902759+08:00",
+        "recorded_status": "completed",
+        "outcome": "partial_source_preflight_blocked_no_new_scores"
+      },
+      "current_merge_review_is_manual": true,
+      "scope": "Actual scheduler readback confirms the prior scheduled run and subsequent pause; it does not attest future runtime readiness or completed P3-09 data preparation."
+    }
+  ],
+  "historical_partial_work_units": [
+    {
+      "id": "P3-09",
+      "status": "metadata_preflight_only_not_complete",
+      "record": "iterations/0009-source-frame-preflight.md",
+      "new_experimental_worker_starts": 0,
+      "new_cases_selected": 0,
+      "private_archive_persisted": false,
+      "private_archive_sha256": "ccb864a97d2932415200a6588bb3138515955b94a50dc0b8e53abc5d53f4985c",
+      "blockers": [
+        "Container GitHub and SEC DNS unavailable; exact first source fetch also failed via web.",
+        "Private archive upload returned AccessDeny; persistence not verified.",
+        "E8 counterparty/event identity reconciliation and semantic source screening incomplete.",
+        "Existing selection validator pins the original first-240 frame; new frame requires separately versioned opt-in validation."
+      ],
+      "publication_review": {
+        "status": "documentation_scope_reviewed",
+        "source_semantic_review_completed": false,
+        "new_frame_or_exclusion_hashes_independently_reverified": false,
+        "original_seven_payload_archive_recovered_in_merge_review": false,
+        "current_manual_git_checkout_restored": true,
+        "scheduled_environment_readiness_reverified": false,
+        "review_scope": "Published partial/blocked status, retained prior results, original index hash and 8-K count, prior archive payload counts, current scheduler observation and public privacy; no new source screening or quality experiment."
+      }
     }
   ]
 }
