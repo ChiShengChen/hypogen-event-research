@@ -14,3 +14,14 @@
 
 ## 受阻與決策
 隔離 checkout 重建的 git ls-remote DNS 失敗；SEC 原始來源直接取得也 DNS 失敗，首個待篩文件的 web exact fetch 不可得。未完成語義選樣或獨立來源裁定；零模型啟動，Q/D/R/資源遙測 null，gate 未通過，連續完整未改善仍 4，confirmation_ready=false，scoped_success=false。保留前次負結果與 production 預設。此次是部分準備，未把第 9 輪標成完成。分離內容審查、整合測試與新框可執行驗證未做，無新 CI 主張，不合併。依規約暫停排程（工具回執 success、enabled=false、paused）。恢復條件：可取得原始文件、可重建隔離 checkout、可驗證私有存放、補對手方暴露與版本化新框驗證。之後續接同一 P3-09 框，不重抽或改名。
+
+
+## 後續文件合併覆核追加
+
+使用者後續要求合併。本次只整合上述部分準備與受阻紀錄；前段「不合併」等敘述保留為初次自動工作結束時的狀態。P3-09 未標成完成，沒有新來源語義篩選、案例或模型分數。
+
+分離的 PR 內容覆核確認原三檔只含公開方法／衍生數量／雜湊與狀態，原品質結果、已完成序號 8 及未改善計數 4 均保留；另由保留原檔核對原 SEC index hash、16,723 筆精確 8-K 與 222 + 566 個舊封存 payload。這項文件覆核不是來源語義裁定，也沒有獨立重驗新的 frame／排除 hash 或七份 payload 本機 ZIP；本次環境未恢復該私有 ZIP，保存仍未確認。
+
+本次手動工作已取得 PR head 並建立隔離 checkout。這項成功不推定前次排程環境、SEC 原始來源取得或私有保存阻擋已解除。排程工具再次讀回 paused／is_enabled=false；12:45 的排程工作有 completed 紀錄與部分受阻結果，舊 active 觀察移至明示歷史欄位，README 與目前觀察同步更新。18:45 為停用期間的下一個設定時點，並非已安排執行。
+
+沒有程式或原試驗資料變更，因此未重跑模型與測試套件。原 `independent_content_review=false` 仍按來源準備的初始快照保留；本次公開文件覆核與來源語義裁定分開記錄。合併仍須核對遠端 head／base、差異、checks、reviews 與規則，使用 expected head guard 並讀回結果。

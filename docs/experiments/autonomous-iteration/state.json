@@ -59,7 +59,7 @@
       "New policy quality/depth/resolution effects remain unmeasured.",
       "New source cohort and next comparison protocol are not yet prepared.",
       "Independent source truth, confirmation design/sample size/intervals and actual provider resource telemetry remain outstanding.",
-      "Scheduled environment details are unavailable; only configuration resumption is verified."
+      "The scheduled run produced only partial source preflight and then paused after source/persistence failures; inherited environment details and readiness for future execution remain unverified."
     ],
     "resume_rule": "Recover and verify the P3-09 partial private archive, reconcile all exposures (including E8 counterparties), retain ordinal 241–480 frame and screen its sources; no model generation until new versioned validator, six cases and independent scope review are ready. Do not redo or change selection based on scores."
   },
@@ -240,18 +240,27 @@
     "actual_provider_telemetry": null
   },
   "scheduler_observation": {
-    "observed_at": "2026-12-03T12:15:40.964000+08:00",
+    "observed_at": "2026-12-03T13:57:59.285000+08:00",
     "timezone": "Asia/Taipei",
-    "is_enabled": true,
-    "schedule_status": "active",
+    "is_enabled": false,
+    "schedule_status": "paused",
     "configured_interval_hours": 6,
-    "next_configured_run": "2026-12-03T12:45:00+08:00",
+    "next_configured_run": null,
+    "next_configured_occurrence_while_paused": "2026-12-03T18:45:00+08:00",
     "timing_mode": "flexible_schedule",
-    "cadence_and_prompt_unchanged": true,
+    "cadence_and_prompt_changed_by_merge_review": false,
     "environment_selection": "inherited",
     "environment_details_available": false,
-    "scheduled_execution_since_resume_verified": false,
-    "current_completed_work_was_manual": true
+    "scheduled_execution_since_resume_verified": true,
+    "last_scheduled_run": {
+      "scheduled_for": "2026-12-03T12:45:00+08:00",
+      "started_at": "2026-12-03T12:41:32.435511+08:00",
+      "completed_at": "2026-12-03T12:47:53.902759+08:00",
+      "recorded_status": "completed",
+      "outcome": "partial_source_preflight_blocked_no_new_scores"
+    },
+    "current_merge_review_is_manual": true,
+    "scope": "Actual scheduler readback confirms the prior scheduled run and subsequent pause; it does not attest future runtime readiness or completed P3-09 data preparation."
   },
   "partial_work_unit": {
     "id": "P3-09",
@@ -266,6 +275,31 @@
       "Private archive upload returned AccessDeny; persistence not verified.",
       "E8 counterparty/event identity reconciliation and semantic source screening incomplete.",
       "Existing selection validator pins the original first-240 frame; new frame requires separately versioned opt-in validation."
-    ]
-  }
+    ],
+    "publication_review": {
+      "status": "documentation_scope_reviewed",
+      "source_semantic_review_completed": false,
+      "new_frame_or_exclusion_hashes_independently_reverified": false,
+      "original_seven_payload_archive_recovered_in_merge_review": false,
+      "current_manual_git_checkout_restored": true,
+      "scheduled_environment_readiness_reverified": false,
+      "review_scope": "Published partial/blocked status, retained prior results, original index hash and 8-K count, prior archive payload counts, current scheduler observation and public privacy; no new source screening or quality experiment."
+    }
+  },
+  "historical_scheduler_observations": [
+    {
+      "observed_at": "2026-12-03T12:15:40.964000+08:00",
+      "timezone": "Asia/Taipei",
+      "is_enabled": true,
+      "schedule_status": "active",
+      "configured_interval_hours": 6,
+      "next_configured_run": "2026-12-03T12:45:00+08:00",
+      "timing_mode": "flexible_schedule",
+      "cadence_and_prompt_unchanged": true,
+      "environment_selection": "inherited",
+      "environment_details_available": false,
+      "scheduled_execution_since_resume_verified": false,
+      "current_completed_work_was_manual": true
+    }
+  ]
 }
