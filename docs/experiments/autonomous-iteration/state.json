@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "active",
-  "phase": "p312_policy_engineering_complete_p313_fresh_source_readiness_pending",
+  "status": "blocked",
+  "phase": "p313_order_checkpoint_reaudited_readiness_blocked",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -57,7 +57,8 @@
     ],
     "future_comparison": "Separate eight-start zero-spare protocol; unchanged Q/D raw+0.5, strictdeltaR>0 and allguards; no reset of P3-10.",
     "confirmation_ready": false,
-    "scoped_success": false
+    "scoped_success": false,
+    "resume_rule": "Recover the verified order checkpoint and new audit, resolve the pre-output reservation-order deviation via separate source/method review without altering actual history; no new retrieval or generation until a permissible disposition is documented. If frozen method cannot be satisfied, retain failed readiness and preregister a genuinely new frame in a subsequent work unit. No reset of P313 source budget, no retrospective waiver, no formal selection of six provisional cases."
   },
   "last_completed_date": "2026-12-03",
   "strategy_review": {
@@ -460,12 +461,10 @@
     "actual_provider_telemetry": null
   },
   "scheduler_observation": {
-    "observed_at": "2026-12-03T19:38:36+08:00",
-    "is_enabled": true,
-    "schedule_status": "active",
-    "next_configured_run": "2026-12-04T00:45:00+08:00",
-    "timing_mode": "flexible_schedule",
-    "scope": "Existing six-hour schedule resumed and actually read back after P311 merge; no later scheduled execution or inherited environment readiness verified."
+    "observed_at": "2026-12-04",
+    "is_enabled": false,
+    "schedule_status": "paused",
+    "scope": "Actual pause update succeeded in scheduled continuation following repeated private persistence and git DNS failures. No future environment readiness claim."
   },
   "historical_scheduler_observations": [
     {
@@ -558,6 +557,14 @@
       "is_enabled": false,
       "schedule_status": "paused",
       "scope": "This scheduled run received successful pause update following private archive upload AccessDeny; no claim that scheduler environment is repaired."
+    },
+    {
+      "observed_at": "2026-12-03T19:38:36+08:00",
+      "is_enabled": true,
+      "schedule_status": "active",
+      "next_configured_run": "2026-12-04T00:45:00+08:00",
+      "timing_mode": "flexible_schedule",
+      "scope": "Existing six-hour schedule resumed and actually read back after P311 merge; no later scheduled execution or inherited environment readiness verified."
     }
   ],
   "historical_partial_work_units": [
@@ -816,6 +823,51 @@
     "new_benchmark_scores": false,
     "quality_effects": null,
     "counter_effect": "unchanged at5; engineering tests are not new model comparisons",
+    "actual_provider_telemetry": null,
+    "confirmation_ready": false,
+    "scoped_success": false
+  },
+  "partial_work_unit": {
+    "id": "P3-13",
+    "status": "source_order_checkpoint_reaudited_readiness_blocked",
+    "record": "iterations/0013-source-order-reaudit.md",
+    "engineering_pr": 25,
+    "engineering_merge": "fd8318519205aed2e2065d0a3528d95042d97b24",
+    "engineering_tests_reported_in_pr": 510,
+    "original_order_archive_sha256": "d09f0369cf0a70865fe389eec8c808b060743ef9f4f3aea6691d3fc81248e9ae",
+    "original_order_archive_recovered": true,
+    "original_order_archive_crc_verified": true,
+    "engineering_manifest_payloads_verified": 175,
+    "initial_dispositions": 240,
+    "anchor_ledger_complete_records": 240,
+    "anchor_raw_bodies_reverified": 0,
+    "metadata_only_exclusions": 43,
+    "supplement_receipts_and_raw_hashes_verified": 67,
+    "metadata_distinct": 24,
+    "content_distinct": 43,
+    "logical_attempts_total": 307,
+    "logical_attempts_cap": 768,
+    "closed_anchor_decisions": 92,
+    "http200_incomplete_projections": 3,
+    "omitted_earlier_witnessed_documents": 2,
+    "content_counterfactual": 45,
+    "selection_effect": null,
+    "actual_order_repaired": false,
+    "provisional_cases": 6,
+    "provisional_input_hashes_verified": 3,
+    "formal_selection": false,
+    "native_real_prepare": false,
+    "new_experimental_worker_starts": 0,
+    "new_development_cases_selected": 0,
+    "new_semantic_ratings": 0,
+    "new_network_logical_attempts": 0,
+    "private_reaudit_archive_sha256": "6bf2e004b77e7ed1183497605d1e9b4a3403594279fe5f7ccc14ed6886249716",
+    "private_reaudit_archive_persisted": false,
+    "blockers": [
+      "Actual earlier source obligations were not resolved before a later reservation; arithmetic capacity does not cure prospective order. No retrospective waiver identified; selection effect unresolved.",
+      "New private audit archive upload AccessDeny; git DNS unavailable. Original checkpoint recovered but new audit persistence not verified.",
+      "Separate source/method disposition and final qualification/readiness not complete."
+    ],
     "actual_provider_telemetry": null,
     "confirmation_ready": false,
     "scoped_success": false
