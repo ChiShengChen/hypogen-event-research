@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "active",
-  "phase": "prepare_independent_antecedent_source_cohort",
+  "status": "blocked",
+  "phase": "p309_metadata_frame_preflight_blocked",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -14,12 +14,12 @@
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
   "consecutive_non_improving_interventions": 4,
-  "scheduler_status": "active_configuration_confirmed_future_execution_unverified",
+  "scheduler_status": "paused_confirmed_by_automation_update",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
       "delta_goal_coverage_out_of_2": 0.06944444444444442,
-      "delta_usefulness_out_of_2": 0.0,
+      "delta_usefulness_out_of_2": 0,
       "delta_falsifiability_out_of_2": -0.125,
       "joint_gate_passed": false
     },
@@ -60,7 +60,8 @@
       "New source cohort and next comparison protocol are not yet prepared.",
       "Independent source truth, confirmation design/sample size/intervals and actual provider resource telemetry remain outstanding.",
       "Scheduled environment details are unavailable; only configuration resumption is verified."
-    ]
+    ],
+    "resume_rule": "Recover and verify the P3-09 partial private archive, reconcile all exposures (including E8 counterparties), retain ordinal 241–480 frame and screen its sources; no model generation until new versioned validator, six cases and independent scope review are ready. Do not redo or change selection based on scores."
   },
   "last_completed_date": "2026-12-03",
   "strategy_review": {
@@ -102,7 +103,7 @@
         "round": "review-1",
         "quality_delta_out_of12": -0.25,
         "depth_delta_out_of8": 0.25,
-        "resolution_rate_delta": 0.0,
+        "resolution_rate_delta": 0,
         "direct_correct_cases": 6,
         "hypogen_correct_cases": 6
       },
@@ -110,7 +111,7 @@
         "round": "review-2",
         "quality_delta_out_of12": 0.08333333333333333,
         "depth_delta_out_of8": 0.5,
-        "resolution_rate_delta": 0.0,
+        "resolution_rate_delta": 0,
         "direct_correct_cases": 6,
         "hypogen_correct_cases": 6
       }
@@ -169,7 +170,7 @@
         "round": "review-1",
         "quality_delta_out_of12": -0.25,
         "depth_delta_out_of8": 0.25,
-        "resolution_rate_delta": 0.0,
+        "resolution_rate_delta": 0,
         "direct_correct_cases": 6,
         "hypogen_correct_cases": 6
       },
@@ -177,7 +178,7 @@
         "round": "review-2",
         "quality_delta_out_of12": 0.08333333333333333,
         "depth_delta_out_of8": 0.5,
-        "resolution_rate_delta": 0.0,
+        "resolution_rate_delta": 0,
         "direct_correct_cases": 6,
         "hypogen_correct_cases": 6
       }
@@ -251,5 +252,20 @@
     "environment_details_available": false,
     "scheduled_execution_since_resume_verified": false,
     "current_completed_work_was_manual": true
+  },
+  "partial_work_unit": {
+    "id": "P3-09",
+    "status": "metadata_preflight_only_not_complete",
+    "record": "iterations/0009-source-frame-preflight.md",
+    "new_experimental_worker_starts": 0,
+    "new_cases_selected": 0,
+    "private_archive_persisted": false,
+    "private_archive_sha256": "ccb864a97d2932415200a6588bb3138515955b94a50dc0b8e53abc5d53f4985c",
+    "blockers": [
+      "Container GitHub and SEC DNS unavailable; exact first source fetch also failed via web.",
+      "Private archive upload returned AccessDeny; persistence not verified.",
+      "E8 counterparty/event identity reconciliation and semantic source screening incomplete.",
+      "Existing selection validator pins the original first-240 frame; new frame requires separately versioned opt-in validation."
+    ]
   }
 }
