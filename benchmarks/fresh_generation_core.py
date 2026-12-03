@@ -227,6 +227,21 @@ def _action_contract_version(value):
         raise ValueError("action_contract_version must be the integer 1 or 2")
 
 
+def _generation_policy(value, action_contract_version):
+    """Validate an explicit policy; never infer it from an incoming answer."""
+    _action_contract_version(action_contract_version)
+    if type(value) is not str or value not in ("original", "independent_antecedents_v1"):
+        raise ValueError("generation_policy must be original or independent_antecedents_v1")
+    if value != "original" and action_contract_version != 2:
+        raise ValueError("Experimental generation_policy requires action_contract_version=2")
+    return value
+
+
+def _policy_fields(policy):
+    """Keep original artifact shapes byte-compatible when policy is omitted."""
+    return {"generation_policy": policy} if policy != "original" else {}
+
+
 def _checkpoint(binding):
     """Known-date checkpoint, never a hidden actual publication timestamp."""
     return datetime.combine(date.fromisoformat(binding["announced_for"]) + timedelta(days=1),
@@ -300,7 +315,7 @@ def _views(data, sessions, events, stage, *, action_contract_version=1):
     return result
 
 
-def _request(data, arm, sessions, events, *, action_contract_version=1):
+def _request(data, arm, sessions, events, *, action_contract_version=1, generation_policy="original"):
     stage = len(events)
     if stage >= STAGE_COUNT:
         raise ValueError("All three model stages are already complete")
@@ -313,6 +328,10 @@ def _request(data, arm, sessions, events, *, action_contract_version=1):
         if stage == 0:
             instruction += "\n\nExisting Hypogen branch generation policy (shared three-candidate cap applies):\n" + TREE_PROMPT
         instruction += "\n\nExisting Hypogen question policy:\n" + SUGGESTION_PROMPT
+        if stage == 0 and generation_policy == "independent_antecedents_v1":
+            from benchmarks.fresh_generation_policy import INDEPENDENT_ANTECEDENTS_SUFFIX
+
+            instruction += INDEPENDENT_ANTECEDENTS_SUFFIX
     body = {
         "version": 1, "study": "fresh_generation_check", "arm": arm, "stage": stage,
         "dataset_sha256": digest(data), "instruction": instruction,
@@ -376,13 +395,14 @@ def _execute_action(case, session, action, selected_action_id, rationale):
         session.actions = original_actions
 
 
-def _apply(data, arm, sessions, events, raw_response, *, action_contract_version=1):
+def _apply(data, arm, sessions, events, raw_response, *, action_contract_version=1, generation_policy="original"):
     if action_contract_version == 2:
         from benchmarks.fresh_generation_actions import (
             control_violations, invalid_action_receipt, validate_literal_question,
         )
 
-    request = _request(data, arm, sessions, events, action_contract_version=action_contract_version)
+    request = _request(data, arm, sessions, events, action_contract_version=action_contract_version,
+                       generation_policy=generation_policy)
     raw = _object(raw_response)
     if len(canonical(raw)) > MAX_RESPONSE_CHARACTERS:
         raise ValueError("Response exceeds the common character budget")
@@ -500,11 +520,12 @@ def _apply(data, arm, sessions, events, raw_response, *, action_contract_version
              "candidate_gate_rejections": rejected, "semantic_verified": False}
     if action_contract_version == 2:
         event.update(action_contract_version=2, invalid_action_cases=list(invalid))
+    event.update(_policy_fields(generation_policy))
     return event
 
 
-def _restore(dataset, arm, responses, *, action_contract_version=1):
-    _action_contract_version(action_contract_version)
+def _restore(dataset, arm, responses, *, action_contract_version=1, generation_policy="original"):
+    _generation_policy(generation_policy, action_contract_version)
     _arm(arm)
     data = validate_dataset(dataset)
     if type(responses) is not list or len(responses) > STAGE_COUNT:
@@ -512,25 +533,31 @@ def _restore(dataset, arm, responses, *, action_contract_version=1):
     sessions = {case["id"]: environment.Replay(_environment_case(case)) for case in data["cases"]}
     events = []
     for response in responses:
-        events.append(_apply(data, arm, sessions, events, response, action_contract_version=action_contract_version))
+        events.append(_apply(data, arm, sessions, events, response, action_contract_version=action_contract_version,
+                             generation_policy=generation_policy))
     return data, sessions, events
 
 
-def build_request(dataset, arm, responses, *, action_contract_version=1):
+def build_request(dataset, arm, responses, *, action_contract_version=1, generation_policy="original"):
     """Reconstruct the exact next request from accepted raw-response history."""
-    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version)
-    return _request(data, arm, sessions, events, action_contract_version=action_contract_version)
+    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version,
+                                     generation_policy=generation_policy)
+    return _request(data, arm, sessions, events, action_contract_version=action_contract_version,
+                    generation_policy=generation_policy)
 
 
-def accept_response(dataset, arm, previous_responses, response, *, action_contract_version=1):
+def accept_response(dataset, arm, previous_responses, response, *, action_contract_version=1, generation_policy="original"):
     """Validate a complete raw batch and apply its one action per active case."""
-    data, sessions, events = _restore(dataset, arm, previous_responses, action_contract_version=action_contract_version)
-    return _apply(data, arm, sessions, events, response, action_contract_version=action_contract_version)
+    data, sessions, events = _restore(dataset, arm, previous_responses, action_contract_version=action_contract_version,
+                                     generation_policy=generation_policy)
+    return _apply(data, arm, sessions, events, response, action_contract_version=action_contract_version,
+                  generation_policy=generation_policy)
 
 
-def replay(dataset, arm, responses, *, action_contract_version=1):
+def replay(dataset, arm, responses, *, action_contract_version=1, generation_policy="original"):
     """Return separate task scores and the complete immutable candidate lineage."""
-    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version)
+    data, sessions, events = _restore(dataset, arm, responses, action_contract_version=action_contract_version,
+                                     generation_policy=generation_policy)
     scores = {}
     if len(events) == STAGE_COUNT:
         for case_id, session in sessions.items():
@@ -546,6 +573,7 @@ def replay(dataset, arm, responses, *, action_contract_version=1):
               "final_task_scores": scores, "semantic_verified": False}
     if action_contract_version == 2:
         result["action_contract_version"] = 2
+    result.update(_policy_fields(generation_policy))
     return result
 
 
