@@ -17,11 +17,11 @@ Q／D required 集合事前各固定為六案。Hypogen 只有四案提出初始
 
 R 是3/6對4/6，並非兩臂都滿分的單純天花板情況；不改嚴格改善條件或新增例外。這是六案 archival development，兩輪評審來自同一模型家族，不是獨立外部真值；沒有第三個原政策 Hypogen 臂，不能宣稱識別了 suffix 的獨立因果效果。正式確認啟動零，`confirmation_ready=false`、`scoped_success=false`；實際 provider telemetry 維持 null。完整重播封存已於17:52:27（Asia/Taipei）實際保存後遠端讀回，CRC與全部462份payload hashes核對通過；保存hash與依賴見[本輪保存紀錄](../independent-antecedent-comparison/persistence.json)。
 
-先前 [P3-07](../sealed-handoff-comparison/report.md) 的兩輪 Q 差−0.25／+0.0833、D 差+0.25／+0.50、R皆6/6對6/6及其循環條件／有用覆蓋負結果完整保留。P3-03／P3-05的不完整失敗另列。[P3-08](../independent-antecedent-policy/report.md)工程與[P3-09](../independent-antecedent-source-preflight/continuation-report.md)來源準備均為歷史已完成工作；P3-09的240列處置、六案、16 targets、18 receipts、Q6／D6、五包來源保存及模型輸出前選案修正不變。先前「第四次後策略檢討已完成」保留為歷史；涵蓋 P3-10 的完整失敗歸因仍待 P3-11 完成。
+先前 [P3-07](../sealed-handoff-comparison/report.md) 的兩輪 Q 差−0.25／+0.0833、D 差+0.25／+0.50、R皆6/6對6/6及其循環條件／有用覆蓋負結果完整保留。P3-03／P3-05的不完整失敗另列。[P3-08](../independent-antecedent-policy/report.md)工程與[P3-09](../independent-antecedent-source-preflight/continuation-report.md)來源準備均為歷史已完成工作；P3-09的240列處置、六案、16 targets、18 receipts、Q6／D6、五包來源保存及模型輸出前選案修正不變。先前「第四次後策略檢討已完成」保留為歷史；涵蓋 P3-10 的完整失敗歸因已由 P3-11 續作完成，原始負結果與評分不變。
 
-排程於 **2026-12-03 17:31:32（Asia/Taipei）** 實際讀回為 active／is_enabled=true，每六小時設定保留；當時下一設定時點為18:45（flexible schedule）。本次手動比較沒有修改排程。先前13:57 paused及16:14 active觀察保留歷史；14:12更新的操作者仍未查明。最後可驗證排程執行仍是12:45的部分來源預檢，沒有新的排程執行紀錄或未來繼承環境驗證。下一唯一工作單元為 **P3-11：零新增模型的失敗歸因／方向檢討**；counter五不是自動暫停條件。
+**P3-10 完成時的歷史排程觀察：** 排程於 **2026-12-03 17:31:32（Asia/Taipei）** 實際讀回為 active／is_enabled=true，每六小時設定保留；當時下一設定時點為18:45（flexible schedule）。本次手動比較沒有修改排程。先前13:57 paused及16:14 active觀察保留歷史；14:12更新的操作者仍未查明。最後可驗證排程執行仍是12:45的部分來源預檢，沒有新的排程執行紀錄或未來繼承環境驗證。下一唯一工作單元為 **P3-11：零新增模型的失敗歸因／方向檢討**；counter五不是自動暫停條件。
 
-> **P3-11 部分診斷已完成，受阻暫停。** [第11輪紀錄](iterations/0011-failure-attribution.md) 保存基於六份私有封存的歸因：兩臂最終證據集合及16個 status 相同，缺必要引文與 scope 失敗解釋既有13對11 target 差。新診斷私有 ZIP 保存遇 AccessDeny，分離內容覆核未完成；尚不推進已完成序號或新試驗。排程暫停已取得成功回執。以下 P3-10 歷史敘述保持不變。
+> **P3-11 失敗歸因與方向檢討已完成。** [第11輪紀錄](iterations/0011-failure-attribution.md) 及[保存紀錄](iterations/0011-failure-attribution-persistence.json) 記錄從凍結來源重建的診斷、實際保存／讀回與分離內容覆核；原 AccessDeny 和未恢復原檔的事實保留歷史。最新品質比較仍是 P3-10 失敗，未改善計數維持五。下一工作單元 P3-12 為可選替換政策的工程實作，沒有新模型跑分或 production 採用。以下 P3-10 排程敘述為當時觀察；目前最新排程觀察仍為 paused，尚未聲稱恢復。
 
 ## 接手入口
 
@@ -43,6 +43,8 @@ R 是3/6對4/6，並非兩臂都滿分的單純天花板情況；不改嚴格改
 
 - [第 9 輪紀錄與續作](iterations/0009-source-frame-preflight.md)：保留初始 metadata 受阻／排程暫停歷史，追加完成態來源準備、分離審查、選案修正與零新分數。
 
+- [第 11 輪紀錄](iterations/0011-failure-attribution.md)：重建32條軌跡／96筆階段紀錄、獨立追溯覆核及實際保存讀回；下一步為P3-12工程實作。
+
 - [第 10 輪紀錄](iterations/0010-independent-antecedent-comparison.md)：八份交付完成；固定 Q 因兩案零候選為 NA，D 未達門檻、R 退步，計數增至五；下一步先做零新增模型的失敗歸因。
 
 每次從 GitHub 的最新 `main` 讀取這些檔案，不依賴上一輪暫存目錄仍存在。使用隔離 checkout，保留原有工作。私有原始實驗封存若無法取得，先恢復所需資料或建立有來源的新開發案例，不能把缺件當成已重播完成。
@@ -63,7 +65,14 @@ R 是3/6對4/6，並非兩臂都滿分的單純天花板情況；不改嚴格改
 
 來源：[P2 報告](../observation-contract/report.md)、[P2b 報告](../goal-completeness/report.md)、[E3 報告](../hypothesis-improvement/e3-voc-pilot/e3-voc-report.md)、[P3 報告](../verified-check-value/report.md)、[P3-10 報告](../independent-antecedent-comparison/report.md)。每個試驗有自己的分母與量尺，不跨試驗直接相減。所有已被本系列看過的案例只能作開發資料；過去曾名為 holdout 的資料也不能因此恢復成未見確認集。
 
-## 優先順序
+## 目前優先順序
+
+1. **P3-12：實作一個可選替換政策。** 以可否證命題及相關可見證據義務指導三階段生成／更新，保留既有欄位、直接 Astra、舊政策和 production 預設。
+2. **先完成必要工程驗證與分離程式覆核。** 檢查新政策路由、舊請求／重播指紋、封存、盲評與行動契約；synthetic fixtures 不作品質分數。
+3. **另行準備新來源與比較。** 舊兩個來源框均已暴露；先固定新的來源框與完整排除，再固定案例、Q/D 適用集、八次總預算與原主要門檻。
+4. **維持正式驗收邊界。** 原有五次未改善、獨立真值、抽樣／區間及實際遙測要求不變。
+
+## P3-10 後最初的優先順序（歷史）
 
 1. **P3-11 先做零新增模型的失敗歸因與方向檢討。** 使用已凍結 P3-10 結果，追查兩個被既有兩輪評審判為 unjustified 的零初始候選案例，以及共同目標更新缺口。保留既有評分、全部候選、來源、Q／D 固定分母及負結果，不重評或重跑以救分。
 2. **先提出有來源支持的建設性替代做法。** 將缺少有用候選與取得證據後未完整更新目標分開分析，形成一個具體替代方向、作用機制及失敗風險。完整歸因記錄完成前，不堆疊新提示或啟動另一場比較；本單元新增實驗模型啟動上限為零。
