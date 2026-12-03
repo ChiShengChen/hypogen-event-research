@@ -23,6 +23,7 @@ from benchmarks.objective_selector_trial import canonical, digest, file_hash, re
 REPO = Path(__file__).resolve().parents[1]
 DOCS = Path("docs/experiments/fresh-generation-check")
 ACTION_DOCS = Path("docs/experiments/action-contract")
+POLICY_DOCS = Path("docs/experiments/independent-antecedent-policy")
 MODEL = "gpt-6.2-astra"
 ROUND_IDS = ("review-1", "review-2")
 MAX_STARTS = 8
@@ -38,6 +39,10 @@ SEALED_FILES = [
 ACTION_CONTRACT_FILES = [
     "benchmarks/fresh_generation_actions.py",
     *[str(ACTION_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "review-rubric.md", "references.md")],
+]
+GENERATION_POLICY_FILES = [
+    "benchmarks/fresh_generation_policy.py",
+    *[str(POLICY_DOCS / name) for name in ("plan.md", "protocol.json", "formulas.md", "references.md", "policy.md")],
 ]
 
 
@@ -56,9 +61,16 @@ def _version_fields(version):
     return {"action_contract_version": 2} if _contract_version(version) == 2 else {}
 
 
-def sealed_files(action_contract_version=1):
+def _artifact_policy(value):
+    """Only absent metadata means original; explicit policy values are strict."""
+    return core._generation_policy(value.get("generation_policy", "original"), _artifact_version(value))
+
+
+def sealed_files(action_contract_version=1, generation_policy="original"):
     version = _contract_version(action_contract_version)
-    return SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
+    policy = core._generation_policy(generation_policy, version)
+    return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
+            + (GENERATION_POLICY_FILES if policy != "original" else []))
 
 
 def _read_utf8(path):
@@ -116,12 +128,13 @@ def _save_stage(root, data, stage):
     root = Path(root)
     trial = read(root / "trial-seal.json")
     version = _artifact_version(trial)
+    policy = _artifact_policy(trial)
     requests, dependencies = {}, {}
     for arm in core.ARMS:
         past = history(root, arm)
         if len(past) != stage:
             raise ValueError("Both arms must complete the previous stage before advancing")
-        packet = core.build_request(data, arm, past, action_contract_version=version)
+        packet = core.build_request(data, arm, past, action_contract_version=version, generation_policy=policy)
         ident = request_id(arm, stage)
         path = root / "requests" / f"{ident}.json"
         write_once(path, packet)
@@ -131,7 +144,8 @@ def _save_stage(root, data, stage):
             for folder in ("responses", "events"):
                 name = f"{folder}/{old}.json"
                 dependencies[name] = file_hash(root / name)
-    value = _seal({**_version_fields(version), "stage": stage, "trial_seal_sha256": trial["seal_sha256"],
+    value = _seal({**_version_fields(version), **core._policy_fields(policy),
+                   "stage": stage, "trial_seal_sha256": trial["seal_sha256"],
                    "requests": requests, "dependencies": dependencies})
     write_once(root / "stage-seals" / f"stage-{stage}.json", value)
     return value
@@ -140,6 +154,7 @@ def verify_generation(root, complete=False):
     root = Path(root)
     seal, data = load_trial(root)
     version = _artifact_version(seal)
+    policy = _artifact_policy(seal)
     replays = {}
     for stage in range(core.STAGE_COUNT):
         path = root / "stage-seals" / f"stage-{stage}.json"
@@ -148,7 +163,8 @@ def verify_generation(root, complete=False):
                 raise ValueError("Generation stage has not been sealed")
             continue
         stage_seal = _check_seal(read(path))
-        if (_artifact_version(stage_seal) != version or stage_seal["stage"] != stage
+        if (_artifact_version(stage_seal) != version or _artifact_policy(stage_seal) != policy
+                or stage_seal["stage"] != stage
                 or stage_seal["trial_seal_sha256"] != seal["seal_sha256"]):
             raise ValueError("Stage seal scope mismatch")
         expected_ids = {request_id(a, stage) for a in core.ARMS}
@@ -168,13 +184,13 @@ def verify_generation(root, complete=False):
                 raise ValueError("Frozen generation request changed")
             past = history(root, arm)
             if len(past) < stage or read(saved) != core.build_request(
-                    data, arm, past[:stage], action_contract_version=version):
+                    data, arm, past[:stage], action_contract_version=version, generation_policy=policy):
                 raise ValueError("Generation request reconstruction mismatch")
     for arm in core.ARMS:
         past = history(root, arm)
         if complete and len(past) != core.STAGE_COUNT:
             raise ValueError("Generation response missing")
-        replayed = core.replay(data, arm, past, action_contract_version=version)
+        replayed = core.replay(data, arm, past, action_contract_version=version, generation_policy=policy)
         for stage, event in enumerate(replayed["events"]):
             if not (root / "stage-seals" / f"stage-{stage}.json").exists():
                 raise ValueError("Response has no preregistered stage")
@@ -206,8 +222,11 @@ def _pending(root, ident):
     rows = [r for r in dispatches(root) if r["request_id"] == ident]
     if not rows or (Path(root) / "attempt-results" / f"{rows[-1]['serial']:03}.json").exists():
         raise ValueError("A pending registered dispatch is required")
-    if _artifact_version(rows[-1]) != _artifact_version(read(Path(root) / "trial-seal.json")):
+    trial = read(Path(root) / "trial-seal.json")
+    if _artifact_version(rows[-1]) != _artifact_version(trial):
         raise ValueError("Dispatch action-contract version mismatch")
+    if _artifact_policy(rows[-1]) != _artifact_policy(trial):
+        raise ValueError("Dispatch generation-policy mismatch")
     return rows[-1]
 
 def record_failure(root, ident, reason):
@@ -215,7 +234,8 @@ def record_failure(root, ident, reason):
     pending = _pending(root, ident)
     if not isinstance(reason, str) or not reason.strip():
         raise ValueError("Failure reason required")
-    value = {"serial": pending["serial"], "request_id": ident, "status": "failed",
+    value = {**core._policy_fields(_artifact_policy(pending)),
+             "serial": pending["serial"], "request_id": ident, "status": "failed",
              "reason": reason, "completed_at": utcnow()}
     raw_path = root / "attempt-raw" / f"{pending['serial']:03}.json"
     if raw_path.exists():
@@ -230,10 +250,11 @@ def _selection_inputs(data, selection, index_text, exclusion_text):
 
 
 def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
-            index_snapshot=None, exclusion_manifest=None, action_contract_version=1):
+            index_snapshot=None, exclusion_manifest=None, action_contract_version=1, generation_policy="original"):
     root = Path(root)
     version = _contract_version(action_contract_version)
-    implementation_files = sealed_files(version)
+    policy = core._generation_policy(generation_policy, version)
+    implementation_files = sealed_files(version, policy)
     if root.exists():
         raise ValueError("Use a new output directory")
     if type(fixture) is not bool:
@@ -271,7 +292,8 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
     for name, contents in snapshots.items():
         _write_bytes_once(root / "private" / name, contents)
     private_hashes = {str(p.relative_to(root)): file_hash(p) for p in sorted((root / "private").iterdir())}
-    seal = _seal({**_version_fields(version), "study": "fresh_generation_check", "version": 1, "prepared_at": utcnow(),
+    seal = _seal({**_version_fields(version), **core._policy_fields(policy),
+                  "study": "fresh_generation_check", "version": 1, "prepared_at": utcnow(),
                   "implementation_commit": commit, "dataset_sha256": core.digest(data),
                   "source_file_sha256": file_hash(root / "source-snapshot.json"), "sealed_files": hashes,
                   "private_preflight_files": private_hashes,
@@ -289,9 +311,10 @@ def load_trial(root):
     root = Path(root)
     seal = _check_seal(read(root / "trial-seal.json"))
     version = _artifact_version(seal)
+    policy = _artifact_policy(seal)
     if seal["study"] != "fresh_generation_check" or seal["version"] != 1:
         raise ValueError("Wrong study seal")
-    if set(seal["sealed_files"]) != set(sealed_files(version)):
+    if set(seal["sealed_files"]) != set(sealed_files(version, policy)):
         raise ValueError("Sealed implementation coverage mismatch")
     if file_hash(root / "source-snapshot.json") != seal["source_file_sha256"]:
         raise ValueError("Private source snapshot changed")
@@ -349,7 +372,8 @@ def register_dispatch(root, ident, worker):
     version = _artifact_version(trial)
     if _artifact_version(packet) != version:
         raise ValueError("Dispatch action-contract version mismatch")
-    row = {**_version_fields(version), "serial": len(rows) + 1, "request_id": ident, "worker": worker,
+    row = {**_version_fields(version), **core._policy_fields(_artifact_policy(trial)),
+           "serial": len(rows) + 1, "request_id": ident, "worker": worker,
            "requested_model": trial["requested_model"], "request_sha256": packet["request_sha256"], "started_at": utcnow(),
            "provider_calls": None, "provider_tokens": None, "provider_cost_usd": None,
            "provider_snapshot": None, "provider_inference_latency_seconds": None}
@@ -368,7 +392,8 @@ def ingest_generation(root, ident, response_path):
     write_once(root / "attempt-raw" / f"{pending['serial']:03}.json", {"response_text": raw_text})
     try:
         response = read(response_path)
-        event = core.accept_response(data, arm, past, response, action_contract_version=_artifact_version(trial))
+        event = core.accept_response(data, arm, past, response, action_contract_version=_artifact_version(trial),
+                                     generation_policy=_artifact_policy(trial))
         if event["request_sha256"] != pending["request_sha256"]:
             raise ValueError("Dispatch/response hash mismatch")
     except (ValueError, TypeError) as error:
@@ -376,7 +401,8 @@ def ingest_generation(root, ident, response_path):
         raise
     write_once(root / "responses" / f"{ident}.json", response)
     write_once(root / "events" / f"{ident}.json", event)
-    result = {"serial": pending["serial"], "request_id": ident, "status": "accepted",
+    result = {**core._policy_fields(_artifact_policy(trial)),
+              "serial": pending["serial"], "request_id": ident, "status": "accepted",
               "response_sha256": file_hash(root / "responses" / f"{ident}.json"),
               "raw_text_sha256": sha256(raw_text.encode("utf-8")).hexdigest(), "completed_at": utcnow()}
     write_once(root / "attempt-results" / f"{pending['serial']:03}.json", result)
@@ -401,7 +427,7 @@ def freeze_evaluation(root):
         maps[ident] = file_hash(root / "private" / f"{ident}-map.json")
     dependencies = {f"{folder}/{request_id(arm, stage)}.json": file_hash(root / folder / f"{request_id(arm, stage)}.json")
                     for folder in ("responses", "events") for arm in core.ARMS for stage in range(core.STAGE_COUNT)}
-    value = _seal({**_version_fields(_artifact_version(trial)),
+    value = _seal({**_version_fields(_artifact_version(trial)), **core._policy_fields(_artifact_policy(trial)),
                    "trial_seal_sha256": trial["seal_sha256"], "requests": requests, "maps": maps,
                    "generation_dependencies": dependencies})
     write_once(root / "evaluation-seal.json", value)
@@ -412,7 +438,7 @@ def load_evaluation(root):
     root = Path(root)
     trial, data, replays = verify_generation(root, complete=True)
     seal = _check_seal(read(root / "evaluation-seal.json"))
-    if (_artifact_version(seal) != _artifact_version(trial)
+    if (_artifact_version(seal) != _artifact_version(trial) or _artifact_policy(seal) != _artifact_policy(trial)
             or seal["trial_seal_sha256"] != trial["seal_sha256"]
             or set(seal["requests"]) != set(ROUND_IDS) or set(seal["maps"]) != set(ROUND_IDS)):
         raise ValueError("Evaluation seal scope mismatch")
@@ -455,7 +481,8 @@ def ingest_review(root, ident, response_path):
         raise
     write_once(root / "review-responses" / f"{ident}.json", raw)
     write_once(root / "ratings" / f"{ident}.json", ratings)
-    result = {"serial": pending["serial"], "request_id": ident, "status": "accepted",
+    result = {**core._policy_fields(_artifact_policy(pending)),
+              "serial": pending["serial"], "request_id": ident, "status": "accepted",
               "response_sha256": file_hash(root / "review-responses" / f"{ident}.json"),
               "raw_text_sha256": sha256(raw_text.encode("utf-8")).hexdigest(), "completed_at": utcnow()}
     write_once(root / "attempt-results" / f"{pending['serial']:03}.json", result)
@@ -465,6 +492,7 @@ def ingest_review(root, ident, response_path):
 def _attempt_summary(root, *, allow_pending=False):
     trial, _ = load_trial(root)
     version = _artifact_version(trial)
+    policy = _artifact_policy(trial)
     starts, accepted_ids, attempts = dispatches(root), set(), []
     expected_ids = {request_id(a, s) for a in core.ARMS for s in range(core.STAGE_COUNT)} | set(ROUND_IDS)
     serial_files = {f"{r['serial']:03}.json" for r in starts}
@@ -486,6 +514,7 @@ def _attempt_summary(root, *, allow_pending=False):
                 raise ValueError("Generation dispatch requires its frozen stage seal")
         packet = read(root / "requests" / f"{row['request_id']}.json")
         if (_artifact_version(row) != version or _artifact_version(packet) != version
+                or _artifact_policy(row) != policy
                 or row["requested_model"] != trial["requested_model"]
                 or packet["request_sha256"] != row["request_sha256"]):
             raise ValueError("Dispatch provenance mismatch")
@@ -497,6 +526,10 @@ def _attempt_summary(root, *, allow_pending=False):
                 continue
             raise ValueError("A registered worker remains pending")
         result = read(result_path)
+        # Attempt receipts have no action-version field. The trial version
+        # constrains their policy; raw responses and ratings remain untouched.
+        if core._generation_policy(result.get("generation_policy", "original"), version) != policy:
+            raise ValueError("Attempt generation-policy mismatch")
         if result["request_id"] != row["request_id"] or type(result["serial"]) is not int or result["serial"] != row["serial"]:
             raise ValueError("Dispatch/result identity mismatch")
         if result["status"] not in ("accepted", "failed"):
@@ -561,7 +594,8 @@ def summarize(root):
         if version == 2:
             actions[arm]["invalid_action_count"] = counts.get("invalid_action", 0)
     trial = read(root / "trial-seal.json")
-    return {**measured, **_version_fields(version), "study": "fresh_generation_check", "data_role": data["scope"],
+    return {**measured, **_version_fields(version), **core._policy_fields(_artifact_policy(trial)),
+            "study": "fresh_generation_check", "data_role": data["scope"],
             "case_count": len(data["cases"]), "case_ids": [c["id"] for c in data["cases"]],
             "common_task_targets": sum(len(c["task_targets"]) for c in data["cases"]),
             "generation_request_slots": 6, "review_request_slots": 2,
@@ -610,7 +644,8 @@ def verify(root):
             raise ValueError("Public summary replay mismatch")
     elif (root / "summary-public.json").exists():
         raise ValueError("An incomplete trial cannot have a complete public summary")
-    return {**_version_fields(_artifact_version(trial)), "integrity_verified": True, "semantic_verified": False,
+    return {**_version_fields(_artifact_version(trial)), **core._policy_fields(_artifact_policy(trial)),
+            "integrity_verified": True, "semantic_verified": False,
             "delivery_complete": complete, "pending_worker_records": sum(row["status"] == "pending" for row in attempts)}
 
 
@@ -624,6 +659,7 @@ def main():
             command.add_argument("--dataset", type=Path, required=True)
             command.add_argument("--fixture", action="store_true")
             command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
+            command.add_argument("--generation-policy", choices=("original", "independent_antecedents_v1"), default="original")
             command.add_argument("--selection-manifest", type=Path)
             command.add_argument("--index-snapshot", type=Path)
             command.add_argument("--exclusion-manifest", type=Path)
@@ -634,7 +670,7 @@ def main():
     args = parser.parse_args()
     if args.command == "prepare": value = prepare(args.dataset, args.out, fixture=args.fixture,
         selection_manifest=args.selection_manifest, index_snapshot=args.index_snapshot, exclusion_manifest=args.exclusion_manifest,
-        action_contract_version=args.action_contract_version)
+        action_contract_version=args.action_contract_version, generation_policy=args.generation_policy)
     elif args.command == "advance": value = advance(args.out)
     elif args.command == "dispatch": value = register_dispatch(args.out, args.id, args.worker)
     elif args.command == "fail": value = record_failure(args.out, args.id, args.reason)

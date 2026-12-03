@@ -151,6 +151,16 @@ def replay_contract_version(replays):
     return versions.pop()
 
 
+def replay_generation_policy(replays):
+    """Bind one experiment policy without exposing it in anonymous packets."""
+    version = replay_contract_version(replays)
+    policies = {core._generation_policy(replayed.get("generation_policy", "original"), version)
+                for replayed in replays.values()}
+    if len(policies) != 1:
+        raise ValueError("Mixed generation policies cannot be reviewed")
+    return policies.pop()
+
+
 def build_blind_items(data, replays):
     """Project every delivered stage without arm, prompts or gate diagnostics.
 
@@ -159,6 +169,7 @@ def build_blind_items(data, replays):
     """
     data = core.validate_dataset(data)
     version = replay_contract_version(replays)
+    policy = replay_generation_policy(replays)
     case_ids = {case["id"] for case in data["cases"]}
     stage_views = {}
     for arm in core.ARMS:
@@ -169,10 +180,10 @@ def build_blind_items(data, replays):
             raise ValueError("Replay identity does not match the dataset and arm")
         raw = [event["response"] for event in replayed["events"]]
         # Reject crafted or stale accepted trajectories even outside the file runner.
-        if core.replay(data, arm, raw, action_contract_version=version) != replayed:
+        if core.replay(data, arm, raw, action_contract_version=version, generation_policy=policy) != replayed:
             raise ValueError("Replay differs from reconstructed accepted generation")
         for stage in range(3):
-            packet = core.build_request(data, arm, raw[:stage], action_contract_version=version)
+            packet = core.build_request(data, arm, raw[:stage], action_contract_version=version, generation_policy=policy)
             views = {v["case_id"]: v for v in packet["context"]["cases"]}
             if set(views) != case_ids:
                 raise ValueError("Stage view coverage differs from the assigned cases")

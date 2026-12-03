@@ -2,19 +2,19 @@
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
   "status": "active",
-  "phase": "implement_independent_antecedent_policy",
+  "phase": "prepare_independent_antecedent_source_cohort",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
-  "last_completed_iteration": 7,
-  "last_record": "iterations/0007-sealed-handoff-comparison.md",
+  "last_completed_iteration": 8,
+  "last_record": "iterations/0008-independent-antecedent-policy.md",
   "confirmation_attempts_started": 0,
   "confirmation_ready": false,
   "scoped_success": false,
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
   "consecutive_non_improving_interventions": 4,
-  "scheduler_status": "paused_last_observed_2026_12_03_current_work_executed_manually",
+  "scheduler_status": "active_configuration_confirmed_future_execution_unverified",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
@@ -30,32 +30,36 @@
     }
   },
   "next_work_unit": {
-    "id": "P3-08",
-    "goal": "Implement an opt-in independent-antecedent generation policy targeted at the observed circular-condition defect, then verify engineering behavior before any new scored run.",
-    "scope": "Single policy paragraph in Hypogen stage0 using existing response fields; keep strong direct Astra packets, schemas, limits, scorers and legacy defaults unchanged; bind selected policy through trial and replay.",
+    "id": "P3-09",
+    "goal": "Prepare and freeze a new six-case archival development cohort for the opt-in independent-antecedent policy versus strong direct Astra before any new generated or rated output.",
+    "scope": "Source/data readiness only. Define input-based selection and fixed references first; preserve every previous exposed case, attempt and negative result. Do not rerun the saturated six-case cohort until Astra regresses.",
     "inspect_first": [
+      "docs/experiments/independent-antecedent-policy/README.md",
+      "docs/experiments/independent-antecedent-policy/protocol.json",
       "docs/experiments/sealed-handoff-comparison/report.md",
-      "docs/experiments/sealed-handoff-comparison/execution-public.json",
-      "benchmarks/fresh_generation_core.py",
-      "benchmarks/fresh_generation_trial.py",
-      "benchmarks/fresh_generation_review.py",
+      "docs/experiments/fresh-generation-check/source-selection.md",
+      "docs/experiments/fresh-source-cohort/source-readiness.json",
       "docs/experiments/autonomous-iteration/runbook.md"
     ],
-    "deliverable": "Separately recorded engineering intervention, implementation, meaningful compatibility/tamper/replay tests, separate review and PR; no new quality-effect claim.",
+    "required_private_input": "Restore current exposure and source-selection exclusions from the preserved P3-07 inputs/receipts before new sampling; missing private evidence must be reported rather than presumed recovered.",
+    "selection_constraints": [
+      "At most6new archival development cases, selected by prefrozen input properties, never known baseline failures",
+      "Record source frame, eligibility, deduplication, exclusions and every selected case before model outputs",
+      "Fix shared tasks, common targets, source scopes, evidence availability, legal actions and Q/D eligibility before generation",
+      "Keep original shared scorer and thresholds; do not manufacture unreachable tasks or restrict only one arm",
+      "Previously exposed cases remain development; archival novelty does not establish absence from model pretraining",
+      "A separate prospective complete-comparison protocol is required after data readiness; no live generation or review in this unit"
+    ],
     "new_experimental_worker_starts_max": 0,
     "new_external_paid_model_calls": 0,
-    "preserve": [
-      "Original policies remain default; opt-in does not promote production behavior",
-      "Direct Astra prompt, inputs and output limits remain unchanged",
-      "No keyword deletion or post hoc answer rewrite; all initial candidates remain accountable under the existing scorer",
-      "Unknown provider telemetry remainsnull; confirmation0/false and scoped_successfalse",
-      "P3-07 methods and all prior negative results stay immutable; counter remains4 during engineering-only work"
-    ],
+    "development_cases_max": 6,
+    "deliverable": "Source-selection protocol, private source/availability receipts, six-case dataset and immutable reference/eligibility/exposure snapshots, mechanical readiness checks and source-scope review limits, private replayable preservation and public methods/hashes PR.",
+    "confirmation_ready": false,
     "blocking_success_requirements": [
-      "The new generation policy has not been implemented or evaluated yet.",
-      "No held-out confirmation design/cohort or independent truth adjudication.",
-      "Actual provider snapshot, usage, cost and latency remain unmeasured.",
-      "R has an observed sample ceiling; any future data design must be frozen before outputs and cannot relax P3-07 acceptance."
+      "New policy quality/depth/resolution effects remain unmeasured.",
+      "New source cohort and next comparison protocol are not yet prepared.",
+      "Independent source truth, confirmation design/sample size/intervals and actual provider resource telemetry remain outstanding.",
+      "Scheduled environment details are unavailable; only configuration resumption is verified."
     ]
   },
   "last_completed_date": "2026-12-03",
@@ -71,7 +75,8 @@
     "counter_reconciliation": "Preserve prior3; P3-07 has all8accepted but fails fixed Q/D/R and casewiseguards, adding1. IncompleteP3-03/P3-05 and engineeringP3-04/P3-06 remain separate.",
     "direction": "Address observed circular necessary conditions with one opt-in generation-policy intervention; use existing fields and no extra model pass, semantic filter or scoring change.",
     "review_sensitivity": "Q changes sign between same-model reviewers; neither round reaches +0.5. Assumption-axis deltas are negative in both; circularity repeats. Same-model agreement is not independent truth.",
-    "ceiling": "R is6/6 for both arms in both rounds. Keep this failed strict-improvement result; future task selection must be prospectively defined independent of baseline outputs."
+    "ceiling": "R is6/6 for both arms in both rounds. Keep this failed strict-improvement result; future task selection must be prospectively defined independent of baseline outputs.",
+    "direction_status": "P3-08 single generation-policy intervention implemented and engineering-validated; quality effect remains unmeasured."
   },
   "latest_experiment": {
     "id": "P3-07",
@@ -122,19 +127,23 @@
     "non_improvement_counter_after": 4
   },
   "latest_work_unit": {
-    "id": "P3-07",
-    "kind": "sealed_handoff_fresh_generation_development_comparison",
-    "status": "complete_joint_gate_failed",
-    "experimental_worker_starts": 8,
-    "new_benchmark_scores": true,
-    "comparison_evaluable": true,
-    "report": "../sealed-handoff-comparison/report.md",
-    "validation": "../sealed-handoff-comparison/validation.md",
-    "persistence": "../sealed-handoff-comparison/persistence.json",
-    "effect_on_non_improvement_counter": "increase_from_3_to_4_complete_trial_failed_fixed_gate",
-    "private_archive_status": "persisted_verified_extracted_replay",
-    "private_archive_name": "Hypogen_P307_sealed_handoff_development_replay_20261203.zip",
-    "private_archive_sha256": "2d7b6a6a9010cf511e5df62d13861ac869f37072ac2b8453e07f39bfdb140364"
+    "id": "P3-08",
+    "kind": "opt_in_generation_policy_engineering",
+    "status": "engineering_passed_quality_unmeasured",
+    "experimental_worker_starts": 0,
+    "new_benchmark_scores": false,
+    "focused_tests_passed": 52,
+    "integrated_tests_passed": 263,
+    "focused_tests_are_included_in_integrated_count": true,
+    "separate_engineering_probes_passed": 8,
+    "counter_effect": "unchanged at4; engineering work does not add or reset completed quality comparisons",
+    "report": "../independent-antecedent-policy/report.md",
+    "validation": "../independent-antecedent-policy/validation.md",
+    "engineering_status": "../independent-antecedent-policy/engineering-status.json",
+    "persistence": "../independent-antecedent-policy/persistence.json",
+    "private_archive_name": "Hypogen_P308_independent_antecedent_engineering_20261203.zip",
+    "private_archive_sha256": "8ac17702224d114327e5865eaf0f367af5b4f4f74f380172dcd571f874a689ed",
+    "private_archive_status": "persisted_manifest_crc_and_source_bindings_verified"
   },
   "latest_completed_experiment": {
     "id": "P3-07",
@@ -228,5 +237,19 @@
     "report": "../v2-development-comparison/report.md",
     "summary": "../v2-development-comparison/execution-public.json",
     "actual_provider_telemetry": null
+  },
+  "scheduler_observation": {
+    "observed_at": "2026-12-03T12:15:40.964000+08:00",
+    "timezone": "Asia/Taipei",
+    "is_enabled": true,
+    "schedule_status": "active",
+    "configured_interval_hours": 6,
+    "next_configured_run": "2026-12-03T12:45:00+08:00",
+    "timing_mode": "flexible_schedule",
+    "cadence_and_prompt_unchanged": true,
+    "environment_selection": "inherited",
+    "environment_details_available": false,
+    "scheduled_execution_since_resume_verified": false,
+    "current_completed_work_was_manual": true
   }
 }
