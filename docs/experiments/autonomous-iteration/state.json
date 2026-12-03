@@ -819,5 +819,39 @@
     "actual_provider_telemetry": null,
     "confirmation_ready": false,
     "scoped_success": false
+  },
+  "evidence_exclusion_followup": {
+    "id": "P3-14",
+    "status": "partial_protocol_and_status_diagnostic_only",
+    "record": "iterations/0014-exclusion-regression-protocol.md",
+    "base_commit": "55349cbc9ae5c6cb7b32e27702e79de9810b6d7b",
+    "policy": "evidence_exclusion_v1",
+    "control": "claim_evidence_obligations_v1",
+    "source_order_prior_pr": 26,
+    "pr27_merged": true,
+    "provisional_reference_counts": {
+      "supported": 10,
+      "unresolved": 7,
+      "ruled_out": 1
+    },
+    "old_exploration_replay_restored": false,
+    "new_model_starts": 0,
+    "new_cases": 0,
+    "local_tests_passed": 4,
+    "synthetic_status_combinations": 729,
+    "new_quality_delta": null,
+    "new_depth_delta": null,
+    "new_resolution_delta": null,
+    "actual_provider_telemetry": null,
+    "status_gate_passed": false,
+    "confirmation_ready": false,
+    "scoped_success": false,
+    "blockers": [
+      "original exploratory requests/responses/native replays not recovered",
+      "full checkout DNS failure",
+      "dual-policy sealed routing and independent source review outstanding",
+      "new prospective unexposed cohort not frozen"
+    ],
+    "resume_rule": "Reconcile PR26 and original exposed exploration replay before locking the regression pair; then freeze a disjoint three-layer six-case cohort and dual-policy protocol. Do not alter prior P3-13 completion status or reset any budget."
   }
 }
