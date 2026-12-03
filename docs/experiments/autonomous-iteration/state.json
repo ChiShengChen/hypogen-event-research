@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "program_id": "hypogen-vs-astra-autonomous-v1",
-  "status": "active",
-  "phase": "p310_complete_nonimproving_p311_failure_attribution_pending",
+  "status": "blocked",
+  "phase": "p311_attribution_computed_private_persistence_blocked",
   "bootstrap_date": "2026-12-02",
   "timezone": "Asia/Taipei",
   "starting_main_commit": "e57baf8f766c192ac3c523b1a2ef3ef6c46b9295",
@@ -14,7 +14,7 @@
   "new_experimental_workers_in_bootstrap": 0,
   "new_benchmark_scores_in_bootstrap": false,
   "consecutive_non_improving_interventions": 5,
-  "scheduler_status": "active_observed_without_mutation_in_manual_comparison",
+  "scheduler_status": "paused_confirmed_by_automation_update",
   "known_baseline_results": {
     "p2b_h_goal_minus_h_plain": {
       "cases": 4,
@@ -66,11 +66,11 @@
       "Independent external truth, formal sampling/power/interval design and complete actual provider/resource telemetry remain unavailable for formal success.",
       "The current active scheduler observation does not verify a later scheduled execution or future inherited environment."
     ],
-    "continuation_rule": "Continue this authorized bounded analysis after P3-10 closeout and preservation. Counter5 alone is not a scheduler pause trigger; use original runbook blocker/cancellation/success rules. Do not reset the consumed P3-10 start budget."
+    "continuation_rule": "Resume the same P3-11 branch/PR. First recover and durably save/read back its private trace archive or reconstruct from six verified source dependencies, then separate content review. No new experimental generation or ratings. Do not advance completed iteration, reset counter, or start proposed intervention until attribution closeout."
   },
   "last_completed_date": "2026-12-03",
   "strategy_review": {
-    "status": "pending_failure_attribution_after_fifth_complete_non_improving_work_unit",
+    "status": "diagnosis_computed_pending_private_persistence_and_content_review",
     "record": "iterations/0010-independent-antecedent-comparison.md",
     "prior_review_retained_in": "historical_strategy_reviews",
     "included_interventions": [
@@ -92,7 +92,9 @@
     "isolated_suffix_causal_effect_identified": false,
     "review_sensitivity": "Both reviews are fresh contexts from the same model family, not independent external truth. Preserve all native metrics and existing review judgments without new ratings.",
     "ceiling": "No ceiling exception. R is3/6 versus4/6, so this observed failure cannot be explained only by both arms saturating R.",
-    "next_required_work_unit": "P3-11"
+    "next_required_work_unit": "P3-11",
+    "proposed_direction": "Constructive claim–evidence obligation policy, opt-in replacement rather than stacking; distinguish boundary hypotheses from outcome forecasts and preserve target evidence roles through updates. Unimplemented and untested.",
+    "partial_record": "iterations/0011-failure-attribution.md"
   },
   "latest_experiment": {
     "id": "P3-10",
@@ -489,28 +491,10 @@
     "actual_provider_telemetry": null
   },
   "scheduler_observation": {
-    "observed_at": "2026-12-03T17:31:32+08:00",
-    "timezone": "Asia/Taipei",
-    "is_enabled": true,
-    "schedule_status": "active",
-    "configured_interval_hours": 6,
-    "next_configured_run": "2026-12-03T18:45:00+08:00",
-    "timing_mode": "flexible_schedule",
-    "cadence_and_prompt_changed_by_manual_comparison": false,
-    "automation_updated_at": "2026-12-03T14:12:44.096515+08:00",
-    "actor_of_update_verified": false,
-    "environment_selection": "inherited",
-    "environment_details_available": false,
-    "scheduled_execution_after_latest_active_update_verified": false,
-    "last_scheduled_run": {
-      "scheduled_for": "2026-12-03T12:45:00+08:00",
-      "started_at": "2026-12-03T12:41:32.435511+08:00",
-      "completed_at": "2026-12-03T12:47:53.902759+08:00",
-      "recorded_status": "completed",
-      "outcome": "partial_source_preflight_blocked_no_new_scores"
-    },
-    "current_work_is_manual": true,
-    "scope": "17:31:32 Taipei readback confirms the active schedule and the same last verified12:45partial source run. This manual P3-10 comparison did not alter the schedule and is not a new scheduled-run observation."
+    "observed_at": "2026-12-03",
+    "is_enabled": false,
+    "schedule_status": "paused",
+    "scope": "This scheduled run received successful pause update following private archive upload AccessDeny; no claim that scheduler environment is repaired."
   },
   "historical_scheduler_observations": [
     {
@@ -573,6 +557,30 @@
       },
       "current_work_is_manual": true,
       "scope": "Current readback confirms active schedule without changing it. Earlier paused and active observations remain history; no new scheduled execution since the14:12update or future runtime readiness is claimed."
+    },
+    {
+      "observed_at": "2026-12-03T17:31:32+08:00",
+      "timezone": "Asia/Taipei",
+      "is_enabled": true,
+      "schedule_status": "active",
+      "configured_interval_hours": 6,
+      "next_configured_run": "2026-12-03T18:45:00+08:00",
+      "timing_mode": "flexible_schedule",
+      "cadence_and_prompt_changed_by_manual_comparison": false,
+      "automation_updated_at": "2026-12-03T14:12:44.096515+08:00",
+      "actor_of_update_verified": false,
+      "environment_selection": "inherited",
+      "environment_details_available": false,
+      "scheduled_execution_after_latest_active_update_verified": false,
+      "last_scheduled_run": {
+        "scheduled_for": "2026-12-03T12:45:00+08:00",
+        "started_at": "2026-12-03T12:41:32.435511+08:00",
+        "completed_at": "2026-12-03T12:47:53.902759+08:00",
+        "recorded_status": "completed",
+        "outcome": "partial_source_preflight_blocked_no_new_scores"
+      },
+      "current_work_is_manual": true,
+      "scope": "17:31:32 Taipei readback confirms the active schedule and the same last verified12:45partial source run. This manual P3-10 comparison did not alter the schedule and is not a new scheduled-run observation."
     }
   ],
   "historical_partial_work_units": [
@@ -712,5 +720,49 @@
       "original_partial_archive_recovered": false,
       "source_review_external_independent_truth": false
     }
-  ]
+  ],
+  "partial_work_unit": {
+    "id": "P3-11",
+    "status": "diagnostic_trace_completed_persistence_and_separate_content_review_pending",
+    "record": "iterations/0011-failure-attribution.md",
+    "archives_verified": 6,
+    "payloads_verified": 2989,
+    "source_bindings_verified": 18,
+    "source_binding_scope": "15 exact excerpt byte matches; 3 verified ordered spans and original dataset quote hash",
+    "target_trajectories": 32,
+    "stage_target_records": 96,
+    "new_experimental_worker_starts": 0,
+    "new_development_cases": 0,
+    "new_semantic_ratings": 0,
+    "final_equal_evidence_sets_cases": 6,
+    "final_status_match_per_arm": 16,
+    "missing_reference_targets": {
+      "direct_astra": 2,
+      "hypogen": 3
+    },
+    "scope_false_targets_each_existing_review": {
+      "direct_astra": 1,
+      "hypogen": 2
+    },
+    "prior_correct_targets": {
+      "direct_astra": 13,
+      "hypogen": 11
+    },
+    "new_benchmark_scores": false,
+    "private_archive_name": "Hypogen_P311_failure_attribution_20261203.zip",
+    "private_archive_sha256": "b8c12248c7854d966a096f4cc7d753c1dfe8e1c0eae2188e297d60a677a9073b",
+    "private_archive_bytes": 93054,
+    "private_archive_persisted": false,
+    "private_trace_sha256": "77d3ec89e440e2e9f77f87e502aa819fdf68e90177c855d2f4b68471aba81dd3",
+    "arithmetic_trace_review_passed": true,
+    "separate_content_review_completed": false,
+    "blockers": [
+      "Private archive upload returned AccessDeny; recent library listing did not show archive.",
+      "Git DNS unavailable; fixed connector snapshot used for document research, no full checkout.",
+      "Separate content review and actual private persistence/readback outstanding."
+    ],
+    "actual_provider_telemetry": null,
+    "confirmation_ready": false,
+    "scoped_success": false
+  }
 }
