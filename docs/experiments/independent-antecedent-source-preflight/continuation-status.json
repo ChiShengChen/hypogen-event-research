@@ -1,0 +1,157 @@
+{
+  "work_unit": "P3-09",
+  "status": "source_readiness_accepted_live_comparison_not_started",
+  "source_frame_policy": "p309_next240_v1",
+  "frame_id": "p309-sec-q1-next240-v1",
+  "manifest_version": 2,
+  "fixed_ordinals": [
+    241,
+    480
+  ],
+  "original_index_sha256": "0a35b8959382710f3c894bdcc10bc4707cd6f466f04c851c7f93aa8de0b0850f",
+  "metadata_rows": 240,
+  "distinct_ciks": 230,
+  "new_metadata_sha256": "99a6b38ae3cda7dbef611238303a75b19a343ee037f96d362373f4d4c18d57f6",
+  "original_partial_archive_recovered": false,
+  "original_partial_hashes_reverified": false,
+  "raw_anchor_retrievals": {
+    "requested": 240,
+    "http_200_complete": 240,
+    "failed": 0,
+    "file_identity_errors": 0,
+    "raw_bytes": 218327973,
+    "scope": "retrieval_and_identity_not_semantic_readiness"
+  },
+  "known_exposure_snapshot": {
+    "issuer_candidate_keys": 461,
+    "event_family_keys": 340,
+    "numeric_excluded_rows": 13,
+    "alias_and_actual_event_review_required": false,
+    "old_440_manifest_compared": false,
+    "claims_superset_of_old_440": false,
+    "manifest_sha256": "2f071b1884ca16e28373c2946d2fad87859d86fa0cb8ff63db88faf75991a15d",
+    "freeze_sha256": "eb38bf5789c5b896c2a1c8ff7276a89fbf489f25659807f9c38cbb76f73e984d",
+    "alias_and_actual_event_review_status": "bounded_known_source_and_selected_case_review_completed_limits_retained"
+  },
+  "engineering": {
+    "related_tests_passed": 170,
+    "native_metadata_probes_passed": 6,
+    "separate_review_probes_passed": 6,
+    "initial_test_launch_missing_pytest_path_preserved": true,
+    "tests_stdout_sha256": "ed6ff224241a011dbd78c44f12cd40db9a18d46a41c31fee3e5677e73a584271",
+    "source_sha256": {
+      "benchmarks/fresh_generation_trial.py": "16ccf42a0d3cbb4ef6da9edc15116fc8dca139a70a86e02aedcdaad12db8680d",
+      "benchmarks/fresh_generation_selection_next240.py": "adb670cef515d6e4149a9cfa0f78e253e678918fe9aee7d40a88ba4d2e24e6ec",
+      "tests/test_fresh_generation_source_frame.py": "0d2b9d20b4c49ffa0a3d4c097c85d6a1dff83595f260c95ae32839faab096084",
+      "docs/experiments/independent-antecedent-source-preflight/source-selection.md": "7d8b1d94854ee529c707a286e724eb14fb897ea0ebce7fd6b018c7bdf671ce0d"
+    },
+    "independent_code_review": "passed",
+    "original_selector_and_method_bytes_preserved": true,
+    "both_arm_and_anonymous_review_packets_unchanged_under_same_synthetic_inputs": true,
+    "ci_verified": false
+  },
+  "new_experimental_worker_starts": 0,
+  "new_quality_scores": false,
+  "quality_delta": null,
+  "depth_delta": null,
+  "resolution_delta": null,
+  "provider_telemetry": null,
+  "confirmation_ready": false,
+  "scoped_success": false,
+  "counter_effect": "unchanged at 4; this is source preparation and engineering, not a completed quality comparison",
+  "prior_prefix_overlap": {
+    "record_id_intersection": 0,
+    "same_accession_and_raw_hash_records": 1,
+    "same_filing_excluded_semantically": true,
+    "different_filings_same_event_require_semantic_review": true
+  },
+  "completed_at": "2026-12-03T08:28:21.918302+00:00",
+  "recorded_at": "2026-12-03T16:29:21.526821+08:00",
+  "source_dispositions": {
+    "total": 240,
+    "pending": 0,
+    "full_primary_text_read": 227,
+    "metadata_only_known_cik_exclusions": 13,
+    "intrinsic_eligible": 49,
+    "eligible_by_stratum": {
+      "availability": 21,
+      "transmission": 22,
+      "mechanism": 6
+    },
+    "final_eligible_after_global_dedup": 49,
+    "selected_by_stratum": {
+      "availability": 2,
+      "transmission": 2,
+      "mechanism": 2
+    }
+  },
+  "source_corrections": {
+    "mislabelled_unselected_trust_names_corrected": 2,
+    "point_level_exclusion_inconsistency_reopened_and_corrected": true,
+    "selected_cases_replaced_before_any_model_output": 1,
+    "superseded_provisional_packets_and_hashes_retained": true,
+    "source_day_boundary_conflict_retained_without_deciding_it": true
+  },
+  "source_review": {
+    "status": "pass_for_bounded_archival_development_source_preparation",
+    "sha256": "eee5047f389562ce1ef8d9cae31a56af3e6f33ce6a7a9bc7bf215ae0a588b374",
+    "same_model_separate_reviewer": true,
+    "external_independent_truth": false,
+    "reviewer_claims_all240_complete_submissions_read": false
+  },
+  "future_only_exposure": {
+    "issuer_keys": 678,
+    "event_keys": 561,
+    "manifest_sha256": "4f71c2dfc2633d4e6bef4b68f61255a332a6086a9d7eebf1b8492ccdecf68d9a",
+    "replaces_original_selection_snapshot": false,
+    "named_roles_and_source_preparation_reading_remain_exposed": true
+  },
+  "limitations": [
+    "Fixed archival prefix is not representative or confirmed pretraining-unseen.",
+    "Original seven-payload metadata package and exact old440-CIK snapshot remain unavailable; bounded historical source reconstruction is separately justified.",
+    "Same-model source review and mechanical replay do not establish independent external truth.",
+    "No selected case has a legal dated wait; this cohort cannot measure a dated-wait strategy advantage.",
+    "Each selected case offers at most two substantive checks within the two-action budget; this cohort does not measure prioritization among more checks than the budget and complete-evidence resolution can have a structural ceiling. The subsequent strict resolution improvement gate has no ceiling exception.",
+    "Source readiness is not a live comparison or evidence of Hypogen superiority. A separately published prospective protocol is required."
+  ],
+  "case_readiness": {
+    "case_count": 6,
+    "common_task_targets": 16,
+    "source_receipts": 18,
+    "fixed_quality_cases": 6,
+    "fixed_depth_cases": 6,
+    "wait_bindings": 0,
+    "two_action_reachable_cases": 6,
+    "substantive_check_options_per_case": [
+      2,
+      1,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cases_with_more_check_options_than_action_budget": 0,
+    "authored_provisional_packets": 7,
+    "dataset_sha256": "9fded5d8798ddde76bc5b5b0e81d974c5999c230df3d6ae7ad1891fc7b89f563",
+    "selection_sha256": "cde410ebcafcb884f79686a8296d903b2326d71d23fbae1fa93ee6c9285d98d9"
+  },
+  "native_preparation": {
+    "implementation_commit": "538a2cb4fd1714c9ce24bec59056110f72e20b1a",
+    "sealed_runtime_and_method_files": 59,
+    "trial_seal_sha256": "86d6f054723b0059417a5da9721d2d665eaa12a3e58bf7a99a9a3a9134a6f9f4",
+    "trial_seal_file_sha256": "b9d497e8502d41cd1fde433b7f6d2ee2116c942023aa260ae11ef40bbee518b3",
+    "verification": {
+      "action_contract_version": 2,
+      "delivery_complete": false,
+      "generation_policy": "independent_antecedents_v1",
+      "integrity_verified": true,
+      "pending_worker_records": 0,
+      "semantic_verified": false,
+      "source_frame_policy": "p309_next240_v1"
+    },
+    "registered_dispatches": 0,
+    "stage0_requests_prepared": 2,
+    "generation_or_review_outputs": 0
+  },
+  "private_readback_verified": true
+}
