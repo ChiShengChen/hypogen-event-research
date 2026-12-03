@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "work_unit": "P3-10",
+  "status": "complete_private_replay_saved_and_actual_readback_verified",
+  "verified_at": "2026-12-03T09:52:27.466478+00:00",
+  "published_method_commit": "a607e83ab0fd5b42e0d8a4a9fc1887d9ee17b7e5",
+  "published_method_tree": "f04eb3f9024a421e46ef94fa4b923de33b92a571",
+  "p309_merged_commit": "096aab93f836f752a91c00ef7dcf8244d563efb9",
+  "execution_expected_seal": "6767a4b5a3646f1476c4976aac09ae3a8198ac2aed58889270221e90732add5f",
+  "complete_replay_archive": {
+    "name": "Hypogen_P310_complete_replay_20261203.zip",
+    "sha256": "d8ffb49ef61c1d573674fb40abf34341b86c1a67acec4d853080c007d55de2b0",
+    "bytes": 10895717,
+    "payload_count": 462,
+    "zip_member_count": 463,
+    "manifest_sha256": "5ea57bfcff9e7d340eb5ba2097b7f5099d0f7c590e8666e8d4f5c375da585f9a",
+    "actual_save_succeeded": true,
+    "actual_remote_readback_succeeded": true,
+    "archive_byte_identity_passed": true,
+    "crc_passed": true,
+    "all_payload_hashes_passed": true,
+    "manifest_bytes_identical_to_local_verified_manifest": true,
+    "all_passed": true
+  },
+  "snapshot_boundary": "After all eight trusted worker completions, reconciled native complete delivery, native read-only verification, and separately hash-bound passing aggregate review; before this archive's save/readback and any later public result publication or merge.",
+  "prelaunch_archive": {
+    "name": "Hypogen_P310_preregistered_checkpoint_20261203.zip",
+    "sha256": "6691741177dc8b070713faf4897df10e924314f358c6a5243c94b909129b9ac7",
+    "bytes": 9140070,
+    "payload_count": 88,
+    "zip_member_count": 89,
+    "readback_reverified_at_snapshot": true,
+    "crc_passed": true,
+    "all_payload_hashes_passed": true
+  },
+  "source_archive_dependencies": [
+    {
+      "name": "Hypogen_P309_fixed_frame_sources_20261203.zip",
+      "sha256": "1dd7600ce24bfab1247c9f91fe3981be60f8df2f6672f4904e8e6e281f400b5e",
+      "bytes": 131914790
+    },
+    {
+      "name": "Hypogen_P309_supporting_sources_01_20261203.zip",
+      "sha256": "ea0d42721c2eef7d50160ccabe505611c5ee01916cf33395c835f59f061f1b03",
+      "bytes": 109831823
+    },
+    {
+      "name": "Hypogen_P309_supporting_sources_02_20261203.zip",
+      "sha256": "b4181e6f6087d85d3876d0ecc39487dd73d0419a701f803d0461834c5e021e1d",
+      "bytes": 90845038
+    },
+    {
+      "name": "Hypogen_P309_supporting_sources_03_20261203.zip",
+      "sha256": "5467c4278d8bba16ad1baabaa77796a21ece9bbee43fa90114313dad5603d4d6",
+      "bytes": 97244656
+    },
+    {
+      "name": "Hypogen_P309_source_readiness_20261203.zip",
+      "sha256": "b16d08e4a86a1843c1fd3d215c1eb622dccbff20f55db89f38fc85d2ce1d9c7b",
+      "bytes": 108434690
+    }
+  ],
+  "source_dependency_scope": "All five P3-09 dependency archive saves and readbacks were verified before the prelaunch checkpoint. This final snapshot preserves their bound receipts and actual private locators; it does not claim another remote fetch of all five archives.",
+  "native_replay": {
+    "integrity_verified": true,
+    "delivery_complete": true,
+    "semantic_verified": false,
+    "pending_worker_records": 0,
+    "registered_dispatches": 8,
+    "actual_observed_started": 8,
+    "actual_observed_completed": 8,
+    "accepted_generation_requests": 6,
+    "accepted_reviews": 2,
+    "failed_requests": 0,
+    "retries": 0
+  },
+  "aggregate_projection": {
+    "public_file": "execution-public.json",
+    "sha256": "0cf4e0f423253566c77e7d72cd534b51b46cf1a9d035f45abb369e45f598d08f",
+    "bytes": 29607,
+    "projector_sha256": "cd46a0191720feb71332fa560f4f897e9843d243533a856b2b95f3312b9235f4",
+    "native_summary_sha256": "fff8e5da4f40050677a9e44c3df26ca9425dd69a7a23c69746a51da8de00d3b1",
+    "native_summary_remains_private": true,
+    "separate_arithmetic_privacy_audit_passed": true,
+    "audit_sha256": "64262fe015dcda39a7b99e6df00b01f19bf2bbebe731417f3274f4ece58dd152",
+    "audit_markdown_sha256": "6e20065dd5cf7f2a248d847750fac40c3e69a9f8841515bb23405957a95670df",
+    "audit_check_groups_passed": 10,
+    "audit_numeric_identity_hash_assertions_passed": 1088,
+    "audit_input_files_unchanged": 64,
+    "new_semantic_ratings": 0,
+    "independent_semantic_truth_adjudication": false
+  },
+  "preparation_review_sha256": {
+    "published_method_review": "209e72546b09d56c1b7a92402bb23b388f70e875539eb261806b0f84fffdcb99",
+    "prelaunch_review": "e5ae7f7cc989fac578196391dab635a49247c0bc6c0dde70adce4037a14399a1",
+    "projector_static_review": "66cbcab4d349d95f04bedd080f502733d2bd20397120a6bafdd23c6bbfc13eed",
+    "packager_static_review": "e3c4b135840654a9c0340b1bc5206c820262bc922da7ee46abf2ba0c83ab0848"
+  },
+  "preregistered_method_file_sha256": {
+    "plan.md": "cc118f62485c742365b39917614b1d1c2563d6b842914c2c4f363a80b0fb26d0",
+    "protocol.json": "b5fa4d0c00c0f3eff6ef2af30d8278d2abb6b7e9326a258415061b0d9ba70982",
+    "formulas.md": "0137e57439229225b17508fe480fd4c3f3bd8ff8ed91298f409d528f3d50002e",
+    "references.md": "6735807a57e5187e6cf3406ed63dffa2e50461ac3c5400b5b8753468271d4f6a",
+    "worker-delivery.md": "df0f7b48198e718f118401ed0d606d8bcd089c607762471cab4d2dd16bcfa7ee"
+  },
+  "actual_provider_telemetry": null,
+  "formal_confirmation_attempts": 0,
+  "formal_success": false,
+  "production_adoption": false,
+  "private_payload_scope": "Raw source/input snapshots, prior drafts and corrections, sealed requests, original and accepted responses, private review mappings and both ratings, native derived rows, actual parent observations, controllers, projector, audits and existing receipts. No private case bodies, source excerpts, answers, mappings, identifiers or private storage locators are published here.",
+  "later_receipt_boundary": "This record is derived from the actual final archive save and remote readback after its immutable snapshot. The archive excludes its own future save/readback receipts and later public result publication or merge; those events are not backdated into the archive.",
+  "publication_does_not_change_five_preregistered_method_files": true
+}
