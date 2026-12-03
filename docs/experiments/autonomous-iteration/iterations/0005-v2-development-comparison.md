@@ -13,3 +13,13 @@
 沿用原 ΔQ ≥ 0.5/12、ΔD ≥ 0.5/8、R 嚴格改善及全部逐案守門，新增 v2 全階段違規要求也必須通過。必需值缺失不刪案、不補零。兩輪相同模型評審不是獨立真值，provider 用量不明就保留 null。
 
 完整計畫：[plan.md](../../v2-development-comparison/plan.md)、[protocol.json](../../v2-development-comparison/protocol.json)、[公式](../../v2-development-comparison/formulas.md)、[參考](../../v2-development-comparison/references.md)。原 P3-03 的兩次失敗與未完成結果維持原狀；本輪是否交付及效果須等實際結果後再記錄。
+
+## 執行後紀錄
+
+本段在真實輸出後新增；上方事前版本已於公開 commit `5c62f8ade2b43f2cb1925faa31881e8b35041102` 固定。實際啟動兩個工作者：直接 Astra 工作者回報萬用字元選到歷史請求、沒有產生本輪回答，記為失敗；Hypogen 回答成功接受。錯檔細節只有工作者自述，不能冒稱已取得獨立工具讀檔軌跡。
+
+Hypogen 初始六案共有 12 個原始候選、11 個發布候選、六個 ask／新證據收據、零非法行動；尚無後續階段或評審。這些單臂第一階段數量不是品質、深度或相對效應。
+
+兩次已用啟動、一份接受，仍缺七份必要交付；完整設計最少需要總計九次，超過原八次上限，已停止後續分派。沒有重試、修寫回答、替換來源、改分母或產生評審分數。現存履歷完整性通過、交付不完整、pending 為零。Q／D／R 差值全部 null，連續完整未改善計數維持三。
+
+結果詳見[實跑報告](../../v2-development-comparison/report.md)、[衍生狀態](../../v2-development-comparison/execution-public.json)及[驗證](../../v2-development-comparison/validation.md)。下一步 P3-06 僅作固定請求交接與讀取前驗證的工程修正，新增實驗啟動上限零；本輪原始失敗與未完成狀態保持不變。
