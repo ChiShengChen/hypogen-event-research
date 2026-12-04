@@ -41,6 +41,9 @@ def main():
     s = sub.add_parser("score")
     s.add_argument("dataset", type=Path)
     s.add_argument("ratings", type=Path)
+    audit = sub.add_parser("report", help="score joined ratings and include axis and diversity totals")
+    audit.add_argument("dataset", type=Path)
+    audit.add_argument("ratings", type=Path)
     args = p.parse_args()
     dataset = json.loads(args.dataset.read_text())
     if args.cmd == "prepare":
@@ -49,7 +52,10 @@ def main():
         for arm, packet in packets.items():
             (args.output / (arm + ".json")).write_bytes(canonical(packet))
     else:
-        print(json.dumps(score(json.loads(args.ratings.read_text()), [c["id"] for c in dataset["cases"]]), indent=2))
+        from benchmarks.discovery_review import report
+
+        evaluate = report if args.cmd == "report" else score
+        print(json.dumps(evaluate(json.loads(args.ratings.read_text()), [c["id"] for c in dataset["cases"]]), indent=2))
 
 if __name__ == "__main__":
     main()
