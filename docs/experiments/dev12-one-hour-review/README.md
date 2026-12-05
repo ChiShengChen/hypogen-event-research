@@ -33,3 +33,23 @@ python3 docs/experiments/dev12-one-hour-review/one_hour_rerank.py candidates.jso
 ```
 
 原生 V12 基準 commit 為 `9a5bf888fbb6d3304237927e3f7fb66273532068`。本目錄的排序器 SHA-256 為 `d0c519aa452e895636ee3e34e455ab801a533e3c84f80b900f3e2685f1cf0f05`。
+
+## 逐案原票與完整封存檔
+
+- [兩輪逐案結果](results.md) 列出每個事件的新舊結果、重新評分或沿用的票源，以及重評題目的 A/B 對照。
+- [第一輪逐案原票與 A/B 解盲表（CSV）](baseline-results.csv) 可直接在 GitHub 閱讀。[第一輪規約](baseline-protocol.md)
+- [第二輪真人原票](rerank/human-locked.json)、[A/B 解盲對照](rerank/key.json)、[手機評分卡](rerank/ballot-mobile.md) 和 [排序修改規約](rerank/protocol.md) 可逐題核對。對照表的值是各案 Hypogen 所在的一側。
+- [第一輪完整生成與盲評封存檔](Hypogen_dev12_sealed_replay.zip) 收錄事件輸入、候選、呈現給評審的原文、模型原票及檔案雜湊。[第一輪解盲封存檔](Hypogen_dev12_unblinded.zip) 收錄真人與模型原票、兩份 A/B 對照和逐案分數。
+
+### 從原票重算
+
+在 repo 根目錄以 Python 3.10 以上執行。程式會驗證封存檔內的雜湊、逐案原票與 A/B 對照，並用相同排序器重選候選，輸出兩輪真人成績和第一輪三組模型比較。
+
+```sh
+python3 docs/experiments/dev12-one-hour-review/replay.py
+```
+
+| 封存檔 | SHA-256 |
+|---|---|
+| `Hypogen_dev12_sealed_replay.zip` | `4c70aa30b737638682d08bcba756e124d5bebd8380d105599112a1fea4347133` |
+| `Hypogen_dev12_unblinded.zip` | `436a2872d6ea041c5e08cd6555a6ebdcac486e21253df21597e1faea897ed7f8` |
