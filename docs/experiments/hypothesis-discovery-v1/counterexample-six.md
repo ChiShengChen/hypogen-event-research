@@ -25,3 +25,7 @@ An exact arithmetic countermodel illustrates the ambiguity of aggregate sales gr
 The cases target two repairable aggregate metrics, two diagnostic metrics and two upstream causes that the supplied aggregate measures cannot distinguish. Identical discrete choices can reflect an easy candidate set. This paired pilot provides no general evidence of superiority over direct Astra. Source verification and both full ballots are included in the private replay.
 
 Private replay SHA-256 `d6a5fd20835401ad711307f62340580e8d8e6dc72907e8f216b0d7b1237218b1`.
+
+## Correction to the TXRH source packet
+
+The menu pilot supplied first-half figures as Q2 values. Its 17.8% versus 15.8% margin rates and 27.8% margin-dollar growth refer to the year to date. The standalone quarter was 18.2% versus 15.7%, with margin dollars up 32.7%. Both periods favor the same directional branch, but the original ballots were based on a mislabeled packet. Treat 4/6 as the original packet score. The separate open-search replication uses the correct quarterly filing. [Q2 Form 10-Q, Results of Operations](https://www.sec.gov/Archives/edgar/data/1289460/000155837024010663/txrh-20240625x10q.htm).
