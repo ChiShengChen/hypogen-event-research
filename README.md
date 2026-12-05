@@ -12,6 +12,10 @@
 
 ## 架構與研究流程
 
+[Hypogen 數學流程（線上閱讀）](docs/hypogen-math-workflow.md) · [下載 PDF（12 頁）](docs/hypogen-math-workflow.pdf?raw=1)
+
+從新廠出貨是否帶來集團新增營收的例子，追蹤量價拆解、假說篩選與證據更新。最後用四張盲評原票重算偏好 loss，說明為何保留 V12。
+
 ```mermaid
 flowchart LR
     A["事件・文件・財務假設"] --> B["FastAPI / Pydantic<br/>驗證輸入與截止時點"]
