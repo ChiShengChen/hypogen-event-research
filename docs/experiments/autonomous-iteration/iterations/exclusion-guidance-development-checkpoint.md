@@ -1,0 +1,11 @@
+# Exclusion guidance development checkpoint
+
+On one previously exposed archival case, a fresh Work Mode gpt-6.2-astra session received the final-stage evidence and prior decisions from the old Hypogen path with evidence_exclusion_v1 guidance and a reduced final-status output instruction. The input was fixed before inference. All four statuses matched the stored reference, versus three of four for both archived arms. False exclusions among unresolved targets fell from 1/2 to 0/2. Correct exclusion recall remained 1/1. The two other targets retained their correct statuses. The historical controls used the full output schema. This targeted replay cannot isolate the prompt effect or establish end-to-end superiority.
+
+## Next development cohort
+
+Use the next contiguous 240 8-Ks in the archived 2025 Q1 SEC master index, ordinals 721–960 inclusive. Reuse the established filing date and URL ordering. Index SHA-256 is 0a35b8959382710f3c894bdcc10bc4707cd6f466f04c851c7f93aa8de0b0850f. The ordered filing paths, newline-delimited without a trailing newline, hash to 7a0627f0a5b63cec4a6536f70e3aa8e93dec61b0094be7780366fb7c74fbb673.
+
+A metadata-only pass excluded issuers appearing in the first 720 records or the archived effective issuer exclusion manifest. Of 240 records, 43 matched these exclusions. The remaining 197 represent 193 distinct issuers. Event-family, secondary-source exposure, content eligibility and source sufficiency still require review. No new case has been admitted or scored.
+
+Before model generation freeze the exposure ledger, source limits, acquisition and within-filing link order, target references, and two cases each for availability, transmission and mechanism. Resolve earlier candidates' necessary links before advancing to later candidates. Preserve failures and gaps. Require independent source verification, including the difference between documentary silence and explicit contradiction. Compare the new and old Hypogen policies with matched full schemas and evidence budgets. Report paired corrections and regressions and both numerator and denominator. Advance only if false exclusions among unresolved targets decrease and true exclusion recall does not decline, with both denominators present. Zero errors in both arms is inconclusive. A later direct-Astra comparison uses a separate cohort.

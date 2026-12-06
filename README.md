@@ -4,7 +4,33 @@
 
 [架構與驗證 PDF](docs/architecture.pdf) · [Astra Benchmark 報告 PDF](docs/astra-benchmark-report.pdf) · [初版評分紀錄](docs/astra-pilot-scorecard.json) · [實作計畫](plan.md) · [文獻綜述](docs/literature-review/README.md) · [專案建議](docs/project-recommendations.md) · [研究問題流程與整合提案](docs/research-question-workflow.md)
 
+**研究草稿全文合訂本（32 份原稿，517 頁）**　[下載 PDF](docs/Research_Portfolio_Full.pdf?raw=1) · [閱讀 Markdown](docs/Research_Portfolio_Full.md)
+
+**[Hypogen 研究紀錄總索引（八組實驗）](docs/experiments/study-records-2026-12-06/README.md)**　收錄事前計畫、逐案結果、論文表格、期別修補、重算程式與完整性校驗。
+
+## 主動產生多立場研究問題
+
+在工作台新增事件時，可設定「主動提問組數」。模型模式的簡易表單預設 3 組，可選 1–12 組，設為 0 即關閉。使用事件 JSON、API 或 MCP 時，在事件物件加入 `"perspective_count": 5` 即會產生五組，省略則關閉。離線 fixture 模式使用 0。
+
+建立報告時，模型一次針對同一事件設計所有立場。展開總覽中的立場，可看到待驗前提、主問、挑戰該前提的反問、查核來源與期間，以及至少兩種觀察如何改變判斷。整批問題也會寫入 Markdown 與報告 JSON 的 `perspective_questions`。系統會檢查組數、文字重複和引用範圍；語意是否足夠多元仍需研究者判讀。
+
+## 12 家公司公告的五組配對實驗（2026-12-06）
+
+每組在相同的 12 則公告各選一題。經獨立模型覆核，Terra＋V12 加上當日查證提示後有 5/12 案查到足以改變事前營運判斷的證據，原版 Terra＋V12 為 0/12，Astra 一般反思為 6/12。改版對 Astra 的配對差為 −8.3 個百分點（95% bootstrap CI −58.3 至 +41.7）。
+
+[論文表格 PDF](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.pdf) · [LaTeX 表格](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.tex) · [完整 Markdown 筆記](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.md) · [逐案資料與重算程式 ZIP](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study_audit.zip?raw=1)
+
+## 一小時企業研究選題實驗（2026-12-05 結案）
+
+哪個問題最值得研究員在公告當天花一小時查證？四案手機盲評中，Hypogen V13 對評審先前選出的 Astra 反思題為 **1 勝 3 負**，V12 在同一輪為 **2 勝 2 負**。新版直接對舊版也是 2 勝 2 負，本輪保留 V12。相同的 V12 與 Astra 題目跨輪重評時，四案中有三案的相對順序改變。這批開發資料不足以證明任一版本穩定領先。
+
+[實驗設計、逐案結果與封存檔](docs/experiments/one-hour-selection-closeout/README.md) · [手機實際題面](docs/experiments/one-hour-selection-closeout/presented-cards.md) · [原票與解盲對照](docs/experiments/one-hour-selection-closeout/unblinded.csv)
+
 ## 架構與研究流程
+
+[Hypogen 數學流程（線上閱讀）](docs/hypogen-math-workflow.md) · [下載 PDF（12 頁）](docs/hypogen-math-workflow.pdf?raw=1)
+
+從新廠出貨是否帶來集團新增營收的例子，追蹤量價拆解、假說篩選與證據更新。最後用四張盲評原票重算偏好 loss，說明為何保留 V12。
 
 ```mermaid
 flowchart LR
@@ -146,6 +172,10 @@ python -m research_app.demo --codex --output output/codex
 
 
 ## 驗證與 Astra 比較
+
+**FinSearchComp T3 財報查證先導（12 題）**　[逐題報告](docs/experiments/finsearchcomp-v12-pilot/FinSearchComp_V12_Report.md) · [完整實驗包](docs/experiments/finsearchcomp-v12-pilot/FinSearchComp_V12_Audit.zip?raw=1)
+
+依題庫答案，V12 答對 8 題，Astra 答對 7 題。唯一分歧來自 Wells Fargo 財報的修訂口徑；若接受後續年報披露的修訂值，兩組均為 8/12。
 
 [自主迭代規約（2026-12-02 建立）](docs/experiments/autonomous-iteration/README.md)：固定有界工作輪次、強 Astra 對照、假說品質／問題深度共同驗收、未見確認資料及 PR／合併規則。已完成 P3 第一輪真實來源開發先導及 P3-02 新生成比較工具，目前尚未達標；下一步為固定來源資料準備，最新任務與缺口記於 state.json。排程執行狀態以工具回傳與逐輪紀錄為準。
 
