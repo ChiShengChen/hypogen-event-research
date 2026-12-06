@@ -159,6 +159,10 @@ python -m research_app.demo --codex --output output/codex
 
 ## 驗證與 Astra 比較
 
+**FinSearchComp T3 財報查證先導（12 題）**　[逐題報告](docs/experiments/finsearchcomp-v12-pilot/FinSearchComp_V12_Report.md) · [完整實驗包](docs/experiments/finsearchcomp-v12-pilot/FinSearchComp_V12_Audit.zip?raw=1)
+
+依題庫答案，V12 答對 8 題，Astra 答對 7 題。唯一分歧來自 Wells Fargo 財報的修訂口徑；若接受後續年報披露的修訂值，兩組均為 8/12。
+
 [自主迭代規約（2026-12-02 建立）](docs/experiments/autonomous-iteration/README.md)：固定有界工作輪次、強 Astra 對照、假說品質／問題深度共同驗收、未見確認資料及 PR／合併規則。已完成 P3 第一輪真實來源開發先導及 P3-02 新生成比較工具，目前尚未達標；下一步為固定來源資料準備，最新任務與缺口記於 state.json。排程執行狀態以工具回傳與逐輪紀錄為準。
 
 [兩步查證與來源一致更新 P3（2026-12-03）](docs/experiments/verified-check-value/README.md)：新增封存、查證、盲評與重播工具，六案兩輪來源輔助完成率皆為 Hypogen 6/6、直接 Astra 6/6；第一問深度 7.8333/8 對 7.6667/8，差 +0.1667 分。兩臂行動相同，完成率未增加，事前共同門檻失敗；保留六個公式、原始文獻、來源目錄及全部衍生分數。這是固定主張的開發先導，未量新的整體假說品質或等成本優勢。
