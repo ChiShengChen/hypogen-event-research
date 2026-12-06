@@ -1,0 +1,32 @@
+% Requires booktabs and a UTF-8 LaTeX engine.
+\begin{table}[ht]
+\centering
+\caption{Within-backbone blinded preference for Hypogen}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model & Issuers & Score & 95\% CI & W & T & L & Order split & Holm p \\
+\midrule
+Luna & 12 & 1.000 & 1.000--1.000 & 12 & 0 & 0 & 0 & 0.0015 \\
+Terra & 12 & 1.000 & 1.000--1.000 & 12 & 0 & 0 & 0 & 0.0015 \\
+Astra & 12 & 0.792 & 0.542--1.000 & 9 & 0 & 2 & 1 & 0.0654 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Score is the mean of both presentation orders within issuer (1 = Hypogen, 0.5 = tie, 0 = direct). W, T and L require agreement across orders. Order split counts all other cases and can reflect either order effects or judge sampling variability. Score intervals use 20,000 issuer bootstrap draws and collapse at the ceiling when every score is 1. As a sensitivity check, exact 95\% binomial intervals for a win in both orders are 73.5–100\% for 12/12 and 42.8–94.5\% for 9/12. P values use two-sided exact paired sign flips with Holm adjustment for three backbone comparisons.}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{Generation resources per event and structural compliance}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & Arm & Valid & Calls & Input & Cached & Output & Seconds \\
+\midrule
+Luna & direct & 12/12 & 12 & 11576 & 4181 & 1333 & 29.4 \\
+Luna & hypogen & 12/12 & 12 & 11706 & 4373 & 1514 & 33.9 \\
+Terra & direct & 12/12 & 12 & 12203 & 6293 & 1237 & 29.1 \\
+Terra & hypogen & 12/12 & 12 & 12332 & 9280 & 1284 & 30.1 \\
+Astra & direct & 12/12 & 12 & 13710 & 4267 & 1656 & 44.3 \\
+Astra & hypogen & 12/12 & 12 & 14334 & 4949 & 1660 & 48.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Valid is the number of bundles satisfying the production validator. Calls is the total for the arm. Token columns are mean CLI-reported counts per issuer, including retries. Cached input is a subset of input. Seconds is median elapsed generation time under concurrent dispatch. Judging costs are excluded. Dollar costs were not measured.}
+\end{table}
