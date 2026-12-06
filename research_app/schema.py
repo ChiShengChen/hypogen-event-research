@@ -492,7 +492,11 @@ class ResearchReview(Schema):
     duration_seconds: Annotated[Amount, Field(ge=0)] | None = None
 
 
+MAX_PERSPECTIVES = 12
+
+
 class Event(Schema):
+    perspective_count: int = Field(default=0, ge=0, le=MAX_PERSPECTIVES, strict=True)
     event_text: Nonempty
     as_of: AwareDatetime
     research_target: Nonempty | None = None

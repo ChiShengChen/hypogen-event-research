@@ -97,6 +97,8 @@ class Store:
 
     def create(self, event, adapter):
         payload = event.model_dump(mode="json")
+        if not event.perspective_count:
+            payload.pop("perspective_count")
         if payload.get("earnings_plan") is None:
             payload.pop("earnings_plan", None)
         else:

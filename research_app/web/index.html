@@ -127,6 +127,8 @@
       </div>
       <label for="cutoff">研究截止時點（瀏覽器本機時區）</label>
       <input type="datetime-local" id="cutoff" required step="1">
+      <label for="perspective-count">主動提問組數（1–12，0 關閉）</label>
+      <input type="number" id="perspective-count" min="0" max="12" step="1" value="3" required>
       <label for="search-mode">來源搜尋</label>
       <select id="search-mode">
         <option value="">沿用伺服器設定</option>

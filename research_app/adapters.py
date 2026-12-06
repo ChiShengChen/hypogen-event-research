@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
-from .hypothesis_questions import QuestionDraft
+from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
 from .hypothesis_shortlist import shortlist_fields
@@ -238,6 +238,17 @@ class ModelAdapter:
     def branch_hypotheses(self, context):
         return self._generate(TreeDraft, TREE_PROMPT, context)
 
+    def perspective_questions(self, context):
+        for attempt in range(2):
+            try:
+                batch = self._generate(PerspectiveBatch, PERSPECTIVE_PROMPT, context)
+                validate_perspectives(batch, context)
+                return batch
+            except ValueError as exc:
+                if attempt:
+                    raise AdapterError(f"多立場提問未通過驗證：{exc}") from exc
+                context = {**context, "validation_feedback": str(exc)}
+
     def suggest_question(self, context):
         return self._generate(QuestionDraft, SUGGESTION_PROMPT, context)
 
@@ -349,7 +360,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft) else 30,
+                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -395,7 +406,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft):
+        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:

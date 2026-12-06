@@ -332,6 +332,18 @@ function renderOverview(body, report) {
   intro.append(node("h2", "核心判斷"), node("p", assessment.thesis || "查閱報告全文以取得原始研究結論。"));
   body.append(intro, fields([["首要待查", assessment.key_gap], ["下一步", assessment.next_check]]));
   body.append(hypothesisShortlistBlock(report));
+  if (report.perspective_questions?.length) {
+    body.append(heading("多立場研究問題"));
+    for (const group of report.perspective_questions) {
+      const item = node("details", null, "item");
+      item.append(node("summary", group.stance + "｜" + group.question),
+        fields([["待驗前提", group.premise], ["反問", group.counter_question],
+          ["查核", [group.check.source, group.check.metric, group.check.period].join("／")],
+          ["依據", group.evidence_ids.join("、") || "僅依事件描述，前提待查"],
+          ...group.expectations.map(row => [row.explanation, row.expected + " → " + row.update])]));
+      body.append(item);
+    }
+  }
   if (report.hypotheses?.length) {
     body.append(heading("多空假說"));
     const items = node("div", null, "cards");
@@ -967,6 +979,7 @@ function selectInput(name) {
   $("#json-input").hidden = simple;
   $("#intake").disabled = !simple;
   $("#cutoff").disabled = !simple;
+  $("#perspective-count").disabled = !simple || state.config.mode === "fixture";
   $("#event-json").disabled = simple;
 }
 
@@ -974,6 +987,7 @@ function showDialog(payload, exercise = null) {
   pendingExercise = exercise;
   $("#event-error").textContent = "";
   $("#event-form").reset();
+  if (state.config.mode === "fixture") $("#perspective-count").value = "0";
   const localNow = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000);
   $("#cutoff").value = localNow.toISOString().slice(0, 19);
   $("#domains-row").hidden = true;
@@ -986,6 +1000,7 @@ function showDialog(payload, exercise = null) {
 function eventInput() {
   if (!$("#json-input").hidden) return JSON.parse($("#event-json").value);
   const payload = { event_text: $("#intake").value.trim(), as_of: new Date($("#cutoff").value).toISOString() };
+  payload.perspective_count = $("#perspective-count").valueAsNumber;
   const target = $("#target").value.trim();
   const horizon = $("#horizon").value.trim();
   const mode = $("#search-mode").value;
