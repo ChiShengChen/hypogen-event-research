@@ -1,5 +1,8 @@
 # Terra 多立場研究提問的公開基準遷移測試
 
+[測試協定與提示原文](protocol-and-prompts.md) · [ClaimDecomp 開發 50 案](dev-transcripts.md) · [ClaimDecomp 保留 25 案](test-transcripts.md) · [AVeriTeC 12 案](av-transcripts.md) · [PDF](study.pdf) · [封存包](audit.zip)
+
+
 ## ClaimDecomp
 
 主要指標為三個主問涵蓋的不同參考面向數。Sol 先將兩位標註者的參考問題去重，再將隨機排列且隱藏方法的候選題對應至這些面向。覆蓋率按案平均。這是衍生指標，未做獨立人工複核。
