@@ -1,0 +1,9 @@
+# Time-aligned next-question ablation
+
+Six exposed development cases from the new-issuer pilot. Freeze existing Hypogen hypotheses. Independently regenerate only the question in both arms, using the same evidence, 90-day horizon and combined 140-word cap. Append the following only to the experimental prompt:
+
+> Match the timing of the check to the claim: name a feasible public observation after the event that could reveal the outcome within the horizon, its decision point and alternative readings. If no timely disclosure is available, state what remains unresolved.
+
+Two anonymous reversed-order reviews of all twelve questions. Reviewer 1 scored current and amended depth 46/48 and 47/48; reviewer 2 scored 45/48 and 48/48. Goal alignment totals were 11/12 versus 12/12 and 9/12 versus 12/12. Mean paired D gain +0.333/8; reviewer gains +1/6 and +3/6. Prespecified requirement of +0.5 in both reviews failed. On the verification axis the amended questions scored 12/12 twice versus 10 and 11. One reviewer lowered one case and the other raised that same case; four reused work sessions, no new direct-Astra baseline, Q or R@2. Keep this as development evidence.
+
+Post-score source check on the treasury authorization example: the [Jan 7 SEC filing](https://www.sec.gov/Archives/edgar/data/1853825/000149315225001135/form8-k.htm) describes the request in terms of liquid assets. The [Jan 24 issuer release](https://www.prnewswire.com/news-releases/thumzup-board-of-directors-authorizes-allocation-of-up-to-90-of-surplus-cash-to-be-held-in-bitcoin-302359253.html) describes authorization in terms of surplus cash. A later date and matching percentage alone do not establish matching asset scope. This example was outside the scoring packet. Subsequent validation should include the date, decision maker and asset/metric denominator when assigning an outcome.

@@ -101,7 +101,9 @@ def sealed_files(action_contract_version=1, generation_policy="original", source
     policy = core._generation_policy(generation_policy, version)
     frame = _source_frame_policy(source_frame_policy)
     policy_files = (GENERATION_POLICY_FILES if policy == "independent_antecedents_v1" else
-                    CLAIM_EVIDENCE_POLICY_FILES if policy == "claim_evidence_obligations_v1" else [])
+                    CLAIM_EVIDENCE_POLICY_FILES if policy in ("claim_evidence_obligations_v1", "evidence_exclusion_v1") else [])
+    if policy == "evidence_exclusion_v1":
+        policy_files = [*policy_files, "benchmarks/fresh_generation_exclusion.py"]
     frame_files = (SOURCE_FRAME_FILES if frame == "p309_next240_v1" else
                    P313_SOURCE_FRAME_FILES if frame == "p313_481_720_v1" else [])
     return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
@@ -627,6 +629,10 @@ def summarize(root):
         reviews[ident] = {"packet": packet, "response": response,
                           "mapping": read(root / "private" / f"{ident}-map.json")}
     measured = review.summarize_reviews(data, replays, reviews, delivery_complete=complete)
+    if review.replay_generation_policy(replays) == "evidence_exclusion_v1":
+        from benchmarks.fresh_generation_exclusion import diagnostics
+
+        measured["diagnostics"] = diagnostics(measured, replays, ROUND_IDS)
     fixture = data["scope"] == "synthetic_fixture"
     if fixture and measured["pilot_gate"]["passed"]:
         raise ValueError("Software fixture cannot pass a live development gate")
@@ -712,7 +718,7 @@ def main():
             command.add_argument("--fixture", action="store_true")
             command.add_argument("--action-contract-version", type=int, choices=(1, 2), default=1)
             command.add_argument("--generation-policy", choices=(
-                "original", "independent_antecedents_v1", "claim_evidence_obligations_v1"), default="original")
+                "original", "independent_antecedents_v1", "claim_evidence_obligations_v1", "evidence_exclusion_v1"), default="original")
             command.add_argument("--source-frame-policy", choices=(
                 "original", "p309_next240_v1", "p313_481_720_v1"), default="original")
             command.add_argument("--selection-manifest", type=Path)

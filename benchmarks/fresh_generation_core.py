@@ -231,9 +231,9 @@ def _generation_policy(value, action_contract_version):
     """Validate an explicit policy; never infer it from an incoming answer."""
     _action_contract_version(action_contract_version)
     if type(value) is not str or value not in (
-            "original", "independent_antecedents_v1", "claim_evidence_obligations_v1"):
+            "original", "independent_antecedents_v1", "claim_evidence_obligations_v1", "evidence_exclusion_v1"):
         raise ValueError("generation_policy must be original, independent_antecedents_v1 "
-                         "or claim_evidence_obligations_v1")
+                         "claim_evidence_obligations_v1 or evidence_exclusion_v1")
     if value != "original" and action_contract_version != 2:
         raise ValueError("Experimental generation_policy requires action_contract_version=2")
     return value
@@ -327,10 +327,14 @@ def _request(data, arm, sessions, events, *, action_contract_version=1, generati
 
         instruction += ACTION_CONTRACT_INSTRUCTION
     if arm == "hypogen":
-        if generation_policy == "claim_evidence_obligations_v1":
+        if generation_policy in ("claim_evidence_obligations_v1", "evidence_exclusion_v1"):
             from benchmarks.fresh_generation_claim_evidence_policy import instruction as claim_evidence_instruction
 
             instruction += claim_evidence_instruction(stage)
+            if generation_policy == "evidence_exclusion_v1":
+                from benchmarks.fresh_generation_exclusion import INSTRUCTION
+
+                instruction += INSTRUCTION
         else:
             if stage == 0:
                 instruction += "\n\nExisting Hypogen branch generation policy (shared three-candidate cap applies):\n" + TREE_PROMPT

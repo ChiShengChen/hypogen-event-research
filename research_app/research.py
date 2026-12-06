@@ -5,6 +5,7 @@ from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcon
 from .adapters import AdapterError
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
+from .hypothesis_tree import selected_context
 from .hypothesis_shortlist import build_shortlist
 from .scenario_research import ScenarioHypotheses, scenario_lines, verify_stance_cases
 from .schema import CompanyExposure, TradeOpportunity
@@ -337,6 +338,11 @@ def build_report(event, adapter, inputs=None, *, discovery=None):
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     report["hypothesis_shortlist"] = build_shortlist(report)
+    if event.perspective_count:
+        if not hasattr(adapter, "perspective_questions"):
+            raise AdapterError("主動多立場提問需要模型模式；離線範例請將組數設為 0。")
+        question_context = selected_context(report, []) | {"perspective_count": event.perspective_count}
+        report["perspective_questions"] = adapter.perspective_questions(question_context).model_dump()["groups"]
     report["markdown"] = render(report)
     return report
 
@@ -608,6 +614,16 @@ def render(report):
             f'  - {timing}',
             f'  - {text_label}　{item["quote"]}',
         ])
+    if report.get("perspective_questions"):
+        lines.extend(["", "## 多立場研究問題"])
+        for group in report["perspective_questions"]:
+            check = group["check"]
+            lines.extend(["", f"### {group['stance']}", f"- 待驗前提：{group['premise']}",
+                          f"- 主問：{group['question']}", f"- 反問：{group['counter_question']}",
+                          f"- 查核：{check['source']}／{check['metric']}／{check['period']}",
+                          "- 依據：" + ("、".join(group["evidence_ids"]) or "僅依事件描述，前提待查")])
+            for row in group["expectations"]:
+                lines.append(f"- {row['explanation']}：若觀察到{row['expected']}，判斷更新為{row['update']}")
     return "\n".join(lines) + "\n" + render_followups(report)
 
 

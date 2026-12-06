@@ -1,0 +1,59 @@
+% Include in a LaTeX manuscript with \input{Hypogen_Paired_Earnings_Study.tex}.
+\begin{table*}[t]
+\centering\small
+\caption{Evidence-changing research questions on 12 held-out issuer announcements.}\label{tab:hypogen1}
+\begin{tabular}{@{}lrrrr@{}}\hline
+Method & Issued & Updates & Yield, \% [95\% CI] & USD/event \\ \hline
+Astra reflection & 12 & 6/12 & 50.0 [25.4, 74.6] & 0.0903 \\
+Terra reflection & 12 & 6/12 & 50.0 [25.4, 74.6] & 0.0192 \\
+Terra V12 & 12 & 0/12 & 0.0 [0.0, 24.2] & 0.0167 \\
+Terra reflection + decision check & 12 & 6/12 & 50.0 [25.4, 74.6] & 0.0259 \\
+Terra V12 + decision check & 12 & 5/12 & 41.7 [19.3, 68.0] & 0.0247 \\
+\hline\end{tabular}
+\par\smallskip\parbox{0.96\linewidth}{\footnotesize One observation per issuer and method. Updates are anonymously machine-adjudicated changes supported by dated primary sources. CIs are Wilson score intervals. Cost is generation-only, in USD at Standard API rates including cache reads and applicable repair calls.}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Paired contrasts against Terra V12 + decision check (G).}\label{tab:hypogen2}
+\begin{tabular}{@{}lrrrrrr@{}}\hline
+Comparator & G only & Other only & Both & Neither & Diff., pp [95\% CI] & Exact p \\ \hline
+Astra reflection & 4 & 5 & 1 & 2 & -8.3 [-58.3, 41.7] & 1.0000 \\
+Terra V12 & 5 & 0 & 0 & 7 & 41.7 [16.7, 66.7] & 0.0625 \\
+Terra reflection + decision check & 1 & 2 & 4 & 5 & -8.3 [-33.3, 16.7] & 1.0000 \\
+Terra reflection & 3 & 4 & 2 & 3 & -8.3 [-50.0, 33.3] & 1.0000 \\
+\hline\end{tabular}
+\par\smallskip\parbox{0.96\linewidth}{\footnotesize Discordant counts use the issuer as the paired unit. Positive differences favor G. Intervals are paired percentile bootstrap intervals (100,000 draws). The primary contrast is against Astra reflection; other contrasts are exploratory and unadjusted. Exact two-sided McNemar p values. Small-sample bootstrap intervals and exact tests need not agree.}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Preference after left/right reversal.}\label{tab:hypogen3}
+\begin{tabular}{@{}lrrrrr@{}}\hline
+G versus & G preferred & Other preferred & Tied twice & Inconsistent & Unavailable \\ \hline
+Astra reflection & 7 & 3 & 0 & 2 & 0 \\
+Terra V12 & 12 & 0 & 0 & 0 & 0 \\
+\hline\end{tabular}
+\par\smallskip\parbox{0.96\linewidth}{\footnotesize The same anonymous pair is rated twice in separate Astra sessions with reversed positions. A method receives a stable preference only if selected in both presentations. Inconsistent includes tie/win transitions. These are preference votes, not evidence audits.}
+\end{table*}
+
+\begin{table*}[t]
+\centering\small
+\caption{Event-level audited outcomes.}\label{tab:hypogen4}
+\begin{tabular}{@{}lrrrrrr@{}}\hline
+Issuer & Release date & A & T & V & P & G \\ \hline
+Costco & 2024-09-26 & 0 & 0 & 0 & 1 & 1 \\
+NIKE & 2024-06-27 & 1 & 1 & 0 & 0 & 0 \\
+Starbucks & 2024-10-30 & 0 & 1 & 0 & 1 & 1 \\
+FedEx & 2025-06-24 & 1 & 1 & 0 & 1 & 0 \\
+General Mills & 2024-06-26 & 1 & 0 & 0 & 0 & 0 \\
+PepsiCo & 2024-02-09 & 0 & 0 & 0 & 1 & 1 \\
+The Home Depot & 2024-02-20 & 0 & 0 & 0 & 0 & 0 \\
+Target & 2024-03-05 & 0 & 0 & 0 & 1 & 0 \\
+Best Buy & 2024-02-29 & 1 & 1 & 0 & 0 & 0 \\
+Lowe's & 2024-02-27 & 1 & 1 & 0 & 0 & 0 \\
+Dollar General & 2024-03-14 & 1 & 1 & 0 & 1 & 1 \\
+Kroger & 2024-03-07 & 0 & 0 & 0 & 0 & 1 \\
+\hline\end{tabular}
+\par\smallskip\parbox{0.96\linewidth}{\footnotesize A = Astra reflection; T = Terra reflection; V = Terra V12; P = Terra reflection + decision check; G = Terra V12 + decision check. 1 denotes a qualifying update within the allowed time. All three preceding development cases are excluded.}
+\end{table*}

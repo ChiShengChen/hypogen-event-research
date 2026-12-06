@@ -1,0 +1,788 @@
+{
+  "scope": "historical_point_in_time_selector_pilot_model_only",
+  "manifest_sha256": "788cb923090cef402f1f6a1f8afe9d74932a34874e4d9f41ce24d97dbbfeafb2",
+  "e8_selection_sha256": "9aaf700d31a77c8808f05e2a204b98ebb844a2acc03a4dc629f2972d45249891",
+  "assigned_cases": 24,
+  "review_candidate_counts": {
+    "select": 171,
+    "judge-a": 217,
+    "judge-b": 217
+  },
+  "execution": {
+    "select": {
+      "assigned": 6,
+      "started": 6,
+      "statuses": {
+        "completed": 6
+      },
+      "usage_observed": 6,
+      "usage": {
+        "input_tokens": 177952,
+        "cached_input_tokens": 14336,
+        "output_tokens": 26469,
+        "reasoning_output_tokens": 129
+      }
+    },
+    "judge-a": {
+      "assigned": 6,
+      "started": 6,
+      "statuses": {
+        "completed": 6
+      },
+      "usage_observed": 6,
+      "usage": {
+        "input_tokens": 178722,
+        "cached_input_tokens": 14208,
+        "output_tokens": 41244,
+        "reasoning_output_tokens": 7903
+      }
+    },
+    "judge-b": {
+      "assigned": 6,
+      "started": 6,
+      "statuses": {
+        "completed": 6
+      },
+      "usage_observed": 6,
+      "usage": {
+        "input_tokens": 178731,
+        "cached_input_tokens": 0,
+        "output_tokens": 39591,
+        "reasoning_output_tokens": 7385
+      }
+    }
+  },
+  "structural": {
+    "hypogen/fixed": {
+      "selected_cards": 65,
+      "nonempty_cases": 22,
+      "shared_span_cases": 22,
+      "withdrawal_trials_among_baseline_nonempty": 66,
+      "nonempty_after_withdrawal": 46,
+      "exact_set_after_withdrawal": 5,
+      "mean_jaccard": 0.30707070707070705
+    },
+    "hypogen/overlap": {
+      "selected_cards": 45,
+      "nonempty_cases": 22,
+      "shared_span_cases": 19,
+      "withdrawal_trials_among_baseline_nonempty": 66,
+      "nonempty_after_withdrawal": 46,
+      "exact_set_after_withdrawal": 5,
+      "mean_jaccard": 0.25252525252525254
+    },
+    "hypogen/quality": {
+      "selected_cards": 61,
+      "nonempty_cases": 21,
+      "shared_span_cases": 20,
+      "withdrawal_trials_among_baseline_nonempty": 63,
+      "nonempty_after_withdrawal": 44,
+      "exact_set_after_withdrawal": 6,
+      "mean_jaccard": 0.31296296296296294
+    },
+    "hypogen/diverse": {
+      "selected_cards": 58,
+      "nonempty_cases": 21,
+      "shared_span_cases": 19,
+      "withdrawal_trials_among_baseline_nonempty": 63,
+      "nonempty_after_withdrawal": 44,
+      "exact_set_after_withdrawal": 4,
+      "mean_jaccard": 0.3097883597883598
+    },
+    "astra/fixed": {
+      "selected_cards": 42,
+      "nonempty_cases": 23,
+      "shared_span_cases": 15,
+      "withdrawal_trials_among_baseline_nonempty": 69,
+      "nonempty_after_withdrawal": 23,
+      "exact_set_after_withdrawal": 8,
+      "mean_jaccard": 0.21739130434782608
+    },
+    "astra/overlap": {
+      "selected_cards": 40,
+      "nonempty_cases": 23,
+      "shared_span_cases": 15,
+      "withdrawal_trials_among_baseline_nonempty": 69,
+      "nonempty_after_withdrawal": 23,
+      "exact_set_after_withdrawal": 8,
+      "mean_jaccard": 0.21739130434782608
+    },
+    "astra/quality": {
+      "selected_cards": 42,
+      "nonempty_cases": 23,
+      "shared_span_cases": 15,
+      "withdrawal_trials_among_baseline_nonempty": 69,
+      "nonempty_after_withdrawal": 23,
+      "exact_set_after_withdrawal": 8,
+      "mean_jaccard": 0.22342995169082125
+    },
+    "astra/diverse": {
+      "selected_cards": 35,
+      "nonempty_cases": 23,
+      "shared_span_cases": 10,
+      "withdrawal_trials_among_baseline_nonempty": 69,
+      "nonempty_after_withdrawal": 23,
+      "exact_set_after_withdrawal": 8,
+      "mean_jaccard": 0.22705314009661837
+    }
+  },
+  "agreement": {
+    "cards": 217,
+    "usable_principal": 203,
+    "gap_correct": 214
+  },
+  "judges": {
+    "judge-a": {
+      "metrics": {
+        "hypogen/fixed": {
+          "principal_hits": 11,
+          "positive_cases": 16,
+          "negative_success": 3,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 52,
+          "selected_cards": 65,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 19,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 18
+        },
+        "hypogen/overlap": {
+          "principal_hits": 11,
+          "positive_cases": 16,
+          "negative_success": 3,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 36,
+          "selected_cards": 45,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 17,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 17
+        },
+        "hypogen/quality": {
+          "principal_hits": 11,
+          "positive_cases": 16,
+          "negative_success": 4,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 53,
+          "selected_cards": 61,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 19,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 17
+        },
+        "hypogen/diverse": {
+          "principal_hits": 13,
+          "positive_cases": 16,
+          "negative_success": 4,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 49,
+          "selected_cards": 58,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 19,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 19
+        },
+        "astra/fixed": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 7,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 1,
+          "major_error_cases": 0,
+          "usable_cards": 36,
+          "selected_cards": 42,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 12,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 12
+        },
+        "astra/overlap": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 7,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 1,
+          "major_error_cases": 0,
+          "usable_cards": 34,
+          "selected_cards": 40,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 12,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 12
+        },
+        "astra/quality": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 7,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 1,
+          "major_error_cases": 0,
+          "usable_cards": 36,
+          "selected_cards": 42,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 12,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 12
+        },
+        "astra/diverse": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 7,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 1,
+          "major_error_cases": 0,
+          "usable_cards": 29,
+          "selected_cards": 35,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 12,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 12
+        }
+      },
+      "comparisons": {
+        "hypogen/overlap over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/quality over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 1,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              -0.1875,
+              0.1875
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.375
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/diverse over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 2,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.3125
+            ],
+            "mcnemar_exact_two_sided": 0.5
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.375
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/diverse over hypogen/quality": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 2,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.3125
+            ],
+            "mcnemar_exact_two_sided": 0.5
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/fixed over astra/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 5,
+            "paired_rate_delta": -0.25,
+            "case_bootstrap_95_percent": [
+              -0.5,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 0.21875
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 4,
+            "paired_rate_delta": -0.5,
+            "case_bootstrap_95_percent": [
+              -0.875,
+              -0.125
+            ],
+            "mcnemar_exact_two_sided": 0.125
+          }
+        },
+        "hypogen/overlap over astra/overlap": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 5,
+            "paired_rate_delta": -0.25,
+            "case_bootstrap_95_percent": [
+              -0.5,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 0.21875
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 4,
+            "paired_rate_delta": -0.5,
+            "case_bootstrap_95_percent": [
+              -0.875,
+              -0.125
+            ],
+            "mcnemar_exact_two_sided": 0.125
+          }
+        },
+        "hypogen/quality over astra/quality": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 5,
+            "paired_rate_delta": -0.25,
+            "case_bootstrap_95_percent": [
+              -0.5,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 0.21875
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 4,
+            "paired_rate_delta": -0.375,
+            "case_bootstrap_95_percent": [
+              -0.875,
+              0.125
+            ],
+            "mcnemar_exact_two_sided": 0.375
+          }
+        },
+        "hypogen/diverse over astra/diverse": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 3,
+            "paired_rate_delta": -0.125,
+            "case_bootstrap_95_percent": [
+              -0.375,
+              0.125
+            ],
+            "mcnemar_exact_two_sided": 0.625
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 4,
+            "paired_rate_delta": -0.375,
+            "case_bootstrap_95_percent": [
+              -0.875,
+              0.125
+            ],
+            "mcnemar_exact_two_sided": 0.375
+          }
+        }
+      }
+    },
+    "judge-b": {
+      "metrics": {
+        "hypogen/fixed": {
+          "principal_hits": 12,
+          "positive_cases": 16,
+          "negative_success": 2,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 52,
+          "selected_cards": 65,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 21,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 20
+        },
+        "hypogen/overlap": {
+          "principal_hits": 11,
+          "positive_cases": 16,
+          "negative_success": 2,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 37,
+          "selected_cards": 45,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 18,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 17
+        },
+        "hypogen/quality": {
+          "principal_hits": 12,
+          "positive_cases": 16,
+          "negative_success": 3,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 53,
+          "selected_cards": 61,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 21,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 20
+        },
+        "hypogen/diverse": {
+          "principal_hits": 13,
+          "positive_cases": 16,
+          "negative_success": 3,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 48,
+          "selected_cards": 58,
+          "eligible_oracle_positive": 13,
+          "withdrawal_positive_hits": 21,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 21
+        },
+        "astra/fixed": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 8,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 36,
+          "selected_cards": 42,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 13,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 13
+        },
+        "astra/overlap": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 8,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 34,
+          "selected_cards": 40,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 13,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 13
+        },
+        "astra/quality": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 8,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 36,
+          "selected_cards": 42,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 13,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 13
+        },
+        "astra/diverse": {
+          "principal_hits": 15,
+          "positive_cases": 16,
+          "negative_success": 8,
+          "negative_cases": 8,
+          "negative_unsupported_attribution": 0,
+          "major_error_cases": 0,
+          "usable_cards": 29,
+          "selected_cards": 35,
+          "eligible_oracle_positive": 15,
+          "withdrawal_positive_hits": 13,
+          "withdrawal_positive_trials": 48,
+          "withdrawal_original_hits_retained": 13
+        }
+      },
+      "comparisons": {
+        "hypogen/overlap over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 0,
+            "losses": 1,
+            "paired_rate_delta": -0.0625,
+            "case_bootstrap_95_percent": [
+              -0.1875,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/quality over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.375
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/diverse over hypogen/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.0625,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.1875
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.125,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.375
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/diverse over hypogen/quality": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 0,
+            "paired_rate_delta": 0.0625,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.1875
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 0,
+            "paired_rate_delta": 0.0,
+            "case_bootstrap_95_percent": [
+              0.0,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 1.0
+          }
+        },
+        "hypogen/fixed over astra/fixed": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 4,
+            "paired_rate_delta": -0.1875,
+            "case_bootstrap_95_percent": [
+              -0.4375,
+              0.0625
+            ],
+            "mcnemar_exact_two_sided": 0.375
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 6,
+            "paired_rate_delta": -0.75,
+            "case_bootstrap_95_percent": [
+              -1.0,
+              -0.375
+            ],
+            "mcnemar_exact_two_sided": 0.03125
+          }
+        },
+        "hypogen/overlap over astra/overlap": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 5,
+            "paired_rate_delta": -0.25,
+            "case_bootstrap_95_percent": [
+              -0.5,
+              0.0
+            ],
+            "mcnemar_exact_two_sided": 0.21875
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 6,
+            "paired_rate_delta": -0.75,
+            "case_bootstrap_95_percent": [
+              -1.0,
+              -0.375
+            ],
+            "mcnemar_exact_two_sided": 0.03125
+          }
+        },
+        "hypogen/quality over astra/quality": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 4,
+            "paired_rate_delta": -0.1875,
+            "case_bootstrap_95_percent": [
+              -0.4375,
+              0.0625
+            ],
+            "mcnemar_exact_two_sided": 0.375
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 5,
+            "paired_rate_delta": -0.625,
+            "case_bootstrap_95_percent": [
+              -1.0,
+              -0.25
+            ],
+            "mcnemar_exact_two_sided": 0.0625
+          }
+        },
+        "hypogen/diverse over astra/diverse": {
+          "principal": {
+            "paired": 16,
+            "assigned": 16,
+            "wins": 1,
+            "losses": 3,
+            "paired_rate_delta": -0.125,
+            "case_bootstrap_95_percent": [
+              -0.375,
+              0.125
+            ],
+            "mcnemar_exact_two_sided": 0.625
+          },
+          "negative": {
+            "paired": 8,
+            "assigned": 8,
+            "wins": 0,
+            "losses": 5,
+            "paired_rate_delta": -0.625,
+            "case_bootstrap_95_percent": [
+              -1.0,
+              -0.25
+            ],
+            "mcnemar_exact_two_sided": 0.0625
+          }
+        }
+      }
+    }
+  }
+}

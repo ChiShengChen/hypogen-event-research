@@ -1,0 +1,28 @@
+\begin{table*}[t]\centering\small
+\caption{Candidate coverage and selected-question evidence yield.}
+\begin{tabular}{llrrrrr}\hline
+Source & Selector & Coverage & Hit@1 & 95\% CI (\%) & Missed & Gen. USD/event \\
+Terra direct & native & -- & 0/12 & 0.0-24.2 & -- & 0.0122 \\
+Terra reflection & native & 4/12 & 1/12 & 1.5-35.4 & 3/12 & 0.0192 \\
+Terra reflection & R0 & 4/12 & 1/12 & 1.5-35.4 & 3/12 & 0.0349 \\
+Terra reflection & R1 & 4/12 & 2/12 & 4.7-44.8 & 2/12 & 0.0344 \\
+Terra V12 & native & 3/12 & 1/12 & 1.5-35.4 & 2/12 & 0.0167 \\
+Terra V12 & R0 & 3/12 & 1/12 & 1.5-35.4 & 2/12 & 0.0310 \\
+Terra V12 & R1 & 3/12 & 0/12 & 0.0-24.2 & 3/12 & 0.0321 \\
+\hline\end{tabular}\end{table*}
+\begin{table*}[t]\centering\small
+\caption{Within-issuer paired contrasts, exploratory and unadjusted.}
+\begin{tabular}{llrrrrrr}\hline
+Comparison & Endpoint & Only first & Only second & Both & Neither & Delta (pp) & Exact p \\
+V vs T & coverage & 1 & 2 & 2 & 7 & -8.3 & 1.0000 \\
+V vs T & hit2 & 0 & 2 & 1 & 9 & -16.7 & 0.5000 \\
+V vs T & hit1 & 1 & 1 & 0 & 10 & +0.0 & 1.0000 \\
+T R1 vs R0 & hit1 & 1 & 0 & 1 & 10 & +8.3 & 1.0000 \\
+T R1 vs native & hit1 & 1 & 0 & 1 & 10 & +8.3 & 1.0000 \\
+T native vs direct & hit1 & 1 & 0 & 0 & 11 & +8.3 & 1.0000 \\
+V R1 vs R0 & hit1 & 0 & 1 & 0 & 11 & -8.3 & 1.0000 \\
+V R1 vs native & hit1 & 0 & 1 & 0 & 11 & -8.3 & 1.0000 \\
+V native vs direct & hit1 & 1 & 0 & 0 & 11 & +8.3 & 1.0000 \\
+V vs T, R0 & hit1 & 1 & 1 & 0 & 10 & +0.0 & 1.0000 \\
+V vs T, R1 & hit1 & 0 & 2 & 0 & 10 & -16.7 & 0.5000 \\
+\hline\end{tabular}\end{table*}
