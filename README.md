@@ -6,6 +6,14 @@
 
 **研究草稿全文合訂本（32 份原稿，517 頁）**　[下載 PDF](docs/Research_Portfolio_Full.pdf?raw=1) · [閱讀 Markdown](docs/Research_Portfolio_Full.md)
 
+**[Hypogen 研究紀錄總索引（八組實驗）](docs/experiments/study-records-2026-12-06/README.md)**　收錄事前計畫、逐案結果、論文表格、期別修補、重算程式與完整性校驗。
+
+## 12 家公司公告的五組配對實驗（2026-12-06）
+
+每組在相同的 12 則公告各選一題。經獨立模型覆核，Terra＋V12 加上當日查證提示後有 5/12 案查到足以改變事前營運判斷的證據，原版 Terra＋V12 為 0/12，Astra 一般反思為 6/12。改版對 Astra 的配對差為 −8.3 個百分點（95% bootstrap CI −58.3 至 +41.7）。
+
+[論文表格 PDF](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.pdf) · [LaTeX 表格](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.tex) · [完整 Markdown 筆記](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study.md) · [逐案資料與重算程式 ZIP](docs/experiments/paired-earnings-12-issuers/Hypogen_Paired_Earnings_Study_audit.zip?raw=1)
+
 ## 一小時企業研究選題實驗（2026-12-05 結案）
 
 哪個問題最值得研究員在公告當天花一小時查證？四案手機盲評中，Hypogen V13 對評審先前選出的 Astra 反思題為 **1 勝 3 負**，V12 在同一輪為 **2 勝 2 負**。新版直接對舊版也是 2 勝 2 負，本輪保留 V12。相同的 V12 與 Astra 題目跨輪重評時，四案中有三案的相對順序改變。這批開發資料不足以證明任一版本穩定領先。
