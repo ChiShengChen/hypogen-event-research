@@ -4,6 +4,8 @@
 
 [架構與驗證 PDF](docs/architecture.pdf) · [Astra Benchmark 報告 PDF](docs/astra-benchmark-report.pdf) · [初版評分紀錄](docs/astra-pilot-scorecard.json) · [實作計畫](plan.md) · [文獻綜述](docs/literature-review/README.md) · [專案建議](docs/project-recommendations.md) · [研究問題流程與整合提案](docs/research-question-workflow.md)
 
+**研究草稿全文合訂本（32 份原稿，517 頁）**　[下載 PDF](docs/Research_Portfolio_Full.pdf?raw=1) · [閱讀 Markdown](docs/Research_Portfolio_Full.md)
+
 ## 一小時企業研究選題實驗（2026-12-05 結案）
 
 哪個問題最值得研究員在公告當天花一小時查證？四案手機盲評中，Hypogen V13 對評審先前選出的 Astra 反思題為 **1 勝 3 負**，V12 在同一輪為 **2 勝 2 負**。新版直接對舊版也是 2 勝 2 負，本輪保留 V12。相同的 V12 與 Astra 題目跨輪重評時，四案中有三案的相對順序改變。這批開發資料不足以證明任一版本穩定領先。
