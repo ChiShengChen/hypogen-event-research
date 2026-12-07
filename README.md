@@ -8,6 +8,8 @@
 
 **[Hypogen 研究紀錄總索引（八組實驗）](docs/experiments/study-records-2026-12-06/README.md)**　收錄事前計畫、逐案結果、論文表格、期別修補、重算程式與完整性校驗。
 
+**Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
+
 ## 主動產生多立場研究問題
 
 在工作台新增事件時，可設定「主動提問組數」。模型模式的簡易表單預設 3 組，可選 1–12 組，設為 0 即關閉。使用事件 JSON、API 或 MCP 時，在事件物件加入 `"perspective_count": 5` 即會產生五組，省略則關閉。離線 fixture 模式使用 0。
