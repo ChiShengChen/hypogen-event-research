@@ -103,11 +103,11 @@ python -m unittest tests.test_economic_generation -v
 
 ## 6. Next implementation gates
 
-1. Confirm offline tests on a checkout with `requirements.txt` installed; add deterministic fixture traces and candidate-count checks (not yet run in this connector session).
-2. Build a frozen evaluation harness against existing #61 `build_report` and `shortlist`; record pre-/post-validation candidates and failure reasons.
-3. Construct 12 new development events, seal independent 48-event issuer holdout and source hashes **before** looking at results. Block use of #72–74 issuers in held-out data.
-4. Run all four backbones at the same invocation ceilings; log tokens, wall-clock, retries and missing outputs.
-5. Generate swapped blind ballots vs A0 and native, adjudicate conflicts and conduct human/alternative-judge sensitivity.
+1. ~~Confirm offline tests~~ Done: the 4 arm tests pass with `requirements.txt` installed; the harness adds 13 offline tests, including fixture traces through `build_report` and candidate counts.
+2. ~~Build a frozen evaluation harness~~ Done: [EVALUATION](EVALUATION.md). It records candidates before and after validation, plus failure reasons.
+3. Construct and seal 12 development and 48 holdout events before looking at results. The builder and exclusions are done (all #72–74 issuers are excluded); the EDGAR download is pending a declared User-Agent.
+4. Run all four backbones at the same invocation ceilings; log tokens, wall-clock, retries and missing outputs. The harness is ready; nothing has run.
+5. Generate swapped blind ballots vs A0 and native, adjudicate conflicts and conduct human/alternative-judge sensitivity. The primary judge is ready; the alternative judge and human spot-check are not yet built.
 6. Report all predeclared endpoints with issuer-cluster CIs, paired tests, multiplicity handling and negative results.
 
 Do not claim economic mechanism gains until blinded holdout outcomes beat A0 under the frozen selection rule without evidence or reliability regressions. Production remains #61.
