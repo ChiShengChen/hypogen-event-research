@@ -75,6 +75,8 @@
 
 [**Economic Mechanism–Grounded Hypothesis Generation：實驗規約 v1**](docs/experiments/economic-mechanism-generation/PROTOCOL.md)（**尚未執行**）。固定 #61 的候選選擇器與證據來源，依序比較原生成、明確反事實基準、競爭機制及會計一致性約束。要求每個假說說清「誰／哪個產品或專案 → 相較原計畫的增量 → 營收／成本／價格／利潤 → 公開可否證觀察」，沒有可靠資料時保留未知而非填數字。事先封存新事件、模型預算、匿名盲評與驗收門檻，另外評估被驗證器剔除的候選、成本與延遲。舊 19 案只作診斷，不拿來當獨立測試成功率。
 
+**生成階段研究實作（A0–A3）：** [圖文方法與使用說明](docs/experiments/economic-mechanism-generation/IMPLEMENTATION.md) · [預註冊實驗規約](docs/experiments/economic-mechanism-generation/PROTOCOL.md) · [研究 adapter 程式](research/economic_generation.py)。已提交隔離的 prompt-level 程式及離線 mock tests；尚未實際跑模型或盲評，正式版 #61 不變。
+
 ### 最新實驗與可重現資料
 
 | 研究 | 報告 | 論文表格／原始封存 |
