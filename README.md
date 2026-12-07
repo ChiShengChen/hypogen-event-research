@@ -77,6 +77,10 @@
 
 **生成階段研究實作（A0–A3）：** [圖文方法與使用說明](docs/experiments/economic-mechanism-generation/IMPLEMENTATION.md) · [預註冊實驗規約](docs/experiments/economic-mechanism-generation/PROTOCOL.md) · [研究 adapter 程式](research/economic_generation.py)。已提交隔離的 prompt-level 程式及離線 mock tests；尚未實際跑模型或盲評，正式版 #61 不變。
 
+圍棋研究提供了另一個可測試的想法。Cerioli 等人用 KataGo 估計局部擾動對棋盤其他區域的影響，再以相依矩陣的譜半徑量化「戰略張力」。[^go-tension] 對 Hypogen，可以逐一改變假說的前提，找出哪些前提會讓營收或利潤預測翻轉，再針對這些前提生成可查證的問題。這個做法能否改善假說生成，仍待實驗驗證。
+
+[^go-tension]: Adamo Cerioli, Vito D. P. Servedio, Gabriele Cerioli, Antonio Villani, and Carlo Metta (2026). *AI Teaches Humans to Handle Complexity in the Game of Go*. [arXiv:2610.33323](https://arxiv.org/abs/2610.33323).
+
 ### 最新實驗與可重現資料
 
 | 研究 | 報告 | 論文表格／原始封存 |
