@@ -10,6 +10,38 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 最新研究狀態（2026-12-07）
+
+**正式版維持 [#61](https://github.com/ChiShengChen/hypogen-event-research/pull/61)。** 最新四底模端到端開發評測尚未證明 Hypogen 能穩定超越同底模原生首選。研究目標是提高可查證的經濟機制與首選假說品質，而非僅提高內部評分。
+
+![Hypogen 含公式的開發流程](docs/methods/2026-12-07/Hypogen_Development.svg)
+
+### 四底模首選假說比較
+
+24 家公司、96 組同底模配對；左右對調盲評，分歧計平。下表為 #72 共同呼叫上限的端到端主結果，以及 #73 固定候選池匿名重選（同一批事件，非獨立複驗）。
+
+| 底模 | #72 勝／平／負 | #72 配對分數 | #73 重選 勝／平／負 | #73 全輸候選池 |
+|---|---:|---:|---:|---:|
+| Astra | 3/6/15 | 0.250 | 7/6/11 | 8/24 |
+| Terra | 2/0/22 | 0.083 | 4/1/19 | 19/24 |
+| Luna | 3/4/17 | 0.208 | 4/6/14 | 11/24 |
+| Sol | 5/2/17 | 0.250 | 8/3/13 | 10/24 |
+
+配對分數 =（勝 + 0.5 × 平）/ 案數；0.5 為平衡。#72 四底模均低於原生且 Holm 校正後 p < 0.05。原生／Hypogen 每案 API 等價成本分別為 Astra $0.11054/$0.25392、Terra $0.00741/$0.01961、Luna $0.00118/$0.00390、Sol $0.03362/$0.07973；實際訂閱帳單不等於此估算。#73 在 96 池中發現 31 池有勝卡、17 池最好僅平、48 池全輸；原排序漏掉的 20 池中重選救回 14 池，但四底模重選分數仍低於 0.5。
+
+#74 針對 Terra 的 19 個全輸池固定原機制，從原報告補回查核欄位：16 張修改卡相較原卡 12 勝 4 平，但對同一原生首選仍為 0 勝 0 平 19 負。這支持優先檢查候選生成與經濟比較基準，而非只調排序或格式；尚未證明新的生成策略有效。
+
+### 最新實驗與可重現資料
+
+| 研究 | 報告 | 論文表格／原始封存 |
+|---|---|---|
+| #72 四底模端到端 | [結果與成本](docs/experiments/top-one-four-backbones/README.md) | [PDF](docs/experiments/top-one-four-backbones/tables.pdf) · [ZIP](docs/experiments/top-one-four-backbones/audit.zip) |
+| #73 生成／排序診斷 | [結果](docs/experiments/frozen-top-one-reselection/README.md) | [PDF](docs/experiments/frozen-top-one-reselection/tables.pdf) · [ZIP](docs/experiments/frozen-top-one-reselection/audit.zip) |
+| #74 Terra 失敗分析 | [結果](docs/experiments/terra-19-case-audit/README.md) · [逐案筆記](docs/experiments/terra-19-case-audit/case_notes.md) | [ZIP](docs/experiments/terra-19-case-audit/audit.zip) |
+| #75 方法論與公式 | [Markdown](docs/methods/2026-12-07/Hypogen_Methods.md) | [PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [完整圖文包](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip) |
+
+**下一步（規劃，非已完成）：** 固定 #61 與選擇器，隔離生成階段的比較基準、財務傳導及公開查核條件；用新事件、同底模與固定預算比較首選品質，保存換位盲票、成本、耗時和失敗案例，並在獨立保留集複驗後才考慮升級。上述研究以模型評審為主，尚不能替代獨立人工盲評或實際投資績效。
+
 ## 主動產生多立場研究問題
 
 在工作台新增事件時，可設定「主動提問組數」。模型模式的簡易表單預設 3 組，可選 1–12 組，設為 0 即關閉。使用事件 JSON、API 或 MCP 時，在事件物件加入 `"perspective_count": 5` 即會產生五組，省略則關閉。離線 fixture 模式使用 0。
