@@ -73,11 +73,13 @@
 
 ### 下一階段：生成經濟機制，而非只優化排序
 
-[**Economic Mechanism–Grounded Hypothesis Generation：實驗規約 v1**](docs/experiments/economic-mechanism-generation/PROTOCOL.md)（**尚未執行**）。固定 #61 的候選選擇器與證據來源，依序比較原生成、明確反事實基準、競爭機制及會計一致性約束。要求每個假說說清「誰／哪個產品或專案 → 相較原計畫的增量 → 營收／成本／價格／利潤 → 公開可否證觀察」，沒有可靠資料時保留未知而非填數字。事先封存新事件、模型預算、匿名盲評與驗收門檻，另外評估被驗證器剔除的候選、成本與延遲。舊 19 案只作診斷，不拿來當獨立測試成功率。
+[**Economic Mechanism–Grounded Hypothesis Generation：實驗規約 v1**](docs/experiments/economic-mechanism-generation/PROTOCOL.md)（開發集已執行，獨立保留集尚待驗證）。固定 #61 的候選選擇器與證據來源，依序比較原生成、明確反事實基準、競爭機制及會計一致性約束。要求每個假說說清「誰／哪個產品或專案 → 相較原計畫的增量 → 營收／成本／價格／利潤 → 公開可否證觀察」，沒有可靠資料時保留未知而非填數字。事先封存新事件、模型預算、匿名盲評與驗收門檻，另外評估被驗證器剔除的候選、成本與延遲。舊 19 案只作診斷，不拿來當獨立測試成功率。
 
-**生成階段研究實作（A0–A3）：** [圖文方法與使用說明](docs/experiments/economic-mechanism-generation/IMPLEMENTATION.md) · [預註冊實驗規約](docs/experiments/economic-mechanism-generation/PROTOCOL.md) · [研究 adapter 程式](research/economic_generation.py)。已提交隔離的 prompt-level 程式及離線 mock tests；尚未實際跑模型或盲評，正式版 #61 不變。
+**生成階段研究實作（A0–A3）：** [圖文方法與使用說明](docs/experiments/economic-mechanism-generation/IMPLEMENTATION.md) · [預註冊實驗規約](docs/experiments/economic-mechanism-generation/PROTOCOL.md) · [研究 adapter 程式](research/economic_generation.py)。七個底模已完成 dev72 開發集比較，包括使用相同指令的原生模型對照；詳見 [A0–A3 評估結果](docs/experiments/economic-mechanism-generation/EVALUATION.md)。
 
 圍棋研究提供了另一個可測試的想法。Cerioli 等人用 KataGo 估計局部擾動對棋盤其他區域的影響，再以相依矩陣的譜半徑量化「戰略張力」。[^go-tension] 對 Hypogen，可以逐一改變假說的前提，找出哪些前提會讓營收或利潤預測翻轉，再針對這些前提生成可查證的問題。這個做法能否改善假說生成，仍待實驗驗證。
+
+三個歷史案例已完成文件回查。Alpine 的放款利息收入使三個科目的變動小計由負轉正；Soleno 與 Coca-Cola 則示範哪些資金流向仍無法歸因。[逐案數字、原始公告與可重用的提問方式](docs/experiments/strategic-tension/PILOT.md)
 
 [^go-tension]: Adamo Cerioli, Vito D. P. Servedio, Gabriele Cerioli, Antonio Villani, and Carlo Metta (2026). *AI Teaches Humans to Handle Complexity in the Game of Go*. [arXiv:2610.33323](https://arxiv.org/abs/2610.33323).
 
