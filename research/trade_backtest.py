@@ -1,10 +1,14 @@
-"""Paper-trading backtest of hypothesis cards (docs/experiments/trade-backtest/PLAN.md).
+"""Paper-trading backtest of hypothesis cards (docs/experiments/trade-backtest/PLAN.md, AMENDMENT-1.md).
 
 Each recorded hypothesis card becomes a trading plan through one more call on the backbone that wrote
 it, with one shared prompt. Arm P0 gets the same prompt with no card, so a card arm against P0 asks
 whether the hypothesis improves the trade. Plans run on Yahoo daily bars: entry at the first open
 after the filing date, exit at fixed horizons (direction only, the primary measure) or by the plan's
 own stop, target and holding period. Returns are net of 10 bp per side, raw and minus SPY.
+
+Version 2 (AMENDMENT-1.md) also asks every plan for p_outperform, the probability that the stock beats
+SPY over 20 trading days, scored on every event as Brier skill (the holdout's primary endpoint) and as a
+forecast-weighted long/short. Version 2 writes to <study>-v2; dev72 v1 stays in dev72/.
 
     python -m research.trade_backtest tickers --study holdout     # dev72's tickers are curated
     python -m research.trade_backtest prices --study dev72
@@ -36,8 +40,10 @@ from research_app.research import build_context
 OUTPUT = Path("output/trade-backtest")
 DOCS = Path("docs/experiments/trade-backtest")
 PLAN_DOC = DOCS / "PLAN.md"
-SEALED_CODE = ("research/trade_backtest.py", str(PLAN_DOC), "research/economic_eval.py",
+AMENDMENT = DOCS / "AMENDMENT-1.md"
+SEALED_CODE = ("research/trade_backtest.py", str(PLAN_DOC), str(AMENDMENT), "research/economic_eval.py",
                "research/economic_eval_cohort.py")
+VERSION = "v2"
 STUDIES = ("dev72", "holdout")
 CONTAMINATED = {"dev72": True, "holdout": False}
 DIRECT = "P0"
@@ -50,6 +56,8 @@ COMPARISONS = (("A1x", DIRECT), ("N", DIRECT), ("Nx", DIRECT), ("A1sr", DIRECT),
 PRIMARY = ("A1x", DIRECT)
 HORIZONS = {"dev72": (5, 20, 60, 120), "holdout": (5, 20, 60)}
 PRIMARY_HORIZON = {"dev72": 120, "holdout": 20}
+FORECAST_HORIZON, NO_FORECAST = 20, 0.5
+PRIMARY_MEASURE = f"skill_{FORECAST_HORIZON}"
 COST = 0.001  # per side
 BUDGET_USD, STUDY_CAP = 60.0, {"dev72": 20.0, "holdout": 60.0}
 BENCHMARK = "SPY"
@@ -62,11 +70,14 @@ PLAN_PROMPT = ("你是交易員。evidence 是截止日可見的原始證據；h
                "2. conviction 填 1 到 3 的整數，3 最有把握；no_trade 填 0。\n"
                "3. holding_days 填 1 到 120 的交易日數；stop_loss_pct 與 take_profit_pct 填相對進場價的百分比，0 表示不設。\n"
                "4. thesis_link 說明這筆交易表達哪個預測；exit_trigger 寫會讓你提前出場的公開訊號。\n"
-               "5. 只用 evidence 與 hypothesis 中的資訊，不得使用截止日之後的事件或股價。\n")
+               "5. 只用 evidence 與 hypothesis 中的資訊，不得使用截止日之後的事件或股價。\n"
+               "6. p_outperform 填 0 到 1 的機率：從進場開盤到第 20 個交易日收盤，target 普通股的報酬高於 SPY 的機率。"
+               "選 no_trade 也必須填。\n")
 PLAN_SCHEMA = ev._object(direction={"type": "string", "enum": ["long", "short", "no_trade"]},
                          conviction={"type": "integer"}, holding_days={"type": "integer"},
                          stop_loss_pct={"type": "number"}, take_profit_pct={"type": "number"},
-                         thesis_link={"type": "string"}, exit_trigger={"type": "string"})
+                         thesis_link={"type": "string"}, exit_trigger={"type": "string"},
+                         p_outperform={"type": "number"})
 SIGN = {"long": 1, "short": -1}
 TRADING_SYMBOL = re.compile(rb'name="dei:TradingSymbol"[^>]*>(.*?)</ix:nonNumeric>', re.S | re.I)
 
@@ -168,6 +179,9 @@ def check(plan: dict) -> dict:
     plan = dict(plan)
     if plan["direction"] not in ("long", "short", "no_trade"):
         raise ValueError(f"direction {plan['direction']!r}")
+    plan["p_outperform"] = float(plan["p_outperform"])
+    if not 0 <= plan["p_outperform"] <= 1:
+        raise ValueError(f"p_outperform {plan['p_outperform']}")
     if plan["direction"] == "no_trade":
         return plan | {"conviction": 0}
     plan["conviction"], plan["holding_days"] = int(plan["conviction"]), int(plan["holding_days"])
@@ -218,7 +232,8 @@ def plan_one(store: ev.Store, row: dict, backbone: str, arm: str, cards: Path, s
 
 def seal(root: Path, out: Path, cards: Path, study: str, event_source: str) -> None:
     folders = sorted(set(CARDS[study].values()))
-    spec = {"study": study, "event_source": event_source, "arms": list(ARMS),
+    spec = {"version": VERSION, "forecast_horizon": FORECAST_HORIZON, "no_forecast": NO_FORECAST,
+            "study": study, "event_source": event_source, "arms": list(ARMS),
             "comparisons": [list(pair) for pair in COMPARISONS], "primary": list(PRIMARY),
             "horizons": list(HORIZONS[study]), "primary_horizon": PRIMARY_HORIZON[study], "cost_per_side": COST,
             "prompt_sha256": cohort.sha256(PLAN_PROMPT.encode()), "schema": PLAN_SCHEMA, "attempts": ev.ATTEMPTS,
@@ -239,20 +254,23 @@ def seal(root: Path, out: Path, cards: Path, study: str, event_source: str) -> N
 
 
 def spent(output: Path) -> dict:
+    """US$ of every plan call so far, by study, over its v1 and v2 folders."""
     by_study = {}
     for study in STUDIES:
         costs = [ev.usd(record["receipt"], record["model"])
-                 for record in (json.loads(p.read_text()) for p in (output / study).glob("calls/*.json"))]
+                 for folder in (output / study, output / f"{study}-{VERSION}")
+                 for record in (json.loads(p.read_text()) for p in folder.glob("calls/*.json"))]
         by_study[study] = round(sum(cost for cost in costs if cost == cost), 2)
     return {"by_study": by_study, "total": round(sum(by_study.values()), 2), "budget": BUDGET_USD}
 
 
-def unit_costs(cards: Path) -> dict:
-    """US$ per call on each backbone, from dev72's native calls (a plan call reads about as much)."""
+def unit_costs(cards: Path, output: Path | None = None) -> dict:
+    """US$ per call on each backbone: measured plan calls when there are any, else dev72's native calls."""
     found = {}
     for backbone, model in ev.MODELS.items():
-        costs = [ev.usd(json.loads(p.read_text())["receipt"], model)
-                 for p in (cards / "dev72").glob(f"calls/*-{backbone}-N-[0-9].json")]
+        sources = ([p for p in output.glob(f"*/calls/*-{backbone}-*-plan-[0-9].json")] if output else []) or \
+            list((cards / "dev72").glob(f"calls/*-{backbone}-N-[0-9].json"))
+        costs = [ev.usd(json.loads(p.read_text())["receipt"], model) for p in sources]
         costs = [cost for cost in costs if cost == cost]
         found[backbone] = statistics.mean(costs) if costs else float("nan")
     return found
@@ -338,6 +356,16 @@ def trades(study: str, events, store: ev.Store, prices: Path, tickers: dict, bac
                     move = moves.get(horizon)
                     row[f"raw_{horizon}"] = None if move is None else sign * move[0] - 2 * COST * abs(sign)
                     row[f"adj_{horizon}"] = None if move is None else sign * (move[0] - move[1]) - 2 * COST * abs(sign)
+                forecast = (plan or {}).get("p_outperform", NO_FORECAST)
+                row["p_outperform"] = forecast if record else None
+                move = moves.get(FORECAST_HORIZON)
+                if move is None or not record:
+                    row[PRIMARY_MEASURE] = row[f"weighted_{FORECAST_HORIZON}"] = row[f"beat_{FORECAST_HORIZON}"] = None
+                else:
+                    beat, weight = float(move[0] > move[1]), 2 * forecast - 1
+                    row[f"beat_{FORECAST_HORIZON}"] = beat
+                    row[PRIMARY_MEASURE] = .25 - (forecast - beat) ** 2
+                    row[f"weighted_{FORECAST_HORIZON}"] = weight * (move[0] - move[1]) - abs(weight) * 2 * COST
                 rule = by_plan(stock, market, as_of, plan) if sign and status == "ok" else None
                 row["adj_plan"] = 0.0 if record and not sign and status == "ok" else (rule or {}).get("adjusted")
                 row["plan_exit"] = (rule or {}).get("reason")
@@ -439,25 +467,44 @@ def references(study: str, events, prices: Path, tickers: dict) -> list[dict]:
 def report(study: str, events, store: ev.Store, prices: Path, tickers: dict, backbones, arms) -> dict:
     rows = trades(study, events, store, prices, tickers, backbones, arms)
     pairs = [pair for pair in COMPARISONS if set(pair) <= set(arms)]
-    measures = [f"adj_{h}" for h in HORIZONS[study]] + [f"raw_{PRIMARY_HORIZON[study]}", "adj_plan"]
+    trade_measure = f"adj_{PRIMARY_HORIZON[study]}"
+    measures = ([PRIMARY_MEASURE, f"weighted_{FORECAST_HORIZON}"] + [f"adj_{h}" for h in HORIZONS[study]]
+                + [f"raw_{PRIMARY_HORIZON[study]}", "adj_plan"])
     arm_rows = [row for measure in measures for row in arm_table(rows, study, arms, backbones, measure)]
     comparison_rows = [row for measure in measures for row in comparison_table(rows, study, pairs, backbones, measure)]
-    primary_measure = f"adj_{PRIMARY_HORIZON[study]}"
-    primary = next((row for row in comparison_rows if row["comparison"] == f"{PRIMARY[0]} - {PRIMARY[1]}"
-                    and row["group"] == "all" and row["measure"] == primary_measure), None)
+
+    def pooled(measure, pair=PRIMARY):
+        return next((row for row in comparison_rows if row["comparison"] == f"{pair[0]} - {pair[1]}"
+                     and row["group"] == "all" and row["measure"] == measure), None)
+
     excluded = {}
     for row in rows:
         if row["status"] != "ok":
             excluded.setdefault(row["status"], set()).add(f"{row['id']} {row['ticker'] or ''}".strip())
-    pending = sum(row["status"] == "ok" and row["plan_status"] != "pending" and row[primary_measure] is None
-                  for row in rows)
+    usable = [row for row in rows if row["status"] == "ok" and row["plan_status"] != "pending"]
+    forecasts = []
+    for arm in arms:
+        values = [row["p_outperform"] for row in usable if row["arm"] == arm and row["p_outperform"] is not None]
+        forecasts.append({"arm": arm, "forecasts": len(values),
+                          "mean_p": statistics.mean(values) if values else float("nan"),
+                          "sd_p": statistics.pstdev(values) if values else float("nan"),
+                          "share_not_half": sum(v != NO_FORECAST for v in values) / len(values) if values else float("nan"),
+                          "skill": next((r for r in arm_rows if r["arm"] == arm and r["group"] == "all"
+                                         and r["measure"] == PRIMARY_MEASURE), {}).get("verdict")})
     decision = None
+    primary, trade = pooled(PRIMARY_MEASURE), pooled(trade_measure)
     if not CONTAMINATED[study] and primary:
-        decision = {"comparison": primary["comparison"], "measure": primary_measure, "verdict": primary["verdict"],
-                    "outcome": {"above": "hypothesis_improves_trade", "below": "hypothesis_hurts_trade"}.get(
+        decision = {"comparison": primary["comparison"], "measure": PRIMARY_MEASURE, "verdict": primary["verdict"],
+                    "outcome": {"above": "hypothesis_improves_forecast", "below": "hypothesis_hurts_forecast"}.get(
                         primary["verdict"], "no_detectable_difference"),
-                    "unrealised_event_backbones": pending}
-    summary = {"study": study, "contaminated": CONTAMINATED[study], "primary_measure": primary_measure,
+                    "unrealised_event_backbones": sum(row[PRIMARY_MEASURE] is None for row in usable),
+                    "forecast_information": {f["arm"]: f["skill"] for f in forecasts},
+                    "secondary_trade": None if trade is None else {
+                        "measure": trade_measure, "verdict": trade["verdict"],
+                        "outcome": {"above": "hypothesis_improves_trade", "below": "hypothesis_hurts_trade"}.get(
+                            trade["verdict"], "no_detectable_difference")}}
+    summary = {"study": study, "version": VERSION, "contaminated": CONTAMINATED[study],
+               "primary_measure": PRIMARY_MEASURE, "trade_measure": trade_measure, "forecasts": forecasts,
                "excluded": {k: sorted(v) for k, v in excluded.items()},
                "plans": {status: sum(r["plan_status"] == status for r in rows if r["status"] == "ok")
                          for status in ("planned", "no_card", "plan_failed", "pending")},
@@ -498,7 +545,7 @@ def main() -> None:
         return
     all_events, event_source = ev.load_events(root, args.study)
     events = [e for e in all_events if e["id"] in ev.subset([e["id"] for e in all_events], args.events)]
-    out, prices = args.output / args.study, args.output / "prices"
+    out, prices = args.output / f"{args.study}-{VERSION}", args.output / "prices"
     if args.phase == "tickers":
         path = tickers_path(root, args.study)
         if path.exists():
@@ -528,7 +575,7 @@ def main() -> None:
             raise SystemExit("Fetch prices first: the plan phase only buys plans for events with a price at entry")
         tradable = [e for e in events if tickers[e["id"]]["ticker"] and outcome(
             bars(_read(prices / f"{tickers[e['id']]['ticker']}.json")), market, date.fromisoformat(e["date"]), ())[0] == "ok"]
-        unit = unit_costs(args.cards)
+        unit = unit_costs(args.cards, args.output)
         for arm in arms:
             jobs = jobs_for(store, args.cards, args.study, tradable, backbones, arm)
             estimate = sum(unit[backbone] for _, backbone in jobs)
@@ -549,10 +596,10 @@ def main() -> None:
     else:
         summary = report(args.study, events, store, prices, tickers, backbones, arms)
         shown = [{k: row[k] for k in ("arm", "measure", "events", "trades", "hit_rate", "mean", "ci_low", "ci_high")}
-                 for row in summary["arms"] if row["measure"] == summary["primary_measure"]]
+                 for row in summary["arms"] if row["measure"] in (summary["primary_measure"], summary["trade_measure"])]
         print(json.dumps({"contaminated": summary["contaminated"], "excluded": summary["excluded"],
-                          "plans": summary["plans"], "arms": shown, "decision": summary["decision"]},
-                         ensure_ascii=False, indent=1))
+                          "plans": summary["plans"], "forecasts": summary["forecasts"], "arms": shown,
+                          "decision": summary["decision"]}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

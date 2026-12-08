@@ -11,7 +11,7 @@ ROW = {"id": "HO01", "target": "Acme Corp", "date": "2026-10-01", "group": "agre
        "url": "https://www.sec.gov/Archives/edgar/data/1/2/a.htm", "source_submission": "https://x/edgar/data/1/0001.txt",
        "evidence": "Item 1.01 Entry into a Material Definitive Agreement. Acme signed a supply agreement. " * 8}
 PLAN = {"direction": "long", "conviction": 2, "holding_days": 3, "stop_loss_pct": 5.0, "take_profit_pct": 0.0,
-        "thesis_link": "t", "exit_trigger": "e"}
+        "thesis_link": "t", "exit_trigger": "e", "p_outperform": .6}
 
 
 def weekdays(start: date, count: int) -> list[date]:
@@ -78,7 +78,7 @@ def test_plans_outside_the_preregistered_ranges_fail():
     assert tb.check(PLAN)["conviction"] == 2
     assert tb.check(PLAN | {"direction": "no_trade", "conviction": 3, "holding_days": 0})["conviction"] == 0
     for bad in ({"conviction": 4}, {"holding_days": 0}, {"holding_days": 121}, {"stop_loss_pct": 150},
-                {"direction": "hold"}):
+                {"direction": "hold"}, {"p_outperform": 1.2}, {"direction": "no_trade", "p_outperform": -.1}):
         with pytest.raises(ValueError):
             tb.check(PLAN | bad)
 
@@ -126,11 +126,13 @@ def test_report_pairs_arms_by_event_and_excludes_untradeable_issuers(tmp_path):
     tickers = {"HO01": {"ticker": "ACME"}, "HO02": {"ticker": "BETA"}, "HO03": {"ticker": None}}
     store = tb.open_store(tmp_path / "holdout")
     for event in ("HO01", "HO02", "HO03"):
-        store.write(f"plans/{event}-Opus-P0.json", {"plan": PLAN | {"direction": "no_trade"}, "status": "planned"})
-    store.write("plans/HO01-Opus-A1x.json", {"plan": PLAN | {"holding_days": 20, "stop_loss_pct": 0.0},
-                                             "status": "planned"})
+        store.write(f"plans/{event}-Opus-P0.json", {"plan": PLAN | {"direction": "no_trade", "p_outperform": .5},
+                                                    "status": "planned"})
+    store.write("plans/HO01-Opus-A1x.json", {"plan": PLAN | {"holding_days": 20, "stop_loss_pct": 0.0,
+                                                             "p_outperform": .8}, "status": "planned"})
     store.write("plans/HO02-Opus-A1x.json", {"plan": PLAN | {"direction": "short", "holding_days": 20,
-                                                             "stop_loss_pct": 0.0}, "status": "planned"})
+                                                             "stop_loss_pct": 0.0, "p_outperform": .2},
+                                             "status": "planned"})
     summary = tb.report("holdout", events, store, prices, tickers, ["Opus"], ["P0", "A1x"])
     # Entry at the Oct 2 open (101, and 123 for the falling one); trading day 20 closes on the 21st bar,
     # where SPY has gained 52 / 50 - 1. A short gains when the stock lags the market.
@@ -139,9 +141,18 @@ def test_report_pairs_arms_by_event_and_excludes_untradeable_issuers(tmp_path):
     arm = next(r for r in summary["arms"] if r["arm"] == "A1x" and r["measure"] == "adj_20")
     assert (arm["events"], arm["trades"], arm["hit_rate"]) == (2, 2, 1.0)
     assert arm["mean"] == pytest.approx((long_ + short) / 2)
-    primary = next(r for r in summary["comparisons"] if r["comparison"] == "A1x - P0" and r["measure"] == "adj_20")
-    assert primary["mean"] == pytest.approx((long_ + short) / 2) and primary["verdict"] == "above"
-    assert summary["decision"]["outcome"] == "hypothesis_improves_trade"
+    trade = next(r for r in summary["comparisons"] if r["comparison"] == "A1x - P0" and r["measure"] == "adj_20")
+    assert trade["mean"] == pytest.approx((long_ + short) / 2) and trade["verdict"] == "above"
+    # Forecasts: ACME beat SPY (p .8) and BETA lagged it (p .2), so A1x scores .25 - .2² on both; P0 says .5.
+    skill = next(r for r in summary["comparisons"] if r["comparison"] == "A1x - P0" and r["measure"] == "skill_20")
+    assert skill["mean"] == pytest.approx(.21) and skill["verdict"] == "above"
+    weighted = next(r for r in summary["arms"] if r["arm"] == "A1x" and r["measure"] == "weighted_20")
+    assert weighted["mean"] == pytest.approx((.6 * (120 / 101 - 1.04) - .6 * (104 / 123 - 1.04) - 2 * .0012) / 2)
+    decision = summary["decision"]
+    assert decision["outcome"] == "hypothesis_improves_forecast"
+    assert decision["secondary_trade"]["outcome"] == "hypothesis_improves_trade"
+    assert decision["forecast_information"] == {"P0": "inconclusive", "A1x": "above"}
+    assert [(f["arm"], f["share_not_half"]) for f in summary["forecasts"]] == [("P0", 0.0), ("A1x", 1.0)]
     assert summary["excluded"] == {"untradeable": ["HO03"]} and summary["plans"]["pending"] == 0
     assert next(r for r in summary["arms"] if r["arm"] == "A1x" and r["measure"] == "adj_60")["events"] == 0
     rows = (store.root / "report" / "trades.csv").read_text().splitlines()
@@ -162,10 +173,11 @@ def test_seal_spend_and_the_budget_guard(tmp_path):
     with pytest.raises(ValueError, match="tickers_sha256"):
         tb.seal(root, output / "dev72", cards, "dev72", "source")
 
-    store = ev.Store(output / "dev72")
-    store.write("calls/N01-Opus-P0-plan-0.json", {"model": "claude-opus-5-5", "result": {},
-                                                  "receipt": {"usage": {}, "cost_usd": 18.5}})
+    for folder, cost in (("dev72", 12.5), ("dev72-v2", 6.0)):  # v1 and v2 share the study's cap
+        ev.Store(output / folder).write("calls/N01-Opus-P0-plan-0.json", {
+            "model": "claude-opus-5-5", "result": {}, "receipt": {"usage": {}, "cost_usd": cost}})
     assert tb.spent(output) == {"by_study": {"dev72": 18.5, "holdout": 0}, "total": 18.5, "budget": 60.0}
+    assert tb.unit_costs(cards, output)["Opus"] == pytest.approx(9.25)
     assert tb.guard(output, "dev72", 1.0) is None
     assert "dev72" in tb.guard(output, "dev72", 2.0)
     assert tb.guard(output, "holdout", 41.0) is None and "total" in tb.guard(output, "holdout", 42.0)
