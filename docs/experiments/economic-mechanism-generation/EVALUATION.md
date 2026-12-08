@@ -8,6 +8,7 @@
 > - **Synthesis instruction:** a call over the shortlist (S3) beats N, with a mean of 0.60.
 > - **Matched control:** a native call with the same instruction (Nx) beats S3, with a mean of 0.38 for S3. The gain came from the instruction, not from Hypogen's shortlist.
 > - **Number audit:** A1x and Nx both put almost no unsupported numbers on their cards (0.02 and 0.06 per card, against 0.39 for N). The shortlist shows no faithfulness gain (p = 0.15). Design: [PROTOCOL](PROTOCOL.md) · arms: [IMPLEMENTATION](IMPLEMENTATION.md).
+> - **Holdout:** preregistered in [HOLDOUT.md](HOLDOUT.md) before the cohort was drawn. The primary comparison is Nx vs N; A1x vs Nx is secondary. Budget US$200.
 
 ## Design choices fixed before the cohort
 
