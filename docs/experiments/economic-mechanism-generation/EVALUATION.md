@@ -1,12 +1,15 @@
 # A0–A3 evaluation harness and sealed cohort
 
-> **Status (2026-12-08):** the harness, the derived arms (S1, S2), synthesis (S3) and the N+ control are implemented with 33 offline tests. dev72 tuning results are below; the holdout has not been drawn. **No confirmatory results.** Production stays at #61.
+> **Status (2026-12-08):** the harness, the derived arms (S1, S2), synthesis (S3), the N+ control and the number audit are implemented with 40 offline tests. dev72 tuning results are below. The holdout ran on 2026-12-08 and 2026-12-11; its results are in [HOLDOUT-RESULTS.md](HOLDOUT-RESULTS.md). Production stays at #61.
 >
 > dev72 in brief:
 > - **A0–A3** lose to N on all seven backbones.
 > - **Selection and repair:** complete-card selection (S1) and format repair (S2) barely move the score.
 > - **Synthesis instruction:** a call over the shortlist (S3) beats N, with a mean of 0.60.
-> - **Matched control:** a native call with the same instruction (Nx) beats S3, with a mean of 0.38 for S3. The gain came from the instruction, not from Hypogen's shortlist. Design: [PROTOCOL](PROTOCOL.md) · arms: [IMPLEMENTATION](IMPLEMENTATION.md).
+> - **Matched control:** a native call with the same instruction (Nx) beats S3, with a mean of 0.38 for S3. The gain came from the instruction, not from Hypogen's shortlist.
+> - **Number audit:** A1x and Nx both put almost no unsupported numbers on their cards (0.02 and 0.06 per card, against 0.39 for N). The shortlist shows no faithfulness gain (p = 0.15). Design: [PROTOCOL](PROTOCOL.md) · arms: [IMPLEMENTATION](IMPLEMENTATION.md).
+> - **Holdout:** preregistered in [HOLDOUT.md](HOLDOUT.md) before the cohort was drawn. The primary comparison is Nx vs N; A1x vs Nx is secondary. Budget US$200.
+> - **Holdout result (2026-12-11):** Nx beats N under both judge settings, which confirms the primary endpoint. A1x scores below Nx, so the shortlist costs. See [HOLDOUT-RESULTS.md](HOLDOUT-RESULTS.md).
 
 ## Design choices fixed before the cohort
 
@@ -226,6 +229,97 @@ Cost:
 | Nx generation | 6.45 |
 | Opus ballots | 8.55 |
 | `sol` ballots, at #72's rate | about 9.3 |
+
+## Number audit on dev72: are the cards' numbers in the evidence?
+
+`research/economic_eval_audit.py` checks every number in the recorded cards against the data the model could see. It makes no model calls. This design was written before any audit result was computed.
+
+- **Why:** the judge asks which card is more worth an hour of research. It does not check whether a card's numbers are in the filing. Hypogen is built for traceable claims, so if its shortlist adds anything once the instruction is matched, it should show here rather than in judge preference.
+- **Arms:** A1x and Nx, which share the instruction "推算要標明，不得新增數字或事件". N and A1sr are reference arms. N's instruction does not ask for derived numbers to be labelled, so its counts of unlabelled derivations are not comparable.
+- **Visible data:** the event text, cutoff, target, horizon, the 8-K excerpt and its URL, which is the native data N and Nx received. A1x also saw Hypogen candidates. Those are not ground truth: a number found only in the candidates is recorded as inherited, not grounded.
+- **Extraction:** amounts, percentages and counts.
+  - Excluded: URLs, accession and registration numbers, CIKs, form and item names (8-K, Item 2.03, Exhibit 99.1), evidence ids, fiscal-period labels (FY2025, Q3, 第三季), list markers, durations (180 天, 3 個月), and bare integers below 100 with no currency, scale, percent or count unit.
+  - Dates are audited separately.
+- **Matching:** a card number is grounded when it equals an evidence number of the same kind, percent with percent and amount with amount.
+  - Tolerance: the rounding implied by the card's stated digits, at least 0.5% and at most 5% of the value.
+  - Scales are normalised: 萬, 億, million, M and so on. Evidence that says "in thousands" or "in millions" also contributes the scaled values.
+- **Classes**, each distinct value counted once per card in its best class:
+  1. **grounded**;
+  2. **labelled derivation, reproducible**: the sentence carries a derivation marker (推算, 估算, 換算, ×, ÷, = and similar), and the value is one operation on grounded or already reproduced numbers in the same sentence. Allowed operations are + − × ÷, percent of, and ratio as percent; 2, 4 and 12 may serve as the second operand. Tolerance is the value's own or 1%, whichever is wider;
+  3. **unlabelled, reproducible**: as 2, without a marker;
+  4. **labelled derivation, not reproducible**, for example when the inputs sit in another sentence;
+  5. **no source**: none of the above.
+- **Primary measure:** class 5 numbers per card, A1x against Nx, paired by event and backbone. Tested with a sign test, pooled and per backbone (Holm).
+- **Secondary measures:**
+  - classes 4 and 5 per card;
+  - the share of cards with any class 5 number;
+  - class 5 per 1,000 characters, because Opus's A1x cards run longer.
+- **Dates:**
+  - **grounded**: the evidence states the date, or it is the cutoff or the horizon;
+  - **planning**: it falls inside the research window;
+  - **background**: it falls before the cutoff and is not in the evidence;
+  - **out of window**: it falls after the horizon in the prediction or invalidation field. Instruction item 4 asks for both fields to be checkable within the research period.
+- **Rule check:** a blinded sheet of up to 60 numbers: 20 class 5 numbers from each of A1x and Nx, and 10 grounded numbers from each.
+  - The arm and the rule's class are hidden, and the key is kept in a separate file.
+  - A person marks each number as in evidence, valid derivation, outside knowledge, fabricated or extraction error.
+  - Until the sheet is filled in, the rule's error rate is unknown.
+- **Decision, fixed before results:**
+  - **Faithfulness gain:** A1x has fewer class 5 numbers than Nx in the pooled sign test (p < 0.05), in the same direction on at least five of seven backbones. The shortlist's value is then faithfulness, and the product should keep it as the writer's input or as a checker.
+  - **No gain:** otherwise, the shortlist adds neither judge preference nor faithfulness on dev72.
+- **Output:** `output/economic-generation-eval/dev72-audit/`. The summary records the hashes of the audit code and of each source seal.
+
+### Result (2026-12-08)
+
+The shortlist does not make A1x measurably more faithful than Nx: neither arm puts unsupported numbers on its cards. The instruction is what cuts unsupported numbers.
+
+**Rule changes after the first run.** A random sample of 40 class 5 numbers, drawn from all arms, showed extraction errors, so rule 2 changes the extraction. Both runs are kept: rule 1 in `dev72-audit-rule1/`, rule 2 in `dev72-audit/`.
+
+- **Ids and file names:** candidate ids such as `hypothesis-d7668d…`, hex id prefixes, file names such as `pct-20240911.htm`, compact dates, `424B` without a digit, and item lists joined by 或 are now excluded. Candidate ids appear only on A1x, so this fix moved the result towards A1x.
+- **Bare numbers:** a bare number is now kept only if it has a thousands separator, which drops references such as 302/906 and 4.02. Zero values are no longer counted.
+- **Recognition:** a lowercase `k` is now read as thousands, and spelled-out English numbers in the evidence, such as "eleven", now count as evidence numbers.
+- **Sheet:** a short class 5 sample is filled up with class 4 numbers.
+
+| Arm | Cards | Numbers per card | Grounded | Class 5 per card | Classes 4+5 per card | Cards with class 5 | Background dates per card |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A1x | 161 | 2.51 | 65% | 0.019 | 0.53 | 1.9% | 0.93 |
+| Nx | 163 | 2.98 | 63% | 0.061 | 0.61 | 5.5% | 0.17 |
+| N | 168 | 2.19 | 63% | 0.387 | 0.67 | 19.6% | 0.25 |
+| A1sr | 161 | 0.75 | 90% | 0.050 | 0.06 | 3.1% | 0.41 |
+
+Paired by event and backbone, comparing the first arm's class 5 count with the second's:
+
+| Comparison | Fewer | Same | More | Sign test p |
+|---|---:|---:|---:|---:|
+| A1x vs Nx (primary, rule 2) | 9 | 147 | 3 | 0.15 |
+| A1x vs Nx (primary, rule 1) | 25 | 117 | 17 | 0.28 |
+| A1x vs Nx, classes 4+5 | 29 | 112 | 18 | 0.14 |
+| A1x vs N | 33 | 126 | 2 | < 0.001 |
+| Nx vs N | 27 | 133 | 3 | < 0.001 |
+| A1sr vs N | 32 | 127 | 2 | < 0.001 |
+
+**Primary measure:** six of seven backbones lean towards A1x, but the pooled p is 0.15, so the decision rule is not met under either rule version. On dev72 the shortlist shows no faithfulness gain.
+
+**What class 5 holds in A1x and Nx.** All 13 numbers were read by hand, and none looks fabricated:
+- 5 of Nx's 10 are "11 FHLBanks" on one event. That is true, but it is not in the 2,100-character excerpt.
+- 4 are correct commission arithmetic split across sentences, for example 5,000 萬 × 3% = 150 萬.
+- 1 is a rating-agency criterion to check, not a claim.
+- A1x's 3 are correct derivations of more than one step, for example 18,627 / 98,627 ≈ 18.9%.
+
+**Instruction effect.** "推算要標明，不得新增數字" cuts class 5 by 84–95% against N, with or without the shortlist. This is exploratory: N was not asked to label derivations.
+
+**A1sr.** Hypogen's own selected card has few unsupported numbers because it has few numbers at all. That thinness matches why it loses to N on cash and scale.
+
+**Dates.** A1x cards carry 0.93 background dates per card, against Nx's 0.17. Of A1x's 150 background dates, 136 appear verbatim in its candidates, so Hypogen's shortlist introduced them. Most are the last reported quarter-end used as a baseline, such as 截至 2024-06-30. This is outside the evidence but checkable, and it does not read as fabrication. Out-of-window check dates are near zero in every arm.
+
+**Rule check.** `dev72-audit/sheet.csv` holds 60 blinded numbers:
+- A1x: 3 class 5, 17 class 4 and 10 grounded.
+- Nx: 10 class 5, 10 class 4 and 10 grounded.
+
+The key is in `sheet-key.csv`. The sheet is not yet filled in, so the rule's error rate is still unknown. Class 4 samples read so far are correct multi-step derivations.
+
+**Limits.**
+- Derivation checks stop at one operation within one sentence, and ≈ is not a marker. Multi-step derivations therefore land in class 4, or in class 5 when unlabelled.
+- Illustrative numbers and forecast thresholds count as class 5. This affects N, but none of A1x's or Nx's class 5 numbers is one.
 
 ## Not yet implemented
 
