@@ -1,6 +1,6 @@
 # A0–A3 evaluation harness and sealed cohort
 
-> **Status (2026-12-08):** the harness, the derived arms (S1, S2), synthesis (S3), the N+ control and the number audit are implemented with 40 offline tests. dev72 tuning results are below; the holdout has not been drawn. **No confirmatory results.** Production stays at #61.
+> **Status (2026-12-08):** the harness, the derived arms (S1, S2), synthesis (S3), the N+ control and the number audit are implemented with 40 offline tests. dev72 tuning results are below. The holdout ran on 2026-12-08 and 2026-12-11; its results are in [HOLDOUT-RESULTS.md](HOLDOUT-RESULTS.md). Production stays at #61.
 >
 > dev72 in brief:
 > - **A0–A3** lose to N on all seven backbones.
@@ -9,6 +9,7 @@
 > - **Matched control:** a native call with the same instruction (Nx) beats S3, with a mean of 0.38 for S3. The gain came from the instruction, not from Hypogen's shortlist.
 > - **Number audit:** A1x and Nx both put almost no unsupported numbers on their cards (0.02 and 0.06 per card, against 0.39 for N). The shortlist shows no faithfulness gain (p = 0.15). Design: [PROTOCOL](PROTOCOL.md) · arms: [IMPLEMENTATION](IMPLEMENTATION.md).
 > - **Holdout:** preregistered in [HOLDOUT.md](HOLDOUT.md) before the cohort was drawn. The primary comparison is Nx vs N; A1x vs Nx is secondary. Budget US$200.
+> - **Holdout result (2026-12-11):** Nx beats N under both judge settings, which confirms the primary endpoint. A1x scores below Nx, so the shortlist costs. See [HOLDOUT-RESULTS.md](HOLDOUT-RESULTS.md).
 
 ## Design choices fixed before the cohort
 
