@@ -130,34 +130,42 @@ Twenty dev72 cards cost US$0.49. Eight of them are Opus A1x cards from the pilot
 
 Stance labels are the unstable part. They do not enter the RPS, but the "supports" column should not be read as a result yet. One sentence can also become two signposts, so scores should be averaged within a card first.
 
-### Holdout, Claude backbones (2026-12-10)
+### Holdout, all seven backbones (2026-12-10 and 2026-12-11)
 
-576 cards, US$14.98. The events are from October 2026, so all 334 signposts are pending.
+1,344 cards, US$30.63 (US$0.023 per card). The events are from October 2026, so all 463 signposts are pending.
 
 | | N | A1 | A1x | Nx |
 |---|---:|---:|---:|---:|
-| translated | 54 | 43 | 65 | 52 |
-| abstained | 89 | 86 | 78 | 92 |
-| no card from the generator | 0 | 15 | 1 | 0 |
+| translated | 85 | 59 | 86 | 78 |
+| abstained | 250 | 247 | 247 | 255 |
+| no card from the generator | 0 | 30 | 3 | 3 |
 | invalid | 1 | 0 | 0 | 0 |
-| signposts | 97 | 57 | 98 | 82 |
-| cards with a signpost on the core claim | 49 | 40 | 52 | 43 |
-| signposts with a magnitude from the card | 17 | 4 | 10 | 20 |
+| signposts | 143 | 79 | 127 | 114 |
+| cards with a signpost on the core claim | 77 | 56 | 69 | 64 |
+| signposts with a magnitude from the card | 25 | 4 | 13 | 27 |
 
-Why 345 cards abstained:
+Translated cards by backbone, out of 192 each:
+
+| Astra | Terra | Luna | Sol | Opus | Sonnet | Haiku |
+|---:|---:|---:|---:|---:|---:|---:|
+| 13 | 27 | 41 | 13 | 85 | 74 | 55 |
+
+Why 999 cards abstained:
 
 | Reason | Count |
 |---|---:|
-| governance, personnel or disclosure event | 166 |
-| no standard concept | 113 |
-| direction not stated | 23 |
-| segment only | 20 |
-| company-defined metric | 13 |
-| other | 10 |
+| governance, personnel or disclosure event | 450 |
+| no standard concept | 354 |
+| direction not stated | 71 |
+| segment only | 56 |
+| other | 37 |
+| company-defined metric | 31 |
 
-- 39 of 48 events have at least one translated card. No event has all 12 cells translated, so paired comparisons will have fewer than 48 events.
-- 208 signposts end on 2026-12-31 and 83 on 2027-03-31. Fourteen end on 2026-10-31 and settle first.
-- Two issuers have no companyfacts. Their signposts will end as `not_reported`.
+- **Coverage is low and uneven.** 24% of delivered cards translate. The Claude backbones' cards translate far more often (29–44%) than the GPT backbones' (7–21%), whose cards are shorter and name fewer reported numbers.
+- **Few matched cells.** Both cards of a pair translate in 51 cells for A1x vs Nx (22 events), 57 for Nx vs N (23 events) and 50 for A1x vs N (26 events). A paired comparison of settled scores will rest on about half the events, mostly on Claude backbones.
+- **Events.** 41 of 48 events have at least one translated card.
+- **Timing.** 283 signposts end on 2026-12-31 and 125 on 2027-03-31. Seventeen end on 2026-10-31 and settle first.
+- **Missing issuers.** Two issuers have no companyfacts. Their signposts will end as `not_reported`.
 - Coverage is an outcome of its own here. It says nothing yet about which arm predicts better.
 
 ## Not built yet
@@ -182,6 +190,6 @@ The decomposer. `--root` is where the cards are and `--events-root` is where the
 
 ```bash
 SEC_USER_AGENT="Name contact@example.com" python -m research.stance_decompose fetch --study holdout
-python -m research.stance_decompose run --study holdout --max-calls 660
+python -m research.stance_decompose run --study holdout --max-calls 1500
 python -m research.stance_decompose playbooks --study holdout --out output/stance-playbook/decompose/holdout/playbooks.json
 ```
