@@ -334,7 +334,8 @@ def resolve_all(playbooks: list[Playbook], cache: Path, now: date) -> list[dict]
         entry = {"card": pb.card, "event": pb.event, "cik": pb.cik, "as_of": pb.as_of.isoformat(),
                  "core_claim": pb.core_claim, "abstain_reason": pb.abstain_reason, "signposts": []}
         if pb.signposts:
-            companyfacts = json.loads(cache_path(cache, pb.cik).read_text())
+            path = cache_path(cache, pb.cik)
+            companyfacts = json.loads(path.read_text()) if path.exists() else {}
             entry["entity"] = companyfacts.get("entityName")
             entry["signposts"] = [resolve_signpost(companyfacts, sp, pb.as_of, now) | {"source_text": sp.source_text}
                                   for sp in pb.signposts]
@@ -409,7 +410,13 @@ def fetch(playbooks: list[Playbook], cache: Path, user_agent: str) -> list[str]:
     for cik in sorted({pb.cik for pb in playbooks if pb.signposts}):
         path = cache_path(cache, cik)
         if not path.exists():
-            path.write_bytes(sec.get(URL.format(int(cik))))
+            try:
+                path.write_bytes(sec.get(URL.format(int(cik))))
+            except Exception as exc:    # an issuer with no XBRL facts answers 404; its signposts stay unresolved
+                if "404" not in str(exc):
+                    raise
+                fetched.append(f"{cik}: no companyfacts")
+                continue
             fetched.append(cik)
     return fetched
 

@@ -109,9 +109,58 @@ These numbers test the pipeline. They are not evidence about the generator: the 
    - Coca-Cola's "short-term borrowings and notes" resolved to `CommercialPaper`.
    - Each value records its concept, accession number and filing date, so a reviewer can spot-check any of them.
 
-## Not built yet
+## Decomposer
 
-- **A decomposer.** It should be one fixed model, blind to the arm, that only translates. Every signpost quotes the card sentence it came from, and a check confirms that at least one signpost carries the card's core mechanism. This is the next step.
+`research/stance_decompose.py` translates cards into playbooks with one fixed model (Sonnet).
+
+- **What it sees.** The card's seven fields, the event date, the issuer, and the issuer's last periodic reports public at the cutoff. It does not see the arm or the backbone.
+- **No forecasting.** The model states the direction the card claims: up, down, not down, not up or flat. The code turns that into the fixed probabilities above; flat is 0.25 / 0.5 / 0.25. Bounds come from the card when it gives a number. Otherwise the default bands apply.
+- **Checks in code.** Each signpost must quote the card verbatim, fit the resolver's schema and name a period after the cutoff. A card that fails gets one more attempt with the errors listed, then is recorded as `invalid`. A playbook with no signpost marked as carrying the core claim is recorded with `core_covered: false`.
+
+### Agreement with the hand translation (2026-12-10)
+
+Twenty dev72 cards cost US$0.49. Eight of them are Opus A1x cards from the pilot above.
+
+| | |
+|---|---:|
+| same decision to translate or abstain | 7 of 8 |
+| hand signposts recovered (metric, period and baseline) | 6 of 7 |
+| extra signposts | 2 |
+| stance labels differing in at least one zone | 3 of 6 matched signposts |
+
+Stance labels are the unstable part. They do not enter the RPS, but the "supports" column should not be read as a result yet. One sentence can also become two signposts, so scores should be averaged within a card first.
+
+### Holdout, Claude backbones (2026-12-10)
+
+576 cards, US$14.98. The events are from October 2026, so all 334 signposts are pending.
+
+| | N | A1 | A1x | Nx |
+|---|---:|---:|---:|---:|
+| translated | 54 | 43 | 65 | 52 |
+| abstained | 89 | 86 | 78 | 92 |
+| no card from the generator | 0 | 15 | 1 | 0 |
+| invalid | 1 | 0 | 0 | 0 |
+| signposts | 97 | 57 | 98 | 82 |
+| cards with a signpost on the core claim | 49 | 40 | 52 | 43 |
+| signposts with a magnitude from the card | 17 | 4 | 10 | 20 |
+
+Why 345 cards abstained:
+
+| Reason | Count |
+|---|---:|
+| governance, personnel or disclosure event | 166 |
+| no standard concept | 113 |
+| direction not stated | 23 |
+| segment only | 20 |
+| company-defined metric | 13 |
+| other | 10 |
+
+- 39 of 48 events have at least one translated card. No event has all 12 cells translated, so paired comparisons will have fewer than 48 events.
+- 208 signposts end on 2026-12-31 and 83 on 2027-03-31. Fourteen end on 2026-10-31 and settle first.
+- Two issuers have no companyfacts. Their signposts will end as `not_reported`.
+- Coverage is an outcome of its own here. It says nothing yet about which arm predicts better.
+
+## Not built yet
 - **Valuation.**
   - Each stance needs a value range. Forward P/E fails for loss-making issuers, so cash runway, dilution and EV/sales are needed as well.
   - Each playbook also needs the stance implied by the current price.
@@ -127,4 +176,12 @@ SEC_USER_AGENT="Name contact@example.com" python -m research.stance_playbook fet
 python -m research.stance_playbook resolve \
   --playbooks docs/experiments/stance-playbook/pilot-dev72-opus-a1x.json \
   --now 2026-12-09 --out output/stance-playbook/pilot-dev72
+```
+
+The decomposer. `--root` is where the cards are and `--events-root` is where the study's events are sealed:
+
+```bash
+SEC_USER_AGENT="Name contact@example.com" python -m research.stance_decompose fetch --study holdout
+python -m research.stance_decompose run --study holdout --max-calls 660
+python -m research.stance_decompose playbooks --study holdout --out output/stance-playbook/decompose/holdout/playbooks.json
 ```
