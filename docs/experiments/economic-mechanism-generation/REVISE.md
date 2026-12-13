@@ -213,7 +213,7 @@ The Astra round added US$4.7: US$3.3 for 24 recorded review calls, about US$0.14
 
 ## Next
 
-1. **Confirm on a fresh cohort.** Preregister Nr4 vs N on Terra as the primary comparison, with Nr4 vs Ng and Nr4 vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before. Preregistered on 2026-12-13 in [CONFIRM-NR4.md](CONFIRM-NR4.md); the cohort is not drawn yet and nothing has run.
+1. **Confirm on a fresh cohort.** Preregister Nr4 vs N on Terra as the primary comparison, with Nr4 vs Ng and Nr4 vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before. Done on 2026-12-13: preregistered in [CONFIRM-NR4.md](CONFIRM-NR4.md), and the primary comparison is confirmed ([CONFIRM-NR4-RESULTS.md](CONFIRM-NR4-RESULTS.md)).
 2. **Add a measure the instruction has not seen.** Run the stance-playbook decomposer on N and Nr cards and compare how many yield a signpost that XBRL can settle.
 3. **Human blind check** of a sample of Nr vs N pairs.
 4. **Fill Nr4's gaps on the development events:** judge it against Ng and with the Opus judge. Neither was run. Rerun the ten retried Astra cards with a retry that passes only content refusals.
