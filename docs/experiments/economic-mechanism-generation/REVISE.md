@@ -8,7 +8,8 @@ Status: **development result, 2026-12-13. Not a confirmation.** Production stays
 - **A defect list adds to a second pass.** Against a generic second pass with the same extra call (Ng), Nr scores 0.68 (21 wins, 7 ties, 8 losses; sign test p = 0.024).
 - **Nr is not shown to beat the research-lead instruction.** Against Nx on dev72, Nr scores 0.60 (CI 0.42 to 0.79, p = 0.38).
 - **The hypothesis itself rarely changes.** The patch adds a rival explanation, a threshold and a same-day check. In most pairs the judges describe the two mechanisms as the same.
-- **A third version (Nr3) removed the untraceable numbers and scored lower.** It also asked each new threshold to be attributable to the event, and the judge then found the thresholds uncheckable. On the same 36 events Nr3 scores 0.72 against N and 0.54 against Ng. Nr version 2 remains the best arm.
+- **A third version (Nr3) removed the untraceable numbers and scored lower.** It also asked each new threshold to be attributable to the event, and the judge then found the thresholds uncheckable. On the same 36 events Nr3 scores 0.72 against N and 0.54 against Ng.
+- **A fourth version (Nr4) keeps version 2's score and leaves no untraceable number.** It is version 2's prompt with the flagged-number step and a rule that thresholds be checkable from filed documents. On the 36 events it scores 0.96 against N (33 wins, 3 ties, no loss). Head to head with version 2 it scores 0.57 (CI 0.43 to 0.71), so no difference in preference is shown. Nr4 is the arm to carry forward.
 - **The outcome is blind judge preference, and the defect list names what the judge rewards.** Scores this close to 1.0 show how readily these judges prefer the patched structure. They do not measure how much better the research is.
 
 ## Why this arm
@@ -136,7 +137,43 @@ By set, Nr3 against N is 14 / 4 / 6 on dev72 and 9 / 2 / 1 on dev; against Ng it
 
 **What worked.** The audit flagged 8 numbers in 6 drafts. Nr3 left none, with no retry and no fallback. The losses on those events cite attribution, not the numbers.
 
-**What follows.** Keep the flagged-number step. Drop the attribution rule, and state the opposite constraint: a threshold must be checkable from documents that companies of this kind actually file. That is a fourth version and needs its own run. Until then Nr version 2 is the reference arm.
+**What follows.** Keep the flagged-number step. Drop the attribution rule, and state the opposite constraint: a threshold must be checkable from documents that companies of this kind actually file. That is version 4, below.
+
+## Version 4 (Nr4): version 2's score, without the untraceable numbers
+
+Nr4 (`research/economic_eval_revise_v4.py`, commit `34ede82`) is built from version 2's prompt by insertion, so the rest stays word for word. The schema is version 2's. It changes two things:
+
+1. **Nr3's flagged-number step,** unchanged.
+2. **One added rule.** Every measure in the prediction and the invalidation must be obtainable from documents that companies of this kind file or publish. Where only non-public data would settle the question, the card uses the closest public measure and names its other drivers in the condition.
+
+As with Nr3, both changes come from results on these 36 events, so this is a regression check, not a test.
+
+| Terra, `sol`, 36 events | Win / tie / loss | Score (95% CI) | Sign test p |
+|---|---:|---:|---:|
+| Nr4 vs N, dev72 | 23 / 1 / 0 | 0.979 (0.938–1.000) | < 0.001 |
+| Nr4 vs N, dev | 10 / 2 / 0 | 0.917 (0.792–1.000) | 0.002 |
+| Nr4 vs N, pooled | 33 / 3 / 0 | 0.958 (0.903–1.000) | < 0.001 |
+| Nr4 vs Nr version 2, dev72 | 10 / 6 / 8 | 0.542 (0.375–0.708) | 0.815 |
+| Nr4 vs Nr version 2, dev | 5 / 5 / 2 | 0.625 (0.417–0.833) | 0.453 |
+| Nr4 vs Nr version 2, pooled | 15 / 11 / 10 | 0.569 (0.431–0.708) | 0.424 |
+
+| Per card | Nr version 2 | Nr4 |
+|---|---:|---:|
+| Untraceable numbers in the 36 cards | 7 | 0 |
+| Retries, fallbacks | 0, 0 | 0, 0 |
+| Median characters, dev72 / dev | 963 / 996 | 912 / 1,068 |
+| Seconds per call | 25 | 28 |
+| Cost per call, US$ | 0.010 | 0.011 |
+
+- **Against N, Nr4 matches version 2 exactly:** 33 wins, 3 ties, no loss. The three ties are split ballots.
+- **Against version 2, no difference is shown.** The score is above one half and the interval spans it.
+- **The numbers are fixed.** The audit flagged 8 numbers in 6 drafts and Nr4 left none.
+- **Nr4 was not judged against Ng, and not by the Opus judge.**
+
+**What the judge said in the head-to-head.** The checkable-threshold rule trades one fault for another.
+
+- **Where Nr4 wins,** the judge says version 2 asked for data that is not published and Nr4 uses a figure a filing reports. Examples are N06 (total funding cost and asset yield, not a bond matched to its asset), N14 (named acquisitions, not when talks began) and N02 (debt, cash and undrawn credit, not acquisition spending ranked against other uses).
+- **Where Nr4 loses,** the public proxy is too coarse to separate the rival explanation. Examples are N09 and N12 (the direction of the cash balance), N13 (any share sale with positive net proceeds counts) and DEV12 (cash must rise, though normal investing can lower it).
 
 ## Limits
 
@@ -151,19 +188,22 @@ By set, Nr3 against N is 14 / 4 / 6 on dev72 and 9 / 2 / 1 on dev; against Ng it
 
 US$12.9 at the rates used in EVALUATION.md: US$1.4 for generation, US$8.4 for 286 `sol` ballots and US$3.1 for 72 Opus ballots. The Terra and `sol` calls ran on the Codex subscription.
 
-The Nr3 round added US$4.9: US$0.65 for 40 generation calls, eight of them smoke calls, and US$4.2 for 144 `sol` ballots. The total is US$17.8.
+The Nr3 round added US$4.9: US$0.65 for 40 generation calls, eight of them smoke calls, and US$4.2 for 144 `sol` ballots.
+
+The Nr4 round added US$4.6: US$0.40 for 36 generation calls and US$4.2 for 144 `sol` ballots. The total is US$22.4.
 
 ## Next
 
-1. **Confirm on a fresh cohort.** Preregister Nr vs N on Terra as the primary comparison, with Nr vs Ng and Nr vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before.
+1. **Confirm on a fresh cohort.** Preregister Nr4 vs N on Terra as the primary comparison, with Nr4 vs Ng and Nr4 vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before.
 2. **Add a measure the instruction has not seen.** Run the stance-playbook decomposer on N and Nr cards and compare how many yield a signpost that XBRL can settle.
 3. **Human blind check** of a sample of Nr vs N pairs.
-4. **Fourth version:** Nr version 2's prompt with Nr3's flagged-number step and a rule that every threshold be checkable from filed documents. Judge it against Nr version 2 directly, and against Ng.
+4. **Fill Nr4's gaps on the development events:** judge it against Ng and with the Opus judge. Neither was run.
+5. **Sharpen the public proxy.** Nr4's losses to version 2 come from proxies too coarse to separate the rival. A rule could ask the card to pair the public measure with one more public figure that the rival explanation would move differently.
 
 ## Files
 
 - [revise-results/](revise-results/): each run's `pairs.csv`, `summary.json` and seal.
-- Cards, calls and ballots are in `output/economic-generation-eval/` under `holdout-revise-v1`, `holdout-revise-v2`, `dev72-revise-v2`, `dev-revise-v2`, the two `-control` folders, and `dev72-revise-v3` and `dev-revise-v3` for Nr3.
+- Cards, calls and ballots are in `output/economic-generation-eval/` under `holdout-revise-v1`, `holdout-revise-v2`, `dev72-revise-v2`, `dev-revise-v2`, the two `-control` folders, `dev72-revise-v3` and `dev-revise-v3` for Nr3, and `dev72-revise-v4` and `dev-revise-v4` for Nr4.
 
 ```bash
 python -m research.economic_eval_revise generate --study dev72 --backbones Terra --output <output> --out <output>/dev72-revise-v2
@@ -172,5 +212,7 @@ python -m research.economic_eval_revise report --study dev72 --backbones Terra -
 python -m research.economic_eval_revise_control generate --study dev72 --backbones Terra --output <output> --revise <output>/dev72-revise-v2 --out <output>/dev72-revise-v2-control
 python -m research.economic_eval_revise_v3 generate --study dev72 --backbones Terra --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v3
 python -m research.economic_eval_revise_v3 judge --study dev72 --backbones Terra --pair Nr3vNg --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v3
-python -m pytest -q tests/test_economic_eval_revise.py tests/test_economic_eval_revise_control.py tests/test_economic_eval_revise_v3.py
+python -m research.economic_eval_revise_v4 generate --study dev72 --backbones Terra --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v4
+python -m research.economic_eval_revise_v4 judge --study dev72 --backbones Terra --pair Nr4vNr --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v4
+python -m pytest -q tests/test_economic_eval_revise.py tests/test_economic_eval_revise_control.py tests/test_economic_eval_revise_v3.py tests/test_economic_eval_revise_v4.py
 ```
