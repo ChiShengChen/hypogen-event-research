@@ -1,0 +1,81 @@
+{
+ "study": "holdout",
+ "event_source": "56f5c581fb1b8bd3514476e35ca79450407343baf156396845056e07eb40ce91",
+ "source_seal": "ae14fe79f3a68ce3a882b48bb31e70bd7479908772ef3d9a7c8d1e409cb798a9",
+ "prompt_sha256": "87e8e4ba686c8940b0e4141aece6e45b9ff6435ed6914e6a37e74f7ee462dc03",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "issues": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "enum": [
+        "vague_mechanism",
+        "unsupported_leap",
+        "no_rival",
+        "trivial_prediction",
+        "self_report_only",
+        "wrong_metric",
+        "period_mismatch",
+        "check_not_today",
+        "unsupported_number"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "mechanism": {
+    "type": "string"
+   },
+   "condition": {
+    "type": "string"
+   },
+   "prediction": {
+    "type": "string"
+   },
+   "invalidation": {
+    "type": "string"
+   },
+   "financial_effect": {
+    "type": "string"
+   },
+   "baseline": {
+    "type": "string"
+   },
+   "public_check": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "issues",
+   "mechanism",
+   "condition",
+   "prediction",
+   "invalidation",
+   "financial_effect",
+   "baseline",
+   "public_check"
+  ],
+  "additionalProperties": false
+ },
+ "attempts": 2,
+ "orders_sha256": "d7bd3e9ab7b0da89efa1cacfee7a37642a28200a45311079b8ad1c2abceb20e0",
+ "code": {
+  "research/economic_eval_revise.py": "53d7992f5596e38f687b3d9feea4a6e10402676182d6cb316df5e5397bb68f0a",
+  "research/economic_eval.py": "cab01702f9822df8aa8fa464304efb72eaea2d35e1435cfa00e95adc3eb0ea8e",
+  "research/economic_eval_audit.py": "41f078753b1ccbcadc7ba0b69a28cbe0cc568eb0b9a48382f02ee9de2f6ff87b"
+ },
+ "sealed_at": "2026-12-13T03:31:57+00:00"
+}

@@ -1,0 +1,82 @@
+{
+ "study": "dev",
+ "source_seal": "65e4f839bb42896a205fdf4a2f2f3bd290b102cf350dcd80bcb19a28c7244a17",
+ "prompt_sha256": "8476374c6bebd1e09d2c2fe06b7aa860f4ae54cb2fd74b0e615ef2da01d4ed3c",
+ "schema": {
+  "type": "object",
+  "properties": {
+   "issues": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "code": {
+       "type": "string",
+       "enum": [
+        "vague_mechanism",
+        "unsupported_leap",
+        "no_rival",
+        "trivial_prediction",
+        "self_report_only",
+        "wrong_metric",
+        "period_mismatch",
+        "check_not_today",
+        "unsupported_number"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "code",
+      "note"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "mechanism": {
+    "type": "string"
+   },
+   "condition": {
+    "type": "string"
+   },
+   "prediction": {
+    "type": "string"
+   },
+   "invalidation": {
+    "type": "string"
+   },
+   "financial_effect": {
+    "type": "string"
+   },
+   "baseline": {
+    "type": "string"
+   },
+   "public_check": {
+    "type": "string"
+   }
+  },
+  "required": [
+   "issues",
+   "mechanism",
+   "condition",
+   "prediction",
+   "invalidation",
+   "financial_effect",
+   "baseline",
+   "public_check"
+  ],
+  "additionalProperties": false
+ },
+ "attempts": 2,
+ "orders_sha256": "1a007ba827476aad3b7cfa6968026a47f8b1df0f2f547db53f94b6280dc3a736",
+ "code": {
+  "research/economic_eval_revise_v4.py": "0c9714f447eeaf2afbc8a2c2951198df789e7bc66ba95a5b9ad794751adfb3ac",
+  "research/economic_eval_revise_v3.py": "0b5d5c79473393781722e9c6bb2cc57ee6349978c759adc771cc18cabc578c34",
+  "research/economic_eval_revise.py": "a6c1b5e5788b745600ce54b2d08f1e3dfe621292f11a48956e2687edaf4c8dee",
+  "research/economic_eval.py": "cab01702f9822df8aa8fa464304efb72eaea2d35e1435cfa00e95adc3eb0ea8e",
+  "research/economic_eval_audit.py": "41f078753b1ccbcadc7ba0b69a28cbe0cc568eb0b9a48382f02ee9de2f6ff87b"
+ },
+ "sealed_at": "2026-12-13T06:44:56+00:00"
+}
