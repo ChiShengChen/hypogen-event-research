@@ -10,6 +10,7 @@ Status: **development result, 2026-12-13. Not a confirmation.** Production stays
 - **The hypothesis itself rarely changes.** The patch adds a rival explanation, a threshold and a same-day check. In most pairs the judges describe the two mechanisms as the same.
 - **A third version (Nr3) removed the untraceable numbers and scored lower.** It also asked each new threshold to be attributable to the event, and the judge then found the thresholds uncheckable. On the same 36 events Nr3 scores 0.72 against N and 0.54 against Ng.
 - **A fourth version (Nr4) keeps version 2's score and leaves no untraceable number.** It is version 2's prompt with the flagged-number step and a rule that thresholds be checkable from filed documents. On the 36 events it scores 0.96 against N (33 wins, 3 ties, no loss). Head to head with version 2 it scores 0.57 (CI 0.43 to 0.71), so no difference in preference is shown. Nr4 is the arm to carry forward.
+- **Nr4 also beats native Astra, by less.** On dev72's 24 events it scores 0.90 against native Astra (20 wins, 3 ties, 1 loss), where Terra scores 0.98. A retry fault probably inflates the Astra figure; the 14 cards it did not touch score 0.82.
 - **The outcome is blind judge preference, and the defect list names what the judge rewards.** Scores this close to 1.0 show how readily these judges prefer the patched structure. They do not measure how much better the research is.
 
 ## Why this arm
@@ -175,12 +176,28 @@ As with Nr3, both changes come from results on these 36 events, so this is a reg
 - **Where Nr4 wins,** the judge says version 2 asked for data that is not published and Nr4 uses a figure a filing reports. Examples are N06 (total funding cost and asset yield, not a bond matched to its asset), N14 (named acquisitions, not when talks began) and N02 (debt, cash and undrawn credit, not acquisition spending ranked against other uses).
 - **Where Nr4 loses,** the public proxy is too coarse to separate the rival explanation. Examples are N09 and N12 (the direction of the cash balance), N13 (any share sale with positive net proceeds counts) and DEV12 (cash must rise, though normal investing can lower it).
 
+## Nr4 on Astra
+
+The frozen Nr4 prompt was run unchanged on Astra (`gpt-6.2-astra`) for dev72's 24 events, against the native Astra cards recorded in #72. No Astra result was used to write the prompt; the events were, through Terra.
+
+| `sol`, dev72, 24 events | Win / tie / loss | Score (95% CI) | Untraceable numbers, N → Nr4 | Median characters, N → Nr4 |
+|---|---:|---:|---:|---:|
+| Terra | 23 / 1 / 0 | 0.979 (0.938–1.000) | 6 → 0 | 619 → 912 |
+| Astra | 20 / 3 / 1 | 0.896 (0.792–0.979) | 10 → 0 | 664 → 923 |
+
+- **Nr4 beats native Astra too, by a smaller margin.** Astra's drafts carry fewer defects: the review listed `trivial_prediction` on 9 of them against Terra's 20, and `check_not_today` on 13 against 23. One draft (N16) got no defect, stayed unchanged and counts as a tie without ballots.
+- **The one loss is an event with no content.** N07's excerpt holds only the filing form and the forward-looking statement. The native card says to read the filing first. Nr4 assumed a payment obligation, and both ballots went to N.
+- **The Astra score is probably too high.** Ten of the 24 review calls timed out at 360 seconds and were retried. Nr3's and Nr4's retry passes any failure reason to the model as `refused`, so those ten retries told the model its last card had been refused. The ten cards run about 120 characters longer than the others, and all ten won. The 14 single-attempt cards score 0.82 (10 / 3 / 1). A later version should pass only content refusals.
+- **Not run:** the Opus judge, and Terra's Nr4 card against Astra's native card.
+
+[REVISE-TABLE.md](REVISE-TABLE.md) gives these results with the prompts word for word and one row per event, in Traditional Chinese. [REVISE-TABLE-CARDS.md](REVISE-TABLE-CARDS.md) gives each event's question, evidence and the four cards.
+
 ## Limits
 
 - **Judge preference only.** No outcome is scored. The defect list was written from the judges' own reasons, as the research-lead instruction was. A human blind check and an outcome measure are still missing.
 - **Not a confirmation.** The 36 events are a first test of a frozen arm, not a preregistered one. The holdout was the tuning set, so it cannot confirm this arm.
 - **dev72 is inside the training data.** Its events date from 2024. Both arms see the same evidence, and the 12 dev events from late 2026 point the same way.
-- **One backbone.** Only Terra was run.
+- **Two backbones, one of them thinly.** Every version ran on Terra. Only Nr4 ran on Astra, on 24 events, with the retry fault described above.
 - **Unequal compute.** Nr makes two calls, N one. Ng controls for this against Nr, not against N.
 - **Judge tooling.** The Opus ballots ran on Claude Code 2.1.346; the holdout's ran on 2.1.337. The `claude` on this machine's PATH is 2.1.278, which refuses `claude-opus-5-5`, so the newer binary has to come first on PATH.
 
@@ -190,14 +207,16 @@ US$12.9 at the rates used in EVALUATION.md: US$1.4 for generation, US$8.4 for 28
 
 The Nr3 round added US$4.9: US$0.65 for 40 generation calls, eight of them smoke calls, and US$4.2 for 144 `sol` ballots.
 
-The Nr4 round added US$4.6: US$0.40 for 36 generation calls and US$4.2 for 144 `sol` ballots. The total is US$22.4.
+The Nr4 round added US$4.6: US$0.40 for 36 generation calls and US$4.2 for 144 `sol` ballots.
+
+The Astra round added US$4.7: US$3.3 for 24 recorded review calls, about US$0.14 each, and US$1.35 for 46 `sol` ballots. The ten calls that timed out left no receipt and are not counted. The total is US$27.0.
 
 ## Next
 
 1. **Confirm on a fresh cohort.** Preregister Nr4 vs N on Terra as the primary comparison, with Nr4 vs Ng and Nr4 vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before.
 2. **Add a measure the instruction has not seen.** Run the stance-playbook decomposer on N and Nr cards and compare how many yield a signpost that XBRL can settle.
 3. **Human blind check** of a sample of Nr vs N pairs.
-4. **Fill Nr4's gaps on the development events:** judge it against Ng and with the Opus judge. Neither was run.
+4. **Fill Nr4's gaps on the development events:** judge it against Ng and with the Opus judge. Neither was run. Rerun the ten retried Astra cards with a retry that passes only content refusals.
 5. **Sharpen the public proxy.** Nr4's losses to version 2 come from proxies too coarse to separate the rival. A rule could ask the card to pair the public measure with one more public figure that the rival explanation would move differently.
 
 ## Files
