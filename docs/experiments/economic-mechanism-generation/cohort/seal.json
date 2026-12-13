@@ -1,0 +1,83 @@
+{
+ "sealed_at": "2026-12-08T09:46:43+00:00",
+ "base_commit": "1b717697e48cd1675ac7d7b7e4679eb1efa331e7",
+ "user_agent": {
+  "sha256": "2409d1d3a3dc06d842a7b9d339e08557aa113456c35eeaa9d7ea36aca70e91a3",
+  "redacted": "contact email; public repository"
+ },
+ "salt": "econgen-2026q4",
+ "window": [
+  "2026-10-01",
+  "2026-12-04"
+ ],
+ "master_index": {
+  "url": "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx",
+  "sha256": "ef4ba0c1ae79d341711cea88bd3a4b5e430322002dcada32179bb85edcb5f412",
+  "filings_in_window": 12132,
+  "examined": 288
+ },
+ "rules": {
+  "sizes": {
+   "dev": 12,
+   "holdout": 48
+  },
+  "group_caps": {
+   "dev": 3,
+   "holdout": 12
+  },
+  "groups": {
+   "1.01": "agreements",
+   "2.01": "transactions",
+   "2.05": "transactions",
+   "2.06": "transactions",
+   "2.03": "financing",
+   "3.02": "financing",
+   "5.02": "leadership",
+   "7.01": "other disclosures",
+   "8.01": "other disclosures"
+  },
+  "min_section_chars": 620,
+  "max_excerpt_chars": 2100,
+  "non_operating": "\\b(?:20\\d\\d-[A-Z0-9]{1,4}|RECEIVABLES|AUTO (?:LOAN|LEASE)|MASTER TRUST|ISSUING ENTITY|DEPOSITOR|ETF|FUND)\\b"
+ },
+ "outcomes": {
+  "no_eligible_item": 133,
+  "dev": 12,
+  "non_operating": 9,
+  "holdout": 48,
+  "excluded_cik": 15,
+  "group_cap": 67,
+  "repeat_issuer": 1,
+  "full": 3
+ },
+ "groups": {
+  "dev": {
+   "leadership": 3,
+   "other disclosures": 3,
+   "agreements": 2,
+   "transactions": 2,
+   "financing": 2
+  },
+  "holdout": {
+   "other disclosures": 12,
+   "leadership": 12,
+   "financing": 11,
+   "agreements": 12,
+   "transactions": 1
+  }
+ },
+ "excluded_issuers": {
+  "ciks": 374,
+  "names": 238
+ },
+ "files": {
+  "dev.json": "392a30038c0d4d3179b94ee13fef7e93f0093cfb8451c1302d9cdbf617c47024",
+  "holdout.json": "a15ec5e9098fdfc6f5f37a6bcf6c9ef9256fa17b0a885f33447812da1eff0de4",
+  "exclusions.json": "915048dbaf553861b4872ca2e9a5b6474facb8f20090f0966d1f12d1b0a00d09",
+  "cohort-log.csv": "f07458d5581749a31449af9189cd7e9666d69071fff3cda1990c11d496450b51"
+ },
+ "code": {
+  "research/economic_eval_cohort.py": "9b69422c018ba58fc1c62a646bfe367d824ddbd2ad6b483039853c2519deabe9",
+  "research/economic_generation.py": "da5e1cc29a6ad68e06842ff371430b785066d04bd9ebecce44bfced4bc8658ef"
+ }
+}
