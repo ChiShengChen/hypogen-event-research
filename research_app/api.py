@@ -4,13 +4,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from .adapters import AdapterError, configured_adapter
 from .earnings import EarningsError
+from .hypothesis_automation import AutomationConflict, AutomationRequest, execute_run, get_run, start_run
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .memo_export import printable, workbook
@@ -158,6 +159,22 @@ def create_app(store=None, adapter=None):
     def suggest_hypothesis_question(id: str, v: int, body: SuggestionRequest,
                                     db=Depends(storage), engine=Depends(generator)):
         return db.suggest_hypothesis_question(id, v, body.parent_id, engine)
+
+    @app.get("/reports/{id}/revisions/{v}/hypothesis-tree/automation")
+    def get_hypothesis_automation(id: str, v: int, run_id: str | None = Query(default=None, max_length=80),
+                                  db=Depends(storage)):
+        return {"automation": get_run(db, id, v, run_id)}
+
+    @app.post("/reports/{id}/revisions/{v}/hypothesis-tree/automation", status_code=202)
+    def start_hypothesis_automation(id: str, v: int, body: AutomationRequest, background: BackgroundTasks,
+                                    db=Depends(storage), engine=Depends(generator)):
+        try:
+            state, created = start_run(db, id, v, body, engine)
+        except AutomationConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        if created:
+            background.add_task(execute_run, db, engine, id, v, state["run_id"])
+        return {"automation": state}
 
     @app.get("/reports/{id}/revisions/{v}/earnings")
     def earnings_status(id: str, v: int, db=Depends(storage)):

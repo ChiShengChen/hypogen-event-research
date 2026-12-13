@@ -130,6 +130,17 @@ main { max-width: 1530px; margin: 0 auto; padding: 28px clamp(16px, 3.3vw, 48px)
 .hypothesis-suggestion h3 { margin-top: 0; }
 .hypothesis-suggestion ul { padding-inline-start: 20px; }
 .hypothesis-suggestion li p { margin: 3px 0 6px; }
+.hypothesis-automation { margin-bottom: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.hypothesis-automation summary { cursor: pointer; font-weight: 650; }
+.hypothesis-automation .automation-status:empty { display: none; }
+.automation-form { margin-top: 8px; }
+.automation-options { display: grid; grid-template-columns: minmax(110px, 11rem) minmax(0, 1fr); gap: 10px; margin: 8px 0; }
+.automation-options input { display: block; width: 100%; margin-top: 4px; }
+.automation-history, .automation-scenario { margin-top: 8px; }
+.automation-scenario { border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+.automation-step { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.automation-step p { margin: 5px 0; }
+.automation-step ul { padding-inline-start: 20px; }
 .bubble-composer { margin-top: 8px; }
 .bubble-editor { border: 1px dashed #b3c4b9; border-radius: 8px; padding: 7px 9px; }
 .bubble-editor summary { cursor: pointer; font-weight: 650; font-size: .87rem; }
@@ -141,6 +152,7 @@ main { max-width: 1530px; margin: 0 auto; padding: 28px clamp(16px, 3.3vw, 48px)
 .bubble-text { white-space: pre-wrap; margin: 9px 0; }
 @container (max-width: 680px) {
   .hypothesis-tree-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .automation-options { grid-template-columns: 1fr; }
   .graph-viewport { height: 52vh; min-height: 280px; }
   .hypothesis-detail { max-height: none; }
 }

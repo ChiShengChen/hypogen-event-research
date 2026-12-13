@@ -79,6 +79,16 @@ class Store:
                     UNIQUE (report_id, revision, node_id),
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
+                CREATE TABLE IF NOT EXISTS hypothesis_automation_runs (
+                    sequence INTEGER PRIMARY KEY,
+                    report_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    run_id TEXT NOT NULL,
+                    lease_until REAL NOT NULL,
+                    payload TEXT NOT NULL,
+                    UNIQUE (report_id, revision, run_id),
+                    FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
+                );
             """)
 
     @contextmanager
@@ -240,6 +250,12 @@ class Store:
             path = branch_path(self._hypothesis_nodes(report), query.parent_id)
         except KeyError as exc:
             raise MissingReport("此版本找不到指定的假說節點") from exc
+        nodes = self._draft_hypothesis_branch(report, path, query, adapter)
+        with self.connection() as db:
+            self._insert_hypothesis_nodes(db, report_id, revision, nodes)
+        return {"nodes": nodes, "selected_id": nodes[0]["id"]}
+
+    def _draft_hypothesis_branch(self, report, path, query, adapter):
         generate = getattr(adapter, "branch_hypotheses", None)
         if not callable(generate):
             raise AdapterError("產生假說分支需要 Codex CLI 或模型 API 模式")
@@ -255,13 +271,14 @@ class Store:
         inputs = prepare_inputs(query, report["as_of"], findings)
         context = branch_context(report, path, query, inputs)
         draft = generate(context)
-        nodes = result_nodes(report, path, query, draft, context, company_key, inputs)
-        with self.connection() as db:
-            db.executemany(
-                "INSERT INTO hypothesis_nodes (report_id, revision, node_id, payload) VALUES (?, ?, ?, ?)",
-                [(report_id, revision, item["id"], encode(item)) for item in nodes],
-            )
-        return {"nodes": nodes, "selected_id": nodes[0]["id"]}
+        return result_nodes(report, path, query, draft, context, company_key, inputs)
+
+    @staticmethod
+    def _insert_hypothesis_nodes(db, report_id, revision, nodes):
+        db.executemany(
+            "INSERT INTO hypothesis_nodes (report_id, revision, node_id, payload) VALUES (?, ?, ?, ?)",
+            [(report_id, revision, item["id"], encode(item)) for item in nodes],
+        )
 
     def save_child(self, report_id, parent_revision, report):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
