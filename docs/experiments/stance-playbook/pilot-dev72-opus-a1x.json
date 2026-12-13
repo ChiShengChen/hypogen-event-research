@@ -1,0 +1,527 @@
+{
+ "description": "Pipeline test only. Opus A1x cards from dev72 (2024 events, inside the models' training data), translated by hand. Probabilities follow a fixed rule from the card's stated direction, not a forecast: up 0.2/0.3/0.5, down 0.5/0.3/0.2, not_down 0.2/0.4/0.4, not_up 0.4/0.4/0.2. Bands are ±5% for flows and ±2% for balances and share counts unless the card states a number.",
+ "playbooks": [
+  {
+   "card": "dev72-synthesis/N01-Opus-A1x",
+   "event": "N01",
+   "cik": "1484565",
+   "as_of": "2024-07-19",
+   "core_claim": "ATM 會在研究期間內實際動用，新增股數造成稀釋。",
+   "signposts": [
+    {
+     "metric": "shares_outstanding",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "base",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "2024 年第三季 10-Q 揭露 Sale Agreement 下有股份出售……封面流通股數相對第二季 10-Q 的變化"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N02-Opus-A1x",
+   "event": "N02",
+   "cik": "1720592",
+   "as_of": "2024-07-02",
+   "core_claim": "2029 可轉債以再融資為主，淨新增債務低於總發行額。",
+   "signposts": [
+    {
+     "metric": "long_term_debt",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "change",
+     "lower": 0,
+     "upper": 260000000.0,
+     "p_below": 0.4,
+     "p_within": 0.4,
+     "p_above": 0.2,
+     "stance_below": "bull",
+     "stance_within": "bull",
+     "stance_above": "bear",
+     "source_text": "第三季 10-Q 債務附註顯示，總債務本金較第二季末的增加額明顯低於可轉債最終發行本金（基本規模 2.6 億美元）",
+     "deadline": "2024-11-15"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N03-Opus-A1x",
+   "event": "N03",
+   "cik": "1786117",
+   "as_of": "2024-07-18",
+   "core_claim": "第三季營收增量能覆蓋融資成本增量。",
+   "signposts": [
+    {
+     "metric": "revenue - interest_expense",
+     "period_end": "2024-09-30",
+     "duration": "quarter",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.05,
+     "upper": 0.05,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "2024 年第三季總營收減去利息費用的差額，高於第二季同一指標",
+     "deadline": "2024-11-15"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N04-Opus-A1x",
+   "event": "N04",
+   "cik": "1564708",
+   "as_of": "2024-09-11",
+   "core_claim": "回購使現金支出增加、加權平均稀釋股數下降。",
+   "signposts": [
+    {
+     "metric": "share_repurchase",
+     "period_end": "2024-12-31",
+     "duration": "half",
+     "baseline": "year_ago",
+     "band": "relative",
+     "lower": -0.05,
+     "upper": 0.05,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "上半年現金流量表的回購庫藏股現金支出高於前一年同期",
+     "deadline": "2025-03-01"
+    },
+    {
+     "metric": "diluted_shares",
+     "period_end": "2024-12-31",
+     "duration": "quarter",
+     "baseline": "year_ago",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.5,
+     "p_within": 0.3,
+     "p_above": 0.2,
+     "stance_below": "bull",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "截至 2024-12-31 季度的加權平均稀釋股數低於前一年同季",
+     "deadline": "2025-03-01"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N05-Opus-A1x",
+   "event": "N05",
+   "cik": "21344",
+   "as_of": "2024-08-09",
+   "core_claim": "30 億美元票據用來置換短期借款，屬負債結構調整而非淨新增負債。",
+   "signposts": [
+    {
+     "metric": "short_term_debt",
+     "period_end": "2024-09-27",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.5,
+     "p_within": 0.3,
+     "p_above": 0.2,
+     "stance_below": "bull",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "截至 9 月季末的「短期借款及票據（含商業本票）」餘額低於 2024 年 6 月底",
+     "deadline": "2024-11-15"
+    },
+    {
+     "metric": "long_term_debt",
+     "period_end": "2024-09-27",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "base",
+     "stance_within": "base",
+     "stance_above": "base",
+     "source_text": "同時長期債務增加",
+     "deadline": "2024-11-15"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N06-Opus-A1x",
+   "event": "N06",
+   "cik": "1331757",
+   "as_of": "2024-09-27",
+   "core_claim": "新發行債券支應會員墊款的淨增長，生息資產擴大、淨利息收入上升。",
+   "signposts": [
+    {
+     "metric": "fhlb_advances",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "2024-09-30 的墊款餘額高於 2024-06-30",
+     "deadline": "2024-11-30"
+    },
+    {
+     "metric": "net_interest_income",
+     "period_end": "2024-09-30",
+     "duration": "quarter",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.05,
+     "upper": 0.05,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "第三季淨利息收入高於第二季",
+     "deadline": "2024-11-30"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N07-Opus-A1x",
+   "event": "N07",
+   "cik": "926423",
+   "as_of": "2024-07-22",
+   "core_claim": "8-K Item 8.01 走營運路徑還是資金路徑。",
+   "abstain_reason": "預測方向取決於 8-K 沒有說明的事件類型（營運或資金），寫不成單一方向的數字。"
+  },
+  {
+   "card": "dev72-synthesis/N08-Opus-A1x",
+   "event": "N08",
+   "cik": "1111711",
+   "as_of": "2024-09-09",
+   "core_claim": "次順位債所得用於替換既有短期負債。",
+   "signposts": [
+    {
+     "metric": "short_term_debt",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.5,
+     "p_within": 0.3,
+     "p_above": 0.2,
+     "stance_below": "bull",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "2024/9/30 的短期借款（或一年內到期負債）低於 2024/6/30",
+     "deadline": "2024-11-30"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N09-Opus-A1x",
+   "event": "N09",
+   "cik": "1600983",
+   "as_of": "2024-08-07",
+   "core_claim": "以有擔保票據交換 2022 年認股權證。",
+   "abstain_reason": "預測對象是特定票據的流動分類與認股權證附註，標準 us-gaap 科目無法單獨辨識這張票據。"
+  },
+  {
+   "card": "dev72-synthesis/N10-Opus-A1x",
+   "event": "N10",
+   "cik": "1336917",
+   "as_of": "2024-09-06",
+   "core_claim": "會計主管分工後財報職能穩定。",
+   "abstain_reason": "預測是簽署人、內控結論與 8-K 事件，不是財報數字。"
+  },
+  {
+   "card": "dev72-synthesis/N11-Opus-A1x",
+   "event": "N11",
+   "cik": "886128",
+   "as_of": "2024-08-02",
+   "core_claim": "Calgary 租約修訂維持產能、固定租賃成本增加。",
+   "signposts": [
+    {
+     "metric": "operating_lease_current + operating_lease_noncurrent",
+     "period_end": "2024-10-31",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.4,
+     "p_above": 0.4,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "營業租賃負債或未來最低租金承諾不低於 FY2024 第三季 10-Q 的水準",
+     "deadline": "2025-01-29"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N12-Opus-A1x",
+   "event": "N12",
+   "cik": "1889112",
+   "as_of": "2024-07-16",
+   "core_claim": "SPAC 持續向贊助人借款，資金吃緊。",
+   "signposts": [
+    {
+     "metric": "notes_payable_current",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "level",
+     "lower": 250000,
+     "upper": 250000,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "base",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "涵蓋至 2024-09-30 季度的 10-Q 顯示，對贊助人的借款本金合計高於本次的 $250,000",
+     "deadline": "2024-11-30"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N13-Opus-A1x",
+   "event": "N13",
+   "cik": "1819411",
+   "as_of": "2024-09-06",
+   "core_claim": "ATM 會實際動用，流通股數增加。",
+   "signposts": [
+    {
+     "metric": "shares_outstanding",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "base",
+     "stance_within": "base",
+     "stance_above": "bear",
+     "source_text": "封面流通股數也會高於 Q2 2024 10-Q 封面股數"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N14-Opus-A1x",
+   "event": "N14",
+   "cik": "102752",
+   "as_of": "2024-08-20",
+   "core_claim": "新任 CFO 推動收購、處分或再融資。",
+   "abstain_reason": "預測是否發生併購或融資公告（8-K 事件），不是財報數字。"
+  },
+  {
+   "card": "dev72-synthesis/N15-Opus-A1x",
+   "event": "N15",
+   "cik": "1581068",
+   "as_of": "2024-07-30",
+   "core_claim": "領導層調整不影響招租。",
+   "abstain_reason": "租金價差與已簽約租用率是公司自訂的營運指標，不在 XBRL。"
+  },
+  {
+   "card": "dev72-synthesis/N16-Opus-A1x",
+   "event": "N16",
+   "cik": "1143513",
+   "as_of": "2024-08-22",
+   "core_claim": "新增獨立董事，治理延續。",
+   "abstain_reason": "預測是董事任職與關係人交易的揭露，不是財報數字。"
+  },
+  {
+   "card": "dev72-synthesis/N17-Opus-A1x",
+   "event": "N17",
+   "cik": "23197",
+   "as_of": "2024-09-16",
+   "core_claim": "臨時執行長之後的領導層安排。",
+   "abstain_reason": "預測是人事任命的 8-K，不是財報數字。"
+  },
+  {
+   "card": "dev72-synthesis/N18-Opus-A1x",
+   "event": "N18",
+   "cik": "1856236",
+   "as_of": "2024-08-06",
+   "core_claim": "替補董事，治理連續。",
+   "abstain_reason": "預測是董事離任原因與席次，不是財報數字。"
+  },
+  {
+   "card": "dev72-synthesis/N19-Opus-A1x",
+   "event": "N19",
+   "cik": "1849221",
+   "as_of": "2024-08-29",
+   "core_claim": "從屬擔保借款反映資金壓力。",
+   "signposts": [
+    {
+     "metric": "cash",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.5,
+     "p_within": 0.3,
+     "p_above": 0.2,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "(b) 借款後首份 10-Q 的期末現金低於借款前最近一期季末的現金（只翻譯了 (b)；(a) 是融資公告，不是財報數字）",
+     "deadline": "2025-02-25"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N20-Opus-A1x",
+   "event": "N20",
+   "cik": "1830033",
+   "as_of": "2024-09-13",
+   "core_claim": "私募 9,000 萬美元補充現金，Series A 報酬以實物支付。",
+   "signposts": [
+    {
+     "metric": "cash_and_restricted",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "截至 2024-09-30 的 10-Q 中，現金及約當現金（含受限現金）高於 2024-06-30 季末"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N21-Opus-A1x",
+   "event": "N21",
+   "cik": "1881551",
+   "as_of": "2024-09-16",
+   "core_claim": "Forward Purchase Agreement 下會收到預付差額款。",
+   "abstain_reason": "預測的是特定預付款的收款揭露，標準科目無法單獨辨識。"
+  },
+  {
+   "card": "dev72-synthesis/N22-Opus-A1x",
+   "event": "N22",
+   "cik": "1812554",
+   "as_of": "2024-07-24",
+   "core_claim": "私募資金投入收益型債權，投資規模與投資收益上升。",
+   "signposts": [
+    {
+     "metric": "investments_fair_value",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "期末投資公允價值高於 2024 年第二季期末"
+    },
+    {
+     "metric": "investment_income",
+     "period_end": "2024-09-30",
+     "duration": "quarter",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.05,
+     "upper": 0.05,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "第三季總投資收益高於第二季"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N23-Opus-A1x",
+   "event": "N23",
+   "cik": "1325878",
+   "as_of": "2024-07-30",
+   "core_claim": "新發行債券屬淨新增，資產規模與淨利息收入上升。",
+   "signposts": [
+    {
+     "metric": "total_assets",
+     "period_end": "2024-09-30",
+     "duration": "instant",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.02,
+     "upper": 0.02,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "2024/9/30 的總資產高於 2024/6/30"
+    },
+    {
+     "metric": "net_interest_income",
+     "period_end": "2024-09-30",
+     "duration": "quarter",
+     "baseline": "prior_period",
+     "band": "relative",
+     "lower": -0.05,
+     "upper": 0.05,
+     "p_below": 0.2,
+     "p_within": 0.3,
+     "p_above": 0.5,
+     "stance_below": "bear",
+     "stance_within": "base",
+     "stance_above": "bull",
+     "source_text": "2024 年第三季淨利息收入高於第二季"
+    }
+   ]
+  },
+  {
+   "card": "dev72-synthesis/N24-Opus-A1x",
+   "event": "N24",
+   "cik": "1527508",
+   "as_of": "2024-07-12",
+   "core_claim": "出售兩座廠後留下業務出現過渡成本或額外減值。",
+   "abstain_reason": "預測的是協議與過渡成本的揭露；減值估計沒有可比的 XBRL 基準。"
+  }
+ ]
+}
