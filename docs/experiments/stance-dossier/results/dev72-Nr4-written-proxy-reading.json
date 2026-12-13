@@ -1,0 +1,430 @@
+{
+ "reader": "Claude (one reading, not blind to the arm)",
+ "date": "2026-12-13",
+ "definitions": {
+  "tight": "the filed number has a direct accounting relation to the claim and would mostly not move this way if the claim were false",
+  "partial": "related, but one-sided or mistimed: it can support the claim and cannot refute it, or the reverse",
+  "coarse": "a consolidated line that mostly moves for reasons other than the claim",
+  "misread": "the signpost does not say what the card's sentence says"
+ },
+ "counts": {
+  "tight": 12,
+  "coarse": 38,
+  "partial": 7,
+  "misread": 1
+ },
+ "cards": {
+  "written": 37,
+  "with_a_card_signpost": 19,
+  "with_a_card_signpost_or_tight_proxy": 24,
+  "proxy_only": 18
+ },
+ "proxies": [
+  {
+   "card": "N01-Astra-Nr4",
+   "signpost": 0,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N01-Terra-Nr4",
+   "signpost": 0,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N01-Terra-Nr4",
+   "signpost": 1,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-12-31",
+   "grade": "tight"
+  },
+  {
+   "card": "N02-Terra-Nr4",
+   "signpost": 1,
+   "metric": "cash",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N02-Terra-Nr4",
+   "signpost": 2,
+   "metric": "debt_repayments",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N03-Astra-Nr4",
+   "signpost": 0,
+   "metric": "revenue",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N03-Astra-Nr4",
+   "signpost": 1,
+   "metric": "revenue - operating_expenses + depreciation + sga_expense",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N03-Terra-Nr4",
+   "signpost": 0,
+   "metric": "revenue",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N03-Terra-Nr4",
+   "signpost": 2,
+   "metric": "operating_income",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N04-Terra-Nr4",
+   "signpost": 2,
+   "metric": "cash",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N05-Astra-Nr4",
+   "signpost": 0,
+   "metric": "debt_repayments",
+   "period_end": "2024-09-27",
+   "grade": "tight"
+  },
+  {
+   "card": "N05-Terra-Nr4",
+   "signpost": 0,
+   "metric": "short_term_debt + long_term_debt",
+   "period_end": "2024-09-27",
+   "grade": "tight"
+  },
+  {
+   "card": "N06-Astra-Nr4",
+   "signpost": 1,
+   "metric": "fhlb_bonds",
+   "period_end": "2024-12-31",
+   "grade": "tight"
+  },
+  {
+   "card": "N06-Terra-Nr4",
+   "signpost": 0,
+   "metric": "net_interest_income",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N06-Terra-Nr4",
+   "signpost": 1,
+   "metric": "interest_expense",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N08-Astra-Nr4",
+   "signpost": 0,
+   "metric": "capex",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N08-Astra-Nr4",
+   "signpost": 1,
+   "metric": "short_term_debt",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N08-Terra-Nr4",
+   "signpost": 2,
+   "metric": "short_term_debt + long_term_debt",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N09-Astra-Nr4",
+   "signpost": 0,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N09-Astra-Nr4",
+   "signpost": 1,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N09-Astra-Nr4",
+   "signpost": 2,
+   "metric": "diluted_shares",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N10-Terra-Nr4",
+   "signpost": 0,
+   "metric": "sga_expense",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N10-Terra-Nr4",
+   "signpost": 1,
+   "metric": "revenue",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N11-Terra-Nr4",
+   "signpost": 1,
+   "metric": "operating_lease_noncurrent",
+   "period_end": "2024-10-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N11-Terra-Nr4",
+   "signpost": 2,
+   "metric": "operating_expenses",
+   "period_end": "2024-10-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N12-Astra-Nr4",
+   "signpost": 0,
+   "metric": "debt_proceeds",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N12-Astra-Nr4",
+   "signpost": 1,
+   "metric": "notes_payable_current",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N12-Terra-Nr4",
+   "signpost": 1,
+   "metric": "debt_proceeds",
+   "period_end": "2024-12-31",
+   "grade": "tight"
+  },
+  {
+   "card": "N13-Astra-Nr4",
+   "signpost": 0,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-09-30",
+   "grade": "partial"
+  },
+  {
+   "card": "N13-Astra-Nr4",
+   "signpost": 1,
+   "metric": "shares_outstanding",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N13-Terra-Nr4",
+   "signpost": 0,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-09-30",
+   "grade": "partial"
+  },
+  {
+   "card": "N13-Terra-Nr4",
+   "signpost": 1,
+   "metric": "shares_outstanding",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  },
+  {
+   "card": "N14-Astra-Nr4",
+   "signpost": 0,
+   "metric": "acquisitions_paid",
+   "period_end": "2024-12-31",
+   "grade": "partial"
+  },
+  {
+   "card": "N14-Astra-Nr4",
+   "signpost": 1,
+   "metric": "acquisitions_paid",
+   "period_end": "2025-03-31",
+   "grade": "partial"
+  },
+  {
+   "card": "N14-Terra-Nr4",
+   "signpost": 0,
+   "metric": "acquisitions_paid",
+   "period_end": "2024-12-31",
+   "grade": "partial"
+  },
+  {
+   "card": "N15-Astra-Nr4",
+   "signpost": 0,
+   "metric": "revenue",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N15-Terra-Nr4",
+   "signpost": 0,
+   "metric": "revenue",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N17-Terra-Nr4",
+   "signpost": 0,
+   "metric": "revenue",
+   "period_end": "2025-01-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N17-Terra-Nr4",
+   "signpost": 1,
+   "metric": "revenue",
+   "period_end": "2024-10-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N17-Terra-Nr4",
+   "signpost": 2,
+   "metric": "cost_of_revenue",
+   "period_end": "2025-01-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N19-Astra-Nr4",
+   "signpost": 0,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N19-Astra-Nr4",
+   "signpost": 1,
+   "metric": "operating_cash_flow",
+   "period_end": "2024-12-31",
+   "grade": "misread"
+  },
+  {
+   "card": "N19-Astra-Nr4",
+   "signpost": 2,
+   "metric": "inventory + receivables",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N20-Terra-Nr4",
+   "signpost": 0,
+   "metric": "operating_expenses",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N20-Terra-Nr4",
+   "signpost": 1,
+   "metric": "capex",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N20-Terra-Nr4",
+   "signpost": 2,
+   "metric": "inventory",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N21-Astra-Nr4",
+   "signpost": 0,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-12-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N21-Astra-Nr4",
+   "signpost": 1,
+   "metric": "financing_cash_flow",
+   "period_end": "2025-03-31",
+   "grade": "coarse"
+  },
+  {
+   "card": "N21-Astra-Nr4",
+   "signpost": 2,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N21-Terra-Nr4",
+   "signpost": 0,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-09-30",
+   "grade": "partial"
+  },
+  {
+   "card": "N21-Terra-Nr4",
+   "signpost": 1,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-12-31",
+   "grade": "partial"
+  },
+  {
+   "card": "N21-Terra-Nr4",
+   "signpost": 2,
+   "metric": "financing_cash_flow",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N22-Astra-Nr4",
+   "signpost": 0,
+   "metric": "stock_issuance_proceeds",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N22-Terra-Nr4",
+   "signpost": 0,
+   "metric": "investments_fair_value",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N22-Terra-Nr4",
+   "signpost": 1,
+   "metric": "investment_income",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N23-Terra-Nr4",
+   "signpost": 1,
+   "metric": "interest_expense",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N23-Terra-Nr4",
+   "signpost": 2,
+   "metric": "fhlb_bonds",
+   "period_end": "2024-09-30",
+   "grade": "coarse"
+  },
+  {
+   "card": "N24-Terra-Nr4",
+   "signpost": 1,
+   "metric": "impairment_charges",
+   "period_end": "2024-09-30",
+   "grade": "tight"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # Stance dossiers: a hypothesis card with its playbook, the issuer's filed numbers and a valuation reading
 
-Status: **built on 2026-12-13 and run on 1,460 cards.** The module itself calls no model. Most dossiers below were built from cards and playbooks that earlier studies had already produced. The one paid step was running the fixed decomposer on the 48 cards of the review-and-patch arm (Nr4) and on the 48 native cards of the same events, US$2.06 in total.
+Status: **built on 2026-12-13 and run on 1,460 cards.** The module itself calls no model. Most dossiers below were built from cards and playbooks that earlier studies had already produced. Two steps were paid: the fixed decomposer on the 48 cards of the review-and-patch arm (Nr4) and on the 48 native cards of the same events, US$2.06; and the writer's first run on the 48 Nr4 cards, US$1.85.
 
 ## Why
 
@@ -100,7 +100,7 @@ Run on 2026-12-13 with the fixed decomposer (`claude-sonnet-5-5`), on dev72's 24
 - **What the unmapped claims are.** Of the 34 Nr4 abstentions: 20 name a line item or note figure with no mapped concept, 8 are events with no number, 4 are company-defined operating metrics (occupancy, same-store sales, output), 2 state no direction. By my reading of the 34 reasons, about half name something a broader filed number could stand in for: proceeds from share issuance, debt repaid, restructuring and impairment charges, revenue for an occupancy claim. That is a reading, not a count from a rule.
 - **Settled signposts, for the record only.** Nr4: 16 settled, mean ranked probability score 0.215 against 0.226 for uniform probabilities. Native: 11 settled, 0.254 against 0.232. The events are inside the backbones' training data, the probabilities come from a fixed rule, and the counts are small. This says nothing about which arm forecasts better.
 
-## A writer for the dossier (built, not run)
+## A writer for the dossier (first run 2026-12-13)
 
 `research/stance_writer.py` is a second way to get a playbook from a card. It exists because the fixed decomposer abstains on 34 of the 48 Nr4 cards, 20 of them because the card names an item outside the 25 mapped concepts. The decomposer stays as it is: it is the instrument the holdout is scored with.
 
@@ -113,7 +113,36 @@ What stays the same: the quoted sentence must be a verbatim piece of the card, t
 
 The wider list exists only inside `stance_writer.vocabulary()`. Outside it the playbook module has its 25 metrics and the decomposer's prompt is unchanged; a test checks both.
 
-**Status.** Code and 8 offline tests. No model call has been made, so nothing is known yet about coverage or about how often a proxy misreads the card. A writer that sees more can also invent more, so its records must not be compared with the decomposer's as if they measured the same thing, and must not be used to score arms against each other.
+**First run: the 48 Nr4 cards of dev72 (Terra and Astra), 49 calls, US$1.85.** The quote was US$1.7 with a cap of 70 calls.
+
+| | fixed decomposer | writer |
+|---|---:|---:|
+| cards with a playbook | 14 | 37 |
+| signposts | 19 | 84 |
+| of them proxies | 0 | 58 |
+| cards whose signposts are all proxies | 0 | 18 |
+| cards with a signpost on the core claim | — | 25 |
+| signposts settled by XBRL | 16 | 76 |
+| cards with a valuation reading | 13 | 37 |
+| cards with records for the product | 0 | 4 |
+
+The 11 abstentions are claims on operating measures no statement carries (store openings, occupancy, a filing date) or cards that state no direction.
+
+**The coverage is mostly proxies, and most proxies are coarse.** I read each of the 58 against its card ([`results/dev72-Nr4-written-proxy-reading.json`](results/dev72-Nr4-written-proxy-reading.json)). This is one reading, by the session that ran the writer, not blind to the arm.
+
+| Grade | Count | What it means | Example |
+|---|---:|---|---|
+| tight | 12 | a direct accounting relation; the number would mostly not move this way if the claim were false | share-issuance proceeds for "the company sells stock under the new ATM" (N01) |
+| partial | 7 | one-sided or mistimed | acquisition payments for "signs an acquisition agreement": payment follows closing, not signing (N14) |
+| coarse | 38 | a consolidated line that mostly moves for other reasons | total revenue for "same-store cash rent rises" at a REIT that buys and sells properties (N03) |
+| misread | 1 | the signpost does not say what the sentence says | an inequality across three quantities turned into "operating cash flow flat" (N19 Astra) |
+
+- **What the count is worth.** 19 cards have at least one signpost that is not a proxy, against the decomposer's 14. Adding tight proxies gives 24 of 48. The jump to 37 comes from coarse proxies.
+- **The writer does say so.** Every proxy carries its confound, and several say outright that crossing the threshold would not establish the claim (N22 Astra).
+- **Ratios split into parts.** A playbook metric can be a sum or a difference, not a ratio. "SG&A as a share of revenue falls" became one signpost on SG&A and one on revenue (N10), and neither settles the ratio.
+- **Settlement of a coarse proxy says little.** 76 of the 84 signposts settle, because dev72's events are from 2024. A settled coarse proxy reports that a consolidated line moved, not that the card was right. The dossier prints the confound under each one; nothing downstream discounts it yet.
+
+The writer's records still must not be compared with the decomposer's as if they measured the same thing, and must not be used to score arms against each other.
 
 **An asymmetry the proxies expose.** An item listed only when it happens has no fact in a period where it did not happen. "The company sold stock" can settle; "the company sold none" cannot, because the filing has no line. The page now says when the period's report is in and the line is missing, and does not settle it. This already occurs once in the Nr4 dossiers built from the decomposer and twice in the native ones.
 
@@ -150,7 +179,7 @@ US$2.06, all for the decomposer: 50 calls for the 48 Nr4 cards (US$1.13) and 51 
 ## Next
 
 1. ~~Decompose the Nr4 cards.~~ Done; see above.
-2. **Run the writer.** It is built (see above). The first run is the 48 Nr4 cards: count how many get a playbook, how many signposts are proxies, and read every proxy against its card before trusting the count. Setting thresholds from the issuer's own numbers is left out on purpose; that would be forecasting.
+2. ~~Run the writer.~~ Done; see above. What it leaves open: a grade on each proxy (the writer could be asked for it, and a reader would still have to check), ratio metrics in the playbook schema, and a rule for how much a settled coarse proxy should count. Setting thresholds from the issuer's own numbers is left out on purpose; that would be forecasting.
 3. **Combine stances into a value range.** Weight each stance by its probability and give one range per card. This needs a rule for signposts that disagree.
 4. **Import into the workbench.** The driver-link records validate against the product's schema, but nothing loads them into a research case yet, and the evidence ids (`sec:<accession>`) do not exist as documents in the store.
 
