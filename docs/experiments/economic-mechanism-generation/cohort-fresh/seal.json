@@ -1,0 +1,72 @@
+{
+ "sealed_at": "2026-12-13T11:06:25+00:00",
+ "base_commit": "82f7a79277cc6a4316ecb0bd4609809121f86428",
+ "user_agent": {
+  "sha256": "f04f7c8356364ddf6aa4b1faaba4f1517a3f131bbf7f4bc1c1d48201353eecb9",
+  "redacted": "contact email; public repository"
+ },
+ "salt": "econgen-2026q4-fresh",
+ "window": [
+  "2026-12-05",
+  "2026-12-11"
+ ],
+ "master_index": {
+  "url": "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx",
+  "sha256": "53196f5522cf2d3ec561373c38ec6b60efbf181d02bb008fe17f28bdcb7adcee",
+  "filings_in_window": 1062,
+  "examined": 312
+ },
+ "rules": {
+  "sizes": {
+   "fresh": 48
+  },
+  "group_caps": {
+   "fresh": 12
+  },
+  "groups": {
+   "1.01": "agreements",
+   "2.01": "transactions",
+   "2.05": "transactions",
+   "2.06": "transactions",
+   "2.03": "financing",
+   "3.02": "financing",
+   "5.02": "leadership",
+   "7.01": "other disclosures",
+   "8.01": "other disclosures"
+  },
+  "min_section_chars": 620,
+  "max_excerpt_chars": 2100,
+  "non_operating": "\\b(?:20\\d\\d-[A-Z0-9]{1,4}|RECEIVABLES|AUTO (?:LOAN|LEASE)|MASTER TRUST|ISSUING ENTITY|DEPOSITOR|ETF|FUND)\\b"
+ },
+ "outcomes": {
+  "fresh": 48,
+  "no_eligible_item": 97,
+  "excluded_cik": 41,
+  "group_cap": 112,
+  "non_operating": 2,
+  "repeat_issuer": 4,
+  "full": 8
+ },
+ "groups": {
+  "fresh": {
+   "leadership": 12,
+   "financing": 10,
+   "other disclosures": 12,
+   "agreements": 12,
+   "transactions": 2
+  }
+ },
+ "excluded_issuers": {
+  "ciks": 638,
+  "names": 238
+ },
+ "files": {
+  "fresh.json": "c8df50e779bd6d591d59c13cb00988ce6d074ef6159bbe8865848d2ebc139980",
+  "exclusions.json": "c26072275237adcadca7e0bdc25fbac4dc71efe7a94424d09b00ef87b624961a",
+  "cohort-log.csv": "9e65636587737eea84f59305b627458be7d2f95974bdc88088960b2fd6e200c7"
+ },
+ "code": {
+  "research/economic_eval_cohort.py": "9b69422c018ba58fc1c62a646bfe367d824ddbd2ad6b483039853c2519deabe9",
+  "research/economic_generation.py": "da5e1cc29a6ad68e06842ff371430b785066d04bd9ebecce44bfced4bc8658ef"
+ }
+}

@@ -166,3 +166,35 @@ def test_cohort_step_draws_seals_and_redacts_with_a_fake_edgar(tmp_path, monkeyp
     assert cohort.SIZES != {"fresh": 3}  # the sealed builder's own settings are back
     with pytest.raises(FileExistsError):
         fr.build_cohort(root, tmp_path / "cache", agent, workers=1)
+
+
+def test_the_whole_run_offline_with_a_fake_model(tmp_path):
+    """Generate, judge and report through the real arm modules, with a transport that answers by schema."""
+    from research import economic_eval_revise as rv
+
+    def transport(model, prompt, schema):
+        fields = schema["properties"]
+        if "vote" in fields:
+            answer = {"vote": "A", "reason": "較能區分替代解釋"}
+        else:
+            tag = "審稿後" if "issues" in fields else "二稿" if '"draft"' in prompt else "初稿"
+            answer = {field: f"{field}：{tag}的內容" for field in ev.FIELDS}
+            if "issues" in fields:
+                answer["issues"] = [{"code": "no_rival", "note": "沒有替代解釋"}]
+        return answer, {"seconds": .1, "usage": {}, "cost_usd": .01}
+
+    store, orders = ev.Store(tmp_path / "out", transport=transport), fr.make_orders(EVENTS)
+    assert fr.generate(store, EVENTS, 2) == {"N": 4, "Nr4": 4, "Ng": 4, "Nx": 4}
+    for name, pair in fr.PAIRS.items():
+        for judge in fr.JUDGES:
+            ballots = rv.ballot_jobs(store, EVENTS, fr.BACKBONES, pair, judge, orders)
+            assert len(ballots) == 8
+            ev.dispatch(store, ev.judge_one, ballots, 2, f"test-{name}-{judge}")
+    summary = fr.report(store, EVENTS, orders)
+    assert all(c["pending"] == 0 and c["decided"] == 4 and not c["incomplete"] for c in summary["comparisons"])
+    # A always wins the first ballot and loses the swapped one, so every pair is a tie.
+    assert all(c["tie"] == 4 for c in summary["comparisons"])
+    assert summary["decision"]["primary"]["outcome"] == "not_confirmed"
+    assert summary["nr4_cards"]["delivered"] == 4 and summary["numbers"]["cards"]["Nr4"] == 4
+    assert summary["spent_usd"] == pytest.approx(.01 * (4 * 4 + 6 * 8), abs=.02)
+    assert rv.ballot_jobs(store, EVENTS, fr.BACKBONES, fr.PAIRS["Nr4vN"], "sol", orders) == []
