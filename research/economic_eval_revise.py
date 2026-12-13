@@ -65,14 +65,19 @@ PROMPT = (
     "1. 沒有被列為缺陷的欄位照抄 draft 原文。不要為求保險把具體說法改成籠統說法，"
     "也不要刪掉 draft 已有的具體營運環節、門檻、日期或算式。\n"
     "2. no_rival：在 condition 補上主要替代解釋，以及哪項公開觀察能區分兩者。\n"
-    "3. trivial_prediction、self_report_only：把 prediction 改成替代解釋下不會出現的結果，"
-    "門檻取自 evidence 已有的數字、日期或基準；invalidation 寫相反而且同樣可以核對的結果。\n"
+    "3. trivial_prediction、self_report_only：把 prediction 改成首選假說成立時在研究期間內會出現、"
+    "替代解釋下不會出現的結果；invalidation 寫相反而且同樣可以核對的結果。"
+    "門檻只能用與主張有直接經濟關係的數字、日期或基準，不可借用無關的數字。"
+    "evidence 沒有合用的門檻時，保留 draft 的具體預測，改為指明要比較的指標、基準期間和方向。"
+    "不可把預測改得比證據所能支持的更激進，也不可改成「目前無法設定預測」。\n"
     "4. check_not_today：public_check 第一步寫今天就能查的既有公開文件"
     "（例如最近一期 10-Q 或 10-K、公告附件、主管機關公開紀錄），指明要取的數字或條款，"
-    "以及查到什麼會改變判斷；研究期間的後續追蹤列在其後。\n"
+    "以及查到什麼會改變判斷；不可只是重讀 evidence 已提供的內容。研究期間的後續追蹤列在其後。\n"
     "5. vague_mechanism、unsupported_leap、wrong_metric、period_mismatch：改成有 evidence 依據、"
     "對這類公司最直接的營運環節、指標與期間；沒有依據的推論標明待查。\n"
-    "6. 不得新增 evidence 沒有的數字或事件；推算要寫出算式。\n")
+    "6. 不得新增 evidence 沒有的數字或事件；推算要寫出算式。\n"
+    "7. 定稿各欄位要互相一致：改了 mechanism，condition、prediction、invalidation 與 financial_effect "
+    "就要對應同一個機制。\n")
 ISSUE = ev._object(code={"type": "string", "enum": list(CODES)}, note={"type": "string"})
 # The defect list comes first, so the model reviews before it writes the card.
 SCHEMA = ev._object(issues={"type": "array", "items": ISSUE}, **{field: {"type": "string"} for field in ev.FIELDS})
