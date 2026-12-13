@@ -40,6 +40,7 @@ OUTPUT = Path("output/stance-dossier")
 TAX = 0.21      # US statutory rate, applied to a pre-tax change when trailing net income is positive; else 0
 PER_YEAR = {"quarter": 4, "half": 2, "nine_months": 4 / 3, "year": 1}
 FLOAT_RANGE = (0.2, 5.0)    # market value over the last reported public float; outside it the price is suspect
+MIN_FLOAT = 1e6             # a reported public float below this is a tagging error (dollars entered in millions)
 STALE = 150                 # days from the latest balance sheet to the cutoff; a quarter plus its filing lag is about 135
 QUARTER = ("revenue", "gross_profit", "operating_income", "net_income", "eps_diluted", "diluted_shares",
            "operating_cash_flow", "capex", "interest_expense", "rd_expense", "sga_expense")
@@ -142,13 +143,16 @@ def profile(companyfacts: dict, as_of: date) -> dict | None:
     # a burn rate only when the issuer also loses money: a profitable utility with heavy capital spending
     # has negative free cash flow and no runway problem
     burn = -free / 12 if free is not None and free < 0 and (net or 0) <= 0 else None
-    shares = value(balance, "cover_shares") or value(balance, "shares_outstanding")
+    counts = [found for m in ("cover_shares", "shares_outstanding") if (found := balance[m]) and found["value"] > 0]
+    count = max(counts, key=lambda found: found["period_end"], default=None)
+    shares = count and count["value"]
     before = {m: value({m: cell(companyfacts, m, year_ago, d, as_of)}, m)
               for m, d in (("revenue", "quarter"), ("shares_outstanding", "instant"))}
     growth = lambda now, then: now / then - 1 if now is not None and then else None
     return {
         "entity": companyfacts.get("entityName"), "report": reports[-1], "period_end": end.isoformat(),
         "quarter": quarter, "trailing": year, "balance": balance, "shares": shares,
+        "shares_at": count and count["period_end"],
         "diluted": value(quarter, "diluted_shares") or shares, "tax_rate": TAX if (net or 0) > 0 else 0.0,
         "ratios": {
             "gross_margin": share("gross_profit"), "operating_margin": share("operating_income"),
@@ -179,6 +183,7 @@ def frame(prof: dict, price: dict | None) -> dict:
     cap = price["price"] * shares
     enterprise = cap + ratios["net_debt"] if ratios["net_debt"] is not None else None
     burn, floated = ratios["burn_per_month"], value(prof["balance"], "public_float")
+    floated = floated if floated and floated >= MIN_FLOAT else None
     out |= {
         "price": price, "market_cap": cap, "enterprise_value": enterprise,
         "pe": price["price"] / eps if (eps or 0) > 0 else None,
@@ -430,6 +435,8 @@ def build(ref: str, card: dict | None, event: dict, record: dict | None, company
             gaps.append("XBRL 沒有可用的流通股數（常見於多類別股份），無法由股價推得市值。")
         elif val["price_suspect"]:
             gaps.append(f"市值是最近申報公開流通市值的 {val['cap_to_public_float']:.1f} 倍，請確認股價未經分割調整。")
+        if price and prof["shares"] and (as_of - date.fromisoformat(prof["shares_at"])).days > STALE:
+            gaps.append(f"流通股數是 {prof['shares_at']} 的數字，距截止日超過 {STALE} 天；其後若有增發，市值會被低估。")
         if prof["ratios"]["debt"] is None:
             gaps.append("XBRL 沒有對應的借款科目，無法計算淨負債與企業價值；公司可能沒有借款，也可能用了其他科目。")
         if (as_of - date.fromisoformat(prof["period_end"])).days > STALE:

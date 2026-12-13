@@ -83,6 +83,11 @@ def record(*signposts, **over):
 PRICE = {"price": 68.8, "at": "2024-08-19", "source": "測試報價"}
 
 
+@pytest.fixture(autouse=True)
+def small_numbers(monkeypatch):
+    monkeypatch.setattr(do, "MIN_FLOAT", 100)   # the fixtures count in units, not millions
+
+
 def test_the_profile_reads_only_what_was_public_at_the_cutoff():
     prof = do.profile(profitable(), AS_OF)
     assert prof["period_end"] == "2024-06-30" and prof["report"]["filed"] == "2024-08-09"
@@ -94,7 +99,7 @@ def test_the_profile_reads_only_what_was_public_at_the_cutoff():
     assert (ratios["gross_margin"], ratios["incremental_margin"], ratios["operating_margin"]) == (.5, .5, .2)
     assert ratios["revenue_growth"] == pytest.approx(.2) and ratios["share_growth"] == 0
     assert (ratios["free_cash_flow"], ratios["net_debt"], ratios["runway_months"]) == (80, 100, None)
-    assert (prof["shares"], prof["diluted"], prof["tax_rate"]) == (10, 10, do.TAX)
+    assert (prof["shares"], prof["shares_at"], prof["diluted"], prof["tax_rate"]) == (10, "2024-06-30", 10, do.TAX)
     assert "short_term_debt" in prof["missing"] and "revenue" not in prof["missing"]
     assert do.profile(profitable(), date(2023, 1, 1)) is None
 
@@ -249,6 +254,17 @@ def test_a_dossier_keeps_every_part_and_says_what_is_missing():
         do.build("run/N01-Terra-Nr4", CARD, EVENT, None, profitable(), NOW, PRICE | {"at": "2024-08-21"})
     split = do.build("run/N01-Terra-Nr4", CARD, EVENT, None, profitable(), NOW, PRICE | {"price": 6880.0})
     assert split["valuation"]["price_suspect"] and any("分割" in gap for gap in split["gaps"])
+    dated = profitable()        # a cover page older than the balance sheet
+    dated["facts"]["dei"]["EntityCommonStockSharesOutstanding"] = {"units": {"shares": [
+        {"end": "2023-11-08", "val": 8, "filed": "2023-11-13", "accn": "A-2"}]}}
+    assert do.build("run/N01-Terra-Nr4", CARD, EVENT, None, dated, NOW, PRICE)["financials"]["shares"] == 10
+    dated["facts"]["us-gaap"].pop("CommonStockSharesOutstanding")
+    old = do.build("run/N01-Terra-Nr4", CARD, EVENT, None, dated, NOW, PRICE)
+    assert old["financials"]["shares"] == 8 and any("市值會被低估" in gap for gap in old["gaps"])
+    mistagged = do.profile(profitable(), AS_OF)     # a float entered as 33 dollars cannot make a price suspect
+    mistagged["balance"]["public_float"]["value"] = 33.0
+    assert do.frame(mistagged, PRICE | {"price": 6880.0}) | {"price_suspect": False, "cap_to_public_float": None} \
+        == do.frame(mistagged, PRICE | {"price": 6880.0})
     stale = do.build("run/N01-Terra-Nr4", CARD, EVENT | {"date": "2025-06-01"}, None, profitable(), date(2025, 7, 1))
     assert any("可能缺少較新的申報" in gap for gap in stale["gaps"]) and not any("較新" in gap for gap in full["gaps"])
     costs = do.build("run/N01-Terra-Nr4", CARD, EVENT, record(signpost(metric="interest_expense")), profitable(), NOW)

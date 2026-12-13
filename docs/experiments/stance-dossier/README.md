@@ -1,6 +1,6 @@
 # Stance dossiers: a hypothesis card with its playbook, the issuer's filed numbers and a valuation reading
 
-Status: **built and checked offline on 2026-12-13.** No model was called for this module. The dossiers below were built from cards and playbooks that earlier studies had already produced. The cards of the review-and-patch arm (Nr4) have no playbooks yet, and running the decomposer on them is the one step that costs money (see Next).
+Status: **built on 2026-12-13 and run on 1,460 cards.** The module itself calls no model. Most dossiers below were built from cards and playbooks that earlier studies had already produced. The one paid step was running the fixed decomposer on the 48 cards of the review-and-patch arm (Nr4) and on the 48 native cards of the same events, US$2.06 in total.
 
 ## Why
 
@@ -46,7 +46,7 @@ The playbook README lists valuation as not built. A card's own `public_check` fi
 
 **Method.** P/E when trailing diluted EPS is positive. Earnings growth when net income is positive but EPS is not, or is not reported (preferred dividends above net income, or no listed common stock). EV/sales when there is revenue but no profit. Cash runway and dilution otherwise.
 
-**Price.** Optional, from a file the researcher supplies: `{event id: {"price", "at", "source"}}`, dated on or before the cutoff. Market value is the price times the cover-page share count. If that is outside 0.2 to 5 times the last reported public float, the page says the price may be split-adjusted.
+**Price.** Optional, from a file the researcher supplies: `{event id: {"price", "at", "source"}}`, dated on or before the cutoff. Market value is the price times the more recent of the cover-page and balance-sheet share counts; the page warns when that count is more than 150 days old. If the market value is outside 0.2 to 5 times the last reported public float, the page says the price may be split-adjusted.
 
 **Against the stance.** The reading is arithmetic. A card can call a spending cut bearish because it reads the cut as forced, while the arithmetic shows higher earnings this quarter. The page marks every threshold where the two point in opposite directions, because that is where the card's argument is not about the amount itself.
 
@@ -70,6 +70,8 @@ All offline, from records already on disk. `now` is 2026-12-13.
 | holdout Nx | 336 | 322 | 78 | 114 | 51 | 0 |
 | **holdout, all** | **1,344** | **1,288** | **308** | **463** | **231** | **17** |
 | dev72 sample (the 20 cards decomposed on 2026-12-09) | 20 | 20 | 11 | 16 | 11 | 1 |
+| dev72 Nr4 (Terra and Astra × 24 events) | 48 | 48 | 14 | 19 | 13 | 0 |
+| dev72 N, the native cards of the same events | 48 | 48 | 11 | 15 | 9 | 0 |
 
 What this shows:
 
@@ -80,7 +82,23 @@ What this shows:
 - **The holdout signposts are all pending.** They settle from February 2027.
 - **On the dev72 sample the loop closes.** These are 2024 events. 15 of 16 signposts settled against later filings, 12 of 20 cards have a price, and 5 of the 11 playbooks had a provisional baseline that moved once the comparison period was filed.
 - **22 of 628 threshold readings point against the card's stance.**
-- **The price check works.** The dev72 price file holds 17 closes un-adjusted for the splits listed in the cached bars. One issuer (N21) split after the cached window; its market value came out at 13.9 times the public float and the page says so.
+- **The price check works.** The dev72 price file holds 17 closes un-adjusted for the splits listed in the cached bars. One issuer (N21) split after the cached window; its market value came out at 13.9 times the public float and the page says so. A reported public float below US$1 million is treated as a tagging error and ignored (one issuer reports 33 dollars).
+
+## Nr4 against the native cards
+
+Run on 2026-12-13 with the fixed decomposer (`claude-sonnet-5-5`), on dev72's 24 events for Terra and Astra. These are 2024 events, so most signposts have settled.
+
+| backbone | Nr4 cards with a playbook | native cards with a playbook | both | only Nr4 | only native | neither |
+|---|---|---|---|---|---|---|
+| Terra | 11 of 24 | 7 of 24 | 5 | 6 | 2 | 11 |
+| Astra | 3 of 24 | 4 of 24 | 3 | 0 | 1 | 20 |
+| both | 14 of 48 | 11 of 48 | 8 | 6 | 3 | 31 |
+
+- **No difference is shown.** Six events translate only for Nr4 and three only for the native card (exact sign test p = 0.51; Terra alone 6 against 2, p = 0.29).
+- **The reason for abstaining changes on Terra.** Native Terra cards mostly fail because they name no financial number (non-financial event 7, direction unstated 6 of 17). Nr4 Terra cards mostly fail because the number they name is outside the 25 mapped concepts (no standard concept 6, company-defined metric 3 of 13). Nr4's rule that thresholds be checkable from filed documents makes the claim concrete, and the claim then lands on a line item the playbook module cannot read.
+- **Astra's cards rarely translate under either arm.** Astra names specific items: the net proceeds of one at-the-market agreement, the principal repaid from one bond, the face value of one class of note (no standard concept: 14 of 21 Nr4 abstentions, 10 of 20 native).
+- **What the unmapped claims are.** Of the 34 Nr4 abstentions: 20 name a line item or note figure with no mapped concept, 8 are events with no number, 4 are company-defined operating metrics (occupancy, same-store sales, output), 2 state no direction. By my reading of the 34 reasons, about half name something a broader filed number could stand in for: proceeds from share issuance, debt repaid, restructuring and impairment charges, revenue for an occupancy claim. That is a reading, not a count from a rule.
+- **Settled signposts, for the record only.** Nr4: 16 settled, mean ranked probability score 0.215 against 0.226 for uniform probabilities. Native: 11 settled, 0.254 against 0.232. The events are inside the backbones' training data, the probabilities come from a fixed rule, and the counts are small. This says nothing about which arm forecasts better.
 
 ## Examples
 
@@ -91,9 +109,14 @@ Real output, unedited, from the dev72 sample:
 - [`examples/N24-Pactiv-operating-income.md`](examples/N24-Pactiv-operating-income.md): an operating-income signpost with records for the product and the effect the product computes.
 - [`examples/N01-Soleno-share-count.md`](examples/N01-Soleno-share-count.md): no revenue and no price. The reading stops at dilution.
 
+From the Nr4 cards:
+
+- [`examples/N05-CocaCola-Nr4-borrowings.md`](examples/N05-CocaCola-Nr4-borrowings.md): total borrowings and interest expense after a US$3 billion bond. One signpost settled for the bear case and one for the base case.
+- [`examples/N08-NiSource-Nr4-capex.md`](examples/N08-NiSource-Nr4-capex.md): the card reads higher capital spending as bullish for a utility; the cash arithmetic points the other way and the page says so.
+
 ## Limits
 
-- **Coverage.** A dossier is complete for about one card in six on the holdout (231 of 1,344 have both a playbook and a reading). This module does not change which cards translate.
+- **Coverage.** A dossier is complete for about one card in six on the holdout (231 of 1,344 have both a playbook and a reading) and for 13 of the 48 Nr4 cards. This module does not change which cards translate.
 - **Not validated.** Nothing here shows the readings are right. They are arithmetic on filed numbers under stated rules. No outcome has been scored.
 - **A sensitivity, not a target price.** Each reading takes one signpost alone, moves it from the baseline to a threshold, and holds the multiple constant. It does not combine signposts or weight stances by probability.
 - **Persistence is not decided.** The page gives the single-period figure and the annual figure "if it lasts". Which applies is the researcher's call.
@@ -105,11 +128,11 @@ Real output, unedited, from the dev72 sample:
 
 ## Cost
 
-US$0. No model call was made. A request to run the decomposer on the 48 Nr4 cards was not approved in the session and did not run.
+US$2.06, all for the decomposer: 50 calls for the 48 Nr4 cards (US$1.13) and 51 calls for the 48 native cards (US$0.92). The estimate given beforehand was US$1.8. Everything else ran offline.
 
 ## Next
 
-1. **Decompose the Nr4 cards** (dev72, Terra and Astra, 48 cards): about US$0.9 with the fixed decomposer. This gives dossiers for the arm being carried forward, and it shows whether Nr4's rule that thresholds be checkable from filed documents raises the share of cards that translate. Decomposing the native cards of the same events (another US$0.9) gives the comparison.
+1. ~~Decompose the Nr4 cards.~~ Done; see above.
 2. **A playbook written with the financial statements in view.** The decomposer only translates, by design, so that arms can be scored fairly. For the product, a writer that sees the profile could set thresholds from the issuer's own numbers instead of a default band, and could choose metrics the issuer actually reports. That would raise coverage. It needs model calls and its own check against inventing claims.
 3. **Combine stances into a value range.** Weight each stance by its probability and give one range per card. This needs a rule for signposts that disagree.
 4. **Import into the workbench.** The driver-link records validate against the product's schema, but nothing loads them into a research case yet, and the evidence ids (`sec:<accession>`) do not exist as documents in the store.
@@ -121,7 +144,7 @@ US$0. No model call was made. A request to run the decomposer on the 48 Nr4 card
 - `dev72-sample20.json`: the 20 card references of the dev72 sample.
 - `prices-dev72.json`: 17 closes on the last trading day before each dev72 event.
 - `results/`: the summary each build printed.
-- `examples/`: four dossiers.
+- `examples/`: six dossiers.
 
 ```
 python -m research.stance_dossier build --study dev72 --cards docs/experiments/stance-dossier/dev72-sample20.json \
