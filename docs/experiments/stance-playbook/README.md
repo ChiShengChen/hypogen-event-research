@@ -172,6 +172,7 @@ Why 999 cards abstained:
 - **Valuation.**
   - Each stance needs a value range. Forward P/E fails for loss-making issuers, so cash runway, dilution and EV/sales are needed as well.
   - Each playbook also needs the stance implied by the current price.
+  - A first step is in [`../stance-dossier/README.md`](../stance-dossier/README.md) (2026-12-13): what crossing each threshold is worth, by channel, with runway, dilution and EV/sales for loss-making issuers. It gives a sensitivity for each signpost, not a value range for each stance, and it does not say which stance the price implies.
 - **Segment-level resolution** from the filing's own XBRL instance.
 
 ## Reproduce
