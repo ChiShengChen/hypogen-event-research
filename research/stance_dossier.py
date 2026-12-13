@@ -13,12 +13,16 @@ A dossier is what a researcher needs to take one hypothesis forward. It holds fo
    change is also written as `OperatingBaseline` and `HypothesisDriverLink` records, and its effect is
    computed by research_app/earnings.py itself.
 
-Only `decompose` calls a model: it runs the fixed decomposer on cards that have no playbook yet. A price is
-optional and comes from a file the researcher supplies. Without one, the reading stops at earnings per share
-and percentages.
+Two commands call a model, and each gives a card a playbook. `decompose` runs the fixed decomposer, which
+only translates and abstains when the card's claim is not one of its 25 concepts. `write` runs
+research/stance_writer.py, which sees what the issuer files and may use a proxy; its records and dossiers go
+to a folder ending in `-written`. A price is optional and comes from a file the researcher supplies. Without
+one, the reading stops at earnings per share and percentages.
 
     python -m research.stance_dossier decompose --study dev72 --run dev72-revise-v4 --arm Nr4 --max-calls 60
     python -m research.stance_dossier build --study dev72 --run dev72-revise-v4 --arm Nr4 --now 2026-12-13
+    python -m research.stance_dossier write --study dev72 --run dev72-revise-v4 --arm Nr4 --max-calls 110
+    python -m research.stance_dossier build --study dev72 --run dev72-revise-v4 --arm Nr4 --written
     python -m research.stance_dossier build --study dev72 --cards sample.json --playbooks DIR --prices prices.json
 """
 from __future__ import annotations
@@ -33,6 +37,7 @@ from pathlib import Path
 from research import economic_eval as ev
 from research import stance_decompose as sd
 from research import stance_playbook as sp
+from research import stance_writer as sw
 from research_app import earnings
 from research_app.schema import DriverImpact, EarningsPlan, HypothesisDriverLink, OperatingBaseline
 
@@ -60,11 +65,19 @@ CHANNELS = {
     "short_term_debt": ("debt", 1), "long_term_debt": ("debt", 1), "notes_payable_current": ("debt", 1),
     "fhlb_advances": ("debt", 1), "operating_lease_current": ("debt", 1), "operating_lease_noncurrent": ("debt", 1),
     "shares_outstanding": ("shares", 1), "diluted_shares": ("shares", 1),
+    # the writer's wider list (stance_writer.EXTRA); equity, liabilities and working-capital balances have no channel
+    "stock_issuance_proceeds": ("cash", 1), "debt_proceeds": ("cash", 1), "debt_repayments": ("cash", -1),
+    "financing_cash_flow": ("cash", 1), "investing_cash_flow": ("cash", 1), "acquisitions_paid": ("cash", -1),
+    "dividends_paid": ("cash", -1), "trust_assets": ("cash", 1), "cost_of_revenue": ("pretax", -1),
+    "operating_expenses": ("pretax", -1), "restructuring_charges": ("pretax", -1), "impairment_charges": ("pretax", -1),
+    "stock_compensation": ("pretax", -1), "depreciation": ("pretax", -1), "pretax_income": ("pretax", 1),
+    "income_tax": ("net", -1), "fhlb_bonds": ("debt", 1), "fhlb_discount_notes": ("debt", 1),
 }
 # metric -> (DriverImpact metric in research_app.earnings, sign). The app models revenue, gross margin and
 # operating expenses, so a change in operating income enters as the opposite change in operating expenses.
 LEVERS = {"revenue": ("segment_revenue", 1), "gross_profit": ("gross_margin", 1), "rd_expense": ("opex", 1),
-          "sga_expense": ("opex", 1), "operating_income": ("opex", -1)}
+          "sga_expense": ("opex", 1), "operating_income": ("opex", -1), "cost_of_revenue": ("gross_margin", -1),
+          "restructuring_charges": ("opex", 1), "impairment_charges": ("opex", 1)}
 SEGMENT = "consolidated"
 # channel -> the effect whose sign says whether crossing a threshold helps a shareholder; debt has no such sign
 MAIN = {"revenue": "revenue", "pretax": "net_income", "net": "net_income", "eps": "eps", "cash": "cash",
@@ -98,14 +111,45 @@ def cell(companyfacts: dict, metric: str, end: date, duration: str, as_of: date)
             "accn": found["parts"][0]["accn"], "how": found["parts"][0]["how"]}
 
 
+def quarter_ends(end: date) -> list[date]:
+    return [end - timedelta(days=sp.STEP["quarter"] * step) for step in range(4)]
+
+
+def fiscal_year(companyfacts: dict, metric: str, end: date, as_of: date) -> dict | None:
+    """The latest fiscal year that ended within the past year."""
+    return next((found for day in quarter_ends(end) if (found := cell(companyfacts, metric, day, "year", as_of))), None)
+
+
 def trailing(companyfacts: dict, metric: str, end: date, as_of: date) -> dict | None:
-    """Four quarters ending at `end`; failing that, the latest fiscal year that ended within the past year."""
-    ends = [end - timedelta(days=sp.STEP["quarter"] * step) for step in range(4)]
-    quarters = [cell(companyfacts, metric, day, "quarter", as_of) for day in ends]
+    """Four quarters ending at `end`; failing that, the latest fiscal year."""
+    quarters = [cell(companyfacts, metric, day, "quarter", as_of) for day in quarter_ends(end)]
     if all(quarters):
         return quarters[0] | {"value": sum(q["value"] for q in quarters), "how": "four_quarters"}
-    year = next((found for day in ends if (found := cell(companyfacts, metric, day, "year", as_of))), None)
+    year = fiscal_year(companyfacts, metric, end, as_of)
     return year and year | {"how": "fiscal_year"}
+
+
+def latest_end(companyfacts: dict, as_of: date) -> date | None:
+    """The latest balance-sheet date public at the cutoff; None when no periodic report was public."""
+    reports = sd.calendar(companyfacts, as_of, 1)
+    sheets = [f.end for f in sp.facts(companyfacts, "Assets", "USD") if f.filed <= as_of]
+    return max(sheets) if sheets and reports else date.fromisoformat(reports[-1]["period_end"]) if reports else None
+
+
+def filed(companyfacts: dict, as_of: date) -> dict:
+    """Every metric of the current list that the issuer has filed, with its latest value at the cutoff.
+
+    A flow is the latest quarter, or the latest fiscal year when the quarter is not filed on its own.
+    """
+    end, out = latest_end(companyfacts, as_of), {}
+    for name, (kind, _, _) in sp.METRICS.items() if end else ():
+        duration = "instant" if kind == "instant" else "quarter"
+        found = cell(companyfacts, name, end, duration, as_of)
+        if not found and kind != "instant":
+            found, duration = fiscal_year(companyfacts, name, end, as_of), "year"
+        if found:
+            out[name] = {"value": found["value"], "period_end": found["period_end"], "duration": duration}
+    return out
 
 
 def cover(companyfacts: dict, concept: str, unit: str, as_of: date) -> dict | None:
@@ -121,11 +165,9 @@ def cover(companyfacts: dict, concept: str, unit: str, as_of: date) -> dict | No
 
 def profile(companyfacts: dict, as_of: date) -> dict | None:
     """The issuer's statements as public at the cutoff; None when no periodic report was public."""
-    reports = sd.calendar(companyfacts, as_of, 1)
-    if not reports:
+    reports, end = sd.calendar(companyfacts, as_of, 1), latest_end(companyfacts, as_of)
+    if not end:
         return None
-    sheets = [f.end for f in sp.facts(companyfacts, "Assets", "USD") if f.filed <= as_of]
-    end = max(sheets) if sheets else date.fromisoformat(reports[-1]["period_end"])
     year_ago = end - timedelta(days=365)
     quarter = {m: cell(companyfacts, m, end, "quarter", as_of) for m in QUARTER}
     year = {m: trailing(companyfacts, m, end, as_of) for m in TRAILING}
@@ -283,6 +325,10 @@ def signpost_row(companyfacts: dict, s: sp.Signpost, note: dict, as_of: date, no
     settled = sp.resolve_signpost(companyfacts, s, as_of, now)
     final = (settled.get("baseline") or {}).get("value")     # the comparison value the settling filing reports
     edges = thresholds(s, final) if settled["status"] == "resolved" else (None, None)
+    # An item that is listed only when it happens (a stock sale, a repayment, a charge) has no fact in a period
+    # where it did not happen, so "none" can never settle. Say when the period's report is in without the line.
+    report = (sp.value(companyfacts, "total_assets", s.period_end, "instant", sp.known(now))[1]
+              if settled["status"] in ("pending", "not_reported") else None)
     found = single(s.metric, CHANNELS)
     reading = {"channel": found[0] if found else None}
     if found and prof and start is not None:
@@ -306,7 +352,8 @@ def signpost_row(companyfacts: dict, s: sp.Signpost, note: dict, as_of: date, no
         "resolution": {key: settled.get(key) for key in ("status", "zone", "supports", "deviation",
                                                          "true_before_event")}
         | {"actual": (settled.get("actual") or {}).get("value"), "filed": (settled.get("actual") or {}).get("filed"),
-           "baseline": final, "thresholds": {"lower": edges[0], "upper": edges[1]}},
+           "baseline": final, "thresholds": {"lower": edges[0], "upper": edges[1]},
+           "report_without_metric": report and report["filed"]},
     }
 
 
@@ -406,6 +453,7 @@ def driver_links(event: dict, core_claim: str, card: dict, signposts: list[sp.Si
 # ------------------------------------------------------------------ the dossier
 
 
+@sw.vocabulary()
 def build(ref: str, card: dict | None, event: dict, record: dict | None, companyfacts: dict, now: date,
           price: dict | None = None) -> dict:
     as_of = date.fromisoformat(event["date"])
@@ -477,6 +525,14 @@ LABELS = {
     "operating_lease_current": "流動租賃負債", "operating_lease_noncurrent": "非流動租賃負債",
     "shares_outstanding": "流通股數", "total_assets": "總資產", "fhlb_advances": "FHLB 借款",
     "investments_fair_value": "投資（公允價值）", "cover_shares": "封面頁流通股數", "public_float": "公開流通市值",
+    "stock_issuance_proceeds": "發行股票所得", "debt_proceeds": "舉借債務所得", "debt_repayments": "償還借款",
+    "financing_cash_flow": "融資現金流", "investing_cash_flow": "投資現金流", "acquisitions_paid": "併購支付現金",
+    "dividends_paid": "支付股利", "cost_of_revenue": "營業成本", "operating_expenses": "營業費用",
+    "restructuring_charges": "重組費用", "impairment_charges": "減損損失", "stock_compensation": "股份報酬費用",
+    "depreciation": "折舊與攤銷", "pretax_income": "稅前損益", "income_tax": "所得稅費用",
+    "stockholders_equity": "股東權益", "total_liabilities": "總負債", "inventory": "存貨", "receivables": "應收帳款",
+    "deferred_revenue": "合約負債", "trust_assets": "信託帳戶資產", "fhlb_bonds": "FHLB 聯合債券",
+    "fhlb_discount_notes": "FHLB 貼現票據",
 }
 UNITS = {"USD": "美元", "shares": "股", "USD/shares": "美元"}
 CARD = {"mechanism": "機制", "condition": "成立條件", "prediction": "預測", "invalidation": "失效條件",
@@ -545,6 +601,7 @@ def zone_range(row: dict, zones: list[str]) -> str:
             ("below", "above"): f"低於 {low} 或高於 {high}"}.get(tuple(zones), "任何結果")
 
 
+@sw.vocabulary()
 def render(d: dict) -> str:
     prof, val, book = d["financials"], d["valuation"], d["playbook"]
     lines = [f"# {d['issuer']}（{d['event']}）研究包", "",
@@ -560,6 +617,8 @@ def render(d: dict) -> str:
         base, text = row["baseline"], lambda edge: amount_text(edge, row["metric"])
         lines += [f"### 路標 {index}：{label(row['metric'])}（{row['period_end']}，{DURATION[row['duration']]}）", "",
                   f"卡片原句：「{row['source_text']}」", "",
+                  *([f"替代指標：清單沒有這句主張的對應科目，改看{label(row['metric'])}。它還會受這些因素影響：{row['confound']}", ""]
+                    if row.get("origin") == "proxy" else []),
                   f"基準：{text(base['value']) if base else '—'}"
                   + (f"，{base['period_end']} 期，{base['filed']} 申報" if base else "") + BASELINE[row["baseline_status"]]
                   + ("。門檻取自卡片。" if row.get("magnitude_from_card") else "。卡片沒有寫幅度，門檻用預設帶寬。")
@@ -574,7 +633,10 @@ def render(d: dict) -> str:
                    f"{text(settled['thresholds']['upper'])}；" if moved else "")
                   + f"{settled['filed']} 申報 {text(settled['actual'])}，落在「{ZONE[settled['zone']]}」，"
                   f"支持{STANCE[settled['supports']]}" + ("（事件前已成立）" if settled["true_before_event"] else "")
-                  if settled["status"] == "resolved" else STATUS[settled["status"]])
+                  if settled["status"] == "resolved" else STATUS[settled["status"]] + (
+                      f"；該期財報已於 {settled['report_without_metric']} 申報，但讀不到這個科目的當期數字。"
+                      "只在發生時才列示的項目，這通常代表金額為零；這裡不自動結算"
+                      if settled.get("report_without_metric") else ""))
         lines += ["", f"預計申報 {row['expected_filing'] or '—'}，最晚 {row['deadline']}。結算：{result}。", ""]
     if book["signposts"]:
         lines += ["### 三種立場各自需要看到什麼", ""]
@@ -674,7 +736,9 @@ def summarize(dossiers: list[dict]) -> dict:
         "with_playbook": count(lambda d: d["playbook"]["signposts"]),
         "playbook_status": {s: count(lambda d: d["playbook"]["status"] == s)
                             for s in sorted({d["playbook"]["status"] for d in dossiers})},
-        "signposts": len(rows), "resolution": statuses,
+        "signposts": len(rows), "proxy_signposts": sum(row.get("origin") == "proxy" for row in rows),
+        "resolution": statuses,
+        "report_without_metric": sum(bool(row["resolution"].get("report_without_metric")) for row in rows),
         "with_valuation_reading": count(lambda d: any("lower" in r["valuation"] or "upper" in r["valuation"]
                                                       for r in d["playbook"]["signposts"])),
         "with_price": count(lambda d: (d["valuation"] or {}).get("price")),
@@ -685,7 +749,7 @@ def summarize(dossiers: list[dict]) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("decompose", "build"))
+    parser.add_argument("command", choices=("decompose", "write", "build"))
     parser.add_argument("--study", required=True, choices=ev.STUDIES)
     parser.add_argument("--run", help="the folder under output/economic-generation-eval holding the cards")
     parser.add_argument("--arm")
@@ -698,6 +762,7 @@ def main() -> None:
     parser.add_argument("--playbooks", type=Path, help="folder of decomposer records; default: <output>/playbooks")
     parser.add_argument("--cache", type=Path, help="companyfacts folder; default: <root>/output/stance-playbook/companyfacts")
     parser.add_argument("--prices", type=Path, help='JSON: {event id: {"price": 12.3, "at": "2024-07-01", "source": "..."}}')
+    parser.add_argument("--written", action="store_true", help="build from the writer's records, in <...>-written")
     parser.add_argument("--now", type=date.fromisoformat, default=date.today())
     parser.add_argument("--model", default=sd.MODEL)
     parser.add_argument("--workers", type=int, default=4)
@@ -707,23 +772,38 @@ def main() -> None:
         parser.error("give --cards, or --run and --arm")
     refs = (json.loads(args.cards.read_text()) if args.cards else
             card_refs(args.root, args.run, args.arm, args.backbones.split(",") if args.backbones else None))
-    out = args.output or args.root / OUTPUT / (args.cards.stem if args.cards else f"{args.run}-{args.arm}")
+    tag = (args.cards.stem if args.cards else f"{args.run}-{args.arm}") + (
+        "-written" if args.command == "write" or args.written else "")
+    out = args.output or args.root / OUTPUT / tag
     cache = args.cache or args.root / sp.CACHE
     events = {e["id"]: e for e in ev.load_events(args.events_root or args.root, args.study)[0]}
     name = lambda ref: ref.replace("/", "--")
     event_of = lambda ref: events[ref.split("/")[1].split("-")[0]]
-    if args.command == "decompose":
+    if args.command in ("decompose", "write"):
         store = ev.Store(out, transport=ev.route, max_calls=args.max_calls)
         (out / "playbooks").mkdir(exist_ok=True)
 
+        def record(ref: str) -> dict:
+            event = event_of(ref)
+            if args.command == "decompose":
+                return sd.decompose(store, args.root, ref, event, cache, args.model)
+            facts, as_of = sp.cache_path(cache, event["cik"]), date.fromisoformat(event["date"])
+            facts = json.loads(facts.read_text()) if facts.exists() else {}
+            return sw.write(store, ref, json.loads(sd.card_path(args.root, ref).read_text())["card"], event,
+                            sd.calendar(facts, as_of), filed(facts, as_of), args.model)
+
         def one(_, ref: str) -> None:
             try:
-                store.write(f"playbooks/{name(ref)}.json",
-                            sd.decompose(store, args.root, ref, event_of(ref), cache, args.model))
+                store.write(f"playbooks/{name(ref)}.json", record(ref))
             except Exception:
                 pass    # logged in the ledger; a later run retries it
 
-        ev.dispatch(store, one, [(ref,) for ref in refs], args.workers, hashlib.sha256(b"stance-dossier").hexdigest())
+        seed = hashlib.sha256(b"stance-dossier").hexdigest()
+        if args.command == "write":     # one block around the batch: leaving it removes the list for every worker
+            with sw.vocabulary():
+                ev.dispatch(store, one, [(ref,) for ref in refs], args.workers, seed)
+        else:
+            ev.dispatch(store, one, [(ref,) for ref in refs], args.workers, seed)
         done = [json.loads(p.read_text())["status"] for p in sorted((out / "playbooks").glob("*.json"))]
         print(json.dumps(sd.spend(out) | {"cards": len(refs), "status": {s: done.count(s) for s in sorted(set(done))}},
                          indent=1))

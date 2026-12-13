@@ -100,6 +100,23 @@ Run on 2026-12-13 with the fixed decomposer (`claude-sonnet-5-5`), on dev72's 24
 - **What the unmapped claims are.** Of the 34 Nr4 abstentions: 20 name a line item or note figure with no mapped concept, 8 are events with no number, 4 are company-defined operating metrics (occupancy, same-store sales, output), 2 state no direction. By my reading of the 34 reasons, about half name something a broader filed number could stand in for: proceeds from share issuance, debt repaid, restructuring and impairment charges, revenue for an occupancy claim. That is a reading, not a count from a rule.
 - **Settled signposts, for the record only.** Nr4: 16 settled, mean ranked probability score 0.215 against 0.226 for uniform probabilities. Native: 11 settled, 0.254 against 0.232. The events are inside the backbones' training data, the probabilities come from a fixed rule, and the counts are small. This says nothing about which arm forecasts better.
 
+## A writer for the dossier (built, not run)
+
+`research/stance_writer.py` is a second way to get a playbook from a card. It exists because the fixed decomposer abstains on 34 of the 48 Nr4 cards, 20 of them because the card names an item outside the 25 mapped concepts. The decomposer stays as it is: it is the instrument the holdout is scored with.
+
+The writer differs in two ways:
+
+1. **It sees what the issuer files.** The prompt lists every metric the issuer reported before the cutoff, with the latest value and its period. The list is wider: 23 more us-gaap concepts (proceeds from share issuance, debt raised and repaid, financing and investing cash flow, acquisitions, dividends, cost of revenue, operating expenses, restructuring, impairment, stock compensation, depreciation, pretax income, tax, equity, total liabilities, inventory, receivables, deferred revenue, trust assets, two FHLB obligations). On the 48 Nr4 cards the prompt lists 14 to 33 metrics per issuer (median 26), of which 6 to 16 come from the wider list.
+2. **It may use a proxy.** When the card's claim falls on an item with no concept (the proceeds of one at-the-market agreement, the principal of one bond, an occupancy rate), the writer may name the filed number with a direct accounting relation to it. The signpost is then marked `proxy` and must state what else moves that number. The page prints this under the card's sentence.
+
+What stays the same: the quoted sentence must be a verbatim piece of the card, the period must be reported after the cutoff, the direction is the card's, probabilities come from the same fixed rule, and thresholds are filled only when the card states them. The writer does not forecast. A claim that something happens at all (any stock sold, any debt repaid) is asked as a level against zero, because zero is the card's own threshold.
+
+The wider list exists only inside `stance_writer.vocabulary()`. Outside it the playbook module has its 25 metrics and the decomposer's prompt is unchanged; a test checks both.
+
+**Status.** Code and 8 offline tests. No model call has been made, so nothing is known yet about coverage or about how often a proxy misreads the card. A writer that sees more can also invent more, so its records must not be compared with the decomposer's as if they measured the same thing, and must not be used to score arms against each other.
+
+**An asymmetry the proxies expose.** An item listed only when it happens has no fact in a period where it did not happen. "The company sold stock" can settle; "the company sold none" cannot, because the filing has no line. The page now says when the period's report is in and the line is missing, and does not settle it. This already occurs once in the Nr4 dossiers built from the decomposer and twice in the native ones.
+
 ## Examples
 
 Real output, unedited, from the dev72 sample:
@@ -133,14 +150,15 @@ US$2.06, all for the decomposer: 50 calls for the 48 Nr4 cards (US$1.13) and 51 
 ## Next
 
 1. ~~Decompose the Nr4 cards.~~ Done; see above.
-2. **A playbook written with the financial statements in view.** The decomposer only translates, by design, so that arms can be scored fairly. For the product, a writer that sees the profile could set thresholds from the issuer's own numbers instead of a default band, and could choose metrics the issuer actually reports. That would raise coverage. It needs model calls and its own check against inventing claims.
+2. **Run the writer.** It is built (see above). The first run is the 48 Nr4 cards: count how many get a playbook, how many signposts are proxies, and read every proxy against its card before trusting the count. Setting thresholds from the issuer's own numbers is left out on purpose; that would be forecasting.
 3. **Combine stances into a value range.** Weight each stance by its probability and give one range per card. This needs a rule for signposts that disagree.
 4. **Import into the workbench.** The driver-link records validate against the product's schema, but nothing loads them into a research case yet, and the evidence ids (`sec:<accession>`) do not exist as documents in the store.
 
 ## Files
 
-- `research/stance_dossier.py`: `profile`, `frame`, `signpost_row`, `stances`, `driver_links`, `build`, `render`, and the commands `decompose` and `build`.
-- `tests/test_stance_dossier.py`: 9 offline tests.
+- `research/stance_dossier.py`: `profile`, `frame`, `filed`, `signpost_row`, `stances`, `driver_links`, `build`, `render`, and the commands `decompose`, `write` and `build`.
+- `research/stance_writer.py`: the wider metric list, `vocabulary`, `check`, `prompt`, `write`.
+- `tests/test_stance_dossier.py`: 9 offline tests. `tests/test_stance_writer.py`: 8 offline tests.
 - `dev72-sample20.json`: the 20 card references of the dev72 sample.
 - `prices-dev72.json`: 17 closes on the last trading day before each dev72 event.
 - `results/`: the summary each build printed.
@@ -152,4 +170,7 @@ python -m research.stance_dossier build --study dev72 --cards docs/experiments/s
     --prices docs/experiments/stance-dossier/prices-dev72.json --now 2026-12-13
 python -m research.stance_dossier build --study holdout --run holdout --arm N --root <root> --events-root . \
     --playbooks <root>/output/stance-playbook/decompose/holdout/playbooks --now 2026-12-13
+# the writer (paid): records go to <root>/output/stance-dossier/<run>-<arm>-written
+python -m research.stance_dossier write --study dev72 --run dev72-revise-v4 --arm Nr4 --root <root> --events-root . --max-calls 70
+python -m research.stance_dossier build --study dev72 --run dev72-revise-v4 --arm Nr4 --written --root <root> --events-root .
 ```
