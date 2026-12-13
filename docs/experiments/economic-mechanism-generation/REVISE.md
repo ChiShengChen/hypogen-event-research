@@ -8,6 +8,7 @@ Status: **development result, 2026-12-13. Not a confirmation.** Production stays
 - **A defect list adds to a second pass.** Against a generic second pass with the same extra call (Ng), Nr scores 0.68 (21 wins, 7 ties, 8 losses; sign test p = 0.024).
 - **Nr is not shown to beat the research-lead instruction.** Against Nx on dev72, Nr scores 0.60 (CI 0.42 to 0.79, p = 0.38).
 - **The hypothesis itself rarely changes.** The patch adds a rival explanation, a threshold and a same-day check. In most pairs the judges describe the two mechanisms as the same.
+- **A third version (Nr3) removed the untraceable numbers and scored lower.** It also asked each new threshold to be attributable to the event, and the judge then found the thresholds uncheckable. On the same 36 events Nr3 scores 0.72 against N and 0.54 against Ng. Nr version 2 remains the best arm.
 - **The outcome is blind judge preference, and the defect list names what the judge rewards.** Scores this close to 1.0 show how readily these judges prefer the patched structure. They do not measure how much better the research is.
 
 ## Why this arm
@@ -102,6 +103,41 @@ The eight losses to Ng fall into three kinds:
 - **Three: Ng's free rewrite is more precise.** It gives a clearer attribution (N21), adds the dilution effect (N22), or defines proceeds net of commissions (DEV12).
 - **One: the event has no content.** DEV03 is an Item 7.01 notice with no identifiable event. Nr proposed a generic operating hypothesis; Ng said to read the full announcement first.
 
+## Version 3 (Nr3): the numbers are fixed, the thresholds got worse
+
+Nr3 (`research/economic_eval_revise_v3.py`, commit `88100b0`) is the same single extra call with three changes aimed at the two faults above:
+
+1. **Flagged numbers.** The audit rule runs on the draft first. The numbers it cannot trace go into the prompt, each to be replaced by the evidence's figure, derived with the arithmetic written out, or removed. A card that still carries one is sent back once with the reason.
+2. **Threshold tests.** Before the card, the schema asks three things of each threshold the patch adds or rewrites: what it asks beyond the mechanism's claim, what else moves the measure, and when the data is published. The rules then say to cut the extra requirement, to move to an item attributable to the event, and to stay inside the research horizon.
+3. **One more defect code,** `loose_definition`, for a measure whose definition is left open.
+
+The changes were written from Nr's losses on these 36 events, so this run is a regression check on tuning data, not a test.
+
+| Terra, `sol`, 36 events | Nr version 2 | Nr3 |
+|---|---:|---:|
+| vs N: win / tie / loss | 33 / 3 / 0 | 23 / 6 / 7 |
+| vs N: score (95% CI) | 0.958 (0.903–1.000) | 0.722 (0.583–0.847) |
+| vs Ng: win / tie / loss | 21 / 7 / 8 | 15 / 9 / 12 |
+| vs Ng: score (95% CI) | 0.681 (0.542–0.806) | 0.542 (0.403–0.681) |
+| Untraceable numbers in the 36 cards | 7 | 0 |
+| Median characters, dev72 / dev | 963 / 996 | 958 / 1,067 |
+| Seconds per call | 25 | 36 |
+| Cost per call, US$ | 0.010 | 0.015 |
+
+By set, Nr3 against N is 14 / 4 / 6 on dev72 and 9 / 2 / 1 on dev; against Ng it is 9 / 6 / 9 and 6 / 3 / 3. Nr3 and Nr were not judged against each other.
+
+**What went wrong.**
+
+- **The attribution rule fired on every threshold.** All 54 listed tests named another driver. Every rewritten prediction therefore moved to an "attributable" item: the use of one financing's proceeds, the same batch of stores, the same subscribers, a bond matched to its asset and its swap.
+- **Public filings do not report at that grain.** All 7 losses to N, and at least 9 of the 12 losses to Ng, say the key measure cannot be checked.
+- **N06 and N23 show the trade directly.** Nr version 2 lost both to Ng for testing on the bank's total net interest margin. Nr3 lost both to N for replacing the total with a pairing nobody outside the bank can check. The judge prefers a confounded measure that can be checked to an attributable one that cannot.
+- **The other two questions had no measured effect.** No test named an extra requirement (0 of 54).
+- **A first wording failed before the run.** Asking "can the hypothesis hold while the threshold is missed" got the answer "possible" for almost every threshold, and the model replaced falsifiers with caveats. Four smoke cards showed this (`dev72-revise-v3-smoke`), and the question was reworded before the 36-event run.
+
+**What worked.** The audit flagged 8 numbers in 6 drafts. Nr3 left none, with no retry and no fallback. The losses on those events cite attribution, not the numbers.
+
+**What follows.** Keep the flagged-number step. Drop the attribution rule, and state the opposite constraint: a threshold must be checkable from documents that companies of this kind actually file. That is a fourth version and needs its own run. Until then Nr version 2 is the reference arm.
+
 ## Limits
 
 - **Judge preference only.** No outcome is scored. The defect list was written from the judges' own reasons, as the research-lead instruction was. A human blind check and an outcome measure are still missing.
@@ -115,22 +151,26 @@ The eight losses to Ng fall into three kinds:
 
 US$12.9 at the rates used in EVALUATION.md: US$1.4 for generation, US$8.4 for 286 `sol` ballots and US$3.1 for 72 Opus ballots. The Terra and `sol` calls ran on the Codex subscription.
 
+The Nr3 round added US$4.9: US$0.65 for 40 generation calls, eight of them smoke calls, and US$4.2 for 144 `sol` ballots. The total is US$17.8.
+
 ## Next
 
 1. **Confirm on a fresh cohort.** Preregister Nr vs N on Terra as the primary comparison, with Nr vs Ng and Nr vs Nx as secondary, on 8-Ks filed after 2026-12-04 from issuers not used before.
 2. **Add a measure the instruction has not seen.** Run the stance-playbook decomposer on N and Nr cards and compare how many yield a signpost that XBRL can settle.
 3. **Human blind check** of a sample of Nr vs N pairs.
-4. **Repair the two known faults:** let the review remove unsourced numbers, and stop thresholds that the hypothesis does not need.
+4. **Fourth version:** Nr version 2's prompt with Nr3's flagged-number step and a rule that every threshold be checkable from filed documents. Judge it against Nr version 2 directly, and against Ng.
 
 ## Files
 
 - [revise-results/](revise-results/): each run's `pairs.csv`, `summary.json` and seal.
-- Cards, calls and ballots are in `output/economic-generation-eval/` under `holdout-revise-v1`, `holdout-revise-v2`, `dev72-revise-v2`, `dev-revise-v2` and the two `-control` folders.
+- Cards, calls and ballots are in `output/economic-generation-eval/` under `holdout-revise-v1`, `holdout-revise-v2`, `dev72-revise-v2`, `dev-revise-v2`, the two `-control` folders, and `dev72-revise-v3` and `dev-revise-v3` for Nr3.
 
 ```bash
 python -m research.economic_eval_revise generate --study dev72 --backbones Terra --output <output> --out <output>/dev72-revise-v2
 python -m research.economic_eval_revise judge --study dev72 --backbones Terra --output <output> --out <output>/dev72-revise-v2 --judge sol
 python -m research.economic_eval_revise report --study dev72 --backbones Terra --output <output> --out <output>/dev72-revise-v2 --judge cross
 python -m research.economic_eval_revise_control generate --study dev72 --backbones Terra --output <output> --revise <output>/dev72-revise-v2 --out <output>/dev72-revise-v2-control
-python -m pytest -q tests/test_economic_eval_revise.py tests/test_economic_eval_revise_control.py
+python -m research.economic_eval_revise_v3 generate --study dev72 --backbones Terra --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v3
+python -m research.economic_eval_revise_v3 judge --study dev72 --backbones Terra --pair Nr3vNg --output <output> --source <output>/dev72-revise-v2-control --out <output>/dev72-revise-v3
+python -m pytest -q tests/test_economic_eval_revise.py tests/test_economic_eval_revise_control.py tests/test_economic_eval_revise_v3.py
 ```
