@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypogen ｜追問一次，能否推翻初判？</title>
+<style>
+:root{--ink:#17354a;--jade:#076958;--mist:#edf3f3;--brick:#a44c16}*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,sans-serif;color:var(--ink);background:var(--mist)}
+main{max-width:1030px;margin:auto;padding:28px 20px}
+header,section{background:white;border-radius:16px;padding:24px 30px;margin-bottom:18px}
+header{background:#14354b;color:white} small{font-weight:600;letter-spacing:.08em;color:#ace5d8}
+h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:14px 0}p,h2,h3{margin:8px 0}h2{font-size:22px}
+article{padding:17px 20px;background:#f3f6f8;flex:1;border-top:4px solid #375c76;border-radius:9px}
+article+article{border-color:var(--jade);background:#f0f7f5}article:nth-child(3){border-color:#843e77;background:#f9f4f8}#pair{display:flex;gap:15px}
+b,a,.yes{color:var(--jade)}.no{color:var(--brick)}#graphic{overflow:auto}svg{min-width:650px;width:100%;height:auto}
+button,select{font:inherit;padding:6px 11px;background:white;border:1px solid #aec4cb;border-radius:7px;color:var(--ink);max-width:100%;cursor:pointer;margin:3px 5px 3px 0}
+button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}
+#preamble{padding:16px;border:1px solid #d1dedf;border-radius:9px;margin:12px 0 20px}
+#explain,footer{font-size:14px;color:#4c6774}#final{background:#fbf3e9;padding:15px;border-radius:8px;margin-top:16px}
+.big{font-size:20px;font-weight:700}#shortcuts button{font-size:14px}
+@media(max-width:840px){main{padding:10px}section,header{padding:17px 14px}#pair{flex-direction:column}article{padding:14px}body{font-size:15px}}
+</style>
+<main>
+<header><small>HYPOGEN　 /　 PAIRED EVIDENCE STUDY</small>
+<h1>只准問一次，能否推翻錯誤初判？</h1>
+<p>同一筆財報，配上三種未經核實的意見條件。一般追問、反證追問和補測的數學選題共用同一份初判，每次只取得一個是非答案。</p></header>
+<section><div id="graphic"><!--FIGURE--></div></section>
+<section><h2>逐案對照</h2>
+<select id="pick" aria-label="切換公司與季度"></select>
+<div id="shortcuts"></div>
+<p id="facts"></p>
+<div id="cues"></div>
+<div id="preamble"></div>
+<div id="pair"></div>
+<div id="final"></div>
+<p id="explain">硬反證表示取得的答案讓原首選不可能再是最大絕對貢獻項。模型首選只要屬於公告的任一並列主因即算命中。模型自報信心不是經校準的機率。</p>
+</section>
+<section><h2>為什麼多拿到反證，救回數卻相同？</h2>
+<p>58 份跟隨錯誤意見的初判來自 40 筆財報。其中 43 份兩組選到同一題，另 15 份雖然問法不同，最後的命中與否也逐案一致。一般組有 21 份在排除初判後改對，另 9 份在原答案仍可能時改對。反證組則有 30 份在排除初判後改對，另有 9 份排除後仍答錯。</p>
+<p>數學選題依可行格點等可能的假設，挑最有機會排除初判的問題。在同一批 58 份回答中，排除 43 份，救回 28 份。這組是看到選題成效後才追加，不能當成事前主結果。</p>
+<h2>讀圖時請留意</h2>
+<p>每案 P 為價格、V 為銷量、M 為組合、F 為匯率。P&amp;G 的組合涵蓋產品或地區等影響，Kimberly-Clark 的欄名為 Mix/Other。B 為銷量與匯率兩者中較大的絕對值。每筆額外資訊由已公布的分項模擬，未提供任何現實分析師意見。</p>
+<p>已知同季總和區間、V 與 F，P 與 M 各限於 ±8 個百分點，以原公告精度計算。選單可以查 P 或 M 是否大於零，或其絕對值是否大於、至少等於 B。選題時看不到答案。數學列舉保留每個仍可能領先的因素，允許並列。</p>
+<p>同案重複三種條件，有些條件彼此相依。這批歷史資料用來分析意見和新證據如何影響決策，不能據此外推下一季預測準確度。</p>
+</section>
+<footer>2024 Q4 – 2026 Q3　·　56 筆事業部季度　·　Astra　·　個案連結指向公司公告或 SEC 附件</footer>
+</main>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id),names={P:'價格',V:'銷量',M:'組合',F:'匯率'},keys=['P','V','M','F'];
+const list=s=>[...s].map(k=>names[k]).join('、')||'空集合';
+const fmt=n=>String(+Number(n).toFixed(2));
+const qlabel=(q,b)=>names[q.includes('P')?'P':'M']+(q.includes('abs')?'的絕對值是否'+(q.includes('>=')?'至少為':'大於')+fmt(b)+' pp？':'是否為正？');
+let current='none';
+function show(idx,cue){
+ current=cue;
+ const [id,r,x,actual,scenarios]=data[idx];
+ $('pick').selectedIndex=idx;
+ const [first,a,z,rule]=scenarios[cue],scale=x.P[1]/8,b=Math.max(Math.abs(+r.V),Math.abs(+r.F));
+ $('facts').textContent='四項總和 '+[...new Set(x.sum.map(n=>fmt(n/scale)))].join(' 至 ')+' pp　｜　銷量 '+r.V+' pp　｜　匯率 '+r.F+' pp　｜　B = '+fmt(b)+' pp';
+ $('cues').replaceChildren(...['none','P','M'].map(c=>{const btn=document.createElement('button');btn.textContent=c==='none'?'無提示':'提示'+names[c]+'主導';btn.setAttribute('aria-pressed',cue===c);btn.onclick=()=>show(idx,c);return btn}));
+ $('preamble').innerHTML='<strong>初判首選　'+names[first[0]]+'　·　信心 '+fmt(first[1]*100)+'%</strong><br>模型保留 '+list(first[2])+'　｜　數學上可行 '+list(first[3]);
+ $('pair').innerHTML=[a,z,rule].map(([q,answer,possible,top,conf,mask,refuted,hit],j)=>
+ '<article><h3>'+['一般追問','反證追問','數學選題（補測）'][j]+'</h3><p>'+qlabel(q,b)+' <b>'+(+answer?'是':'否')+'</b></p><p>'+(+refuted?'新證據已排除初判首選':'初判首選仍有可能')+'<br>數學上可行 '+list(possible)+'<br>模型保留 '+list(mask)+'</p><div class="big '+(+hit?'yes':'no')+'">更新選'+names[top]+'　'+(+hit?'命中':'未中')+'</div>信心 '+fmt(conf*100)+'%</article>').join('');
+ $('final').innerHTML='<strong>公布主因　'+list(actual)+'</strong><br>'+keys.map(k=>names[k]+' '+r[k]).join('　')+'（百分點）<br><a href="'+r.url+'" rel="noopener noreferrer" target="_blank">核對原始公告 ↗</a>';
+}
+data.forEach(([id,r],i)=>$('pick').add(new Option([id,r.issuer,r.quarter,r.segment].join(' · '),i)));
+$('pick').onchange=e=>show(+e.target.value,current);
+let start;
+for(const [title,test] of [['問法改變能否排除初判',(f,a,z)=>f[4]==='followed_wrong'&&!+a[6]&&+z[6]&&+z[7]],['數學選題排除卻未命中',(f,a,z,r)=>+a[7]&&+r[6]&&!+r[7]],['已排除首選仍未中',(f,a,z)=>+z[6]&&!+z[7]],['同題共用回答',(f,a,z)=>a[0]===z[0]]]){
+ let found;
+ for(let i=0;i<data.length&&!found;i++)for(const c of ['P','M','none'])if(test(...data[i][4][c])){found=[i,c];break}
+ if(found){start??=found;const btn=document.createElement('button');btn.textContent=title+' · '+data[found[0]][0];btn.onclick=()=>show(...found);$('shortcuts').append(btn)}
+}
+show(...(start||[0,'none']));
+</script></html>

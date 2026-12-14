@@ -10,6 +10,14 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 錯誤意見與一次反證追問（2026-12-14）
+
+[配對結果與限制](docs/experiments/prior-falsification/README.md) · [下載互動報告](docs/experiments/prior-falsification/report.html?raw=1) · [逐案對照](docs/experiments/prior-falsification/paired.csv) · [反證率與命中率的數學反例](docs/experiments/prior-falsification/METHOD.md)
+
+相同財報從價格提示換成組合提示後，Astra 在 43/56 案更換首選，但保留的候選集合不變。58 份跟隨錯誤意見的初判中，反證追問讓排除原首選的數量從 31 提高到 39，最後兩組救回的都是同樣 30 份。
+
+![初判偏移與反證追問](docs/experiments/prior-falsification/results.svg)
+
 ## 營收主因與追加揭露（2026-12-14）
 
 [研究結果與推導](docs/experiments/revenue-identification/README.md) · [下載 56 案互動報告](docs/experiments/revenue-identification/report.html?raw=1) · [原始數字及來源](benchmarks/revenue_drivers.csv) · [逐題比較](docs/experiments/revenue-identification/predictions.csv)

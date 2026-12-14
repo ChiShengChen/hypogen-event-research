@@ -142,3 +142,71 @@ def test_replay():
 def test_sealed_inputs():
     assert PLAN == read("plan.json")
     verify(CASES, "initial")
+
+
+def test_supplement_is_paired():
+    from research.prior_rule_update import follow, prepare
+    from research.prior_transitions import transitions
+
+    assert prepare() == read("rule_plan.json")
+    jobs, mapped, _ = follow()
+    assert sum(len(batch) for batch in jobs.values()) == 55
+    assert len(mapped) == 168
+    prior, actions, _ = evaluate()
+    responses = {
+        (r["id"], r["cue"], r["letter"]): (r["receipt"], r["item"])
+        for r in actions
+        if r["method"] in ARMS
+    }
+    for r in actions:
+        if r["method"] != "falsify":
+            continue
+        index = r["id"], r["cue"]
+        base = responses.get((*index, r["letter"]))
+        name, key = mapped[index]
+        if base is None:
+            assert jobs[name][key]["disclosure"] == r["question"]
+            assert int(jobs[name][key]["answer"]) == r["answer"]
+        else:
+            assert base == (name, key)
+    tr = list(transitions(prior, actions))
+    assert len(tr) == 112
+    assert sum(t["changed_set"] for t in tr) == 0
+
+
+def test_decision_counterexample():
+    from research.prior_utility import analysis
+
+    rows = [r for r in analysis("S08", PLAN["tasks"]["S08"]) if r["initial"] == "F"]
+    assert len(rows) == 6
+    assert all(r["strict_gap"] == 1 and r["n"] == 16 for r in rows)
+    assert max(r["expected_hits_numerator"] for r in rows) == 12
+    assert max(r["expected_hits_numerator"] for r in rows if r["refute"] == 9) == 11
+
+
+def test_rule_receipts():
+    from research.prior_rule_update import follow
+    from research.prior_probe import digest, MODEL, PROMPTS, ev
+    from hashlib import sha256
+    import json
+
+    jobs, _, _ = follow()
+    results = {}
+    for name, d in jobs.items():
+        r = read("calls/" + name + ".json")
+        assert r["model"] == MODEL
+        assert (
+            r["prompt_sha256"]
+            == sha256(
+                (
+                    PROMPTS["update"] + ev.SUFFIX + json.dumps(d, ensure_ascii=False)
+                ).encode()
+            ).hexdigest()
+        )
+        results[name] = r["result"]
+    assert read("rule_update_seal.json") == dict(
+        plan=digest(read("rule_plan.json")),
+        requests=digest(jobs),
+        answers=digest(results),
+        batches=len(jobs),
+    )
