@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 一次追問能找出營收變動主因嗎？（2026-12-14）
+
+[外部重播與反例](docs/experiments/noisy-disclosure/README.md) · [下載逐案互動報告](docs/experiments/noisy-disclosure/report.html?raw=1) · [事前計畫](docs/experiments/noisy-disclosure/PLAN.md) · [最優門檻與證明](docs/experiments/noisy-disclosure/THEORY.md) · [原始資料與來源](benchmarks/noisy_disclosure.csv)
+
+把 DuPont 與 Corteva 的 48 筆地區年度營收分解逐一遮住兩項，輪流向其中一項問一個是非題。在回答有 10% 機率反轉的假設下，固定問法的期望命中率為 **72.52%**，上輪門檻為 **80.89%**，要求每個可行分解都不輸固定問法後達 **83.59%**。唯一主因被遮住時，三者分別為 45.00%、65.43%、71.92%。不加限制、按零誤報選門檻的平均最高，達 87.08%，但在 576 次比較中有 9 次退步。
+
+**高平均分數仍可能來自資訊不足的題目。** 合計容許 ±1 個百分點時，即使回答無誤，288 種遮蔽中只有 38 種能用單項一問保證辨認。其餘 250 種均找到被問項數值相同、正確主因卻互斥的兩種分解。這次測試的是歷史營收歸因，尚未驗證多空預測。
+
+![一次追問的比較與可辨識性](docs/experiments/noisy-disclosure/results.svg)
+
 ## 追問價格的方向，還是比較它的影響大小？（2026-12-14）
 
 [外部重測與失敗案例](docs/experiments/magnitude-transfer/README.md) · [下載逐案互動報告](docs/experiments/magnitude-transfer/report.html?raw=1) · [事前比較計畫](docs/experiments/magnitude-transfer/PLAN.md) · [逐列結果](docs/experiments/magnitude-transfer/outcomes.csv) · [價格門檻推導](docs/experiments/magnitude-transfer/BOUND.md)
