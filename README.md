@@ -10,6 +10,14 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 同一營收結果，兩項業務能否分辨劇本？（2026-12-14）
+
+[方法、結果與限制](docs/experiments/statement-identification/README.md) · [下載逐案互動報告](docs/experiments/statement-identification/Hypogen_Identification.html?raw=1) · [補測選票](docs/experiments/statement-identification/joint/ballots.csv) · [幅度核對](docs/experiments/statement-identification/magnitude.csv) · [完整封存](docs/experiments/statement-identification/audit.zip?raw=1)
+
+換 8 家公司，用 Q1 的業務年增率推導 Q2 各項收入基準。第一輪 Hypogen 讓 32／32 對劇本給出不同的分項預測，但兩位評審沒有共同接受任何一對。考慮兩項業務共同變動後，同批探索補測有 7／32 對共同通過，集中在基準與觀望。兩位評審各給整組 7 勝 1 負。
+
+**給定實際營收立場**，補測首選的分項方向有 7／8 案相符，達到兩項明列幅度者為 3／8。要求事前同時命中合併立場和分項方向只剩 1／8，營收 RPS 為 0.2667，直接回答為 0.2516（越低越好）。目前尚無穩定的預測優勢。
+
 ## 多立場、多劇本與財報驗證（2026-12-14）
 
 [實驗結果與 NVIDIA 範例](docs/experiments/statement-scenarios/README.md) · [驗證規則及方程式](docs/experiments/statement-scenarios/PROTOCOL.md) · [逐條假說](docs/experiments/statement-scenarios/paths.csv) · [交換位置的盲評票](docs/experiments/statement-scenarios/ballots.csv) · [完整重算包](docs/experiments/statement-scenarios/audit.zip?raw=1)
