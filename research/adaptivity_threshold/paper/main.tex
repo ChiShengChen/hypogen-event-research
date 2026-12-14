@@ -1,0 +1,162 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{icml2026}
+\usepackage{iftex}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, December 2026.}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gap}{\gamma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\icmltitlerunning{When Does Adaptivity Matter?}
+\begin{document}
+\raggedbottom
+\twocolumn[
+\icmltitle{When Does Adaptivity Matter?\\
+A Sharp Threshold for Identifying Dominant Factors\\
+under Partial Observability}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.org}
+\icmlkeywords{active feature acquisition, query complexity, adaptive measurement, identification}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Three signed contributions nearly cancel. How many binary measurements identify the largest in magnitude? Each query compares one coordinate or its magnitude to a threshold. Below a sharp boundary, two or three fixed queries are optimal. When the aggregate radius reaches the promised gap between the top two magnitudes, the exact fixed cost jumps to $2K$, where $K$ is the magnitude bound divided by the gap, rounded down. At the boundary the optimal adaptive depth is $\log_2 K+O(1)$. For $K=100$, a constructive policy uses at most ten queries against a lower bound of eight. With four or more contributors, even exact cancellation permits a linear fixed cost. We give bounded-round and noisy-query extensions, check exact small instances with independent solvers, and examine the cost of acting without a margin promise. In two data replays, screening signs before interval refinement raises average cost despite correct early exits.
+\end{abstract}
+
+\section{Introduction}
+When a small total hides large contributions of opposite signs, the component that matters most can be difficult to identify. Suppose three counters track changes in demand, price and currency. The system exposes a bound on their combined movement. Each additional read returns a single bit about one counter. A monitoring service may have to commit to all reads before receiving any answer. A second service may choose thresholds after observing previous responses. How much is the second capability worth?
+
+Consider two possible decompositions,
+\[
+ (60,-59,0)\qquad\text{and}\qquad(59,-60,0).
+\]
+Their signs agree. Their largest contributions differ in identity. Both become feasible as soon as the allowed deviation from zero reaches one. Repeating the construction across scales forces a fixed schedule to guard every boundary. An adaptive procedure can instead locate a relevant scale during the interaction.
+
+Exact cancellation changes the problem. With three contributors, a lone positive term balances two negative terms, or the reverse. The same argument survives imprecision as long as the error is smaller than the gap between the two leading magnitudes. Adding a fourth contributor allows two terms of either sign, and the argument breaks down even at zero error.
+
+\paragraph{Contributions.}
+We characterize the exact fixed cost for three factors, including a second transition between two and three questions in the small-radius regime. We give an adaptive policy within a constant additive number of bits of optimal at the main boundary. We show how the four-factor obstruction yields a hierarchy with a bounded number of batches. Finally we distinguish uncertainty about the aggregate, errors in individual responses and uncertainty about whether a margin promise holds. Each has a different effect on measurement cost.
+
+\section{Problem and scope}
+Let $n\ge3$, $B\ge\gap>0$, $\eps\ge0$. For $x\in[-B,B]^n$ write $a_{(1)}\ge a_{(2)}\ge\cdots$ for the sorted magnitudes. The input set is
+\[
+ {\cal X}=\left\{x:\ \left|\sum_i x_i\right|\le\eps,\quad
+ a_{(1)}-a_{(2)}\ge\gap\right\}
+\]
+within that box. Assume it is nonempty. All parameters are known. The decision is the unique index $w(x)$ of maximum magnitude. A query costs one bit and has either form
+\[
+ \ind\{x_i\ge t\},\qquad\ind\{|x_i|\ge t\}.
+\]
+Real thresholds are allowed. Computation is free. Unless stated otherwise, answers are exact, algorithms are deterministic, and correctness is required on every feasible input.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{phase.pdf}
+\caption{The value of interaction for three factors. Left, worst-case cost as aggregate precision changes. The shaded band brackets optimal adaptive depth for $1\le\eps/\gap<2$. Right, guaranteed costs at $\eps=\gap$. Fixed cost is exact. The other curves are constructive upper bounds. All axes measuring queries use logarithmic scales.}
+\label{fig:phase}
+\end{figure*}
+
+Write $F$ for the minimum number of fixed queries and $D$ for the minimum worst-case adaptive depth. An $R$-batch algorithm can use all previous batches to design the next batch. Its minimum worst-case total number of queries is $Q_R$, with $Q_1=F$. Set $K=\floor{B/\gap}$. Growth statements keep $n$ fixed unless otherwise specified. Our information model is restrictive by design. If a direct pairwise comparison of magnitudes is available, a tournament takes $n-1$ comparisons. If an exact real value costs one read, reading all coordinates costs $n$. These alternatives preclude the same separation.
+
+\section{Two transitions for triples}
+\begin{theorem}[Fixed cost and adaptive depth]\label{th:main}
+For $n=3$ the exact fixed cost is
+\[
+F=\begin{cases}
+2 & \eps<\gap,\ B+\eps<3\gap,\\
+3 & \eps<\gap,\ B+\eps\ge3\gap,\\
+2K & \eps\ge\gap.
+\end{cases}
+\]
+Below $\gap$, $D=F$. At or above $\gap$,
+\[
+ \ceil{\log_2(2K+1)}\le D\le 2\ceil{\log_2(K+1)}+1.
+\]
+For $\gap\le\eps<2\gap$, a second upper bound is
+\[
+ D\le \max\{6,\ 3+\ceil{\log_2 K}\}.
+\]
+Thus, as $K$ grows, the adaptivity gap $F/D$ changes from one to order $K/\log K$ at $\eps=\gap$.
+\end{theorem}
+
+\subsection{Below the gap}
+Let $a$ be the winning magnitude. Each other magnitude is at most $a-\gap$, giving
+\[
+  2\gap-a \le \left|\sum_i x_i\right| \le \eps.
+\]
+Consequently $a\ge 2\gap-\eps$. For $\eps<\gap$ this feasibility condition on $B$ is tight, witnessed by
+$(2\gap-\eps,-(\gap-\eps),-(\gap-\eps))$.
+
+Three sign queries always suffice here. Classify zero as nonnegative. A single sign shared by all would give total magnitude at least $\gap$. If a winner shares a sign with a second component and faces one component of the opposite sign, the imbalance is at least $\gap$ as well. The unique singleton sign therefore wins.
+
+When $B+\eps<3\gap$, every loser is at most $B-\gap<2\gap-\eps$. Comparing the first two magnitudes to $2\gap-\eps$ identifies the winner, including when both answers are negative. Three possible labels require two binary queries.
+
+For the matching lower bound of three when $B+\eps\ge3\gap$, put $v=2\gap-\eps$. Whichever coordinate is queried first, fix its value to $v$. It can win by the feasibility witness above. Either remaining coordinate can also win by assigning them $-(v+\gap)$ and $\gap$ in either order. Their sum with $v$ is zero, $v\ge\gap$, and $v+\gap\le B$. All three labels survive the same first answer. At least two more bits are necessary even with adaptation.
+
+\subsection{Fixed schedules and feasible swaps}
+We give the rest of the proof in general dimension. Let $b_i=\floor{|x_i|/\gap}$. The winning bin is strictly larger than every other bin. A useful fixed schedule exploits the fact that at each boundary one coordinate can be left unqueried.
+
+\begin{lemma}[Staggered omissions]\label{lem:upper}
+For all aggregate radii, $F\le(n-1)K$.
+\end{lemma}
+\begin{proof}
+At level $t=1,\ldots,K$ test $b_i\ge t$ for every coordinate except $1+((t-1)\bmod n)$. The answers enclose each bin in an integer interval $[l_i,u_i]$ of width at most one because no two consecutive cuts are missing on a coordinate. At most one interval crosses a given boundary. Select a largest upper endpoint, breaking ties by largest lower endpoint. If the largest endpoint is $u$ and one bin is known equal to $u$, it wins. Otherwise only one interval can reach $u$, and all others end at or below $u-1$. Its lower endpoint is at least $u-1$, so this rule always returns a maximizer.
+\end{proof}
+
+\begin{lemma}[Feasible swaps]\label{lem:swap}
+For $n\ge3$ and $\eps\ge\gap$, $F=(n-1)K$. For $n\ge4$ and every $\eps\ge0$,
+\[
+ F\ge(n-1)\floor{K/2}.
+\]
+\end{lemma}
+\begin{proof}
+Measure coordinates in units of $\gap$. At each level $t=1,\ldots,K$ and for each pair $i,j$, take two worlds with all other entries zero and
+\[
+ (x_i,x_j)/\gap=(t,1-t)\quad\text{or}\quad(t-1,-t).
+\]
+They have residuals $+\gap$ and $-\gap$ and opposite winners. Any distinguishing bit must test $i$ or $j$ across the boundary between magnitudes $t-1$ and $t$. For signed tests we credit a cut on either sign to its coordinate, even when the sign would be unhelpful for another pair. A single threshold crosses at most one such boundary. For each level the tested coordinates must meet every pair, requiring at least $n-1$ coordinates. Summing and applying Lemma~\ref{lem:upper} proves equality.
+
+With four or more coordinates, take any pair, add two other coordinates and use the vector
+\[
+ (2t,2t-2,1-2t,1-2t)\gap
+\]
+or swap the first two entries. All other entries vanish. These worlds sum to zero and their winners have gap $\gap$. The tested intervals now have endpoints $(2t-2)\gap$ and $2t\gap$. Distinguishing a pair requires a threshold strictly above the lower endpoint and at most the upper endpoint. These intervals are disjoint over $1\le t\le\floor{K/2}$. The same pair counting argument applies.
+\end{proof}
+
+\subsection{Adaptive search near the transition}
+A depth-$d$ binary tree contains at most $2^d-1$ internal nodes. Asking all of its questions in advance simulates it, so $D\ge\ceil{\log_2(F+1)}$. Conversely, recover the first $n-1$ bins by binary search, then test whether the last bin strictly exceeds their maximum. This gives
+\[
+ D\le(n-1)\ceil{\log_2(K+1)}+1.
+\]
+The implementation skips bins already dominated by the incumbent. These bounds and Lemma~\ref{lem:swap} imply logarithmic adaptive and linear fixed complexity at every radius once $n\ge4$.
+
+\paragraph{An improved algorithm for triples.}
+When $\eps<2\gap$, first ask the three magnitude tests $|x_i|\ge\gap$. Call the passing coordinates live. If all three are live, three sign tests suffice. A winner that shares a sign with another live coordinate would cause an imbalance of at least $2\gap$. All three having one sign is impossible. One live coordinate wins immediately. Zero live coordinates contradict the gap.
+
+If two are live, their bins are distinct and lie between $1$ and $K$. Find the adjacent pair of bins $(2p+1,2p+2)$ containing the first live bin by binary search over $\ceil{K/2}$ pairs. The final pair can be truncated. Ask if the other bin is at least $2p+2$. A positive answer makes it the winner, since equality of the live bins is excluded. Otherwise the first wins. Skip the last query when its threshold exceeds $K$. For $K\ge2$ this comparison costs at most
+$\ceil{\log_2\ceil{K/2}}+1=\ceil{\log_2 K}$
+bits after screening. For $K=1$ there can be only one live coordinate. This completes Theorem~\ref{th:main}.
+
+\paragraph{Ties on the original grid.}
+At $\eps=\gap=1$ on integer coordinates one can also allow ties, with any maximizer earning credit. Zero live entries imply the zero vector. In the all-live case, a strict win over the singleton sign by at least one would imply imbalance at least two. In the two-live case equal bins mean equal magnitudes. The same procedure is correct. Unique-winner witnesses still impose the lower bound. This relaxation uses grid resolution and does not remove the margin assumption on arbitrary real inputs.
+
+\input{extensions}
+\input{experiments}
+\input{refs}
+\input{appendix}
+\end{document}

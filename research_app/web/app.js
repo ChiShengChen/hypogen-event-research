@@ -178,6 +178,61 @@ function evidenceLinks(refs = []) {
   return links;
 }
 
+const reviewCache = new WeakMap();
+
+function objectivePanel(report, cards) {
+  const box = node("details", null, "item");
+  const actions = node("div", null, "item-header");
+  actions.style.flexWrap = "wrap";
+  const output = node("div");
+  output.setAttribute("aria-live", "polite");
+  box.append(node("summary", "依證據重選與修訂假說"), node("p",
+    "依可查核欄位、標的與證據重疊重選。分數只反映結構完整度。保留原稿，離開報告前可下載覆核紀錄。", "form-note"),
+    actions, output);
+  function show(result) {
+    const statusText = {
+      improved: "採用新稿", no_gain: "保留原選擇", generation_failed: "模型未完成，保留上次結果",
+      unknown_parent: "找不到原稿", citation_outside_parent: "超出原稿引文範圍",
+      missing_exact_span: "缺少原文依據", partial_number: "引文截斷數字",
+      blank_duplicate_or_length: "欄位不完整或重複", unverified_number: "數字未通過查核",
+      unverified_reference: "引用未通過查核",
+    };
+    const selected = result.final.selected_ids.map(id => result.candidates.find(c => c.id === id)).filter(Boolean);
+    const score = value => Number(value.toFixed(2));
+    output.replaceChildren(heading("覆核後的選擇", "初選結構分 " + score(result.initial.objective)));
+    for (const step of result.trace) {
+      output.append(node("p", `第 ${step.round} 輪 · ${statusText[step.status] || "未採用"} · ${score(step.before.objective)} → ${score(step.after.objective)}`, "small"));
+    }
+    const save = node("button", "下載覆核紀錄 JSON", "button quiet");
+    save.type = "button";
+    save.addEventListener("click", () => {
+      const link = node("a");
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+      link.download = `review-${report.report_id}-v${report.revision}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+    output.append(save, cards(selected, true));
+    box.open = true;
+  }
+  function action(label, rounds) {
+    const button = node("button", label, "button quiet");
+    button.type = "button";
+    button.addEventListener("click", () => perform(async () => {
+      const path = `/reports/${encodeURIComponent(report.report_id)}/revisions/${report.revision}/hypothesis-review`;
+      const result = await request(path, { rounds });
+      reviewCache.set(report, result);
+      if (box.isConnected) show(result);
+      else if (state.report === report && ["overview", "earnings"].includes(state.tab)) selectTab(state.tab);
+    }, rounds ? "模型正在逐輪修訂，請稍候…" : "正在檢查候選與證據…"));
+    actions.append(button);
+  }
+  action("只重選，不呼叫模型", 0);
+  if (["codex", "live"].includes(state.config.mode)) action("交給模型修訂兩輪", 2);
+  if (reviewCache.has(report)) show(reviewCache.get(report));
+  return box;
+}
+
 function hypothesisShortlistBlock(report) {
   const fragment = document.createDocumentFragment();
   const shortlist = report.hypothesis_shortlist;
@@ -205,13 +260,14 @@ function hypothesisShortlistBlock(report) {
       ? `${label}第 ${index} 組 · 第 ${Number(parts[3]) + 1} 條`
       : `${label}第 ${index} 條`;
   };
-  const cards = (rows) => {
+  const cards = (rows, reviewed = false) => {
     const items = node("div", null, "cards");
     for (const candidate of rows) {
       const source = sourceLabels[candidate.source_field] || "原稿假說";
       const stance = stanceLabels[candidate.stance] || candidate.stance || "待確認立場";
       const item = node("article", null, "item");
-      item.dataset.shortlistId = candidate.id;
+      if (reviewed) item.dataset.reviewId = candidate.id;
+      else item.dataset.shortlistId = candidate.id;
       const head = node("div", null, "item-header");
       head.append(node("h3", candidate.title || `${stance} · ${source}`),
         node("span", `${source} · ${stance}`, "badge"));
@@ -221,7 +277,9 @@ function hypothesisShortlistBlock(report) {
         ["傳導機制", candidate.mechanism], ["條件／查核時機", candidate.condition],
         ["比較基準", candidate.baseline], ["財務影響", candidate.financial_effect],
         ["可驗證預測", candidate.prediction], ["推翻條件", candidate.invalidation],
-        ["公開查核", candidate.public_check], ["原稿位置", locations.join("；")],
+        ["公開查核", candidate.public_check], ["替代解釋", candidate.rival],
+        ["區分方式", candidate.discriminator], ["比較基準出處", candidate.anchor_id],
+        ["原稿位置", locations.join("；")],
         ["待查假設", (candidate.assumption_ids || []).join("、")],
       ]));
       if (candidate.evidence_ids?.length) item.append(node("p", "來源證據", "small"), evidenceLinks(candidate.evidence_ids));
@@ -247,6 +305,7 @@ function hypothesisShortlistBlock(report) {
     }
     section.append(gaps);
   }
+  if (candidates.length && report.report_id) section.append(objectivePanel(report, cards));
   fragment.append(section);
   return fragment;
 }

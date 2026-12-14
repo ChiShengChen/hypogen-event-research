@@ -1,0 +1,67 @@
+\section{How many rounds are useful?}
+The separation between a fixed list and a fully adaptive tree leaves a practical question. A measurement system may allow only a few submissions per day. What can a second or third batch buy?
+
+\begin{theorem}[Round tradeoff]\label{th:rounds}
+Set $L=K$ when $\eps\ge\gap$, and $L=\floor{K/2}$ when $\eps<\gap$ and $n\ge4$. In either case, for any integer $R\ge1$,
+\begin{align*}
+ R(L^{1/R}-1)&\le Q_R,\\
+ Q_R &\le nR\big(\ceil{(K+1)^{1/R}}-1\big).
+\end{align*}
+For fixed $n$ and $R$ this gives order $K^{1/R}$ as $K$ grows.
+\end{theorem}
+\begin{proof}
+Keep a single pair of coordinates in the swap construction and take one world per level, alternating the winning coordinate. In the first construction their successive values in units of $\gap$ start as
+\[
+ (1,0),\ (1,-2),\ (3,-2),\ (3,-4),\ldots.
+\]
+In the zero-sum construction the first pair takes the values $(2,0), (2,4), (6,4), (6,8)$ and the two balancing coordinates both decrease. All coordinates and all magnitudes are monotone along either sequence. Every allowed query changes answer at most once, yet consecutive labels alternate.
+
+A batch of $q$ questions divides a surviving interval into at most $q+1$ subintervals. Follow a largest subinterval at each round. If batch sizes on this path are $q_1,\ldots,q_R$ (pad with zeros), correctness forces
+\[
+ L\le\prod_{r=1}^R(q_r+1)
+ \le (1+Q_R/R)^R .
+\]
+This embeds ordered search in a problem with only two labels on the path. Conversely set $b=\ceil{(K+1)^{1/R}}$. For each coordinate split its candidate bins into up to $b$ nearly equal consecutive blocks at each round using their separating cuts. After $R$ batches each coordinate has a single bin. The last step uses $b^R\ge K+1$ and repeated ceiling division.
+\end{proof}
+
+The upper bound can always be capped by $F$ and the lower bound increased to at least $D$. For triples at $K=100$ and $\eps=\gap$, two rounds cost between 18 and 60 queries. Three rounds cost at most 36. Hence much of the reduction from 200 is available with a small number of interactions, even without optimizing the schedule constants.
+
+\section{Noisy answers}
+The radius $\eps$ constrains the possible worlds. Observation errors can arise separately, after a world has been chosen. Here an independent binary symmetric channel flips each read with known probability $\eta\in(0,1/2)$. Require error probability at most $\delta\in(0,1/4]$ for each input. Denote the smallest deterministic caps on raw reads for randomized fixed and adaptive procedures by $F_\delta,D_\delta$. All logarithms without a base in this section are natural.
+
+\begin{theorem}[Reliability costs]\label{th:noise}
+In the regimes of Theorem~\ref{th:rounds}, for fixed $n,\eta$ and $K\ge4$,
+\begin{align*}
+ F_\delta &= \Theta\big(K\log(1/\delta)\big),\\
+ D_\delta &= \Theta\big(\log K+\log(1/\delta)\big).
+\end{align*}
+Below the margin for a nonempty triple, both costs are of order $\log(1/\delta)$.
+\end{theorem}
+
+\paragraph{Lower bounds.}
+Let $J(p)=(1-2p)\log((1-p)/p)$. For worlds with distinct winners, the event of outputting the first world's label has probabilities at least $1-\delta$ and at most $\delta$. By data processing its binary relative entropy is at least $J(\delta)$. By the chain rule for the transcript, including the common random seed, each read contributes $J(\eta)$ in expectation when its correct answers differ and zero otherwise. Pad an early stop with a constant symbol. This is the change-of-measure argument of \citet{kaufmann}. It gives at least $J(\delta)/J(\eta)$ expected distinguishing reads for any such pair.
+
+In a fixed design expected counts are shared by all worlds. For each of the $L$ layers, let $c_i$ count in expectation the reads crossing that layer on coordinate $i$, crediting either sign. The swap witnesses give $c_i+c_j\ge J(\delta)/J(\eta)$ for each pair. Summing over pairs and disjoint layers gives
+\[
+ F_\delta\ge \frac{nL}{2}\frac{J(\delta)}{J(\eta)}.
+\]
+An adaptive rule still pays the single-pair lower bound. To see the additional logarithmic term, draw a uniform world on the alternating sequence. Freeze the random seed and a list of channel flips indexed by read number. Each leaf intersects the sequence in an interval. A constant prediction on an interval of length $m$ is correct on at most $(m+1)/2$ positions. Thus a depth-$d$ tree has success at most $1/2+2^d/(2L)$, also after averaging over seeds. This forces $2^d\ge (1-2\delta)L$. The larger of the two lower bounds is at least half their sum.
+
+\paragraph{Fixed upper bound.}
+Query every magnitude cut $m$ times per coordinate. The noiseless bit string consists of ones followed by zeros. Decode each change point by maximum likelihood. A candidate displaced by $j$ bins can tie or beat the true bin only if at least half of $mj$ relevant answers are flipped. Hoeffding's inequality bounds this probability by $e^{-cmj}$ for $c=(1-2\eta)^2/2$. There are at most two candidates at any distance. A union bound over coordinates and a geometric sum bound the total error by
+\[
+  2n/(\exp(cm)-1).
+\]
+It suffices to take $m=\ceil{\log(1+2n/\delta)/c}$. This avoids requiring perfect recovery of every noisy input bit.
+
+\paragraph{Adaptive upper bound.}
+We give the tree-walk construction explicitly to specify the assumed channel \citep{feige}. Use a balanced interval tree of bins for each coordinate, with a downward chain attached to each singleton. At a node, check the lower and upper bounds of its interval, skipping tautologies. If either fails, move up. Otherwise split at the midpoint and enter the indicated child, or descend one step on the singleton chain. The root interval always passes.
+
+A constant odd number of fresh votes per test reduces its error to at most $1/12$ for fixed $\eta$. Every step then takes the correct edge with conditional probability at least $3/4$. Let progress be the depth of the deepest common node with the true infinite path minus the distance back to that node. A correct step increases progress by one and any incorrect step decreases it by at most one. With $h=\ceil{\log_2(K+1)}$, take
+\[
+ T=\ceil{\max\{4h,32\log(n/\delta)\}}.
+\]
+The number of correct steps stochastically dominates a binomial with parameters $T,3/4$ by sequential coupling. The chance that fewer than $5T/8$ steps are correct is at most $\exp(-T/32)$. Otherwise progress reaches at least $T/4\ge h$ and the final node identifies the true bin. A union bound over the $n$ coordinates proves the claim. For low-radius triples, amplify the at most three fixed queries and use any two different winners in the lower bound. \hfill$\square$
+
+\paragraph{A failure mode.}
+Suppose the first flip at each coordinate and threshold persists on every repeat. Repeating the same question then yields just one observation. For integer thresholds on the two adjacent worlds of Lemma~\ref{lem:swap}, at most four distinct tests distinguish the inputs, one signed and one magnitude cut per changed coordinate. Even observing all four independently corrupted bits leaves nonzero Bayes error under equal priors. Tests shared by the worlds add no information about which one holds. This example uses independent errors across distinct tests and a discrete menu. With real thresholds a model must specify whether nearly identical thresholds share an error.

@@ -15,6 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
+from .objective import ReviewRequest, review
 from .revision_memo import build_memo
 from .revision_bridge import RevisionQuote
 from .schema import ConsensusImport, EarningsBranch, Event, ForecastRegistration, ForecastResolution, Question, ResearchReview, Schema
@@ -144,6 +145,12 @@ def create_app(store=None, adapter=None):
     @app.get("/reports/{id}/revisions/{v}")
     def revision(id: str, v: int, db=Depends(storage)):
         return db.revision(id, v)
+
+    @app.post("/reports/{id}/revisions/{v}/hypothesis-review")
+    def review_hypotheses(id: str, v: int, body: ReviewRequest, db=Depends(storage)):
+        report = db.revision(id, v)
+        generate = getattr(generator(), "_generate", None) if body.rounds else None
+        return review(report, body.rounds, generate)
 
     @app.get("/reports/{id}/revisions/{v}/hypothesis-tree")
     def hypothesis_tree(id: str, v: int, db=Depends(storage)):

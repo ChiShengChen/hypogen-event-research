@@ -1,0 +1,115 @@
+\section{Transfer and limits}
+Under fixed residual steering, raw exact recovery on 2,048 binary tasks is 64.16\%, versus 61.78\% for independent reflection. For equicorrelated Gaussian inputs ($\rho=0.7$) these numbers drop to 12.86\% and 11.70\%. Under noise of standard deviation 2 they are 6.23\% and 5.99\%. Here the difference has a descriptive interval $[-0.44,0.93]$ pp. A rotation preserving squared loss can move individual rows outside the training distribution. The identity alone cannot guarantee gains.
+
+\begin{table}[t]
+\centering
+\caption{Exploratory classification transfer. Balanced accuracy in percent on a fixed query split. The three datasets reuse their own queries across supports. Ridge uses all 12 columns.}
+\label{tab:transfer}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & Wine & WDBC & Digits\\
+\midrule
+Draft &82.55 &67.38 &64.54\\
+Residual, raw &81.42 &67.51 &65.14\\
+Residual, selected &82.94 &73.98 &65.30\\
+Independent, selected &83.20 &70.66 &65.46\\
+Exact surrogate fit &86.07 &81.21 &65.85\\
+Ridge &86.07 &85.30 &69.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On three real classification datasets the same generators produce a three-term sign classifier from twelve examples. The support surrogate remains squared loss. Testing uses held-out balanced accuracy. Raw gains are inconsistent and a simple ridge baseline wins against our residual arms on all three tasks (Table~\ref{tab:transfer}). In particular WDBC shows a sizable change after selection alongside a raw change of only 0.13 pp. We have no basis to recommend this procedure for clinical use.
+
+\section{Related work}
+\paragraph{In-context regression.}
+Garg et al.\ (2022) train Transformers on function classes including sparse regression. Aky\"urek et al.\ (2023) compare learned behavior with regression algorithms. Ravent\'os et al.\ (2023) study pretraining diversity and task generalization. We expose a discrete equation, score it independently of application errors, and manipulate what the generator sees while fixing every quadratic loss. Our finite support allows prior memorization and repeated latent equations.
+
+\paragraph{Hypothesis search and feedback.}
+Qiu et al.\ (2024) separate proposing, selecting and refining rules. Yang et al.\ (2024) condition a language optimizer on past solutions and their values. Zhou et al.\ (2024) use training accuracy and exploration to build a bank of hypotheses. Yen et al.\ (2026) evaluate success under sequential feedback. These works motivate our controls for proposing and selecting. Our narrower question concerns the extra value of draft dependence once the original evidence already determines the feedback.
+
+\paragraph{Symmetry and test-time augmentation.}
+The orthogonal invariance of least-squares statistics is classical and has been used in matrix masking (Wu et al., 2016). Test-time augmentation studies aggregation across transformed inputs (Shanmugam et al., 2021). TabPFN varies input encodings and permutations across ensemble members (Hollmann et al., 2025). We study left transformations of the entire labeled context conditioned on the last equation, with a matched static anchor. The method selects a single interpretable equation. Its transformations are unsuitable when the rows must remain interpretable observations or when a different likelihood must be preserved.
+
+\section{Discussion}
+The residual is useful for constructing an equivalent presentation. Its incremental value over a static encoding depends on the comparison. A model that sees a better arrangement of the same information can outperform an independent rotation. A cyclic generator can still offer poor coverage. In the randomized study an 8.54 pp improvement against the fixed policy shrinks to 0.51 pp against its matched static control. The latter comparison is the relevant one for a claim of adaptive benefit.
+
+The finite grammar permits exhaustive optimization. A solver is the practical choice here. The scientific use of this benchmark is to identify when gains arise from the representation, the sequence of guesses or the verifier. A decisive follow-up would hold out whole families of mechanisms, scale the grammar beyond easy enumeration, randomize feedback within common drafts across multiple language-model families, and use independent observations to test open-ended claims.
+
+\section*{Impact statement}
+Synthetic exact recovery does not certify causal or financial hypotheses. Data-dependent presentations can favor confident, incorrect mechanisms. Our tests include corrupted feedback only as a controlled diagnostic. We report where lower training error selects a wrong rule. Real records are used as classification benchmarks without patient-level decisions.
+
+\section*{References}
+\begingroup\small
+\setlength{\parskip}{4pt}
+\noindent Aky\"urek, E., Schuurmans, D., Andreas, J., Ma, T., and Zhou, D. \href{https://arxiv.org/abs/2211.15661}{What learning algorithm is in-context learning? Investigations with linear models}. ICLR, 2023.\par
+\noindent Garg, S., Tsipras, D., Liang, P., and Valiant, G. \href{https://arxiv.org/abs/2208.01066}{What can Transformers learn in-context? A case study of simple function classes}. NeurIPS, 2022.\par
+\noindent Hollmann, N., et al. \href{https://doi.org/10.1038/s41586-024-08328-6}{Accurate predictions on small data with a tabular foundation model}. Nature, 2025.\par
+\noindent Qiu, L., et al. \href{https://arxiv.org/abs/2310.08559}{Phenomenal yet puzzling: Testing inductive reasoning capabilities of language models with hypothesis refinement}. ICLR, 2024.\par
+\noindent Ravent\'os, A., Paul, M., Chen, F., and Ganguli, S. \href{https://proceedings.neurips.cc/paper_files/paper/2023/hash/2e10b2c2e1aa4f8083c37dfe269873f8-Abstract-Conference.html}{Pretraining task diversity and the emergence of non-Bayesian in-context learning for regression}. NeurIPS, 2023.\par
+\noindent Shanmugam, D., Blalock, D., Balakrishnan, G., and Guttag, J. \href{https://openaccess.thecvf.com/content/ICCV2021/html/Shanmugam_Better_Aggregation_in_Test-Time_Augmentation_ICCV_2021_paper.html}{Better aggregation in test-time augmentation}. ICCV, 2021.\par
+\noindent Wu, S. S., Chen, S., Burr, D., and Zhang, L. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6589820/}{A new data collection technique for preserving privacy}. 2016.\par
+\noindent Yang, C., et al. \href{https://arxiv.org/abs/2309.03409}{Large language models as optimizers}. ICLR, 2024.\par
+\noindent Yen, T., et al. \href{https://arxiv.org/abs/2610.37859}{Seq@K: Evaluating language models under sequential feedback}. Preprint, 2026.\par
+\noindent Zhou, Y., et al. \href{https://aclanthology.org/2024.nlp4science-1.10/}{Hypothesis generation with large language models}. NLP4Science, 2024.\par
+\endgroup
+\clearpage
+\appendix
+\section{Reproduction details}
+\paragraph{Pretraining.}
+A 13-to-64 linear layer embeds each labeled row. Two pre-normalized Transformer encoder blocks have four heads, feedforward width 128, GELU and no dropout or positional encoding. The mean over rows goes through layer normalization and a linear output with three logits per coordinate. Cross entropy predicts each ternary coefficient. To enforce sparsity we retain the three largest margins of the best nonzero logit over zero, using the higher nonzero logit for the sign. The data loader samples coordinates uniformly without replacement and signs independently. Each seed uses 3,000 AdamW updates with 128 episodes per batch, initial learning rate $10^{-3}$ decayed to zero by cosine annealing, and default weight decay 0.01. All final checkpoints are evaluated (101, 202, 303). The training distribution has no steering or verifier input.
+
+\paragraph{Audit.}
+A single rank-one reflection costs $O(nd)$ time for application. Haar QR adds $O(n^3)$ plus $O(n^2d)$ for multiplication. Averaging CPU time over 4,096-context batches, randomization and multiplication cost 58 ms, residual steering 11 ms, and adaptive generation 330 ms. The shared rotation is counted in full per method. The settings match proposal counts, with different computation costs. The largest double-precision change in any augmented Gram entry in the original four regimes was $2.85\times10^{-13}$ or less, and below $2.7\times10^{-5}$ after single-precision input rounding. Evaluation used frozen weights. We recompute risks on original rows, never rounded transformed rows.
+
+\paragraph{External protocol.}
+Wine uses class zero versus others. WDBC uses the bundled binary target. Both use the first 12 columns. Digits uses odd versus even on the final three rows of a $4\times4$ block-averaged image. A stratified split with seed 713 reserves 40\% of records for queries. Normalize on the remaining bank, shuffle with seed 714, and use 8, 28 and 89 disjoint supports of size 12. Query counts are 72, 228 and 719. Encode labels as $\pm\sqrt{3}$ and threshold predictions at zero. The ridge control uses unit penalty with no intercept. Reusing query records precludes an independent-sample interpretation of support variation.
+
+\paragraph{Scope.}
+Bootstrap intervals quantify episode or packet sampling variability conditional on recorded fits, model aliases and prompts. The protocol order is recorded in version history. These records do not constitute independent registration. Cross-regime, transfer and repeated-step summaries are descriptive unless specified. No hypothesis of an empirical advantage over all baselines was assumed.
+
+\section{Packet-level audit}
+The prompt encodes the twelve entries of each design row as a string of plus and minus signs followed by its signed response. It explains the noise probabilities, requests exactly three distinct signed letters, and asks for a low RSS. The same four contexts and first responses are reused in every revision. The program supplies all intermediate statistics, and the evaluator checks signs and indices algebraically. The order of letters cannot change the score. The permutation control uses a new independent permutation for each task. No scores below count the four answers in a call as four independent draws of the intervention.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Packet & Draft & Self & RSS & Grad. & Perm. & Static \\
+\midrule
+0 &0&1&0&1&0&2\\
+1 &2&2&2&4&3&2\\
+2 &1&1&1&1&1&1\\
+3 &1&1&3&3&3&2\\
+4 &1&3&1&1&1&2\\
+5 &0&0&0&0&0&2\\
+6 &1&1&1&2&2&2\\
+7 &2&2&2&3&2&2\\
+8 &1&1&1&3&2&3\\
+9 &0&0&0&0&0&2\\
+10 &4&4&4&4&4&4\\
+11 &0&1&0&1&0&0\\
+\midrule
+Total &13&17&15&23&18&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The prompt and model interface consumed 840,162 recorded input tokens, including 599,040 cached, and 69,323 output tokens across the 72 scored calls. Eight additional setup or diagnostic slots preceded inference, including failed launches caused by read-only runtime state. The scored calls used the first planned model and effort. The receipt archive includes all 80 slots and no private reasoning. The scripts rebuild and compare each user prompt byte for byte before offline analysis.
+
+\paragraph{Pairwise coverage.}
+The exploratory three-call analysis uses the initial equation and two independent revisions of that equation. Let $S$ denote self-review, $R$ scalar RSS, $G$ gradient, $P$ permuted and $T$ static correlation. Each entry is the number of recovered rules among 48 after selection.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Partner & $R$ & $G$ & $P$ & $T$ \\
+\midrule
+$S$ &19&26&22&26\\
+$R$ & &23&19&25\\
+$G$ & & &25&30\\
+$P$ & & & &26\\
+\bottomrule
+\end{tabular}
+\end{center}
+In three tasks the gradient--static pool ties between different empirical minimizers. None of those ties changes exact recovery. In future trials a comparison with two independently sampled static revisions would separate method diversity from extra sampling.
