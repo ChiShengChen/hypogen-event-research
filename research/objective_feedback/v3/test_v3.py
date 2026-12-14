@@ -115,6 +115,18 @@ class Construction(unittest.TestCase):
         self.assertEqual(unpack(r)["stop"], "eos")
         self.assertEqual(unpack(r)["answer"], "x")
 
+    def test_operator_change(self):
+        from repair import edits
+
+        self.assertEqual(len(edits("x+y")), 12)
+        self.assertEqual(len(edits("abs(x+y)")), 14)
+        self.assertEqual(len(edits("x*y+x")), 23)
+        self.assertIn("x + y + 1", edits("x*y+1"))
+        self.assertIn("abs(x * y)", edits("abs(x-y)"))
+        self.assertIn("min(x, y)", edits("x-y"))
+        self.assertNotIn("y - x", edits("x-y"))
+        self.assertEqual(edits("x"), ["x"])
+
     def test_solver(self):
         for row, t in zip(read("symbolic"), cases(), strict=True):
             r = assess(t, row["expr"])
@@ -187,6 +199,23 @@ class Archived(unittest.TestCase):
             self.assertEqual(obs["model"], expected["model"])
             for k in ["pp", "lo", "hi", "wins", "ties", "losses"]:
                 self.assertAlmostEqual(float(obs[k]), expected[k])
+
+    def test_repair(self):
+        from repair import edits, neighborhood, choose
+
+        rows = read("repairs")
+        self.assertEqual(len(rows), 144)
+        for row in rows:
+            t = cases()[int(row["task"])]
+            e = self.d[row["model"], t["idx"], "D"]["answer"]
+            self.assertEqual(e, row["draft"])
+            vals = choose(neighborhood(e, t), t)
+            self.assertEqual(vals["winner"], row["winner"])
+            self.assertEqual(vals["exact"], int(row["exact"]))
+            if np.isfinite(values(e)[t["tr"]]).all():
+                self.assertLessEqual(
+                    assess(t, row["winner"])["sse"], assess(t, e)["sse"] + 1e-9
+                )
 
     def test_controls(self):
         summary = {(r["model"], r["policy"]): r for r in read("summary")}

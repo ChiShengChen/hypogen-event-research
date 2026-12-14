@@ -8,5 +8,6 @@ python receipts.py
 python score.py
 python symbolic.py
 python diagnostics.py
+python repair.py
 python plot_open.py
 python -m unittest -v test_v3
