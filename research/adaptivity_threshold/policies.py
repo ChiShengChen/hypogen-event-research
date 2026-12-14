@@ -1,0 +1,274 @@
+"""Binary coordinate queries. The policy never receives the unknown vector.
+
+Grid policies use integer units. To run a promised-gap policy, query bin j
+at the physical threshold j*gamma. Indices are zero based.
+"""
+
+from dataclasses import dataclass
+from math import ceil, log
+
+
+@dataclass(frozen=True)
+class Query:
+    i: int
+    threshold: int
+    absolute: bool = True
+
+    def read(self, x):
+        z = x[self.i]
+        return (abs(z) if self.absolute else z) >= self.threshold
+
+
+class Oracle:
+    def __init__(self, values):
+        self._values = values
+        self.log = []
+
+    def __call__(self, q):
+        a = q.read(self._values)
+        self.log.append((q, a))
+        return a
+
+
+def bounds(n, B, gap, eps):
+    """Conditional on nonempty support. Bounds concern optima, not measured costs."""
+    if n < 3 or not 0 < gap <= B or eps < 0:
+        raise ValueError("check dimension, bound, margin and radius")
+    K = B // gap
+    if n == 3 and eps < gap:
+        if B + eps < 2 * gap:
+            raise ValueError("empty three-factor support")
+        cost = 2 + int(B + eps >= 3 * gap)
+        return cost, cost, cost, cost
+    lo = (n - 1) * (K if eps >= gap else K // 2)
+    return (
+        max(n - 1, lo),
+        (n - 1) * K,
+        max((n - 1).bit_length(), lo.bit_length()),
+        (n - 1) * K.bit_length() + 1,
+    )
+
+
+def schedule(n, K, gap=1):
+    return [
+        Query(i, t * gap) for t in range(1, K + 1) for i in range(n) if i != (t - 1) % n
+    ]
+
+
+def fixed(ask, n, K, gap=1):
+    lo, hi = [0] * n, [K] * n
+    for q in schedule(n, K, gap):
+        t = q.threshold // gap
+        if ask(q):
+            lo[q.i] = max(lo[q.i], t)
+        else:
+            hi[q.i] = min(hi[q.i], t - 1)
+    return max(range(n), key=lambda i: (hi[i], lo[i]))
+
+
+def low_cost(ask, B, gap, eps):
+    """Exact triple policy below the margin. Requires a nonempty promise."""
+    if not 0 <= eps < gap or B + eps < 2 * gap:
+        raise ValueError("invalid low-radius promise")
+    if B + eps < 3 * gap:
+        answers = [ask(Query(i, 2 * gap - eps)) for i in (0, 1)]
+        return answers.index(True) if any(answers) else 2
+    return signs(ask)
+
+
+def singleton(ask):
+    """Only for triples. Zero is nonnegative. None denotes all same sign."""
+    s = [ask(Query(i, 0, False)) for i in range(3)]
+    total = sum(s)
+    return s.index(total == 1) if total in (1, 2) else None
+
+
+def signs(ask):
+    s = singleton(ask)
+    return 0 if s is None else s
+
+
+def binary(ask, n, K, gap=1):
+    """Locate n-1 bins. Retain only strict improvements, then test the last."""
+    incumbent, index = 0, 0
+    for i in range(n - 1):
+        low, high = incumbent, K
+        while low < high:
+            mid = (low + high + 1) // 2
+            if ask(Query(i, mid * gap)):
+                low = mid
+            else:
+                high = mid - 1
+        if low > incumbent:
+            incumbent, index = low, i
+        if incumbent == K:
+            return index
+    return n - 1 if ask(Query(n - 1, (incumbent + 1) * gap)) else index
+
+
+def parallel(ask, n, K, rounds, gap=1):
+    """At most rounds batches. Every cut is frozen before its batch is read."""
+    if rounds < 1:
+        raise ValueError("positive number of batches required")
+    base = 2
+    while base**rounds < K + 1:
+        base += 1
+    lo, hi = [0] * n, [K] * n
+    batches = []
+    for _ in range(rounds):
+        batch = []
+        for i in range(n):
+            width = hi[i] - lo[i] + 1
+            parts = min(base, width)
+            batch.extend(
+                Query(i, (lo[i] + width * j // parts) * gap) for j in range(1, parts)
+            )
+        if not batch:
+            break
+        batches.append(tuple(batch))
+        for q in batch:
+            i, t = q.i, q.threshold // gap
+            if ask(q):
+                lo[i] = max(lo[i], t)
+            else:
+                hi[i] = min(hi[i], t - 1)
+    assert lo == hi
+    return lo.index(max(lo)), batches
+
+
+def refine(ask, n, B, eps=None):
+    """Margin-free integer decoder. Optional free upper bound on |sum|, n=3."""
+    if eps is not None and eps < 0:
+        raise ValueError("negative radius")
+    memo = {}
+
+    def read(q):
+        if q not in memo:
+            memo[q] = ask(q)
+        return memo[q]
+
+    if n == 3 and eps is not None:
+        s = singleton(read)
+        if s is None and eps == 0:
+            return 0, True
+        if s is not None and (
+            eps == 0
+            or (eps <= B and all(read(Query(i, eps)) for i in range(n) if i != s))
+        ):
+            return s, True
+    lo, hi = [0] * n, [B] * n
+    while True:
+        i = max(range(n), key=lo.__getitem__)
+        if lo[i] >= max(hi[j] for j in range(n) if j != i):
+            return i, False
+        best = lo[i]
+        for j in range(n):
+            if hi[j] <= best or hi[j] == lo[j]:
+                continue
+            t = (lo[j] + hi[j] + 1) // 2
+            if read(Query(j, t)):
+                lo[j] = t
+            else:
+                hi[j] = t - 1
+
+
+def witnesses(n, K, gap, eps):
+    """(layer, i, j, x, y) pairs. Values are physical units."""
+    from itertools import combinations
+
+    if n == 3 and eps < gap:
+        return
+    wide = eps >= gap
+    for t in range(1, (K if wide else K // 2) + 1):
+        for i, j in combinations(range(n), 2):
+            x = [0] * n
+            if wide:
+                x[i], x[j] = t, 1 - t
+                y = x.copy()
+                y[i], y[j] = t - 1, -t
+            else:
+                u, v = [l for l in range(n) if l not in (i, j)][:2]
+                x[i], x[j], x[u], x[v] = 2 * t, 2 * t - 2, 1 - 2 * t, 1 - 2 * t
+                y = x.copy()
+                y[i], y[j] = x[j], x[i]
+            yield t, i, j, tuple(a * gap for a in x), tuple(a * gap for a in y)
+
+
+def noisy_fixed(ask, n, K, repetitions, gap=1):
+    """Maximum likelihood over each monotone threshold string. Fixed budget."""
+    bins = []
+    for i in range(n):
+        best, score, est = 0, 0, 0
+        for t in range(1, K + 1):
+            q = Query(i, t * gap)
+            score += 2 * sum(ask(q) for _ in range(repetitions)) - repetitions
+            if score > best:
+                best, est = score, t
+        bins.append(est)
+    return bins.index(max(bins))
+
+
+def walk_budget(n, K, delta):
+    """One read per edge check. Requires 3*eta <= 1/4 after amplification."""
+    return ceil(max(4 * K.bit_length(), 32 * log(n / delta)))
+
+
+def noisy_walk(ask, n, K, steps, gap=1):
+    """Walk on interval tree with a tail below each leaf. At most 3 reads/step."""
+    bins = []
+    for i in range(n):
+        path = [(0, K)]
+        for _ in range(steps):
+            lo, hi = path[-1]
+            if (lo > 0 and not ask(Query(i, lo * gap))) or (
+                hi < K and ask(Query(i, (hi + 1) * gap))
+            ):
+                path.pop()
+            elif lo == hi:
+                path.append((lo, hi))
+            else:
+                m = (lo + hi + 1) // 2
+                path.append((m, hi) if ask(Query(i, m * gap)) else (lo, m - 1))
+        bins.append(path[-1][0])
+    return bins.index(max(bins))
+
+
+def near_boundary(ask, B, gap, eps):
+    """Triple with gap <= epsilon < 2*gap. Compare two survivors in pairs of bins."""
+    if not (0 < gap <= B and gap <= eps < 2 * gap):
+        raise ValueError("outside near-boundary regime")
+    K = B // gap
+    live = [i for i in range(3) if ask(Query(i, gap))]
+    if not live:  # all zero on the optional tied integer grid
+        return 0
+    if len(live) == 3:
+        return signs(ask)
+    if len(live) == 1:
+        return live[0]
+    i, j = live
+    # Find the adjacent pair (2p+1, 2p+2) containing bin i.
+    a, b = 0, (K - 1) // 2
+    while a < b:
+        mid = (a + b + 1) // 2
+        if ask(Query(i, (2 * mid + 1) * gap)):
+            a = mid
+        else:
+            b = mid - 1
+    t = 2 * a + 2
+    return j if t <= K and ask(Query(j, t * gap)) else i
+
+
+def identify(ask, n, B, gap, eps, adaptive=True):
+    """Use public parameters only. Assumes the promised margin and radius are true."""
+    bounds(n, B, gap, eps)
+    K = B // gap
+    if n == 3 and eps < gap:
+        return low_cost(ask, B, gap, eps)
+    if not adaptive:
+        return fixed(ask, n, K, gap)
+    if n == 3 and eps < 2 * gap:
+        if max(6, 3 + (K - 1).bit_length()) < min(2 * K, 2 * K.bit_length() + 1):
+            return near_boundary(ask, B, gap, eps)
+    if (n - 1) * K <= (n - 1) * K.bit_length() + 1:
+        return fixed(ask, n, K, gap)
+    return binary(ask, n, K, gap)

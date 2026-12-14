@@ -1,0 +1,134 @@
+\section{Computational checks}
+We evaluate three claims. Exact search checks the minimax formulas. Exhaustive execution tests a constructive bound at the motivating scale. Replays and channel simulations examine what changes when the gap promise or noise law is unavailable. No learned model is fitted.
+
+\subsection{Optimal trees and fixed schedules}
+We enumerate integer boxes and discard worlds outside the aggregate and margin constraints. The fixed solver represents every signed and absolute threshold by a bit column. For each pair of differently labelled worlds it requires that the chosen columns include at least one separating cut. The solver removes redundant supersets of separating sets and branches on the smallest remaining set. The adaptive solver searches increasing depths and memoizes whether some first cut makes both branches feasible with one less question. Both solvers operate independently of the analytic bounds.
+
+For triples take $B=1,\ldots,5$ and for quadruples $B=1,\ldots,3$. For each $B$, use all integer gaps from 1 to $B$ and distinct radii $0,\gap-1,\gap,\gap+1$. Of 76 settings, 18 have empty support. The other 58 contain 3,772 world appearances, including repetitions across settings. All 42 nonempty triple settings match the exact fixed formula. Depth agrees with the exact low-radius result in all 12 applicable settings. All stated inequalities hold across the 58 settings. The solver checks grid optima. The proof supplies the continuous guarantee.
+
+\begin{table}[t]
+\centering
+\caption{Exact integer optima at $\gap=1$. Cells give fixed count and adaptive depth $(F,D)$. Empty means no feasible unique winner. Dashes mark unsolved sizes.}
+\label{tab:opt}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$(n,\eps)$ & $B=1$ & 2 & 3 & 4 & 5\\
+\midrule
+$(3,0)$ & Empty & 2,2 & 3,3 & 3,3 & 3,3\\
+$(3,1)$ & 2,2 & 4,3 & 6,4 & 8,4 & 10,4\\
+$(4,0)$ & Empty & 3,3 & 6,4 & -- & --\\
+$(4,1)$ & 3,3 & 6,4 & 9,5 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The 100-unit case.}
+For each pair of integer coordinates in $[-100,100]$ we generate all third coordinates consistent with an absolute sum at most one. The near-boundary algorithm is correct on all 89,106 unique-winner worlds, with a maximum of ten queries and mean 6.049 under uniform enumeration. Including ties gives 90,901 worlds with the same maximum and mean 6.073. The fixed optimum is 200. The adaptive optimum remains in $[8,10]$. Enumeration checks the policy's cost, leaving optimality open. Table~\ref{tab:grid} also checks non-unit gaps with radii strictly between one and two gaps.
+
+\begin{table}[t]
+\centering
+\caption{Every unique-winner integer triple at selected scales. Generic gives the binary-search upper bound. Max and Mean are observed costs of the near-boundary policy.}
+\label{tab:grid}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$(B,\gap,\eps)$ & Worlds & Lower & Generic & Max & Mean\\
+\midrule
+$(8,1,1)$ & 510 & 5 & 9 & 6 & 5.96\\
+$(32,1,1)$ & 8,934 & 7 & 13 & 8 & 6.08\\
+$(100,1,1)$ & 89,106 & 8 & 15 & 10 & 6.05\\
+$(50,2,3)$ & 47,442 & 6 & 11 & 8 & 6.12\\
+$(50,3,5)$ & 68,574 & 6 & 11 & 7 & 6.10\\
+$(50,5,9)$ & 99,540 & 5 & 9 & 7 & 6.02\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{When repetitions share errors}
+For $K\in\{16,64,256\}$ we sample 400 worlds per scale with replacement from three-factor swap witnesses with uniform orientation. Set $\gap=\eps=1$, $B=K$. We couple policies by world, threshold and visit number using simulated independent flips of probability .05. In a second channel the first answer to each exact question persists. These are stress tests on difficult worlds. Sampling variation over new datasets and channels is outside this experiment.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{noise.pdf}
+\caption{Accuracy at unequal costs. Binary uses three votes at each threshold. Fixed ML uses three votes at every cut on every coordinate. The short tree walk takes $4\ceil{\log_2(K+1)}$ steps per coordinate. Lines connect three tested scales. Persistent errors remove most of the benefit of revisiting the same threshold.}
+\label{fig:noise}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Hard swaps at $K=256$. Hits out of 400 and mean raw reads. Budgets differ.}
+\label{tab:noise}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Independent}&\multicolumn{2}{c}{Copied}\\
+Method & Hits & Reads & Hits & Reads\\
+\midrule
+Binary, one vote & 270 & 15.9 & 270 & 15.9\\
+Binary, three votes & 369 & 47.7 & 270 & 47.6\\
+Staggered, three votes & 255 & 1,536 & 196 & 1,536\\
+Fixed ML, three votes & 392 & 2,304 & 357 & 2,304\\
+Short walk & 400 & 193.6 & 283 & 205.4\\
+Theorem walk & 400 & 663.2 & 283 & 715.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $K=256$, three-vote binary search raises success from 270 to 369 of 400 with independent noise. Repeating a cached answer leaves success at 270. The staggered schedule applies its noiseless decoder to majority bits, including inconsistent intervals. Fixed maximum likelihood (ML) enforces monotone strings and reads more thresholds. These changes occur together, so their contrast cannot isolate the effect of decoding.
+
+Both walks solve every sampled independent case at all scales. The longer walk uses the conservative budget in Theorem~\ref{th:noise} with $\delta=.05$. Both solve only 283 of 400 cases under copied errors at $K=256$. Additional steps have little value here. No comparison estimates the error rate of a person or a language model.
+
+\section{When the gap is unknown}
+A uniform margin promise makes the sharp boundary actionable. Supplying a realized gap to each policy would leak information about the answer. We instead study a separate integer problem without a promised gap. Any tied maximizer earns credit.
+
+\paragraph{Four policies.}
+Binary tracks the current maximum while locating bins at unit precision, then compares the final coordinate to the incumbent. Refinement maintains intervals initially equal to $[0,B]$. In each pass it bisects each unresolved interval whose upper bound exceeds the best lower bound at the start of the pass. It stops once a lower bound meets or exceeds every competing upper bound. This certificate allows ties. Signs uses three sign queries and chooses the first index when there is no singleton. It can err off promise.
+
+The fourth policy screens triples before refinement. For two same-sign magnitudes $a,b$ and singleton magnitude $c$, testing $\min(a,b)\ge\eps$ can certify the singleton since
+\[
+ c\ge a+b-\eps\ge\max(a,b).
+\]
+If all signs agree and $\eps=0$, every coordinate vanishes. Otherwise, when the screen fails, run refinement, caching any identical queries. This safe screen needs a bound on the sum, and never reads the actual gap.
+
+\paragraph{Data and side information.}
+We replay 113 historical rows from 2020--2025 price or mix, volume and currency disclosures (PVF) and 48 rows with an additional portfolio or other term (PVMF). Triples come from Colgate-Palmolive, Dow, Coca-Cola and PepsiCo, quadruples from DuPont and Corteva. We retain issuer-specific definitions, using tenths of a percentage point with $B=1000$ and whole points with $B=100$, respectively. Selected factors need not sum to total revenue growth.
+
+The second family uses all 1,797 images of the optical digits data \citep{digits}. Split columns into pairs. Within each pair subtract the bottom four rows' intensity sum from the top four rows' sum. Use columns 1 through 6 (zero based) for three contrasts and all eight for four, with $B=128$. The target is the largest absolute contrast. Digit labels are unused.
+
+We simulate a free upper bound on $|\sum_i x_i|$ for the screen, rounding outward to a whole percentage point in PVF and using the exact absolute sum for images. This favors the screened method. Rows are reused across conditions and images across dimensions. These are descriptive replays with no independence claim.
+
+\begin{table}[t]
+\centering
+\caption{Replays without a margin promise. Mean queries of three always-correct policies. Signs alone can err. D3 and D4 use the same images.}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Task & Rows & Binary & Refine & Screen & Signs hit\\
+\midrule
+PVF & 113 & 20.17 & 14.47 & 16.14 & 59\\
+PVMF & 48 & 20.19 & 18.54 & -- & --\\
+D3 & 1,797 & 14.43 & 8.48 & 10.87 & 561\\
+D4 & 1,797 & 21.17 & 11.61 & -- & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost of screening.}
+Only 13 PVF rows and 290 three-contrast images have a realized gap strictly larger than the supplied radius. Signs succeeds in all these cases. Across all rows it succeeds on only 59 of 113 and 561 of 1,797. The safe screen exits early on 14 and 260 cases, yet increases mean cost over refinement by 1.67 and 2.40 queries. In PVF it saves queries in 14 cases and spends more in 99. Every early exit is valid. Even failed checks incur a cost. The distinction between feasibility and the expected value of testing feasibility matters for active measurement.
+
+\section{Related work}
+Active feature acquisition trades the cost of new observations against the quality of a decision. \citet{javdani} formalize overlapping decision regions. \citet{valancius} study nongreedy acquisition policies. Our unique-winner problem has disjoint decisions. The tied replay allows overlaps. We study worst-case identification under explicit constraints, leaving estimation of the support open.
+
+Distributed argmax quantization is the closest structural precedent. The adjacency restrictions of \citet{ren} motivate the alternating omissions in Lemma~\ref{lem:upper}. \citet{boyle} study interactive quantization and communication versus delay. Our cost counts individually purchased binary thresholds. The restricted sum support determines which swap witnesses remain possible. This drives the exact transition, the near-boundary singleton argument and the four-factor obstruction.
+
+Round-limited search \citep{rounds}, noisy comparisons \citep{feige}, and change of measure \citep{kaufmann} supply standard tools. Our contribution in these settings is the embedding of alternating chains and disjoint swap layers in a signed aggregate constraint. Correlated tests have been studied under Bayesian objectives \citep{chen}. Our copy channel isolates one departure from independence.
+
+\section{Limits and conclusion}
+For three contributors, the ratio of aggregate uncertainty to decision margin determines whether a fixed number of tests suffices at arbitrarily fine resolution. Four contributors can sustain hard swaps at zero residual. The model restricts both measurement and loss. A shifted aggregate, cross-coordinate tests, a prior over worlds or a price per batch can change the optimal design. Estimating margins or source dependence may cost more than another measurement.
+
+The exact depth near the boundary remains open, including the gap between eight and ten at $K=100$. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
+
+\section*{Impact statement}
+An incorrect bound can invalidate a measurement certificate. Repeated views of one source can also create false confidence. Financial disclosures illustrate retrospective decompositions and provide no evidence of investment performance.

@@ -8,6 +8,8 @@
 
 **When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
 
+**When Does Adaptivity Matter?** · [主定理與重現](research/adaptivity_threshold/README.md) · [八頁論文](research/adaptivity_threshold/paper/main.pdf) · [Overleaf](research/adaptivity_threshold/Overleaf.zip?raw=1)
+
 ## 架構與研究流程
 
 ![Hypogen 工作台先鎖定證據時點，模型生成假說，程式另算財務，兩者合併成可追問與重算的版本化報告](docs/assets/hypogen-workflow.svg)
@@ -334,6 +336,18 @@ V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/
 只有 **27/48** 筆存在保證正確的選項，模型全數命中。其餘 21 筆各有兩個符合相同線索、正解互斥的分解。用真實公告離線補進三個未知項的符號，能保證回答的列數升至 **33/48**。文獻核對顯示相鄰值分組已有直接前例，理論重點在有號合計的容差如何改變最少問題數。
 
 ![Astra 的首選命中與額外資訊能保證的回答範圍](docs/experiments/llm-driver-audit/results.svg)
+
+## 何時值得根據答案換下一題？
+
+[論文與完整證明](research/adaptivity_threshold/paper/main.pdf) · [查詢演算法](research/adaptivity_threshold/policies.py) · [小型問題的精確解](research/adaptivity_threshold/results/optima.csv) · [邊界窮舉](research/adaptivity_threshold/results/boundary.csv) · [重現步驟](research/adaptivity_threshold/README.md)
+
+三項有正負號的貢獻接近抵銷，要找出絕對值最大的項目。每問只能測一個分項的數值或幅度是否達到門檻。若合計的容許誤差小於事前保證的第一、二名幅度差，只需要 2 或 3 問。當誤差達到該差距，固定查詢數變成幅度上界除以差距後向下取整的兩倍。四項以上即使精確抵銷，固定查詢成本仍可隨解析度線性成長。
+
+以 −100 到 100 的整數、合計容許 ±1 點為例，固定題組最少 **200 問**。下節的一般自適應策略上界為 15 問。新的三項策略先排除幅度不足的項目，再把相鄰的兩個幅度放在同一組搜尋，將上界縮到 **10 問**。含並列的 90,901 個可行組合全部答對。下界是 8 問，精確最優深度仍待證明。
+
+![三個因素在誤差碰到領先差距時的查詢數轉折與批次成本](research/adaptivity_threshold/phase.png)
+
+缺少事前差距保證時，另用 [113 筆財報分解與影像對比資料](research/adaptivity_threshold/results/tasks.csv) 檢查提早停止。財報案例有 14 筆可提早結束，但先查符號的平均成本由直接縮小區間的 14.47 問增至 16.14 問。這裡計算模擬的二元查詢成本，不涉及工作台預設排序或交易報酬。
 
 ## 多個因素互相抵銷時，需要多少資訊？
 
