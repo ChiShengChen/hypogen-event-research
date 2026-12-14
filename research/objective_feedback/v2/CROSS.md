@@ -1,0 +1,5 @@
+# Exploratory paired draft check
+
+The main 72 calls are complete. We saw draft recovery of 2/48 on Terra's packets and 40/48 on Sol's packets, with very different results across prompting conditions. The packets were disjoint. A comparison on the same prompts checks whether assignment of tasks alone plausibly explains the gap. It cannot establish why the hosted systems differ. The check is post hoc. It does not change the primary analysis or supply new independent tasks.
+
+Use the eight remaining slots of the 80-call cap to collect an initial draft from the other alias on four packets per original assignment drawn uniformly without replacement by NumPy default_rng(26121571). Draw even indices first, then odd. Use the exact same prompt, schema, effort and isolation. Compare the two drafts on the same packets. Report raw accuracy, per-packet paired differences, token use and failure counts. Include every attempted packet, no replacements or retries. Use no results from these calls for selecting feedback policies. No more hosted calls in this study.
