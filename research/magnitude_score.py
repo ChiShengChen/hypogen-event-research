@@ -8,9 +8,10 @@ from research.decision_utility import save
 from research.revenue_identification import leaders
 
 
-def collect(replay):
+def collect(replay, cases=None):
     plan, first, choices, groups, index, after = replay
-    cases, _ = read_cases()
+    if cases is None:
+        cases, _ = read_cases()
     if set(plan) != set(cases) or len(index) != sum(
         map(len, (set(v.values()) for v in choices.values()))
     ):
@@ -65,6 +66,10 @@ def strata(rows):
     yield "all", rows
     for s in ("changed", "followed", "strict", "initial_hit"):
         yield s, [r for r in rows if r[s]]
+    for label, allowed in (("visible_unique", "VF"), ("hidden_unique", "PM")):
+        yield label, [
+            r for r in rows if len(r["actual"]) == 1 and r["actual"] in allowed
+        ]
     for col in ("cue", "issuer", "year"):
         for value in sorted(set(r[col] for r in rows)):
             yield col + "_" + value, [r for r in rows if r[col] == value]
