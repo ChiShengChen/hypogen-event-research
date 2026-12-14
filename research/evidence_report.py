@@ -117,5 +117,66 @@ def render():
     return "\n".join(out + ["</g>", "</svg>", ""])
 
 
+def groups_svg():
+    data = {(r["group"], r["method"]): r for r in read("breakdown")}
+    canvas = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="518" viewBox="0 0 1010 518" role="img" aria-label="Astra hits by location of the actual largest contribution">',
+        '<rect width="1010" height="518" fill="#f5f8fa"/><g font-family="DejaVu Sans, sans-serif">',
+    ]
+
+    def txt(x, y, s, size=15, c="#142f42", w=400):
+        canvas.append(
+            f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="{w}">{escape(s)}</text>'
+        )
+
+    txt(28, 43, "The useful question depends on which factor leads", 28, w=700)
+    txt(
+        28,
+        75,
+        "Astra top-choice hits   /   Post hoc groups defined by the full filing   /   Ties accepted",
+        16,
+        "#496379",
+    )
+    txt(28, 125, "Second input", 16, w=700)
+    txt(255, 125, "Visible factor is a leader", 16, w=700)
+    txt(642, 125, "Only hidden factors lead", 16, w=700)
+    for i, (a, label) in enumerate([*LABELS.items(), ("routed", "Routed*")]):
+        y = 167 + i * 49
+        if a == "routed":
+            canvas.append('<path d="M28 383H982" stroke="#b9c9d3"/>')
+        txt(
+            28, y, label, 16, w=700 if a in ("magnitude", "selected", "routed") else 400
+        )
+        for x, g, c in [
+            (255, "known_wins", "#265ba1"),
+            (642, "known_loses", "#007666"),
+        ]:
+            r = data[g, a]
+            n, h = int(r["n"]), int(r["hit"])
+            canvas.append(
+                f'<rect x="{x}" y="{y-14}" width="216" height="16" fill="#dce6ec" rx="3"/>'
+            )
+            canvas.append(
+                f'<rect x="{x}" y="{y-14}" width="{216*h/n:.3f}" height="16" fill="{c}" rx="3"/>'
+            )
+            txt(x + 226, y, f"{h}/{n}  ({h/n:.0%})", 15, c, 700)
+    txt(
+        28,
+        465,
+        "* Exploratory rerun. A fixed rule picks magnitude or a selected threshold from the initial clues alone.",
+        15,
+        "#496379",
+    )
+    txt(
+        28,
+        490,
+        "The true leader is hidden from the routing rule. These 113 cases were already used to design the rule.",
+        15,
+        "#496379",
+    )
+    return "\n".join(canvas + ["</g></svg>", ""])
+
+
 if __name__ == "__main__":
     (ROOT / "results.svg").write_text(render())
+    (ROOT / "groups.svg").write_text(groups_svg())

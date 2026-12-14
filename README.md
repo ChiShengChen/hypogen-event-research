@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 多查一條資料，能勝過再想一次嗎？
+
+[跨公司實驗與圖表](docs/experiments/evidence-or-reasoning/README.md) · [決策規則與公告](docs/experiments/evidence-or-reasoning/METHODS.md) · [事前計畫](docs/experiments/evidence-or-reasoning/PLAN.md) · [逐筆結果](docs/experiments/evidence-or-reasoning/decisions.csv) · [分組與追加實測](docs/experiments/evidence-or-reasoning/breakdown.csv)
+
+四家公司、24 份公告、113 列。各方法共用初次判斷，再給一次獨立推論。讓程式選一個門檻並查得真實答案，Astra 比只改寫問題多答對 **23 列**，四家公司等權提升 **18.78 個百分點**。只查未知項是否超過可見項的幅度，Astra 命中 90/113，高於自選門檻的 85/113，但能保證選對的分別只有 7 列與 30 列。
+
+如果可見項本來就領先，查幅度較有利。只有隱藏項領先時，自選門檻表現較好。看完結果後，另用程式依原始線索在兩種問法間選擇，再跑 24 批。Astra 命中 **103/113**，其中可保證選對 23 列。這是同資料的探索性結果。固定高斯權重公式搭配自選門檻命中 **106/113**，仍是重要對照。新增答案由可靠查表取得，實際抽取錯誤和成本尚待驗證。
+
+![Astra 在可見項領先與隱藏項領先時的表現](docs/experiments/evidence-or-reasoning/groups.svg)
+
 ## 知道哪些項目可能最大，能選對公告裡的主因嗎？
 
 [完整結果與例題](docs/experiments/llm-driver-audit/README.md) · [文獻查重](docs/experiments/llm-driver-audit/LITERATURE.md) · [48 筆原始資料](benchmarks/corteva_segment_qa.csv) · [逐題反例](docs/experiments/llm-driver-audit/certificates.csv) · [事前規格](docs/experiments/llm-driver-audit/PLAN.md)

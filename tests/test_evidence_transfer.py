@@ -272,3 +272,40 @@ def test_stored_svg():
     img = render()
     assert img == (e.ROOT / "results.svg").read_text()
     assert ElementTree.fromstring(img).tag.endswith("svg")
+
+
+def test_routing_no_leakage_and_replay(scored, sealed):
+    from research.evidence_followup import build
+    from research.evidence_routing_score import routed, breakdown
+
+    plans, design, extra = build()
+    assert len(extra) == 24 and len(plans) == 113
+    data, _ = scored
+    initial = {r["id"]: r for r in data if r["method"] == "first"}
+    for g, items in design.items():
+        prompt = extra[g + "-routed"]["prompt"]
+        for key, v in items.items():
+            old = initial[v["id"]]
+            arm = plans[v["id"]]
+            assert arm == (
+                "magnitude" if old["program"] == old["known"] else "selected"
+            )
+            plan = sealed[1][g + "-" + arm]["prompt"]
+            assert prompt.splitlines()[0] == plan.splitlines()[0]
+            assert (
+                json.loads(prompt.splitlines()[-1])[key]
+                == json.loads(plan.splitlines()[-1])[key]
+            )
+    rows, usage = routed(data)
+    assert len(rows) == 113 and len(usage) == 24
+    table = {(r["group"], r["method"]): r for r in breakdown(data + rows)}
+    assert table["known_wins", "selected"]["hit"] == 23
+    assert table["known_loses", "selected"]["hit"] == 62
+    assert table["known_wins", "magnitude"]["hit"] == 44
+    assert table["known_loses", "magnitude"]["hit"] == 46
+    for a in (*e.ARMS, "routed"):
+        for key in ("n", "hit", "cover", "unsupported"):
+            assert (
+                sum(table[g, a][key] for g in ("known_wins", "known_loses"))
+                == table["all", a][key]
+            )
