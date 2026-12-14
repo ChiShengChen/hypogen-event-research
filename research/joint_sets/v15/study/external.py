@@ -8,7 +8,7 @@ from .experiment import OUT, write, summary
 
 
 def fit():
-    h, w, _, _ = l.sample()
+    h, w, _ = l.sample()
     return l.Learner().fit(h.subset(d.TRAIN), w[d.TRAIN])
 
 
