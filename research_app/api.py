@@ -13,6 +13,7 @@ from .adapters import AdapterError, configured_adapter
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
+from .joint_session import Conflict, Record, Start, session_view
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -151,6 +152,26 @@ def create_app(store=None, adapter=None):
         report = db.revision(id, v)
         generate = getattr(generator(), "_generate", None) if body.rounds else None
         return review(report, body.rounds, generate)
+
+    def joint_result(db, id, v, action=None, version=None):
+        try:
+            return session_view(db, id, v, action, version)
+        except Conflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.get("/reports/{id}/revisions/{v}/joint")
+    def joint_status(id: str, v: int, version: int | None = Query(None, ge=1), db=Depends(storage)):
+        return joint_result(db, id, v, version=version)
+
+    @app.post("/reports/{id}/revisions/{v}/joint/plan")
+    def joint_plan(id: str, v: int, body: Start, db=Depends(storage)):
+        return joint_result(db, id, v, body)
+
+    @app.post("/reports/{id}/revisions/{v}/joint/observe")
+    def joint_observe(id: str, v: int, body: Record, db=Depends(storage)):
+        return joint_result(db, id, v, body)
 
     @app.get("/reports/{id}/revisions/{v}/hypothesis-tree")
     def hypothesis_tree(id: str, v: int, db=Depends(storage)):

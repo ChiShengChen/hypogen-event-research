@@ -1,3 +1,4 @@
+import { renderJoint } from "./joint.js?v=20261215-1";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
 
@@ -900,6 +901,7 @@ function selectTab(name) {
   const report = state.report;
   if (!report) return;
   if (name === "overview") renderOverview(body, report);
+  if (name === "joint") renderJoint(body, { report, request, node, fields });
   if (name === "tree") renderHypothesisTree(body, {
     report, request, node, fields, evidenceLinks, enabled: ["codex", "live"].includes(state.config.mode),
   });
@@ -1185,7 +1187,7 @@ async function boot() {
     const params = new URLSearchParams(location.search);
     const requestedReport = params.get("report") || "";
     if (/^[a-f0-9]{32}$/.test(requestedReport)) {
-      if (params.get("view") === "tree") state.tab = "tree";
+      if (["tree", "joint"].includes(params.get("view"))) state.tab = params.get("view");
       const revision = Number(params.get("revision") || "1");
       if (Number.isSafeInteger(revision) && revision > 0) {
         await loadReport(requestedReport, revision);
