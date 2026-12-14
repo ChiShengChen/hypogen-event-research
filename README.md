@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 新公司重測，錯誤提示下該追問什麼？（2026-12-14）
+
+[研究結果與口徑](docs/experiments/issuer-transfer/README.md) · [下載互動報告](docs/experiments/issuer-transfer/report.html?raw=1) · [一個是非問題的理論上界](docs/experiments/issuer-transfer/BOUND.md) · [六問逐題回放](docs/experiments/issuer-transfer/matrix.csv)
+
+BASF、GM 和 Michelin 共 52 筆歷史資料，三種提示條件。初判採信錯誤意見的 67 份題面中，原生 Astra 救回 20 份，高斯決策 61 份，固定問價格 62 份。**高斯決策相對固定價格規則的優勢沒有重現。** 在無提示原本答對、加提示才改錯的 21 份中，三者分別救回 17、19、19 份。
+
+事後回放保留原生 Astra 選的因素，只把正負問題替換為「絕對貢獻是否至少和已知兩項中較大的那項一樣大？」。全部題面的命中從 87/156 增至 147/156。這項觀察仍需在另一批資料事前指定後驗證。
+
+![新公司錯誤提示重測](docs/experiments/issuer-transfer/results.svg)
+
 ## 只追問一次，怎麼選題最有用？（2026-12-14）
 
 [決策效用與控制實驗](docs/experiments/decision-utility/README.md) · [下載 64 筆互動報告](docs/experiments/decision-utility/report.html?raw=1) · [逐案結果](docs/experiments/decision-utility/outcomes.csv) · [按季配對差異](docs/experiments/decision-utility/exploratory_pairs.csv)

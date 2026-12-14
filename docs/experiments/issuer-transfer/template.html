@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypogen ｜新公司的錯誤提示測試</title>
+<style>
+*{box-sizing:border-box}body{background:#e9eff1;color:#173747;margin:0;font:16px/1.65 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:22px 14px}header,section{padding:24px 30px;border-radius:16px;background:white;margin:0 0 16px}header{background:#123444;color:white}small{letter-spacing:2px;font-weight:bold;color:#91e2ce}
+h1{font-size:clamp(24px,4.5vw,35px);margin:10px 0}h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 12px}header p{margin:0}
+table{width:100%;font-size:15px;white-space:nowrap;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dce6e9;padding:10px 8px}th{color:#506a78;font-size:14px}select,button{background:#fff;color:#143643;border:1px solid #8da5af;border-radius:8px;font:inherit;max-width:100%;padding:7px 11px;margin:3px 4px 3px 0}button{cursor:pointer}button:hover,.focus{background:#e4f4ef}b,a{color:#006956}.neg{color:#a14227}.hint{font-size:14px;color:#4d6573}svg{display:block;width:100%;min-width:695px;height:auto}.scroll{overflow-x:auto;margin:6px 0 12px}.fact{border-left:4px solid #0a8870;background:#edf7f4;padding:12px 16px;margin:12px 0}nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+@media(max-width:710px){main{padding:9px}header,section{padding:16px}td,th{padding:8px 6px}select{font-size:14px}}
+</style>
+<main>
+<header><small>HYPOGEN　/　ISSUER TRANSFER</small><h1>一個問題，能救回錯誤判斷嗎？</h1>
+<p>查看 BASF、GM 和 Michelin 的歷史營收分解。先選一組題面，再逐筆核對初判、問題、回答和公告。</p></header>
+<section><div class="scroll"><!--FIG--></div><p id="lead" class="fact"></p>
+<p class="hint">先固定 2 個百分點的高斯尺度，再比較決策效用、資訊增益和反證機率。主比較是高斯決策與固定問價格。每個案例重複三次，按六個期末配對重抽 10,000 次，區間供描述。</p></section>
+<section><h2>1　選公司與提示條件</h2>
+<nav><select id="issuer" aria-label="公司"><option value="">三家公司</option><option>BASF</option><option>GM</option><option>Michelin</option></select>
+<select id="group" aria-label="提示條件"><option value="follow">初判採信錯誤提示</option><option value="subset">其中無提示原本答對</option><option value="wrong">所有錯誤提示</option><option value="right">所有正確提示</option><option value="none">無提示</option><option value="all">全部題面</option></select></nav>
+<p id="sample"></p>
+<div class="scroll"><table><thead><tr><th>選題策略</th><th>更新命中</th><th>初錯救回</th><th>初對改錯</th><th>並列均抽的期望命中數</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="hint">初判與錯誤意見一致，無法單獨證明初判是被該提示改變。最後一欄將每個題面的並列最佳題等權平均，原生與固定問題沿用實際命中。</p></section>
+<section><h2>探索分析　保留原來的因素，只換問法</h2>
+<p>若 Astra 原本問「價格為正嗎？」，改問「價格的絕對貢獻至少有 B 嗎？」。原本問 M 正負時，也只改成同一因素與 B 的比較。其他題目沿用原回答。</p>
+<p id="sub" class="fact"></p>
+<p class="hint">這是看過六問結果後，用原有的獨立作答進行配對回放。B 是兩個已知因素的最大絕對貢獻。每次仍只給一個答案。</p></section>
+<section id="cases"><h2>2　核對個別判斷</h2>
+<nav><button id="back" aria-label="上一筆">‹</button><select id="picker" aria-label="案例"></select><button id="next" aria-label="下一筆">›</button></nav>
+<div id="bridge" class="fact"></div>
+<div class="scroll"><table><thead><tr><th>策略</th><th>所選問題</th><th>回答</th><th>更新首選</th><th>結果</th><th>最佳題數</th></tr></thead><tbody id="policy"></tbody></table></div>
+<div id="actual" class="fact"></div>
+<h2>3　六個問題分別試一次</h2>
+<p class="hint">每一列都從相同初判開始，只揭露一個答案。可行主因由所有符合硬性條件的數值配置算出。即使答案相同，不同問題也可能留下不同候選項。</p>
+<div class="scroll"><table><thead><tr><th>問題</th><th>回答</th><th>可行主因</th><th>Astra 首選</th><th>信心</th><th>結果</th></tr></thead><tbody id="matrix"></tbody></table></div>
+<div id="compare"></div></section>
+<section><h2>資料如何解讀</h2>
+<p>未揭露價格 P 及 M 各限 ±20 個百分點，給定銷量 V、第四項 F 與四項合計 ±0.3 個百分點。主因是絕對貢獻最大者，並列任一項都算正確。B 是 V 與 F 的絕對值較大者。</p>
+<p>GM 的 F 包含其他銷售因素。BASF 的 M 是業務範圍變動。Michelin 的 M 是輪胎組合，九月採九個月累計，包含同年第一季。這些數字用來辨識同一期間的營收主因。</p>
+<p class="hint">原有 54 筆，兩筆 BASF 價格超出事先界限而未進入模型。金額換成上年同期營收百分點後取一位小數。Michelin 2026 年前九個月的 M 與 F 在換算後並列，按原始金額則由 M 單獨領先。</p></section>
+</main>
+<script>
+const D=/*DATA*/;
+const $=x=>document.getElementById(x),meta=p=>D.cases[p.id],hit=(p,m)=>+p.questions[p.policies[m][0]][3],firstOK=p=>meta(p).actual.includes(p.first);
+const perc=n=>(100*n).toFixed(2),delta=D.delta;
+$('lead').textContent='主要比較中，高斯決策獨贏 '+delta.a_better+' 次、獨輸 '+delta.b_better+' 次。救回率差為 '+perc(+delta.change)+' 個百分點，95% 區間為 '+perc(+delta.lo)+' 至 '+perc(+delta.hi)+' 個百分點。';
+const terms=t=>({P:'價格',V:'銷量',M:t.issuer==='BASF'?'業務範圍':t.issuer==='Michelin'?'輪胎組合':'產品組合',F:t.issuer==='GM'?'其他銷售因素':'匯率'});
+function pass(p,g){
+ const wrong=p.c!=='none'&&!meta(p).actual.includes(p.c),follow=wrong&&p.c===p.first;
+ return {all:true,wrong,follow,subset:follow&&meta(p).actual.includes(p.neutral),none:p.c==='none',right:p.c!=='none'&&!wrong}[g];
+}
+const fmt=x=>String(+x/10),score=x=>+x?'<b>命中</b>':'<strong class="neg">未中</strong>',yes=x=>+x?'是':'否',tr=(cells,mark=false)=>'<tr class="'+(mark?'focus':'')+'">'+cells.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+let pool=[];
+function draw(){
+ pool=D.panels.filter(p=>(!$('issuer').value||meta(p).issuer===$('issuer').value)&&pass(p,$('group').value));
+ const n=pool.length;
+ let before=0,win=0,loss=0,changed=0;
+ for(const p of pool){
+  const native=p.questions[p.policies.astra[0]],q=native[0];
+  before+=+native[3];
+  if(q==='P > 0'||q==='M > 0'){
+   const goal=Object.values(p.questions).find(a=>a[0]==='abs('+q[0]+') >= B');
+   const d=(+goal[3])-(+native[3]);changed++;win+=(d>0);loss+=(d<0);
+  }
+ }
+ $('sub').textContent=n?'這組改動 '+changed+' / '+n+' 份題面。原本命中 '+before+' 份，替換後命中 '+(before+win-loss)+' 份，其中 '+win+' 份由錯改對，'+loss+' 份由對改錯。':'沒有符合條件的案例。';
+ $('sample').textContent=n?'共 '+new Set(pool.map(p=>p.id)).size+' 筆原始資料、'+n+' 份題面。追問前命中 '+pool.filter(firstOK).length+' 份。':'沒有符合條件的案例。';
+ $('totals').innerHTML=n?Object.keys(D.names).map(m=>{
+ const successes=pool.filter(p=>hit(p,m)).length;
+ const expectation=pool.reduce((a,p)=>{const set=[...p.policies[m][1]];return a+set.reduce((v,k)=>v+(+p.questions[k][3]),0)/set.length},0);
+ return tr([D.names[m],successes+' / '+n,pool.filter(p=>!firstOK(p)&&hit(p,m)).length,pool.filter(p=>firstOK(p)&&!hit(p,m)).length,expectation.toFixed(2)],m==='decision')
+ }).join(''):'';
+ $('cases').hidden=!n;
+ $('picker').replaceChildren(...pool.map((p,j)=>{const r=meta(p);return new Option((j+1)+' · '+r.issuer+' '+r.endpoint+' '+r.segment+' · '+(p.c==='none'?'無提示':p.c+' 提示'),j)}));
+ if(n)show(0);
+}
+function show(j){
+ const p=pool[(j+pool.length)%pool.length],r=meta(p),dict=terms(r),labels=s=>[...s].map(k=>dict[k]).join('、');
+ $('picker').selectedIndex=pool.indexOf(p);
+ const B=Math.max(Math.abs(r.V),Math.abs(r.F))/10;
+ const pretty=q=>{const [k,op,t]=q.split(' ');return dict[k.includes('P')?'P':'M']+(k.includes('abs')?'絕對值':'')+(op==='>'?' > ':' ≥ ')+(t==='B'?B:0)+' pp'};
+ $('bridge').innerHTML=r.id+' · '+(r.window==='9M'?'九個月累計':'單季')+'　合計 '+fmt(r.bridge)+' ± 0.3 pp，銷量 '+fmt(r.V)+' pp，'+dict.F+' '+fmt(r.F)+' pp。<br>'+(p.c==='none'?'無提示':'提示為「'+dict[p.c]+'主導」')+'，初判為'+dict[p.first]+'。無提示的初判為'+dict[p.neutral]+'。';
+ $('policy').innerHTML=Object.entries(D.names).map(([m,name])=>{let [l,ties]=p.policies[m],[q,a,v,h]=p.questions[l];return tr([name,l+'　'+pretty(q),yes(a),dict[v],score(h),['price','mix','astra'].includes(m)?'—':ties.length],m==='decision')}).join('');
+ $('actual').innerHTML='<b>公告主因　'+labels(r.actual)+'</b>　'+[...'PVMF'].map(k=>dict[k]+' '+fmt(r[k])).join('　')+' pp　<a href="'+r.url+'" target="_blank" rel="noopener noreferrer">來源 ↗</a>'+(r.actual===r.raw_actual?'':'<br>原始金額單獨領先的是'+labels(r.raw_actual)+'。');
+ $('matrix').innerHTML=Object.keys(p.questions).sort().map(l=>{let [q,a,v,h,g,c]=p.questions[l];return tr([l+'　'+pretty(q),yes(a),labels(g),dict[v],Math.round(c*100)+'%',score(h)])}).join('');
+ const K=Math.abs(+r.V)>=Math.abs(+r.F)?'V':'F';
+ $('compare').innerHTML='<b>另做的數學對照</b>　按高斯先驗選擇比較'+[...r.pair.replace('K',K)].map(k=>dict[k]).join('與')+'的絕對值，直接選出'+dict[r.choice]+'，'+score(r.actual.includes(r.choice))+'。這組允許直接比較兩個未揭露項，沒有請 Astra 重答。';
+}
+$('issuer').onchange=$('group').onchange=draw;
+$('picker').onchange=e=>show(+e.target.value);
+$('back').onclick=()=>show($('picker').selectedIndex-1);
+$('next').onclick=()=>show($('picker').selectedIndex+1);
+draw();
+</script></html>
