@@ -1,0 +1,163 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage{iftex}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{icml2026}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, 15 December 2026. Experimental results are scoped to the stated tasks.}
+\makeatother
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pg}{\phantom{0}}
+\icmltitlerunning{Can Mathematical Objectives Guide In-Context Hypothesis Generation?}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Mathematical Objectives Guide In-Context\\Hypothesis Generation without Parameter Updates?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.org}
+\vskip .24in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+When a verifier improves the selected answer, did the generator learn to propose better hypotheses? We isolate this question by changing the presentation of a regression context while preserving the squared loss of every equation. A reflection displays the residual of a draft at equal magnitude across examples. We prove that this can turn a fixed, lossy decoder into a Bayes decision rule in a simple model. Three frozen Transformers recover more signed equations than under independent reflection. Yet the advantage over transforming the response alone is just 0.19 percentage points on 8,192 fresh tasks. Randomizing the residual display increases five-proposal recovery from 65.49\% to 74.03\% while reducing the accuracy of the last proposal. In a language-model pilot, gradients beat scalar scores (23 versus 15 exact rules out of 48), while a static statistic yields 24. We distinguish the effects of representation, proposal diversity and selection throughout.
+\end{abstract}
+
+\section{Which part of the loop improves?}
+
+Suppose a generator proposes an explanation for an observed change using three signed drivers. A verifier computes its error and requests another explanation. Success can come from a better second proposal, a different mistake that complements the first, or a reliable choice between the two. A single best-of-two accuracy cannot tell these stories apart.
+
+We study an unusually strict control. The generator receives a different presentation of exactly the same least-squares problem, including the response. The size of the context, loss at every point, gradients, curvature, and set of empirical optima are identical. The experiment changes how accessible the objective is to a fixed mechanism. For example, a sign-only gate can discard the size of a response. A choice of coordinates can make every magnitude equal and eliminate that loss of precision.
+
+We test this idea in three ways. First we characterize the changes of coordinates that preserve a full quadratic objective and give an example of a strict improvement without updates. Second we compare a feedback-dependent display with both random and response-only controls. Third we examine repeated search. A fresh random component can improve coverage even as the model's current guess becomes less accurate. The language experiment separately asks whether giving a generator the objective gradient in text helps it produce a signed equation. The two interfaces make different interventions and have separate analyses.
+
+\section{Frozen generator and controls}
+Let $D=[X\ y]\in\RR^{n\times(d+1)}$ be the context and let $h\in\RR^d$ encode an equation. We observe
+\[
+ y=Xh_*+\epsilon,\qquad L_D(h)=\tfrac12\norm{y-Xh}^2.
+\]
+The evaluator knows $h_*$. The generator, transform, and selector only use $D$, previously proposed equations, and independent randomness. The main grammar contains all vectors with exactly three entries in $\{-1,1\}$ and the rest zero. With $d=12$ there are $8{12\choose3}=1{,}760$ equations. The grammar defines the output format. The neural generator emits coefficients without reading a menu of equations.
+
+Write $G_\theta$ for a frozen generator. Starting with $h_0=G_\theta(D)$, we present $Q_tD$ to the same generator, producing $h_{t+1}=G_\theta(Q_tD)$. All transforms start from the original $D$. For a draft $a$ define $r_a=y-Xa$ and fix a unit vector $u$ with alternating entries $\pm1/\sqrt{n}$. Our reflection is
+\begin{equation}
+ H(r)=I-2vv^\top,\quad
+ v=\frac{r/\norm r-u}{\norm{r/\norm r-u}}.
+\end{equation}
+We use the identity if either normalization is undefined. Then $H(r)r=\norm r u$. The \emph{residual} condition uses $Q_t=H(r_{h_t})$. The \emph{response} condition uses $H(y)$, equivalent to a fixed zero anchor. It uses no draft. The \emph{independent} control reflects an independent isotropic Gaussian direction toward the same $u$. This control changes presentation without looking at evidence. We also concentrate $r$ on the first row, randomly shuffle the coordinates of $r$ before constructing $H$, or use the residual of a random equation.
+
+For a budget $B$ the raw proposal is $h_{B-1}$. The selected output $\hat h_B$ minimizes $L_D$ over the first $B$ proposals, breaking ties by first occurrence. We report both. Selection never feeds an incumbent back into the generator. Hidden recovery is the indicator of equality to $h_*$. For a fresh test vector with second moment $I$, excess prediction risk is $\norm{h-h_*}^2$. This identity uses the specified test law. It does not assume that observation noise vanishes.
+
+\section{What can a presentation change?}
+\begin{proposition}[Objective equivalence]
+For equally sized contexts $D,D'$, equality $L_D(h)=L_{D'}(h)$ for every real $h$ is equivalent to $D^\top D=D'^\top D'$, and to the existence of an orthogonal $Q$ with $D'=QD$.
+\end{proposition}
+\begin{proof}
+Identify the constant, linear and symmetric quadratic coefficients to recover $y^\top y,X^\top y,X^\top X$. Equal Gram matrices imply that mapping $Da$ to $D'a$ is well defined, since their null spaces coincide. It preserves inner products on the column span. Extend orthonormal bases of both spans to bases of $\RR^n$ and map one to the other. Conversely any such $Q$ preserves all inner products.
+\end{proof}
+This equivalence concerns all real coefficients. A finite grammar alone need not identify the full polynomial. Any decoder depending only on $D^\top D$ must return the same proposal across these presentations, up to numerical ties. Under independent, identically distributed Gaussian rows and Gaussian noise, a fixed orthogonal transform also preserves the law of $D$ conditional on $h_*$. The same is true after mixing over independent transforms. This gives an exact population null for the raw independent control, including non-invariant decoders. The result does not cover data-dependent rotations.
+
+\subsection{Making the gradient accessible}
+For $Q=H(r_a)$, let $\tilde X=QX$ and $\tilde r=Qr_a$. Then
+\begin{equation}
+\tilde X^\top\mathrm{sign}(\tilde r)
+=\frac{\sqrt n}{\norm{r_a}}X^\top r_a
+=-\frac{\sqrt n}{\norm{r_a}}\nabla L_D(a).
+\label{eq:pool}
+\end{equation}
+The identity holds for nonzero residuals. It shows how a permutation-invariant sign gate followed by linear pooling can read a direction normally requiring multiplication by continuously varying magnitudes. With a zero anchor the signs are visible in $\tilde y$ itself. For nonzero anchors a decoder using this identity needs access to the anchor or its residual. Our Transformer receives only the transformed rows. Equation~\ref{eq:pool} does not establish its internal algorithm.
+
+\begin{theorem}[A strict gain with fixed parameters]
+Let $d=1$, $n\ge2$, $h_*$ uniform on $\{-1,1\}$, and let $x_i$ be independent standard normal with independent noise $\epsilon_i\sim N(0,\sigma^2)$, $\sigma>0$. The fixed decoder
+\[
+ G(x,y)=\mathrm{sign}\Big(\sum_i x_i\,\mathrm{sign}(y_i)\Big)
+\]
+applied after response reflection attains the Bayes accuracy $F_{t_n}(\sqrt n/\sigma)$, strictly above its accuracy on raw data. Here $F_{t_n}$ denotes the Student $t$ CDF.
+\end{theorem}
+\begin{proof}
+By Eq.~\ref{eq:pool} the transformed decoder reports the sign of $x^\top y$. This is the Bayes rule since the log likelihood ratio is $2x^\top y/\sigma^2$. Conditional on $x$, a correct decision has probability $\Phi(\norm{x}/\sigma)$. Averaging gives the stated CDF by independence of a standard normal and $\norm{x}^2\sim\chi^2_n$. Raw and Bayes decisions disagree on an open set. For the first two observations take $x$ near $(2,1)$ and $y$ near $(1,-4)$, keeping the other contributions small. The Gaussian law has positive density there and the posterior has a unique winner almost surely. Disagreement thus costs strictly positive risk.
+\end{proof}
+
+At $\sigma=2$, five simulations of 20,000 tasks each produced no disagreement between the reflected decoder and the Bayes rule. At $n=8$ recovery rose from 85.79\% to 90.14\% (theory 90.12\%). The gain depends on which computation the decoder discards. There is no uniform guarantee for arbitrary generators.
+
+\subsection{Coverage, selection, and cycles}
+Fix the data, hidden law and frozen generator. Let $A_t$ denote an exact proposal at step $t$ and $p_t$ its probability conditional on all earlier proposals missing, whenever this event has positive probability. The chain rule gives
+\begin{align}
+ \Pr(\hat h_B=h_*)&=1-\prod_{t=0}^{B-1}(1-p_t)-\eta_B,\\
+ \eta_B&=\Pr\big(\cup_{t<B}A_t,\ \hat h_B\ne h_*\big).
+\end{align}
+If an earlier hit is certain, define the remaining product as zero. For an incorrect fixed draft and four fresh independent Haar presentations, coverage is $1-(1-p)^4$ with the \emph{context-specific} probability $p$. Replacing $p$ by its average over tasks generally overestimates coverage by concavity. Selection can lose the correct equation to one fitting noise.
+
+Deterministic feedback from the latest draft defines a map from the finite grammar to itself. Repeating a state forces every future proposal into a cycle, fixing coverage and the earliest minimum forever. This is an exact stopping certificate under determinism. A randomized presentation breaks that implication. Draw a fresh Haar matrix $U$ and present
+\begin{equation}
+ QD=H(Ur_a)UD.
+\end{equation}
+The gradient identity still holds. For nonzero residual the transformation is uniform on the set of orthogonal matrices sending $r_a/\norm{r_a}$ to $u$. To see this, right-multiplying $U$ by any rotation fixing $r_a$ leaves its distribution and the reflection argument unchanged in law. The resulting right action on the constrained set is transitive, inducing its invariant probability measure. For a zero residual we retain $U$. We compare with $UD$ alone and $H(Uy)UD$ using the same draws.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{contrasts.png}
+\caption{Balanced residual minus control, in percentage points of exact recovery. Initial and repeat use independent sets of 4,096 and 8,192 Gaussian contexts. Error bars are paired 95\% episode bootstrap intervals conditional on three checkpoints. The small raw contrast with response steering persists after replication. Selection changes the estimand.}
+\label{fig:contrasts}
+\end{figure*}
+
+\section{Controlled evidence}
+\paragraph{Training and evaluation.}
+We pretrain three 70,308-parameter set Transformers on independent raw episodes with $n=d=12$, independent standard normal features and Gaussian noise of standard deviation $0.5$. During evaluation we freeze all parameters, disable gradients and verify parameter hashes. Training samples use the same finite grammar. Test episodes have fresh rows, noise and latent draws, but individual equations can recur across splits. These experiments measure recovery, with no claim of discovery of previously unseen functional forms.
+
+The unit is an independent context. All three checkpoint scores are averaged within a context before resampling 10,000 paired bootstrap batches. Intervals condition on the trained checkpoints. Initial, replication and randomized protocols use different samples. Each follow-up design was fixed after the preceding analysis and before evaluating the new sample. Technical details are in the appendix.
+
+\begin{table}[t]
+\caption{Initial Gaussian sample. Repairs and breaks use all draft--revision pairs as denominator. A repair changes a miss into a hit. A break loses a correct draft. Units are percent.}
+\label{tab:initial}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Presentation & Raw & Selected & Repair & Break\\
+\midrule
+Original &55.04&55.04&--&--\\
+Independent &55.48&61.16&6.14&5.70\\
+Response &57.06&63.02&8.02&6.00\\
+Residual &57.25&64.00&9.00&6.79\\
+Concentrated &53.69&60.07&5.07&6.41\\
+Shuffled &55.57&61.73&6.74&6.21\\
+Unrelated draft &55.97&62.02&7.01&6.08\\
+\midrule
+Top correlations &16.82&--&--&--\\
+Projected OLS &21.83&--&--&--\\
+Exact minimizer &98.83&--&--&--\\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{One revision.}
+The planned raw comparison with independent reflection was positive by 1.77 percentage points (pp), 95\% interval $[0.98,2.58]$. However, steering just the response accounts for nearly the same raw accuracy (Table~\ref{tab:initial}). The difference of 0.20 pp has interval $[-0.63,1.02]$. This stronger control motivated a fresh 8,192-context test.
+
+The replication's designated raw residual advantage over the response control is $0.191$ pp, interval $[-0.354,0.749]$. This meets the prespecified descriptive $\pm1$ pp tolerance. The three checkpoint contrasts are $+0.42,-0.46,+0.62$ pp. Neither experiment establishes a positive draft-specific effect on raw proposals. After selecting the lower-loss equation, the replication difference is $+1.26$ pp, interval $[0.87,1.66]$ (Figure~\ref{fig:contrasts}). The residual version newly solves 8.54\% of all tasks versus 7.26\% for the response version, while breaking 6.54\% versus 5.46\%. Choosing between drafts retains many repairs and few breaks.
+
+A projected gradient step $h_0+X^\top r_{h_0}/12$, projected onto the grammar, recovers 57.50\% versus 58.03\% for the raw residual proposal. They agree on only 57.13\%. An exact visible-loss solver is substantially stronger on this small search space. In one initial case (seed 202, index 3418), selecting the lower visible MSE, 0.345 instead of 0.355, replaces the true $x_3+x_5+x_8$ with $-x_2+x_3+x_5$. The resulting excess test MSE is 2.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{trajectory.png}
+\caption{Four revisions on a fresh Gaussian sample of 4,096 contexts. Each arm starts at the same draft. Panel A magnifies raw accuracy. Panel B selects the lowest visible loss to date. Panel C counts proposals that match any previous equation. The fixed policy has the best final raw accuracy but the lowest selected recovery.}
+\label{fig:trajectory}
+\end{figure*}
+
+\paragraph{Repetition and the randomized follow-up.}
+On the replication sample the fourth deterministic revision repeats a previous proposal 99.22\% of the time. Its selected accuracy reaches 66.08\%, below 68.84\% with four independent random reflections. This observation motivated a distinct experiment comparing randomized residual displays with full Haar and randomized response controls.
+
+On a new Gaussian set, the randomized version reaches 74.03\% selected recovery against 65.49\% for deterministic feedback. Raw accuracy at the last step falls from 57.86\% to 55.57\%. The fraction ever correct rises from 65.52\% to 74.19\%, while selection misses rise from 0.03\% to 0.16\%. Nearly all the selected gain is explained by coverage (Figure~\ref{fig:trajectory}).
+
+The stronger comparisons limit interpretation. The difference versus Haar is $+1.11$ pp, interval $[0.57,1.68]$, and versus randomized response it is $+0.51$ pp, interval $[-0.05,1.09]$. The two intervals use 97.5\% marginal confidence for Bonferroni protection. Our prespecified criterion required beating both. It was not met. On 4,096 new binary contexts, selected recovery is 78.27\% for randomized residual, 78.05\% for Haar and 78.07\% for randomized response. The strongest evidence favors varying the presentation over repeating a deterministic update.
+
+\input{language}
+\input{discussion}
+\end{document}
