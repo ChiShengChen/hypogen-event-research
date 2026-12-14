@@ -108,3 +108,51 @@ def test_filing_and_digit_isolation():
             digits.update(ids)
         assert not set(pol.task.checks).intersection((1, 2))
     assert len(digits) == 1797
+
+
+def test_saved_primary_matches_tree_pairs():
+    import json
+    from research.joint_sets.v15.study.experiment import OUT
+
+    rows = ext.read("trees")
+    assert [int(r["tree"]) for r in rows] == list(range(8000, 10000))
+    values = {k: np.array([float(r[k]) for r in rows]) for k in rows[0] if k != "tree"}
+    assert np.all(values["oracle"] + 1e-9 >= values["adaptive"])
+    report = json.loads((OUT / "primary.json").read_text())
+    for name, estimates in d.compare(values).items():
+        assert report["primary"][name] == pytest.approx(estimates, abs=2e-10)
+    assert report["passed"] == all(v["lo"] > 0 for v in report["primary"].values())
+
+
+def test_saved_model_outputs_against_tables():
+    from research.joint_sets.v15.study.followup import loaded
+
+    p, pa, w, _, tables, copies = map(np.array, zip(*(d.draw(i) for i in range(8000, 8064))))
+    history = l.Evidence(p, pa, tables, copies)
+    for row in ext.read("model_results"):
+        name = row["method"]
+        if name not in d.MODELS:
+            continue
+        logits, bad = loaded(name, history)
+        assert len(bad) == int(row["invalid_graphs"])
+        hit = l.sign(logits.mean(axis=2)) == l.sign(w)
+        for i in bad:
+            hit[i] = False
+        assert hit.sum() == int(row["correct"])
+        assert hit.all(axis=1).sum() == int(row["all_three"])
+
+
+def test_saved_spending_and_external_decisions():
+    rows = ext.read("allocation")
+    for fee in d.FEES:
+        budget = [
+            float(r["queries"]) for r in rows
+            if float(r["fee"]) == fee and r["method"] in ("adaptive", "allocated_fixed")
+        ]
+        uniform = next(float(r["queries"]) for r in ext.read("fees")
+                       if float(r["fee"]) == fee and r["method"] == "fixed_match")
+        assert budget == pytest.approx([uniform, uniform], abs=1e-9)
+    cases = ext.read("external_cases")
+    assert len(cases) == len({(r["dataset"], r["id"]) for r in cases}) == 1851
+    assert sum(int(r["n"]) for r in ext.read("transfer_audit")) == len(cases)
+    assert all(r["nominal"] == r["adaptive"] for r in cases)
