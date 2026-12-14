@@ -1,0 +1,54 @@
+{
+ "model": "gpt-6-luna",
+ "result": {
+  "left": {
+   "bull": {
+    "distinct": false,
+    "linked": false
+   },
+   "base": {
+    "distinct": true,
+    "linked": false
+   },
+   "bear": {
+    "distinct": true,
+    "linked": false
+   },
+   "wait": {
+    "distinct": true,
+    "linked": true
+   }
+  },
+  "right": {
+   "bull": {
+    "distinct": false,
+    "linked": false
+   },
+   "base": {
+    "distinct": true,
+    "linked": false
+   },
+   "bear": {
+    "distinct": false,
+    "linked": false
+   },
+   "wait": {
+    "distinct": true,
+    "linked": true
+   }
+  },
+  "choice": "right",
+  "reason": "右組較嚴謹地用量化門檻約束各路徑，且觀望規則要求合併讀數確認越界；左組服務看空路徑把約3.80個百分點的單線門檻當作足以造成合併跌破，量級論證不足。兩組多空各至少一方缺少第二條有公司線索且量級充分的獨立路徑，故相應 linked 不成立。"
+ },
+ "receipt": {
+  "seconds": 20.71663172300032,
+  "usage": {
+   "input_tokens": 15153,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 941,
+   "reasoning_output_tokens": 725
+  }
+ },
+ "prompt_sha256": "cc65bc1fd932ef7f8b22724cd94886c4201fb3ecf66f298580f9dde96bc9ad87"
+}

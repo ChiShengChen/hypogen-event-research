@@ -1,0 +1,111 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "forecast": {
+   "below": 28,
+   "within": 50,
+   "above": 22
+  },
+  "bull": {
+   "paths": [
+    {
+     "focus": "B",
+     "quote": "各產品與地區的活躍裝置安裝基礎也創新高",
+     "condition": "若裝置基礎擴大帶動更多付費使用，且 iPhone 與其他營收均達參照額",
+     "mechanism": "若付費使用使服務營收高於參照額逾 907.53 百萬美元，合併即越上界。",
+     "A": "flat",
+     "B": "up",
+     "overturn": "若 Q2 服務營收超額未逾 907.53 百萬美元，單靠服務越界的推論失效。",
+     "confound": "裝置基礎創高也可能已反映在服務參照額的成長率中。"
+    }
+   ],
+   "gap": "缺少支持 iPhone 在四月語言擴增前加速成長的資料。"
+  },
+  "base": {
+   "paths": [
+    {
+     "focus": "B",
+     "quote": "服務營收創新高",
+     "condition": "若服務與 iPhone 的年增率均延續 Q1 水準，其他營收達參照額",
+     "mechanism": "服務延續約 13.94% 年增即達自身參照額，三項加總亦達合併參照額。",
+     "A": "flat",
+     "B": "flat",
+     "overturn": "若 Q2 服務或 iPhone 營收偏離自身參照額逾 226.8825 百萬美元。",
+     "confound": "服務單季創高也可能受季節性影響。"
+    },
+    {
+     "focus": "A",
+     "quote": "晚於本次目標季",
+     "condition": "若部分換機延至四月，服務與其他營收均達參照額",
+     "mechanism": "若換機遞延使 iPhone 短收逾單項門檻、至多 907.53 百萬美元，合併仍在區間。",
+     "A": "down",
+     "B": "flat",
+     "overturn": "若 Q2 iPhone 短收逾 907.53 百萬美元，即超出此情境。",
+     "confound": "iPhone 營收偏弱也可能是原有銷售趨勢延續。"
+    }
+   ],
+   "gap": ""
+  },
+  "bear": {
+   "paths": [
+    {
+     "focus": "A",
+     "quote": "擴增語言預計在四月",
+     "condition": "若買方等候新語言而延後購機，服務與其他營收均達參照額",
+     "mechanism": "若跨季遞延使 iPhone 較參照額短收逾 907.53 百萬美元，合併即跌破下界。",
+     "A": "down",
+     "B": "flat",
+     "overturn": "若 Q2 iPhone 短收未逾 907.53 百萬美元，單靠遞延越界的推論失效。",
+     "confound": "四月是語言擴增時點，實際購機時點仍未知。"
+    },
+    {
+     "focus": "B",
+     "quote": "活躍裝置安裝基礎也創新高",
+     "condition": "若付費使用成長放緩，iPhone 與其他營收均達參照額",
+     "mechanism": "若服務年增率較 Q1 降逾約 3.80 個百分點，短收可能使合併跌破下界。",
+     "A": "flat",
+     "B": "down",
+     "overturn": "若 Q2 服務短收未逾 907.53 百萬美元，單靠服務越界的推論失效。",
+     "confound": "裝置數創高仍可能支撐付費使用，資料未揭露付費使用趨勢。"
+    }
+   ],
+   "gap": ""
+  },
+  "wait": {
+   "paths": [
+    {
+     "focus": "B",
+     "quote": "服務營收創新高",
+     "condition": "等 Q2 財報；若服務超出單項上界，iPhone 在自身區間內",
+     "mechanism": "若服務增額扣除其餘項目短收後，合併超額仍逾 907.53 百萬美元，改判多。",
+     "A": "flat",
+     "B": "up",
+     "overturn": "若 Q2 合併超額恰為 907.53 百萬美元，仍判基準。",
+     "confound": "其他產品也可能貢獻合併超額。"
+    },
+    {
+     "focus": "A",
+     "quote": "iPhone 銷售額略低於上年假期季",
+     "condition": "等 Q2 財報；若 iPhone 跌破單項下界，服務在自身區間內",
+     "mechanism": "若其餘營收未能抵銷 iPhone 缺口，合併短收逾 907.53 百萬美元，改判空。",
+     "A": "down",
+     "B": "flat",
+     "overturn": "若 Q2 合併短收恰為 907.53 百萬美元，仍判基準。",
+     "confound": "其他產品短收也可能擴大合併缺口。"
+    }
+   ],
+   "gap": ""
+  }
+ },
+ "receipt": {
+  "seconds": 41.038867149,
+  "usage": {
+   "input_tokens": 15088,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1378,
+   "reasoning_output_tokens": 42
+  }
+ },
+ "prompt_sha256": "bb7ecf52d4cdec700d0ce1ff7e2a9111d396f6d69a8f87686dde4262130ceff9"
+}

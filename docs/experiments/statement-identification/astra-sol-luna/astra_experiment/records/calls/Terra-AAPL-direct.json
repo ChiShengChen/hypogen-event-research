@@ -1,0 +1,111 @@
+{
+  "model": "gpt-6.1-terra",
+  "result": {
+    "forecast": {
+      "below": 35,
+      "within": 40,
+      "above": 25
+    },
+    "bull": {
+      "paths": [
+        {
+          "focus": "B",
+          "quote": "服務營收創新高",
+          "condition": "服務增速較Q1提高逾3.8024個百分點，其餘不變",
+          "mechanism": "若服務成長加快，服務營收超出參照額並推升合併營收",
+          "A": "flat",
+          "B": "up",
+          "overturn": "服務未超出27194.5659百萬美元達907.53百萬美元",
+          "confound": "服務創高未必延續至Q2，其他業務亦可能變動"
+        }
+      ],
+      "gap": "缺乏足夠證據支持另一獨立多方驅動"
+    },
+    "base": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "晚於本次目標季",
+          "condition": "iPhone與服務維持各自Q1年增率，其他業務亦然",
+          "mechanism": "語言擴增晚於目標季，假設iPhone增速延續Q1",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "合併營收低於94416.71933或高於96231.77933百萬美元",
+          "confound": "iPhone需求或其他業務可能偏離Q1趨勢"
+        },
+        {
+          "focus": "B",
+          "quote": "活躍裝置安裝基礎也創新高",
+          "condition": "服務延續Q1年增率，其他項目合計偏差不超過區間",
+          "mechanism": "假設裝置基礎支撐服務延續增長，服務接近參照額",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "服務營收低於26967.6834或高於27421.4484百萬美元",
+          "confound": "裝置基礎創高未必轉化為相同服務增速"
+        }
+      ],
+      "gap": "缺乏其他業務的具體營運資訊"
+    },
+    "bear": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "iPhone 銷售額略低於上年假期季",
+          "condition": "iPhone年增率較Q1下降逾1.9745個百分點，其餘不變",
+          "mechanism": "若iPhone跌幅擴大，其營收低於參照額並拖累合併營收",
+          "A": "down",
+          "B": "flat",
+          "overturn": "iPhone未低於45591.0863百萬美元達907.53百萬美元",
+          "confound": "假期季表現未必延續，服務及其他業務也可能變動"
+        },
+        {
+          "focus": "B",
+          "quote": "服務營收創新高",
+          "condition": "服務年增率較Q1下降逾3.8024個百分點，其餘不變",
+          "mechanism": "若服務成長放緩足夠多，其營收低於參照額並拖累合併",
+          "A": "flat",
+          "B": "down",
+          "overturn": "服務未低於27194.5659百萬美元達907.53百萬美元",
+          "confound": "服務創高本身不表示增速將放緩"
+        }
+      ],
+      "gap": "資料未顯示服務增速將放緩"
+    },
+    "wait": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "晚於本次目標季",
+          "condition": "等Q2財報；若合併低於94416.71933且iPhone低於45364.2038，改判空",
+          "mechanism": "iPhone低於參照區間且合併低於下界，支持空方結果",
+          "A": "down",
+          "B": "flat",
+          "overturn": "合併營收回到94416.71933以上",
+          "confound": "合併跌幅也可能來自服務或其他業務"
+        },
+        {
+          "focus": "B",
+          "quote": "服務營收創新高",
+          "condition": "等Q2財報；若合併高於96231.77933且服務高於27421.4484，改判多",
+          "mechanism": "服務高於參照區間且合併高於上界，支持多方結果",
+          "A": "flat",
+          "B": "up",
+          "overturn": "合併營收降至96231.77933或以下",
+          "confound": "合併增幅也可能來自iPhone或其他業務"
+        }
+      ],
+      "gap": "兩條規則各假設另一項落在其參照區間，須以財報核對"
+    }
+  },
+  "receipt": {
+    "seconds": 31.32567394600119,
+    "usage": {
+      "input_tokens": 13497,
+      "cached_input_tokens": 9600,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1265,
+      "reasoning_output_tokens": 48
+    }
+  },
+  "prompt_sha256": "bb7ecf52d4cdec700d0ce1ff7e2a9111d396f6d69a8f87686dde4262130ceff9"
+}

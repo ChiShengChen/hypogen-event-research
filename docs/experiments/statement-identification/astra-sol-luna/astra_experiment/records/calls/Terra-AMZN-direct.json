@@ -1,0 +1,121 @@
+{
+  "model": "gpt-6.1-terra",
+  "result": {
+    "forecast": {
+      "below": 25,
+      "within": 45,
+      "above": 30
+    },
+    "bull": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美加有春季折扣活動",
+          "condition": "假設折扣活動帶動北美營收高於參照額逾739.885百萬，其他不變",
+          "mechanism": "折扣活動若帶來額外銷售，北美及合併營收上升",
+          "A": "up",
+          "B": "flat",
+          "overturn": "北美營收未超過97228.8539百萬",
+          "confound": "其他地區營收變動亦影響合併結果"
+        },
+        {
+          "focus": "B",
+          "quote": "已簽 Adobe、Uber 等新協議",
+          "condition": "假設協議認列帶動AWS高於參照額逾1479.77百萬，其他不變",
+          "mechanism": "新協議若在Q2認列，AWS及合併營收上升",
+          "A": "flat",
+          "B": "up",
+          "overturn": "AWS營收未超過32200.9437百萬",
+          "confound": "協議認列時間及其他地區營收未知"
+        }
+      ],
+      "gap": "缺少折扣活動效果與新協議的Q2認列額。"
+    },
+    "base": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "北美銷售年增約 8%",
+          "condition": "假設北美與AWS均落各自區間，其他地區接近參照額",
+          "mechanism": "北美延續Q1年增幅，合併營收接近參照額",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "合併營收低於159327.8749或高於162287.4149百萬",
+          "confound": "其他地區偏離可能抵銷或擴大兩項變化"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "假設AWS協議認列未使其超出區間，北美與其他地區接近參照額",
+          "mechanism": "協議若認列有限，AWS及合併營收接近參照額",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "AWS營收低於30351.2312或高於31091.1162百萬",
+          "confound": "AWS既有業務及其他地區可能偏離參照額"
+        }
+      ],
+      "gap": "缺少Q2各業務認列與其他地區的資料。"
+    },
+    "bear": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美加有春季折扣活動",
+          "condition": "假設北美低於參照額逾1479.77百萬，其他不變",
+          "mechanism": "若活動未維持Q1成長幅度，北美及合併營收下降",
+          "A": "down",
+          "B": "flat",
+          "overturn": "北美營收不低於95379.1414百萬",
+          "confound": "活動效果以外的北美業務及其他地區可能變動"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "假設AWS低於參照額逾1479.77百萬，其他不變",
+          "mechanism": "若協議認列不足以維持Q1成長幅度，合併營收下降",
+          "A": "flat",
+          "B": "down",
+          "overturn": "AWS營收不低於29241.4037百萬",
+          "confound": "AWS既有業務及其他地區可能抵銷缺口"
+        }
+      ],
+      "gap": "資料未顯示活動效果或協議認列不足。"
+    },
+    "wait": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "公司預定七月辦 Prime Day",
+          "condition": "等待Q2公開營收；假設AWS仍落其區間",
+          "mechanism": "檢視北美營收與參照額差距，再結合其他地區判斷",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "北美超過97228.8539或低於96488.9689百萬",
+          "confound": "Prime Day實際貢獻及其他地區營收未知"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "等待AWS及合併營收公開；假設北美仍落其區間",
+          "mechanism": "檢視AWS偏離及合併是否越界，再改判立場",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "合併超過162287.4149百萬改多；低於159327.8749百萬改空",
+          "confound": "合併越界也可能來自北美或其他地區"
+        }
+      ],
+      "gap": "等待Q2分部及合併營收；觀望不分配機率。"
+    }
+  },
+  "receipt": {
+    "seconds": 30.216573740999593,
+    "usage": {
+      "input_tokens": 13488,
+      "cached_input_tokens": 11904,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1104,
+      "reasoning_output_tokens": 61
+    }
+  },
+  "prompt_sha256": "243a3a0297e89623975e861e18f998ab68c58def923730ca61658ace1526a185"
+}

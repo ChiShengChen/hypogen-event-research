@@ -1,5 +1,7 @@
 # 兩項業務能否分辨同一營收立場的競爭假說？
 
+[後續 Astra 與 Terra 同評審補測，含逐案原文、選票和評分](astra-sol-luna/README.md)　後續改用 Sol 與 Luna。下文保留原本由 Sol 與 Astra 評 Terra 的結果。
+
 [下載互動報告](Hypogen_Identification.html?raw=1) · [當時可見資料及來源](../../../benchmarks/identification_inputs.json) · [後來發布的財報](../../../benchmarks/identification_outcomes.json) · [原始回答、選票與校驗碼](audit.zip?raw=1)
 
 **研究版開始能寫出部分有證據且可排除彼此的劇本。預測端沒有同步進步。** 在看過第一輪結果後的同批補測，兩位評審各給 Hypogen 七勝一負。嚴格通過的七對劇本中，五對為基準、兩對為觀望。多方及空方都沒有通過。若要求事前同時選對合併立場和該立場下的兩項業務方向，只有 Adobe 一案命中。它仍未達到模型自己寫下的金額條件。
