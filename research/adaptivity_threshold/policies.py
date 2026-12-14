@@ -40,6 +40,11 @@ def bounds(n, B, gap, eps):
             raise ValueError("empty three-factor support")
         cost = 2 + int(B + eps >= 3 * gap)
         return cost, cost, cost, cost
+    if n == 3:
+        lower, upper = depth_interval(K)
+        if eps >= 2 * gap:
+            upper = min(2 * K, 2 * K.bit_length() + 1)
+        return 2 * K, 2 * K, lower, upper
     lo = (n - 1) * (K if eps >= gap else K // 2)
     return (
         max(n - 1, lo),
@@ -258,6 +263,125 @@ def near_boundary(ask, B, gap, eps):
     return j if t <= K and ask(Query(j, t * gap)) else i
 
 
+def high_capacity(r):
+    """Extra levels above a known floor on one coordinate, with r reads."""
+    if r < 3:
+        raise ValueError("at least three reads required")
+    return ((1 << r) - (2 if r % 2 else 4)) // 3
+
+
+def capacity(d):
+    """With d reads, two bins can be bounded by this number and the third free."""
+    if d < 2:
+        raise ValueError("at least two reads required")
+    result = 2 if d % 2 else 1
+    for k in range(4 + d % 2, d + 1, 2):
+        result += 1 + high_capacity(k - 1)
+    return result
+
+
+def depth_interval(K):
+    """Certified triple bounds for gap <= eps < 2*gap, integer bin cap K."""
+    if K < 1:
+        raise ValueError("positive bin cap required")
+    lower = (3 * K - 1).bit_length()
+    return lower, lower + int(K > capacity(lower))
+
+
+def _duel(test, i, j, lo, hi):
+    # Only i is bounded. Localize its adjacent pair, then compare j.
+    left, right = 0, (hi - lo) // 2
+    while left < right:
+        mid = (left + right + 1) // 2
+        if test(i, lo + 2 * mid):
+            left = mid
+        else:
+            right = mid - 1
+    return j if test(j, lo + 2 * left + 1) else i
+
+
+def sparse(ask, B, gap, eps):
+    """Optimal with a public promise that some magnitude is strictly below gap."""
+    if not (0 < gap <= B and eps >= gap):
+        raise ValueError("invalid sparse promise")
+    d = (3 * (B // gap) - 1).bit_length()
+
+    def test(i, t):
+        return ask(Query(i, t * gap))
+
+    # Query the bounded pair first. Coordinate 2 need never have a cap.
+    while d >= 4:
+        cap = (1 << d) // 3
+        t = 1 + (1 << (d - 2)) // 3
+        if test(0, t):
+            return _duel(test, 0, 1 if test(1, 1) else 2, t, cap)
+        if test(1, t):
+            return _duel(test, 1, 2, t, cap)
+        d -= 2
+    if d == 3:
+        return _three(test, 2, 0, 1, 0)
+    return _two(test, 2, 0, 1)
+
+
+def _two(test, a, b, c):
+    if test(a, 1):
+        return a
+    return b if test(b, 1) else c
+
+
+def _three(test, a, b, c, t):
+    # Bin a >= t, bins b,c <= t+2.
+    if test(a, t + 2):
+        return a
+    if test(b, t + 1):
+        return c if test(c, t + 2) else b
+    return c if test(c, t + 1) else a
+
+
+def recursive(ask, B, gap, eps):
+    """Triple tree within one bit of optimal. Only ask() accesses the vector."""
+    if not (0 < gap <= B and gap <= eps < 2 * gap):
+        raise ValueError("outside near-boundary regime")
+    _, depth = depth_interval(B // gap)
+
+    def test(i, t):
+        return ask(Query(i, t * gap))
+
+    def high(a, b, c, t, r):
+        # a >= t, b and c <= t + high_capacity(r). No upper bound needed on a.
+        while r >= 5:
+            u = t + 1 + high_capacity(r - 2)
+            cap = t + high_capacity(r)
+            if test(b, u):
+                if test(c, 1):
+                    return signs(ask)
+                return _duel(test, b, a, u, cap)
+            if test(c, u):
+                return _duel(test, c, a, u, cap)
+            r -= 2
+        if r == 4:
+            if not test(a, t + 2):
+                if test(b, t + 1):
+                    return _duel(test, b, c, t + 1, t + 4)
+                return _duel(test, a, c, t, t + 1)
+            t += 2
+        return _three(test, a, b, c, t)
+
+    a, b, c = 0, 1, 2
+    while depth >= 4:
+        t = capacity(depth - 2) + 1
+        if test(a, t):
+            return high(a, b, c, t, depth - 1)
+        if test(b, t):
+            return _duel(test, b, c, t, capacity(depth))
+        # Only c can exceed the new cap. Move it into the free position.
+        a, b, c = c, a, b
+        depth -= 2
+    if depth == 3:
+        return high(a, b, c, 0, 3)
+    return _two(test, a, b, c)
+
+
 def identify(ask, n, B, gap, eps, adaptive=True):
     """Use public parameters only. Assumes the promised margin and radius are true."""
     bounds(n, B, gap, eps)
@@ -267,8 +391,7 @@ def identify(ask, n, B, gap, eps, adaptive=True):
     if not adaptive:
         return fixed(ask, n, K, gap)
     if n == 3 and eps < 2 * gap:
-        if max(6, 3 + (K - 1).bit_length()) < min(2 * K, 2 * K.bit_length() + 1):
-            return near_boundary(ask, B, gap, eps)
+        return recursive(ask, B, gap, eps)
     if (n - 1) * K <= (n - 1) * K.bit_length() + 1:
         return fixed(ask, n, K, gap)
     return binary(ask, n, K, gap)

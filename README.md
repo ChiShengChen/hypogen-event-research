@@ -8,7 +8,7 @@
 
 **When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
 
-**When Does Adaptivity Matter?** · [主定理與重現](research/adaptivity_threshold/README.md) · [八頁論文](research/adaptivity_threshold/paper/main.pdf) · [Overleaf](research/adaptivity_threshold/Overleaf.zip?raw=1)
+**When Does Adaptivity Matter?** · [主定理與重現](research/adaptivity_threshold/README.md) · [論文與附錄](research/adaptivity_threshold/paper/main.pdf) · [Overleaf](research/adaptivity_threshold/Overleaf.zip?raw=1)
 
 ## 架構與研究流程
 
@@ -343,9 +343,18 @@ V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/
 
 三項有正負號的貢獻接近抵銷，要找出絕對值最大的項目。每問只能測一個分項的數值或幅度是否達到門檻。若合計的容許誤差小於事前保證的第一、二名幅度差，只需要 2 或 3 問。當誤差達到該差距，固定查詢數變成幅度上界除以差距後向下取整的兩倍。四項以上即使精確抵銷，固定查詢成本仍可隨解析度線性成長。
 
-以 −100 到 100 的整數、合計容許 ±1 點為例，固定題組最少 **200 問**。下節的一般自適應策略上界為 15 問。新的三項策略先排除幅度不足的項目，再把相鄰的兩個幅度放在同一組搜尋，將上界縮到 **10 問**。含並列的 90,901 個可行組合全部答對。下界是 8 問，精確最優深度仍待證明。
+**固定題組最少 200 問，自適應最少 9 問。** 以三項皆介於 −100 和 100、合計容許 ±1、最大幅度至少領先 1 的情況為例。每題得到一個可靠的是非答案，允許依答案選下一題，可以把最壞查詢數減少 95.5%。這個結論適用於符合條件的實數。若改用整數，並列時答出任一最大項也算正確，最優深度仍是 9。
 
-![三個因素在誤差碰到領先差距時的查詢數轉折與批次成本](research/adaptivity_threshold/phase.png)
+為什麼 8 問不夠？考慮其中一項為零、另外兩項的幅度恰好差 1 的例子。前兩問沿著「該項為零時會得到的答案」往下走，必須保留一個較小的同類問題，否則另一個分支就沒有足夠的問數。反覆套用可證明，深度 8 最多涵蓋到 85 個幅度層級。新的遞迴策略在 9 問內可處理到 113 層。因此 **86 到 113 層都精確需要 9 問**。[完整證明](research/adaptivity_threshold/paper/depth.tex) · [各深度適用區間](research/adaptivity_threshold/results/windows.csv) · [決策樹檢查](research/adaptivity_threshold/results/certificates.csv)
+
+![三項因素在容許誤差達到領先差距時，固定題組從 3 問跳至 200 問，自適應從 3 問變成 9 問。右圖標出已證明最優的區間。](research/adaptivity_threshold/phase.png)
+
+| 均勻遍歷 89,106 個有唯一最大項的整數組合 | 最壞問數 | 平均問數 | 答錯 |
+|---|---:|---:|---:|
+| 先檢查三項幅度，再搜尋相鄰兩層 | 10 | 6.05 | 0 |
+| 遞迴縮小候選範圍 | **9** | 7.87 | 0 |
+
+若每個案例都有硬性問數上限，可選遞迴策略。若關心這批資料上的平均成本，原版先篩選會更省。兩種策略也都通過含並列的 90,901 個組合，這組包含上表的案例。
 
 缺少事前差距保證時，另用 [113 筆財報分解與影像對比資料](research/adaptivity_threshold/results/tasks.csv) 檢查提早停止。財報案例有 14 筆可提早結束，但先查符號的平均成本由直接縮小區間的 14.47 問增至 16.14 問。這裡計算模擬的二元查詢成本，不涉及工作台預設排序或交易報酬。
 

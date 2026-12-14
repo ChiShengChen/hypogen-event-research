@@ -5,8 +5,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 from matplotlib import pyplot as plt
-from matplotlib.ticker import ScalarFormatter
-from math import ceil, log2
+from policies import depth_interval
 
 navy, teal, orange, grey = "#172D46", "#007D79", "#C54F26", "#64788D"
 plt.rcParams.update(
@@ -63,34 +62,50 @@ def phase():
     a.plot([0, 1], [3, 3], color=navy, lw=2.5)
     a.scatter([1], [3], s=28, edgecolors=navy, facecolors="white", zorder=4)
     a.plot([1, 1.95], [200, 200], color=orange, lw=2.5)
-    a.fill_between([1, 1.95], 8, 10, color=teal, alpha=0.35)
-    for y in [8, 10]:
-        a.plot([1, 1.95], [y, y], color=teal, lw=1)
-    a.scatter([1, 1], [200, 10], s=22, color=[orange, teal], zorder=4)
+    a.plot([1, 1.95], [9, 9], color=teal, lw=2.5)
+    a.scatter([1, 1], [200, 9], s=22, color=[orange, teal], zorder=4)
     a.text(0.08, 4.5, "Both   3", weight="bold")
     a.text(1.08, 248, "Fixed   200", color=orange, weight="bold")
-    a.text(1.07, 14, "Adaptive   8–10", color=teal, weight="bold", fontsize=8)
+    a.text(1.07, 14, "Adaptive   9", color=teal, weight="bold", fontsize=8)
     a.text(0.08, 95, r"$n=3$" "\n" "$K=100$", fontsize=9)
     a.set_xticks([0, 0.5, 1, 1.5])
-    a.set_yticks([3, 10, 50, 200], ["3", "10", "50", "200"])
-    panel(b, "b   The cost of limited interaction")
-    b.set_xscale("log", base=2)
-    b.set_yscale("log", base=2)
-    ks = [2**j for j in range(3, 11)]
-    for name, ys, c, m in [
-        ("Fixed", [2 * k for k in ks], orange, "o"),
-        ("Two rounds", [6 * (ceil((k + 1) ** 0.5) - 1) for k in ks], grey, "s"),
-        ("Adaptive", [max(6, 3 + ceil(log2(k))) for k in ks], teal, "^"),
-    ]:
-        b.plot(ks, ys, color=c, marker=m, lw=1.8, ms=4, label=name)
-    b.set_xticks([8, 32, 128, 512], ["8", "32", "128", "512"])
-    b.set_yticks([8, 32, 128, 512, 2048], ["8", "32", "128", "512", "2048"])
+    a.set_yticks([3, 9, 50, 200], ["3", "9", "50", "200"])
+    panel(b, "b   When the bounds coincide")
+    ks = list(range(21, 211))
+    lo, hi = zip(*(depth_interval(k) for k in ks))
+    b.fill_between(ks, lo, hi, step="mid", color="#E3EDF0")
+    b.step(ks, hi, where="mid", lw=1.3, color=grey, label="Upper bound")
+    b.step(ks, lo, where="mid", lw=1.3, color=navy, ls="--", label="Lower bound")
+    for d in range(7, 11):
+        exact = [k for k, x, y in zip(ks, lo, hi) if x == y == d]
+        b.plot(
+            [min(exact), max(exact)],
+            [d, d],
+            color=teal,
+            lw=3,
+            label="Exact" if d == 7 else None,
+            solid_capstyle="butt",
+        )
+    b.scatter([100], [9], color=teal, edgecolor="white", linewidth=0.7, zorder=5)
+    b.text(
+        100,
+        8.62,
+        "86–113",
+        bbox=dict(facecolor="white", edgecolor="none", pad=0.8),
+        color=teal,
+        ha="center",
+        fontsize=8,
+        weight="bold",
+    )
+    b.set_xticks([25, 50, 100, 150, 200])
+    b.set_yticks([6, 7, 8, 9, 10])
     b.set(
         xlabel=r"Resolution  $K=\lfloor B/\gamma\rfloor$",
-        ylabel="Schedule upper bound",
-        ylim=(4, 4500),
+        ylabel="Adaptive depth",
+        ylim=(5.8, 10.55),
+        xlim=(18, 212),
     )
-    b.legend(loc="upper left", fontsize=7.8, handlelength=1, borderaxespad=0.15)
+    b.legend(loc="lower right", fontsize=7.8, handlelength=1.4, borderaxespad=0.5)
     store(fig, "phase")
 
 

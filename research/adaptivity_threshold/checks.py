@@ -146,3 +146,57 @@ def test_combined_policy():
                 ask = Oracle(x)
                 assert identify(ask, n, B, g, e, adapt) == i
                 assert len(ask.log) <= bounds(n, B, g, e)[3 if adapt else 1]
+
+
+def test_full_tree_certificates():
+    from certificates import audits, windows
+
+    assert str_rows(windows()) == read("windows")
+    assert str_rows(audits()) == read("certificates")
+
+
+def test_capacity_recurrences():
+    from policies import capacity, high_capacity, depth_interval
+
+    assert [high_capacity(i) for i in (3, 4)] == [2, 4]
+    for d in range(5, 100):
+        assert high_capacity(d) == high_capacity(d - 2) + (1 << (d - 2))
+        assert capacity(d) == capacity(d - 2) + 1 + high_capacity(d - 1)
+        assert (1 << (d - 1)) // 3 < capacity(d) <= (1 << d) // 3
+    for k in range(1, 5000):
+        lo, hi = depth_interval(k)
+        assert 1 << (lo - 1) < 3 * k <= 1 << lo
+        assert hi - lo in (0, 1)
+        assert capacity(hi) >= k
+    assert depth_interval(85) == (8, 9)
+    assert depth_interval(86) == depth_interval(100) == depth_interval(113) == (9, 9)
+    assert depth_interval(114) == (9, 10)
+
+
+def test_sparse_all_radii_and_guard():
+    from policies import sparse, recursive, identify
+
+    for x in product(range(-12, 13), repeat=3):
+        hi, second, low = sorted(map(abs, x), reverse=True)
+        if hi - second < 2 or low >= 2:
+            continue
+        ask = Oracle(x)
+        assert abs(x[sparse(ask, 12, 2, 36)]) == hi
+        assert len(ask.log) <= 5
+    with pytest.raises(ValueError):
+        recursive(Oracle((2, -1, 0)), 3, 1, 2)
+    with pytest.raises(ValueError):
+        sparse(Oracle((2, -1, 0)), 3, 1, 0)
+    # The sparse rule needs a public promise. Never infer it from the hidden input.
+    for x in product(range(-6, 7), repeat=3):
+        hi, second, low = sorted(map(abs, x), reverse=True)
+        if (
+            hi > second
+            and low
+            and abs(sum(x)) <= 1
+            and abs(x[sparse(Oracle(x), 6, 1, 1)]) < hi
+        ):
+            assert abs(x[identify(Oracle(x), 3, 6, 1, 1)]) == hi
+            break
+    else:
+        pytest.fail("missing off-promise witness")

@@ -24,26 +24,31 @@ $(4,1)$ & 3,3 & 6,4 & 9,5 & -- & --\\
 \end{table}
 
 \paragraph{The 100-unit case.}
-For each pair of integer coordinates in $[-100,100]$ we generate all third coordinates consistent with an absolute sum at most one. The near-boundary algorithm is correct on all 89,106 unique-winner worlds, with a maximum of ten queries and mean 6.049 under uniform enumeration. Including ties gives 90,901 worlds with the same maximum and mean 6.073. The fixed optimum is 200. The adaptive optimum remains in $[8,10]$. Enumeration checks the policy's cost, leaving optimality open. Table~\ref{tab:grid} also checks non-unit gaps with radii strictly between one and two gaps.
+For every pair of integer coordinates in $[-100,100]$ we generate all third coordinates with absolute residual at most one. Both trees solve all 89,106 unique-winner worlds. The recursive tree reduces the maximum from ten to nine but raises the uniform mean from 6.049 to 7.870. Including ties gives 90,901 worlds and means 6.073 and 7.880, respectively. The fixed optimum is 200. Theorem~\ref{th:depth} proves nine is optimal even on the unique-winner subset. Enumeration alone could only check the upper bound.
 
 \begin{table}[t]
 \centering
-\caption{Every unique-winner integer triple at selected scales. Generic gives the binary-search upper bound. Max and Mean are observed costs of the near-boundary policy.}
+\caption{Exhaustive integer triples with a unique winner. Bounds are for $D$. Max and mean are measured costs. The first tree screens all three magnitudes before searching.}
 \label{tab:grid}
+\setlength{\tabcolsep}{4.5pt}
 \small
-\begin{tabular}{@{}rrrrrr@{}}
+\begin{tabular}{@{}rrrrrrr@{}}
 \toprule
-$(B,\gap,\eps)$ & Worlds & Lower & Generic & Max & Mean\\
+& & &\multicolumn{2}{c}{Screen}&\multicolumn{2}{c}{Recursive}\\
+$(B,\gap,\eps)$ & Worlds & Bounds & Max & Mean & Max & Mean\\
 \midrule
-$(8,1,1)$ & 510 & 5 & 9 & 6 & 5.96\\
-$(32,1,1)$ & 8,934 & 7 & 13 & 8 & 6.08\\
-$(100,1,1)$ & 89,106 & 8 & 15 & 10 & 6.05\\
-$(50,2,3)$ & 47,442 & 6 & 11 & 8 & 6.12\\
-$(50,3,5)$ & 68,574 & 6 & 11 & 7 & 6.10\\
-$(50,5,9)$ & 99,540 & 5 & 9 & 7 & 6.02\\
+$(85,1,1)$ & 64,266 & 8--9 & 10 & 6.05 & 9 & 7.99\\
+$(86,1,1)$ & 65,796 & 9 & 10 & 6.05 & 9 & 7.98\\
+$(100,1,1)$ & 89,106 & 9 & 10 & 6.05 & 9 & 7.87\\
+$(113,1,1)$ & 113,910 & 9 & 10 & 6.05 & 9 & 7.77\\
+$(114,1,1)$ & 115,944 & 9--10 & 10 & 6.05 & 10 & 8.99\\
+$(201,2,3)$ & 827,508 & 9 & 10 & 6.06 & 9 & 7.87\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Checking the implementation.}
+We also expand the implemented decision trees over intervals of possible bins, retaining even boxes with no feasible residual. At $K=100$, 302 terminal paths certify the winner by interval dominance, 18 by the singleton sign rule, and six have impossible unanimous live signs. The sparse policy separately uses the promise that one bin is zero. Its 299 terminal paths at this scale all certify interval dominance. This audit tests the decision logic conditional on the mathematical sign lemma.
 
 \subsection{When repetitions share errors}
 For $K\in\{16,64,256\}$ we sample 400 worlds per scale with replacement from three-factor swap witnesses with uniform orientation. Set $\gap=\eps=1$, $B=K$. We couple policies by world, threshold and visit number using simulated independent flips of probability .05. In a second channel the first answer to each exact question persists. These are stress tests on difficult worlds. Sampling variation over new datasets and channels is outside this experiment.
@@ -128,7 +133,7 @@ Round-limited search \citep{rounds}, noisy comparisons \citep{feige}, and change
 \section{Limits and conclusion}
 For three contributors, the ratio of aggregate uncertainty to decision margin determines whether a fixed number of tests suffices at arbitrarily fine resolution. Four contributors can sustain hard swaps at zero residual. The model restricts both measurement and loss. A shifted aggregate, cross-coordinate tests, a prior over worlds or a price per batch can change the optimal design. Estimating margins or source dependence may cost more than another measurement.
 
-The exact depth near the boundary remains open, including the gap between eight and ten at $K=100$. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
+Outside the certified intervals, a one-bit uncertainty can remain near the boundary. For instance, at $K=114$ our bounds give nine or ten. Optimizing mean cost subject to an optimal depth cap remains open. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
 
 \section*{Impact statement}
 An incorrect bound can invalidate a measurement certificate. Repeated views of one source can also create false confidence. Financial disclosures illustrate retrospective decompositions and provide no evidence of investment performance.

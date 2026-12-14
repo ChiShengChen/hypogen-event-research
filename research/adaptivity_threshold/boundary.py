@@ -1,11 +1,13 @@
-"""Boundary checks on integer triples. z is generated from the residual sum."""
+"""Exhaust signed integer grids, including a separate unit-grid tie extension."""
 
-from policies import Oracle, near_boundary
+from policies import Oracle, depth_interval, near_boundary, recursive
 from study import save
 
 
 def test_scale(B, g, e, ties=False):
-    count, depth, total = 0, 0, 0
+    if ties and g != 1:
+        raise ValueError("ties require integer bins of width one")
+    count = peak = total = old_peak = old_total = 0
     for x in range(-B, B + 1):
         for y in range(-B, B + 1):
             for z in range(max(-B, -e - x - y), min(B, e - x - y) + 1):
@@ -14,25 +16,30 @@ def test_scale(B, g, e, ties=False):
                 ordered = sorted(m, reverse=True)
                 if ordered[0] - ordered[1] < g and not ties:
                     continue
-                o = Oracle(v)
-                pred = near_boundary(o, B, g, e)
-                assert m[pred] == ordered[0]
-                total += len(o.log)
-                depth = max(depth, len(o.log))
+                new, old = Oracle(v), Oracle(v)
+                assert m[recursive(new, B, g, e)] == ordered[0]
+                assert m[near_boundary(old, B, g, e)] == ordered[0]
+                total += len(new.log)
+                old_total += len(old.log)
+                peak = max(peak, len(new.log))
+                old_peak = max(old_peak, len(old.log))
                 count += 1
     K = B // g
-    upper = max(6, 3 + (K - 1).bit_length())
-    assert depth <= upper
+    lower, upper = depth_interval(K)
+    assert lower <= peak <= upper
+    assert old_peak <= max(6, 3 + (K - 1).bit_length())
     return dict(
         B=B,
         gamma=g,
         epsilon=e,
         grid_ties=int(ties),
         worlds=count,
-        maximum=depth,
-        mean=round(total / count, 6),
+        lower=lower,
         proved_upper=upper,
-        lower=(2 * K).bit_length(),
+        maximum=peak,
+        mean=round(total / count, 6),
+        screen_max=old_peak,
+        screen_mean=round(old_total / count, 6),
         generic=2 * K.bit_length() + 1,
     )
 
@@ -48,11 +55,16 @@ if __name__ == "__main__":
                 (16, 1, 1),
                 (32, 1, 1),
                 (64, 1, 1),
+                (85, 1, 1),
+                (86, 1, 1),
                 (100, 1, 1),
                 (100, 1, 1, True),
+                (113, 1, 1),
+                (114, 1, 1),
                 (50, 2, 3),
                 (50, 3, 5),
                 (50, 5, 9),
+                (201, 2, 3),
             ]
         ),
     )

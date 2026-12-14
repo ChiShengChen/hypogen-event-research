@@ -21,7 +21,7 @@ from policies import (
     noisy_walk,
     walk_budget,
     bounds,
-    low_cost,
+    identify,
 )
 from exact import worlds
 
@@ -54,11 +54,9 @@ def domains():
             peak = 0
             for x, target in worlds(n, B, g, e):
                 o = Oracle(x)
+                assert identify(o, n, B, g, e) == target
                 if n == 3 and e < g:
-                    assert low_cost(o, B, g, e) == target
                     assert signs(Oracle(x)) == target
-                else:
-                    assert binary(o, n, B // g, g) == target
                 peak = max(peak, len(o.log))
                 a = Oracle(x)
                 assert fixed(a, n, B // g, g) == target
