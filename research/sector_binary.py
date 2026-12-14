@@ -1,4 +1,4 @@
-"""CPU float32 greedy binary masks for the optional open-weight arm."""
+"""CPU mixed precision greedy binary masks for the optional open-weight arm."""
 
 import argparse
 from pathlib import Path
@@ -19,8 +19,21 @@ def decode(texts, path):
         path, local_files_only=True, padding_side="left"
     )
     model = tf.AutoModelForCausalLM.from_pretrained(
-        path, dtype=torch.float32, local_files_only=True
+        path, dtype=torch.bfloat16, local_files_only=True
     ).eval()
+    # Keep bfloat16 weights resident. On CPUs without native BF16 arithmetic,
+    # promote only one linear layer at a time. Reuse the original output dtype.
+    import types
+
+    def project(layer, x):
+        bias = None if layer.bias is None else layer.bias.float()
+        return torch.nn.functional.linear(x.float(), layer.weight.float(), bias).to(
+            x.dtype
+        )
+
+    for layer in model.modules():
+        if isinstance(layer, torch.nn.Linear):
+            layer.forward = types.MethodType(project, layer)
     ids = []
     for digit in "01":
         (token,) = tok.encode(digit, add_special_tokens=False)
