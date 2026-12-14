@@ -1,14 +1,211 @@
-# 事件驅動交易假說研究系統
+# Hypogen · 事件驅動交易假說研究系統
+
+**一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
+
+[系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
 **When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
 
-跨維度學習規劃收益，首次測試與獨立重測分別領先最強單一對照 0.0557% 與 0.0252%。把重測結果用於校準各價格與噪音條件的選擇表後，學習式策略在第三批新矩陣落後 0.0961%。兩個公開分類任務未呈現一致優勢。
+## 架構與研究流程
 
-**When to Think and When to Ask** · [研究與重現](research/think_ask/README.md) · [ICML 草稿](research/think_ask/paper/main.pdf) · [Overleaf ZIP](research/think_ask/Overleaf.zip) · [文獻對照](research/think_ask/LITERATURE.md)
+![Hypogen 工作台先鎖定證據時點，模型生成假說，程式另算財務，兩者合併成可追問與重算的版本化報告](docs/assets/hypogen-workflow.svg)
+
+[FastAPI 與 Pydantic](research_app/api.py) 驗證輸入。[模型模式](#模型模式) 使用 [V12](research_app/scenario_research.py) 在同一次生成中提出主假說、連動和多方、基準、空方、觀望四種立場的劇本。[報告建構程式](research_app/research.py) 把情境文件、假設批量與試算 EPS 排除在主假說的模型輸入之外。重送相同事件與設定會取回既有原稿。
+
+> **工作台與研究實驗**　工作台以固定欄位順序展示假說。下文的 P1、E4、反事實覆核與 Think / Ask 各自獨立評估，尚未啟用為預設策略。
+
+| 想確認的事 | 報告或回應欄位 | 閱讀方式 |
+|---|---|---|
+| 當時知道什麼？ | `as_of`、`evidence`、`claims` | 從主張回到文件段落，區分已揭露事實、假設與計算結果。 |
+| 為什麼會影響獲利？ | `hypotheses`、`business_linkages`、`stance_cases` | 比較事件相對原計畫改變了哪個營運決策，核對預測與推翻條件。 |
+| 哪些假說被選中？ | `hypothesis_shortlist` | 從 `selected_ids` 回查 `candidates`，再看 `excluded` 與 `gaps`。 |
+| 還要追查什麼？ | `assessment`、`perspective_questions` | 找出關鍵缺口、公開查核點與供應鏈曝險。簡易表單預設提問 3 組，API 省略組數時關閉。 |
+| 假設改動值多少錢？ | `model_inputs`、`model_outputs`、`changes` | 比較母版與子版的營業利益、稀釋 EPS 和損益兩平量。 |
+| 怎麼交給研究員？ | `markdown`、報告 JSON、[盈利修正稿](docs/revision-memo.md) | 工作台可匯出報告。有盈利計畫與可比版本時，另可產出單頁 HTML 和含公式的 XLSX。 |
+
+### 首選假說怎麼來
+
+用 [ASML 2024 Q3 封存稿](docs/guidance-table/scenario-draft.json) 重跑目前的 [`build_shortlist`](research_app/hypothesis_shortlist.py)。下圖只重播選卡順序，不重新呼叫模型。
+
+```mermaid
+flowchart TD
+    A["跨業務連動 1 張"] --> D["核對時點與引用，合併完全重複項"]
+    B["主假說 2 張"] --> D
+    C["四立場劇本 4 張"] --> D
+    D --> E["合格 7 張，排除 0 張"]
+    E --> F["依欄位順序展示前 3 張"]
+    E --> G["其餘 4 張可展開查閱"]
+    F --> H["第 1 張　Intel 專案時程"]
+    F --> I["第 2、3 張　ASML 接單與交付"]
+```
+
+進入清單的每張卡至少要有一筆非虛構披露，公開時間、取得時間和截止時點須滿足 $t_{\mathrm{pub}}\le t_{\mathrm{obtained}}\le t_0$。無法解析的引文會讓整張卡退出清單。模型先在[跨業務連動內比較優先次序](research_app/business_linkage.py)，程式再按「跨業務連動 → 主假說 → 多立場劇本」取最多三張。**第一張代表展示順位，並未經全體候選的品質評分。**
+
+| 展示順位 | 假說與比較基準 | 觀察到什麼才值得改判？ |
+|---|---|---|
+| 1 · Intel 連動 | 原有 High-NA EUV 量產導入目標是 2025 年 | 要查 Intel 是否涉及這次擴產遞延，以及改期原因。ASML 未點名客戶，採購單本身無法證明延期。 |
+| 2 · ASML 多方 | 2024 Q3 的 EUV 訂單約 14 億歐元 | 若 2025 Q1、Q2 均未超過該基準，推翻「至少一季接單回升」的預測。 |
+| 3 · ASML 空方 | 2025 全年淨營收指引上限為 350 億歐元 | 查 2025 Q3 公告。上限下修還需交付遞延的歸因，維持或提高上限則推翻下修預測。 |
+
+接單回升與收入跨年可以同時發生。要知道訂單何時轉成收入，下一問應追查交付和驗收時點。以上是封存稿當時提出的預測，未使用後來的業績判定成敗。
+
+<details>
+<summary>本機重播 7 張候選與首選順序</summary>
+
+在專案根目錄執行，無須模型憑證。
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+from research_app.hypothesis_shortlist import build_shortlist
+
+report = json.loads(Path("docs/guidance-table/scenario-draft.json").read_text(encoding="utf-8"))
+result = build_shortlist(report)
+by_id = {card["id"]: card for card in result["candidates"]}
+print("合格", len(by_id), "排除", len(result["excluded"]))
+for rank, key in enumerate(result["selected_ids"], 1):
+    card = by_id[key]
+    print(rank, card["source_field"], card["target"], card["prediction"])
+PY
+```
+
+</details>
+
+### 多少批才有利潤
+
+[虛構停線案例](research_app/fixtures/shutdown.json) 中，乙公司每批售價 $P$ 為 10 萬元，變動成本 $v$ 為 7 萬元，季增固定支出 $K$ 為 1,200 萬元。若本季交付並認列 $Q$ 批，[財務程式](research_app/research.py#L115-L145) 以十進位數計算增量營收、營業利益與損益兩平量。
+
+$$
+\Delta R=PQ,\qquad \Delta OP=Q(P-v)-K,\qquad Q^*=\frac{K}{P-v}=400.
+$$
+
+| 本季認列量 | 增量營收（新台幣） | 增量營業利益 | 稀釋 EPS 增量 |
+|---:|---:|---:|---:|
+| 300 批 | 3,000 萬 | −300 萬 | −0.024 元 |
+| 400 批 | 4,000 萬 | 0 | 0 元 |
+| 401 批 | 4,010 萬 | +3 萬 | +0.00024 元 |
+| 600 批 | 6,000 萬 | +600 萬 | +0.048 元 |
+
+這裡假設稅率 20%、虧損可享全額稅盾、稀釋股數 1 億股。**400 批打平，401 批才獲利。** 因此，查完產品認證後，還要核對客戶是否轉單、乙能否在季內交付並認列至少 401 批。虛構資料可供試算，不能作為合格披露進入首選清單。
+
+### 追問與版本怎麼保存
+
+```mermaid
+flowchart TD
+    A["指定報告與母版"] --> B{"要改變什麼？"}
+    B -->|探索另一個解釋| C["沿假說樹提問"]
+    C --> D["在同一版本保存新節點"]
+    B -->|補資料| E["回答問題並核對新證據"]
+    E -->|引用新資料或更新連動| F["另存子版並保留母版"]
+    E -->|沒有可用更新| G["回傳回答與缺口"]
+    B -->|只改批量| H["沿用定性假說，重算財務"]
+    H --> F
+```
+
+[建議下一問](research_app/hypothesis_questions.py) 會區分現在可查（`ask`）、等候具體披露（`wait`）與沒有可行查核點（`stop`）。選擇追問或等待時，須列出同一觀察下至少兩種解釋、各自的預期結果與改判方式。[分支與版本程式](research_app/store.py) 保留原稿，僅把有更新的內容存成對應節點或子版。
+
+## 公式用在哪裡
+
+一個可查證的預測，必須區分「缺資料」和「出現反例」。對條件假說 $C\Rightarrow Y$，反例是 $C\land\neg Y$。若連 $C$ 是否成立都還不知道，這條假說仍待驗證。以下方法各自測試生成、選擇或判讀的一個環節。
+
+```mermaid
+flowchart TD
+    A["同一事件與可見文件"] --> B["原生模型初稿"]
+    B --> C["保留原稿"]
+    B --> D["一般反思"]
+    B --> E["Nr4 核對九類缺陷"]
+    B --> F["CF 核對缺陷並找翻轉條件"]
+    C --> G["匿名配對，交換左右再評"]
+    D --> G
+    E --> G
+    F --> G
+    G --> H["哪張卡更值得花一小時追查？"]
+```
+
+[12 家公司反事實盲評](docs/experiments/counterfactual-evidence/blind-2026-12-14/README.md) 中，每家公司各有一份 Terra 初稿，各種覆核方法共用該稿。兩位模型評審在 8 案都判 CF 勝過 Nr4。這批開發案例未控制篇幅，也沒有用新公告驗證預測。選卡研究使用各自的候選池，與圖中的覆核實驗分開計分。
+
+| 研究問題 | 公式或判準 | 公式如何影響決策 |
+|---|---|---|
+| [哪個前提值得查？](docs/experiments/counterfactual-evidence/DESIGN.md) | $S_i=\lvert f(x)-f(x_{-i},x_i')\rvert$ | 只改一個前提，比較損益變化，另記是否跨過零。 |
+| [P1 如何選出不同機制？](docs/methods/2026-12-07/Hypogen_Methods.md) | $J(S)=\sum_g\max_{h\in S\cap g}(Q_h/12)-0.05\lvert S\rvert$ | 在合格卡中最多選三張。每組機制只計最高分，空組計零，同機制改寫會多付一張的成本。 |
+| [E4 如何避免重複依賴？](docs/hypogen-math-workflow.md) | $J(S)=\sum_{i\in S}1/i-0.35P(S)$ | 比較原順位與重疊懲罰。八個正例中，單用重疊命中 3 個，加入譜半徑後命中 2 個。 |
+| [評審更願意追哪一題？](docs/experiments/one-hour-selection-closeout/README.md) | $L_{\mathrm{pref}}=(N_{\mathrm{loss}}+0.5N_{\mathrm{tie}})/N$ | 損失越低，評審越偏好該方法。這些選票用來比較方法，沒有用來微調底模。 |
+
+$Q_h$ 是證據邊界、機制、必要前提、可查預測、可否證性與研究用途的總分，每項 0–2 分。P1 的八案平均品質從 **9.54 升至 11.23／12**，交付量也從 24 張降至 18 張。閱讀平均分時要一起看留下多少張卡。
+
+### 一次追問能排除哪些反例
+
+[2024 年 Coca-Cola 歐洲、中東及非洲區案例](docs/experiments/evidence-or-reasoning/METHODS.md) 把價格與產品組合 $P$、匯率 $F$ 遮住。已知銷量貢獻 $V=-1$，三項小計在 ±1 個百分點內，因此 $0\le P+F\le2$。任務是選出**絕對貢獻最大**的一項，並列可任選。
+
+```mermaid
+flowchart TD
+    A["600 種相容分解"] --> B{"兩種問法擇一"}
+    B --> C["價格貢獻是否非負？"]
+    B --> D["價格貢獻是否至少為 +1 點？"]
+    C -->|是| E["剩 303 種，仍有 3 個反例"]
+    D -->|是| F["剩 300 種，沒有反例"]
+    E --> G["反例：價格 0、銷量 −1、匯率 +2"]
+    F --> H["價格皆最大或並列"]
+```
+
+歷史分解為 $(P,V,F)=(17,-1,-16)$。兩問都得到「是」，但第二問排除了所有 $P=0$ 的反例。此時 $-P\le F\le 2-P\le P$ 且 $P\ge\lvert V\rvert$。保證依賴本題的整數範圍 −100 至 100、小計容差與可靠查表回答。
+
+[四家公司、113 筆歷史分解](docs/experiments/evidence-or-reasoning/README.md) 使用同一個判定目標。程式在指定的高斯權重下，依兩種可能回答的最佳預期命中率選門檻，另以所有相容分解檢查是否能保證正確。
+
+| 第二次推論的資訊 | Astra 命中 | 固定公式命中 | 有保證答案的列數 |
+|---|---:|---:|---:|
+| 改寫問題，沒有新資料 | 62 | 96 | 0 |
+| 查未知項正負 | 51 | 91 | 11 |
+| 查未知項幅度是否超過已知項 | **90** | 94 | 7 |
+| 由程式選擇門檻 | 85 | **106** | **30** |
+
+同一個門檻答案交給兩種判讀方式，歷史命中就差了 21 筆。這個實驗可以分開檢查「問得好不好」和「拿到答案後有沒有用對」。[逐筆選項與反例](docs/experiments/evidence-or-reasoning/decisions.csv)
+
+### 何時值得多想一步
+
+[Think / Ask V1](research/think_ask/README.md) 把選題和取證分開計價。`Think` 付費規劃接下來兩步，`Ask` 付費取得一個可能有誤的答案。單步法與兩步法都可在收到答案後再決定是否追問，最多問兩次。
+
+```mermaid
+flowchart TD
+    A["現有線索與問題成本"] --> B{"是否值得多規劃一步？"}
+    B -->|否| C["單步評估下一問"]
+    B -->|是| D["Think：連同第二問規劃第一問"]
+    C --> E{"扣除成本後，追問比較好嗎？"}
+    D --> E
+    E -->|是且仍有預算| F["Ask：取得回答並更新機率"]
+    F --> C
+    E -->|否或預算用完| G{"最佳命中機率至少 0.60？"}
+    G -->|是| H["Stop：選最大項"]
+    G -->|否| I["Abstain：保留判斷"]
+```
+
+設 $V_0(p)$ 為現在作答與棄答兩者中較高的期望效用。單步選題比較每個問題 $q$ 的淨資訊價值，$p_{q,b}$ 是收到回答 $b$ 後的分布，$c_q$ 為該次查詢成本。
+
+$$
+\operatorname{VOI}_{\mathrm{net}}(q)=\sum_b P(b\mid q,p)V_0(p_{q,b})-V_0(p)-c_q.
+$$
+
+V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/v2/README.md) 改用 [Extra Trees 回歸](research/think_ask/v2/study.py) 預測更換第一題的期望收益 $\hat g$。當 $\hat g>0.01$ 才啟用額外規劃，無論是否啟用都計入 0.001 的模型成本。兩者都是實驗設定的效用單位。
+
+| 測試與樣本 | 研究策略淨效用 | 對照淨效用 | 相對變化 |
+|---|---:|---:|---:|
+| [V1 合成案例 5,000 筆](research/think_ask/README.md) | 0.668584 | 單步 VOI 0.679696 | −1.63% |
+| [V2 跨維度測試 240 個矩陣](research/think_ask/v2/contrasts.csv) | 0.658413 | 信心模型 0.658047 | +0.0557% |
+| [V2 獨立重測 180 個矩陣](research/think_ask/v2/replication_summary.csv) | 0.651235 | 深度 5 決策樹 0.651071 | +0.0252% |
+| [V2 校準後另測 180 個新矩陣](research/think_ask/v2/challenge_summary.csv) | 0.654825 | 六種策略查表 0.655455 | −0.0961% |
+
+前兩批 V2 測試比較單一策略。第三批允許對照組根據重測資料，按價格、噪音與相關程度[事先選好各情境的策略](research/think_ask/v2/lookup.csv)。查表法取得額外校準資料且未計查表開銷，結果反轉。表內相對變化衡量扣除成本後的效用，不能解讀成分類準確率或投資報酬率。兩個[外部分類任務](research/think_ask/v2/external.csv) 也未呈現一致優勢。
+
+## 論文與研究索引
+
+**When to Think and When to Ask · V1** · [研究與重現](research/think_ask/README.md) · [ICML 草稿](research/think_ask/paper/main.pdf) · [Overleaf ZIP](research/think_ask/Overleaf.zip) · [文獻對照](research/think_ask/LITERATURE.md)
 
 5,000 個合成案例中，按信心決定是否多算一步，相對單步 Bayesian VOI 的淨效用下降 1.63%。逐一驗算 27 種合計中心後，只有 ±7 的規劃收益足以支付設定成本。另附兩個公開資料集的衍生任務及兩家公司、兩個真實模型的探索性結果。
 
-從事件、原始資料和財務假設建立可審閱的 Markdown 研究報告。每份原稿鎖定研究截止時點，保存多空假說、證據、待查點與可重算的財務橋接。研究員可以指定舊版追問，或只改批量建立情境子版。
+[Hypogen 數學流程（線上閱讀）](docs/hypogen-math-workflow.md) · [下載 PDF（12 頁）](docs/hypogen-math-workflow.pdf?raw=1)
+
+從新廠出貨是否帶來集團新增營收的例子，追蹤量價拆解、假說篩選與證據更新。最後用四張盲評原票重算偏好 loss，說明為何保留 V12。
 
 [架構與驗證 PDF](docs/architecture.pdf) · [Astra Benchmark 報告 PDF](docs/astra-benchmark-report.pdf) · [初版評分紀錄](docs/astra-pilot-scorecard.json) · [實作計畫](plan.md) · [文獻綜述](docs/literature-review/README.md) · [專案建議](docs/project-recommendations.md) · [研究問題流程與整合提案](docs/research-question-workflow.md)
 
@@ -265,28 +462,6 @@ Terra 先生成同一份原稿，三種覆核各再呼叫一次。本次公告�
 哪個問題最值得研究員在公告當天花一小時查證？四案手機盲評中，Hypogen V13 對評審先前選出的 Astra 反思題為 **1 勝 3 負**，V12 在同一輪為 **2 勝 2 負**。新版直接對舊版也是 2 勝 2 負，本輪保留 V12。相同的 V12 與 Astra 題目跨輪重評時，四案中有三案的相對順序改變。這批開發資料不足以證明任一版本穩定領先。
 
 [實驗設計、逐案結果與封存檔](docs/experiments/one-hour-selection-closeout/README.md) · [手機實際題面](docs/experiments/one-hour-selection-closeout/presented-cards.md) · [原票與解盲對照](docs/experiments/one-hour-selection-closeout/unblinded.csv)
-
-## 架構與研究流程
-
-[Hypogen 數學流程（線上閱讀）](docs/hypogen-math-workflow.md) · [下載 PDF（12 頁）](docs/hypogen-math-workflow.pdf?raw=1)
-
-從新廠出貨是否帶來集團新增營收的例子，追蹤量價拆解、假說篩選與證據更新。最後用四張盲評原票重算偏好 loss，說明為何保留 V12。
-
-```mermaid
-flowchart LR
-    A["事件・文件・財務假設"] --> B["FastAPI / Pydantic<br/>驗證輸入與截止時點"]
-    B --> C["時點可見的證據快照"]
-    C --> D["模型生成<br/>假說、查核點、引文"]
-    C --> E["Python Decimal<br/>財務橋接、敏感度"]
-    D --> F["引用與範圍驗證"]
-    E --> F
-    F --> G["SQLite<br/>原稿與子版"]
-    G --> H["Markdown / JSON<br/>查閱、追問與版本差異"]
-```
-
-- **證據時點**　文件的公開與取得時間皆須早於或等於研究截止時點。報告引用可追溯到文件與段落。
-- **研究與計算**　模型提出因果機制、可驗證預測與推翻條件。Python 計算增量營收、營業利益、稅後盈餘及稀釋 EPS。缺少相符財務資料的事件維持定性研究。
-- **版本保存**　SQLite 保存原始事件、證據快照與報告。新版報告分支重算時，沿用母版的定性假說與證據。相同事件內容與設定重送會回到既有原稿。
 
 ## 本機執行
 
