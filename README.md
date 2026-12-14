@@ -149,6 +149,15 @@ flowchart TD
 
 [使用說明、公式與 API](research/joint_sets/README.md) · [ASML 全部回答分支](research/joint_sets/asml.json) · [96 組結果](research/joint_sets/cases.csv) · [最佳化程式](research_app/joint.py)
 
+**[V14 · 假說之間的連線可以錯多少？](research/joint_sets/robust/README.md)** 在 1,000 張四節點模擬網路中，原版相對獨立模型的平均優勢在逐邊錯誤率 25.41% 時消失。簡單收縮延至 32.32%，穩健策略為 24.74%，未通過事前主檢驗。另以 14 家公司、42 份財報回放，原版平均淨效用最高。這些結果尚未測量 LLM 生成連線的可靠度。
+
+<details>
+<summary>查看連線錯誤率與平均淨效用曲線</summary>
+
+![依賴連線正負翻轉時，三種策略相對獨立模型的淨效用](research/joint_sets/robust/crossings.svg)
+
+</details>
+
 ## In-context learning 與推論階段的目標函數
 
 同一份公告交給同一個模型，哪些數學訊號能讓它改寫假說，並在沒見過的情境答得更好？先分清楚模型在生成時看見了什麼。
