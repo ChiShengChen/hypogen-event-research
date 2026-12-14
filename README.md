@@ -1,5 +1,9 @@
 # 事件驅動交易假說研究系統
 
+**When to Think and When to Ask** · [研究與重現](research/think_ask/README.md) · [ICML 草稿](research/think_ask/paper/main.pdf) · [Overleaf ZIP](research/think_ask/Overleaf.zip) · [文獻對照](research/think_ask/LITERATURE.md)
+
+5,000 個合成案例中，按信心決定是否多算一步，相對單步 Bayesian VOI 的淨效用下降 1.63%。逐一驗算 27 種合計中心後，只有 ±7 的規劃收益足以支付設定成本。另附兩個公開資料集的衍生任務及兩家公司、兩個真實模型的探索性結果。
+
 從事件、原始資料和財務假設建立可審閱的 Markdown 研究報告。每份原稿鎖定研究截止時點，保存多空假說、證據、待查點與可重算的財務橋接。研究員可以指定舊版追問，或只改批量建立情境子版。
 
 [架構與驗證 PDF](docs/architecture.pdf) · [Astra Benchmark 報告 PDF](docs/astra-benchmark-report.pdf) · [初版評分紀錄](docs/astra-pilot-scorecard.json) · [實作計畫](plan.md) · [文獻綜述](docs/literature-review/README.md) · [專案建議](docs/project-recommendations.md) · [研究問題流程與整合提案](docs/research-question-workflow.md)

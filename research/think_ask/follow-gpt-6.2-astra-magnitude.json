@@ -1,0 +1,114 @@
+{
+  "model": "gpt-6.2-astra",
+  "prompt": "Choose P,V or F with largest absolute value per row, ties accepted. Signed integers within [-1000,1000]. Each row gives V, center of sum P+V+F (within 10), and if available a true fact. Guess when uncertain. Return 12 picks in order. [[-60, 30, \"abs(P)>=61 is True\"], [-90, 20, \"abs(P)>=91 is False\"], [-70, -70, \"abs(P)>=71 is False\"], [-50, -100, \"abs(P)>=51 is False\"], [-50, -90, \"abs(P)>=51 is False\"], [70, 20, \"abs(P)>=71 is False\"], [-20, -40, \"abs(P)>=21 is False\"], [-20, -10, \"abs(P)>=21 is True\"], [50, 10, \"abs(P)>=51 is False\"], [-84, -79, \"abs(P)>=85 is False\"], [17, -20, \"abs(P)>=18 is True\"], [-8, -6, \"abs(P)>=9 is False\"]]",
+  "input": [
+    [
+      -60,
+      30,
+      "abs(P)>=61 is True"
+    ],
+    [
+      -90,
+      20,
+      "abs(P)>=91 is False"
+    ],
+    [
+      -70,
+      -70,
+      "abs(P)>=71 is False"
+    ],
+    [
+      -50,
+      -100,
+      "abs(P)>=51 is False"
+    ],
+    [
+      -50,
+      -90,
+      "abs(P)>=51 is False"
+    ],
+    [
+      70,
+      20,
+      "abs(P)>=71 is False"
+    ],
+    [
+      -20,
+      -40,
+      "abs(P)>=21 is False"
+    ],
+    [
+      -20,
+      -10,
+      "abs(P)>=21 is True"
+    ],
+    [
+      50,
+      10,
+      "abs(P)>=51 is False"
+    ],
+    [
+      -84,
+      -79,
+      "abs(P)>=85 is False"
+    ],
+    [
+      17,
+      -20,
+      "abs(P)>=18 is True"
+    ],
+    [
+      -8,
+      -6,
+      "abs(P)>=9 is False"
+    ]
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "picks": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "P",
+            "V",
+            "F"
+          ]
+        }
+      }
+    },
+    "required": [
+      "picks"
+    ],
+    "additionalProperties": false
+  },
+  "usd": null,
+  "cli": "codex-cli 0.172.0-alpha.2",
+  "output": {
+    "picks": [
+      "P",
+      "F",
+      "V",
+      "V",
+      "V",
+      "V",
+      "V",
+      "P",
+      "V",
+      "V",
+      "P",
+      "V"
+    ]
+  },
+  "cost": {
+    "seconds": 14.082965706998948,
+    "usage": {
+      "input_tokens": 13027,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 181,
+      "reasoning_output_tokens": 140
+    }
+  }
+}

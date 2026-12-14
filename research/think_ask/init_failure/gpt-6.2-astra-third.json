@@ -1,0 +1,66 @@
+{
+  "model": "gpt-6.2-astra",
+  "arm": "third",
+  "input": [
+    [
+      -6,
+      3
+    ],
+    [
+      -9,
+      2
+    ],
+    [
+      -7,
+      -7
+    ],
+    [
+      -5,
+      -10
+    ],
+    [
+      -5,
+      -9
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      -2,
+      -4
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      5,
+      1
+    ]
+  ],
+  "prompt": "For each independent row choose one of P,V,F with largest absolute value (any tie wins). Signed integers in [-10,10]. Rows give [V, center of P+V+F with error at most 1]. Make a best guess even when uncertain. Return nine picks in row order. [[-6, 3], [-9, 2], [-7, -7], [-5, -10], [-5, -9], [7, 2], [-2, -4], [-2, -1], [5, 1]]",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "picks": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "P",
+            "V",
+            "F"
+          ]
+        }
+      }
+    },
+    "required": [
+      "picks"
+    ],
+    "additionalProperties": false
+  },
+  "usd": null,
+  "cli": "codex-cli 0.172.0-alpha.2",
+  "failure": "RuntimeError"
+}
