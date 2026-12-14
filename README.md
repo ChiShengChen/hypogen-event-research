@@ -12,6 +12,8 @@
 
 ## 跨產業財報與機制辨識（2026-12-14）
 
+[營收、成本與其他負擔的分項驗證](docs/experiments/cross-sector/drivers/README.md) · [八種組合與跨期回放](docs/experiments/cross-sector/drivers/summary.csv)
+
 [研究摘要與原始回答](docs/experiments/cross-sector/README.md) · [完整分數與圖表](docs/experiments/cross-sector/RESULTS.md) · [研究計畫](docs/experiments/cross-sector/PLAN.md) · [航空先導研究](docs/experiments/price-volume-profit/README.md) · [固定波動版](docs/experiments/joint-forecast-transfer/README.md)
 
 16 家公司、四個產業、兩個季度。四個 GPT 模型的營收與營業利益平均誤差，直接生成為上年同期營收的 4.70%，機制提示為 4.82%，簡單等權基準為 4.57%。機制與直接的公司配對差 p = 0.448。利益方向 Brier 有改善，營收方向及金額未同步改善。另以六個同額機制檢驗證據不足時能否保留多個解釋，以及只能追加一項揭露時會查什麼。
