@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypogen ｜只問一次，該問什麼？</title>
+<style>
+:root{--ink:#173746;--green:#006c5a;--slate:#506b77;--rust:#a43e19;--pale:#edf4f4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:var(--ink);background:#e9f0f0}
+main{max-width:1080px;padding:28px 18px;margin:auto}header,section{background:#fff;border-radius:17px;padding:22px 32px;margin-bottom:18px}
+header{background:#133646;color:#fff}small{letter-spacing:.13em;color:#ace5d3;font-weight:700}
+h1{font-size:clamp(24px,4vw,34px);margin:12px 0 5px}h2{font-size:21px;margin:4px 0 10px}p{margin:6px 0 12px}
+button,select{color:var(--ink);border:1px solid #afc5cc;background:white;padding:7px 10px;border-radius:8px;cursor:pointer;font:inherit;margin:3px 3px 3px 0;max-width:100%}
+button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+nav{margin:8px 0}.scroll{overflow:auto}svg{width:100%;height:auto;min-width:670px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:left}
+td,th{padding:10px 8px;border-bottom:1px solid #dce7e8;font-size:15px;white-space:nowrap}th{font-size:14px;color:var(--slate)}
+#methods tr.selected{background:#ecf7f3}td button{font-size:15px;line-height:1.25}
+a,b,.hit{color:var(--green)}.miss{color:var(--rust)}
+.hint,footer{color:#4e6871;font-size:14px}.hint{margin-top:10px}
+.fact,#truth{background:#eff5f5;padding:14px 16px;border-radius:8px;margin:14px 0}#truth{background:#fcf4e9}
+#split{display:flex;gap:15px;margin:12px 0}
+article{flex:1;min-width:0;padding:15px;border-radius:10px;border:1px solid #c9d9dd}
+article.actual{border:2px solid var(--green);background:#f6fbf8}
+h3{font-size:17px;margin:0 0 8px}article td,article th{font-size:14px;padding:6px 4px;text-align:right}article td:first-child,article th:first-child{text-align:left}
+@media(max-width:820px){#split{flex-direction:column}section,header{padding:16px}main{padding:10px}body{font-size:15px}}
+</style>
+<main>
+<header><small>HYPOGEN　/　DECISION UTILITY</small><h1>如果只能問一次，該問什麼？</h1><p>從一筆營收變動推敲可能主因，再看新證據如何改變選擇。每個數字都能回到原始公告核對。</p></header>
+<section><div class="scroll"><!--GRAPH--></div><p class="hint">同一筆財報的三種條件分別為無提示、未核實的價格主導意見、未核實的組合主導意見。圖中是更新後的實際首選得分。公告主因可能並列，選中任一項即算命中。</p>
+<p><strong>均勻先驗的限制</strong>　192 份題面都有多個問題並列最佳，原生 Astra 每次都選在其中。均勻決策組在消費品只多答對 1 次，差異來自如何選擇並列題。</p>
+<details open><summary><strong>探索性對照　固定問價格能追上高斯決策嗎？</strong></summary>
+<p>看過無提示的六問結果後，選出一條簡單規則。每次都問「價格影響的絕對值，是否至少和銷量、匯率兩者中較大的絕對值一樣大？」</p>
+<div class="scroll"><table><thead><tr><th>產業</th><th>意見</th><th>高斯決策</th><th>固定問價格</th><th>高斯獨贏 / 獨輸</th></tr></thead><tbody><!--COMPARISON--></tbody></table></div>
+<p class="hint">無提示時，兩組在兩個產業都打平。消費品三種提示合計，高斯高出 4.76 個百分點。按季度配對重抽的 95% 區間為 −0.60 到 +10.12 個百分點。每個產業只有八個季度。</p><p>若用公告核對意見，消費品組共有 88 份提示指向錯誤主因。高斯組答對 82 份，固定問價格答對 74 份。另 24 份正確提示兩組全中。這是事後分組，選題時無從得知提示對錯。</p></details></section>
+<section>
+<h2>1　選擇財報和初始意見</h2>
+<select id="company" aria-label="選擇財報"></select>
+<nav id="short"></nav><div class="fact" id="visible"></div>
+<nav id="cues"></nav><p id="first"></p>
+<div class="scroll"><table><thead><tr><th>選題方法</th><th>追問內容（點選可查看假說）</th><th>回答</th><th>更新首選</th><th>命中</th><th>最佳題數</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="hint">最佳題數指同一目標下並列第一的題數，依固定選單順序決定。原生 Astra 不使用明示目標。六問中的 B 是銷量與匯率兩者絕對值的較大值。</p>
+<p id="fixed"></p><p id="extra"></p></section>
+<section><h2>2　同一題，兩種回答會留下哪些假說？</h2>
+<nav id="menu"></nav><p id="asked" class="fact"></p><div id="split"></div>
+<p class="hint">每列是一組符合該回答的例子，單位為百分點。粗體為絕對貢獻最大者。分支上的均勻與高斯首選依數學規則計算，與 Astra 的實際回答分開。各例並非互斥，亦非對真實原因的估計。</p>
+<div id="truth"></div></section>
+<section><h2>3　無提示時，把六個問題分開問一遍</h2>
+<p>下表是獨立的單題實驗。每列只揭露一個答案，沒有讓模型看見其他列的資訊。</p>
+<div class="scroll"><table><thead><tr><th>問題</th><th>回答</th><th>模型首選</th><th>命中</th></tr></thead><tbody id="matrix"></tbody></table></div></section>
+<footer>使用公告年增變動，價格、銷量、組合、匯率以外的分項先扣除。Renault 使用產品組合，P&amp;G 的組合還可含地區因素，Kimberly-Clark 為組合及其他。這是歷史遮蔽測試，無法直接推出下一季的預測表現。</footer>
+</main>
+<script>
+const data=/*ROWS*/;
+const $=id=>document.getElementById(id),keys=[...'PVMF'],names={P:'價格',V:'銷量',M:'組合',F:'匯率'},letters='ABCDEF';
+const method=['原生 Astra','最大反證機率','最大資訊增益','決策效用 · 均勻','決策效用 · 高斯'];
+const fmt=n=>String(Math.round(n*10)/10),many=x=>[...x].map(k=>names[k]).join('、')||'無';
+const yes=a=>+a?'是':'否',mark=a=>+a?'<b>命中</b>':'<strong class="miss">未中</strong>';
+let current=0;
+function btn(text,action,active){let e=document.createElement('button');e.textContent=text;e.onclick=action;e.setAttribute('aria-pressed',active);return e}
+function show(i,c=0,j=-1){
+ const [id,r,actual,scale,decisions,options]=data[i], [first,picks,extra,ref]=decisions[c];
+ current=c;$('company').selectedIndex=i;
+ if(j===-1)j=letters.indexOf(picks[4][0]);
+ const B=Math.max(Math.abs(+r.V),Math.abs(+r.F)),auto=r.issuer==='Renault';
+ const total=r.net-r.other-(+r.partners||0)-(+r.geography||0),slack=scale===1?0:(auto ? 0.4 : 0.3);
+ const describe=q=>{let [k,op,num]=q.split(' ');return names[k.includes('P')?'P':'M']+(k.includes('abs')?'絕對值':'')+(op==='>'?' > ':' ≥ ')+(num==='B'?fmt(B):fmt(num/scale))+' pp'};
+ $('visible').textContent='合計 '+fmt(total)+(slack?' ± '+slack:'')+' pp　｜　銷量 '+r.V+' pp　｜　匯率 '+r.F+' pp　｜　價格與組合未知，各限 ±'+(auto?20:8)+' pp';
+ $('cues').replaceChildren(...['無提示','提示價格主導','提示組合主導'].map((s,k)=>btn(s,()=>show(i,k),c===k)));
+ $('first').textContent='這個條件下，所有方法共用的初判是'+names[first]+'主導。';
+ $('methods').replaceChildren(...picks.map(([l,a,top,hit,ties],k)=>{const t=letters.indexOf(l);let tr=document.createElement('tr');tr.className=t===j?'selected':'';tr.innerHTML='<td>'+method[k]+'</td><td></td><td>'+yes(a)+'</td><td>'+names[top]+'</td><td>'+mark(hit)+'</td><td>'+(ties.length||'—')+'</td>';tr.children[1].append(btn(l+'　'+describe(options[t][0]),()=>show(i,c,t),t===j));return tr}));
+ $('fixed').innerHTML='固定問價格　'+describe('abs(P) >= B')+'？　回答「'+yes(ref[0])+'」，首選'+names[ref[1]]+'，'+mark(ref[2])+'。';
+ $('extra').textContent='探索性追試　'+(+extra[4]?'改為自動產生門檻「'+describe(extra[0])+'」，回答為「'+yes(extra[1])+'」，首選'+names[extra[2]]+'。':'擴大門檻搜尋後仍沿用原生問題。');
+ $('menu').replaceChildren(...options.map((o,t)=>btn(letters[t],()=>show(i,c,t),t===j)));
+ const [q,ans,,,sides]=options[j];
+ $('asked').textContent=letters[j]+'　'+describe(q)+'？　實際回答為「'+yes(ans)+'」。';
+ $('split').innerHTML=sides.map(([n,best,loc,vectors],z)=>'<article class="'+(z===+ans?'actual':'')+'"><h3>回答「'+yes(z)+'」　'+n+' 種配置'+(z===+ans?' · 實際':'')+'</h3>'+(+n?'<p>均勻首選 '+many(best)+'<br>高斯首選 '+many(loc)+'</p><div class="scroll"><table><tr><th>假說</th><th>價格</th><th>銷量</th><th>組合</th><th>匯率</th></tr>'+vectors.map((v,l)=>{if(!v)return '';let xs=v.split(' ').map(t=>+t/scale),peak=Math.max(...xs.map(Math.abs));return '<tr><td>'+names[keys[l]]+'</td>'+xs.map(x=>'<td>'+(Math.abs(x)===peak?'<b>'+fmt(x)+'</b>':fmt(x))+'</td>').join('')+'</tr>'}).join('')+'</table></div>':'<p>此回答與已知資料不相容。</p>')+'</article>').join('');
+ $('truth').innerHTML='<strong>公告主因　'+many(actual)+'</strong><br>'+keys.map(k=>names[k]+' '+r[k]).join('　')+' pp　<a target="_blank" rel="noopener noreferrer" href="'+r.url+'">核對來源 ↗</a>';
+ $('matrix').innerHTML=options.map(([t,a,top,h],k)=>'<tr><td>'+letters[k]+'　'+describe(t)+'</td><td>'+yes(a)+'</td><td>'+names[top]+'</td><td>'+mark(h)+'</td></tr>').join('');
+}
+data.forEach(([id,r],i)=>$('company').add(new Option([id,r.issuer,r.quarter,r.segment].join(' · '),i)));
+$('company').onchange=e=>show(+e.target.value,current);
+for(const [id,title] of [['R25Q1','汽車 · 組合'],['S45','銷量誤判'],['S08','價格與匯率並列'],['S52','高信心錯判'],['S30','高斯失手']])$('short').append(btn(title,()=>show(data.findIndex(x=>x[0]===id),0),false));
+show(data.findIndex(x=>x[0]==='R25Q1'));
+</script></html>

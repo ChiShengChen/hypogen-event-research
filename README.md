@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 只追問一次，怎麼選題最有用？（2026-12-14）
+
+[決策效用與控制實驗](docs/experiments/decision-utility/README.md) · [下載 64 筆互動報告](docs/experiments/decision-utility/report.html?raw=1) · [逐案結果](docs/experiments/decision-utility/outcomes.csv) · [按季配對差異](docs/experiments/decision-utility/exploratory_pairs.csv)
+
+每筆財報分別測試無提示、價格主導與組合主導三種情況。在消費品組，均勻先驗決策效用命中 123/168，原生 Astra 為 122/168。Astra 在兩個產業的 192 份題面都選在均勻效用的並列最佳集合內。
+
+高斯先驗組在消費品命中 159/168，事後加入的固定問價格規則為 151/168。兩者無提示時同為 53/56，整體淨差來自錯誤提示。按季度重抽，兩組差距的 95% 區間仍包含零。這輪衡量已公布營收的分項辨識能力。
+
+![一次查證後的營收主因判斷](docs/experiments/decision-utility/results.svg)
+
 ## 錯誤意見與一次反證追問（2026-12-14）
 
 [配對結果與限制](docs/experiments/prior-falsification/README.md) · [下載互動報告](docs/experiments/prior-falsification/report.html?raw=1) · [逐案對照](docs/experiments/prior-falsification/paired.csv) · [反證率與命中率的數學反例](docs/experiments/prior-falsification/METHOD.md)
