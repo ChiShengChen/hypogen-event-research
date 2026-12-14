@@ -1,0 +1,169 @@
+{
+  "plan": {
+    "model": "Qwen/Qwen3-0.6B",
+    "weights": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "code": "1aca079fbffa0919eec544a9a97216473adc7f5a296e2cc39d5d8db5baeda8d2",
+    "texts": {
+      "TXN": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"semiconductors\", \"p\": {\"R\": 3822, \"C\": 1611, \"O\": 1248, \"E\": 963}, \"last\": {\"R\": 4448, \"C\": 1873, \"O\": 1563, \"E\": 1012}, \"prior\": {\"R\": 4151, \"C\": 1677, \"O\": 1554, \"E\": 920}, \"anchor\": {\"R\": 4830.886447, \"C\": 1949.733706, \"E\": 969, \"O\": 1912.152741}}",
+      "INTC": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"semiconductors\", \"p\": {\"R\": 12833, \"C\": 8286, \"O\": -1964, \"E\": 6511}, \"last\": {\"R\": 12859, \"C\": 9317, \"O\": -3176, \"E\": 6718}, \"prior\": {\"R\": 13284, \"C\": 11287, \"O\": -9057, \"E\": 11054}, \"anchor\": {\"R\": 13310.913738, \"C\": 12691.404658, \"E\": 11261, \"O\": -10641.49092}}",
+      "MPWR": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"semiconductors\", \"p\": {\"R\": 507.431, \"C\": 226.853, \"O\": 116.536, \"E\": 164.042}, \"last\": {\"R\": 664.574, \"C\": 298.558, \"O\": 164.758, \"E\": 201.258}, \"prior\": {\"R\": 620.119, \"C\": 276.676, \"O\": 164.028, \"E\": 179.415}, \"anchor\": {\"R\": 812.159612, \"C\": 364.12934, \"E\": 216.631, \"O\": 231.399272}}",
+      "ON": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"semiconductors\", \"p\": {\"R\": 1735.2, \"C\": 951.2, \"O\": 388.5, \"E\": 395.5}, \"last\": {\"R\": 1468.7, \"C\": 916.8, \"O\": 193.4, \"E\": 358.5}, \"prior\": {\"R\": 1761.9, \"C\": 962.5, \"O\": 445.4, \"E\": 354.0}, \"anchor\": {\"R\": 1491.299291, \"C\": 927.691337, \"E\": 317.0, \"O\": 246.607954}}",
+      "HD": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"retail\", \"p\": {\"R\": 43175, \"C\": 28759, \"O\": 6534, \"E\": 7882}, \"last\": {\"R\": 45277, \"C\": 30152, \"O\": 6555, \"E\": 8570}, \"prior\": {\"R\": 40217, \"C\": 26792, \"O\": 5418, \"E\": 8007}, \"anchor\": {\"R\": 42174.988049, \"C\": 28089.724399, \"E\": 8695, \"O\": 5390.263649}}",
+      "LOW": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"retail\", \"p\": {\"R\": 23586, \"C\": 15691, \"O\": 3447, \"E\": 4448}, \"last\": {\"R\": 23959, \"C\": 15858, \"O\": 3469, \"E\": 4632}, \"prior\": {\"R\": 20170, \"C\": 13374, \"O\": 2536, \"E\": 4260}, \"anchor\": {\"R\": 20488.977783, \"C\": 13516.340068, \"E\": 4444, \"O\": 2528.637716}}",
+      "TGT": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"retail\", \"p\": {\"R\": 25452, \"C\": 17826, \"O\": 1635, \"E\": 5991}, \"last\": {\"R\": 25211, \"C\": 17903, \"O\": 1317, \"E\": 5991}, \"prior\": {\"R\": 25668, \"C\": 18375, \"O\": 1168, \"E\": 6125}, \"anchor\": {\"R\": 25424.954738, \"C\": 18454.371424, \"E\": 6125, \"O\": 845.583315}}",
+      "BBY": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"retail\", \"p\": {\"R\": 9288, \"C\": 7102, \"O\": 383, \"E\": 1803}, \"last\": {\"R\": 9438, \"C\": 7244, \"O\": 251, \"E\": 1943}, \"prior\": {\"R\": 9445, \"C\": 7228, \"O\": 350, \"E\": 1867}, \"anchor\": {\"R\": 9597.53553, \"C\": 7372.51929, \"E\": 2007, \"O\": 218.016239}}",
+      "HAL": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"energy_services\", \"p\": {\"R\": 5833, \"C\": 4710, \"O\": 1032, \"E\": 91}, \"last\": {\"R\": 5510, \"C\": 4691, \"O\": 727, \"E\": 92}, \"prior\": {\"R\": 5697, \"C\": 4627, \"O\": 871, \"E\": 199}, \"anchor\": {\"R\": 5381.530945, \"C\": 4608.33482, \"E\": 200, \"O\": 573.196125}}",
+      "NOV": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"energy_services\", \"p\": {\"R\": 2216, \"C\": 1626, \"O\": 313, \"E\": 277}, \"last\": {\"R\": 2188, \"C\": 1742, \"O\": 143, \"E\": 303}, \"prior\": {\"R\": 2191, \"C\": 1722, \"O\": 194, \"E\": 275}, \"anchor\": {\"R\": 2163.315884, \"C\": 1844.848708, \"E\": 301, \"O\": 17.467176}}",
+      "LBRT": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"energy_services\", \"p\": {\"R\": 1159.884, \"C\": 835.798, \"O\": 141.833, \"E\": 182.253}, \"last\": {\"R\": 1042.521, \"C\": 812.107, \"O\": 37.073, \"E\": 193.341}, \"prior\": {\"R\": 1138.578, \"C\": 840.274, \"O\": 107.278, \"E\": 191.026}, \"anchor\": {\"R\": 1023.37085, \"C\": 816.456126, \"E\": 202.114, \"O\": 4.800724}}",
+      "NINE": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"energy_services\", \"p\": {\"R\": 132.401, \"C\": 112.048, \"O\": -1.436, \"E\": 21.789}, \"last\": {\"R\": 147.251, \"C\": 121.439, \"O\": 3.378, \"E\": 22.434}, \"prior\": {\"R\": 138.157, \"C\": 113.451, \"O\": 2.451, \"E\": 22.255}, \"anchor\": {\"R\": 153.652589, \"C\": 122.959589, \"E\": 22.9, \"O\": 7.793}}",
+      "ITW": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"manufacturing\", \"p\": {\"R\": 4027, \"C\": 2262, \"O\": 1054, \"E\": 711}, \"last\": {\"R\": 4053, \"C\": 2271, \"O\": 1068, \"E\": 714}, \"prior\": {\"R\": 3966, \"C\": 2230, \"O\": 1052, \"E\": 684}, \"anchor\": {\"R\": 3991.606158, \"C\": 2238.872679, \"E\": 687, \"O\": 1065.733479}}",
+      "MMM": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"manufacturing\", \"p\": {\"R\": 6255, \"C\": 3571, \"O\": 1272, \"E\": 1412}, \"last\": {\"R\": 6344, \"C\": 3646, \"O\": 1140, \"E\": 1558}, \"prior\": {\"R\": 6294, \"C\": 3647, \"O\": 1316, \"E\": 1331}, \"anchor\": {\"R\": 6383.554916, \"C\": 3723.596192, \"E\": 1477, \"O\": 1182.958725}}",
+      "CMI": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"manufacturing\", \"p\": {\"R\": 8796, \"C\": 6603, \"O\": 1045, \"E\": 1148}, \"last\": {\"R\": 8643, \"C\": 6362, \"O\": 1226, \"E\": 1055}, \"prior\": {\"R\": 8456, \"C\": 6285, \"O\": 1050, \"E\": 1121}, \"anchor\": {\"R\": 8308.914052, \"C\": 6055.606542, \"E\": 1028, \"O\": 1225.307509}}",
+      "WHR": "Forecast the next quarter in USD millions. R revenue, C direct cost, O operating profit, E other net operating costs. p is last quarter one year ago, last is the latest quarter. prior is target quarter one year ago. anchor carries over latest YoY trends to prior. Choose deviations from anchor in percent of prior R to minimize absolute errors. Digit 0 means -6%, 1 means -3%, 2 means zero, 3 means +3%, 4 means +6%. Return three digits in R,C,O order. Example 222 is exactly anchor.\n{\"sector\": \"manufacturing\", \"p\": {\"R\": 3989, \"C\": 3363, \"O\": 130, \"E\": 496}, \"last\": {\"R\": 3773, \"C\": 3162, \"O\": 204, \"E\": 407}, \"prior\": {\"R\": 3993, \"C\": 3350, \"O\": 265, \"E\": 378}, \"anchor\": {\"R\": 3776.783404, \"C\": 3149.776985, \"E\": 289, \"O\": 338.00642}}"
+    },
+    "alphabet": "01234",
+    "length": 3
+  },
+  "raw": {
+    "transformers": "4.57.3",
+    "torch": "2.15.0+cpu",
+    "token_ids": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "outputs": {
+      "TXN": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "INTC": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "MPWR": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "ON": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "HD": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "LOW": {
+        "tokens": [
+          17,
+          18,
+          17
+        ],
+        "answer": "232"
+      },
+      "TGT": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "BBY": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "HAL": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "NOV": {
+        "tokens": [
+          17,
+          16,
+          19
+        ],
+        "answer": "214"
+      },
+      "LBRT": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "NINE": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "ITW": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "MMM": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "CMI": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      },
+      "WHR": {
+        "tokens": [
+          17,
+          17,
+          17
+        ],
+        "answer": "222"
+      }
+    }
+  },
+  "seal": "d4e6da34a4b0ccd406aacd727d58ddba077f0ec07b58e2f7707a3740e6dc8585"
+}
