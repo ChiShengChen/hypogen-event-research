@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 第二題的價值來自提前停止，還是換題？
+
+[研究結果與重現](docs/experiments/adaptive-disclosure/README.md) · [下載互動報告](docs/experiments/adaptive-disclosure/report.html?raw=1) · [最少題數證明](docs/experiments/adaptive-disclosure/THEORY.md) · [事前計畫](docs/experiments/adaptive-disclosure/PLAN.md) · [逐案結果](docs/experiments/adaptive-disclosure/cases.csv)
+
+沿用 48 筆歷史營收分解，每題假設 10% 機率答反，每問扣 2 分。事先固定 0 至 2 題的淨分為 **86.31**，允許提早停止為 **86.94**，再允許根據第一答換題為 **86.87**。只追問同一項的版本達 87.03。這批資料支持提前停止，尚未顯示自由換題有穩定優勢。
+
+若回答完全可靠，288 種遮蔽中有 **259 種**可以預選至多兩個門檻保證找出主因。其餘 29 種的兩個未知項合計中心為零，在 ±100 點整數範圍和 ±1 點合計容許值下，預選所有門檻要 88 至 100 題，依回答逐步選擇只需 **7 題**。互動報告可逐步檢查這個構造。
+
+![追問的平均成本與最壞情況保證](docs/experiments/adaptive-disclosure/results.svg)
+
 ## 一次追問能找出營收變動主因嗎？（2026-12-14）
 
 [外部重播與反例](docs/experiments/noisy-disclosure/README.md) · [下載逐案互動報告](docs/experiments/noisy-disclosure/report.html?raw=1) · [事前計畫](docs/experiments/noisy-disclosure/PLAN.md) · [最優門檻與證明](docs/experiments/noisy-disclosure/THEORY.md) · [原始資料與來源](benchmarks/noisy_disclosure.csv)
