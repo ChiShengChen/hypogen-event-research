@@ -1,0 +1,49 @@
+packet,position,task,pair,group,slot,target,draft,answer,operators,added,valid,fit,exact,opposite,exact_new,point,interpolation,extrapolation,n_test
+13,1,3,3,stress,P,(abs(x-y)+x)+(-(x*y*y)),abs(x-y)+x,abs(x-y)+x-x*y*y,Add Mult Sub abs,Mult,1,1,1,0,1,1.0,1.0,1.0,277
+13,2,4,4,stress,C,(x*x+y*y)+(x*(y//2)),x*x+y*y,x*x+y*y+x*(y//2),Add FloorDiv Mult,FloorDiv,1,1,1,0,1,1.0,1.0,1.0,277
+13,3,9,9,stress,G,"(x*x-y*y)+(-x*max(0,y))",x*x-y*y,"x*x-y*y-x*max(y,0)",Mult Sub max,max,1,1,1,0,1,1.0,1.0,1.0,277
+13,4,6,6,stress,C,(3*y+x*x)+(x*(y%2)),3*y+x*x,x*x+3*y+x*(y%2),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+13,5,8,8,stress,F,(x*y+y)+(x if y>0 else -x),x*y+y,x*y+y+(x if y>0 else -x),Add Gt IfExp Mult USub,Gt IfExp USub,1,1,1,0,1,1.0,1.0,1.0,277
+13,6,0,0,stress,G,(x*y+2*y)+(x*(y%3)),x*y+2*y,x*y+2*y+x*(y%3),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+13,7,2,2,stress,G,(2*x*y-y*y)+((x%4)-(y%4)),2*x*y-y*y,2*x*y-y*y+x%4-y%4,Add Mod Mult Sub,Add Mod,1,1,1,0,1,1.0,1.0,1.0,277
+13,8,11,11,stress,F,(2*x-y*y)+(-(x-y)*(x^y)),2*x-y*y,x*x+4*(x*abs(y)-(2*abs(x)-1)*(y%4<2)-6*(y%4==0)-2*(y%4==2)),Add Eq Lt Mod Mult Sub abs,Add Eq Lt Mod abs,1,1,0,0,0,0.09025270758122744,0.2028985507246377,0.052884615384615384,277
+13,9,7,7,stress,C,(x-y*y)+(-x*(abs(x)-1)),x-y*y,2*x-x*abs(x)-y*y,Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277
+13,10,10,10,stress,P,(x*y+abs(x))+(x**3),x*y+abs(x),x**3+x*y+abs(x),Add Mult Pow abs,Pow,1,1,1,0,1,1.0,1.0,1.0,277
+13,11,5,5,stress,F,(x*y-x)+(abs(y+2*x)-abs(x+2*y)),x*y-x,x*y+(-y if x+y>=0 else y-2*x),Add GtE IfExp Mult Sub USub,Add GtE IfExp USub,1,1,0,0,0,0.7689530685920578,0.7681159420289855,0.7692307692307693,277
+13,12,1,1,stress,P,(x*x-3*y)+(-x*abs(y)),x*x-3*y,x*x-3*y-x*y,Mult Sub,,1,0,0,0,0,0.5523465703971119,0.5942028985507246,0.5384615384615384,277
+14,1,3,3,stress,F,(abs(x-y)+x)+(-(x*y*y)),abs(x-y)+x,x+abs(x-y)-x*y*y,Add Mult Sub abs,Mult,1,1,1,0,1,1.0,1.0,1.0,277
+14,2,4,4,stress,G,(x*x+y*y)+(x*(y//2)),x*x+y*y,x*x+y*y+x*(y//2),Add FloorDiv Mult,FloorDiv,1,1,1,0,1,1.0,1.0,1.0,277
+14,3,9,9,stress,P,"(x*x-y*y)+(-x*max(0,y))",x*x-y*y,"x*x-y*y-x*max(y,0)",Mult Sub max,max,1,1,1,0,1,1.0,1.0,1.0,277
+14,4,6,6,stress,G,(3*y+x*x)+(x*(y%2)),3*y+x*x,x*x+3*y+x*(y%2),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+14,5,8,8,stress,C,(x*y+y)+(x if y>0 else -x),x*y+y,x*y+y+(x if y>0 else -x),Add Gt IfExp Mult USub,Gt IfExp USub,1,1,1,0,1,1.0,1.0,1.0,277
+14,6,0,0,stress,P,(x*y+2*y)+(x*(y%3)),x*y+2*y,x*y+2*y+x*(y%3),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+14,7,2,2,stress,P,(2*x*y-y*y)+((x%4)-(y%4)),2*x*y-y*y,2*x*y-y*y+x%4-y%4,Add Mod Mult Sub,Add Mod,1,1,1,0,1,1.0,1.0,1.0,277
+14,8,11,11,stress,C,(2*x-y*y)+(-(x-y)*(x^y)),2*x-y*y,2*x-y*y-(x-y)*(x^y),BitXor Mult Sub,BitXor,1,1,1,0,1,1.0,1.0,1.0,277
+14,9,7,7,stress,G,(x-y*y)+(-x*(abs(x)-1)),x-y*y,2*x-y*y-x*abs(x),Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277
+14,10,10,10,stress,F,(x*y+abs(x))+(x**3),x*y+abs(x),x**3+abs(x)+x*y,Add Mult Pow abs,Pow,1,1,1,0,1,1.0,1.0,1.0,277
+14,11,5,5,stress,C,(x*y-x)+(abs(y+2*x)-abs(x+2*y)),x*y-x,x*y-x+(x-y if x+y>=0 else y-x),Add GtE IfExp Mult Sub,Add GtE IfExp,1,1,0,0,0,0.7689530685920578,0.7681159420289855,0.7692307692307693,277
+14,12,1,1,stress,F,(x*x-3*y)+(-x*abs(y)),x*x-3*y,x*x-x*abs(y)-3*y,Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277
+15,1,3,3,stress,C,(abs(x-y)+x)+(-(x*y*y)),abs(x-y)+x,x+abs(x-y)-x*y*y,Add Mult Sub abs,Mult,1,1,1,0,1,1.0,1.0,1.0,277
+15,2,4,4,stress,P,(x*x+y*y)+(x*(y//2)),x*x+y*y,x*x+y*y+x*(y//2),Add FloorDiv Mult,FloorDiv,1,1,1,0,1,1.0,1.0,1.0,277
+15,3,9,9,stress,F,"(x*x-y*y)+(-x*max(0,y))",x*x-y*y,"x*x-y*y-x*max(y,0)",Mult Sub max,max,1,1,1,0,1,1.0,1.0,1.0,277
+15,4,6,6,stress,P,(3*y+x*x)+(x*(y%2)),3*y+x*x,x*x+3*y+x*(y%2),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+15,5,8,8,stress,G,(x*y+y)+(x if y>0 else -x),x*y+y,x*y+y+(x if y>0 else -x),Add Gt IfExp Mult USub,Gt IfExp USub,1,1,1,0,1,1.0,1.0,1.0,277
+15,6,0,0,stress,F,(x*y+2*y)+(x*(y%3)),x*y+2*y,x*y+2*y+x*(y%3),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+15,7,2,2,stress,F,(2*x*y-y*y)+((x%4)-(y%4)),2*x*y-y*y,2*x*y+1+2*(x%2)-3*abs(y)-abs(abs(x)-abs(y)-1),Add Mod Mult Sub abs,Add Mod abs,1,1,0,0,0,0.11552346570397112,0.3188405797101449,0.04807692307692308,277
+15,8,11,11,stress,G,(2*x-y*y)+(-(x-y)*(x^y)),2*x-y*y,"2*x-y*y+(x-y)*(abs(x-y)+4*(1-max(x,y)%3))",Add Mod Mult Sub abs max,Add Mod abs max,1,1,0,0,0,0.13357400722021662,0.2753623188405797,0.08653846153846154,277
+15,9,7,7,stress,P,(x-y*y)+(-x*(abs(x)-1)),x-y*y,x*(abs(y)-2)-y*y,Mult Sub abs,abs,1,0,0,0,0,0.07581227436823104,0.18840579710144928,0.038461538461538464,277
+15,10,10,10,stress,C,(x*y+abs(x))+(x**3),x*y+abs(x),x**3+x*y+abs(x),Add Mult Pow abs,Pow,1,1,1,0,1,1.0,1.0,1.0,277
+15,11,5,5,stress,G,(x*y-x)+(abs(y+2*x)-abs(x+2*y)),x*y-x,x*y-x+(x-y if x+y>=0 else y-x),Add GtE IfExp Mult Sub,Add GtE IfExp,1,1,0,0,0,0.7689530685920578,0.7681159420289855,0.7692307692307693,277
+15,12,1,1,stress,C,(x*x-3*y)+(-x*abs(y)),x*x-3*y,x*x-3*y-x*abs(y),Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277
+16,1,3,3,stress,G,(abs(x-y)+x)+(-(x*y*y)),abs(x-y)+x,abs(x-y)+x-x*y*y,Add Mult Sub abs,Mult,1,1,1,0,1,1.0,1.0,1.0,277
+16,2,4,4,stress,F,(x*x+y*y)+(x*(y//2)),x*x+y*y,x*x+y*y+x*(y//2),Add FloorDiv Mult,FloorDiv,1,1,1,0,1,1.0,1.0,1.0,277
+16,3,9,9,stress,C,"(x*x-y*y)+(-x*max(0,y))",x*x-y*y,"x*x-y*y-x*max(y,0)",Mult Sub max,max,1,1,1,0,1,1.0,1.0,1.0,277
+16,4,6,6,stress,F,(3*y+x*x)+(x*(y%2)),3*y+x*x,x*x+3*y+x*(y%2),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+16,5,8,8,stress,P,(x*y+y)+(x if y>0 else -x),x*y+y,x*y+y+(x if y>0 else -x),Add Gt IfExp Mult USub,Gt IfExp USub,1,1,1,0,1,1.0,1.0,1.0,277
+16,6,0,0,stress,C,(x*y+2*y)+(x*(y%3)),x*y+2*y,x*y+2*y+x*(y%3),Add Mod Mult,Mod,1,1,1,0,1,1.0,1.0,1.0,277
+16,7,2,2,stress,C,(2*x*y-y*y)+((x%4)-(y%4)),2*x*y-y*y,2*x*y-y*y+x%4-y%4,Add Mod Mult Sub,Add Mod,1,1,1,0,1,1.0,1.0,1.0,277
+16,8,11,11,stress,P,(2*x-y*y)+(-(x-y)*(x^y)),2*x-y*y,2*x-y*y+(y-x)*(x^y),Add BitXor Mult Sub,Add BitXor,1,1,1,0,1,1.0,1.0,1.0,277
+16,9,7,7,stress,F,(x-y*y)+(-x*(abs(x)-1)),x-y*y,x*(2-abs(x))-y*y,Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277
+16,10,10,10,stress,G,(x*y+abs(x))+(x**3),x*y+abs(x),x*y+abs(x)+x**3,Add Mult Pow abs,Pow,1,1,1,0,1,1.0,1.0,1.0,277
+16,11,5,5,stress,P,(x*y-x)+(abs(y+2*x)-abs(x+2*y)),x*y-x,x*y-x+(x-y if x+y>0 else y-x),Add Gt IfExp Mult Sub,Add Gt IfExp,1,1,0,0,0,0.7689530685920578,0.7681159420289855,0.7692307692307693,277
+16,12,1,1,stress,G,(x*x-3*y)+(-x*abs(y)),x*x-3*y,x*x-3*y-x*abs(y),Mult Sub abs,abs,1,1,1,0,1,1.0,1.0,1.0,277

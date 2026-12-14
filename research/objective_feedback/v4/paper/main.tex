@@ -1,0 +1,200 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage{iftex}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{icml2026}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, 15 December 2026. V4 experimental supplement. Matched residuals and held-out tests.}
+\makeatother
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pg}{\phantom{0}}
+\icmltitlerunning{Can Mathematical Objectives Guide In-Context Hypothesis Generation?}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Mathematical Objectives Guide In-Context\\Hypothesis Generation without Parameter Updates?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{withheld}
+\vskip .24in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+We test whether a frozen language model uses the direction of an error to discover a missing operation. For each of 18 pairs of functions we construct an informative draft and two residual vectors with the same histogram and opposite signs. Across two open-weight models, aligned and reversed feedback each solve the same single case in 72 trials. A separate hosted model solves all 36 functions in all four conditions. On 12 harder tasks, seven expressions fit every observation but fail on hidden inputs. A retrospective check uses three additional labels to reject all seven. It matches the accuracy of a vote over candidate functions and detects one task where every candidate fails.
+\end{abstract}
+\section{A matched test of error direction}
+
+A vector of residuals performs arithmetic for the solver and links discrepancies to particular inputs. We isolate this second role while keeping the observations, draft, vector histogram and token count fixed.
+
+In our previous study only four of 36 rules ever appeared correctly when two small models revised their own drafts. We now provide part of the solution and test new targets. Because several factors changed, this experiment cannot isolate the effect of model size.
+
+\paragraph{A pair of functions.}
+Take a draft $h$, a correction $w$ and a permutation $\pi$ on a finite support $S$ satisfying $w(\pi z)=-w(z)$. For $\sigma\in\{-1,1\}$ define
+\[
+ f_\sigma=h+\sigma w,\qquad r_\sigma(z)=f_\sigma(z)-h(z).
+\]
+The vector $r_\sigma$ is the negative gradient of half the squared loss with respect to predictions, evaluated at $h$. No parameter gradient is used. In the reversed condition we keep all visible outputs $f_\sigma(z)$ and show $-r_\sigma(z)$ in the residual field.
+
+\begin{proposition}
+The two residual displays have the same multiset of values and identical squared norm. The reversed display is the exact residual of the other target with respect to the same draft.
+\end{proposition}
+\begin{proof}
+For each row, $r_\sigma(\pi z)=-r_\sigma(z)=r_{-\sigma}(z)$. Permuting the support preserves every symmetric statistic of the vector.
+\end{proof}
+
+\paragraph{What the control measures.} For $h=x-2$ and $w=y$, the alternatives are $x-2+y$ and $x-2-y$. A solver could trust a bad note or check it against the observations. Beating a misleading note alone is insufficient. We also require a gain over a valid scalar score.
+
+\paragraph{Test population.} We use six affine, six quadratic and six composite pairs. Four two-cycles of a sign flip or coordinate swap on $[-4,4]^2$ give eight examples per target. Each support distinguishes its rule among the 36 reference functions. None repeats the grid behavior of a previous target.
+
+\paragraph{Inputs and scoring.} Each prompt requests a Python expression without a menu of operations. F gives eight examples. C adds a draft and its squared error sum. G adds the signed errors to C. P reverses those signs. R uses the residuals alone as labels for the input pairs. An external addition combines the proposed correction with the draft.
+
+A bounded expression evaluator rejects invalid programs. Exact recovery requires agreement within $10^{-9}$ on the remaining 73 inner points and 208 outer points of the integer square $[-8,8]^2$. Different programs can agree on this finite grid.
+\clearpage
+\section{Equal token budgets}
+
+The two frozen models are Qwen2.5-Coder-1.5B-Instruct and Llama-3.2-1B-Instruct. We used Q4\_K\_M weights and CPU inference. On six separate development tasks, Qwen recovered one of 18 responses and Llama none. The study protocol, programs and target panels were then committed before sampling. We kept every generated sequence.
+
+\paragraph{Accounting.}
+For every task and condition, a native tokenizer supplies exactly 152 positions, including the chat template, a function prefix and whitespace padding. Each call draws 24 tokens even after a terminator. Only the first line is scored. We use the same pseudorandom stream across conditions for a given target and model, temperature 0.65 and a top-32 sampler. Prefix sharing uses separate sequence identifiers. A sentinel that changed a sibling prompt left the other row's next-token logits unchanged in both checks.
+
+Each family produced 180 sequences. Native re-tokenization verified 27,360 input and 4,320 output positions per family. G and P lengths matched in all 72 comparisons even before padding. Their first lines used 5.61 and 5.63 tokens on average. Equal allocation leaves effective text length and computation free to vary.
+
+\begin{table}[h]
+\caption{Exact recoveries per 36 targets in each family. The last column averages pointwise agreement across 72 responses per condition. Each cell uses one draw per task.}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Qwen & Llama & Points \\
+\midrule
+F \quad Examples & 0 & 0 & 2.65\%\\
+C \quad Draft and loss & 0 & 0 & 5.36\%\\
+G \quad Aligned errors & 1 & 0 & 6.94\%\\
+P \quad Reversed errors & 1 & 0 & 6.70\%\\
+R \quad External addition & 1 & 2 & 7.59\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Decision.}
+We averaged both signs and both models within each pair. We resampled 18 pairs within strata 50,000 times and used two-sided 97.5\% percentile intervals for the two designated contrasts. Both lower bounds had to exceed zero, with positive effects in each model for a cross-family claim.
+
+G and P recovered exactly the same target. Qwen wrote $x-2-y$ in both conditions. Every one of the 18 pair differences was zero. The degenerate bootstrap interval describes these observations and cannot establish equivalence. The G minus C difference was $+1.39$ percentage points with interval $[0,4.17]$. Neither criterion passed. The sample is too sparse for a broad conclusion about more capable models.
+
+\paragraph{Was the vector ignored?}
+We compared the paired functions on the hidden grid with a common failure value for invalid answers. G and P yielded identical first-line text in 61 of 72 cases and identical behavior in 63. In nine cases the sign changed the answer's behavior without changing exact recovery. In one Llama task P produced the paired target $2(x+y)$ when the requested function was $2(x-y)$. The aligned answer also failed.
+
+For any two generated prediction vectors $a,b$ and target $f$, let $d$ be the fraction of query points on which they differ and $A$ their point accuracy against $f$. Then
+\[
+ |A(a)-A(b)|\leq d(a,b).
+\]
+Only disagreements can affect the sum of correct indicators. Mean disagreement was 12.15\% while the signed difference in point accuracy was just 0.24 percentage points. Changing a proposal and improving it are empirically separable.
+
+\paragraph{Operators and additive repair.}
+We log the set of primitive operations in the generated syntax tree that did not occur in the draft. This is a syntactic diagnostic. Repeated subtraction in the successful G answer introduces no new primitive. R found three exact corrections, including the proposal $xy$ for a draft $x^2+y^2$. Its sole success with a new primitive was Qwen's $-x+y$ for the draft $xy$. R uses an externally supplied decomposition, so its three successes do not establish that a generator found the decomposition on its own.
+
+\paragraph{How tractable are the observations?}
+As a descriptive control, we solved minimum-norm least squares on $1,x,y,x^2,xy,y^2$ using the same visible points. Direct quadratic fitting recovered 28 of 36 rules. Fitting residuals in that basis and adding the provided draft recovered 30. The corresponding affine fits recovered 12 and 24. These fits use a known feature set and a numerical solver. Their performance suggests that considerable structure was available to an appropriate estimator.
+
+\paragraph{Interpreting the floor.}
+Of the 360 model answers, 341 were evaluable on the observations. The low exact rate therefore cannot be attributed solely to formatting failures. A separate study of a more capable hosted system checks the other extreme of task difficulty. Its protocol has a different unit of generation and is reported separately.
+\clearpage
+\section{A separate hosted capability check}
+
+We assigned twelve packets to twelve fresh Codex sessions with no inherited conversation. Each session was instructed to use no tools or files. Each packet contained 12 equations, three each from F, C, G and P, with a common numbered answer format. No packet contained both signs of a pair. Across four packets the condition at each position rotated through all four choices. We retained each final answer once.
+
+The hosted service did not expose native token counts, decoding seeds or an immutable checkpoint identifier. Results within packets can depend on one another. A solver may notice inconsistent notes on one item and discount them on others. These results cannot enter the equal-budget test.
+
+\paragraph{Ceiling on the original pairs.}
+All four conditions achieved 36 of 36. The system could solve these tasks even without the supplied draft or notes. One answer was $2\max(x,-y)$ for the target $|x+y|+x-y$. The two forms agree by the identity $2\max(a,b)=a+b+|a-b|$. The evaluator accepted both. In 32 of 36 G answers the solver used at least one primitive absent from the supplied draft. The same count held for P and C.
+
+\paragraph{Exploratory challenge.}
+After observing saturation we constructed twelve harder functions with corrections involving operations such as floor division, remainders, conditional signs and bitwise exclusive OR. We froze four new packets before obtaining additional responses, using four fresh sessions. Each function has twelve visible points arranged in six two-cycles and 277 hidden points. No operator list was supplied. Neither the direct nor residual quadratic solver recovered any of these twelve functions.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{challenge.png}
+\caption{The harder hosted pilot. Columns are task identifiers. Amber S marks an expression that fits every shown row but fails at least one hidden input. Each cell represents one final answer.}
+\end{figure}
+
+F solved 9/12, C solved 11/12, G solved 10/12 and P solved 9/12. G gained task 02 over F and lost task 11 to C. Against P, G gained tasks 01 and 07 but lost task 11. These descriptive counts cannot establish superiority. C changes both draft and score access relative to F.
+
+\paragraph{What did the errors help discover?}
+Task 02 has draft $2xy-y^2$. With aligned errors the proposed correction was the difference of two remainders modulo four, which is exact on the grid. The unassisted expression fits all visible rows but only 32 of 277 hidden points. Both C and P also solved this task. This example illustrates successful operator use without isolating an advantage of the signed vector.
+
+\paragraph{Why visible fit can be misleading.}
+Of the 48 answers, 46 fit all twelve examples and only 39 generalized exactly. On task 11 the hidden rule combined a polynomial and a bitwise operation. The examples-only solution instead used absolute values, comparisons and remainders. It agreed at all twelve visible rows, then failed at 252 of 277 hidden inputs. One counterexample is the origin, where the proposed value is $-20$ and the target is zero. The aligned solution was also incorrect. Two other conditions recovered the target.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{witness.png}
+\caption{Two examples-only proposals that fit the entire support. Squares outline the domain where another label may be requested. Stars show the inputs selected by disagreement among the four candidate answers.}
+\end{figure}
+
+\paragraph{A failure shared by every condition.}
+For task 05 the draft is $h=xy-x$ and the desired correction is
+\[
+ w(x,y)=|y+2x|-|x+2y|.
+\]
+The aligned proposal adds $x-y$ when $x+y\geq 0$ and $y-x$ otherwise. Where $x+2y$ and $y+2x$ have the same sign the formula simplifies in this way. Every visible row supports that simplification. At $(-1,1)$ the true correction is zero, while the candidate adds $-2$. The four proposals predict $-2,-2,-2,2$ respectively. All four are wrong. A selector restricted to those proposals cannot recover this function.
+
+\clearpage
+\section{What can one extra observation resolve?}
+
+The ambiguity in task 05 suggests separating two questions. Can a representation help a solver use the data it has? Can that representation distinguish two equally plausible explanations that agree on the data? The latter has a simple limit.
+
+\begin{proposition}
+Let two target functions be equally likely, agree on a fixed labeled support, share a draft and differ at a hidden input. Any randomized procedure whose only target-dependent inputs are this support and deterministic functions of the support and draft has probability at most $1/2$ of exact recovery. The conclusion also holds for a sequence of revisions scored only on that support.
+\end{proposition}
+\begin{proof}
+Couple both runs by fixing the same random stream. Both begin with the same observations and draft. If their histories agree, the next proposal and all scores computed on the support agree. Induction gives identical final answers. Since the two targets differ, at most one can agree everywhere with that answer. Average over the two targets and the random stream.
+\end{proof}
+
+The restriction to the same draft is important. A draft supplied by a teacher with privileged target access might itself distinguish the hypotheses. In our construction the two signs share a draft, but their observed outputs differ. The proposition concerns competing explanations for a fixed support, such as the target and the alternative in task 05. It does not say that the signs of an experimental pair are indistinguishable.
+
+\paragraph{A retrospective replay.}
+We pooled the four original challenge answers per task and removed expressions failing the visible examples. Each answer retained one vote. Of 48 answers, two failed on the support and seven more failed on the outer square. We did not generate any further answers. The analysis was designed after seeing the errors. It cannot change the evidence for the original comparisons.
+
+Only the remaining 69 inner inputs can be queried. Let $n_v(z)$ count how many surviving slots predict value $v$ at $z$. If every survivor agrees throughout the inner square, stop. Otherwise query an input that minimizes
+\[
+                     \sum_v n_v(z)^2 .
+\]
+Ties favor the smallest $|x|+|y|$ and then lexicographic order. With a uniform prior over $m$ surviving slots and a noiseless label generated by one of them, the expected survivor count equals this sum divided by $m$. The derivation follows by multiplying the probability $n_v/m$ of each value by its survivor count $n_v$. This interpretation need not hold when every candidate is wrong.
+
+\paragraph{Evaluation.}
+Eliminate inconsistent candidates and average uniformly over the remaining slots. An empty set means abstention with zero accuracy credit. All methods are scored on exactly the same 208 outer inputs per task. The query selection code only receives predictions on the inner square. Random sampling queries the same three tasks, averaging over all 69 eligible points per task. The vote baseline chooses the largest class of identical inner-grid predictions, breaking ties uniformly over slots of maximal multiplicity.
+
+\begin{table}[h]
+\caption{Post hoc selection on twelve challenge tasks. Fractions reflect exact expectations over ties or query draws. Abstentions count as misses.}
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Policy & Queries & Correct & Abstain \\
+\midrule
+Uniform survivors & 0 & 85.42\% & 0\\
+Most frequent function & 0 & 91.67\% & 0\\
+Random input & 3 & 89.73\% & 0.23\\
+Maximum disagreement & 3 & 91.67\% & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only tasks 02, 05 and 11 had observable disagreement. Queries at $(0,1),(-1,1),(-1,0)$ eliminated one, four and two incorrect slots, respectively. A random query on the same tasks eliminated 3.13 incorrect slots in expectation. The vote already answered 11 tasks correctly. The additional evidence identified a task with no surviving explanation. It did not produce an additional correct answer.
+
+\paragraph{Scope and next test.}
+The controlled study has a floor, and the first hosted evaluation has a ceiling. The harder pilot was chosen after that observation. Neither it nor the query replay is an independent confirmation. A decisive replication would calibrate difficulty on separate development functions, reserve new operator compositions for testing, isolate items across contexts and log the native budget of a capable generator. It should compare a vote with a query-aware policy under an explicit cost of an incorrect answer, abstention and measurement.
+
+\paragraph{Reproduction.}
+The accompanying archive contains the two decision records, exact prompts, token sequences for the two open models, transcribed hosted answers and all evaluators. The offline script rebuilds scores, diagnostic queries, figures and tests. This supplement reports synthetic equation recovery only. It does not establish a benefit for scientific hypothesis generation in general.
+\end{document}

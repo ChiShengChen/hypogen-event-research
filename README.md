@@ -203,6 +203,14 @@ $$
 
 [實驗計畫、公式與驗收條件](research/in_context_objectives/PLAN.md) ｜ [先前 48 張卡片](docs/experiments/counterfactual-evidence/blind-2026-12-14/cards.csv)
 
+### 誤差方向會幫模型找到新運算子嗎？
+
+[V4 實驗與逐題結果](research/objective_feedback/v4/README.md) · [英文補充稿](research/objective_feedback/v4/paper/main.pdf) · [Overleaf](research/objective_feedback/v4/Overleaf.zip?raw=1) · [原始 token 序列](research/objective_feedback/v4/results/responses.zip?raw=1)
+
+36 條新規則中，Qwen2.5-Coder-1.5B 和 Llama-3.2-1B 在正確、反向誤差下各條件合計都只解出同一題。兩模型每次均配置 152 個輸入位置、24 個生成 token。另做的 Codex 盲測在基本題全部命中。追加 12 題後，原始觀測答對 9 題、草稿與總分 11 題、正確逐筆誤差 10 題、反向誤差 9 題。盲測沒有可核對的 token 用量，與主實驗分開報告。
+
+難題有 7 份候選符合全部觀測卻未能完整外推。事後只在有分歧的 3 題各追問一點，能排除這 7 份。和多數決一樣答對 11 題，另辨認出 1 題所有候選都錯。
+
 ### 公式真的讓假說變好嗎？
 
 先固定同一份初稿，再讓模型修兩輪。A5 每輪知道前稿在 60 個可見情境錯幾次。A6 還看到最多一個誤報和一個漏報的實際數值。每組都依可見錯誤最少、同分取最早的方式選稿，最後才在另外 61 個情境評分。每個模型的每組共 12 包、48 題、2,928 個未見判斷。統計單位是 12 包。
