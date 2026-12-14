@@ -138,7 +138,7 @@ def blocks(rows):
     yield "all", rows
     for field in ("location", "opposite", "issuer", "year", "pair"):
         for v in sorted({r[field] for r in rows}):
-            yield field + "_" + v, [r for r in rows if r[field] == v]
+            yield field + "_" + str(v), [r for r in rows if r[field] == v]
 
 
 def bootstrap(rows):

@@ -1,4 +1,4 @@
-"""Exact one-bit decisions under symmetric report error. All prices in integer ticks.
+"""Exact one-bit decisions under symmetric report error. Contributions in integer ticks.
 
 A, D are hidden. Only A can be queried. K is the larger visible magnitude.
 Neither the true hidden pair nor its target enters fit().
