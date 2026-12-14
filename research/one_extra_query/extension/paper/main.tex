@@ -1,0 +1,402 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{icml2026}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, December 2026.}
+\makeatother
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\icmltitlerunning{\raisebox{0pt}[6pt][1pt]{One Extra Query for Zero-Error Identification}}
+\begin{document}
+\raggedbottom
+\twocolumn[
+\icmltitle{One Extra Query Can Reduce the Mean Cost of\\ Zero-Error Identification from Logarithmic to Constant}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anonymous@example.org}
+\icmlkeywords{active information acquisition, decision trees, query complexity}
+\vskip 0.25in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A system must identify the largest absolute coordinate using one-bit threshold queries. How much does it cost on average to enforce the smallest possible worst-case budget? For vectors with at most two magnitudes at or above a resolution threshold, we derive the exact minimax depth for every dimension and resolution. At saturated resolutions, every optimal-depth tree spends nearly its entire budget on a distribution concentrated near the origin. One additional allowed query brings expected cost within a dimension-dependent constant of the entropy of the winning magnitude. The separation persists for continuous densities with all coordinates nonzero. We characterize intermediate budgets for decreasing level probabilities and bound the cost of estimating those probabilities. Exact search exposes a false pointwise strengthening. Exploratory replay outside the promise shows why the distinction between a depth guarantee and an average saving matters.
+\end{abstract}
+
+\section{A deadline can be expensive}
+Suppose a sensor returns just one bit per measurement. An operator permits at most sixteen measurements and requires the correct answer on every input. Even a learner that knows which cases are likely can be forced to ask more than fourteen questions on average. Increase the deadline to seventeen and the same input law admits an average below seven. What prevents the first learner from reserving short paths for common cases?
+
+We study this question for extremum identification. An answer names one coordinate, yet a transcript must indirectly resolve much of its magnitude. A tight deadline forces a long initial sequence of answers shared by small inputs. Once slack becomes available, a common monotone change of scale can reserve short paths for frequent magnitudes. Figure~\ref{fig:curve} illustrates both effects. The number of queries is the only cost charged here. Training and tree construction are offline.
+
+\paragraph{Setting.}
+Fix $n\ge3$, $B\ge\gamma>0$, and $\epsilon\ge\gamma$. A vector $x\in[-B,B]^n$ satisfies $|\sum_i x_i|\le\epsilon$. The largest magnitude exceeds the second by at least $\gamma$. At most two bins $a_i=\floor{|x_i|/\gamma}$ are positive. This last condition is a public promise. We may ask whether $x_i\ge t$ or $|x_i|\ge t$ for any real $t$. Each answer costs one. We require a deterministic tree to identify the winning index on every allowed input, including zero-probability cases.
+
+Write $K=\floor{B/\gamma}$, $k=n-1$, $D=2^k$, $c=D-1$ and $C_d=\floor{2^d/c}$. All logs are base two except $\ln$. For the expected-cost results we start with integer inputs at $\epsilon=\gamma=1$ and $B=K$. Their support $\mathcal X_K$ consists exactly of the permutations and global sign reversals of
+\[
+ (v,1-v,0,\ldots,0),\qquad 1\le v\le K.
+\]
+Indeed, cancellation and the gap force two nonzero entries to have opposite signs and consecutive magnitudes. A singleton has magnitude one. Write $V=\max_i a_i$, $p_v=P(V=v)$, and $A_b(P)$ for the infimum of $\E_P T$ among correct trees with maximum depth at most $b$. The distribution of the winner and signs given $V$ is arbitrary unless specified.
+
+\begin{theorem}[The price of the deadline]\label{thm:main}
+The minimum worst-case depth on either domain is
+\[
+ h=\ceil{\log(cK)}.
+\]
+On $\mathcal X_K$, for any $P$ and $b\ge h+1$,
+\[
+ H(V)-1\ \le A_b(P)\le H(V)+3+\log(3c+1).
+\]
+For fixed $n$, take $K=C_h$ as $h$ grows, $p_v\propto v^{-2}$ and a uniform permutation and global sign. Then
+\[
+ A_h(P)=h-O_n(1),\qquad A_{h+1}(P)=O_n(1).
+\]
+There are also absolutely continuous examples of this separation with every coordinate nonzero.
+\end{theorem}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{frontier.pdf}
+\caption{Mean cost for three coordinates with $p_v\propto v^{-2}$. Left, the lower bound applies to \emph{all} correct trees at depth $h$. The two solid lines are feasible constructions. Right, varying $K$ while keeping $h=b=12$ changes the available slack. The dashed lower curve uses the maximum of the two entropy bounds in Lemma~\ref{lem:entropy}. The estimate $L_b$ need not itself be a bound.}
+\label{fig:curve}
+\end{figure*}
+
+The separation holds with full support on $\mathcal X_K$. The extra query is a permission, so the optimal mean cannot increase. A particular design using the added depth can still cost more. For a uniform level law the entropy bound already forces $\log K-1$ questions.
+
+\paragraph{Where this fits.}
+Unary tests for finding extrema have a long history \citep{gao}. Simultaneous control of mean and maximum decision-tree costs appears in \citet{diagnosis} and the trade-off analysis of \citet{trade,correction}. Height-limited alphabetic coding optimizes a related ordered search \citep{alphabetic}. Restricted twenty-questions problems also relate expected cost to entropy \citep{twenty}. Here the label collapses many magnitudes, a query addresses only one coordinate, and we compare adjacent integer budgets at the exact feasibility boundary. We build on the companion project's three-coordinate capacity argument \citep{companion}. All arguments needed below are included. We make no priority claim about the general trade-off or ordered coding.
+
+\section{Exact capacity in every dimension}
+The floor identity
+\begin{equation}\label{eq:cap}
+ C_d=2^{d-k}+C_{d-k}\quad(d\ge k)
+\end{equation}
+follows by writing $2^k=c+1$. For $d<k$ we have $C_d=0$. We first show that a tree has enough room exactly when $K\le C_d$.
+
+\subsection{A construction with one unbounded coordinate}
+Maintain the invariant that the first $k$ bins are at most $C_d$ with $d$ queries remaining. The last bin needs no upper bound. There is a unique largest bin since the physical gap is at least $\gamma$. If $C_d=0$, the last index wins. When $d=k$, the cap is one. Test the last bin for positivity. If positive it wins by uniqueness. Otherwise find the positive bounded bin using at most $k-1$ more tests.
+
+For $d>k$ test the first $k$ bins in order at
+$T_0=C_{d-k}+1$. If all tests fail, recurse with $d-k$ queries. Otherwise let $i$ be the first success. Earlier bins cannot win. Test later bounded bins for positivity until the first success, or use the last index as rival if none succeeds. At most two bins are positive, so the winner is the pivot $i$ or this rival. Routing has used at most $k$ queries.
+
+By \eqref{eq:cap}, the pivot lies in $2^{d-k}$ consecutive positions. Bisect down to a consecutive pair $\{u,u+1\}$, then test the rival at $u+1$. A positive answer selects the rival and a negative answer selects the pivot. Ties at the maximum are impossible. This costs at most $d-k$ queries. The construction uses only magnitude tests and never uses cancellation.
+
+\subsection{An obstruction for signed queries}
+We work in gap units on the subset $\mathcal X_K$, also available after rescaling in the real domain. Along a fixed signed ray, each allowed test cuts the magnitude interval into two intervals. This observation also applies to a whole path.
+
+\begin{lemma}[Center and challengers]\label{lem:star}
+Fix a signed center coordinate with $m$ consecutive positive magnitudes $t$. For each of $j\ge1$ distinct other coordinates allow an opposite-sign challenger of magnitude $t-1$ or $t+1$, omitting the latter at $K$. Other entries vanish. If depth $r$ suffices on this family, then
+\[
+ m\le\max\{1,2^{r-j+1}\}.
+\]
+\end{lemma}
+\begin{proof}
+For one challenger there are at least $2m-1$ inputs. A leaf on these rays contains at most two. Indeed, if two center victories have levels $t$ and $u\ge t+2$, the center at $t$ and challenger at $t+1$ also reach that leaf. For two challenger victories use the center at $u$ and challenger at $u-1$. Both mixtures reverse the label. Thus at least $m$ leaves are needed.
+
+For $r<j$ and $m\ge2$, fix a nonterminal level and answer as if all challengers vanished. At least one challenger remains untouched, permitting either label. For $r\ge j$ and $j>1$, induct on $r$. A center test splits into two intervals, each bounded by $2^{r-j}$. A challenger test leaves the entire interval with $j-1$ challengers on the zero side. An irrelevant test can be removed. These cases give the claim.
+\end{proof}
+
+\begin{lemma}[Forced prefix]\label{lem:prefix}
+Suppose a depth-$d$ subtree contains $\mathcal X_L$ with $d\ge k$ and $L>A=2^{d-k}$. Follow answers consistent with the all-zero vector. The first $k$ such answers preserve all of $\mathcal X_{L-A}$.
+\end{lemma}
+\begin{proof}
+At query $i$, numbered from one, take previously tested coordinates to be zero. Repeating a coordinate would preserve on the zero branch an untouched center with all $L$ levels and $n-i$ untouched challengers. Lemma~\ref{lem:star} with $r=d-i$ allows only $A$ levels. If a fresh coordinate test excludes any integer in $[-(L-A),L-A]$ from its zero side, the opposite side contains a signed tail of at least $A+1$ levels on that coordinate. There are again $n-i$ untouched challengers. This contradicts the same bound. Consequently each answer retains the central interval. The smaller problem contains different winners, so the path cannot end early. The zero vector itself need never be feasible.
+\end{proof}
+
+The signed singletons alone require $k$ tests by following zero answers until at most one coordinate remains untouched. For $d\ge k$, if $K\le2^{d-k}$ then $K\le C_d$. Otherwise Lemma~\ref{lem:prefix} and induction give $K-2^{d-k}\le C_{d-k}$. Equation~\eqref{eq:cap} proves necessity and completes the worst-case part of Theorem~\ref{thm:main}.
+
+\section{How much can the mean fall?}
+For an integer budget $b\ge h$, define two ways of counting slack and an estimate of the optimal cost,
+\begin{align}
+ S&=2^b-cK,\qquad s=C_b-K=\floor{S/c},\nonumber\\
+ L_b(p)&=b-\E_p\log(1+S p_V).\label{eq:profile}
+\end{align}
+The term $S$ is algebraic slack in the capacity inequality. It need not count unused leaves of an actual tree. When $K=C_h$, $S$ at depth $h$ is less than $c$. At depth $h+1$ at least half of all binary slots are available as slack.
+
+\subsection{What a correct leaf reveals}
+Let $r(v)$ be the smallest $r\ge k$ congruent to $b$ modulo $k$ such that $C_r\ge v+s$, and set $R=r(V)$. At remaining depth $d$ along the zero path, the retained radius is at least $C_d-s$ until we reach $r(v)$. Indeed, if another step is needed then $C_{d-k}-s\ge v\ge1$, which licenses Lemma~\ref{lem:prefix}. All inputs in the same group $R=r$ thus share $b-r$ leading answers.
+
+If the winner is uniform given $V$, at least one further bit is needed. For three equiprobable winners the minimum expected suffix length is $5/3$ because the shortest codewords for each winner form a prefix code. In particular, for triples
+\begin{equation}\label{eq:prefix}
+ A_b(P)\ \ge\ b-\E R+5/3.
+\end{equation}
+At $K=C_h$ and $b=h$, minimality gives $2^{r(v)-k}<cv$. The law proportional to $v^{-2}$ has bounded $\E\log V$ uniformly in $K$. This proves the claimed lower bound at $h$ for each fixed dimension.
+
+\begin{lemma}[Entropy bounds]\label{lem:entropy}
+For any prior on $\mathcal X_K$,
+\begin{align*}
+ A_b(P)&\ge H(V)-1,\\
+ A_b(P)&\ge b-\E R+H(V\mid R)-1.
+\end{align*}
+\end{lemma}
+\begin{proof}
+A correct leaf can contain at most two distinct, consecutive winning levels. Suppose levels $v,w$ with $w\ge v+2$ reach it. The winner index is fixed. Take the signs and challenger index from the larger input. Give the winner magnitude $v$ and that challenger magnitude $v+1$, setting all other entries to zero. This vector belongs to $\mathcal X_K$ and reverses the label. It passes every path test. On the winning coordinate, the new signed value is between the two old signed values even if their signs differ. Its magnitude is also between the old magnitudes. The same holds for the challenger since its old smaller magnitude was at most $v-1$. All remaining zeros agree with the larger input.
+
+Consequently the entropy of $V$ conditional on the leaf is at most one bit. The transcript is prefix-free, proving the first inequality. Condition on $R=r$ and strip its common prefix. The remaining transcripts are again prefix-free and leave at most one bit of uncertainty in $V$. Averaging proves the second inequality.
+\end{proof}
+
+\paragraph{A failed strengthening.}
+The leaf argument limits how many distinct levels can occur. Several inputs can share a level. Three points $(1,0,0),(2,-1,0),(-1,0,0)$ fit one pure leaf. Neither does every input require $b-\floor{\log(1+S)}$ queries. At $K=5$, $n=3$ and $b=4$, a correct tree asks $|x_1|\ge3$ then $|x_1|\ge5$ on its positive branch. Two positive answers certify index 1. The tree in Appendix~\ref{sec:witness} is correct on all 54 signed inputs and terminates at depth two on $(-5,0,4)$, below the conjectured three.
+
+\subsection{A profile for every feasible budget}
+Write $P_r=P(R=r)$ and sum only over groups of positive probability. Define
+\[
+ G=\sum_r 2^r\max_{v:r(v)=r}\frac{p_v}{1+S p_v}.
+\]
+\begin{theorem}[Budget profile]\label{thm:profile}
+On $\mathcal X_K$, for all $b\ge h$,
+\begin{align*}
+ A_b(P)&\ge L_b(p)-1-\log G,\\
+ A_b(P)&\le \min\{b,L_b(p)+2+\log(3c+1)\}.
+\end{align*}
+If $p_v$ is nonincreasing then $G\le2D^2(1+1/c)$. In particular $A_b(P)=L_b(p)+O_n(1)$ uniformly over these priors, budgets and resolutions.
+\end{theorem}
+\begin{proof}[Lower bound]
+Subtract the second lower bound of Lemma~\ref{lem:entropy} from $L_b(p)$. The result equals
+\[
+ 1+\E\log\frac{2^R p_V}{(1+S p_V)P_R}
+ \le 1+\log G
+\]
+by Jensen's inequality and conditioning on $R$.
+
+For decreasing $p$, put $t=2^r$. The terms with $t\le 2Dcs$ sum to at most $2D^2/c$, since each is at most $t/S$, successive $t$ have ratio at least $D$, and $S\ge cs$. This part is empty when $s=0$. For larger $t$, minimality gives $t/D<c(v+s)$, so $v>t/(2Dc)$. Extend $f(x)=p_{\ceil{x}}$ on $(0,K]$ by zero to the right. Monotonicity bounds each remaining term by
+\[
+ 2D^2\int_{t/(2D^2c)}^{t/(2Dc)} f(x)\,dx .
+\]
+The interval length is $t/(2D^2)$ and the intervals have disjoint interiors. Their integrals sum to at most one.
+\end{proof}
+
+\subsection{Stretching the magnitude scale}
+Use the more general condition that every positive bin lies between $V-m$ and $V$ and that $V\le m$ when there is just one positive bin. We can take $m=1$ on the integer model. In the real model with $\gamma\le\epsilon<2\gamma$ we may take $m=n$. Indeed, cancellation bounds the difference of the top two magnitudes by $\epsilon$ plus the sum of $n-2$ magnitudes below $\gamma$, hence by strictly less than $n\gamma$. Taking floors gives a bin difference at most $n$, including when the second bin is zero.
+
+Choose any probability vector $q$ on the levels, extended by zero outside $[1,K]$. Put $y_0=0$ and for $1\le i\le K$ use
+\begin{equation}\label{eq:embedding}
+ y_i-y_{i-1}=1+\left\lfloor\frac{S}{c(m+2)}
+ \sum_{j=i-1}^{i+m}q_j\right\rfloor .
+\end{equation}
+Each mass occurs at most $m+2$ times, so $y_K\le K+\floor{S/c}=C_b$. Apply the capacity construction to the virtual bins $y_{a_i}$ on every coordinate. Each test uses a single physical threshold at the first bin reaching the virtual cut. An impossible threshold costs nothing. If the cap falls below $y_1$, return the last coordinate. Inside a pivot search, stop bisecting when a single occupied level remains and compare the rival to that level plus one. These shortcuts preserve correctness and the depth budget even with zero training counts.
+
+\begin{lemma}[Cost of an individual input]\label{lem:upper}
+For a winning bin $v$, the resulting cost is at most $b$ and at most
+\[
+ b-\log(1+S q_v)+2+\log\big(c(m+2)+1\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $g=1+\floor{S q_v/(c(m+2))}$ and $\ell=\floor{\log g}$. Both neighboring spacings of every positive bin present, when defined, are at least $g$ by \eqref{eq:embedding}. Suppose routing succeeds at remaining depth $d>k$. Then $C_d\ge g$ and $\ell\le d-k$ because $C_d<2^{d-k+1}$. After at most $d-k-\ell$ bisections, the pivot lies in an interval of at most $2^\ell$ integer positions. Its neighbors are excluded, so one comparison finishes. For $g=1$ use the ordinary pair comparison. Counting the prefix and routing gives at most $b-\ell+1$ queries, with the original cap always respected.
+
+If the base case $d=k$ is used with $y_1\le C_d=1$, then $g=1$. Either a bounded positive bin is present, or only the last bin is positive and $v\le m$ implies $y_1\ge g$. If the procedure stops because $C_d<y_1$, only the last bin is positive and again $y_1\ge g$. The preceding cap $C_{d+k}$ was at least $y_1$, giving $\ell\le d$. This covers every exit. Finally, $1+S q_v\le (c(m+2)+1)g$, yielding the stated inequality.
+\end{proof}
+
+Set $m=1$ and $q=p$ to finish Theorem~\ref{thm:profile}. If $b\ge h+1$, then $S\ge2^{b-1}$ and $L_b(p)\le H(V)+1$. The entropy of the truncated inverse-square law is uniformly bounded. This proves the integer separation in Theorem~\ref{thm:main}. No estimation is necessary for this example.
+
+\section{Continuous densities without exact zeros}
+The lower bound is robust to giving the learner access to arbitrary real thresholds inside a bin. We exhibit a family where that access leaves the entire optimum curve unchanged.
+
+\begin{theorem}[Continuous embedding]\label{thm:lift}
+Take the integer support $\mathcal X_K$ and replace each coordinate $t$ by
+\[
+ F_z(t)=\sigma(t)\left(|t|+
+ \frac{|t|+z}{2n(1+|t|+z)}\right),
+\]
+where $\sigma(t)$ is $+1$ at zero and otherwise the sign of $t$. Draw independent $z_i$ uniformly in $(0,1)$, independently of the integer input. On the union of these open boxes, with correctness required on every box, the optimal mean equals $A_b(P)$ at every feasible budget.
+\end{theorem}
+\begin{proof}
+Each perturbation has absolute size less than $1/(2n)$. Hence $\epsilon=3/2$, $\gamma=1$ and $B=K+1/2$ suffice. The added magnitude increases strictly between consecutive bins for any two allowed offsets, preserving a gap greater than one. Every coordinate is nonzero. The maps have positive absolute derivative in $z$, hence the mixture has a density in $n$ dimensions.
+
+For a fixed vector of offsets, $F_{z_i}$ is strictly increasing in the signed integer and its magnitude is strictly increasing in the absolute integer. Every real query pulls back to an allowed integer threshold or a constant. Restriction to those offsets gives a correct integer tree. Average over offsets for the lower bound. Conversely, the signed intervals for distinct integers are strictly ordered and disjoint, as are the corresponding intervals for distinct magnitudes. A fixed cut between adjacent intervals implements each original query throughout the boxes, proving the reverse inequality.
+\end{proof}
+On the larger real promise the lower bound still holds for this distribution by restriction. The virtual tree with $m=n$ gives the constant-mean upper bound. This completes Theorem~\ref{thm:main}. The construction preserves sparsity \emph{after quantization}. It makes no claim for three or more positive bins.
+
+\section{Estimating the prior}
+The scale in \eqref{eq:embedding} depends only on the winning level. Suppose $N$ independent training levels have law $u$ and the test law is $p$. Let $N_v$ count level $v$ and set $q_v=(N_v+1)/(N+K)$. We use bits for all divergences.
+
+\begin{corollary}[Learning with a fixed deadline]
+If $p$ is absolutely continuous with respect to $u$, the integer tree satisfies
+\begin{align*}
+ \E T \le {}&L_b(p)+3+\log(3c+1)\\
+ &+\KL(p\Vert u)+\log\frac{N+K}{N+1}.
+\end{align*}
+The expectation covers training and test. For decreasing $p$, the same expression with $L_b(p)$ replaced by $1+\log G$ bounds the excess over $A_b(P)$.
+\end{corollary}
+\begin{proof}
+For positive $q$, factor $p_v/q_v$ out of the ratio inside the following logarithm and apply Jensen to the rest,
+\begin{align*}
+ \E_p\log\frac{1+Sp_V}{1+Sq_V}
+ &\le\KL(p\Vert q)+\log\sum_v q_v\frac{1+Sp_v}{1+Sq_v}\\
+ &\le\KL(p\Vert q)+1 .
+\end{align*}
+The final sum is at most $\sum_v(q_v+p_v)$. For $u_v>0$, the binomial expansion gives
+\[
+ \E\frac1{1+N_v}=\frac{1-(1-u_v)^{N+1}}{(N+1)u_v}.
+\]
+Apply Jensen to $\E\log(u_v/q_v)$ and average over $p$. This bounds the expected divergence by $\KL(p\Vert u)+\log((N+K)/(N+1))$. Combine Lemma~\ref{lem:upper} with Theorem~\ref{thm:profile}.
+\end{proof}
+For a desired estimation term of at most $\eta$ bits it suffices that $N+1\ge(K-1)/(2^\eta-1)$. This sufficient condition can be pessimistic for concentrated laws. The guarantee on depth holds for every fitted tree, including when training misses the test support entirely.
+
+\paragraph{Choosing among policies.}
+Given $J$ candidate trees fixed before validation, select the smallest empirical mean on $N_{\rm val}$ independent examples. A union bound and Hoeffding's inequality bound excess over the best candidate on the validation law by
+$2b\sqrt{\ln(2J/\delta)/(2N_{\rm val})}$ with probability at least $1-\delta$. This controls selection on the source law. The test law may change.
+
+\section{Empirical checks}
+\paragraph{Exact optimization.}
+Enumerate every signed and absolute threshold partition on $\mathcal X_K$. For a set of remaining inputs $W$ and depth $d$, return zero on a pure label, infinity for an impure set at depth zero, and otherwise minimize
+\[
+ w(W)+F(W_0,d-1)+F(W_1,d-1)
+\]
+over nontrivial cuts. Here $w(W)$ is the total weight and $W_i$ are the two children. All inputs remain in the search even at zero mass. A separate Boolean feasibility recursion recovers $h$ without using the capacity formula. All 23 feasibility cases agree, with $K$ up to 11 at $n=3$ and $K=1$ at $n=7$.
+
+For triples we compute the exact weighted optimum at $K=2,\ldots,6$ and budgets $h,h+1,h+2$. The three level laws are a point mass at one, uniform, and proportional to $2^{-v}$. All 45 optima satisfy the bounds. The largest observed construction gap is two queries. At $K=5$, $b=5$ and mass at one, the optimum is $8/3$ and the weighted construction uses $14/3$. At the tighter cap of four both use $11/3$. This example motivates retaining the original tree as a validation candidate.
+
+We also check 96 combinations of slack, law and budget, and evaluate the construction in dimensions up to 16. For the continuous lift we test three rational offsets per axis on 516 boxes in dimensions three through six. All 141,588 grid points have the claimed winner and cancellation. The tests are finite checks of the proofs.
+
+\paragraph{Ordered search as a control.}
+For triples the pilot first tests whether the first bin is positive. If it is zero, compare bins two and three. Otherwise test whether the second is positive to choose the rival for the first. In each route the pivot belongs to consecutive pairs starting at zero for the first route and one otherwise. Finding its pair and making one rival comparison suffices.
+
+We compare two ways to locate the pair with at most $h-2$ queries. For $M=2^{h-2}$ slots, $N$ ordered symbols indexed from zero and conditional weights $q$, the pilot assigns slot
+\[
+ i+\left\lfloor(M-N)\left(\sum_{j<i}q_j+q_i/2\right)\right\rfloor .
+\]
+It then removes single-child nodes from the binary slot tree. The second method computes the optimum alphabetic tree at that height by the preceding cost recurrence on contiguous intervals. This optimization holds the route, pairs and final test fixed. In particular it does not optimize the full threshold tree. The comparisons use integer masses $\max(1,\mathrm{round}(10^{10}p_v))$ on the same population. Table~\ref{tab:ordered} gives one resolution from 20 settings.
+
+\begin{table}[t]
+\caption{Population means at $K=1365$. The tight tree has cap 12. The other three have cap 13 and know the law. The ordered optimum is restricted to the pilot's search stage.}
+\label{tab:ordered}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Law & Tight & Weighted & Pilot & Ordered\\
+\midrule
+Small &11.747&6.078&5.504&5.472\\
+Middle &12.000&7.224&7.066&6.921\\
+Mixture &12.000&8.308&7.980&7.774\\
+Flat &12.000&12.999&12.167&12.166\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{heldout.pdf}
+\caption{Left, mean savings of validation selection relative to the tight tree, evaluated over each target population. Training on a concentrated law can hurt every other target. Right, measured queries on held-out rows without a sparsity promise. Triangles use a learned tree at the fallback budget. Squares choose among three policies on validation data. The image tasks reuse examples.}
+\label{fig:shift}
+\end{figure*}
+
+\paragraph{Matched and shifted populations.}
+Let $f_m(v)\propto(1+|v-m|)^{-2}$. Small and Middle set $m=1$ and $m=(K+1)/2$. Mixture averages the normalized laws centered at $\floor{K/4}$ and $\floor{3K/4}$. Flat is uniform. For each $v$, we average over permutations and sign flips, counting the duplicate loser orders equally at $v=1$. All tested policies here are sign-invariant. The weighted tree in Figure~\ref{fig:curve} uses integer weights $\floor{10^{12}/v^2}$ on the left and rounded $10^{12}p_v$ on the right. At $h=16$ it costs 6.151 on average compared with a lower bound of 14.587 at $h$ and an achievable 15.747 at $h$.
+
+At $h=12$, we draw 768 fitting and 256 validation examples per replicate. Candidates are the tight tree, the weighted construction with a fixed small-level prior, a fitted median center, raw counts or add-one counts, and the pilot with empirical route and pair counts. We use 30 independent replicates per source. Each fitted model is tested by summation over all four target populations. The 480 rows therefore represent 120 fits. No test draw is used to select a candidate.
+
+For Small, Middle and Mixture on their own laws, mean queries after selection are $5.510\pm0.007$, $7.168\pm0.050$ and $8.039\pm0.045$ respectively. Deviations are standard deviations across training replicates. Flat always selects the original tree. Training on Small and moving to Middle raises cost from 12.000 to 12.666 even though every selected tree meets the deadline (Figure~\ref{fig:shift}). At $K=85$, a separate add-one experiment uses 600 fits across four sources and five sample sizes. On Small, increasing $N$ from 16 to 4096 reduces mean cost from 7.760 to 5.766 under cap nine.
+
+\section{When the promise fails}
+Only seven of 3,755 archived row appearances meet the unit integer promise. This prevents a direct use of the sparse theorem on these tasks. We therefore test a separate policy with a computable sufficient budget for any bounded integer magnitudes, allowing any tied winner.
+
+\paragraph{A safe continuation.}
+Let each magnitude belong to $[l_i,u_i]$, set $M=\max_i l_i$ and stop if some lower endpoint dominates all other upper endpoints. At a terminal box set $U=0$. Else put
+\begin{align*}
+ c_i&=\ceil{\log(1+(u_i-M)_+)},\\
+ U&=1+\sum_i c_i-\max_i c_i .
+\end{align*}
+A fallback split always lowers $U$ by at least one in both children. If only one upper endpoint exceeds $M$, test it at $M+1$. It cannot be the sole index attaining the largest lower endpoint, since that would have certified it already. Either answer now certifies a winner. Otherwise take the index $j$ with second largest upper endpoint and split its clipped range $[M,u_j]$ at $\floor{(M+u_j+1)/2}$. In either child the number of clipped values for $j$ is at most half rounded up, so $c_j$ drops by at least one. Other costs cannot rise because $M$ cannot decrease. Omitting the old largest index in the new sum gives an upper bound on the new sum minus its maximum. Thus $U$ suffices by induction.
+
+With $d$ queries remaining, accept a learned split only when both children satisfy $U\le d-1$. On fitting rows we minimize the empirical mean of child bounds with one pseudo-observation per branch, breaking ties toward balanced splits. Proposals include endpoints, midpoints, offsets that are powers of two and empirical quantiles. Empty branches use the fallback. The root budgets are $U$ and $U+1$. We have no minimax claim for $U$.
+
+\begin{table}[t]
+\caption{Held-out mean queries. Ref. is the archived refinement method, Fit uses budget $U$, and Extra uses $U+1$. Peak and Cap refer to the validation choice in bold.}
+\label{tab:replay}
+\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Task & Rows & Ref. & Fit & Extra & Peak / Cap\\
+\midrule
+PVF & 18 & 15.167 & 12.889 & \textbf{10.111} & 21 / 22\\
+PVMF & 8 & 22.500 & 12.500 & \textbf{7.125} & 15 / 23\\
+Digits 3 & 360 & 8.264 & 6.486 & \textbf{6.494} & 17 / 18\\
+Digits 4 & 360 & 11.192 & \textbf{7.728} & 7.736 & 23 / 25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Replay design.}
+PVF and PVMF use archived price, volume and currency contributions, with mix added in PVMF. Years through 2023 are used for fitting, 2024 for selection and 2025 for evaluation. The two sets of three and four image contrasts use the same 1,797 Digits images in archive order, split into 1,078 fitting, 359 validation and 360 test rows. Validation chooses among fallback, Fit and Extra separately per task. A hidden row answers only requested thresholds at evaluation.
+
+All three policies returned a maximum on each of the 746 test row appearances. Table~\ref{tab:replay} shows lower selected means than archived refinement. The incremental effect of extra depth differs. On the image tasks it slightly increases the fitted cost, from 6.486 to 6.494 and from 7.728 to 7.736. The disclosure samples contain only 18 and eight test rows and may be correlated by issuer. This retrospective exercise measures queries on fixed vectors. It establishes neither forecast quality nor image-classification accuracy.
+
+\section{Limits and implications}
+The one-query separation is an existence result at saturated resolutions. At other resolutions some slack is already available, and a flat law leaves little room for improvement. Constants depend on dimension. The estimate in Theorem~\ref{thm:profile} need not be tight for arbitrary nonmonotone priors at the minimum budget. The construction requires a valid public promise, noiseless tests and a common unit of cost. A learner cannot inspect the hidden vector for eligibility at no cost. For general vectors our sufficient bound leaves open how much a single query above the \emph{true} optimum is worth.
+
+The main practical distinction is between relaxing a deadline and learning a distribution. The first can change the attainable mean even when the law is known. The second can choose where to spend slack, but its benefit can vanish under shift. A prospective test with prespecified groups and corroborating data outside this archive is needed to assess external utility.
+
+\section*{Impact statement}
+A guaranteed query limit can help allocate measurement resources. Invalid sparsity assumptions or a noisy interface can invalidate the guarantee. Archival observations here are used solely for retrospective measurement experiments.
+
+\begin{thebibliography}{8}
+\bibitem[Anonymous(2026)]{companion}
+Anonymous. A sharp threshold for identifying dominant factors under partial observability. Companion manuscript and replay archive, 2026.
+
+\bibitem[Cicalese et~al.(2014)]{diagnosis}
+Cicalese, F., Laber, E., and Saettler, A. M.
+Diagnosis determination: decision trees optimizing simultaneously worst and expected testing cost.
+In \emph{ICML}, PMLR 32(1), pp. 414--422, 2014.
+
+\bibitem[Dagan et~al.(2017)]{twenty}
+Dagan, Y., Filmus, Y., Gabizon, A., and Moran, S.
+Twenty (simple) questions. arXiv:1611.01655, 2017.
+
+\bibitem[Gao et~al.(1991)]{gao}
+Gao, F., Guibas, L. J., Kirkpatrick, D. G., Laaser, W. T., and Saxe, J.
+Finding extrema with unary predicates. Technical Report 90-39, University of British Columbia, 1991.
+
+\bibitem[Larmore \& Przytycka(1994)]{alphabetic}
+Larmore, L. L. and Przytycka, T. M.
+A fast algorithm for optimum height-limited alphabetic binary trees. \emph{SIAM Journal on Computing}, 23(6):1283--1312, 1994.
+
+\bibitem[Saettler et~al.(2017)]{trade}
+Saettler, A., Laber, E., and Cicalese, F.
+Trading off worst and expected cost in decision tree problems. \emph{Algorithmica}, 79:886--908, 2017.
+
+\bibitem[Saettler et~al.(2018)]{correction}
+Saettler, A., Laber, E., and Cicalese, F.
+Correction to: Trading off worst and expected cost in decision tree problems. \emph{Algorithmica}, 80:3431--3436, 2018.
+\end{thebibliography}
+\appendix
+
+\section{A depth-four counterexample}\label{sec:witness}
+Write $Q_{i,t}(L,H)$ for a test of $|x_i|\ge t$ with continuation $L$ on a negative answer and $H$ on a positive answer. An integer leaf returns that one-based index. The following tree covers $n=3$, $K=5$,
+\begin{align*}
+ A&=Q_{3,1}(2,3), & B&=Q_{3,2}(1,3),\\
+ C&=Q_{3,3}(2,3), & D'&=Q_{3,5}(2,3),\\
+ E&=Q_{3,4}(1,3), & F&=Q_{2,4}(1,2),\\
+ G'&=Q_{1,1}(A,B), & J&=Q_{2,4}(C,D'),\\
+ L&=Q_{2,2}(G',J), & H&=Q_{1,5}(Q_{2,1}(E,F),1).
+\end{align*}
+The root is $Q_{1,3}(L,H)$. On the high branch, the next positive answer already settles the largest possible magnitude. Else, a positive second coordinate eliminates the third by sparsity, and a zero second coordinate leaves the third as the only possible rival. In both cases the pivot is in $\{3,4\}$. The low branch divides by the magnitude of coordinate two and handles the remaining consecutive pairs. The regression test replays the explicit tree on every signed input, including those that receive zero probability in the point-mass experiment.
+
+\section{Reproduction details}
+The exact search stores sets of inputs as bit masks. For each signed or absolute coordinate it creates all partitions between consecutive observed values. Cuts inducing identical unordered partitions are merged. The only label-count pruning used for feasibility rejects a state with more than $2^d$ distinct labels at remaining depth $d$. Weighted search also prunes a split when its partial cost cannot improve the incumbent. All objectives in these small searches use integer weights before the final division.
+
+\paragraph{Audit grid.}
+The minimax grid uses dimensions $3,4,5,6,7$ with maximum resolutions $11,6,3,2,1$, respectively, including every positive integer up to those limits. The fixed-depth experiment uses $K$ in
+\[
+ \{1365,1364,1362,1350,1302,1110,854,683\}.
+\]
+All have $h=12$. We compare budgets 12 through 14 under each of the four laws. The dimension sweep uses $n$ in $\{3,4,5,6,8,12,16\}$ with $h=n+6$ and $K=C_h$. Its lower bound uses only the first unavoidable suffix bit. At $n=16$ the tight and weighted trees use 20.257 and 17.537 mean queries respectively. These figures compare two constructions. They do not identify the optimal mean at either cap.
+
+\paragraph{Implementation.}
+The level map takes $O(K)$ storage and preprocessing using cumulative counts. Each virtual threshold needs at most $O(\log K)$ local comparisons to locate the physical cut. Those operations use only the stored map. At most one query is sent to the hidden vector. The code enforces all cap checks with integer arithmetic. Simulated expectations are weighted sums in floating point. The population ordered-tree control instead uses integer costs in each dynamic program, with splits reconstructed to check weighted lengths.
+
+\paragraph{Data boundaries.}
+The repository includes row-level costs with fixed row identifiers and checksums of the three input tables. The sampling seeds are $10427$ through $10430$ for source-specific selection and $22471$ for the sample-size experiment. The image splits overlap across tasks and the four synthetic targets share each fit. Treating these rows as independent replicates would understate uncertainty. Neither sampling standard deviations nor the theoretical certificates measure error from choosing an inappropriate promise.
+\end{document}
