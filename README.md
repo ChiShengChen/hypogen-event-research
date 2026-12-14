@@ -158,6 +158,17 @@ flowchart TD
 
 </details>
 
+**[V15 · 逐邊收縮改善了什麼？](research/joint_sets/v15/study/README.md)** 在 2,000 棵留出模擬樹上，逐邊收縮的平均淨效用為 0.81025，原版為 0.80325，固定混合為 0.80759。相對原版，約 93% 的增益來自省下查核費。19 家公司的 54 份申報與 1,797 張手寫數字影像上，逐邊收縮和原版的最終選擇逐筆相同。工作台維持原設定。
+
+<details>
+<summary>查看事前指定的三項比較與外部回放</summary>
+
+![逐邊收縮的模擬增益與外部回放](research/joint_sets/v15/study/results/outcomes.svg)
+
+[事前規約](research/joint_sets/v15/study/PROTOCOL.md) · [免費查核的數學反例](research/joint_sets/v15/study/THEORY.md) · [兩個模型的符號判定](research/joint_sets/v15/study/results/model_results.csv) · [等支出對照](research/joint_sets/v15/study/results/allocation.csv)
+
+</details>
+
 ## In-context learning 與推論階段的目標函數
 
 同一份公告交給同一個模型，哪些數學訊號能讓它改寫假說，並在沒見過的情境答得更好？先分清楚模型在生成時看見了什麼。
