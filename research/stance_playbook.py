@@ -188,10 +188,17 @@ def observations(companyfacts: dict, metric: str, end: date, duration: str) -> l
         rows = facts(companyfacts, concept, unit)
         direct = [Obs(f.value, f.filed, f.accn, concept, "direct", f.end) for f in rows
                   if near(f.end, end) and span(f) == duration]
-        derived = [Obs(ytd.value - prev.value, max(ytd.filed, prev.filed), ytd.accn, concept,
-                       f"{span(ytd)} minus {span(prev)}", ytd.end)
-                   for ytd in rows if duration == "quarter" and near(ytd.end, end) and span(ytd) in PREVIOUS
-                   for prev in rows if prev.start == ytd.start and span(prev) == PREVIOUS[span(ytd)]]
+        derived = []
+        for ytd in rows:
+            prior_span = PREVIOUS.get(span(ytd))
+            if duration != "quarter" or not near(ytd.end, end) or not prior_span:
+                continue
+            # A later restatement must not change a quarter derived from this filing.
+            prev = max((p for p in rows if p.start == ytd.start and span(p) == prior_span and p.filed <= ytd.filed),
+                       key=lambda p: (p.filed, p.accn == ytd.accn, p.accn), default=None)
+            if prev:
+                derived.append(Obs(ytd.value - prev.value, ytd.filed, ytd.accn, concept,
+                                   f"{span(ytd)} minus {prior_span}", ytd.end))
         for obs in direct + derived:
             found.setdefault(obs.accn, obs)
     return list(found.values())
@@ -284,7 +291,10 @@ def resolve_signpost(companyfacts: dict, sp: Signpost, as_of: date, now: date) -
            "baseline_method": sp.baseline, "band": sp.band, "lower": sp.lower, "upper": sp.upper,
            "probs": [sp.p_below, sp.p_within, sp.p_above], "deadline": deadline.isoformat(),
            "stances": {"below": sp.stance_below, "within": sp.stance_within, "above": sp.stance_above}}
-    status, actual = value(companyfacts, sp.metric, sp.period_end, sp.duration, lambda obs: first_after(obs, as_of))
+    if now < as_of:
+        raise ValueError("replay date precedes the event cutoff")
+    status, actual = value(companyfacts, sp.metric, sp.period_end, sp.duration,
+                           lambda obs: first_after([o for o in obs if o.filed <= now], as_of))
     if status == "already_public":
         return row | {"status": "already_public"}
     if actual is None:

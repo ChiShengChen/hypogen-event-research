@@ -153,3 +153,36 @@ def test_summary_and_report_from_a_playbook_file(tmp_path):
     assert summary["skill_vs_uniform"] == pytest.approx(1 - results[0]["signposts"][0]["rps"] / (5 / 18))
     text = sp.report(results, summary)
     assert "above → bull" in text and "棄權：沒有財報科目可以查核" in text
+
+
+def test_replay_ignores_future_filing_in_cache():
+    data = companyfacts(quarterly_revenue([100, 101, 99, 100, 102, 101, 100, 100, 110]))
+    cutoff = date(2024, 7, 19)
+    before = sp.resolve_signpost(data, signpost(), cutoff, date(2024, 11, 8))
+    assert before["status"] == "pending"
+    assert "actual" not in before and "rps" not in before
+    on_day = sp.resolve_signpost(data, signpost(), cutoff, date(2024, 11, 9))
+    assert on_day["status"] == "resolved"
+    assert on_day["actual"]["value"] == 110
+
+
+def test_late_filing_cannot_be_seen_before_publication():
+    data = companyfacts(quarterly_revenue([100] * 9))
+    cutoff = date(2024, 7, 19)
+    s = signpost(deadline="2024-10-31")
+    assert sp.resolve_signpost(data, s, cutoff, date(2024, 10, 31))["status"] == "pending"
+    assert sp.resolve_signpost(data, s, cutoff, date(2024, 11, 1))["status"] == "not_reported"
+    assert sp.resolve_signpost(data, s, cutoff, date(2024, 11, 9))["status"] == "late"
+
+
+def test_derived_quarter_uses_latest_available_comparative_regardless_of_cache_order():
+    rows = [
+        fact("2024-06-30", 999, "2024-12-15", "future", "2024-01-01"),
+        fact("2024-06-30", 30, "2024-08-05", "Q2", "2024-01-01"),
+        fact("2024-06-30", 35, "2024-10-10", "Q2-A", "2024-01-01"),
+        fact("2024-09-30", 75, "2024-11-05", "Q3", "2024-01-01"),
+    ]
+    for order in (rows, rows[::-1]):
+        data = companyfacts({"NetCashProvidedByUsedInOperatingActivities": order})
+        [obs] = sp.observations(data, "operating_cash_flow", date(2024, 9, 30), "quarter")
+        assert (obs.value, obs.filed) == (40, date(2024, 11, 5))
