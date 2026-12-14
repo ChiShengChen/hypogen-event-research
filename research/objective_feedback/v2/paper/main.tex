@@ -1,0 +1,404 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage{iftex}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{icml2026}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, 15 December 2026. Independent replication tasks and controlled studies.}
+\makeatother
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pg}{\phantom{0}}
+\icmltitlerunning{Can Mathematical Objectives Guide In-Context Hypothesis Generation?}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Mathematical Objectives Guide In-Context\\Hypothesis Generation without Parameter Updates?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{withheld}
+\vskip .24in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A generator that sees the error of its first hypothesis can propose a different rule, recover the hidden rule, or merely give a selector more choices. We separate these effects under a fixed proposal budget. We derive a necessary and sufficient condition for mixing two feedback channels to outperform repeating either one. An increase in oracle coverage over the mean repeat must pay for both selection error and the performance gap between the repeats. On 96 fresh sparse equations, a language model policy using one residual gradient and one fixed correlation vector recovers 62.50\% of the hidden rules. Repeating gradients yields 52.08\% and repeating correlations yields 67.71\%. All observed differences come from coverage. Only five of twelve packets distinguish the policies. A second experiment controls each proposal's marginal law by coupling orthogonal presentations of the same least-squares problem. A rotation with exactly computable negative correlation for a fourth moment gives no detectable benefit on the primary frozen-network test. Objective feedback can help on these tasks, but diversity and adaptation alone do not predict the best use of another call.
+\end{abstract}
+
+\section{What does a second revision buy?}
+
+A language model is given observations and writes an equation. A program returns the residual error and a vector indicating which terms might be missing. If the next equation is better, which part mattered? A vector of correlations computed once, before seeing any draft, might provide the same benefit. A second sample from that simpler prompt might suffice.
+
+This ambiguity arose in a pilot. A model recovered 13 of 48 hidden equations on its first attempt. On separate rewrites of the same draft, giving a scalar error led to 15 recoveries, a gradient to 23, and fixed correlations to 24. Selecting by observed error from the draft, gradient rewrite and correlation rewrite gave 30. This last pool was the best of ten pairs examined after seeing the answers. The experiment included no second draw from the same vector prompt. Consequently it left the extra value of mixing unresolved.
+
+We turned this observation into a falsifiable test on new equations. A mixed strategy must beat \emph{both} ways of spending the same number of calls on a single channel. Its two controls play different roles. The first asks whether a fixed summary can add value to draft-dependent feedback. The second asks whether draft dependence earns its place in the pool. We quantify exactly how often an answer becomes available and how often a selector loses it.
+
+There are two ways to alter a pool. The first changes each proposal's distribution by changing its input. The second changes how the proposals depend on one another while holding each input distribution fixed. We study both. For the latter we use frozen numerical Transformers and rotations that preserve the objective at every coefficient vector. This permits a direct test of a common intuition that decorrelating an input statistic should diversify successful answers.
+
+Our contribution is a comparison that can fail for identifiable reasons. We derive the exact cost of beating the stronger repeat and estimate it from shared proposals. We then give a controlled construction in which an input statistic becomes negatively correlated, with a quantitative prediction for one class of decoders. The hosted experiment shows how a mixed strategy can beat the average while losing to a repeat. The numerical experiment measures where the geometric prediction stops transferring.
+
+\section{A criterion for mixing feedback}
+
+Let $z$ include the observations, hidden rule, common draft, and all shared conditions. A fixed generator receives feedback of type $G$ or $T$ and proposes a hypothesis. It has no access to the hidden rule. Utility $U\in[0,1]$ can mean exact recovery or held-out balanced accuracy. Write $d$ for draft utility, and $F_i(t\mid z)$ for the conditional CDF of a fresh utility under channel $i$. The selector sees only a proxy, such as the residual sum of squares (RSS) on the observations.
+
+\paragraph{Three quantities.}
+For allocation $j$ write $O_j$ for expected utility of the best hypothesis in the pool, $A_j$ for expected utility of the selected hypothesis, and $M_j=O_j-A_j$ for expected regret. In the binary case these are the chance of containing a correct answer, the chance of returning it, and the chance of overlooking it. The oracle is a diagnostic computed after generation.
+
+\begin{theorem}[Value of splitting a budget]\label{th:mix}
+Fix a budget of $2m$ revisions with the draft always eligible. Let $L,R$ allocate all revisions to $G,T$ respectively and $B$ use $m$ from each. Define $\Delta X=X_B-(X_L+X_R)/2$. For any joint law,
+\begin{equation}\label{eq:key}
+ A_B-\max(A_L,A_R)
+ =\Delta O-\Delta M-\tfrac12|A_L-A_R|.
+\end{equation}
+For conditionally independent draws with the stated CDFs,
+\begin{equation}\label{eq:square}
+\Delta O=\tfrac12\E\int_d^1 (F_G(t\mid z)^m-F_T(t\mid z)^m)^2\,dt .
+\end{equation}
+Thus mixing strictly beats both repeats precisely when $\Delta O$ exceeds $\Delta M+|A_L-A_R|/2$.
+\end{theorem}
+\begin{proof}
+Subtract the larger endpoint by expressing it as the mean plus half the absolute gap. For the second claim, expected maximum utility conditional on $z$ with $k$ of $N$ revisions from $G$ is
+\[
+ 1-\int_d^1 F_G(t\mid z)^k F_T(t\mid z)^{N-k}\,dt .
+\]
+This follows by integrating the survival function, including the draft. Substitution gives the square in Eq.~\eqref{eq:square}.
+\end{proof}
+
+\paragraph{General allocations.}
+For $0<k<N$, the negative second difference of oracle utility is the expectation of
+\[
+ \int_d^1 F_G^{k-1}F_T^{N-k-1}(F_G-F_T)^2\,dt .
+\]
+We take zeroth powers as one. This discrete concavity follows by subtracting adjacent terms in the same integral. It need not survive selection. For example, suppose a $G$ draw always returns the true rule with visible loss 1. A $T$ draw returns a wrong rule of loss 0 or 2 with equal probability. With a wrong draft of loss 3, selected accuracy at $k=0,1,2$ is $0,1/2,1$. Changing the probability of loss 0 to $3/4$ gives $0,1/4,1$, strictly convex.
+
+\paragraph{One revision of each type.}
+For exact recovery let $p,q$ be the conditional success probabilities of the two channels. At $m=1$ the oracle term reduces to $\E[(1-d)(p-q)^2]/2$. Even a large squared difference can favor a repeat. With a wrong draft and a perfect selector, $p=.8,q=.2$ yield coverage $.96,.84,.36$ for $GG,GT,TT$. If these probabilities swap on half the tasks, the mixed pool still reaches $.84$ and both repeats reach $.66$. Conditional variation in which channel is useful determines the comparison.
+
+\paragraph{A finite-sample audit.}
+Draw two revisions of each kind from the same draft. Let $g_i,t_i$ be their binary hits. Evaluate each of the four cross pairs \emph{separately}, then average. The per-task oracle contrast is exactly
+\begin{equation}\label{eq:est}
+ (1-d)\left\{\frac{g_1g_2+t_1t_2}{2}
+ -\frac{(g_1+g_2)(t_1+t_2)}4\right\}.
+\end{equation}
+Expanding the logical OR of the two hits proves the identity. It can be negative in finite samples. Under independence the use of distinct within-channel draws avoids the upward bias of squaring noisy rates. Neither this arithmetic nor Eq.~\eqref{eq:key} requires a claim that a hosted service samples independently.
+
+\section{A fresh test with language models}
+\label{sec:host}
+\paragraph{Observed data.}
+Each instance has twelve rows of independent, uniform signs $X\in\{-1,1\}^{12\times12}$. The specified dictionary is either $Z=X$ or $Z_j=X_jX_{j+1}$ columnwise with cyclic indexing. Three distinct signed terms form $h_*$, uniformly over $8{12\choose 3}=1{,}760$ rules. We supply $X$ and
+\[
+ y=Zh_*+\epsilon,\qquad
+ \Pr(\epsilon_i=1)=\Pr(\epsilon_i=-1)=1/8,
+\]
+with the remaining mass $3/4$ on zero and independent noise across rows. A model writes three signed letters, with no menu of equations. Both dictionaries are orthonormal in expectation under fresh signs. The product columns have a joint parity constraint, but each pair has zero cross moment. Thus the squared coefficient error equals excess mean squared prediction error under fresh signs. The operator family is supplied. A rule may recur on fresh rows.
+
+\paragraph{Feedback.}
+All revisions see the same initial answer $h_0$, raw rows, and scalar $\norm{r}^2$ for $r=y-Zh_0$. Condition $C$ ends there. Channel $G$ adds $Z^\top r$, the negative gradient of half RSS. Channel $T$ adds $Z^\top y$, equal to that same negative gradient at zero. Both vectors are computable from the original prompt. They differ by $Z^\top Zh_0$. This design tests whether exposing a particular computation helps the frozen generator express a useful equation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{hosted.png}
+\caption{Three calls per policy, including the common draft. Each of twelve packets contains eight tasks. The right panel shows all packet differences for the six Terra packets (T1--T6) and six Sol packets (S1--S6) in assignment order. Seven packets give zero on both contrasts. Error intervals appear in Table~\ref{tab:lm}.}
+\label{fig:host}
+\end{figure*}
+
+\paragraph{Unit and budget.}
+We drew twelve packets of eight problems, four per dictionary in random order. Packets alternated between two hosted aliases, \texttt{gpt-6.1-terra} and \texttt{gpt-6.2-sol}, at low effort. Each received six different packets. Our estimand averages equally over these two settings. Each packet had one draft and five isolated sessions in randomized order, $C,G_1,G_2,T_1,T_2$. Repeats used byte-identical prompts. Sessions could see only the shared draft from earlier answers. We issued no parameter updates. The provider's weights and dependence across requests are unobservable.
+
+Each policy gets the draft and exactly two revisions. We minimize the original observed RSS with the draft winning ties, then average both revision orders. $GT$ averages the four possible pairings, giving eight ordered evaluations. It never chooses among all four rewrites. A predesignated sensitivity analysis uses $G_1,T_1$ in that order. All 72 scheduled requests succeeded, with zero tool events, no retries and 576 valid equations. We match calls and report tokens separately.
+
+\paragraph{Decision rule.}
+The time-ordered protocol was committed before the new calls and has no independent registration. We resampled paired packet differences within alias with 20,000 bootstrap replicates. We required the lower endpoints of \emph{both} Bonferroni-adjusted 97.5\% two-sided percentile intervals to exceed zero. Exact sign flips over packets provide a sensitivity check under joint sign symmetry. With six packets per alias, bootstrap tail accuracy is uncertain. Equations within one call and overlapping pairs are never counted as independent replications.
+
+\begin{table}[t]
+\centering
+\caption{Hosted results. The upper block measures a single raw proposal. The lower block selects from three proposals. Each alias has 48 distinct tasks. Values are percentages, averaged over repeats when applicable. Contrasts are in percentage points (pp).}
+\label{tab:lm}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Policy & Terra & Sol & Pooled \\
+\midrule
+Draft &4.17&83.33&43.75\\
+Scalar $C$ &4.17&95.83&50.00\\
+Gradient $G$ &6.25&95.83&51.04\\
+Correlation $T$ &28.13&95.83&61.98\\
+\midrule
+$GG$ &8.33&95.83&52.08\\
+$GT$ &29.17&95.83&62.50\\
+$TT$ &39.58&95.83&67.71\\
+\midrule
+Comparison & $\Delta$ & \multicolumn{2}{r}{97.5\% interval}\\
+$GT-GG$ &$+10.42$&\multicolumn{2}{r}{$[+4.17,+17.71]$}\\
+$GT-TT$ &$-5.21$&\multicolumn{2}{r}{$[-8.85,-2.08]$}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{More equations, fewer recoveries}
+The mixed strategy fails the specified test (Table~\ref{tab:lm}). It produces the most distinct equations per three-candidate pool, 1.99 compared with 1.90 for $GG$ and 1.83 for $TT$. Yet it recovers five fewer equations on average than $TT$. The fixed first pairing recovers 61/96, compared with 50/96 and 65/96 for the two fixed repeats. The pilot and replication happen to yield the same mixed percentage, 62.5\%. Only the replication measures what repeating the better component would have achieved.
+
+For these pools, the selector never loses a correct rule. Substituting percentage points into Eq.~\eqref{eq:key} gives
+\[
+ \underbrace{2.604}_{\text{oracle gain}}
+ -\underbrace{0}_{\text{regret change}}
+ -\underbrace{7.813}_{\text{half repeat gap}}
+ \ \simeq\ -5.21.
+\]
+Thus even an oracle over the mixed candidates could not match the observed $TT$ result. Fitting a better selector to these answers cannot fix the shortfall.
+
+\begin{table}[t]
+\centering
+\caption{Where the mixed strategy loses. For each of the 54 incorrect drafts, count how many of the two draws from each channel are correct. Entries count tasks.}
+\label{tab:overlap}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & No $T$ hits& One $T$& Two $T$& Total\\
+\midrule
+No $G$ hits &30&11&5&46\\
+One $G$&1&0&1&2\\
+Two $G$&0&0&6&6\\
+\midrule
+Total&31&11&12&54\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which answers are lost?}
+Table~\ref{tab:overlap} dissects the difference. Among initially incorrect drafts, 16 are recovered only by $TT$, one only by $GG$, seven by both and 30 by neither. In eleven cases exactly one $T$ draw hits and both $G$ draws miss. Using just one $T$ sacrifices half a hit in each such case. The reverse pattern occurs once. In all other cells with positive mass the mixed policy ties $TT$. The resulting shortfall is $(11-1)/2=5$ equations. This accounts for the whole effect using observed candidates alone.
+
+\paragraph{Heterogeneity and uncertainty.}
+The five packets with a nonzero contrast are all Terra packets (Fig.~\ref{fig:host}). Each favors $GT$ over $GG$ and $TT$ over $GT$. The two-sided sign-flip sensitivity is $2/2^5=.0625$ in both comparisons. The bootstrap intervals exclude zero because few within-stratum resamples give negligible differences. The exact sensitivity has only five informative signs. We report both and refrain from a claim of population-level superiority for any policy. In particular, Sol produced identical final equations across all five revision prompts in each packet, including its one packet where rewriting recovered six additional equations.
+
+\paragraph{Did a gradient help on its own?}
+Directly scoring each revision, $G-C$ is $+1.04$ pp (descriptive 95\% interval $[0,2.08]$). The pilot estimate was $+16.67$ pp. $T-C$ is $+11.98$ pp ($[5.73,18.75]$) with sign-flip sensitivity $.0625$. These are new protocols with larger packets, a second dictionary, and a second alias. Differences across rounds cannot identify which change mattered. Neither the pilot gradient contrast nor this static-vector contrast controls for every aspect of prompt length and computation.
+
+\paragraph{Paired draft check.}
+We used the remaining eight calls for an exploratory crossover after inspecting the main data. We randomly selected four packets per original assignment, then requested the other alias's draft using the same prompt. On these 64 reused tasks, Terra recovered 4 and Sol 57. The latter returned more correct equations in all eight packets, with 26,722 reported output tokens against 5,850. This addresses an imbalance in task assignment for drafts. It does not separate effort, model, service and sampling effects, or give a crossed comparison of revisions. The 96-task primary estimates remain unchanged.
+
+\section{How much can the objective do directly?}
+\label{sec:solver}
+
+The small grammar permits a useful challenge to any apparent model gain. A correlation vector can be acted on without another language request. Keeping its three largest absolute entries with their signs gives only 24/96 recoveries. One projected gradient step of size $1/12$ from the language draft gives 45/96. Orthogonal matching pursuit with a sign projection after three steps gives 62/96. Exhaustive minimization of the observed RSS gives 92/96. Its residual errors illustrate the distinction between the visible and hidden tasks.
+
+\paragraph{Local control added during analysis.}
+We directly optimize over the small set of moves that retain two signed terms. Three sign flips and $3\cdot9\cdot2$ replacements give 57 neighbors per rule. For a change $v$ at $h$ the exact RSS increment is
+\begin{equation}
+ \norm{Zv}^2-2v^\top Z^\top(y-Zh).
+\end{equation}
+Keep the current rule on a tie and take the best strictly improving move otherwise. With a language draft as the start, two steps recover 63/96, slightly above the mixed policy's average of 60. Starting at the top correlations recovers 78 after one step and 83 after two. The latter uses no model calls and evaluates up to 114 neighboring moves. This is a computational diagnostic with a different action budget. Its performance rules out interpreting our language results as evidence of efficient optimization of this grammar.
+
+\section{Controlling what each proposal sees}
+\label{sec:numeric}
+
+We next ask whether the same comparison can be made without changing the number of displayed values or the entire objective surface. A frozen numerical generator takes a matrix $D=[Z\ y]$ as input and emits three signed terms. For every orthogonal $Q$ and every $h\in\RR^{12}$,
+\[
+ \norm{Qy-QZh}^2=\norm{y-Zh}^2.
+\]
+The gradient and Hessian are equal in the two presentations. A network with row interactions need not treat them alike. Here letters $G,T$ denote ways of presenting a matrix. They share a target statistic with the text experiment but implement different interventions.
+
+\paragraph{Three presentation laws.}
+For each proposal draw a fresh Haar orthogonal $U$. The unsteered control $H$ shows $UD$. For $G$ set $a=y-Zh_0$ using the common draft. For $T$ set $a=y$. Let $u=(1,-1,\dots,1,-1)^\top/\sqrt{12}$. Apply a Householder reflection sending $Ua$ to $\norm{a}u$, and present the resulting matrix $QD$. Use the identity reflection if the vectors already match. In the aligned view,
+\[
+ (QZ)^\top u = Z^\top a/\norm{a}\quad(a\ne 0).
+\]
+The alignment places the designated statistic along a known direction. Whether the network uses this relation is empirical.
+
+\paragraph{Frozen networks.}
+We reused three small set Transformers trained independently on raw Gaussian contexts (Appendix~\ref{sec:details}). They receive the constructed design $Z$ directly, including on product tasks. Each checkpoint proposes its own draft and revises it twice per policy. On 4,096 fresh contexts per regime we average checkpoint outcomes within episode. Parameter hashes are unchanged. Maximum entrywise drift in the double-precision Gram matrix across all presentation studies is below $3\times10^{-13}$ before conversion to model precision.
+
+\begin{table}[t]
+\centering
+\caption{Frozen numerical models. Exact recovery (\%) on four synthetic regimes. The final three rows report query balanced accuracy (\%) on real data with a new split per dataset. The control column uses local search from the model draft above the line and ridge below.}
+\label{tab:num}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Data & $GG$ & $GT$ & $TT$ & $HH$ & Control\\
+\midrule
+Gaussian&69.94&69.78&69.73&69.13&95.86\\
+Products&73.23&73.26&73.04&72.75&94.95\\
+Correlated&21.39&22.10&21.67&22.55&60.26\\
+Noisy&7.48&7.23&7.10&7.19&8.76\\
+\midrule
+Wine&84.51&83.54&81.21&82.99&88.28\\
+WDBC&75.78&74.16&70.95&73.48&84.01\\
+Digits&65.94&65.73&65.74&66.35&69.42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Numerical comparison.}
+Table~\ref{tab:num} shows little difference between mixing and the stronger aligned repeat. In Gaussian data, $GT$ improves on two unsteered views by $0.65$ pp, while falling $0.16$ pp below $GG$. On correlated features $GT$ beats both aligned repeats, but the unsteered pair has higher accuracy. Under heavy noise, even enumerating all possible rules recovers only $8.81\%$. These tests have no uniform ordering. Intervals in Fig.~\ref{fig:num} condition on the three fixed checkpoints.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{numerical.png}
+\caption{Paired changes in selected exact recovery (pp), with pointwise 95\% bootstrap intervals. Left, one of each aligned presentation compared with two from the same presentation law. Right, changing only the dependence of two views within a channel, using a new set of tasks. The Gaussian $H$ contrast on the right is the designated follow-up test.}
+\label{fig:num}
+\end{figure*}
+
+\paragraph{External prediction.}
+A different check replaces hidden-rule recovery with balanced accuracy on untouched queries. We form disjoint support sets of twelve examples on three previously used classification datasets with new stratified splits. The selector uses support RSS. Query labels only enter evaluation. The apparent value of mixing across the three datasets is sensitive to the comparator. On WDBC the mixed pool beats the average aligned repeat by $0.80$ pp but loses to $GG$ by $1.62$ pp. The oracle contrast is $+0.72$ pp, selection regret changes by $-0.08$ pp, and half the repeat gap is $2.41$ pp. Ridge is stronger than every three-call policy in all three datasets. The query sets are reused across supports. We treat these as three descriptive transfer checks.
+
+\section{Can coupling alone improve coverage?}
+\label{sec:pair}
+
+The preceding experiments change individual proposal distributions. A stricter intervention fixes both marginals. We designed this follow-up after seeing Table~\ref{tab:num} and tested it on fresh episodes. For the unsteered law, generate the first view $UD$. Compare an independent second view $VD$ with a coupled second view $WUD$, where $V$ is independent Haar and $W$ is fixed orthogonal. Left invariance gives the same conditional law for both second views. It follows that a frozen generator has the same marginal proposal distribution in both arms, up to numerical precision.
+
+Let $I_1,I_2$ indicate exact hits. For a fixed $z$, with draft hit $d$, the improvement in coverage relative to independent revisions of the same marginals is
+\begin{equation}\label{eq:couple}
+ -(1-d)\,\mathrm{Cov}(I_1,I_2\mid z).
+\end{equation}
+This follows by inclusion--exclusion. The change in selected accuracy also subtracts the change in selection regret. The covariance of successful answers is the quantity needed. The probability of identical answers includes identical mistakes.
+
+\begin{proposition}[A tractable orientation statistic]\label{prop:moment}
+For a fixed nonzero $x\in\RR^n$, $n\ge 2$, let $v=Ux/\norm{x}$, $f(v)=\sum_i v_i^4$, and $s(W)=\sum_{ij} W_{ij}^4$. Then
+\[
+ \mathrm{Corr}(f(v),f(Wv))
+ =\frac{s(W)-3n/(n+2)}{n-3n/(n+2)}.
+\]
+The minimum $-2/n$ is attained whenever a real orthogonal matrix with entries of magnitude $1/\sqrt n$ exists.
+\end{proposition}
+\begin{proof}
+Write $g=Rv$ for an isotropic standard normal vector with radius $R$ independent of direction. The joint fourth moments of the standard normals $g_i,(Wg)_j$ are $9+72W_{ji}^2+24W_{ji}^4$, by Gaussian pairings. Sum over $i,j$, divide by $\E R^8=n(n+2)(n+4)(n+6)$ and subtract $(3/(n+2))^2$. This gives covariance $24(s(W)-3n/(n+2))/\E R^8$. Divide by the value at the identity. Each row has unit squared norm, so Cauchy--Schwarz gives $s(W)\ge 1$ with equality precisely for equal magnitudes.
+\end{proof}
+
+\paragraph{When it should work.}
+If conditional hit probability is $\alpha(z)+\beta(z)f(v)$ within $[0,1]$ and private draws are independent, the covariance in Eq.~\eqref{eq:couple} equals $\beta(z)^2$ times the covariance of the statistics. The equal-magnitude transform then improves oracle coverage whenever the draft misses and $\beta(z)\ne0$. This is a sufficient model for an effect. A general Transformer can depend on all columns and their interactions. In particular, a generator invariant to row rotations has identical proposals under every view.
+
+\paragraph{Test and outcome.}
+At $n=12$ we use a normalized Paley Hadamard matrix and a block control of three order-four Hadamard matrices. Across 100,000 independent directions the measured correlations are $-.16565$ and $.04342$, against $-.16667$ and $.04545$ predicted. Independent views give $-.00077$. The orientation statistic follows the calculation closely.
+
+On 16,384 new Gaussian contexts the independent policy recovers 69.53\% and the coupled policy 69.42\%, a change of $-0.110$ pp (95\% paired interval $[-0.340,0.108]$). Reusing the identical first view gives 65.37\%. An independent second draw thus has value relative to a literal duplicate, but the specified coupling fails to improve on independent sampling. The observed duplicate rate moves from 63.44\% to 63.69\%. The other three regimes use 4,096 new contexts each. All twelve dependence contrasts in Fig.~\ref{fig:num} have intervals covering zero. This result cannot exclude other couplings with a useful dependence structure.
+
+\section{Related work and limits}
+\paragraph{Generating and testing rules.}
+Garg et al.\ (2022) and Aky\"urek et al.\ (2023) use regression to study the algorithms learned in context. Our generator outputs a complete sparse rule, so different revisions can be checked against a hidden equation. Qiu et al.\ (2024) study language-based hypothesis refinement, Yang et al.\ (2024) use scores to guide language optimizers, and Zhou et al.\ (2024) generate hypotheses using labeled examples. Our question concerns the marginal value of a second feedback source after controlling for repeated sampling and the initial answer.
+
+\paragraph{Sampling and selection.}
+Zhang et al.\ (2025) study allocation of inference compute. Wang et al.\ (2026) analyze prompt diversity and fidelity in best-of-many inference. Their work makes the comparison with strong repeated prompts particularly important. We specialize to a shared draft, measure the selector's actual regret, and vary dependence at fixed conditional input distributions. Lin et al.\ (2020) analyze geometric dependence in Monte Carlo sampling. Our target is the event that at least one hypothesis succeeds. An input moment with negative covariance need not induce negatively correlated hits.
+
+\paragraph{Scope.}
+This is a study of constrained hypothesis generation. The operators and sparsity are known. A label can recur, and the demonstrations fit in a small context. The hosted sample has only twelve packets, the external checks use one split per dataset, and the frozen models share a training distribution. The selection proxy is unusually informative for low-noise equations. There is no demonstrated transfer to open-ended scientific claims or to financial forecasts. A larger paired study should cross model families and batch sizes on the same tasks, match output budgets, and include a setting where plausible hypotheses are expensive to falsify.
+
+\section{Conclusion}
+A mixed pool can offer more distinct proposals and cover more correct answers than the average repeat, yet lose to the better repeat. In the language test that failure persists with perfect selection. In the controlled numerical test, decorrelating a statistic of the presentation did not improve recovery. The practical implication is to measure new correct hypotheses, the price of dropping a strong repeat, and the errors of the selector separately before claiming a benefit from feedback diversity.
+
+\section*{Impact statement}
+Sparse recovery is a controlled proxy for hypothesis formation. Automatically generated equations can fit observations for the wrong reason. The external datasets serve only to test prediction outside the support set. No output has been validated for consequential decisions involving people.
+
+\input{references}
+\bigskip
+\appendix
+\section{Experimental specification}\label{sec:details}
+\paragraph{Temporal separation.}
+The pilot used the Terra alias with four linear equations per packet. Initial, self-review, scalar, residual-vector, permuted-vector and correlation-vector hits were $13,17,15,23,18,24$ out of 48. The 30/48 mixed pool was chosen after inspection from ten pairs of revision types. The replication protocol locked the estimand, packet seeds, call cap, selection and decision rule before the next 72 calls. The numerical dependence protocol was written after the first numerical comparison and before its own outcomes. The deterministic local search was added during analysis. The crossover used the remaining eight requests after the main hosted outcomes were known. None of these checks changes the primary test.
+
+\paragraph{Call accounting.}
+Each request used a separate ephemeral session, a structured answer schema and a read-only workspace. The interface disabled tools and required zero recorded execution events. No data were pooled from earlier pilots. We retain supplied prompts, model aliases, effort settings, final structured answers, usage and elapsed time. We did not log private reasoning. Replaying from the archive reconstructs prompts from the task generator and each original draft. A new live request need not reproduce a hosted sample.
+
+\begin{table}[h]
+\centering
+\caption{Reported tokens across twelve packets. Policy totals reconstruct the cost of running just that policy. Shared drafts are counted once per policy. $GT$ averages possible pairings, rounded to the nearest token. Cached inputs are included in total input.}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Run&Input&Cached&Output\\
+\midrule
+$GG$&503,528&226,347&49,102\\
+$GT$&503,131&229,014&49,428\\
+$TT$&502,733&231,680&49,754\\
+\midrule
+Main, 72 calls&1,007,758&456,491&81,079\\
+Extra, 8 calls&109,303&63,744&15,798\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Task and inference seeds.}
+NumPy seeds 26121501, 26121502 and 26121503 specify generation, slot order and bootstrap indices. Invalid drafts would map to a zero vector for computing statistics. All invalid responses would be excluded from selection, count as misses and incur coefficient loss 12. An empty pool counts as a miss. Exact sign-flip sensitivity enumerates all $2^{12}$ signs, including ties. This check relies on sign symmetry under the null. Assignment of aliases was deterministic. There was no randomized assignment of feedback labels to serve as a randomization null.
+
+\begin{table}[h]
+\centering
+\caption{Crossover, in the prespecified random draw order of this exploratory check. Each cell is draft hits out of eight on the same input. The last column is Sol minus Terra.}
+\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+Packet&Original&Terra&Sol&Gap\\
+\midrule
+8&Terra&1&8&7\\
+5&Sol&1&2&1\\
+2&Terra&1&8&7\\
+9&Sol&1&8&7\\
+0&Terra&0&7&7\\
+7&Sol&0&8&8\\
+6&Terra&0&8&8\\
+3&Sol&0&8&8\\
+\midrule
+&Total&4&57&53\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Checkpoint provenance.}
+A row projection into width 64 precedes two pre-normalized Transformer encoder layers with four attention heads, GELU, feedforward width 128 and zero dropout. Mean pooling and a normalized linear head produce logits for negative, zero and positive coefficients. We choose the three largest margins of best signed logit over zero. Each model has 70,308 parameters. Pretraining used 3,000 steps, 128 raw Gaussian episodes per step, coefficient cross-entropy, AdamW at initial rate $.001$ and cosine decay. The three seeds were 101, 202 and 303. All tests use evaluation mode with frozen weights.
+
+\paragraph{Numerical draws.}
+The Gaussian model uses independent standard normal features with independent noise of standard deviation $.5$. Product data use sign products and the same Gaussian noise. Correlated rows use shared and independent Gaussian components with variances $.7$ and $.3$. The noisy regime uses independent Gaussian features and noise of standard deviation 2. Main episode seeds are 26121511--14, paired dependence seeds 26121601--04. We used 10,000 paired resamples, averaging checkpoints within each episode. The primary dependence comparison requires the lower endpoint of a two-sided 95\% percentile interval to exceed zero. Other numerical intervals are descriptive and unadjusted.
+
+\paragraph{Support and query protocol.}
+We use the first twelve features of Wine (class zero versus rest) and Wisconsin Diagnostic Breast Cancer (WDBC, target one versus zero). For Digits, average each $2\times2$ pixel block, remove the first row of the resulting $4\times4$ grid and predict odd versus even. A stratified 60/40 split with seed 26121521 gives a support bank and query partition. Standardization uses the bank only. A random permutation with seed 26121522 gives disjoint, full supports of size twelve. There are 8, 28 and 89 such sets, respectively. All use labels $\pm\sqrt3$ and a zero decision threshold. Ridge uses penalty one without an intercept. Query balanced accuracy is the mean of the two class recalls. Reusing these datasets and a fixed query partition within each dataset limits generalization claims.
+
+\section{Details of the coupling}
+\paragraph{Construction.}
+Use a first row and column of ones. In the lower $11\times11$ block set entry $(i,j)$ to the Legendre symbol of $i-j$ modulo 11, minus the diagonal indicator. Divide the whole matrix by $\sqrt{12}$. The code checks orthogonality and constant magnitudes. For $G$ and $T$ compose $W$ with the reflection mapping $Wu$ to $u$, giving $W'$ with $W'u=u$. The moment proposition applies to the unsteered law only.
+
+\paragraph{Why alignment retains its marginal.}
+For $a\ne0$ the random matrix $Q$ from the reflection construction satisfies $Qa=\norm{a}u$. Right multiplication by any orthogonal matrix fixing $a$ preserves the law of $U$ and leaves $Ua$ unchanged. Thus $Q$ has the invariant law on that coset. The right action is transitive, so the law is unique. Left multiplication by $W'$ preserves the coset and commutes with this right action, preserving the law. At $a=0$ ordinary left invariance suffices.
+
+\paragraph{Observed imbalance.}
+Let $B$ denote both revisions correct with incorrect draft and $J$ the second correct with incorrect draft. For a shared first view, the observed difference in selected accuracy satisfies
+\[
+  \delta A=\delta\Pr(J)-\delta\Pr(B)-\delta M.
+\]
+Under equal marginals the first difference vanishes in expectation. On the Gaussian unsteered sample it is $-0.1241$ pp, the second difference is $-0.0163$ pp and regret changes by $+0.0020$ pp. The finite sample imbalance in the second draw is larger than the measured overlap effect. The interval quantifies the uncertainty around that small point estimate.
+\section{Two concrete revisions}
+Both examples use products, where $+C$ denotes the product of signs $X_C X_D$ with a positive coefficient. Each row contains an actual equation returned in a separate session. RSS uses only the twelve visible rows. Task identifiers are zero-based packet indices and letters from the archive.
+
+\begin{table}[h]
+\centering
+\caption{Two initially wrong drafts. In packet 0 task q, $TT$ finds the truth $+C-E+K$. In packet 2 task q, $GG$ finds the truth $+C+D-J$. Bold entries denote exact matches.}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Packet 0, q}&\multicolumn{2}{c}{Packet 2, q}\\
+Slot & Rule & RSS & Rule & RSS\\
+\midrule
+Draft &\texttt{+A-D+H}&96&\texttt{+A+C-E}&50\\
+$C$&\texttt{+A-D+H}&96&\texttt{+A+C-E}&50\\
+$G_1$&\texttt{-E-J+K}&16&\texttt{+A+C+D}&14\\
+$G_2$&\texttt{+D-J+K}&36&\textbf{\texttt{+C+D-J}}&2\\
+$T_1$&\textbf{\texttt{+C-E+K}}&4&\texttt{+D+F-L}&22\\
+$T_2$&\texttt{+C-E-J}&20&\texttt{+D+F-L}&22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first example illustrates why lowering the displayed loss is insufficient. The two gradient revisions lower RSS from 96 to 16 and 36, yet both still use the wrong support. The mixed policy succeeds only in the two pairings containing $T_1$. In the second example the same logic favors $G_2$. These were selected as illustrations after analysis. Table~\ref{tab:overlap} contains the corresponding frequencies across the entire set of initial errors.
+
+\paragraph{Dictionary sensitivity.}
+Among the 48 linear tasks, $GG,GT,TT$ recover $52.08\%,61.46\%,66.67\%$ respectively. On the 48 product tasks the corresponding values are $52.08\%,63.54\%,68.75\%$. Both dictionaries appear within each packet. These are dependent summaries and give no independent replication of the main contrast. Product labels encode the known two-factor mapping in the prompt.
+
+\paragraph{Artifacts.}
+The accompanying code regenerates all 96 task inputs and recomputes the ordered pools. The archive includes the 72 main calls, eight extra draft checks, all numerical candidate arrays, per-checkpoint outcomes, support and query indices, plots and source tables. The original pilot and checkpoints remain separate from this study. An offline replay needs no model account.
+\end{document}

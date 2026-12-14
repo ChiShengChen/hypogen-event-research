@@ -6,6 +6,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
 python trial.py
 python cross.py
 python lm_score.py
+python overlap.py
 python num_score.py
 python coupling.py
 python descent.py
