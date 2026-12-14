@@ -4,6 +4,8 @@
 
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
+**Inference-Time Objectives · A0–A6** · [消融結果](#公式真的讓假說變好嗎) · [五頁研究報告](research/in_context_objectives/Hypogen_Objectives.pdf) · [兩輪修訂實例](research/in_context_objectives/WORKBENCH.md)
+
 **When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
 
 ## 架構與研究流程
@@ -12,7 +14,7 @@
 
 [FastAPI 與 Pydantic](research_app/api.py) 驗證輸入。[模型模式](#模型模式) 使用 [V12](research_app/scenario_research.py) 在同一次生成中提出主假說、連動和多方、基準、空方、觀望四種立場的劇本。[報告建構程式](research_app/research.py) 把情境文件、假設批量與試算 EPS 排除在主假說的模型輸入之外。重送相同事件與設定會取回既有原稿。
 
-> **工作台與研究實驗**　工作台以固定欄位順序展示假說。下文的 P1、E4、反事實覆核與 Think / Ask 各自獨立評估，尚未啟用為預設策略。
+> **工作台與研究實驗**　工作台預設以固定欄位順序展示假說。可另行啟用[重選與修訂](research/in_context_objectives/WORKBENCH.md)，保留原報告。下文的 P1、E4、反事實覆核與 Think / Ask 各自獨立評估，尚未啟用為預設策略。
 
 | 想確認的事 | 報告或回應欄位 | 閱讀方式 |
 |---|---|---|
@@ -132,12 +134,57 @@ flowchart TD
 
 令 $h_t$ 為第 $t$ 稿，$S$ 為驗證器可用的情境，$F$ 為送回模型的訊號。模型權重 $\theta$ 固定，下一稿依賴當次上下文。
 
-$
+$$
 h_{t+1}\sim p_\theta(\cdot\mid x,h_t,F(h_t,S)),\qquad
 \hat h=\arg\min_{h\in\{h_1,h_2,h_3\}} L_S(h).
-$
+$$
 
 [實驗計畫、公式與驗收條件](research/in_context_objectives/PLAN.md) ｜ [先前 48 張卡片](docs/experiments/counterfactual-evidence/blind-2026-12-14/cards.csv)
+
+### 公式真的讓假說變好嗎？
+
+先固定同一份初稿，再讓模型修兩輪。A5 每輪知道前稿在 60 個可見情境錯幾次。A6 還看到最多一個誤報和一個漏報的實際數值。每組都依可見錯誤最少、同分取最早的方式選稿，最後才在另外 61 個情境評分。每個模型的每組共 12 包、48 題、2,928 個未見判斷。統計單位是 12 包。
+
+**增加反例後，兩個模型的未見錯誤率都沒有顯著改善。** 以 A5 減 A6 計算降幅，Astra 主實驗為 −0.10 個百分點（95% 配對區間 −0.27 至 0.00），Terra 重測為 −0.20 個百分點（−0.58 至 0.00）。兩者各有 10 包平手、2 包 A5 較好，雙尾精確檢定均為 $p=0.50$。差值用未四捨五入的錯誤數計算。
+
+| 生成方式 | Astra 未見錯誤率 | Terra 未見錯誤率 |
+|---|---:|---:|
+| A0 獨立重抽 | 9.36% | 9.46% |
+| A1 文字引導與自我修訂 | 9.19% | 9.19% |
+| A2 加公式 | 9.36% | 9.43% |
+| A3 加兩個示範 | 9.32% | 9.22% |
+| A4 加三個試算點 | 9.22% | 9.29% |
+| A5 回傳錯誤數 | 9.22% | 9.15% |
+| A6 回傳錯誤數與反例 | 9.32% | 9.36% |
+| R 等量隨機案例 | 9.26% | 9.29% |
+
+A3 和 A4 分別從 A2 分支。單加公式的 A2 未見錯誤率均高於文字引導的 A1，加入範例的 A3 略低於 A2。這兩項是探索性比較。A4、A5、A6 與 R 共用第一稿。R 與 A6 看到相同數量的額外試算點，抽樣不看自身錯在哪裡。各組都提三稿，使用的 token 數不同。
+
+![兩個模型在各種引導下的可見與未見錯誤率](research/in_context_objectives/results/figures/overview.svg)
+
+**為什麼分數提高，未見表現反而下降？** 這批題目公開了完整公式和均勻分布，可以逐一核對 1,440 條合法規則。A4 至 A6 與 R 共用的初稿，Astra 有 48／48 題、Terra 有 45／48 題達到全域最少錯誤數。設第一稿離全域最優還能少錯 $H$ 格，修訂後在可見點少錯 $G_S$ 格，在未見點少錯 $G_T$ 格。因為兩邊合起來正好是全集，總改善不能超過 $H$。
+
+$$
+G_T \le H-G_S.
+$$
+
+如果初稿已達全域最優，$H=0$，在可見點每淨減少一個錯誤，就會在未見點至少多錯一個。這是看過結果後追加的分析，成立條件是固定規則集合與互補切分。開放式研究通常不知道全域最優。
+
+![Astra 編號 8 的封包的容量案例，修訂後可見錯誤從五降至四，未見錯誤從九升至十一](research/in_context_objectives/results/figures/example.svg)
+
+### 在工作台實際修訂假說
+
+「概覽」下的「依證據重選與修訂假說」可以只做重選，或讓模型修訂兩輪。程式從全部合格卡片中選最多三張，把分數、缺少的欄位、證據重疊和上一輪結果交給模型。新稿須通過來源和數字檢查。原報告保留，覆核結果可另存 JSON。API 為 `POST /reports/{id}/revisions/{v}/hypothesis-review`，`rounds` 預設 0，指定 1 或 2 才會呼叫模型。
+
+| ASML 2024 Q3 封存稿 | 結構分數 | 修訂帶來的可查核內容 |
+|---|---:|---|
+| 七張合格卡重新選三張 | 20.00 | 依完整度、標的和引用重疊選出初稿 |
+| 第一輪修訂 Intel 連動 | 22.33 | 量產延後是廠房未就緒，還是製程驗證耗時？查裝機條件達成時點。 |
+| 第二輪修訂 ASML 主假說 | 25.33 | EUV 訂單增加是客戶補單，還是其他客戶買進更貴的機型？查法說會對訂單來源的說明。 |
+
+這是**結構分數**。增加欄位本身就能加分，未證明財報預測改善。若公告只提供訂單總額，就保留兩個可能的解釋，也無法由此決定當期可認列的營收。
+
+[實驗結果、數學推導與重播](research/in_context_objectives/README.md) · [研究報告 PDF](research/in_context_objectives/Hypogen_Objectives.pdf) · [工作台公式與 API](research/in_context_objectives/WORKBENCH.md) · [ASML 兩輪原稿](research/in_context_objectives/results/asml.json)
 
 ## 公式用在哪裡
 
