@@ -1,0 +1,121 @@
+{
+  "model": "gpt-6.1-terra",
+  "result": {
+    "forecast": {
+      "below": 30,
+      "within": 45,
+      "above": 25
+    },
+    "bull": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美加有春季折扣活動",
+          "condition": "折扣帶動新增需求，A及B年增率各較Q1高逾1.27222個百分點，其他業務持平參照",
+          "mechanism": "春季購物超越Q1趨勢，新協議認列同步加快；A貢獻較大",
+          "A": "up",
+          "B": "flat",
+          "overturn": "A未高於97228.85，或合併未高於162287.41",
+          "confound": "折扣可能只是移轉購買時間；協議認列額未知"
+        },
+        {
+          "focus": "B",
+          "quote": "已簽 Adobe、Uber 等新協議",
+          "condition": "新協議認列使B年增率較Q1高逾5.6306個百分點，A及其他業務等於參照",
+          "mechanism": "新協議帶來超出原趨勢的AWS認列，單項推升合併",
+          "A": "flat",
+          "B": "up",
+          "overturn": "B未高於32200.94，或合併未高於162287.41",
+          "confound": "協議本季可認列額未披露；其他業務可能偏離參照"
+        }
+      ],
+      "gap": "共同路徑的B讀數在增幅略超1.27222點時可為flat；兩項需求與認列增量均未量化。"
+    },
+    "base": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美加有春季折扣活動",
+          "condition": "折扣使A較參照高出不超過369.94；B及其他業務等於參照",
+          "mechanism": "購買略增使A小幅偏離，合併增量仍小於1479.77",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "A超出其區間，或合併超出159327.87至162287.41",
+          "confound": "折扣帶來的購買可能已反映在Q1趨勢"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "協議認列使B較參照高出逾369.94但不超過1479.77；A及其他等於參照",
+          "mechanism": "AWS認列溫和增加，單項增量仍在合併區間內",
+          "A": "flat",
+          "B": "up",
+          "overturn": "B未高於31091.12，或合併超出區間",
+          "confound": "協議認列時間與金額未知；A及其他業務也可能變動"
+        }
+      ],
+      "gap": "兩條均以其他業務等於參照為條件；缺少足以估計其偏離的資料。"
+    },
+    "bear": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "公司預定七月辦 Prime Day",
+          "condition": "顧客延後購買且AWS認列放緩，A及B年增率各較Q1低逾1.27222點；其他等於參照",
+          "mechanism": "購買移至七月、協議認列較慢，兩項共同拉低Q2",
+          "A": "down",
+          "B": "flat",
+          "overturn": "A未低於96488.97，或合併未低於159327.87",
+          "confound": "未有顧客延後購買或協議延後認列的證據"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "認列放緩使B年增率較Q1低逾5.6306個百分點，A及其他等於參照",
+          "mechanism": "AWS營收認列低於Q1延續趨勢，單項拖低合併",
+          "A": "flat",
+          "B": "down",
+          "overturn": "B未低於29241.40，或合併未低於159327.87",
+          "confound": "未披露認列額不代表認列放緩；其他業務可能變動"
+        }
+      ],
+      "gap": "共同路徑的B讀數在降幅略超1.27222點時可為flat；兩種放緩均缺直接證據。"
+    },
+    "wait": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美加有春季折扣活動",
+          "condition": "等Q2公開A、B及合併營收",
+          "mechanism": "檢驗折扣購買是否超趨勢，及AWS是否同步偏離",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "A高於97228.85、B高於31091.12且合併高於162287.41，轉多",
+          "confound": "其他業務也可能推動合併越界"
+        },
+        {
+          "focus": "B",
+          "quote": "未載明本季可認列額",
+          "condition": "等Q2公開B、A及合併營收",
+          "mechanism": "檢驗AWS認列是否低於趨勢，並觀察北美伴隨讀數",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "B低於29241.40、A在自身區間內且合併低於159327.87，轉空",
+          "confound": "公開營收未必能分辨協議認列與既有業務變化"
+        }
+      ],
+      "gap": "觀望的flat為等待期間的占位，非額外機率預測；越界讀數仍不能證明因果。"
+    }
+  },
+  "receipt": {
+    "seconds": 43.49224320600115,
+    "usage": {
+      "input_tokens": 13920,
+      "cached_input_tokens": 11904,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1550,
+      "reasoning_output_tokens": 53
+    }
+  },
+  "prompt_sha256": "5e7286e48cce9c12da4a4d63509991593db22275ab269d437eaf81ea7f91c612"
+}

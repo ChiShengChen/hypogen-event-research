@@ -1,0 +1,121 @@
+{
+  "model": "gpt-6.1-terra",
+  "result": {
+    "forecast": {
+      "below": 25,
+      "within": 50,
+      "above": 25
+    },
+    "bull": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美國市場交易次數與銷量強勁",
+          "condition": "交易與國際電商加速；A、B各增逾半個合併百分點，其他持平",
+          "mechanism": "更多交易及國際電商銷售使兩項營收高於參照",
+          "A": "up",
+          "B": "up",
+          "overturn": "A或B未達各自增加半點所需金額",
+          "confound": "電商增長可能取代門店銷售，其他業務亦可能偏離"
+        },
+        {
+          "focus": "B",
+          "quote": "固定匯率增 10.7%",
+          "condition": "匯率貢獻擴大使B年增率較Q1高逾5.8571個百分點；A與其他等於參照",
+          "mechanism": "報告貨幣換算增加國際銷售額",
+          "A": "flat",
+          "B": "up",
+          "overturn": "B未較參照高逾1616.32百萬美元",
+          "confound": "Q1報告與固定匯率增幅差距不足以證明Q2匯率貢獻擴大"
+        }
+      ],
+      "gap": "共同加速及大幅匯率變動均缺少Q2證據；單項B所需變化尤其大"
+    },
+    "base": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "店取、配送與平台帶動",
+          "condition": "店取需求小幅超趨勢，A增加不逾404.08；B及其他等於參照",
+          "mechanism": "新增店取銷售略增A營收，合併偏差仍在區間",
+          "A": "flat",
+          "B": "flat",
+          "overturn": "A高於參照逾404.08百萬美元",
+          "confound": "店取可能替代其他購物方式"
+        },
+        {
+          "focus": "B",
+          "quote": "國際市場電商銷售年增 19%",
+          "condition": "國際電商超趨勢使B增加逾404.08且不逾1616.32；A及其他等於參照",
+          "mechanism": "國際電商新增銷售提高B，但合併仍在區間",
+          "A": "flat",
+          "B": "up",
+          "overturn": "B增幅不在所列金額範圍",
+          "confound": "電商可能替代其他渠道；缺少Q2增量證據"
+        }
+      ],
+      "gap": "兩條均假設其他業務等於參照；資料不足以估計其偏差"
+    },
+    "bear": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美國市場交易次數與銷量強勁",
+          "condition": "交易轉弱且國際電商放緩；A、B各減逾半個合併百分點，其他持平",
+          "mechanism": "交易及國際電商低於趨勢，使兩項營收低於參照",
+          "A": "down",
+          "B": "down",
+          "overturn": "A或B未達各自減少半點所需金額",
+          "confound": "Q1強勁表現不能證明Q2轉弱；其他業務亦可能偏離"
+        },
+        {
+          "focus": "B",
+          "quote": "淨銷售按報告貨幣增 12.1%",
+          "condition": "匯率拖累使B年增率較Q1低逾5.8571個百分點；A與其他等於參照",
+          "mechanism": "報告貨幣換算減少國際銷售額",
+          "A": "flat",
+          "B": "down",
+          "overturn": "B未較參照低逾1616.32百萬美元",
+          "confound": "Q1匯率差距未顯示Q2會轉為大幅拖累"
+        }
+      ],
+      "gap": "共同放緩及大幅匯率拖累均缺少Q2證據；單項B所需變化尤其大"
+    },
+    "wait": {
+      "paths": [
+        {
+          "focus": "A",
+          "quote": "美國市場交易次數與銷量強勁",
+          "condition": "等交易及銷量資料，並同時檢查A、B與合併營收",
+          "mechanism": "A、B均高於各自參照逾404.08，且合併高於參照逾1616.32時轉多",
+          "A": "up",
+          "B": "up",
+          "overturn": "任一項或合併未嚴格超過上述界線",
+          "confound": "兩項營收增長未必均由交易及銷量帶動"
+        },
+        {
+          "focus": "B",
+          "quote": "固定匯率增 10.7%",
+          "condition": "等匯率及國際銷售資料，並同時檢查A、B與合併營收",
+          "mechanism": "B低於參照逾1616.32、A在自身區間內且合併低逾1616.32時轉空",
+          "A": "flat",
+          "B": "down",
+          "overturn": "任一項或合併未符合所列讀數",
+          "confound": "B下滑可能來自固定匯率銷售，其他業務亦可能影響合併"
+        }
+      ],
+      "gap": "需公開Q2分部、合併及匯率資料才能辨識機制"
+    }
+  },
+  "receipt": {
+    "seconds": 38.426559659001214,
+    "usage": {
+      "input_tokens": 13987,
+      "cached_input_tokens": 11904,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1549,
+      "reasoning_output_tokens": 97
+    }
+  },
+  "prompt_sha256": "a45cc8679d61596fbbbb4d0623e5690b7205aea0a94f3adc6b9593835889a7ce"
+}

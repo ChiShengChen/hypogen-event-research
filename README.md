@@ -10,6 +10,12 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## Astra 與 Terra 財報假說盲評（2026-12-14）
+
+[八家公司逐案原文與評分](docs/experiments/statement-identification/astra-sol-luna/README.md) · [32 份生成原稿](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/answers.json) · [64 張盲評原票](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/votes.json) · [逐次輸入](docs/experiments/statement-identification/astra-sol-luna/prompts.zip?raw=1) · [原始重算包](docs/experiments/statement-identification/astra-sol-luna/Hypogen_Astra_Audit_20261214.zip?raw=1)
+
+加入聯合劇本提示後，Astra 在 Sol 盲評為 3 勝 3 平 2 負，在 Luna 為 5 勝 2 平 1 負。兩種方法都只有 2/8 案猜中合併營收區間，同時命中區間與兩項業務方向均為 0/8。這次沿用同批八家公司，所有方法由 Sol 與 Luna 評分。下方舊補測的 Terra 評審則是 Sol 與 Astra。
+
 ## 同一營收結果，兩項業務能否分辨劇本？（2026-12-14）
 
 [方法、結果與限制](docs/experiments/statement-identification/README.md) · [下載逐案互動報告](docs/experiments/statement-identification/Hypogen_Identification.html?raw=1) · [補測選票](docs/experiments/statement-identification/joint/ballots.csv) · [幅度核對](docs/experiments/statement-identification/magnitude.csv) · [完整封存](docs/experiments/statement-identification/audit.zip?raw=1)

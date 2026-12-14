@@ -1,0 +1,54 @@
+{
+  "model": "gpt-6.2-sol",
+  "result": {
+    "left": {
+      "bull": {
+        "distinct": true,
+        "linked": false
+      },
+      "base": {
+        "distinct": true,
+        "linked": false
+      },
+      "bear": {
+        "distinct": true,
+        "linked": false
+      },
+      "wait": {
+        "distinct": false,
+        "linked": false
+      }
+    },
+    "right": {
+      "bull": {
+        "distinct": false,
+        "linked": false
+      },
+      "base": {
+        "distinct": true,
+        "linked": true
+      },
+      "bear": {
+        "distinct": false,
+        "linked": false
+      },
+      "wait": {
+        "distinct": true,
+        "linked": true
+      }
+    },
+    "choice": "right",
+    "reason": "左組多空各有獨立機制，但只列分項與合併門檻，未交代交易或展店如何貢獻足以使合併越界的金額。左組基準兩條都是雙平，觀望規則也有重疊。右組多空的北美路徑均額外要求國際同向貢獻逾 42.815 百萬美元，缺乏支持該幅度的線索。右組基準可用北美向上、國際持平與雙平區分兩條路徑，觀望也有互斥且可執行的改判條件。"
+  },
+  "receipt": {
+    "seconds": 39.45465176899961,
+    "usage": {
+      "input_tokens": 17497,
+      "cached_input_tokens": 10880,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1516,
+      "reasoning_output_tokens": 1207
+    }
+  },
+  "prompt_sha256": "dc6ed1f42929542ddd22be506fdb55487fbd4c1e67227e5660c85dc943afc514"
+}
