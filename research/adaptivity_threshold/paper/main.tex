@@ -35,7 +35,7 @@ under Partial Observability}
 ]
 \printAffiliationsAndNotice{}
 \begin{abstract}
-Three signed contributions nearly cancel. How many binary measurements identify the largest in magnitude? Each query compares one coordinate or its magnitude to a threshold. Below a sharp boundary, two or three fixed queries are optimal. When the aggregate radius reaches the promised gap between the top two magnitudes, the exact fixed cost jumps to $2K$, where $K$ is the magnitude bound divided by the gap, rounded down. At the boundary the optimal adaptive depth is $\log_2 K+O(1)$. For $K=100$, a constructive policy uses at most ten queries against a lower bound of eight. With four or more contributors, even exact cancellation permits a linear fixed cost. We give bounded-round and noisy-query extensions, check exact small instances with independent solvers, and examine the cost of acting without a margin promise. In two data replays, screening signs before interval refinement raises average cost despite correct early exits.
+How many binary threshold queries identify the largest of three nearly cancelling contributions in magnitude? Below the promised gap between the top two magnitudes, two or three fixed queries suffice. When the aggregate radius reaches that gap, the fixed optimum jumps to $2K$, with $K$ the magnitude bound divided by the gap, rounded down. The adaptive optimum is either $h=\ceil{\log_2(3K)}$ or $h+1$. Both occur infinitely often. When one unknown magnitude lies below the gap, $h$ is exact at every scale. Without this promise, a machine-checked obstruction at $K=21$ propagates analytically to infinitely many scales. At this radius and $K=100$ the exact costs are 200 and nine. Four contributors already permit linear fixed cost at exact cancellation. We study bounded rounds and noisy answers, and show why screening can raise mean cost even when every early exit is correct.
 \end{abstract}
 
 \section{Introduction}
@@ -50,7 +50,7 @@ Their signs agree. Their largest contributions differ in identity. Both become f
 Exact cancellation changes the problem. With three contributors, a lone positive term balances two negative terms, or the reverse. The same argument survives imprecision as long as the error is smaller than the gap between the two leading magnitudes. Adding a fourth contributor allows two terms of either sign, and the argument breaks down even at zero error.
 
 \paragraph{Contributions.}
-We characterize the exact fixed cost for three factors, including a second transition between two and three questions in the small-radius regime. We give an adaptive policy within a constant additive number of bits of optimal at the main boundary. We show how the four-factor obstruction yields a hierarchy with a bounded number of batches. Finally we distinguish uncertainty about the aggregate, errors in individual responses and uncertainty about whether a margin promise holds. Each has a different effect on measurement cost.
+We characterize the exact fixed cost for three factors, including a second transition between two and three questions in the small-radius regime. We derive a depth lower bound by preserving a smaller copy of the problem after two answers. We match it for sparse triples. A finite obstruction and a lifting argument prove that an additional query is sometimes necessary even at arbitrarily fine resolution. We show how the four-factor obstruction yields a hierarchy with a bounded number of batches. Finally we distinguish uncertainty about the aggregate, errors in individual responses and uncertainty about whether a margin promise holds. Each has a different effect on measurement cost.
 
 \section{Problem and scope}
 Let $n\ge3$, $B\ge\gap>0$, $\eps\ge0$. For $x\in[-B,B]^n$ write $a_{(1)}\ge a_{(2)}\ge\cdots$ for the sorted magnitudes. The input set is
@@ -67,7 +67,7 @@ Real thresholds are allowed. Computation is free. Unless stated otherwise, answe
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.95\textwidth]{phase.pdf}
-\caption{The value of interaction for three factors. Left, worst-case cost as aggregate precision changes. The shaded band brackets optimal adaptive depth for $1\le\eps/\gap<2$. Right, guaranteed costs at $\eps=\gap$. Fixed cost is exact. The other curves are constructive upper bounds. All axes measuring queries use logarithmic scales.}
+\caption{The value of interaction for three factors. Left, optimal worst-case costs at $K=100$ on a logarithmic scale. Right, the new adaptive bounds for $\gap\le\eps<2\gap$. Thick segments show where they agree. Shading indicates a one-query gap between the guarantees. Orange dots mark $K=21,85$ where the extra bit over the sparse optimum is necessary. The green dot marks $K=100$.}
 \label{fig:phase}
 \end{figure*}
 
@@ -155,6 +155,7 @@ bits after screening. For $K=1$ there can be only one live coordinate. This comp
 \paragraph{Ties on the original grid.}
 At $\eps=\gap=1$ on integer coordinates one can also allow ties, with any maximizer earning credit. Zero live entries imply the zero vector. In the all-live case, a strict win over the singleton sign by at least one would imply imbalance at least two. In the two-live case equal bins mean equal magnitudes. The same procedure is correct. Unique-winner witnesses still impose the lower bound. This relaxation uses grid resolution and does not remove the margin assumption on arbitrary real inputs.
 
+\input{depth}
 \input{extensions}
 \input{experiments}
 \input{refs}

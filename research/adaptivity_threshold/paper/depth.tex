@@ -1,0 +1,50 @@
+\section{Exact depth and a one-bit gap}\label{sec:depth}
+A tree with eight questions has room for 255 internal nodes. The fixed cost of 200 alone cannot rule it out. We obtain a stronger obstruction by asking how much of the input range can disappear along two successive answers.
+
+Call a triple \emph{sparse} if at most two bins are positive. Equivalently, some magnitude is below $\gap$. Which one is small is unknown. Denote the depth under this additional promise by $D_{\rm sp}$.
+
+\begin{theorem}[Adaptive depth]\label{th:depth}
+For three coordinates and $\eps\ge\gap$, set $h=\ceil{\log_2(3K)}$. Then
+\[
+ D_{\rm sp}=h\le D.
+\]
+For $\gap\le\eps<2\gap$, $D\in\{h,h+1\}$. Both possibilities occur infinitely often. In particular,
+\[
+ K=(4^m-1)/3,\quad m\ge3\quad\Longrightarrow\quad D=2m+1.
+\]
+We have $D=9$ throughout $85\le K\le127$, also at $K=128$ if $\eps=\gap$. At equality the exact solution through $K=33$ is $D=h$ except at $K=21$.
+\end{theorem}
+
+\subsection{Two answers consistent with zero}\label{sec:zero}
+Work in units of $\gap$. For the sparse lower bound use integer triples with one coordinate zero, sum $\pm1$ and a unique winner. Fix a center index $i$, a sign $\sigma$, and an interval of $m$ consecutive levels $v$ in $\{1,\ldots,K\}$. At each level take
+\[
+ x_i=\sigma v,\quad x_j=-\sigma(v\pm1),\quad x_k=0,
+\]
+omitting the plus choice at $v=K$. Allow either a fixed challenger $j$ or both possible challenger indices.
+
+\paragraph{One challenger needs at least $m$ leaves.}
+There are at least $2m-1$ inputs. A leaf on these fixed sign rays restricts each magnitude to an interval, even for signed cuts. A correct leaf can contain at most two inputs. Indeed it must have the same winner throughout. If it includes two center wins at levels $v,w$ with $w\ge v+2$, its intervals contain the challenger win at $(v,v+1)$ in magnitude coordinates. For two challenger wins the same argument gives the center win $(w,w-1)$. Hence its levels are consecutive with span at most one.
+
+\paragraph{Two challengers require $m\le2^{r-1}$ at depth $r\ge1$.}
+For $r=1$, two levels would include a nonterminal level with all three labels. For larger $r$, a center query divides the interval into two intervals. Each child must handle both challengers, giving the bound by induction. A query on a challenger leaves the entire other challenger family in the branch consistent with zero on the queried coordinate. The preceding leaf bound gives $m\le2^{r-1}$ there as well.
+
+\paragraph{Recursion on the whole problem.}
+We prove that depth $d$ requires $K\le C_d=\floor{2^d/3}$. Depth one cannot separate three labels. Depth two requires $K\le1$ by the fixed lower bound, whose witnesses are sparse. For $d\ge3$ write $A=2^{d-2}$. Suppose $K>A$ and follow the first answer consistent with zero. It must retain every integer from $-(K-A)$ to $K-A$ on that axis. Otherwise the opposite branch contains a signed tail of at least $A+1$ center levels, with both challengers and only $d-1$ reads left.
+
+Follow the next answer consistent with zero. A repeat on the first coordinate would leave all $K$ levels on the other two with one challenger and only $A$ leaves. On a different coordinate, excluding any of the same central integers would leave at least $A+1$ levels in the opposite branch with one challenger, setting the first coordinate to zero. Both possibilities violate the leaf bound.
+
+Thus the two zero answers preserve the entire smaller sparse problem on integer levels up to $K-A$. The zero vector itself need never be feasible. Induction yields $K\le A+C_{d-2}=C_d$, also immediate if $K\le A$. This proves $D\ge D_{\rm sp}\ge h$ for real thresholds.
+
+\subsection{Matching the obstruction}
+For a duel between two remaining bins, suppose one lies in a known interval of $w\ge2$ integers. Locate its adjacent pair by binary search and test the other bin at the second level of that pair. This takes at most $\ceil{\log_2 w}$ queries. For an unpaired last level $u$, still test the rival at $u+1$ because its range may be larger.
+
+For sparse triples maintain two bins $a,b\le C_d$ and a third unrestricted bin $c$. With $d\ge4$ set $T=C_{d-2}+1$. If $a\ge T$, test $b\ge1$ to identify the only possible rival, then use $a$ as the bounded bin in a duel. If $a<T$ and $b\ge T$, compare $b$ to $c$. Both duels fit in $d-2$ reads since $C_d-T+1=2^{d-2}$. Two low answers give the same problem at depth $d-2$. The base cases are in Appendix~\ref{app:tree}. This proves exactness for sparse triples.
+
+\subsection{Why the extra bit is real}
+At $K=20$ a six-query tree exists. Raising the cap to 21 leaves $h=6$ unchanged but no six-query tree survives. We certify this negative statement on 3,786 signed integer inputs with unit gap and radius.
+
+For each of the six features $f\in\{x_i,|x_i|\}_{i=1}^3$ the proof supplies a pivot $v_f$. Both restrictions $f\ge v_f$ and $f\le v_f$ must be hard with one fewer query. This covers \emph{all} real cuts on $f$. A threshold at or below $v_f$ retains the first set on its positive branch. A higher threshold retains the second on its negative branch. A separate checker expands the proof down to states with a single query left and tests separability directly. Appendix~\ref{app:proof} describes the certificate.
+
+For a general triple, the two zero answers in Section~\ref{sec:zero} retain every signed integer in the smaller box on each queried axis. This preserves the entire smaller \emph{general} problem, including triples without a zero. Write $C_d=\floor{2^d/3}$. At $K=C_d$ a depth-$d$ tree would thus solve $K=C_{d-2}$ in $d-2$ reads. Since $C_6=21$, every even $d\ge6$ fails at $K=C_d$. This applies at every $\eps\ge\gap$ by embedding the integer obstruction scaled by $\gap$.
+
+For the matching upper bound, a large observed magnitude makes it possible to distinguish its two competitors using the residual. A recursive tree exploiting this fact covers the intervals in Appendix~\ref{app:geo}. A second, entirely analytic construction in Appendix~\ref{app:tree} already guarantees $D\le h+1$ throughout the near-boundary regime. Together these prove the theorem.

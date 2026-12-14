@@ -1,39 +1,14 @@
 \appendix
+\input{geometry}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{noise.pdf}
+\caption{Accuracy at unequal costs. Binary uses three votes at each threshold. Fixed ML uses three votes at every cut on every coordinate. The short tree walk takes $4\ceil{\log_2(K+1)}$ steps per coordinate. Lines connect three tested scales. Persistent errors remove most of the benefit of revisiting the same threshold.}
+\label{fig:noise}
+\end{figure*}
+
+\input{tree}
 \section{Algorithms and reproducibility}
-\paragraph{Near-boundary search.}
-Algorithm~\ref{alg:near} takes public parameters and one-bit access to three unknown coordinates. Symbols $b_i$ abbreviate bin tests implemented as $|x_i|\ge t\gap$. Reading a bin in full is forbidden. Truncating the last pair when $K$ is odd leaves a singleton.
-
-\begin{algorithm}[h]
-\caption{Identifying a winner for $\gap\le\eps<2\gap$}
-\label{alg:near}
-\begin{algorithmic}[1]
-\STATE Test all three coordinates for $|x_i|\ge\gap$.
-\STATE $S\gets$ indices that passed the tests.
-\IF{$|S|=3$}
-  \STATE Query the three signs and return the singleton.
-\ELSIF{$|S|=1$}
-  \STATE Return the only live coordinate.
-\ENDIF
-\STATE Let $i,j$ be the two live indices in ascending order.
-\STATE $l\gets 0$, $u\gets\floor{(K-1)/2}$.
-\WHILE{$l<u$}
-  \STATE $p\gets\floor{(l+u+1)/2}$.
-  \IF{$b_i\ge 2p+1$}
-    \STATE $l\gets p$.
-  \ELSE
-    \STATE $u\gets p-1$.
-  \ENDIF
-\ENDWHILE
-\IF{$2l+2\le K$ and $b_j\ge 2l+2$}
-  \STATE Return $j$.
-\ELSE
-  \STATE Return $i$.
-\ENDIF
-\end{algorithmic}
-\end{algorithm}
-
-For the grid-only variant allowing ties, return any index when $S$ is empty. As a concrete example, for $(60,-59,0)$ at unit resolution the set $S$ contains the first two coordinates. Searching pairs puts the first coordinate in $\{59,60\}$. The test $|x_2|\ge60$ fails. For $(59,-60,0)$ the pair is unchanged and the final answer reverses.
-
 \paragraph{Protocol details.}
 The exact solver uses all signed integer thresholds from $1-B$ through $B$ and magnitude thresholds from 1 through $B$. These exhaust the distinct nonconstant cuts on the integer grid. Complementary columns induce the same partition. A branch is solved when every surviving world has one common label. The boundary enumeration generates each compatible triple once, with equal weight. This is a different distribution from the swap-only noise experiment.
 
@@ -41,4 +16,4 @@ The exact solver uses all signed integer thresholds from $1-B$ through $B$ and m
 For each $K$, Python's random generator with seed $1703+K$ samples the level, unordered pair and orientation. Noise is derived from the first 64 bits of SHA-256 of a slash-separated string containing 803, $K$, the zero-based case, magnitude flag, coordinate, threshold and one-based visit. An integer less than $\floor{2^{64}/20}$ causes a flip. Copied answers use visit one. The simulated channel uses this deterministic pseudorandom convention. The probability guarantees assume ideal independent draws. In the short and long walks each local test uses one vote since $\eta=.05<1/12$. A tail is implemented by pushing the same singleton interval again. At budget exhaustion the decoder takes the lower endpoint of the current interval, including if still internal. Ties in likelihood and in the final maximum use the first index.
 
 \paragraph{Artifact map.}
-The reference environment uses Python 3.12, NumPy 2.3.5, scikit-learn 1.8.0 and Matplotlib 3.10.8. The replay script regenerates seven CSV tables, rebuilds the figures, runs regression tests and checks digests. The disclosure inputs include row-level source URLs and are checked by hash. The data pipeline consumes their existing transcriptions. It never extracts numbers from filings itself. The optimization solver is exponential and is meant for the small audit domains only.
+The reference environment uses Python 3.12, NumPy 2.3.5, scikit-learn 1.8.0 and Matplotlib 3.10.8. The replay script regenerates nine CSV tables, the lower certificate and four base trees, rebuilds the figures, runs regression tests and checks digests. The disclosure inputs include row-level source URLs and are checked by hash. The data pipeline consumes their existing transcriptions. It never extracts numbers from filings itself. The optimization solver is exponential and is meant for the small audit domains only.
