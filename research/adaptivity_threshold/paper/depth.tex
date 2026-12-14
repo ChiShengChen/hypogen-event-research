@@ -8,23 +8,15 @@ For three coordinates and $\eps\ge\gap$, set $h=\ceil{\log_2(3K)}$. Then
 \[
  D_{\rm sp}=h\le D.
 \]
-If also $\eps<2\gap$, then $D\le h+1$. In this regime $D=d$ whenever
+For $\gap\le\eps<2\gap$, $D\in\{h,h+1\}$. Both possibilities occur infinitely often. In particular,
 \[
- \floor{2^{d-1}/3}< K\le M_d,
+ K=(4^m-1)/3,\quad m\ge3\quad\Longrightarrow\quad D=2m+1.
 \]
-where $M_2=1$, $M_3=2$ and, for $d\ge4$,
-\begin{align*}
- M_d &= M_{d-2}+1+H_{d-1},\\
- H_r &= \begin{cases}
- (2^r-2)/3 & r\text{ odd},\\
- (2^r-4)/3 & r\text{ even}.
- \end{cases}
-\end{align*}
-In particular $86\le K\le113$ gives $D=9$.
+We have $D=9$ throughout $85\le K\le127$, also at $K=128$ if $\eps=\gap$. At equality the exact solution through $K=33$ is $D=h$ except at $K=21$.
 \end{theorem}
 
-\subsection{Two answers consistent with zero}
-Work in units of $\gap$. We use only integer triples with one coordinate zero, sum $\pm1$ and a unique winner. Fix a center index $i$, a sign $\sigma$, and an interval of $m$ consecutive levels $v$ in $\{1,\ldots,K\}$. At each level take
+\subsection{Two answers consistent with zero}\label{sec:zero}
+Work in units of $\gap$. For the sparse lower bound use integer triples with one coordinate zero, sum $\pm1$ and a unique winner. Fix a center index $i$, a sign $\sigma$, and an interval of $m$ consecutive levels $v$ in $\{1,\ldots,K\}$. At each level take
 \[
  x_i=\sigma v,\quad x_j=-\sigma(v\pm1),\quad x_k=0,
 \]
@@ -48,4 +40,11 @@ For a duel between two remaining bins, suppose one lies in a known interval of $
 
 For sparse triples maintain two bins $a,b\le C_d$ and a third unrestricted bin $c$. With $d\ge4$ set $T=C_{d-2}+1$. If $a\ge T$, test $b\ge1$ to identify the only possible rival, then use $a$ as the bounded bin in a duel. If $a<T$ and $b\ge T$, compare $b$ to $c$. Both duels fit in $d-2$ reads since $C_d-T+1=2^{d-2}$. Two low answers give the same problem at depth $d-2$. The base cases are in Appendix~\ref{app:tree}. This proves exactness for sparse triples.
 
-For general triples the extra difficulty is a third live bin. The tree first tests the unrestricted bin against $M_{d-2}+1$. A positive answer gives a floor for a candidate. We then test whether a competitor is high enough to justify a duel or a sign check. Two low answers reduce the competitor range while keeping the floor. Appendix~\ref{app:tree} proves this recursion solves $K\le M_d$ and completes the theorem.
+\subsection{Why the extra bit is real}
+At $K=20$ a six-query tree exists. Raising the cap to 21 leaves $h=6$ unchanged but no six-query tree survives. We certify this negative statement on 3,786 signed integer inputs with unit gap and radius.
+
+For each of the six features $f\in\{x_i,|x_i|\}_{i=1}^3$ the proof supplies a pivot $v_f$. Both restrictions $f\ge v_f$ and $f\le v_f$ must be hard with one fewer query. This covers \emph{all} real cuts on $f$. A threshold at or below $v_f$ retains the first set on its positive branch. A higher threshold retains the second on its negative branch. A separate checker expands the proof down to states with a single query left and tests separability directly. Appendix~\ref{app:proof} describes the certificate.
+
+For a general triple, the two zero answers in Section~\ref{sec:zero} retain every signed integer in the smaller box on each queried axis. This preserves the entire smaller \emph{general} problem, including triples without a zero. Write $C_d=\floor{2^d/3}$. At $K=C_d$ a depth-$d$ tree would thus solve $K=C_{d-2}$ in $d-2$ reads. Since $C_6=21$, every even $d\ge6$ fails at $K=C_d$. This applies at every $\eps\ge\gap$ by embedding the integer obstruction scaled by $\gap$.
+
+For the matching upper bound, a large observed magnitude makes it possible to distinguish its two competitors using the residual. A recursive tree exploiting this fact covers the intervals in Appendix~\ref{app:geo}. A second, entirely analytic construction in Appendix~\ref{app:tree} already guarantees $D\le h+1$ throughout the near-boundary regime. Together these prove the theorem.

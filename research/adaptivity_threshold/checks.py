@@ -156,21 +156,94 @@ def test_full_tree_certificates():
 
 
 def test_capacity_recurrences():
-    from policies import capacity, high_capacity, depth_interval
+    from policies import (
+        capacity,
+        high_capacity,
+        depth_interval,
+        necessary_cap,
+        geometric_capacity,
+    )
 
     assert [high_capacity(i) for i in (3, 4)] == [2, 4]
     for d in range(5, 100):
         assert high_capacity(d) == high_capacity(d - 2) + (1 << (d - 2))
         assert capacity(d) == capacity(d - 2) + 1 + high_capacity(d - 1)
         assert (1 << (d - 1)) // 3 < capacity(d) <= (1 << d) // 3
+    for d in range(6, 100):
+        if d >= 7:
+            assert necessary_cap(d) == necessary_cap(d - 2) + (1 << (d - 2))
+            for equality in [True, False]:
+                assert (
+                    geometric_capacity(d, equality)
+                    == geometric_capacity(d - 2, equality) + 3 * (1 << (d - 4)) - 1
+                )
+        assert (
+            necessary_cap(d - 1)
+            < geometric_capacity(d)
+            <= geometric_capacity(d, True)
+            <= necessary_cap(d)
+        )
     for k in range(1, 5000):
-        lo, hi = depth_interval(k)
-        assert 1 << (lo - 1) < 3 * k <= 1 << lo
-        assert hi - lo in (0, 1)
-        assert capacity(hi) >= k
-    assert depth_interval(85) == (8, 9)
-    assert depth_interval(86) == depth_interval(100) == depth_interval(113) == (9, 9)
-    assert depth_interval(114) == (9, 10)
+        h = (3 * k - 1).bit_length()
+        for equality in [True, False]:
+            lo, hi = depth_interval(k, equality)
+            assert h <= lo <= hi <= h + 1
+            assert geometric_capacity(hi, equality) >= k
+            assert necessary_cap(lo - 1) < k <= necessary_cap(lo)
+    for d in range(6, 31, 2):
+        k = (1 << d) // 3
+        assert depth_interval(k) == (d + 1, d + 1)
+    assert depth_interval(20) == (6, 6)
+    assert depth_interval(10, True) == (5, 5)
+    assert depth_interval(10) == (5, 6)
+    assert depth_interval(84) == (8, 9)
+    assert all(depth_interval(k) == (9, 9) for k in range(85, 128))
+    assert depth_interval(128, True) == (9, 9)
+    assert depth_interval(128) == depth_interval(129, True) == (9, 10)
+
+
+def test_obstruction(tmp_path):
+    from verify_obstruction import verify
+
+    assert verify() == {1: 51798, 2: 8715, 3: 1194, 4: 132, 5: 12, 6: 1}
+    data = Path("results/k21.proof").read_text()
+    for corrupted in [
+        data.replace("7 7 7 0 0 0", "0 0 0 0 0 0", 1),
+        data[:90],
+        data + "7 7 7 0 0 0\n",
+    ]:
+        path = tmp_path / "bad.proof"
+        path.write_text(corrupted)
+        with pytest.raises(ValueError):
+            verify(path)
+
+
+def test_unclipped_base_trees(tmp_path):
+    import json
+    from verify_bases import verify
+
+    assert verify() == {5: 287, 9: 935, 10: 844, 20: 4697}
+    data = json.loads(Path("results/base_trees.json").read_text())
+    data["20"] = 0
+    path = tmp_path / "bad.json"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ValueError):
+        verify(path)
+
+
+def test_interval_verifier():
+    from certificates import possible_loss
+
+    ranges = [(a, b) for b in range(5) for a in range(b + 1)]
+    for box in product(ranges, repeat=3):
+        lo, hi = zip(*box)
+        for radius in (1, 2):
+            losses = []
+            for x in product(*(range(a, b + 1) for a, b in box)):
+                h, p, q = sorted(x, reverse=True)
+                feasible = q <= 1 if h == p else -radius <= h - p - q <= radius + 1
+                losses.append(feasible and x[0] < h)
+            assert possible_loss(lo, hi, 0, radius) == any(losses)
 
 
 def test_sparse_all_radii_and_guard():

@@ -1,8 +1,11 @@
-\section{Proof of the recursive upper bound}\label{app:tree}
+\section{Analytic upper bound}\label{app:tree}
 Here $a,b,c$ denote bins and a return value names the corresponding coordinate. A test of a bin at integer $t$ reads one bit at physical threshold $t\gap$. Every duel uses the first indicated bin as the bounded pivot.
 
 \paragraph{Two base cases.}
 When $b,c\le1$ and $a$ is unrestricted, return $a$ if $a\ge1$. Otherwise return $b$ if $b\ge1$ and $c$ otherwise. This costs at most two. For $a\ge T$ and $b,c\le T+2$, use the following three-query rule. If $a\ge T+2$ return $a$. Otherwise test $b\ge T+1$. On a positive answer, $b$ dominates $a$ and we choose $c$ exactly when $c\ge T+2$. On a negative answer, $a$ dominates $b$ and we choose $c$ exactly when $c\ge T+1$. This also proves the sparse bases with $a$ relabelled as the unrestricted bin and $T=0$.
+
+\paragraph{Analytic capacities.}
+Let $M_2=1$, $M_3=2$, and $M_d=M_{d-2}+1+H_{d-1}$ for $d\ge4$. Here $H_r$ equals $(2^r-2)/3$ for odd $r$ and $(2^r-4)/3$ for even $r$.
 
 \paragraph{A candidate with a known floor.}
 Suppose $T\ge1$, $a\ge T$, and $b,c\le T+H_r$. We claim $r$ queries suffice. The three-query rule gives $H_3=2$. For $H_4=4$, test $a\ge T+2$. A positive answer allows the three-query rule at floor $T+2$. Otherwise $a\in[T,T+1]$. Test $b\ge T+1$. If true, compare $b\in[T+1,T+4]$ with $c$. If false, compare $a$ with $c$. Each duel costs at most two.

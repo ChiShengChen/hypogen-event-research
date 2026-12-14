@@ -1,7 +1,15 @@
 """Check the entire implemented tree using bin intervals, without sampling worlds."""
 
 from collections import Counter
-from policies import capacity, depth_interval, recursive, sparse
+from policies import (
+    capacity,
+    depth_interval,
+    recursive,
+    sparse,
+    geometric,
+    geometric_capacity,
+    necessary_cap,
+)
 from study import save
 
 
@@ -9,14 +17,34 @@ class NeedBit(Exception):
     pass
 
 
-def certify(K, sparse_only=False):
-    """Replay each answer prefix. Ignore the sum except for the all-live sign lemma."""
+def possible_loss(lo, hi, winner, radius):
+    """Any other winner on a conservative bin domain, including unit grid ties?"""
+    j, k = [i for i in range(3) if i != winner]
+    for a, b in ((j, k), (k, j)):
+        # Tied integer maximum above the selected coordinate requires
+        # the remaining coordinate to be at most one.
+        if lo[winner] <= 1 and max(lo[a], lo[b], lo[winner] + 1) <= min(hi[a], hi[b]):
+            return True
+        # Unique rival h in bin a. The other bins must be at most h-1.
+        low = max(lo[a], lo[b] + 1, lo[winner] + 1, lo[b] + lo[winner] - radius)
+        if low > hi[a]:
+            continue
+        # Minimum h - min(b_max,h-1) - min(w_max,h-1) on the interval.
+        h = max(low, min(hi[a], min(hi[b], hi[winner]) + 1))
+        if h - min(hi[b], h - 1) - min(hi[winner], h - 1) <= radius + 1:
+            return True
+    return False
+
+
+def certify(K, sparse_only=False, use_geometry=False, equality=False):
+    """Replay answer prefixes, verifying each leaf on an outer bin domain."""
     totals = Counter()
     peak = 0
-    lower, upper = depth_interval(K)
+    lower, upper = depth_interval(K, equality)
+    gap, eps = (1, 1) if equality else (2, 3)
     if sparse_only:
-        upper = lower
-    policy = sparse if sparse_only else recursive
+        lower = upper = (3 * K - 1).bit_length()
+    policy = sparse if sparse_only else geometric if use_geometry else recursive
 
     def visit(transcript, lo, hi, signs):
         nonlocal peak
@@ -32,11 +60,12 @@ def certify(K, sparse_only=False):
             return answer
 
         try:
-            winner = policy(ask, K, 1, 1)
+            winner = policy(ask, K * gap, gap, eps)
         except NeedBit as missing:
             assert len(transcript) < upper
             (q,) = missing.args
-            j, t = q.i, q.threshold
+            assert q.threshold % gap == 0
+            j, t = q.i, q.threshold // gap
             assert 0 <= j < 3
             for yes in (True, False):
                 l, h, s = lo.copy(), hi.copy(), signs.copy()
@@ -61,6 +90,11 @@ def certify(K, sparse_only=False):
         peak = max(peak, i)
         if lo[winner] >= max(hi[j] for j in range(3) if j != winner):
             totals["interval"] += 1
+        elif not signs:
+            assert not sparse_only and not possible_loss(
+                lo, hi, winner, 1 if equality else 2
+            ), (K, lo, hi, winner)
+            totals["residual"] += 1
         else:
             assert min(lo) >= 1 and len(signs) == 3
             if len(set(signs.values())) == 1:
@@ -73,7 +107,9 @@ def certify(K, sparse_only=False):
     assert lower <= peak <= upper
     return dict(
         K=K,
-        sparse_only=int(sparse_only),
+        policy=policy.__name__,
+        equality=int(equality),
+        residual=totals["residual"],
         lower=lower,
         upper=upper,
         tree_depth=peak,
@@ -84,25 +120,28 @@ def certify(K, sparse_only=False):
 
 
 def windows():
-    # Independent lower capacity recurrence from the first two zero answers.
-    cap = [0, 0, 1]
     for d in range(2, 17):
-        if d > 2:
-            cap.append(cap[d - 2] + (1 << (d - 2)))
-        assert cap[d] == (1 << d) // 3
-        assert cap[d - 1] < capacity(d) <= cap[d]
         yield dict(
             depth=d,
-            first_exact=cap[d - 1] + 1,
-            last_certified=capacity(d),
-            necessary_cap=cap[d],
+            first_exact=necessary_cap(d - 1) + 1,
+            previous=capacity(d),
+            all_near=geometric_capacity(d),
+            at_boundary=geometric_capacity(d, True),
+            necessary_cap=necessary_cap(d),
         )
 
 
 def audits():
-    caps = {capacity(d) for d in range(2, 15)}
-    for K in sorted(caps | {k + 1 for k in caps} | {85, 86, 100}):
-        yield certify(K)
+    for eq in (False, True):
+        caps = {geometric_capacity(d, eq) for d in range(2, 15)}
+        for K in sorted(
+            caps | {k + 1 for k in caps} | {21, 85, 86, 100, 114, 128, 341}
+        ):
+            yield certify(K, use_geometry=True, equality=eq)
+    for K in sorted(
+        {capacity(d) for d in range(2, 15)} | {21, 85, 86, 100, 114, 128, 341}
+    ):
+        yield certify(K, equality=True)
     for K in sorted({(1 << d) // 3 for d in range(2, 15)} | {100}):
         yield certify(K, sparse_only=True)
 

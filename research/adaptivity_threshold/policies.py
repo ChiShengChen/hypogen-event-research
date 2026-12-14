@@ -5,6 +5,7 @@ at the physical threshold j*gamma. Indices are zero based.
 """
 
 from dataclasses import dataclass
+from functools import lru_cache
 from math import ceil, log
 
 
@@ -41,7 +42,7 @@ def bounds(n, B, gap, eps):
         cost = 2 + int(B + eps >= 3 * gap)
         return cost, cost, cost, cost
     if n == 3:
-        lower, upper = depth_interval(K)
+        lower, upper = depth_interval(K, eps == gap)
         if eps >= 2 * gap:
             upper = min(2 * K, 2 * K.bit_length() + 1)
         return 2 * K, 2 * K, lower, upper
@@ -280,12 +281,31 @@ def capacity(d):
     return result
 
 
-def depth_interval(K):
-    """Certified triple bounds for gap <= eps < 2*gap, integer bin cap K."""
+def necessary_cap(d):
+    """Dense triple capacity upper bound. The depth-six obstruction lifts by two."""
+    return (1 << d) // 3 - int(d >= 6 and d % 2 == 0)
+
+
+def geometric_capacity(d, at_boundary=False):
+    """Two capped bins and one unrestricted bin, with at most d questions."""
+    if d < 2:
+        raise ValueError("at least two reads required")
+    if d <= 4:
+        return (1 << d) // 3
+    base = 5 if d % 2 else 6
+    value = (10 if at_boundary else 9) if base == 5 else 20
+    for k in range(base + 2, d + 1, 2):
+        value += 3 * (1 << (k - 4)) - 1
+    return value
+
+
+def depth_interval(K, at_boundary=False):
+    """Triple bounds for gap <= eps < 2*gap. Set at_boundary only at equality."""
     if K < 1:
         raise ValueError("positive bin cap required")
-    lower = (3 * K - 1).bit_length()
-    return lower, lower + int(K > capacity(lower))
+    h = (3 * K - 1).bit_length()
+    lower = h + int(K > necessary_cap(h))
+    return lower, h + int(K > geometric_capacity(h, at_boundary))
 
 
 def _duel(test, i, j, lo, hi):
@@ -338,12 +358,80 @@ def _three(test, a, b, c, t):
     return c if test(c, t + 1) else a
 
 
-def recursive(ask, B, gap, eps):
-    """Triple tree within one bit of optimal. Only ask() accesses the vector."""
+@lru_cache(maxsize=1)
+def _base_trees():
+    import json
+    from pathlib import Path
+
+    return json.loads((Path(__file__).parent / "results/base_trees.json").read_text())
+
+
+def geometric(ask, B, gap, eps):
+    """Three-bin policy using the residual to resolve high pairs in two bits."""
     if not (0 < gap <= B and gap <= eps < 2 * gap):
         raise ValueError("outside near-boundary regime")
-    _, depth = depth_interval(B // gap)
+    equality = eps == gap
+    _, d = depth_interval(B // gap, equality)
 
+    def test(i, t):
+        return ask(Query(i, t * gap))
+
+    a, b, c = 0, 1, 2
+    while d >= 7:
+        width = 1 << (d - 4)
+        floor = geometric_capacity(d - 2, equality) + 1
+        split = floor + width
+        if not test(a, floor):
+            if test(b, floor):
+                return _duel(test, b, c, floor, split + 2 * width - 2)
+            a, b, c = c, a, b
+            d -= 2
+            continue
+        if not test(a, split):
+            if not test(b, 1):
+                return _duel(test, a, c, floor, split - 1)
+            if test(c, 1):
+                return signs(ask)
+            return _duel(test, a, b, floor, split - 1)
+        # width-1 adjacent pairs, followed by an unbounded winning tail.
+        left, right = 0, width - 1
+        while left < right:
+            mid = (left + right + 1) // 2
+            if test(a, split + 2 * mid):
+                left = mid
+            else:
+                right = mid - 1
+        if left == width - 1:
+            return a
+        level = split + 2 * left
+        if not test(b, level + 1):
+            return c if test(c, level + 1) else a
+        return c if test(c, 2 * level - 1) else b
+
+    if d == 2:
+        return _two(test, a, b, c)
+    if d == 3:
+        return _three(test, a, b, c, 0)
+    order = (a, b, c)
+    node = _base_trees()[str(geometric_capacity(d, equality))]
+    while isinstance(node, list):
+        i, t, yes, no = node
+        node = yes if test(order[i], t) else no
+    return order[node]
+
+
+def recursive(ask, B, gap, eps):
+    """Preserve the earlier policy wherever it attains the new budget."""
+    if not (0 < gap <= B and gap <= eps < 2 * gap):
+        raise ValueError("outside near-boundary regime")
+    K = B // gap
+    _, depth = depth_interval(K, eps == gap)
+    if K > capacity(depth):
+        return geometric(ask, B, gap, eps)
+    return _original_tree(ask, gap, depth)
+
+
+def _original_tree(ask, gap, depth):
     def test(i, t):
         return ask(Query(i, t * gap))
 

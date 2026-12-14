@@ -25,7 +25,7 @@ def test_scale(B, g, e, ties=False):
                 old_peak = max(old_peak, len(old.log))
                 count += 1
     K = B // g
-    lower, upper = depth_interval(K)
+    lower, upper = depth_interval(K, e == g)
     assert lower <= peak <= upper
     assert old_peak <= max(6, 3 + (K - 1).bit_length())
     return dict(
@@ -51,20 +51,30 @@ if __name__ == "__main__":
             test_scale(*case)
             for case in [
                 (4, 1, 1),
+                (5, 1, 1),
                 (8, 1, 1),
+                (10, 1, 1),
+                (20, 1, 1),
+                (21, 1, 1),
+                (21, 1, 1, True),
                 (16, 1, 1),
                 (32, 1, 1),
                 (64, 1, 1),
+                (84, 1, 1),
                 (85, 1, 1),
                 (86, 1, 1),
                 (100, 1, 1),
                 (100, 1, 1, True),
                 (113, 1, 1),
                 (114, 1, 1),
+                (128, 1, 1),
+                (128, 1, 1, True),
+                (129, 1, 1),
                 (50, 2, 3),
                 (50, 3, 5),
                 (50, 5, 9),
                 (201, 2, 3),
+                (255, 2, 3),
             ]
         ),
     )

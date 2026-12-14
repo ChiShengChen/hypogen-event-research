@@ -24,11 +24,27 @@ Let $h=\lceil\log_2(3K)\rceil$. The first two rows assume a nonempty domain. The
 
 **At $B=100$ and $\epsilon=\gamma=1$, the optimum is 200 fixed queries or 9 adaptive queries.** This is a 95.5% reduction in the worst case. Both optima apply to real inputs with the promised gap. They also hold on the unit integer grid allowing ties and accepting any maximizer.
 
-### Why eight questions fail
+### When the third live coordinate costs one bit
 
-The [lower bound](paper/depth.tex) uses triples with a zero entry and two magnitudes one level apart. Follow two answers consistent with zero on the queried coordinates. A depth-$d$ tree must retain a copy of the same problem with at least $K-2^{d-2}$ levels when this is positive. Otherwise another branch would leave too many candidate levels for its remaining leaves. Repeating gives a necessary cap of $\lfloor 2^d/3\rfloor$. At depth eight that cap is 85.
+The sparse lower bound $h$ is sometimes unattainable without the extra promise. For $\gamma\le\epsilon<2\gamma$,
 
-The [recursive tree](paper/tree.tex) covers up to 113 levels in nine questions. The two bounds therefore prove optimality throughout **86–113**, including nonintegral ratios whose floor is in that interval. The [intervals](results/windows.csv) recur at every depth. The method leaves a one-bit gap at some other scales, including $K=114$. Under the extra promise that some magnitude is below one gap, a different tree matches the lower bound at every resolution, even when the small coordinate is unknown.
+$$
+K=(4^m-1)/3,\qquad m\ge3 \quad\Longrightarrow\quad D=2m+1=h+1.
+$$
+
+| Resolution | Sparse optimum | General optimum | Extra cost |
+|---:|---:|---:|---:|
+| 20 | 6 | 6 | 0 |
+| 21 | 6 | 7 | 1 |
+| 85 | 8 | 9 | 1 |
+| 100 | 9 | 9 | 0 |
+| 341 | 10 | 11 | 1 |
+
+**Finite obstruction.** At $K=21$ there are 3,786 signed integer triples with unit gap and radius. The [proof](results/k21.proof) contains 10,054 rows. At each state one pivot per feature certifies two overlapping hard restrictions, collectively covering every real cut on that feature. An [independent checker](verify_obstruction.py) verifies all 51,798 terminal states without running the search. This rules out six queries even when signed and magnitude thresholds are both allowed.
+
+**Lifting to infinitely many scales.** The [two-answer argument](paper/depth.tex) preserves a smaller general problem. If eight reads worked at 85, the two answers consistent with zero would leave a six-read solution at $85-64=21$. Iteration gives the infinite family. The obstruction transfers to real coordinates by scaling the integer inputs by the margin.
+
+**Larger upper bound.** The [geometric recursion](paper/geometry.tex) uses the aggregate bound to distinguish the two rivals of a large candidate in two questions after localizing its bin pair. Four [finite base trees](results/base_trees.json) are checked on unclipped bin ranges. Together these give exactly nine reads throughout **85–127**, also at 128 when $\epsilon=\gamma$. At equality all depths for $1\le K\le33$ are determined. The [range table](results/windows.csv) distinguishes the previous construction, the new sufficient caps and the necessary cap. At 129 the interval is still 9–10.
 
 ### Worst case versus average cost
 
@@ -40,7 +56,7 @@ Both trees made zero errors on these exhaustive grids. The second row includes t
 | Ties allowed, unit grid and radius | 90,901 | 10 | 6.073 | **9** | 7.880 |
 | Unique winner, bound 201, gap 2, radius 3 | 827,508 | 10 | 6.064 | **9** | 7.873 |
 
-Use `identify` for the proved worst-case guarantee, `near_boundary` for the original screen, and `sparse` only with the extra public promise. The screen has a smaller mean on the 100-unit grid. Neither method claims mean optimality.
+The dispatcher retains the [analytic tree](paper/tree.tex) whenever it meets the improved budget and uses the geometric tree otherwise. Use `identify` for this policy, `near_boundary` for the original screen, and `sparse` only with the extra public promise. The screen has a smaller mean on the 100-unit grid. Neither method claims mean optimality.
 
 Four factors suffice to hide the winner even at exact cancellation. Swapping the first two entries in $(2t,2t-2,1-2t,1-2t)\gamma$ reverses the winner while preserving sum zero. For fixed dimension at least four, the fixed cost is linear in $K$ and the adaptive depth logarithmic. In the difficult regimes, the optimal total cost with $R$ batches has order $K^{1/R}$ for fixed $R$ and dimension. In the 100-unit example, two batches take between 18 and 60 questions, three need at most 36.
 
@@ -79,6 +95,15 @@ Numbers are mean binary reads. The three columns return correct winners on every
 
 ## Reproduce
 
+For the computer-assisted parts alone, run these commands here or inside the supplementary directory in the Overleaf ZIP. Both checks use only the Python standard library and work with assertions disabled.
+
+```bash
+python -O verify_obstruction.py
+python -O verify_bases.py
+```
+
+The verifier [for the four upper bounds](verify_bases.py) checks 287, 935, 844 and 4,697 possible bin triples for caps 5, 9, 10 and 20 respectively. These are abstract bins, distinct from the signed integer worlds used for the lower bound. To reconstruct the proof and the trees themselves use [obstruction.py](obstruction.py) and [base_trees.py](base_trees.py), or run the full study below.
+
 Use Python 3.12.16 from this directory. The solver and simulations use the CPU. No model key, paid call, or new financial data download is needed. The script regenerates the tables before checking their hashes, so use a clean checkout to preserve local edits.
 
 ```bash
@@ -88,12 +113,12 @@ python -m pip install -r requirements.txt
 sh reproduce.sh
 ```
 
-The numerical environment is pinned in [requirements.txt](requirements.txt). [exact.py](exact.py) writes finite optima, [study.py](study.py) runs checks, scaling, replays and noise, [boundary.py](boundary.py) exhausts the large triples, [certificates.py](certificates.py) checks abstract answer paths and depth intervals, and [figures.py](figures.py) draws the figures. [checks.py](checks.py) has 16 tests. Nine table digests are in [SHA256SUMS](SHA256SUMS). Results regenerate independently of the manuscript typesetting.
+The numerical environment is pinned in [requirements.txt](requirements.txt). [exact.py](exact.py) writes finite optima, [study.py](study.py) runs checks, scaling, replays and noise, [boundary.py](boundary.py) exhausts the large triples, [certificates.py](certificates.py) checks abstract answer paths and depth intervals, and [figures.py](figures.py) draws the figures. [checks.py](checks.py) has 19 tests, including rejection of corrupted certificates. Digests for nine tables and the two proof artifacts are in [SHA256SUMS](SHA256SUMS). Results regenerate independently of the manuscript typesetting.
 
-To rebuild the PDF, run `cd paper && tectonic main.tex`. The ZIP has main.tex at its root. The PDF has eight pages of main text plus references and appendices. The draft uses the repository's ICML 2026 style and is anonymous. Check the target year's instructions and anonymize supporting files before submission. No submission has been made.
+To rebuild the PDF, run `cd paper && tectonic main.tex`. The ZIP has main.tex at its root. The main text ends on page eight. The PDF has eleven pages including references and appendices. The draft uses the repository's ICML 2026 style and is anonymous. Check the target year's instructions and anonymize supporting files before submission. No submission has been made.
 
 ## Relation to earlier experiments and audit trail
 
-The earlier [multi-factor proof](../../docs/experiments/multi-driver-queries/THEORY.md) treats an integer grid, possible ties and an optional visible competitor. The [Think / Ask appendix](../think_ask/v2/paper/main.tex) develops graph bounds and a continuum margin variant. This study focuses on the centered support with a promised gap, including the exact low-radius transition, paired bins, the dimension contrast, bounded rounds and fresh versus persistent errors. Existing distributed argmax and noisy-search methods are cited in the paper. Priority has not been established by a comprehensive literature review.
+The earlier [multi-factor proof](../../docs/experiments/multi-driver-queries/THEORY.md) treats an integer grid, possible ties and an optional visible competitor. The [Think / Ask appendix](../think_ask/v2/paper/main.tex) develops graph bounds and a continuum margin variant. This study focuses on the centered support with a promised gap, including the exact low-radius transition, paired bins, the dimension contrast, bounded rounds and fresh versus persistent errors. Related work includes [interactive scalar quantization](https://arxiv.org/abs/1505.04202), [extremum computation with independent nodes](https://faculty.coe.drexel.edu/jwalsh/Torabi_DCC_2016.pdf) and [MurTree](https://jmlr.org/papers/v23/20-520.html). The claim here concerns the signed aggregate support, zero-error worst-case depth and propagation of a finite obstruction. This targeted comparison does not establish priority.
 
 The [plan](PLAN.md) followed prior inspection of the underlying datasets. The second small-radius cutoff, the paired-bin upper bound, grid tie extension and the specific screen, solver limits and channel settings were developed during implementation. The sparse lower bound, exact sparse policy, recursive tree, and interval checks were added after the initial 8–10 bound in [PR #103](https://github.com/ChiShengChen/hypogen-event-research/pull/103). The experimental checks are descriptive. No production strategy, unrelated experiment or trading recommendation is changed.

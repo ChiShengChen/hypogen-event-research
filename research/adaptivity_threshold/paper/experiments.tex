@@ -1,8 +1,8 @@
 \section{Computational checks}
-We evaluate three claims. Exact search checks the minimax formulas. Exhaustive execution tests a constructive bound at the motivating scale. Replays and channel simulations examine what changes when the gap promise or noise law is unavailable. No learned model is fitted.
+We check minimax formulas by exact search and evaluate policies exhaustively. Channel simulations and replays test the costs of operating without reliable repeats or known margins.
 
 \subsection{Optimal trees and fixed schedules}
-We enumerate integer boxes and discard worlds outside the aggregate and margin constraints. The fixed solver represents every signed and absolute threshold by a bit column. For each pair of differently labelled worlds it requires that the chosen columns include at least one separating cut. The solver removes redundant supersets of separating sets and branches on the smallest remaining set. The adaptive solver searches increasing depths and memoizes whether some first cut makes both branches feasible with one less question. Both solvers operate independently of the analytic bounds.
+We enumerate integer boxes and discard worlds outside the aggregate and margin constraints. One solver finds a minimum set of signed and magnitude cuts separating all pairs with different labels. A second memoizes whether any first cut makes both children feasible one level down, increasing depth until successful. Neither solver uses our analytic bounds.
 
 For triples take $B=1,\ldots,5$ and for quadruples $B=1,\ldots,3$. For each $B$, use all integer gaps from 1 to $B$ and distinct radii $0,\gap-1,\gap,\gap+1$. Of 76 settings, 18 have empty support. The other 58 contain 3,772 world appearances, including repetitions across settings. All 42 nonempty triple settings match the exact fixed formula. Depth agrees with the exact low-radius result in all 12 applicable settings. All stated inequalities hold across the 58 settings. The solver checks grid optima. The proof supplies the continuous guarantee.
 
@@ -24,7 +24,7 @@ $(4,1)$ & 3,3 & 6,4 & 9,5 & -- & --\\
 \end{table}
 
 \paragraph{The 100-unit case.}
-For every pair of integer coordinates in $[-100,100]$ we generate all third coordinates with absolute residual at most one. Both trees solve all 89,106 unique-winner worlds. The recursive tree reduces the maximum from ten to nine but raises the uniform mean from 6.049 to 7.870. Including ties gives 90,901 worlds and means 6.073 and 7.880, respectively. The fixed optimum is 200. Theorem~\ref{th:depth} proves nine is optimal even on the unique-winner subset. Enumeration alone could only check the upper bound.
+For every pair of integer coordinates in $[-100,100]$ we generate all third coordinates with absolute residual at most one. Both trees solve all 89,106 unique-winner worlds. Our implementation uses the analytic tree when it meets the improved budget and the geometric tree otherwise. At this scale the analytic tree reduces the maximum from ten to nine but raises the uniform mean from 6.049 to 7.870. Including ties gives 90,901 worlds and means 6.073 and 7.880, respectively. The fixed optimum is 200. Theorem~\ref{th:depth} proves nine is optimal even on the unique-winner subset. Enumeration alone could only check the upper bound.
 
 \begin{table}[t]
 \centering
@@ -37,28 +37,23 @@ For every pair of integer coordinates in $[-100,100]$ we generate all third coor
 & & &\multicolumn{2}{c}{Screen}&\multicolumn{2}{c}{Recursive}\\
 $(B,\gap,\eps)$ & Worlds & Bounds & Max & Mean & Max & Mean\\
 \midrule
-$(85,1,1)$ & 64,266 & 8--9 & 10 & 6.05 & 9 & 7.99\\
-$(86,1,1)$ & 65,796 & 9 & 10 & 6.05 & 9 & 7.98\\
+$(20,1,1)$ & 3,426 & 6 & 8 & 6.09 & 6 & 5.94\\
+$(21,1,1)$ & 3,786 & 7 & 8 & 6.09 & 7 & 6.21\\
+$(85,1,1)$ & 64,266 & 9 & 10 & 6.05 & 9 & 7.99\\
 $(100,1,1)$ & 89,106 & 9 & 10 & 6.05 & 9 & 7.87\\
-$(113,1,1)$ & 113,910 & 9 & 10 & 6.05 & 9 & 7.77\\
-$(114,1,1)$ & 115,944 & 9--10 & 10 & 6.05 & 10 & 8.99\\
-$(201,2,3)$ & 827,508 & 9 & 10 & 6.06 & 9 & 7.87\\
+$(114,1,1)$ & 115,944 & 9 & 10 & 6.05 & 9 & 8.25\\
+$(128,1,1)$ & 146,310 & 9 & 10 & 6.04 & 9 & 8.31\\
+$(129,1,1)$ & 148,614 & 9--10 & 11 & 6.04 & 10 & 8.94\\
+$(255,2,3)$ & 1,338,942 & 9 & 10 & 6.05 & 9 & 8.31\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Checking the implementation.}
-We also expand the implemented decision trees over intervals of possible bins, retaining even boxes with no feasible residual. At $K=100$, 302 terminal paths certify the winner by interval dominance, 18 by the singleton sign rule, and six have impossible unanimous live signs. The sparse policy separately uses the promise that one bin is zero. Its 299 terminal paths at this scale all certify interval dominance. This audit tests the decision logic conditional on the mathematical sign lemma.
+We also check answer paths on bin intervals. At $K=100$, 302 terminal paths certify the winner by interval dominance, 18 by the singleton sign rule, and six have impossible unanimous live signs. All 299 paths of the sparse policy certify interval dominance under its extra promise.
 
 \subsection{When repetitions share errors}
 For $K\in\{16,64,256\}$ we sample 400 worlds per scale with replacement from three-factor swap witnesses with uniform orientation. Set $\gap=\eps=1$, $B=K$. We couple policies by world, threshold and visit number using simulated independent flips of probability .05. In a second channel the first answer to each exact question persists. These are stress tests on difficult worlds. Sampling variation over new datasets and channels is outside this experiment.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.94\textwidth]{noise.pdf}
-\caption{Accuracy at unequal costs. Binary uses three votes at each threshold. Fixed ML uses three votes at every cut on every coordinate. The short tree walk takes $4\ceil{\log_2(K+1)}$ steps per coordinate. Lines connect three tested scales. Persistent errors remove most of the benefit of revisiting the same threshold.}
-\label{fig:noise}
-\end{figure*}
 
 \begin{table}[t]
 \centering
@@ -82,7 +77,7 @@ Theorem walk & 400 & 663.2 & 283 & 715.6\\
 
 At $K=256$, three-vote binary search raises success from 270 to 369 of 400 with independent noise. Repeating a cached answer leaves success at 270. The staggered schedule applies its noiseless decoder to majority bits, including inconsistent intervals. Fixed maximum likelihood (ML) enforces monotone strings and reads more thresholds. These changes occur together, so their contrast cannot isolate the effect of decoding.
 
-Both walks solve every sampled independent case at all scales. The longer walk uses the conservative budget in Theorem~\ref{th:noise} with $\delta=.05$. Both solve only 283 of 400 cases under copied errors at $K=256$. Additional steps have little value here. No comparison estimates the error rate of a person or a language model.
+Both walks solve every sampled independent case at all scales (Figure~\ref{fig:noise} in the appendix). The longer walk uses the conservative budget in Theorem~\ref{th:noise} with $\delta=.05$. Both solve only 283 of 400 cases under copied errors at $K=256$. Additional steps have little value here. No comparison estimates the error rate of a person or a language model.
 
 \section{When the gap is unknown}
 A uniform margin promise makes the sharp boundary actionable. Supplying a realized gap to each policy would leak information about the answer. We instead study a separate integer problem without a promised gap. Any tied maximizer earns credit.
@@ -126,14 +121,16 @@ Only 13 PVF rows and 290 three-contrast images have a realized gap strictly larg
 \section{Related work}
 Active feature acquisition trades the cost of new observations against the quality of a decision. \citet{javdani} formalize overlapping decision regions. \citet{valancius} study nongreedy acquisition policies. Our unique-winner problem has disjoint decisions. The tied replay allows overlaps. We study worst-case identification under explicit constraints, leaving estimation of the support open.
 
-Distributed argmax quantization is the closest structural precedent. The adjacency restrictions of \citet{ren} motivate the alternating omissions in Lemma~\ref{lem:upper}. \citet{boyle} study interactive quantization and communication versus delay. Our cost counts individually purchased binary thresholds. The restricted sum support determines which swap witnesses remain possible. This drives the exact transition, the near-boundary singleton argument and the four-factor obstruction.
+Distributed argmax quantization is the closest structural precedent. The adjacency restrictions of \citet{ren} motivate the alternating omissions in Lemma~\ref{lem:upper}. \citet{boyle} optimize rate and delay through successive refinement. \citet{torabi} use interactive scalar quantizers and Huffman coding for independent nodes. Our cost counts individually purchased binary thresholds. The restricted sum support determines which swap witnesses remain possible. This drives the exact transition, the near-boundary singleton argument and the four-factor obstruction.
+
+Optimal classification trees also admit dynamic programming with depth constraints \citep{murtree}. We use ordered thresholds to certify infeasibility on a finite support and transfer it to infinitely many continuous problems. The transfer relies on the surviving box after two answers.
 
 Round-limited search \citep{rounds}, noisy comparisons \citep{feige}, and change of measure \citep{kaufmann} supply standard tools. Our contribution in these settings is the embedding of alternating chains and disjoint swap layers in a signed aggregate constraint. Correlated tests have been studied under Bayesian objectives \citep{chen}. Our copy channel isolates one departure from independence.
 
 \section{Limits and conclusion}
-For three contributors, the ratio of aggregate uncertainty to decision margin determines whether a fixed number of tests suffices at arbitrarily fine resolution. Four contributors can sustain hard swaps at zero residual. The model restricts both measurement and loss. A shifted aggregate, cross-coordinate tests, a prior over worlds or a price per batch can change the optimal design. Estimating margins or source dependence may cost more than another measurement.
+For three contributors, the ratio of aggregate uncertainty to decision margin determines whether a fixed number of tests suffices at arbitrarily fine resolution. Four contributors can sustain hard swaps at zero residual. A shifted aggregate, cross-coordinate tests or a price per batch can change the optimal design.
 
-Outside the certified intervals, a one-bit uncertainty can remain near the boundary. For instance, at $K=114$ our bounds give nine or ten. Optimizing mean cost subject to an optimal depth cap remains open. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
+Outside the certified intervals, a one-bit uncertainty can remain near the boundary. At $K=129$ we still allow nine or ten. Optimizing mean cost subject to an optimal depth cap remains open. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
 
 \section*{Impact statement}
 An incorrect bound can invalidate a measurement certificate. Repeated views of one source can also create false confidence. Financial disclosures illustrate retrospective decompositions and provide no evidence of investment performance.

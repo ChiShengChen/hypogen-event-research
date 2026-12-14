@@ -345,7 +345,19 @@ V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/
 
 **固定題組最少 200 問，自適應最少 9 問。** 以三項皆介於 −100 和 100、合計容許 ±1、最大幅度至少領先 1 的情況為例。每題得到一個可靠的是非答案，允許依答案選下一題，可以把最壞查詢數減少 95.5%。這個結論適用於符合條件的實數。若改用整數，並列時答出任一最大項也算正確，最優深度仍是 9。
 
-為什麼 8 問不夠？考慮其中一項為零、另外兩項的幅度恰好差 1 的例子。前兩問沿著「該項為零時會得到的答案」往下走，必須保留一個較小的同類問題，否則另一個分支就沒有足夠的問數。反覆套用可證明，深度 8 最多涵蓋到 85 個幅度層級。新的遞迴策略在 9 問內可處理到 113 層。因此 **86 到 113 層都精確需要 9 問**。[完整證明](research/adaptivity_threshold/paper/depth.tex) · [各深度適用區間](research/adaptivity_threshold/results/windows.csv) · [決策樹檢查](research/adaptivity_threshold/results/certificates.csv)
+**第三項可能改變最優問數。** 設 $K=\lfloor B/\gamma\rfloor$，其中 $B$ 是幅度上界，$\gamma$ 是事前保證的領先差距。當合計容許誤差介於一倍差距（含）和兩倍差距（不含）之間，若已知至少一項幅度小於 $\gamma$，即使不知道是哪一項，也恰好需要 $h=\lceil\log_2(3K)\rceil$ 問。拿掉這項保證後，最少需要 $h$ 或 $h+1$ 問。
+
+| 解析度 $K$ | 有小幅度分項的保證 | 一般三項 | 多出的問數 |
+|---|---:|---:|---:|
+| 20 | 6 | 6 | 0 |
+| 21 | 6 | **7** | 1 |
+| 85 | 8 | **9** | 1 |
+| 100 | 9 | 9 | 0 |
+| 341 | 10 | **11** | 1 |
+
+**為什麼 21 層需要第七問？** [獨立驗證器](research/adaptivity_threshold/verify_obstruction.py) 讀入 [10,054 行證明](research/adaptivity_threshold/results/k21.proof)，在 3,786 個可行整數輸入上驗證所有實數門檻都無法保證六問內答對。沿著前兩問與零值一致的答案可保留一個較小的同類問題。因此若 85 層能用 8 問解決，21 層就能用 6 問解決，與證明矛盾。這個推理可反覆套用到無限多個解析度。
+
+結合新的上界，**85 至 127 層都精確需要 9 問**。合計容許誤差恰好等於領先差距時，128 層也成立。129 層仍可能需要 9 或 10 問。[下界推導](research/adaptivity_threshold/paper/depth.tex) · [上界與證明格式](research/adaptivity_threshold/paper/geometry.tex) · [各深度適用區間](research/adaptivity_threshold/results/windows.csv)
 
 ![三項因素在容許誤差達到領先差距時，固定題組從 3 問跳至 200 問，自適應從 3 問變成 9 問。右圖標出已證明最優的區間。](research/adaptivity_threshold/phase.png)
 

@@ -88,16 +88,17 @@ def phase():
         )
     b.scatter([100], [9], color=teal, edgecolor="white", linewidth=0.7, zorder=5)
     b.text(
-        100,
+        106,
         8.62,
-        "86–113",
+        "85–127",
         bbox=dict(facecolor="white", edgecolor="none", pad=0.8),
         color=teal,
         ha="center",
         fontsize=8,
         weight="bold",
     )
-    b.set_xticks([25, 50, 100, 150, 200])
+    b.scatter([21, 85], [7, 9], s=19, color=orange, zorder=6, label="Extra bit")
+    b.set_xticks([21, 50, 85, 127, 170, 200])
     b.set_yticks([6, 7, 8, 9, 10])
     b.set(
         xlabel=r"Resolution  $K=\lfloor B/\gamma\rfloor$",
