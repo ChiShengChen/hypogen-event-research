@@ -1,0 +1,51 @@
+\section{Explicit feedback to a language model}
+\label{sec:lm}
+Can a frozen text model use a numerical objective to correct the actual equation? This is a separate interface test. We append statistics to a shared prompt rather than rotating examples. We make no weight updates and request tool-free structured answers from a single hosted model alias, \texttt{gpt-6.1-terra}, at low reasoning effort. Individual provider weights cannot be inspected. Numerical feedback is computed outside the model.
+
+\paragraph{Design.}
+The 48 independent tasks use the same grammar, 12 fair sign columns, 12 rows, and additive noise $-1,0,1$ with probabilities $1/8,3/4,1/8$. Inputs are raw signs and integer responses. We show four tasks per call and request three distinct signed letters per equation. For each of 12 packets, one initial response seeds five separate revisions in fresh sessions. The second calls see identical evidence and initial answers. These 72 calls yield 288 valid equations. The five revision prompts differ only in feedback fields. Both score and vector conditions receive residual sum of squares (RSS). Self-review receives neither.
+
+\begin{table}[t]
+\centering
+\caption{Tool-free language-model pilot. Hits count exact raw equations out of 48. Edits differ algebraically from the shared draft. Loss is mean squared coefficient distance, lower is better. All five revisions preserve every initially correct equation.}
+\label{tab:text}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Input beyond the observations & Hits & Edits & Loss \\
+\midrule
+Initial request &13&--&3.125\\
+Draft only &17&5&2.750\\
+Draft and RSS &15&11&2.542\\
+Also $X^\top(y-Xh_0)$ &23&32&1.917\\
+Also permuted entries &18&30&2.708\\
+Also $X^\top y$ &24&30&1.333\\
+\midrule
+Projected gradient step &16&33&2.167\\
+Top correlations &12&43&1.792\\
+Exact minimizer &48&35&0.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Primary result.}
+The predeclared raw contrast between gradient and score is $8/48=16.67$ pp, 95\% interval $[6.25,27.08]$ pp. We averaged within packet, resampled 12 packets with replacement 10,000 times and enumerated every paired packet sign flip. Six packets improve and six tie, with $p=0.03125$ under the exchangeability null. This clears the pilot criterion. Raw and two-way selected hit counts coincide for every language arm. The extra exact hits arise in the new proposals.
+
+\paragraph{Attribution.}
+Shuffling the displayed gradient entries preserves their histogram and creates misleading feedback. The aligned arm has five more hits, but the packet sign-flip result is inconclusive ($p=0.0625$). Against self-review the difference is 12.50 pp with interval $[-4.17,27.08]$. Against the static statistic $X^\top y$ the difference is $-2.08$ pp with interval $[-18.75,14.58]$. These planned secondary diagnostics are imprecise. In particular, $X^\top(y-Xh_0)=X^\top y-X^\top Xh_0$ shows that both vectors are computable from the same context. One can plausibly benefit from outsourced arithmetic alone. The static statistic helps without needing to align an update to a particular draft.
+
+\paragraph{A concrete repair.}
+In packet 0, task p, the proposed $-A+C-I$ has RSS 26. The gradient field displays $-12$ at $H$ and $+14$ at $I$. Both the gradient and static revisions return $-A+C-H$, the generating equation, with RSS 2. Score-only and self-review keep the old proposal. The solver also recovers this rule. The example illustrates the distinction between detecting an error and localizing it. It cannot identify the model's internal computation.
+
+\paragraph{Cost and limitations.}
+The score and gradient arms used 8,074 and 13,353 output tokens respectively, and the static arm used 12,206. The gradient and permuted arms used 141,305 and 141,301 input tokens, including common runtime instructions. The comparison matches calls and starting hypotheses, with unequal realized tokens. One invocation per packet and arm cannot identify sampling variance separately. The model alias, small number of packets, finite grammar, and one family of synthetic equations limit external validity.
+
+\paragraph{Why the static control matters.}
+For fixed $X$ and draft $a$, the two truthful feedback vectors are in bijection by translation by $X^\top Xa$. Both encode all pairwise objective differences because
+\[
+ L_D(h)-L_D(b)=(h-b)^\top X^\top\!\left[X(h+b)/2-y\right].
+\]
+Neither adds information conditional on the full observations. They shift different arithmetic outside the model. Moreover, the scalar RSS cannot reveal which coordinate caused a mismatch. For orthogonal, equal-norm columns any two true rules at equal distance from a draft produce equal noiseless scores, even when they require different repairs. This limits a decoder that only retains the scalar. The model here can always consult the raw rows.
+
+\paragraph{Exploratory combination.}
+A post hoc replay considers all ten pairs of distinct revisions alongside the common draft. Gradient and static agree on 17 correct equations. Six additional tasks are correct only under the gradient and seven only under the static statistic. Choosing minimum RSS in this three-call pool recovers 30/48. The other nine combinations yield 19 to 26. This is a best observed pair chosen after looking at the outcomes, with no second draw from the same method. Any claim of complementary search needs fresh packets and an equal-budget duplicate-arm control.

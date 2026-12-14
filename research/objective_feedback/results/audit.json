@@ -1,0 +1,55 @@
+{
+  "parameters": 70308,
+  "models": {
+    "101": "4248d7d2f97215e04b386b063fe30f051453d243441f0dcc24569662ca6d1c9b",
+    "202": "8dbd2ab28b90df4190b8b3052eed70a406699d030a666adaa75a254f08266315",
+    "303": "0d37b4a39ba63e6e29c0bfe6d9e07c280dd37f469be72813050fab49fb34f2a4"
+  },
+  "torch": "2.15.0+cpu",
+  "numpy": "2.3.5",
+  "arms": [
+    "original",
+    "independent",
+    "balanced",
+    "concentrated",
+    "response",
+    "unrelated",
+    "shuffled"
+  ],
+  "solvers": [
+    "marginal",
+    "least_squares",
+    "enumeration"
+  ],
+  "regimes": {
+    "normal": [
+      4096,
+      15001
+    ],
+    "binary": [
+      2048,
+      15003
+    ],
+    "correlated": [
+      2048,
+      15004
+    ],
+    "noisy": [
+      2048,
+      15005
+    ]
+  },
+  "max_gram_error": {
+    "normal": 8.526512829121202e-14,
+    "binary": 7.105427357601002e-14,
+    "correlated": 2.8421709430404007e-13,
+    "noisy": 1.9895196601282805e-13
+  },
+  "max_float32_error": {
+    "normal": 1.1125315168669658e-05,
+    "binary": 9.435168848881403e-06,
+    "correlated": 2.6590627044242865e-05,
+    "noisy": 2.5034077566488122e-05
+  },
+  "unchanged_after_evaluation": true
+}

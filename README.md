@@ -172,6 +172,23 @@ $$
 
 ![Astra 編號 8 的封包的容量案例，修訂後可見錯誤從五降至四，未見錯誤從九升至十一](research/in_context_objectives/results/figures/example.svg)
 
+### 模型看到分數後，能否提出更好的假說？
+
+[Can Mathematical Objectives Guide In-Context Hypothesis Generation without Parameter Updates?](research/objective_feedback/README.md) · [英文論文草稿](research/objective_feedback/paper/main.pdf) · [Overleaf 原始檔](research/objective_feedback/Overleaf.zip) · [逐題核對](research/objective_feedback/results/language_rows.csv)
+
+給定 12 筆觀測，模型要從 12 個變數寫出三項帶正負號的方程式。48 題共用各自的初稿，程式只用題目已提供的數據算回饋。下表直接評改稿，沒有先挑分數最高的一稿。
+
+| 提交給模型的回饋 | 完整找回隱藏方程式 | 比初稿多解出 |
+|---|---:|---:|
+| 初稿 | 13/48 | — |
+| 自行覆核 | 17/48 | 4 |
+| 誤差平方和 | 15/48 | 2 |
+| 總分與逐項修正方向 $X^\top(y-Xh_0)$ | 23/48 | 10 |
+| 總分與打亂順序的修正方向 | 18/48 | 5 |
+| 總分與固定統計量 $X^\top y$ | 24/48 | 11 |
+
+梯度組相對總分組多答對 8 題，差 **16.67 個百分點**（12 批配對，95% 區間 6.25 至 27.08，雙尾 $p=0.03125$）。固定統計量也能做到相近的成績，尚不能把改善歸因於依初稿調整回饋。這是獨立的合成方程式試驗，與上方 A0–A6 的財務情境計畫分開。正式工作台維持原設定。
+
 ### 在工作台實際修訂假說
 
 「概覽」下的「依證據重選與修訂假說」可以只做重選，或讓模型修訂兩輪。程式從全部合格卡片中選最多三張，把分數、缺少的欄位、證據重疊和上一輪結果交給模型。新稿須通過來源和數字檢查。原報告保留，覆核結果可另存 JSON。API 為 `POST /reports/{id}/revisions/{v}/hypothesis-review`，`rounds` 預設 0，指定 1 或 2 才會呼叫模型。

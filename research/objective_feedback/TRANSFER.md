@@ -1,0 +1,8 @@
+## Transfer study • exploratory
+
+Record the protocol before examining neural performance. Use the final three checkpoints from the controlled experiment. Hold the scoring rule and grammar fixed. The target now has real observed labels and generally has no exact representation. Each equation defines a threshold classifier by its sign (zero predicts positive). The objective preserved here is the support **surrogate squared loss**, with external performance measured by balanced accuracy on untouched records.
+
+- Use scikit-learn bundled Wine (class 0 vs rest, first 12 attributes), WDBC (dataset label 1 vs 0, first 12 attributes) and Digits (odd vs even, middle three rows of a 4×4 block-averaged image, i.e. rows 1–3 zero based). Preserve dataset order before splitting. No download, pretrained feature extractor or tuning.
+- In each dataset use 60% stratified support bank and 40% shared query split with random state 713. Normalize feature columns on the bank only, guard constants with scale one. Score responses are ±√3. Shuffle the bank once per dataset with NumPy seed 714 and partition into disjoint 12-row supports. Drop the final incomplete block. No query labels used to choose equations or preprocess data.
+- Use all arms and solvers from PLAN.md. Report average raw and selected balanced accuracy separately by dataset with no pooled significance test. Variation over supports conditions on a reused test set. Comparing with exhaustive surrogate fitting gauges task mismatch. A simple full-feature ridge regression on each support serves as a different-capacity comparator.
+- This study asks whether the mechanism helps when labels are real. It carries no clinical interpretation. Results cannot support a claim about natural-language hypotheses.
