@@ -234,6 +234,14 @@ $$
 
 ![Astra 編號 8 的封包的容量案例，修訂後可見錯誤從五降至四，未見錯誤從九升至十一](research/in_context_objectives/results/figures/example.svg)
 
+### 不給運算子清單，兩個模型能從範例找回規則嗎？
+
+[V3 跨模型實驗與重現方式](research/objective_feedback/v3/README.md) · [8 頁英文稿](research/objective_feedback/v3/paper/main.pdf) · [Overleaf](research/objective_feedback/v3/Overleaf.zip?raw=1) · [1,584 份原始輸出與 token ID](research/objective_feedback/v3/results/responses.zip?raw=1)
+
+Qwen2.5-Coder-0.5B-Instruct 與 SmolLM2-360M-Instruct 各解同一批 72 題，每個三次生成策略固定 624 個輸入位置、72 個輸出 token。逐筆誤差回饋完整命中 **2.78%**，重新生成 **4.86%**。兩個模型合計只曾找回 36 條規則中的 4 條，尚無證據支持對齊回饋有優勢。
+
+額外搜尋允許替換初稿中的一個運算子，命中率升至 11.81%。把搜尋後的候選借給其他題目再重新篩選，平均仍有 11.50%。這項對照指出，搜尋本身能解釋大部分提升。
+
 ### 模型看到分數後，能否提出更好的假說？
 
 [Can Mathematical Objectives Guide In-Context Hypothesis Generation without Parameter Updates?](research/objective_feedback/README.md) · [英文論文草稿](research/objective_feedback/paper/main.pdf) · [Overleaf 原始檔](research/objective_feedback/Overleaf.zip) · [逐題核對](research/objective_feedback/results/language_rows.csv)

@@ -1,0 +1,121 @@
+\appendix
+\section{Target functions and evaluation}\label{app:targets}
+The following is the evaluator's complete target inventory in Python notation. Each row is one stratum. Within each stratum the benchmark samples the same number of panels per function. The assignment of individual task identifiers is the row-major order of the entries below. The two draws per rule may share some inner points by chance. Training on these tasks or updating from one task to the next is prohibited in our protocol.
+
+\begin{table}[h]
+\centering
+\caption{Hidden rules. Each row spans six distinct functions. Python uses floor division for double slash, the caret for bitwise XOR and the ampersand for bitwise AND.}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Group & Python expressions\\
+\midrule
+Affine & \texttt{x+y, x-y, y-x,}\\
+ &\texttt{2*x+y, x+2*y, x+y+1}\\
+Product& \texttt{x*y, -x*y, 2*x*y,}\\
+ &\texttt{x*y+1, x*(y+1), (x-1)*y}\\
+Order & \texttt{max(x,y), min(x,y), abs(x-y),}\\
+ &\texttt{abs(x+y), max(x-y,0),}\\
+ &\texttt{min(abs(x),abs(y))}\\
+Integer &\texttt{(x+y)//2, (x+y)\%2, x\%3+y,}\\
+ &\texttt{x+y\%3, x\string^y, x\&y}\\
+Quadratic &\texttt{x*x+y, x+y*y, x*x+y*y,}\\
+ &\texttt{x*x-y*y, (x+y)**2, (x-y)**2}\\
+Composed &\texttt{abs(x*y), abs(x)+abs(y),}\\
+ &\texttt{max(x,y)**2, min(x,y)+1,}\\
+ &\texttt{x*y+x+y, (x-y)*(x+y+1)}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Bounded interpreter.}
+We parse a single Python expression and traverse its abstract syntax tree. We never execute the source with Python eval or exec. The evaluator implements arithmetic, comparisons, unary operators, bitwise operators, conditional expressions, minimum, maximum, rounding, absolute value and a small set of numeric functions. Numeric inputs are integers. Every intermediate magnitude must be finite and at most $10^6$, with absolute powers at most six. The parser caps the source at 160 characters and 70 syntax nodes. It rejects side effects, arbitrary attribute access and unrecognized names. This defines an open set of possible strings under a restricted execution model. It will reject some correct Python programs.
+
+\paragraph{Failure accounting.}
+If the initial expression is undefined on a visible example, the revision sees an invalid marker and statistics for zero predictions. The original draft is ineligible. At selection time, a candidate that fails any support point has infinite loss and scores zero. If every candidate fails, the whole pool scores zero. For an otherwise eligible candidate, an undefined query value counts as a point error and prevents full recovery. Neither the selector nor a prompt sees any query value.
+
+\section{Tokens, streams and verification}
+\paragraph{Parameters.}
+We use NumPy's default random generator with seed 26121581 to construct the panels. The shift is uniform on one through seven, with seed 26121582. Model streams are indexed by model, panel and slot, using distinct seeds. Seed 26121583 defines the paired stratified bootstrap. Each model has a separate tokenizer. We retain every prompt, raw continuation, token ID, sampled piece, seed, padding length and parsed answer. One extra format check used a different function before the study. Timing replays reuse the initial sequence and are excluded from estimates.
+
+\paragraph{Isolation.}
+All branches in one batch have distinct sequence IDs. Only identical token prefixes share key--value entries. Once the prefix diverges, a sequence can attend to its own history and the common prefix only. We reset the cache at each new generation batch. Continuing to sample after an answer terminator spends the fixed allocation. It cannot affect the chosen expression. We discard all later lines without attempting to repair an incomplete first line. Cached input positions count toward each policy, so the budget is defined at the level of tokens supplied to a model. An implementation may internally share work.
+
+\paragraph{Model artifacts.}
+We use the \href{https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF}{Qwen2.5-Coder-0.5B-Instruct GGUF} and the \href{https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF}{SmolLM2-360M-Instruct GGUF} files. SHA-256 hashes, revisions and retrieval code accompany the study. CPU inference uses llama-cpp-python 0.3.38. After the first blocks we reduced worker threads from seven to four to limit CPU contention. Replaying the initial twelve streams with one, two and four threads gave the same sampled IDs. The archive is the basis for exact offline reproduction. Floating-point kernels can differ across environments.
+
+\paragraph{Independently checking the budget.}
+The offline evaluation starts from the archived token records. It reconstructs the prompts using only each panel and the actual model draft, recomputes the first line and checks all lengths, repetitions and seeds. A separate pass with both original tokenizers reconstructs the input IDs, checks every output piece, and verifies the end-of-sequence IDs. All query and selection results can be obtained without downloading the weights.
+
+\section{Statistical and algorithmic details}
+\paragraph{Empirical mixture.}
+For an ordered pair $a,b$ of proposals let $s(a,b)$ denote the hidden success of the candidate with lowest support error in $(D,a,b)$. Let $s^*(a,b)=(s(a,b)+s(b,a))/2$. The estimated accuracy on a single model--panel pair is
+\[
+ \widehat A_{GT}=\tfrac14\sum_{i=1}^2\sum_{j=1}^2 s^*(G_i,T_j),
+\quad \widehat A_{GG}=s^*(G_1,G_2).
+\]
+The other repeats are analogous. The mixed estimator integrates over choices of slots for a fixed two-revision policy. Fractional recoveries are expected. Query accuracy never chooses which pair to keep.
+
+\paragraph{Finite coverage difference.}
+For binary hits $d,g_1,g_2,t_1,t_2$, inclusion--exclusion gives the per-instance difference from mean repeat coverage as
+\[
+ (1-d)\left(\frac{g_1g_2+t_1t_2}{2}
+ -\frac{(g_1+g_2)(t_1+t_2)}4\right).
+\]
+Even if the two channels have equal success probability, their empirical hit counts can differ. This expression multiplies different draws within a channel. Squaring a difference between two noisy empirical rates would assign a positive contribution to sampling variability.
+
+\paragraph{Short expression baseline.}
+Starting from $x,y,0,1,2,3$, we generate programs with up to two operations in increasing order of operator count. Unary operations are negation and absolute value. Binary operations are addition, subtraction, multiplication, floor division, remainder, bitwise AND, OR, XOR, minimum and maximum. We remove direct symmetric duplicates for commutative operations. We do not deduplicate expressions using hidden answers. The evaluator chooses minimum support error, then earlier enumeration order. The search considers 21,633 syntactic expressions per episode. Its computational budget and the supplied operation set differ from those of the text models.
+
+\paragraph{Reassignment and truncation.}
+Candidate reassignment keeps the generator's full set of proposals from a single source per comparison. It does not mix drafts from one rule and revisions from a different rule. The truncation diagnostic applies the same parser to the first 8, 12, 16 or 24 archived output tokens. The prompts already contain the full draft when applicable. This sensitivity check concerns answer extraction and cannot estimate a new, shorter generation policy.
+
+\paragraph{One-operator control.}
+Binary replacements are addition, subtraction, multiplication, true and floor division, remainder, exponentiation, bitwise AND, OR, XOR, minimum and maximum. Unary replacements are positive sign, negative sign and absolute value. We traverse the draft in pre-order and make at most one replacement per candidate. The original draft is first. We collapse exact syntactic duplicates and assign an empty list to a draft that fails on its original support. We do not fit constants or change leaves. This check was specified after the SmolLM2 outputs were available. The functions used in it were generated under the original protocol.
+
+\newpage
+\section{A recorded prompt and its revisions}
+Qwen panel 59, with padding omitted and the residual vector wrapped for display.
+\begingroup\scriptsize
+\begin{verbatim}
+Fit all rows x,y:f(x,y) exactly.
+1,1:0
+-4,3:49
+2,3:1
+-3,4:49
+4,0:16
+1,-3:16
+2,1:1
+-1,3:16
+Improve draft: x**2 - y**2
+Squared error sum: 6092
+Target minus draft by row:
+0,42,6,56,0,24,-2,24
+One expression only.
+\end{verbatim}
+\endgroup
+
+The system text was \emph{Infer a simple formula. Write Python.} The assistant prefix opens a Python code block, declares \texttt{def f(x, y):} and ends in the keyword \texttt{return}. In the target-vector prompt the corresponding field is \texttt{Targets by row: 0,49,1,49,16,16,1,16}. No target label or operation name is supplied.
+
+\begin{table}[h]
+\centering\small
+\caption{All draws for panel 59, grouped only where identical. Tokens count the first line. All eleven draws had 24 generated positions. SSE is measured on the eight visible pairs.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Slot & First line & SSE& Tokens\\
+\midrule
+Draft &\texttt{x**2 - y**2}&6092&7\\
+$F_1,F_2$&\texttt{x * y}&8447&3\\
+$C_1,C_2$&\texttt{x**2 - y**2}&6092&7\\
+$G_1,G_2$&\texttt{x**2 - y**2}&6092&7\\
+$P_1,P_2$&\texttt{x**2 - y**2}&6092&7\\
+$T_1$&\texttt{x**2 - y**2}&6092&7\\
+$T_2$&\texttt{(x - y)**2}&0&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We selected this example after analysis. On the visible pair $(-4,3)$, the draft gives $16-9=7$ while the target is 49. The aligned feedback reports the correct signed discrepancy of 42. Both residual continuations preserve the wrong expression. Only the second target-vector draw corrects the formula.
+
+\paragraph{Isolation check.}
+For each family we batched one residual and one target-vector prompt for the first panel. We changed five tokens in the second branch after the common prefix, keeping positions and sequence identifiers fixed. In both checks the maximum change in the first branch's next-token logits was exactly zero. The changed branch had maximum absolute logit differences of 0.69 (Qwen) and 1.14 (SmolLM2).

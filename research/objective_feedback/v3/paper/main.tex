@@ -1,0 +1,256 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage{iftex}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{icml2026}
+\ifXeTeX
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{Liberation Serif}}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, 15 December 2026. Open expression generation with fixed token budgets.}
+\makeatother
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pg}{\phantom{0}}
+\icmltitlerunning{Can Mathematical Objectives Guide In-Context Hypothesis Generation?}
+\begin{document}
+\twocolumn[
+\icmltitle{Can Mathematical Objectives Guide In-Context\\Hypothesis Generation without Parameter Updates?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{withheld}
+\vskip .24in
+]
+\printAffiliationsAndNotice{}
+\input{abstract}
+
+\section{What did a feedback vector teach the model?}
+
+Consider the following programming problem. Eight triples specify how a hidden function maps two integers to a third. A generator begins a Python function, writes an expression and hands the expression to an evaluator. The evaluator can return a single loss or eight signed errors. How should we tell whether the second display helps?
+
+Three features of this question complicate an answer. First, a generator may frequently propose $x+y$ or $xy$ for unrelated problems. If those rules occur in a benchmark, a selector can recover some of them without any task-specific generation. Second, a prompt that elicits longer answers can give one approach more computation. Third, recovery depends on both the proposal set and the quality of a selection rule. A loss-guided proposal can differ from the draft and fit the data better yet fail on every input outside the observed range.
+
+Our starting point was a sparse equation study. Given a known dictionary of signed terms, a prompt could display either the negative residual gradient $Z^\top(y-Zh_0)$ or a fixed correlation $Z^\top y$. In an initial 48-task pilot, the best post hoc combination of prompts recovered 30 rules. In a separate 96-task comparison, one sample per channel again gave 62.5\% recovery. Repeating the second channel reached 67.7\%. That comparison used two aliases in one hosted family with different tasks and uneven amounts of generated text. Each rule had exactly three terms chosen from a supplied dictionary.
+
+Here we remove the supplied dictionary. Each model sees the same examples and must express its choice of operations in source code. No operator menu or target family is shown. We intervene on the vector of predictions, where a gradient exists even if an equation contains a discrete operation. We replicate the full experiment in two pretrained families with an identical number of input positions and decoding steps. The output is evaluated on a finite domain, including points that require extrapolation. Our claims concern the behavior of a generated function over that domain.
+
+We also ask a concrete diagnostic question. What if the selector received an equally large candidate pool generated for a different target? We derive a ceiling on exact recovery in that experiment, even when the selector knows the correct rule. This separates the need for task-specific proposals from the additional value of supplying structured feedback.
+
+\section{Objective feedback in prediction space}
+Let $S=\{(x_i,y_i,z_i)\}_{i=1}^s$ consist of examples, where $z_i=f_*(x_i,y_i)$ and $s=8$. A hypothesis $h$ is a single executable expression in $x,y$. It induces a prediction vector $p_i=h(x_i,y_i)$. At inference time we compute
+\[
+  L(p)=\tfrac12\sum_{i=1}^s(z_i-p_i)^2,\qquad
+  -\nabla_p L(p)=z-p.
+\]
+This derivative is taken with respect to the eight predictions. We make no differentiability assumption about the expression or the generator. In particular, a model may propose a minimum, a remainder or a bitwise operation. Every feedback field is determined by the examples, draft and an independent control shift. It conveys no new measurement of the hidden function.
+
+\paragraph{Six policies.}
+All policies start from the same draft for each model and task. We then generate two candidates in separate continuations of the chosen prompts. An $F$ draw repeats the original request, with no access to the draft. The other channels all receive the draft and its sum of squared errors. $C$ gives this scalar alone. $G$ adds the signed error for each row in order, $P$ applies a nonzero cyclic shift to that same vector under the same label, and $T$ adds the targets in order. The latter equals the negative gradient at zero. We round the vectors and clip to $[-99,99]$. The displayed score uses unrounded predictions and six significant digits. The selector uses unrounded errors.
+
+The five repeat policies $FF,CC,GG,PP,TT$ allow two draws each. The mixed policy $GT$ uses one of each indicated type. We retain the lowest support error among the draft and its two revisions, giving priority to the earlier candidate in a tie. Every comparison has the same three-candidate capacity. Revision draws always refer back to the original draft.
+
+\paragraph{Why both a shifted and a scalar control?}
+The shifted field matches the actual numerical content of the correction vector but disrupts the mapping to the rows. Uniform errors are unaffected and a shift can preserve some entries. A gain over $P$ could arise solely because misleading errors hurt. A gain over $C$ alone could arise from the number of displayed values. We require simultaneous improvement over both. Even that would establish an effect of a presentation, without identifying an internal optimization algorithm.
+
+\section{Identifying task-specific proposals}
+\label{sec:bound}
+We first treat the generator as a distribution over lists of functions. It can produce duplicate functions and invalid strings. The selector may apply any procedure to a list but must return one of its members. Let $J$ be a uniformly chosen hidden rule among $R$ known to the evaluator. $B$ is a query set common to every task, omitted from all prompts.
+
+\begin{theorem}[A ceiling for task-independent proposals]\label{th:bound}
+Suppose the $R$ target vectors on $B$ have pairwise Hamming distances at least $d>0$. Let $\mathcal H$ be a random list of at most $K$ functions. A success requires at most $b$ mistakes on $B$, where $2b<d$. Write $q$ for the probability of success under a selector. If $\mathcal H$ is independent of $J$, then
+\begin{equation}
+ q\leq\frac{\E c_b(\mathcal H)}{R}\leq\frac{K}{R},
+\end{equation}
+where $c_b$ counts distinct targets within $b$ mistakes of at least one list member. For an arbitrary joint law, set $r=\E c_b(\mathcal H)/R$. When $q>r$,
+\begin{equation}
+ I(J;\mathcal H)\geq D_{\rm Ber}(q\Vert r).
+\end{equation}
+The selector may observe any information about the target.
+\end{theorem}
+\begin{proof}
+A single output cannot be within $b$ mistakes of two targets by the triangle inequality. The same conclusion holds with a numerical acceptance tolerance below half the smallest separation between distinct coordinate labels. Undefined outputs count as mistakes. Hence $c_b\leq K$. Under the product of the two marginals, the event that some list member is close to the target has probability $r$. It is necessary for the selector to succeed. Under the joint law let this event have probability $u\geq q$. Mapping both laws to the event and applying data processing to relative entropy gives $I(J;\mathcal H)\geq D_{\rm Ber}(u\Vert r)$. Bernoulli divergence is increasing in its first argument above $r$.
+\end{proof}
+
+The construction below gives $R=36$ and a common outer grid of 208 points. The minimum pairwise distance is 96, verified over all 630 pairs of functions. Consequently a task-independent three-candidate list has at most $3/36=8.33\%$ expected exact recovery even if its selector sees the truth. The same ceiling holds for up to 47 outer-grid mistakes. A single draft has a ceiling of $1/36$. The bound is about expectations under independence. An observed percentage above it in a small sample is not a statistical test. We do not estimate the generator's mutual information by inserting an empirical frequency into the bound.
+
+\paragraph{Candidate reassignment.}
+In an exploratory check we hold model, support-panel index and policy fixed. Each recipient receives the ordered candidates from each of 36 source rules in turn, including itself. We recompute loss on the recipient support and evaluate on the recipient queries. Averaging all source--recipient pairs gives a product law on this finite sample. It preserves the complete list, including dependencies between a draft and its rewrites. It also preserves each selector's access to the correct support. We report both selected accuracy and oracle coverage. The latter can fall well below the ceiling if proposals duplicate one another or fail to represent any target.
+
+\subsection{The extra value of mixing}
+For policy $j$, let $O_j$ denote the probability of generating at least one correct function, $A_j$ the accuracy of the rule chosen by the selector and $M_j=O_j-A_j$ the missed opportunity. For any quantity $X$ write $\Delta X=X_{GT}-(X_{GG}+X_{TT})/2$. Then
+\begin{equation}\label{eq:accounting}
+A_{GT}-\max(A_{GG},A_{TT})
+=\Delta O-\Delta M-\frac{|A_{GG}-A_{TT}|}{2}.
+\end{equation}
+The identity follows by writing the maximum as the mean plus half the absolute gap. The term on the right charges the mixed strategy for using one fewer draw from the stronger repeat. A comparison with just the average omits that cost.
+
+For independent revisions conditional on task, model, observations and draft, with success probabilities $p_G,p_T$ and draft hit $D$, inclusion--exclusion gives
+\[
+ \Delta O=\tfrac12\E\!\left[(1-D)(p_G-p_T)^2\right].
+\]
+The finite-sample estimate can have either sign. The accounting in Eq.~\eqref{eq:accounting} remains exact on the observed pools with any dependence. We never treat alternative pairings of the same draws as additional observations.
+
+\section{Experimental design}
+\paragraph{Rules and examples.}
+The evaluator uses six groups of six functions. Table~\ref{tab:tasks} shows examples. We sample two panels per rule, each with eight distinct integer input pairs from $[-4,4]^2$. We redraw any panel with constant outputs or one on which a second target from the study would also fit exactly. These rejections use no model outcomes. They ensure that the support distinguishes the designated rule among the 36 targets. Other legal expressions can still fit all eight rows.
+
+\begin{table}[t]
+\centering\small
+\caption{Evaluator-side rule groups. The model receives raw rows only. Appendix~\ref{app:targets} lists all functions.}
+\label{tab:tasks}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Group & Examples\\
+\midrule
+Affine & $x-y,\ 2x+y$\\
+Product & $xy,\ x(y+1)$\\
+Order and distance & $\max(x,y),\ |x-y|$\\
+Integer & $(x+y)\bmod 2,\ x\ {\rm XOR}\ y$\\
+Quadratic & $x^2+y^2,\ (x-y)^2$\\
+Composed & $|x|+|y|,\ \max(x,y)^2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hidden tests.}
+The primary outcome is agreement at all 73 unseen inner points and all 208 outer points in $[-8,8]^2\setminus[-4,4]^2$. Each output must match within absolute tolerance $10^{-9}$. We additionally report point accuracy and complete inner and outer recovery separately. A different formula with the same predictions receives full behavioral credit. Passing these tests does not imply equality for all integers. The score is strict on the unseen points and does not require zero support error. The released tables also report success on all 289 grid points.
+
+\paragraph{Two independent model families.}
+We use Qwen2.5-Coder-0.5B-Instruct (Hui et al., 2024) and SmolLM2-360M-Instruct (Ben Allal et al., 2025). Both use Q4\_K\_M CPU weights. Each receives all 72 panels using the same English text and function prefix. No external tools or model updates are allowed. The fields differ only as specified by each channel and the model's own draft. No examples of solved expressions, primitive list, constraints on operator count or family names appear in the prompt.
+
+\paragraph{Token accounting.}
+We place the chat framing, user text and a Python completion prefix in 208 native token positions, with right padding by single space tokens inside the user field. We sample exactly 24 token positions, using the top 32 logits and temperature $0.65$. We score the first line ending at a newline, end token or the limit. All later tokens are discarded, with no resampling. Thus one policy consumes $3(208+24)=696$ token positions, including 72 generated tokens. The archive records all token IDs, decoded pieces, padding and the number of tokens intersecting the answer. Padding is visible to the model and could affect performance. Fixed positions do not imply equal FLOPs, wall-clock time or length of the expression. We check unpadded lengths separately.
+
+\paragraph{Paired comparisons.}
+Each model--panel pair produces one draft and ten further draws (two per channel). We evaluate each $G_i,T_j$ pair separately, average both revision orders and average those four pair scores. The same two orders are averaged in every repeat policy. This yields 1,584 actual sampled sequences across both models. Each strategy uses a subset of the same archive. A strategy never selects among all eleven candidates.
+
+Our public, time-ordered protocol locked four contrasts before generating study outputs. We average both panels and both named models within each rule. With 20,000 paired bootstrap draws we sample six rules with replacement within each of the six groups. Four two-sided 98.75\% percentile intervals implement the Bonferroni allocation. We require positive lower limits for both $GG-PP$ and $GG-CC$ to claim an aligned-feedback gain, and both $GT-GG$ and $GT-TT$ for mixing. We also require the corresponding point estimates to have positive signs in both models for a cross-family interpretation. The rules are deliberately curated. Intervals measure sensitivity to task composition within those groups. Two models cannot support inference over model families.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{selection.png}
+\caption{Exact recovery over 281 query inputs. Numbers identify selected recovery. Filled points and open circles coincide because the selector misses no exact functions. The red mark shows the result of reassigning the complete pool to a uniformly chosen target and recomputing support losses. Each family saw all 72 panels.}
+\label{fig:own}
+\end{figure*}
+
+\section{Results}
+\subsection{Correct functions are rarely proposed}
+
+Table~\ref{tab:main} gives all matched policies. The most successful policy for Qwen is restarting twice. For SmolLM2 it is the deliberately shifted feedback. On the pooled benchmark these two policies tie at 7 of 144 model--panel combinations. Each family recovers just 2 of 72 with aligned residuals. Both families also recover 2 of 72 from their initial drafts. The matched tests do not establish an advantage for alignment or for mixing.
+
+\begin{table}[t]
+\centering\small
+\caption{Exact recovery in percent. Point accuracy averages correctness over all unseen inputs, also in percent. The draft is a one-call reference. Each remaining row uses the same three-call allocation.}
+\label{tab:main}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Qwen & Smol & Pooled & Point\\
+\midrule
+Draft &2.78&2.78&2.78&7.16\\
+\midrule
+Restart $FF$&6.94&2.78&4.86&11.76\\
+Scalar $CC$&4.17&2.78&3.47&8.13\\
+Shifted $PP$&4.17&5.56&4.86&9.57\\
+Residual $GG$&2.78&2.78&2.78&7.81\\
+Mixed $GT$&4.17&2.78&3.47&8.40\\
+Targets $TT$&5.56&2.78&4.17&8.96\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The limiting step.}
+Among 792 generated expressions for each family, 776 Qwen and 767 SmolLM2 expressions are evaluable on support. All three-candidate policies always have an eligible answer. Across the two families, 45 individual outputs are exact. These successes correspond to just four distinct functions, $x+y$, $xy$, $x^2+y^2$ and $(x-y)^2$. They occur in ten model--panel combinations across all eleven slots. In the other 134 combinations a perfect selector over every recorded draw would still fail. No three-candidate policy loses a correct hypothesis during selection. These observations locate a severe floor in generation.
+
+\paragraph{Uncertainty.}
+The four pooled differences and intervals are in Table~\ref{tab:infer}. Between 33 and 35 of the 36 rule-level contrasts are exactly zero. The intervals describe the limited variation present in the study. They are particularly fragile for rare binary events. A confidence limit exactly at zero can be induced by resampling many tied rules. A failed superiority test does not establish equivalence or a benefit of wrong feedback.
+
+\begin{table}[t]
+\centering\small
+\caption{Paired differences in percentage points. Each row pools the two panels and both families within each rule before resampling. The last column counts rules with a nonzero difference.}
+\label{tab:infer}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Contrast & Difference & 98.75\% interval & Nonzero\\
+\midrule
+$GG-PP$&$-2.08$&$[-4.86,0.00]$&3\\
+$GG-CC$&$-0.69$&$[-2.78,0.00]$&1\\
+$GT-GG$&$+0.69$&$[0.00,2.08]$&2\\
+$GT-TT$&$-0.69$&$[-2.08,0.00]$&2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which part of mixing failed?}
+Both $\Delta O$ and $\Delta M$ in Eq.~\eqref{eq:accounting} equal zero. The mixed policy exactly ties the mean of $GG$ and $TT$. The difference from the stronger repeat is the negative half gap, $-0.69$ percentage points. This differs from the supplied-dictionary study, where mixing improved coverage relative to the average repeat. Those studies have different generators, scoring rules and contexts. We cannot attribute the change to hiding operators alone.
+
+\paragraph{One concrete failure.}
+In panel 59 the true function is $(x-y)^2$. Qwen writes $x^2-y^2$, whose error sum is 6,092. Its two residual rewrites keep the draft. One of the two target-vector rewrites changes it to the true function. This single panel contributes half a hit to the mixed estimate and one to $TT$. No other panel in the full archive correctly recovers this particular rule. The appendix gives the exact input and both vectors.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.95\textwidth]{comparison.png}
+\caption{Left, the four prespecified comparisons with adjusted intervals. Right, pooled recovery within each rule group. Each cell averages six rules with two panels and two models. Zero entries in three complete rows indicate a lack of useful proposals on those families of functions.}
+\label{fig:groups}
+\end{figure*}
+
+\subsection{Task information versus common answers}
+
+Across 144 drafts, 45 behave like $xy$, 22 like $x+y$ and 19 like $x^2+y^2$ over the full grid. Together they account for 59.72\% of all drafts. The distinct candidate count per three-call pool is 2.40 for restarts and only 1.45 for residual revisions. A diverse pool could still consist of the same set of familiar guesses on every task.
+
+In the reassignment diagnostic, restart accuracy moves from 4.86\% on the intended tasks to 4.55\% on all source--recipient pairs. For aligned residuals, it moves from 2.78\% to 2.58\%. For mixed revisions it moves from 3.47\% to 2.60\%. The shifted condition shows a larger gap, 4.86\% versus 2.68\%, based on just seven successes. Figure~\ref{fig:own} reports these comparisons separately by family. Each unedited pool remains below the 8.33\% ceiling for task-independent lists. This ceiling is an upper bound on an expectation. Being below it cannot prove that the prompts convey no useful information.
+
+\paragraph{Extrapolation.}
+A less stringent metric shows a consistent penalty for leaving the observed range. For $FF$, individual-point accuracy falls from 16.70\% inside to 10.03\% outside. For $GG$, it falls from 11.90\% to 6.38\%. For $GT$, it falls from 12.49\% to 6.96\%. Exact recovery is identical on either region and their union for every matched policy. No policy recovers a target from the order, integer or composed groups (Fig.~\ref{fig:groups}).
+
+\paragraph{Length audit.}
+The two families each consume 164,736 input and 19,008 output positions across the full call inventory. Native re-tokenization reproduces every supplied ID and sampled piece. For all 144 model--panel combinations, $G$ and $P$ have identical input lengths even before adding whitespace. The cyclic shift gives an unchanged vector in seven cases, all retained. The mean number of tokens in the three first-line answers is 18.53 for $GG$ versus 19.42 for $PP$. Thirty-three of 1,584 continuations reach the 24-token cutoff without a line or end marker. Truncating each archived answer to 8, 12 or 16 tokens before parsing leaves the aggregate exact recovery rates unchanged for all six policies in both families. This diagnostic keeps revision prompts unchanged.
+
+\section{How much improvement comes from search?}
+
+\paragraph{A short expression search.}
+A separate enumeration considers 21,633 programs with at most two operations. It minimizes support squared error and recovers 54 of 72 panels on all hidden points. Seventeen panels admit multiple exact support fits with different grid behavior in the search language. The fixed enumeration order happens to resolve all of those in favor of a correct function. Its result shows that the examples can support substantially better recovery with additional computational structure. It has a supplied operator set and a much larger search budget.
+
+\paragraph{Can an external edit rescue a draft?}
+After seeing the first model's low recovery we added an exploratory diagnostic. Replace exactly one operator in each valid draft with an alternative of the same arity. Keep the operand order, leaf values and tree structure. Include the original expression and minimize visible error. We compare this with reassigning the entire edited list across tasks, and with starting every search at $x+y$. The reassignment preserves the number of candidates in aggregate. The fixed start uses just twelve candidates.
+
+\begin{table}[t]
+\centering\small
+\caption{Exploratory one-operator edits. Size includes the unedited draft and averages over valid and invalid starts. Recovery and reassigned recovery are percentages. The fixed start is the same for both families.}
+\label{tab:edit}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Starting expression & Size & Own & Reassigned\\
+\midrule
+Qwen draft &16.56&13.89&14.00\\
+SmolLM2 draft &28.28&9.72&8.99\\
+Both families &22.42&11.81&11.50\\
+Fixed $x+y$&12.00&19.44&19.44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Editing increases pooled recovery from 4/144 to 17/144. However, the difference from using edited lists generated for unrelated tasks is just 0.31 percentage points (Table~\ref{tab:edit}). The fixed start recovers 14/72. This is particularly favorable to the fixed start because several targets combine exactly the two leaves $x,y$. The comparison challenges the interpretation that search gains in this benchmark measure useful task-specific structure in an initial model proposal.
+
+\section{Related work and limitations}
+
+Qiu et al.\ (2024) study inductive reasoning through hypothesis refinement. Yang et al.\ (2024) condition language optimizers on solutions and scores. FunSearch (Romera-Paredes et al., 2024) couples language-generated programs with an external evaluator. Wang et al.\ (2026) analyze the trade-off between proposal diversity and fidelity in inference scaling. We isolate the roles of residual alignment, repeated sampling and the recipient's selector with an explicit token ledger. LLM-SRBench (Shojaee et al., 2025) evaluates scientific equations and addresses memorization. Our finite grid enables exhaustive behavioral comparisons but has no corresponding claim to scientific realism.
+
+Both models are small, quantized and evaluated with one template. They receive no worked examples and can only submit a single short expression. The task distribution favors familiar two-variable forms. Our replay validates the exact budgets and scoring without establishing that this prompt uses either model optimally. A larger study should first use separate development tasks to find a regime with appreciable recovery, then freeze the design before comparing stronger families and genuinely unfamiliar operators. The present floor prevents general conclusions about the value of residual information.
+
+\section{Conclusion}
+In this fixed-token open-expression study, aligned and mixed feedback both fail their designated comparisons. Across all draws only four of 36 targets ever appear correctly. External editing substantially improves the score, but almost the same improvement occurs after task reassignment. We recommend reporting what the generator can express, what the selector can recover, and how well the same candidate lists work on unrelated tasks.
+
+\section*{Impact statement}
+A correct fit to a few examples need not identify the generating process. This study uses synthetic data and an isolated expression evaluator. The results do not validate automated scientific or financial conclusions.
+
+\input{references}
+\bigskip
+\input{appendix}
+\end{document}
