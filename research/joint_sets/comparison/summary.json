@@ -1,0 +1,636 @@
+{
+  "seed": 20261216,
+  "history": {
+    "n": 18,
+    "candidates": 108,
+    "issuers": 6,
+    "orders": 720,
+    "attainable": 14,
+    "archive": {
+      "v12": {
+        "n": 54,
+        "stances": 36,
+        "revenue": 13,
+        "both": 11,
+        "hits": 19
+      },
+      "review": {
+        "n": 54,
+        "stances": 36,
+        "revenue": 13,
+        "both": 11,
+        "hits": 19
+      },
+      "quota": {
+        "n": 54,
+        "stances": 54,
+        "revenue": 18,
+        "both": 14,
+        "hits": 14
+      },
+      "joint": {
+        "n": 54,
+        "stances": 54,
+        "revenue": 18,
+        "both": 14,
+        "hits": 14
+      },
+      "revenue_joint_vs_review_WTL": [
+        5,
+        13,
+        0
+      ],
+      "both_joint_vs_review_WTL": [
+        3,
+        15,
+        0
+      ],
+      "both_delta_by_issuer": {
+        "AMD": 0,
+        "INTC": 1,
+        "MU": 1,
+        "NVDA": 0,
+        "QCOM": 0,
+        "TXN": 1
+      },
+      "issuer_two_sided_sign_flip_p": 0.25
+    },
+    "order_average": {
+      "v12": {
+        "n": 54,
+        "stances": 43.2,
+        "revenue": 14.4,
+        "both": 10.0,
+        "hits": 12.0
+      },
+      "review": {
+        "n": 54,
+        "stances": 43.077778,
+        "revenue": 13.855556,
+        "both": 9.555556,
+        "hits": 11.3
+      },
+      "quota": {
+        "n": 54,
+        "stances": 54,
+        "revenue": 18,
+        "both": 12.0,
+        "hits": 12.0
+      },
+      "joint": {
+        "n": 54,
+        "stances": 54,
+        "revenue": 18,
+        "both": 12.0,
+        "hits": 12.0
+      },
+      "revenue_joint_vs_review_WTL": [
+        18,
+        0,
+        0
+      ],
+      "both_joint_vs_review_WTL": [
+        12,
+        6,
+        0
+      ]
+    }
+  },
+  "simulation": {
+    "all": {
+      "v12_net": 0.41085138,
+      "v12_true": 1.47667943,
+      "v12_false": 1.52332057,
+      "v12_any": 0.86122235,
+      "v12_questions": 0.0,
+      "v12_cost": 0.0,
+      "review_net": 0.53886839,
+      "review_true": 1.51529741,
+      "review_false": 1.48470259,
+      "review_any": 0.86850663,
+      "review_questions": 0.0,
+      "review_cost": 0.0,
+      "neutral_stop_net": 0.56521922,
+      "neutral_stop_true": 1.25570133,
+      "neutral_stop_false": 1.23388201,
+      "neutral_stop_any": 0.79184876,
+      "neutral_stop_questions": 0.0,
+      "neutral_stop_cost": 0.0,
+      "neutral_fixed_net": 0.77224802,
+      "neutral_fixed_true": 1.33626991,
+      "neutral_fixed_false": 0.97345646,
+      "neutral_fixed_any": 0.83152762,
+      "neutral_fixed_questions": 1.0,
+      "neutral_fixed_cost": 0.06729167,
+      "neutral_ask_net": 0.79167536,
+      "neutral_ask_true": 1.3267638,
+      "neutral_ask_false": 0.94908086,
+      "neutral_ask_any": 0.83375908,
+      "neutral_ask_questions": 0.99801667,
+      "neutral_ask_cost": 0.06850645,
+      "marginal_stop_net": 1.26218509,
+      "marginal_stop_true": 1.48275846,
+      "marginal_stop_false": 0.53807488,
+      "marginal_stop_any": 0.85395006,
+      "marginal_stop_questions": 0.0,
+      "marginal_stop_cost": 0.0,
+      "marginal_ask_net": 1.32532903,
+      "marginal_ask_true": 1.519687,
+      "marginal_ask_false": 0.45541052,
+      "marginal_ask_any": 0.8625308,
+      "marginal_ask_questions": 0.61061501,
+      "marginal_ask_cost": 0.0409528,
+      "graph_stop_net": 1.26291171,
+      "graph_stop_true": 1.47790648,
+      "graph_stop_false": 0.53251018,
+      "graph_stop_any": 0.8547421,
+      "graph_stop_questions": 0.0,
+      "graph_stop_cost": 0.0,
+      "graph_ask_net": 1.33025005,
+      "graph_ask_true": 1.51612403,
+      "graph_ask_false": 0.44884628,
+      "graph_ask_any": 0.86397448,
+      "graph_ask_questions": 0.61086929,
+      "graph_ask_cost": 0.03919534,
+      "flipped_ask_net": 1.31032456,
+      "flipped_ask_true": 1.5165673,
+      "flipped_ask_false": 0.46681796,
+      "flipped_ask_any": 0.8605219,
+      "flipped_ask_questions": 0.60250536,
+      "flipped_ask_cost": 0.04024869,
+      "fixed": 1.32771484,
+      "fixed_questions": 0.63541667,
+      "greedy": 1.33018419,
+      "greedy_questions": 0.61086929,
+      "n": 96,
+      "neutral_stop_vs_review_WTL": [
+        31,
+        42,
+        23
+      ],
+      "neutral_ask_vs_neutral_stop_WTL": [
+        39,
+        48,
+        9
+      ],
+      "neutral_ask_vs_review_WTL": [
+        62,
+        18,
+        16
+      ],
+      "neutral_ask_vs_neutral_fixed_WTL": [
+        12,
+        79,
+        5
+      ],
+      "graph_ask_vs_graph_stop_WTL": [
+        36,
+        60,
+        0
+      ],
+      "graph_ask_vs_marginal_ask_WTL": [
+        15,
+        81,
+        0
+      ],
+      "flipped_ask_vs_marginal_ask_WTL": [
+        1,
+        82,
+        13
+      ],
+      "graph_ask_vs_fixed_WTL": [
+        18,
+        78,
+        0
+      ]
+    },
+    "independent": {
+      "v12_net": 0.46939818,
+      "v12_true": 1.50291667,
+      "v12_false": 1.49708333,
+      "v12_any": 0.87420012,
+      "v12_questions": 0.0,
+      "v12_cost": 0.0,
+      "review_net": 0.55314764,
+      "review_true": 1.51958333,
+      "review_false": 1.48041667,
+      "review_any": 0.87128138,
+      "review_questions": 0.0,
+      "review_cost": 0.0,
+      "neutral_stop_net": 0.42210095,
+      "neutral_stop_true": 1.1825,
+      "neutral_stop_false": 1.3175,
+      "neutral_stop_any": 0.75354479,
+      "neutral_stop_questions": 0.0,
+      "neutral_stop_cost": 0.0,
+      "neutral_fixed_net": 0.95693942,
+      "neutral_fixed_true": 1.45821042,
+      "neutral_fixed_false": 0.80307615,
+      "neutral_fixed_any": 0.87369382,
+      "neutral_fixed_questions": 2.0,
+      "neutral_fixed_cost": 0.12125,
+      "neutral_ask_net": 0.99453705,
+      "neutral_ask_true": 1.44947991,
+      "neutral_ask_false": 0.76257125,
+      "neutral_ask_any": 0.88292512,
+      "neutral_ask_questions": 1.99206667,
+      "neutral_ask_cost": 0.12028471,
+      "marginal_stop_net": 1.30695536,
+      "marginal_stop_true": 1.5875,
+      "marginal_stop_false": 0.57916667,
+      "marginal_stop_any": 0.88872396,
+      "marginal_stop_questions": 0.0,
+      "marginal_stop_cost": 0.0,
+      "marginal_ask_net": 1.42865806,
+      "marginal_ask_true": 1.61942323,
+      "marginal_ask_false": 0.40142448,
+      "marginal_ask_any": 0.90063982,
+      "marginal_ask_questions": 1.19679167,
+      "marginal_ask_cost": 0.06796625,
+      "graph_stop_net": 1.30695536,
+      "graph_stop_true": 1.5875,
+      "graph_stop_false": 0.57916667,
+      "graph_stop_any": 0.88872396,
+      "graph_stop_questions": 0.0,
+      "graph_stop_cost": 0.0,
+      "graph_ask_net": 1.42865806,
+      "graph_ask_true": 1.61942323,
+      "graph_ask_false": 0.40142448,
+      "graph_ask_any": 0.90063982,
+      "graph_ask_questions": 1.19679167,
+      "graph_ask_cost": 0.06796625,
+      "flipped_ask_net": 1.42865806,
+      "flipped_ask_true": 1.61942323,
+      "flipped_ask_false": 0.40142448,
+      "flipped_ask_any": 0.90063982,
+      "flipped_ask_questions": 1.19679167,
+      "flipped_ask_cost": 0.06796625,
+      "fixed": 1.42684469,
+      "fixed_questions": 1.25,
+      "greedy": 1.42865806,
+      "greedy_questions": 1.19679167,
+      "n": 24,
+      "neutral_stop_vs_review_WTL": [
+        3,
+        11,
+        10
+      ],
+      "neutral_ask_vs_neutral_stop_WTL": [
+        22,
+        0,
+        2
+      ],
+      "neutral_ask_vs_review_WTL": [
+        21,
+        0,
+        3
+      ],
+      "neutral_ask_vs_neutral_fixed_WTL": [
+        7,
+        14,
+        3
+      ],
+      "graph_ask_vs_graph_stop_WTL": [
+        17,
+        7,
+        0
+      ],
+      "graph_ask_vs_marginal_ask_WTL": [
+        0,
+        24,
+        0
+      ],
+      "flipped_ask_vs_marginal_ask_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_fixed_WTL": [
+        7,
+        17,
+        0
+      ]
+    },
+    "linked": {
+      "v12_net": 0.57349154,
+      "v12_true": 1.55515408,
+      "v12_false": 1.44484592,
+      "v12_any": 0.88540854,
+      "v12_questions": 0.0,
+      "v12_cost": 0.0,
+      "review_net": 0.75817244,
+      "review_true": 1.61816323,
+      "review_false": 1.38183677,
+      "review_any": 0.88892492,
+      "review_questions": 0.0,
+      "review_cost": 0.0,
+      "neutral_stop_net": 0.82749611,
+      "neutral_stop_true": 1.43073192,
+      "neutral_stop_false": 1.15260142,
+      "neutral_stop_any": 0.86076818,
+      "neutral_stop_questions": 0.0,
+      "neutral_stop_cost": 0.0,
+      "neutral_fixed_net": 1.12077284,
+      "neutral_fixed_true": 1.47729581,
+      "neutral_fixed_false": 0.62532308,
+      "neutral_fixed_any": 0.8993346,
+      "neutral_fixed_questions": 2.0,
+      "neutral_fixed_cost": 0.14791667,
+      "neutral_ask_net": 1.16088458,
+      "neutral_ask_true": 1.44800188,
+      "neutral_ask_false": 0.56832557,
+      "neutral_ask_any": 0.89902912,
+      "neutral_ask_questions": 2.0,
+      "neutral_ask_cost": 0.15374108,
+      "marginal_stop_net": 1.39963516,
+      "marginal_stop_true": 1.53632897,
+      "marginal_stop_false": 0.5053377,
+      "marginal_stop_any": 0.87459353,
+      "marginal_stop_questions": 0.0,
+      "marginal_stop_cost": 0.0,
+      "marginal_ask_net": 1.5305082,
+      "marginal_ask_true": 1.65211993,
+      "marginal_ask_false": 0.35242247,
+      "marginal_ask_any": 0.89700064,
+      "marginal_ask_questions": 1.24566837,
+      "marginal_ask_cost": 0.09584496,
+      "graph_stop_net": 1.39963516,
+      "graph_stop_true": 1.53632897,
+      "graph_stop_false": 0.5053377,
+      "graph_stop_any": 0.87459353,
+      "graph_stop_questions": 0.0,
+      "graph_stop_cost": 0.0,
+      "graph_ask_net": 1.54728583,
+      "graph_ask_true": 1.65727593,
+      "graph_ask_false": 0.34842428,
+      "graph_ask_any": 0.89960719,
+      "graph_ask_questions": 1.24668549,
+      "graph_ask_cost": 0.0888151,
+      "flipped_ask_net": 1.47621768,
+      "flipped_ask_true": 1.61580778,
+      "flipped_ask_false": 0.38021887,
+      "flipped_ask_any": 0.89288562,
+      "flipped_ask_questions": 1.21322977,
+      "flipped_ask_cost": 0.09302853,
+      "fixed": 1.53895836,
+      "fixed_questions": 1.29166667,
+      "greedy": 1.54702239,
+      "greedy_questions": 1.24668549,
+      "n": 24,
+      "neutral_stop_vs_review_WTL": [
+        7,
+        13,
+        4
+      ],
+      "neutral_ask_vs_neutral_stop_WTL": [
+        17,
+        0,
+        7
+      ],
+      "neutral_ask_vs_review_WTL": [
+        20,
+        0,
+        4
+      ],
+      "neutral_ask_vs_neutral_fixed_WTL": [
+        5,
+        17,
+        2
+      ],
+      "graph_ask_vs_graph_stop_WTL": [
+        19,
+        5,
+        0
+      ],
+      "graph_ask_vs_marginal_ask_WTL": [
+        13,
+        11,
+        0
+      ],
+      "flipped_ask_vs_marginal_ask_WTL": [
+        1,
+        12,
+        11
+      ],
+      "graph_ask_vs_fixed_WTL": [
+        11,
+        13,
+        0
+      ]
+    },
+    "uninformative": {
+      "v12_net": 0.31927912,
+      "v12_true": 1.44090108,
+      "v12_false": 1.55909892,
+      "v12_any": 0.8301345,
+      "v12_questions": 0.0,
+      "v12_cost": 0.0,
+      "review_net": 0.47323932,
+      "review_true": 1.49543044,
+      "review_false": 1.50456956,
+      "review_any": 0.84773219,
+      "review_questions": 0.0,
+      "review_cost": 0.0,
+      "neutral_stop_net": 0.59178636,
+      "neutral_stop_true": 1.26967979,
+      "neutral_stop_false": 1.18865355,
+      "neutral_stop_any": 0.79001107,
+      "neutral_stop_questions": 0.0,
+      "neutral_stop_cost": 0.0,
+      "neutral_fixed_net": 0.59178636,
+      "neutral_fixed_true": 1.26967979,
+      "neutral_fixed_false": 1.18865355,
+      "neutral_fixed_any": 0.79001107,
+      "neutral_fixed_questions": 0.0,
+      "neutral_fixed_cost": 0.0,
+      "neutral_ask_net": 0.59178636,
+      "neutral_ask_true": 1.26967979,
+      "neutral_ask_false": 1.18865355,
+      "neutral_ask_any": 0.79001107,
+      "neutral_ask_questions": 0.0,
+      "neutral_ask_cost": 0.0,
+      "marginal_stop_net": 1.21296609,
+      "marginal_stop_true": 1.44438947,
+      "marginal_stop_false": 0.51394386,
+      "marginal_stop_any": 0.84359835,
+      "marginal_stop_questions": 0.0,
+      "marginal_stop_cost": 0.0,
+      "marginal_ask_net": 1.21296609,
+      "marginal_ask_true": 1.44438947,
+      "marginal_ask_false": 0.51394386,
+      "marginal_ask_any": 0.84359835,
+      "marginal_ask_questions": 0.0,
+      "marginal_ask_cost": 0.0,
+      "graph_stop_net": 1.21385894,
+      "graph_stop_true": 1.42355614,
+      "graph_stop_false": 0.49311053,
+      "graph_stop_any": 0.83943168,
+      "graph_stop_questions": 0.0,
+      "graph_stop_cost": 0.0,
+      "graph_ask_net": 1.21385894,
+      "graph_ask_true": 1.42355614,
+      "graph_ask_false": 0.49311053,
+      "graph_ask_any": 0.83943168,
+      "graph_ask_questions": 0.0,
+      "graph_ask_cost": 0.0,
+      "flipped_ask_net": 1.20723874,
+      "flipped_ask_true": 1.4682228,
+      "flipped_ask_false": 0.5317772,
+      "flipped_ask_any": 0.83967777,
+      "flipped_ask_questions": 0.0,
+      "flipped_ask_cost": 0.0,
+      "fixed": 1.21385894,
+      "fixed_questions": 0,
+      "greedy": 1.21385894,
+      "greedy_questions": 0.0,
+      "n": 24,
+      "neutral_stop_vs_review_WTL": [
+        11,
+        9,
+        4
+      ],
+      "neutral_ask_vs_neutral_stop_WTL": [
+        0,
+        24,
+        0
+      ],
+      "neutral_ask_vs_review_WTL": [
+        11,
+        9,
+        4
+      ],
+      "neutral_ask_vs_neutral_fixed_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_graph_stop_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_marginal_ask_WTL": [
+        1,
+        23,
+        0
+      ],
+      "flipped_ask_vs_marginal_ask_WTL": [
+        0,
+        22,
+        2
+      ],
+      "graph_ask_vs_fixed_WTL": [
+        0,
+        24,
+        0
+      ]
+    },
+    "expensive": {
+      "v12_net": 0.28123668,
+      "v12_true": 1.4077459,
+      "v12_false": 1.5922541,
+      "v12_any": 0.85514625,
+      "v12_questions": 0.0,
+      "v12_cost": 0.0,
+      "review_net": 0.37091418,
+      "review_true": 1.42801262,
+      "review_false": 1.57198738,
+      "review_any": 0.86608804,
+      "review_questions": 0.0,
+      "review_cost": 0.0,
+      "neutral_stop_net": 0.41949345,
+      "neutral_stop_true": 1.13989361,
+      "neutral_stop_false": 1.27677306,
+      "neutral_stop_any": 0.76307099,
+      "neutral_stop_questions": 0.0,
+      "neutral_stop_cost": 0.0,
+      "neutral_fixed_net": 0.41949345,
+      "neutral_fixed_true": 1.13989361,
+      "neutral_fixed_false": 1.27677306,
+      "neutral_fixed_any": 0.76307099,
+      "neutral_fixed_questions": 0.0,
+      "neutral_fixed_cost": 0.0,
+      "neutral_ask_net": 0.41949345,
+      "neutral_ask_true": 1.13989361,
+      "neutral_ask_false": 1.27677306,
+      "neutral_ask_any": 0.76307099,
+      "neutral_ask_questions": 0.0,
+      "neutral_ask_cost": 0.0,
+      "marginal_stop_net": 1.12918376,
+      "marginal_stop_true": 1.36281538,
+      "marginal_stop_false": 0.55385128,
+      "marginal_stop_any": 0.80888439,
+      "marginal_stop_questions": 0.0,
+      "marginal_stop_cost": 0.0,
+      "marginal_ask_net": 1.12918376,
+      "marginal_ask_true": 1.36281538,
+      "marginal_ask_false": 0.55385128,
+      "marginal_ask_any": 0.80888439,
+      "marginal_ask_questions": 0.0,
+      "marginal_ask_cost": 0.0,
+      "graph_stop_net": 1.13119737,
+      "graph_stop_true": 1.36424082,
+      "graph_stop_false": 0.55242584,
+      "graph_stop_any": 0.81621921,
+      "graph_stop_questions": 0.0,
+      "graph_stop_cost": 0.0,
+      "graph_ask_net": 1.13119737,
+      "graph_ask_true": 1.36424082,
+      "graph_ask_false": 0.55242584,
+      "graph_ask_any": 0.81621921,
+      "graph_ask_questions": 0.0,
+      "graph_ask_cost": 0.0,
+      "flipped_ask_net": 1.12918376,
+      "flipped_ask_true": 1.36281538,
+      "flipped_ask_false": 0.55385128,
+      "flipped_ask_any": 0.80888439,
+      "flipped_ask_questions": 0.0,
+      "flipped_ask_cost": 0.0,
+      "fixed": 1.13119737,
+      "fixed_questions": 0,
+      "greedy": 1.13119737,
+      "greedy_questions": 0.0,
+      "n": 24,
+      "neutral_stop_vs_review_WTL": [
+        10,
+        9,
+        5
+      ],
+      "neutral_ask_vs_neutral_stop_WTL": [
+        0,
+        24,
+        0
+      ],
+      "neutral_ask_vs_review_WTL": [
+        10,
+        9,
+        5
+      ],
+      "neutral_ask_vs_neutral_fixed_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_graph_stop_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_marginal_ask_WTL": [
+        1,
+        23,
+        0
+      ],
+      "flipped_ask_vs_marginal_ask_WTL": [
+        0,
+        24,
+        0
+      ],
+      "graph_ask_vs_fixed_WTL": [
+        0,
+        24,
+        0
+      ]
+    }
+  }
+}
