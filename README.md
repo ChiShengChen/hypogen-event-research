@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 知道哪些項目可能最大，能選對公告裡的主因嗎？
+
+[完整結果與例題](docs/experiments/llm-driver-audit/README.md) · [文獻查重](docs/experiments/llm-driver-audit/LITERATURE.md) · [48 筆原始資料](benchmarks/corteva_segment_qa.csv) · [逐題反例](docs/experiments/llm-driver-audit/certificates.csv) · [事前規格](docs/experiments/llm-driver-audit/PLAN.md)
+
+用 Corteva 六份年報的分部資料，完成 96 批 gpt-6.2-astra 實際問答。模型答對全部 48 組只改合計的配對題。從有限線索選出公告中絕對貢獻最大的項目時，第一次與三次投票同為 **41/48**，改問為 **44/48**。固定依 P、V、F、M 順序挑選的事後基線也有 41/48。這組小樣本不足以證明改問普遍較好。
+
+只有 **27/48** 筆存在保證正確的選項，模型全數命中。其餘 21 筆各有兩個符合相同線索、正解互斥的分解。用真實公告離線補進三個未知項的符號，能保證回答的列數升至 **33/48**。文獻核對顯示相鄰值分組已有直接前例，理論重點在有號合計的容差如何改變最少問題數。
+
+![Astra 的首選命中與額外資訊能保證的回答範圍](docs/experiments/llm-driver-audit/results.svg)
+
 ## 多個因素互相抵銷時，需要多少資訊？
 
 [完整結果](docs/experiments/multi-driver-queries/README.md) · [題數與可靠度證明](docs/experiments/multi-driver-queries/THEORY.md) · [下載互動報告](docs/experiments/multi-driver-queries/report.html?raw=1) · [事前計畫](docs/experiments/multi-driver-queries/PLAN.md) · [逐題界限](docs/experiments/multi-driver-queries/bounds.csv)
