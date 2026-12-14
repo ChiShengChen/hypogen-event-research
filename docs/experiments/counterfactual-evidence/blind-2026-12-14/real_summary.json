@@ -1,0 +1,191 @@
+{
+  "comparisons": [
+    {
+      "judge": "Sol",
+      "control": "N",
+      "w": 12,
+      "t": 0,
+      "l": 0,
+      "score": 1,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "p": 0.00048828125,
+      "same": 12,
+      "raw_A": 12,
+      "raw_B": 12,
+      "raw_tie": 0,
+      "holm_p": 0.0029296875
+    },
+    {
+      "judge": "Sol",
+      "control": "Ng",
+      "w": 10,
+      "t": 1,
+      "l": 1,
+      "score": 0.875,
+      "ci95": [
+        0.666667,
+        1.0
+      ],
+      "p": 0.01171875,
+      "same": 11,
+      "raw_A": 13,
+      "raw_B": 11,
+      "raw_tie": 0,
+      "holm_p": 0.03515625
+    },
+    {
+      "judge": "Sol",
+      "control": "Nr4",
+      "w": 9,
+      "t": 2,
+      "l": 1,
+      "score": 0.8333333333333334,
+      "ci95": [
+        0.625,
+        1.0
+      ],
+      "p": 0.021484375,
+      "same": 10,
+      "raw_A": 14,
+      "raw_B": 10,
+      "raw_tie": 0,
+      "holm_p": 0.03515625
+    },
+    {
+      "judge": "Astra",
+      "control": "N",
+      "w": 12,
+      "t": 0,
+      "l": 0,
+      "score": 1,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "p": 0.00048828125,
+      "same": 12,
+      "raw_A": 12,
+      "raw_B": 12,
+      "raw_tie": 0,
+      "holm_p": 0.0029296875
+    },
+    {
+      "judge": "Astra",
+      "control": "Ng",
+      "w": 11,
+      "t": 0,
+      "l": 1,
+      "score": 0.9166666666666666,
+      "ci95": [
+        0.75,
+        1.0
+      ],
+      "p": 0.00634765625,
+      "same": 12,
+      "raw_A": 12,
+      "raw_B": 12,
+      "raw_tie": 0,
+      "holm_p": 0.025390625
+    },
+    {
+      "judge": "Astra",
+      "control": "Nr4",
+      "w": 10,
+      "t": 1,
+      "l": 1,
+      "score": 0.875,
+      "ci95": [
+        0.666667,
+        1.0
+      ],
+      "p": 0.01171875,
+      "same": 11,
+      "raw_A": 13,
+      "raw_B": 11,
+      "raw_tie": 0,
+      "holm_p": 0.03515625
+    }
+  ],
+  "across_judges": {
+    "N": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "agreement": {
+        "CF": 12
+      }
+    },
+    "Ng": {
+      "mean": 0.8958333333333334,
+      "ci95": [
+        0.729167,
+        1.0
+      ],
+      "agreement": {
+        "CF": 10,
+        "Ng": 1,
+        "different": 1
+      }
+    },
+    "Nr4": {
+      "mean": 0.8541666666666666,
+      "ci95": [
+        0.708333,
+        0.979167
+      ],
+      "agreement": {
+        "CF": 8,
+        "different": 4
+      }
+    }
+  },
+  "stages": {
+    "N": {
+      "median_chars": 542.5,
+      "calls": 12,
+      "input_tokens": 159141,
+      "cached_input_tokens": 56960,
+      "output_tokens": 6360
+    },
+    "Ng": {
+      "median_chars": 879.0,
+      "calls": 12,
+      "input_tokens": 164064,
+      "cached_input_tokens": 125312,
+      "output_tokens": 9532
+    },
+    "Nr4": {
+      "median_chars": 908.5,
+      "calls": 12,
+      "input_tokens": 185510,
+      "cached_input_tokens": 97792,
+      "output_tokens": 14055
+    },
+    "CF": {
+      "median_chars": 1205.0,
+      "calls": 12,
+      "input_tokens": 185948,
+      "cached_input_tokens": 104448,
+      "output_tokens": 17718
+    }
+  },
+  "votes": {
+    "Sol": {
+      "calls": 72,
+      "input_tokens": 1143976,
+      "cached_input_tokens": 270592,
+      "output_tokens": 17139
+    },
+    "Astra": {
+      "calls": 72,
+      "input_tokens": 1144944,
+      "cached_input_tokens": 638336,
+      "output_tokens": 13160
+    }
+  }
+}
