@@ -1,0 +1,5378 @@
+{
+  "MSFT": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.1711578369140625,
+            0.021697998046875,
+            0.00408935546875,
+            0.05474853515625,
+            0.0006866455078125,
+            0.0,
+            0.0124359130859375,
+            1.52587890625e-05,
+            0.0
+          ],
+          [
+            0.022430419921875,
+            0.04571533203125,
+            0.0747222900390625,
+            0.0619964599609375,
+            0.060546875,
+            0.0620880126953125,
+            0.0746002197265625,
+            0.0454254150390625,
+            0.0225830078125
+          ],
+          [
+            0.0,
+            0.0,
+            0.012603759765625,
+            4.57763671875e-05,
+            0.0007781982421875,
+            0.054473876953125,
+            0.0040283203125,
+            0.0221405029296875,
+            0.170989990234375
+          ]
+        ],
+        "total": [
+          0.26483154296875,
+          0.4701080322265625,
+          0.2650604248046875
+        ],
+        "total_p10_p50_p90_m": [
+          80954.21051253405,
+          82383.4963313276,
+          83805.90785201668
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.245147705078125,
+            0.0344696044921875,
+            0.0471343994140625,
+            0.028350830078125,
+            0.0017547607421875,
+            0.0005950927734375,
+            0.038299560546875,
+            0.0006103515625,
+            0.0001983642578125
+          ],
+          [
+            0.0127105712890625,
+            0.013641357421875,
+            0.060699462890625,
+            0.0125274658203125,
+            0.0077056884765625,
+            0.0125274658203125,
+            0.06085205078125,
+            0.01361083984375,
+            0.0124053955078125
+          ],
+          [
+            0.0001678466796875,
+            0.0006561279296875,
+            0.0382537841796875,
+            0.000640869140625,
+            0.0016937255859375,
+            0.0284271240234375,
+            0.0469512939453125,
+            0.0345306396484375,
+            0.2454376220703125
+          ]
+        ],
+        "total": [
+          0.3965606689453125,
+          0.2066802978515625,
+          0.396759033203125
+        ],
+        "total_p10_p50_p90_m": [
+          78979.39606181538,
+          82379.66704361892,
+          85787.63279640683
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.24529266357421875,
+            0.0345001220703125,
+            0.0470428466796875,
+            0.02838897705078125,
+            0.0017242431640625,
+            0.00061798095703125,
+            0.03827667236328125,
+            0.00063323974609375,
+            0.00018310546875
+          ],
+          [
+            0.0125579833984375,
+            0.0136260986328125,
+            0.0607757568359375,
+            0.0125274658203125,
+            0.0077056884765625,
+            0.0125274658203125,
+            0.0607757568359375,
+            0.0136260986328125,
+            0.0125579833984375
+          ],
+          [
+            0.00018310546875,
+            0.00063323974609375,
+            0.03827667236328125,
+            0.00061798095703125,
+            0.0017242431640625,
+            0.02838897705078125,
+            0.0470428466796875,
+            0.0345001220703125,
+            0.24529266357421875
+          ]
+        ],
+        "total": [
+          0.39665985107421875,
+          0.2066802978515625,
+          0.39665985107421875
+        ],
+        "total_p10_p50_p90_m": [
+          78979.39606181538,
+          82379.66704361892,
+          85787.63279640683
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.24,
+          0.49,
+          0.27
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02838897705078125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0345001220703125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8414533284606951,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077056884765625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0125274658203125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9021040974529346,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02838897705078125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0345001220703125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8414533284606951,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.22,
+          0.55,
+          0.23
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.05474853515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1711578369140625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.14698087116847203,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.060546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0620880126953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.73913466844104,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.054473876953125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.170989990234375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.14938690921651032,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.26483154296875,
+          0.4701080322265625,
+          0.2650604248046875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.05474853515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1711578369140625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.14698087116847203,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.060546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0620880126953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.73913466844104,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.054473876953125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.170989990234375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.14938690921651032,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.3965606689453125,
+          0.2066802978515625,
+          0.396759033203125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.028350830078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.245147705078125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3103235984454962,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077056884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0125274658203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9021040974529346,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0284271240234375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2454376220703125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.309745404199677,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.39665985107421875,
+          0.2066802978515625,
+          0.39665985107421875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02838897705078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.24529266357421875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3100344290357947,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077056884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0125274658203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9021040974529346,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02838897705078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.24529266357421875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3100344290357947,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      }
+    }
+  },
+  "NVDA": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.2835235595703125,
+            0.09228515625,
+            0.1547698974609375,
+            0.005218505859375,
+            0.0,
+            0.0,
+            0.0033721923828125,
+            0.0,
+            0.0
+          ],
+          [
+            0.0029296875,
+            0.0092315673828125,
+            0.05535888671875,
+            0.006317138671875,
+            0.0059051513671875,
+            0.0077056884765625,
+            0.0294952392578125,
+            0.0077362060546875,
+            0.0027618408203125
+          ],
+          [
+            0.0,
+            0.0,
+            0.0100250244140625,
+            0.0,
+            0.0,
+            0.0096588134765625,
+            0.055267333984375,
+            0.0469207763671875,
+            0.211517333984375
+          ]
+        ],
+        "total": [
+          0.5391693115234375,
+          0.12744140625,
+          0.3333892822265625
+        ],
+        "total_p10_p50_p90_m": [
+          48322.01666677813,
+          50426.30444383879,
+          52761.41790689787
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.1840362548828125,
+            0.2333221435546875,
+            0.13812255859375,
+            0.0006103515625,
+            0.0,
+            0.0,
+            1.52587890625e-05,
+            0.0,
+            0.0
+          ],
+          [
+            0.00421142578125,
+            0.0271759033203125,
+            0.047149658203125,
+            0.006744384765625,
+            0.0168304443359375,
+            0.0151519775390625,
+            0.0150604248046875,
+            0.0218353271484375,
+            0.006927490234375
+          ],
+          [
+            0.0,
+            0.0,
+            0.000213623046875,
+            0.0,
+            0.0,
+            0.0024871826171875,
+            0.024627685546875,
+            0.091522216796875,
+            0.1639556884765625
+          ]
+        ],
+        "total": [
+          0.5561065673828125,
+          0.1610870361328125,
+          0.282806396484375
+        ],
+        "total_p10_p50_p90_m": [
+          48624.89740393812,
+          50402.66888710163,
+          52184.11943529012
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.1872406005859375,
+            0.161163330078125,
+            0.06436920166015625,
+            0.00138092041015625,
+            0.0,
+            0.0,
+            0.00011444091796875,
+            0.0,
+            0.0
+          ],
+          [
+            0.00620269775390625,
+            0.0279541015625,
+            0.03018951416015625,
+            0.01165771484375,
+            0.0194549560546875,
+            0.01165771484375,
+            0.03018951416015625,
+            0.0279541015625,
+            0.00620269775390625
+          ],
+          [
+            0.0,
+            0.0,
+            0.00011444091796875,
+            0.0,
+            0.0,
+            0.00138092041015625,
+            0.06436920166015625,
+            0.161163330078125,
+            0.1872406005859375
+          ]
+        ],
+        "total": [
+          0.41426849365234375,
+          0.1714630126953125,
+          0.41426849365234375
+        ],
+        "total_p10_p50_p90_m": [
+          49121.53740393813,
+          50899.30888710163,
+          52680.75943529012
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.3,
+          0.35,
+          0.35
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.161163330078125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00138092041015625,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.60763549973296,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0194549560546875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.01165771484375,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8185458752336032,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.161163330078125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00138092041015625,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.60763549973296,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.52,
+          0.15,
+          0.33
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.09228515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2835235595703125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3029857082213103,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077056884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0059051513671875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8931992337164751,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0469207763671875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.211517333984375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.22481578104261069,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.5391693115234375,
+          0.12744140625,
+          0.3333892822265625
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.09228515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2835235595703125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3029857082213103,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077056884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0059051513671875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8931992337164751,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0469207763671875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.211517333984375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.22481578104261069,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.5561065673828125,
+          0.1610870361328125,
+          0.282806396484375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2333221435546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1840362548828125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.24949924543833168,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0151519775390625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0168304443359375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8014587477503079,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.091522216796875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1639556884765625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.09663321463256713,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.41426849365234375,
+          0.1714630126953125,
+          0.41426849365234375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.161163330078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1872406005859375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.15899003664892541,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.01165771484375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0194549560546875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8185458752336032,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.161163330078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1872406005859375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.15899003664892541,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      }
+    }
+  },
+  "META": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.0060272216796875,
+            0.3332061767578125,
+            0.0004119873046875,
+            0.0,
+            1.52587890625e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0002899169921875,
+            0.116119384765625,
+            0.0005645751953125,
+            0.0004730224609375,
+            0.0859222412109375,
+            0.0003814697265625,
+            0.00067138671875,
+            0.11566162109375,
+            0.0003814697265625
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            3.0517578125e-05,
+            0.0,
+            0.0003204345703125,
+            0.3335113525390625,
+            0.006011962890625
+          ]
+        ],
+        "total": [
+          0.33966064453125,
+          0.320465087890625,
+          0.339874267578125
+        ],
+        "total_p10_p50_p90_m": [
+          61797.397629745676,
+          63270.84036734543,
+          64743.73541002604
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.0,
+            0.4196624755859375,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0600738525390625,
+            0.0,
+            0.0,
+            0.0405426025390625,
+            0.0,
+            0.0,
+            0.059967041015625,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.4197540283203125,
+            0.0
+          ]
+        ],
+        "total": [
+          0.4196624755859375,
+          0.16058349609375,
+          0.4197540283203125
+        ],
+        "total_p10_p50_p90_m": [
+          60266.81438596135,
+          63270.93816650061,
+          66278.26172492016
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.0,
+            0.419708251953125,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.06002044677734375,
+            0.0,
+            0.0,
+            0.0405426025390625,
+            0.0,
+            0.0,
+            0.06002044677734375,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.419708251953125,
+            0.0
+          ]
+        ],
+        "total": [
+          0.419708251953125,
+          0.16058349609375,
+          0.419708251953125
+        ],
+        "total_p10_p50_p90_m": [
+          60266.81438596135,
+          63270.93816650061,
+          66278.26172492016
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.31,
+          0.38,
+          0.31
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": false,
+            "reason": "same_focus",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0405426025390625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.7475294564804257,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": false,
+            "reason": "same_focus",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.31,
+          0.38,
+          0.31
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.3332061767578125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.01900269541778976,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0859222412109375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.11566162109375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3709646700314255,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.3335113525390625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.018721379186495413,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.33966064453125,
+          0.320465087890625,
+          0.339874267578125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.3332061767578125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.01900269541778976,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0859222412109375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.11566162109375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3709646700314255,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.3335113525390625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.018721379186495413,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.4196624755859375,
+          0.16058349609375,
+          0.4197540283203125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.4196624755859375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0405426025390625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.059967041015625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.37409730140630937,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.4197540283203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.419708251953125,
+          0.16058349609375,
+          0.419708251953125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0405426025390625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.06002044677734375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3737647282402129,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.419708251953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": false,
+            "reason": "invalid_or_missing",
+            "outside_conditional": 0.0,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      }
+    }
+  },
+  "TSLA": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.21856689453125,
+            0.0755767822265625,
+            0.0515594482421875,
+            0.0146484375,
+            0.0010528564453125,
+            0.000152587890625,
+            0.0086212158203125,
+            0.0001373291015625,
+            1.52587890625e-05
+          ],
+          [
+            0.01275634765625,
+            0.026702880859375,
+            0.0624237060546875,
+            0.01611328125,
+            0.017578125,
+            0.016357421875,
+            0.0582733154296875,
+            0.0247650146484375,
+            0.0113525390625
+          ],
+          [
+            0.0,
+            0.00018310546875,
+            0.009124755859375,
+            7.62939453125e-05,
+            0.0010986328125,
+            0.0142974853515625,
+            0.0577392578125,
+            0.079071044921875,
+            0.2217559814453125
+          ]
+        ],
+        "total": [
+          0.370330810546875,
+          0.2463226318359375,
+          0.3833465576171875
+        ],
+        "total_p10_p50_p90_m": [
+          25270.056891849705,
+          26157.657941435944,
+          27107.246852514912
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.205780029296875,
+            0.12213134765625,
+            0.0673370361328125,
+            0.007110595703125,
+            0.0012054443359375,
+            6.103515625e-05,
+            0.003753662109375,
+            0.0002288818359375,
+            0.0
+          ],
+          [
+            0.0089111328125,
+            0.0252838134765625,
+            0.039703369140625,
+            0.0106658935546875,
+            0.0155181884765625,
+            0.01080322265625,
+            0.0397186279296875,
+            0.025299072265625,
+            0.008941650390625
+          ],
+          [
+            1.52587890625e-05,
+            0.000244140625,
+            0.00372314453125,
+            7.62939453125e-05,
+            0.00115966796875,
+            0.0071563720703125,
+            0.067169189453125,
+            0.1222381591796875,
+            0.2057647705078125
+          ]
+        ],
+        "total": [
+          0.4076080322265625,
+          0.184844970703125,
+          0.4075469970703125
+        ],
+        "total_p10_p50_p90_m": [
+          24920.33277019792,
+          26148.49644685332,
+          27379.229684269405
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.20577239990234375,
+            0.12218475341796875,
+            0.06725311279296875,
+            0.00713348388671875,
+            0.00118255615234375,
+            6.866455078125e-05,
+            0.0037384033203125,
+            0.00023651123046875,
+            7.62939453125e-06
+          ],
+          [
+            0.0089263916015625,
+            0.02529144287109375,
+            0.03971099853515625,
+            0.01073455810546875,
+            0.0155181884765625,
+            0.01073455810546875,
+            0.03971099853515625,
+            0.02529144287109375,
+            0.0089263916015625
+          ],
+          [
+            7.62939453125e-06,
+            0.00023651123046875,
+            0.0037384033203125,
+            6.866455078125e-05,
+            0.00118255615234375,
+            0.00713348388671875,
+            0.06725311279296875,
+            0.12218475341796875,
+            0.20577239990234375
+          ]
+        ],
+        "total": [
+          0.4075775146484375,
+          0.184844970703125,
+          0.4075775146484375
+        ],
+        "total_p10_p50_p90_m": [
+          24920.33277019792,
+          26148.49644685332,
+          27379.229684269405
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.3,
+          0.38,
+          0.32
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.12218475341796875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00713348388671875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.6827149863352178,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0155181884765625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.01073455810546875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.857974244675582,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.12218475341796875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00713348388671875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.6827149863352178,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.34,
+          0.3,
+          0.36
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0755767822265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21856689453125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.20572723526988046,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.017578125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0247650146484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8280988663817135,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.079071044921875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2217559814453125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.21526091629184407,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.370330810546875,
+          0.2463226318359375,
+          0.3833465576171875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0755767822265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21856689453125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.20572723526988046,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.017578125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0247650146484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8280988663817135,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.079071044921875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2217559814453125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.21526091629184407,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.4076080322265625,
+          0.184844970703125,
+          0.4075469970703125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.12213134765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.205780029296875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.1955227791711901,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0155181884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.025299072265625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.7791811127620935,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1222381591796875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2057647705078125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.19517765547193833,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.4075775146484375,
+          0.184844970703125,
+          0.4075775146484375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.12218475341796875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.20577239990234375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.1953502302422223,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0155181884765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02529144287109375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.7792223873204557,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.12218475341796875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.20577239990234375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.1953502302422223,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      }
+    }
+  },
+  "AMD": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.188995361328125,
+            0.0445556640625,
+            0.01971435546875,
+            0.02191162109375,
+            1.52587890625e-05,
+            0.0,
+            0.0084075927734375,
+            0.0,
+            0.0
+          ],
+          [
+            0.012420654296875,
+            0.0346221923828125,
+            0.0714569091796875,
+            0.0320892333984375,
+            0.030303955078125,
+            0.0303802490234375,
+            0.0954437255859375,
+            0.0408172607421875,
+            0.0135955810546875
+          ],
+          [
+            0.0,
+            0.0,
+            0.00604248046875,
+            0.0,
+            1.52587890625e-05,
+            0.0183258056640625,
+            0.0337982177734375,
+            0.0638580322265625,
+            0.2332305908203125
+          ]
+        ],
+        "total": [
+          0.283599853515625,
+          0.3611297607421875,
+          0.3552703857421875
+        ],
+        "total_p10_p50_p90_m": [
+          10213.656297054029,
+          10421.526171673933,
+          10630.565750523769
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.23876953125,
+            0.0240020751953125,
+            0.032257080078125,
+            0.0327911376953125,
+            0.0003662109375,
+            0.0,
+            0.050872802734375,
+            4.57763671875e-05,
+            0.0
+          ],
+          [
+            0.00592041015625,
+            0.0101776123046875,
+            0.0615234375,
+            0.011474609375,
+            0.00762939453125,
+            0.0115203857421875,
+            0.0745086669921875,
+            0.01177978515625,
+            0.0061492919921875
+          ],
+          [
+            0.0,
+            3.0517578125e-05,
+            0.0406646728515625,
+            0.0,
+            0.000213623046875,
+            0.029876708984375,
+            0.04339599609375,
+            0.0302276611328125,
+            0.2758026123046875
+          ]
+        ],
+        "total": [
+          0.3791046142578125,
+          0.20068359375,
+          0.4202117919921875
+        ],
+        "total_p10_p50_p90_m": [
+          10035.38507106062,
+          10421.516690354207,
+          10808.293889071958
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.25737762451171875,
+            0.02701568603515625,
+            0.037384033203125,
+            0.03174591064453125,
+            0.00025177001953125,
+            7.62939453125e-06,
+            0.0455780029296875,
+            3.814697265625e-05,
+            0.0
+          ],
+          [
+            0.00608062744140625,
+            0.010955810546875,
+            0.068328857421875,
+            0.011260986328125,
+            0.0079498291015625,
+            0.011260986328125,
+            0.068328857421875,
+            0.010955810546875,
+            0.00608062744140625
+          ],
+          [
+            0.0,
+            3.814697265625e-05,
+            0.0455780029296875,
+            7.62939453125e-06,
+            0.00025177001953125,
+            0.03174591064453125,
+            0.037384033203125,
+            0.02701568603515625,
+            0.25737762451171875
+          ]
+        ],
+        "total": [
+          0.3993988037109375,
+          0.201202392578125,
+          0.3993988037109375
+        ],
+        "total_p10_p50_p90_m": [
+          10019.18507106062,
+          10405.316690354208,
+          10792.093889071957
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.3,
+          0.35,
+          0.35
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02701568603515625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03174591064453125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8528748806112703,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0079498291015625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.011260986328125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9045199453966328,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02701568603515625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03174591064453125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8528748806112703,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.24,
+          0.46,
+          0.3
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0445556640625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.188995361328125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.17647691811040567,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.030303955078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0408172607421875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8030591118434951,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0638580322265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2332305908203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.16376755572735469,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.283599853515625,
+          0.3611297607421875,
+          0.3552703857421875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0445556640625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.188995361328125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.17647691811040567,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.030303955078125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0408172607421875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8030591118434951,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0638580322265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2332305908203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.16376755572735469,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.3791046142578125,
+          0.20068359375,
+          0.4202117919921875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0240020751953125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.23876953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.30686254779633726,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00762939453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.01177978515625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9032846715328468,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0302276611328125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2758026123046875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.27172373724536114,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.3993988037109375,
+          0.201202392578125,
+          0.3993988037109375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02701568603515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.25737762451171875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.28794651384909264,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0079498291015625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.010955810546875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9060367055968451,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.02701568603515625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.25737762451171875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.28794651384909264,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          }
+        }
+      }
+    }
+  },
+  "PEP": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.154083251953125,
+            0.0227508544921875,
+            0.005889892578125,
+            0.08575439453125,
+            0.00823974609375,
+            0.001251220703125,
+            0.0183868408203125,
+            0.00079345703125,
+            9.1552734375e-05
+          ],
+          [
+            0.030364990234375,
+            0.036865234375,
+            0.0423431396484375,
+            0.0775146484375,
+            0.0703582763671875,
+            0.060302734375,
+            0.06341552734375,
+            0.040924072265625,
+            0.0248870849609375
+          ],
+          [
+            0.0001068115234375,
+            0.0008544921875,
+            0.0115814208984375,
+            0.0018310546875,
+            0.00909423828125,
+            0.0611724853515625,
+            0.010101318359375,
+            0.030059814453125,
+            0.1309814453125
+          ]
+        ],
+        "total": [
+          0.2972412109375,
+          0.4469757080078125,
+          0.2557830810546875
+        ],
+        "total_p10_p50_p90_m": [
+          24378.499274945745,
+          24864.59775385435,
+          25355.312853278243
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.2242279052734375,
+            0.033355712890625,
+            0.03857421875,
+            0.040557861328125,
+            0.0057525634765625,
+            0.00537109375,
+            0.0491180419921875,
+            0.00567626953125,
+            0.00482177734375
+          ],
+          [
+            0.026214599609375,
+            0.0152435302734375,
+            0.040069580078125,
+            0.0174560546875,
+            0.007720947265625,
+            0.0150909423828125,
+            0.047149658203125,
+            0.01580810546875,
+            0.023223876953125
+          ],
+          [
+            0.00567626953125,
+            0.006256103515625,
+            0.0405731201171875,
+            0.0065765380859375,
+            0.0061798095703125,
+            0.0347900390625,
+            0.048248291015625,
+            0.0364532470703125,
+            0.1998138427734375
+          ]
+        ],
+        "total": [
+          0.4074554443359375,
+          0.207977294921875,
+          0.3845672607421875
+        ],
+        "total_p10_p50_p90_m": [
+          23760.97113847228,
+          24862.41613206495,
+          25965.453610013305
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.21175384521484375,
+            0.03525543212890625,
+            0.04302215576171875,
+            0.03763580322265625,
+            0.005950927734375,
+            0.00594329833984375,
+            0.0448455810546875,
+            0.0058746337890625,
+            0.00530242919921875
+          ],
+          [
+            0.0248260498046875,
+            0.01546478271484375,
+            0.04390716552734375,
+            0.0162200927734375,
+            0.00799560546875,
+            0.0162200927734375,
+            0.04390716552734375,
+            0.01546478271484375,
+            0.0248260498046875
+          ],
+          [
+            0.00530242919921875,
+            0.0058746337890625,
+            0.0448455810546875,
+            0.00594329833984375,
+            0.005950927734375,
+            0.03763580322265625,
+            0.04302215576171875,
+            0.03525543212890625,
+            0.21175384521484375
+          ]
+        ],
+        "total": [
+          0.3955841064453125,
+          0.208831787109375,
+          0.3955841064453125
+        ],
+        "total_p10_p50_p90_m": [
+          23788.155138472277,
+          24889.600132064952,
+          25992.637610013306
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.3,
+          0.45,
+          0.25
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03763580322265625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03525543212890625,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8157377049180328,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0162200927734375,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8840420868040333,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03525543212890625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03763580322265625,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8157377049180328,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.28,
+          0.5,
+          0.22
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.08575439453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.154083251953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.19312114989733065,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0703582763671875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0775146484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.6691701088997372,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1309814453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0611724853515625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.24876215474557062,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.2972412109375,
+          0.4469757080078125,
+          0.2557830810546875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.08575439453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.154083251953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.19312114989733065,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0703582763671875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0775146484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.6691701088997372,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1309814453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0611724853515625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.24876215474557062,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.4074554443359375,
+          0.207977294921875,
+          0.3845672607421875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.040557861328125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2242279052734375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3501479234542936,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.007720947265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0174560546875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8789435069699193,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1998138427734375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0347900390625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.38995357695512434,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.3955841064453125,
+          0.208831787109375,
+          0.3955841064453125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03763580322265625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21175384521484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3695660559305689,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0162200927734375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8840420868040333,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21175384521484375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.03763580322265625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3695660559305689,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      }
+    }
+  },
+  "KO": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.1478271484375,
+            0.0410614013671875,
+            0.0055694580078125,
+            0.041656494140625,
+            0.0048370361328125,
+            0.0002593994140625,
+            0.0083770751953125,
+            0.000213623046875,
+            3.0517578125e-05
+          ],
+          [
+            0.02899169921875,
+            0.064361572265625,
+            0.04473876953125,
+            0.0612335205078125,
+            0.08782958984375,
+            0.0475006103515625,
+            0.075592041015625,
+            0.074066162109375,
+            0.0266876220703125
+          ],
+          [
+            0.0,
+            0.000244140625,
+            0.0038909912109375,
+            0.0002593994140625,
+            0.0053253173828125,
+            0.0245819091796875,
+            0.011566162109375,
+            0.061553955078125,
+            0.131744384765625
+          ]
+        ],
+        "total": [
+          0.2498321533203125,
+          0.5110015869140625,
+          0.239166259765625
+        ],
+        "total_p10_p50_p90_m": [
+          13816.37632358753,
+          14049.687252994576,
+          14281.37145827738
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.22161865234375,
+            0.0482330322265625,
+            0.049041748046875,
+            0.0255889892578125,
+            0.004730224609375,
+            0.003387451171875,
+            0.0360260009765625,
+            0.0049285888671875,
+            0.0030517578125
+          ],
+          [
+            0.0222015380859375,
+            0.0185546875,
+            0.0432586669921875,
+            0.0135498046875,
+            0.0077972412109375,
+            0.012298583984375,
+            0.0498046875,
+            0.0185394287109375,
+            0.0215911865234375
+          ],
+          [
+            0.0032806396484375,
+            0.0049285888671875,
+            0.0312652587890625,
+            0.003814697265625,
+            0.004913330078125,
+            0.0232391357421875,
+            0.057220458984375,
+            0.05230712890625,
+            0.2148284912109375
+          ]
+        ],
+        "total": [
+          0.3966064453125,
+          0.2075958251953125,
+          0.3957977294921875
+        ],
+        "total_p10_p50_p90_m": [
+          13440.8656630835,
+          14052.261476619917,
+          14662.267229386813
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.21869659423828125,
+            0.0501556396484375,
+            0.05303192138671875,
+            0.024200439453125,
+            0.00478363037109375,
+            0.00370025634765625,
+            0.0335540771484375,
+            0.0049591064453125,
+            0.00310516357421875
+          ],
+          [
+            0.02181243896484375,
+            0.01863861083984375,
+            0.0465850830078125,
+            0.0128021240234375,
+            0.0079498291015625,
+            0.0128021240234375,
+            0.0465850830078125,
+            0.01863861083984375,
+            0.02181243896484375
+          ],
+          [
+            0.00310516357421875,
+            0.0049591064453125,
+            0.0335540771484375,
+            0.00370025634765625,
+            0.00478363037109375,
+            0.024200439453125,
+            0.05303192138671875,
+            0.0501556396484375,
+            0.21869659423828125
+          ]
+        ],
+        "total": [
+          0.39618682861328125,
+          0.2076263427734375,
+          0.39618682861328125
+        ],
+        "total_p10_p50_p90_m": [
+          13441.853663083499,
+          14053.249476619916,
+          14663.255229386814
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.25,
+          0.52,
+          0.23
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.024200439453125,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0501556396484375,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8123206686052109,
+            "first": 1,
+            "rerank": 2,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0079498291015625,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0079498291015625,
+                "amount_ordered": null
+              }
+            ],
+            "structural": false,
+            "reason": "same_signature",
+            "outside_conditional": 0.9617108841037701,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0501556396484375,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.024200439453125,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8123206686052109,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.23,
+          0.55,
+          0.22
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1478271484375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0410614013671875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.2439381909240823,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.08782958984375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0612335205078125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.7082922750753979,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.131744384765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0245819091796875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.34636978435625876,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.2498321533203125,
+          0.5110015869140625,
+          0.239166259765625
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1478271484375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0410614013671875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.2439381909240823,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.08782958984375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0612335205078125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.7082922750753979,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.131744384765625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0245819091796875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.34636978435625876,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.3966064453125,
+          0.2075958251953125,
+          0.3957977294921875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.22161865234375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0482330322265625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3195983379501385,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0077972412109375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0135498046875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.897170158030136,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2148284912109375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0232391357421875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.398511893288099,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.39618682861328125,
+          0.2076263427734375,
+          0.39618682861328125
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21869659423828125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0501556396484375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.321400373587013,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0079498291015625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0128021240234375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.9000514441096494,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21869659423828125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.024200439453125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.3869129003061873,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      }
+    }
+  },
+  "PG": {
+    "laws": {
+      "numeric_joint": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.0998687744140625,
+            0.084381103515625,
+            0.00543212890625,
+            0.019317626953125,
+            0.010772705078125,
+            0.0003509521484375,
+            0.0026092529296875,
+            0.00091552734375,
+            0.0
+          ],
+          [
+            0.0256195068359375,
+            0.108184814453125,
+            0.033935546875,
+            0.042694091796875,
+            0.14453125,
+            0.0405120849609375,
+            0.0351104736328125,
+            0.1080780029296875,
+            0.0251007080078125
+          ],
+          [
+            3.0517578125e-05,
+            0.00103759765625,
+            0.00244140625,
+            0.0004119873046875,
+            0.011932373046875,
+            0.0186920166015625,
+            0.005401611328125,
+            0.0808868408203125,
+            0.0917510986328125
+          ]
+        ],
+        "total": [
+          0.2236480712890625,
+          0.5637664794921875,
+          0.21258544921875
+        ],
+        "total_p10_p50_p90_m": [
+          22168.17835567701,
+          22532.743065522125,
+          22889.207200033285
+        ]
+      },
+      "fixed_width": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.210723876953125,
+            0.046661376953125,
+            0.0494232177734375,
+            0.028594970703125,
+            0.0059661865234375,
+            0.005096435546875,
+            0.0376739501953125,
+            0.0066070556640625,
+            0.00506591796875
+          ],
+          [
+            0.0243988037109375,
+            0.0185699462890625,
+            0.0428314208984375,
+            0.013946533203125,
+            0.00799560546875,
+            0.0137176513671875,
+            0.0428924560546875,
+            0.0185394287109375,
+            0.0247039794921875
+          ],
+          [
+            0.0051116943359375,
+            0.0069122314453125,
+            0.0378265380859375,
+            0.0052337646484375,
+            0.0058441162109375,
+            0.028472900390625,
+            0.0497283935546875,
+            0.0465850830078125,
+            0.21087646484375
+          ]
+        ],
+        "total": [
+          0.39581298828125,
+          0.2075958251953125,
+          0.3965911865234375
+        ],
+        "total_p10_p50_p90_m": [
+          21471.649276492797,
+          22537.141646543114,
+          23602.109255949916
+        ]
+      },
+      "prior": {
+        "rho": 0.35,
+        "fallback": [],
+        "table": [
+          [
+            0.2108001708984375,
+            0.04662322998046875,
+            0.0495758056640625,
+            0.028533935546875,
+            0.0059051513671875,
+            0.00516510009765625,
+            0.037750244140625,
+            0.0067596435546875,
+            0.00508880615234375
+          ],
+          [
+            0.0245513916015625,
+            0.0185546875,
+            0.0428619384765625,
+            0.01383209228515625,
+            0.00799560546875,
+            0.01383209228515625,
+            0.0428619384765625,
+            0.0185546875,
+            0.0245513916015625
+          ],
+          [
+            0.00508880615234375,
+            0.0067596435546875,
+            0.037750244140625,
+            0.00516510009765625,
+            0.0059051513671875,
+            0.028533935546875,
+            0.0495758056640625,
+            0.04662322998046875,
+            0.2108001708984375
+          ]
+        ],
+        "total": [
+          0.39620208740234375,
+          0.2075958251953125,
+          0.39620208740234375
+        ],
+        "total_p10_p50_p90_m": [
+          21471.649276492797,
+          22537.141646543114,
+          23602.109255949916
+        ]
+      }
+    },
+    "methods": {
+      "direct": {
+        "arm": "direct",
+        "probs": [
+          0.25,
+          0.55,
+          0.2
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.04662322998046875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.028533935546875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8103059829388997,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": false,
+            "reason": "same_signature",
+            "outside_conditional": 0.9614847482543183,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.04662322998046875,
+                "amount_ordered": null
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "flat",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.028533935546875,
+                "amount_ordered": null
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8103059829388997,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_native": {
+        "arm": "numeric",
+        "probs": [
+          0.2,
+          0.63,
+          0.17
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0998687744140625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.084381103515625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.17616156102885994,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.14453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1080780029296875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.5519257314531627,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0917510986328125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0808868408203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.1879127189204709,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "numeric_joint": {
+        "arm": "numeric",
+        "probs": [
+          0.2236480712890625,
+          0.5637664794921875,
+          0.21258544921875
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0998687744140625,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.084381103515625,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.17616156102885994,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.14453125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.1080780029296875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.5519257314531627,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0917510986328125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0808868408203125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.1879127189204709,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "fixed_width": {
+        "arm": "numeric",
+        "probs": [
+          0.39581298828125,
+          0.2075958251953125,
+          0.3965911865234375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.210723876953125,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.046661376953125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.34973014649190437,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0185394287109375,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8721793458287395,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.21087646484375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0465850830078125,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.35081374321880654,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      },
+      "prior": {
+        "arm": "numeric",
+        "probs": [
+          0.39620208740234375,
+          0.2075958251953125,
+          0.39620208740234375
+        ],
+        "states": {
+          "bear": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "down",
+                  "down"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2108001708984375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "down",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.04662322998046875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.35027247694055574,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          },
+          "base": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "flat",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.00799560546875,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.0185546875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.8721058434399118,
+            "first": 1,
+            "rerank": 2,
+            "pick": 2
+          },
+          "bull": {
+            "paths": [
+              {
+                "rank": 1,
+                "signature": [
+                  "up",
+                  "up"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.2108001708984375,
+                "amount_ordered": true
+              },
+              {
+                "rank": 2,
+                "signature": [
+                  "up",
+                  "flat"
+                ],
+                "valid": true,
+                "error": null,
+                "mass": 0.04662322998046875,
+                "amount_ordered": true
+              }
+            ],
+            "structural": true,
+            "reason": null,
+            "outside_conditional": 0.35027247694055574,
+            "first": 1,
+            "rerank": 1,
+            "pick": 1
+          }
+        }
+      }
+    }
+  }
+}
