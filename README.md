@@ -10,6 +10,14 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 營收主因與追加揭露（2026-12-14）
+
+[研究結果與推導](docs/experiments/revenue-identification/README.md) · [下載 56 案互動報告](docs/experiments/revenue-identification/report.html?raw=1) · [原始數字及來源](benchmarks/revenue_drivers.csv) · [逐題比較](docs/experiments/revenue-identification/predictions.csv)
+
+P&G 與 Kimberly-Clark 八季分部資料中，已知銷量、匯率與粗略價格時，有 25/56 案可確定唯一主因，另有 1 案可確定並列。Astra 兩種提示在 112 個部分揭露題均滿分。這輪檢查財報揭露後能排除哪些解釋，未證明下一季預測增益。
+
+![營收主因辨識](docs/experiments/revenue-identification/disclosure.svg)
+
 ## 跨產業財報與機制辨識（2026-12-14）
 
 [營收、成本與其他負擔的分項驗證](docs/experiments/cross-sector/drivers/README.md) · [八種組合與跨期回放](docs/experiments/cross-sector/drivers/summary.csv)
