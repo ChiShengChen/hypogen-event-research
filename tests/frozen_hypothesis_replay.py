@@ -56,6 +56,13 @@ def replay_archive_if_needed(tmp_path, nodeid):
         assert not Path(path).is_absolute() and ".." not in Path(path).parts, "Invalid frozen source path"
         assert hashlib.sha256(data).hexdigest() == expected[path], f"Frozen source hash mismatch: {path}"
 
+    # The archived adapter also imports QuestionDraft. Its original dependency was
+    # outside the ZIP manifest and the live module now needs a newer schema.
+    # BASE_COMMIT:research_app/hypothesis_questions.py (git blob 0a4a3abe85).
+    questions = (REPO / "tests/fixtures/v12-hypothesis-questions.py.txt").read_bytes()
+    assert hashlib.sha256(questions).hexdigest() == "d1d09c7d4ff8d75307609e6803ad7034337fb29781ce96225bbbdc1c4d4d662d"
+    source["research_app/hypothesis_questions.py"] = questions
+
     frozen = tmp_path / "frozen-v12-replay"
     frozen.mkdir()
     ignore = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache")

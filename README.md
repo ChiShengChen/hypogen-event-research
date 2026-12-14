@@ -10,9 +10,17 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
-## 最新研究狀態（2026-12-07）
+## 反事實假說生成與查核（2026-12-14）
 
-**正式版維持 [#61](https://github.com/ChiShengChen/hypogen-event-research/pull/61)。** 最新四底模端到端開發評測尚未證明 Hypogen 能穩定超越同底模原生首選。研究目標是提高可查證的經濟機制與首選假說品質，而非僅提高內部評分。
+[研究架構圖與方程式](docs/experiments/counterfactual-evidence/DESIGN.md) · [使用說明與兩個案例](docs/experiments/counterfactual-evidence/README.md) · [逐案測試](docs/experiments/counterfactual-evidence/synthetic/events.csv)
+
+**Nr4 是第四版「審稿後修補」方法。** 第一次由原生模型起草，第二次用同一底模檢查九類缺陷並修補，特別核對數字來源及公開查核條件。12 月 13 日在 48 個新事件上，以 Terra 為底模，Nr4 對原生單次回答的盲評分數為 0.94（sol）與 0.97（Opus），對同樣兩次呼叫的一般反思為 0.65 與 0.93。[確認實驗及限制](docs/experiments/economic-mechanism-generation/CONFIRM-NR4-RESULTS.md)
+
+**新研究方法** 先提出競爭機制，再計算什麼條件會讓損益翻轉。程式依資訊增益、金額敏感度、可得性和查核成本選一個問題，保存選題後才讀取對應證據。資產出售、融資置換及供貨合約共 24 組合成案例，96 個輸入都通過程式回歸測試。尚未驗證新方法是否優於原生模型或 Nr4。正式版維持 #61。
+
+## 四底模生成與重選實驗（2026-12-07）
+
+當時的 [#61](https://github.com/ChiShengChen/hypogen-event-research/pull/61) 四底模端到端開發評測尚未證明 Hypogen 能穩定超越同底模原生首選。研究目標是提高可查證的經濟機制與首選假說品質。
 
 ![Hypogen 含公式的開發流程](docs/methods/2026-12-07/Hypogen_Development.svg)
 

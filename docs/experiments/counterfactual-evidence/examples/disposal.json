@@ -1,0 +1,90 @@
+{
+  "id": "fixture-disposal-0",
+  "event": {
+    "perspective_count": 0,
+    "event_text": "比較同年同口徑的增量方向。票息率為小數，一次性調整不影響經常性結果。",
+    "as_of": "2026-01-05T12:00:00Z",
+    "research_target": "fixture-disposal-0",
+    "research_horizon": null,
+    "search_mode": "off",
+    "search_domains": [],
+    "documents": [
+      {
+        "id": "start",
+        "source": "fixture:initial",
+        "kind": "disclosure",
+        "text_format": "excerpt",
+        "availability_basis": "recorded",
+        "synthetic": true,
+        "published_at": "2026-01-05T12:00:00Z",
+        "obtained_at": "2026-01-05T12:00:00Z",
+        "paragraphs": {
+          "1": "Q = 100 to 100 . c = 8 to 8 . F = 300 to 300 . T = 90 to 110 . p = 8 to 12 .",
+          "2": "Unrelated noncash adjustment = 1000 ."
+        }
+      }
+    ],
+    "supply_edges": [],
+    "financial_inputs": null,
+    "reported_calculations": [],
+    "earnings_plan": null
+  },
+  "kind": "disposal",
+  "period": "FY2026",
+  "currency": "USD",
+  "quantity_unit": "lot",
+  "baseline": "保有工廠並繼續自製相同數量",
+  "inputs": {
+    "Q": {
+      "low": "100",
+      "high": "100",
+      "reference": "start:1"
+    },
+    "c": {
+      "low": "8",
+      "high": "8",
+      "reference": "start:1"
+    },
+    "F": {
+      "low": "300",
+      "high": "300",
+      "reference": "start:1"
+    },
+    "T": {
+      "low": "90",
+      "high": "110",
+      "reference": "start:1"
+    },
+    "p": {
+      "low": "8",
+      "high": "12",
+      "reference": "start:1"
+    }
+  },
+  "queries": [
+    {
+      "id": "check-p",
+      "field": "p",
+      "question": "比較外購到廠單價與 10。",
+      "cost": 1.0,
+      "availability": 0.9,
+      "split": "10",
+      "high_if_positive": 0.2,
+      "high_if_negative": 0.8
+    },
+    {
+      "id": "check-T",
+      "field": "T",
+      "question": "比較經常性配套成本與 100。",
+      "cost": 1.0,
+      "availability": 0.9,
+      "split": "100",
+      "high_if_positive": 0.2,
+      "high_if_negative": 0.8
+    }
+  ],
+  "scale": "200",
+  "budget": 1.0,
+  "prior_positive": 0.5,
+  "synthetic": true
+}
