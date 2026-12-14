@@ -1,0 +1,332 @@
+{
+  "snapshot_hash": "e3d96c8068e7046316308de22d39b1872b4c7178d62949a611e486e947158782",
+  "forecast": [
+    0.35,
+    0.35,
+    0.3
+  ],
+  "groups": {
+    "bull": {
+      "axis": "gross_margin",
+      "paths": [
+        {
+          "driver": "volume",
+          "condition": "若第四季出貨量成長使營收高於55080百萬美元。",
+          "mechanism": "較多出貨分攤固定銷貨成本，可能推高毛利率。",
+          "citation": "G",
+          "quote": "公司第三季合併營收指引為 52920 至 55080 百萬美元",
+          "p_high": 60,
+          "confound": "單位變動成本上升可能抵銷固定成本攤薄。",
+          "follow_up": "查第四季營收、毛利率及出貨與成本相關揭露。"
+        },
+        {
+          "driver": "mix",
+          "condition": "若低毛利業務占比增加，營收仍高於55080百萬美元。",
+          "mechanism": "低毛利業務貢獻較多收入，可能拉低合併毛利率。",
+          "citation": "G",
+          "quote": "第三季 GAAP 毛利率指引範圍 72.800% 至 73.800%",
+          "p_high": 40,
+          "confound": "其他業務毛利率改善可能抵銷組合影響。",
+          "follow_up": "查第四季業務收入組合與毛利率變動說明。"
+        }
+      ],
+      "errors": [],
+      "raw_count": 2,
+      "distinct": true,
+      "opposite": true,
+      "separable": true,
+      "bits": 0.02904940554533142,
+      "gap": "摘要未揭露第四季銷量、業務毛利或成本；機率為主觀判斷。"
+    },
+    "base": {
+      "axis": "gross_margin",
+      "paths": [
+        {
+          "driver": "price",
+          "condition": "若第四季營收介於52920至55080百萬美元且平均售價提高。",
+          "mechanism": "售價提高可在成本未同比增加時提升收入與毛利率。",
+          "citation": "G",
+          "quote": "公司第三季合併營收指引為 52920 至 55080 百萬美元",
+          "p_high": 60,
+          "confound": "售價變化可能伴隨產品組合或單位成本變化。",
+          "follow_up": "查第四季售價、收入組成及毛利率相關說明。"
+        },
+        {
+          "driver": "unit_cost",
+          "condition": "若第四季營收介於52920至55080百萬美元且單位成本上升。",
+          "mechanism": "每單位銷貨成本提高，可能使毛利率低於門檻。",
+          "citation": "G",
+          "quote": "第三季 GAAP 毛利率指引範圍 72.800% 至 73.800%",
+          "p_high": 40,
+          "confound": "售價上升或高毛利業務占比增加可能抵銷成本壓力。",
+          "follow_up": "查第四季銷貨成本及單位成本變動說明。"
+        }
+      ],
+      "errors": [],
+      "raw_count": 2,
+      "distinct": true,
+      "opposite": true,
+      "separable": true,
+      "bits": 0.02904940554533142,
+      "gap": "摘要未揭露第四季售價、單位成本或組合；機率為主觀判斷。"
+    },
+    "bear": {
+      "axis": "gross_margin",
+      "paths": [
+        {
+          "driver": "volume",
+          "condition": "若第四季出貨量下降使營收低於52920百萬美元。",
+          "mechanism": "出貨減少使固定銷貨成本分攤至較少單位，壓低毛利率。",
+          "citation": "G",
+          "quote": "公司第三季合併營收指引為 52920 至 55080 百萬美元",
+          "p_high": 35,
+          "confound": "固定成本可調整，或售價與組合改善可能抵銷影響。",
+          "follow_up": "查第四季出貨、銷貨成本及毛利率變動說明。"
+        },
+        {
+          "driver": "mix",
+          "condition": "若高毛利業務占比上升，營收仍低於52920百萬美元。",
+          "mechanism": "高毛利業務貢獻較多收入，可能提高合併毛利率。",
+          "citation": "G",
+          "quote": "第三季 GAAP 毛利率指引範圍 72.800% 至 73.800%",
+          "p_high": 60,
+          "confound": "固定成本吸收惡化可能抵銷組合改善。",
+          "follow_up": "查第四季業務收入組合與毛利率變動說明。"
+        }
+      ],
+      "errors": [],
+      "raw_count": 2,
+      "distinct": true,
+      "opposite": true,
+      "separable": true,
+      "bits": 0.04568655412773026,
+      "gap": "摘要未揭露第四季出貨、固定成本或業務毛利；機率為主觀判斷。"
+    },
+    "wait": {
+      "axis": "gross_margin",
+      "paths": [
+        {
+          "driver": "volume",
+          "condition": "若公開資料顯示出貨增長帶動營收高於55080百萬美元。",
+          "mechanism": "較多出貨可能攤薄固定銷貨成本，支持轉向多方。",
+          "citation": "G",
+          "quote": "公司第三季合併營收指引為 52920 至 55080 百萬美元",
+          "p_high": 60,
+          "confound": "單位變動成本或業務組合變化可能抵銷攤薄效果。",
+          "follow_up": "等第四季營收、出貨與成本揭露；確認後轉向多方。"
+        },
+        {
+          "driver": "unit_cost",
+          "condition": "若公開資料顯示單位成本上升且營收低於52920百萬美元。",
+          "mechanism": "單位成本上升可能壓低毛利率，支持轉向空方。",
+          "citation": "G",
+          "quote": "第三季 GAAP 毛利率指引範圍 72.800% 至 73.800%",
+          "p_high": 35,
+          "confound": "售價上升或高毛利業務占比增加可能抵銷成本壓力。",
+          "follow_up": "等第四季營收與單位成本揭露；確認後轉向空方。"
+        }
+      ],
+      "errors": [],
+      "raw_count": 2,
+      "distinct": true,
+      "opposite": true,
+      "separable": true,
+      "bits": 0.04568655412773026,
+      "gap": "尚缺第四季營收、出貨及單位成本揭露；未揭露不代表假說被推翻。"
+    }
+  },
+  "stance_cases": [
+    {
+      "stance": "bull",
+      "cases": [
+        {
+          "title": "volume · 營收 > 55080",
+          "driver": "volume",
+          "conditions": [
+            "若第四季出貨量成長使營收高於55080百萬美元。"
+          ],
+          "mechanism": "較多出貨分攤固定銷貨成本，可能推高毛利率。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "up",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：單位變動成本上升可能抵銷固定成本攤薄。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季營收、毛利率及出貨與成本相關揭露。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "營收 > 55080。次要檢驗：單季毛利 / 營收 > 73.300%",
+          "falsifier": "營收 ≤ 55080。次要檢驗反向條件：單季毛利 / 營收 ≤ 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        },
+        {
+          "title": "mix · 營收 > 55080",
+          "driver": "mix",
+          "conditions": [
+            "若低毛利業務占比增加，營收仍高於55080百萬美元。"
+          ],
+          "mechanism": "低毛利業務貢獻較多收入，可能拉低合併毛利率。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "up",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：其他業務毛利率改善可能抵銷組合影響。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季業務收入組合與毛利率變動說明。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "營收 > 55080。次要檢驗：單季毛利 / 營收 ≤ 73.300%",
+          "falsifier": "營收 ≤ 55080。次要檢驗反向條件：單季毛利 / 營收 > 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        }
+      ],
+      "evidence_gap": "摘要未揭露第四季銷量、業務毛利或成本；機率為主觀判斷。"
+    },
+    {
+      "stance": "base",
+      "cases": [
+        {
+          "title": "price · 52920 ≤ 營收 ≤ 55080",
+          "driver": "price",
+          "conditions": [
+            "若第四季營收介於52920至55080百萬美元且平均售價提高。"
+          ],
+          "mechanism": "售價提高可在成本未同比增加時提升收入與毛利率。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "flat",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：售價變化可能伴隨產品組合或單位成本變化。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季售價、收入組成及毛利率相關說明。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "52920 ≤ 營收 ≤ 55080。次要檢驗：單季毛利 / 營收 > 73.300%",
+          "falsifier": "營收低於 52920 或高於 55080。次要檢驗反向條件：單季毛利 / 營收 ≤ 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        },
+        {
+          "title": "unit_cost · 52920 ≤ 營收 ≤ 55080",
+          "driver": "unit_cost",
+          "conditions": [
+            "若第四季營收介於52920至55080百萬美元且單位成本上升。"
+          ],
+          "mechanism": "每單位銷貨成本提高，可能使毛利率低於門檻。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "flat",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：售價上升或高毛利業務占比增加可能抵銷成本壓力。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季銷貨成本及單位成本變動說明。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "52920 ≤ 營收 ≤ 55080。次要檢驗：單季毛利 / 營收 ≤ 73.300%",
+          "falsifier": "營收低於 52920 或高於 55080。次要檢驗反向條件：單季毛利 / 營收 > 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        }
+      ],
+      "evidence_gap": "摘要未揭露第四季售價、單位成本或組合；機率為主觀判斷。"
+    },
+    {
+      "stance": "bear",
+      "cases": [
+        {
+          "title": "volume · 營收 < 52920",
+          "driver": "volume",
+          "conditions": [
+            "若第四季出貨量下降使營收低於52920百萬美元。"
+          ],
+          "mechanism": "出貨減少使固定銷貨成本分攤至較少單位，壓低毛利率。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "down",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：固定成本可調整，或售價與組合改善可能抵銷影響。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季出貨、銷貨成本及毛利率變動說明。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "營收 < 52920。次要檢驗：單季毛利 / 營收 ≤ 73.300%",
+          "falsifier": "營收 ≥ 52920。次要檢驗反向條件：單季毛利 / 營收 > 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        },
+        {
+          "title": "mix · 營收 < 52920",
+          "driver": "mix",
+          "conditions": [
+            "若高毛利業務占比上升，營收仍低於52920百萬美元。"
+          ],
+          "mechanism": "高毛利業務貢獻較多收入，可能提高合併毛利率。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "down",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：固定成本吸收惡化可能抵銷組合改善。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。查第四季業務收入組合與毛利率變動說明。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "營收 < 52920。次要檢驗：單季毛利 / 營收 > 73.300%",
+          "falsifier": "營收 ≥ 52920。次要檢驗反向條件：單季毛利 / 營收 ≤ 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        }
+      ],
+      "evidence_gap": "摘要未揭露第四季出貨、固定成本或業務毛利；機率為主觀判斷。"
+    },
+    {
+      "stance": "wait",
+      "cases": [
+        {
+          "title": "volume · 待發布後再判斷",
+          "driver": "volume",
+          "conditions": [
+            "若公開資料顯示出貨增長帶動營收高於55080百萬美元。"
+          ],
+          "mechanism": "較多出貨可能攤薄固定銷貨成本，支持轉向多方。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "unknown",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：單位變動成本或業務組合變化可能抵銷攤薄效果。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。等第四季營收、出貨與成本揭露；確認後轉向多方。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "待發布後再判斷。次要檢驗：單季毛利 / 營收 > 73.300%",
+          "falsifier": "觀望不計營收命中。次要檢驗反向條件：單季毛利 / 營收 ≤ 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        },
+        {
+          "title": "unit_cost · 待發布後再判斷",
+          "driver": "unit_cost",
+          "conditions": [
+            "若公開資料顯示單位成本上升且營收低於52920百萬美元。"
+          ],
+          "mechanism": "單位成本上升可能壓低毛利率，支持轉向空方。",
+          "financial_metric": "合併營收（百萬美元）",
+          "direction": "unknown",
+          "scale_basis_or_gap": "條件推論，未歸因單一驅動的金額。混淆因素：售價上升或高毛利業務占比增加可能抵銷成本壓力。",
+          "baseline": "第三季指引 52920–55080 百萬美元，僅作比較",
+          "public_metric": "合併營收（百萬美元）、單季毛利 / 營收 > 73.300%",
+          "public_source": "NVDA 第四季合併財報。等第四季營收與單位成本揭露；確認後轉向空方。",
+          "observation_period": "NVDA 在 2025 年這次 Q2 公告所屬財年的第四季",
+          "review_by": "2026-03-25",
+          "prediction": "待發布後再判斷。次要檢驗：單季毛利 / 營收 ≤ 73.300%",
+          "falsifier": "觀望不計營收命中。次要檢驗反向條件：單季毛利 / 營收 > 73.300%。只核對可觀察預測，缺值保留未決。",
+          "evidence_ids": [
+            "G"
+          ]
+        }
+      ],
+      "evidence_gap": "尚缺第四季營收、出貨及單位成本揭露；未揭露不代表假說被推翻。"
+    }
+  ]
+}

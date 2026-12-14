@@ -10,6 +10,12 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 多立場、多劇本與財報驗證（2026-12-14）
+
+[實驗結果與 NVIDIA 範例](docs/experiments/statement-scenarios/README.md) · [驗證規則及方程式](docs/experiments/statement-scenarios/PROTOCOL.md) · [逐條假說](docs/experiments/statement-scenarios/paths.csv) · [交換位置的盲評票](docs/experiments/statement-scenarios/ballots.csv) · [完整重算包](docs/experiments/statement-scenarios/audit.zip?raw=1)
+
+研究版讓 Terra 在一次回覆中，同時提出多方、基準、空方與觀望，每個立場最多兩條劇本。**18 案均產出八條，72 對中有 34 對對同一財報指標預測相反，0 對同時通過兩位評審的證據與判別力檢查。** 在同批 6 案補入去年同期資料後，能用財報核對 6 案的會計變化，但兩組營收首選都未命中。這是歷史開發測試，尚未證明預測優勢。正式版預設流程維持原樣。
+
 ## 反事實假說生成與查核（2026-12-14）
 
 [研究架構圖與方程式](docs/experiments/counterfactual-evidence/DESIGN.md) · [使用說明與兩個案例](docs/experiments/counterfactual-evidence/README.md) · [逐案測試](docs/experiments/counterfactual-evidence/synthetic/events.csv)
