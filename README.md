@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 多個因素互相抵銷時，需要多少資訊？
+
+[完整結果](docs/experiments/multi-driver-queries/README.md) · [題數與可靠度證明](docs/experiments/multi-driver-queries/THEORY.md) · [下載互動報告](docs/experiments/multi-driver-queries/report.html?raw=1) · [事前計畫](docs/experiments/multi-driver-queries/PLAN.md) · [逐題界限](docs/experiments/multi-driver-queries/bounds.csv)
+
+三個未知項精確加總為零、可見幅度為零時，問三項的正負就能辨認最大項。若合計容許 ±1 個百分點且每項是 −100 到 100 的整數，要求在所有分解都正確，事先排好每個門檻最少要 **200 題**。改成按回答選下一題，有 **15 題內**就能完成的策略。這些題數假設回答無誤。
+
+另以 48 筆歷史營收分解模擬 10% 獨立誤報。在三項未知的 192 種遮蔽中，將兩種收票方式的錯誤率配對後，同為 **97.99%** 期望命中率，序貫檢定將平均回答數從 95.60 降至 48.84。若同一門檻重問只會得到相同答案，命中率降至 53.39%。本輪未對實際回答者估計錯誤率或獨立性。
+
+![同命中率下的提問成本與相關誤報](docs/experiments/multi-driver-queries/results.svg)
+
 ## 第二題的價值來自提前停止，還是換題？
 
 [研究結果與重現](docs/experiments/adaptive-disclosure/README.md) · [下載互動報告](docs/experiments/adaptive-disclosure/report.html?raw=1) · [最少題數證明](docs/experiments/adaptive-disclosure/THEORY.md) · [事前計畫](docs/experiments/adaptive-disclosure/PLAN.md) · [逐案結果](docs/experiments/adaptive-disclosure/cases.csv)
