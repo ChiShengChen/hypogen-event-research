@@ -1,0 +1,7 @@
+# Hosted outputs
+
+Files p01 through p12 transcribe the final numbered answers from fresh Codex subagents with conversation inheritance off. Files p13 through p16 are a separate exploratory follow-up. The agents were instructed to use no tools or files. Tool access was not disabled by a sandbox setting. No tool-derived work was requested. We use only final answers. In particular, two progress notes from p15 were excluded and no answers were sent back to any agent.
+
+[Primary packets](../results/packets.json) and [challenge packets](../results/stress.json) contain the exact intended prompt and a private-to-the-scorer key for each packet. Only the prompt field was relayed to each agent. These requests and final responses were transcribed manually, checked against the packet order and contents, and normalized to one line per item. No transcription discrepancy was identified. The files are not provider-signed receipts. There was no retry or selection. The original deployment version, decoding seeds, hidden reasoning length and token usage are unavailable. Hosted and CPU results have separate denominators.
+
+Within each block, each agent saw all four conditions, with different tasks in each condition. A weakly trusted note can be checked against the rows. An agent may learn to discount all notes within a packet. This is a possible source of interference. An instruction to solve independently cannot establish statistical independence across the twelve rows.
