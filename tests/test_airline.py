@@ -169,3 +169,84 @@ def test_archive_consistency():
             rows.extend(group)
     assert len(rows) == 16 * len(ev.METHODS)
     assert ev.summary(rows) == read(gen.ROOT / "results.json")
+
+
+def test_observational_equivalence_and_solver():
+    from research import (
+        airline_twins as tw,
+        airline_diagnostics as audit,
+        airline_precision as precision,
+    )
+    from collections import defaultdict, Counter
+
+    packets = tw.build()
+    pairs = defaultdict(list)
+    signs = Counter()
+    for i, b in enumerate(packets):
+        assert len({r["issuer"] for r in b}) == len(b) == 8
+        for r in b:
+            pairs[r["pair"]].append((i, r))
+            t = r["truth"]
+            signs[r["kind"], t["first_m"] > 0] += 1
+            assert audit.assess(tw.solve(r["data"]), t)["both"]
+            assert precision.certify(r["data"], 0.0)[1] == t["winner"]
+    assert len(pairs) == 32 and set(signs.values()) == {16}
+    for (i, x), (j, y) in pairs.values():
+        assert i != j
+        assert audit.no_cue(x["data"]) == audit.no_cue(y["data"])
+        assert x["truth"]["winner"] != y["truth"]["winner"]
+        assert x["data"]["current"]["load_pct"] != y["data"]["current"]["load_pct"]
+    r = precision.sensitivity(packets)
+    assert r[0]["paired_oracle"] == 0.5 and r[-1]["paired_oracle"] == 1
+    assert r[0]["certified"] == 0 and r[-1]["certified"] == 64
+    assert all(not a["wrong_certificates"] for a in r)
+
+
+def test_twin_ledger():
+    from research import airline_twins as tw, airline_diagnostics as audit
+
+    b, answers = tw.run(limit=0)
+    rows, pairs, details = audit.twins(b, answers)
+    assert len(rows) == 192 and len(pairs) == 96
+    assert details == read(tw.ROOT / "results.json")
+    assert details["all"]["solver"]["both"] == 32
+    for m in ("direct", "economic"):
+        t = details["all"][m]
+        assert t["n"] == t["pair_ok"] + t["same"] + t["reversed"]
+        assert t["sides"] == 2 * t["pair_ok"] + t["same"]
+
+
+def test_one_sided_support_and_real_separation():
+    import csv
+    from research.airline_diagnostics import directional
+
+    with (gen.ROOT / "scores.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    r = directional(rows)
+    assert r == read(gen.ROOT / "direction_audit.json")
+    assert r["total"]["classes"] == {"bear": 12, "base": 4}
+    assert r["total"]["economic"]["balanced"] is None
+    assert r["total"]["always_bear"]["correct"] == 12
+    assert len({(x["issuer"], x["year"]) for x in rows}) == 16
+
+
+def test_rounded_task():
+    from research import airline_abstention as ab, airline_abstention_score as result
+    from research.airline_precision import interval, certify
+
+    assert interval(77.5, 1) == (78.0, 77.5, 78.5)
+    assert interval(82.1, 1) == interval(82.4, 1)
+    batches, ans = ab.run()
+    rows, metrics = result.evaluate(batches, ans)
+    assert metrics == read(ab.ROOT / "results.json")
+    assert len(rows) == 128
+    for block in batches:
+        for item in block:
+            p = ab.packet(item)
+            assert isinstance(p["current"]["load_pct"], float)
+            assert p["current"]["load_pct"].is_integer()
+            assert certify(item["data"], 1.0) == certify(p, 1.0)
+    for method, m in metrics["all"].items():
+        assert m["clear"] == 40 and m["unclear"] == 24
+        assert m["correct"] == m["clear_correct"] + 24 - m["forced"]
+        assert m["abstain"] == 24 - m["forced"] + m["overabstain"]
