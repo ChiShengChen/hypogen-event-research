@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 17.52,
+   "asm": 16850,
+   "load_pct": 87.6,
+   "other": 256,
+   "casm_c": 15.48,
+   "total": 2842.06,
+   "op": 233.68,
+   "mechanism": "上年第二季載客率已達 87.04%，預期縮減運能帶來的載客率同比增幅小於第一季，合併營收較 anchor 低 40.24 百萬美元。上年第二季燃油費用基期較低，預期燃油節省較難抵銷非燃油單位成本上升，營業利益較 anchor 低 130.82 百萬美元。",
+   "falsifier": "若第二季載客率達 88.6% 或以上，即推翻載客率同比增幅收窄的判斷。"
+  },
+  "rival": {
+   "yield_c": 17.8,
+   "asm": 16800,
+   "load_pct": 88.6,
+   "other": 258,
+   "casm_c": 15.19,
+   "total": 2907.49,
+   "op": 355.57,
+   "mechanism": "若旺季需求足以吸收縮減後的座位供給，航空公司可減少低價票銷售，使客運收益率與載客率同步提高，增加的客運收入可抵銷大部分單位成本壓力。",
+   "falsifier": "若第二季客運收益率低於 anchor 的 17.61 美分，即推翻旺季票價組合改善足以使收益率超越 anchor 的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 21.429876714000784,
+  "usage": {
+   "input_tokens": 14349,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 621,
+   "reasoning_output_tokens": 206
+  }
+ },
+ "prompt_sha256": "9fa0cc2bbe520e75c8e4dbfc94843d6430f74985bf892513f1e1ce7f8b3b0f1d"
+}

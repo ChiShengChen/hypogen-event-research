@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 18.8,
+   "asm": 45000,
+   "load_pct": 80.2,
+   "other": 642,
+   "casm_c": 15.45,
+   "total": 7426.92,
+   "op": 474.42,
+   "mechanism": "首選預測是航空公司在第二季旺季擴大低票價座位銷售，使載客率的同比缺口縮小、每旅客英里收益的同比增幅也收窄。運能同比收縮使固定費用分攤到較少座位英里，預估營收較 anchor 低 43.41 百萬美元（持平），營業利益低 113.38 百萬美元（下降）。",
+   "falsifier": "若第二季每旅客英里收益達 19.30 美分或以上，收益同比增幅便未收窄，推翻低票價座位占比上升使收益增幅收窄的假說。"
+  },
+  "rival": {
+   "yield_c": 19.3,
+   "asm": 45400,
+   "load_pct": 80.5,
+   "other": 642,
+   "casm_c": 15.2,
+   "total": 7695.57,
+   "op": 794.77,
+   "mechanism": "競爭假說是旺季全價需求回升，使航空公司得以維持第一季的收益同比增幅，同時縮小載客率缺口。既有航班多載旅客的增量費用有限，因此新增客運收入大部分轉為營業利益。",
+   "falsifier": "若第二季載客率為 78.0% 或以下，載客率相對上年同期的缺口便未較 anchor 縮小，推翻全價需求帶動座位去化的假說。"
+  }
+ },
+ "receipt": {
+  "seconds": 20.61129027499919,
+  "usage": {
+   "input_tokens": 14350,
+   "cached_input_tokens": 13056,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 801,
+   "reasoning_output_tokens": 346
+  }
+ },
+ "prompt_sha256": "22ef080aa14aea47eca144485f055f939aaa5dddcc392730eccfc870db1ece92"
+}

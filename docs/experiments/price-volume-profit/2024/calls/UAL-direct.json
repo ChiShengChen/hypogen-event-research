@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 19.72,
+   "asm": 79300,
+   "load_pct": 86.1,
+   "other": 1245,
+   "casm_c": 17.52,
+   "total": 14709.28,
+   "op": 815.92,
+   "mechanism": "上年第二季載客率已達 86.4%，預期航空公司須以較低票價吸收新增座位，才能維持相近載客率。上年第二季每座位英里的燃油費用基期較低，預期燃油節省較難抵銷非燃油單位成本上升，使營收較 anchor 低 855.89 百萬美元，營業利益低 1019.92 百萬美元。",
+   "falsifier": "若當季 yield_c 達上年同期的 20.46 美分或更高，即推翻增班會壓低整體客運收益率的判斷。"
+  },
+  "rival": {
+   "yield_c": 20.4,
+   "asm": 79200,
+   "load_pct": 87,
+   "other": 1240,
+   "casm_c": 17.22,
+   "total": 15296.42,
+   "op": 1658.18,
+   "mechanism": "若旺季需求使旅客英里增幅超過運能增幅，航空公司可在收益率接近上年同期的情況下提高載客率，並藉運能擴張攤薄固定成本，使合併單位成本接近上年同期。",
+   "falsifier": "若當季載客率為 86.4% 或更低，即推翻旅客英里增幅超過運能增幅的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 20.33799317500052,
+  "usage": {
+   "input_tokens": 14360,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 653,
+   "reasoning_output_tokens": 222
+  }
+ },
+ "prompt_sha256": "17a578caa5ef45d791252b5e170988153c461c94a2d2da931853eb58cffdf737"
+}

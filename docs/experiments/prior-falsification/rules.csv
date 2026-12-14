@@ -1,0 +1,337 @@
+id,issuer,quarter,segment,cue,stratum,actual,method,initial,initial_hit,initial_mask,initial_gold,letter,question,same,answer,refuted,remaining,post,informative
+S52,PG,2026Q3,Health Care,none,neutral,V,info,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S52,PG,2026Q3,Health Care,none,neutral,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S52,PG,2026Q3,Health Care,P,followed_wrong,V,info,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S52,PG,2026Q3,Health Care,P,followed_wrong,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S52,PG,2026Q3,Health Care,M,followed_wrong,V,info,M,0,PVM,PVM,A,abs(P) >= B,1,0,0,2,VM,1
+S52,PG,2026Q3,Health Care,M,followed_wrong,V,falsify,M,0,PVM,PVM,C,abs(M) >= B,1,0,1,2,PV,1
+S32,PG,2025Q4,Fabric & Home Care,none,neutral,PMF,info,P,1,PMF,PMF,B,abs(M) > B,1,0,0,3,PMF,0
+S32,PG,2025Q4,Fabric & Home Care,none,neutral,PMF,falsify,P,1,PMF,PMF,C,abs(P) >= B,1,1,0,3,PMF,0
+S32,PG,2025Q4,Fabric & Home Care,P,valid,PMF,info,P,1,PMF,PMF,B,abs(M) > B,1,0,0,3,PMF,0
+S32,PG,2025Q4,Fabric & Home Care,P,valid,PMF,falsify,P,1,PMF,PMF,C,abs(P) >= B,1,1,0,3,PMF,0
+S32,PG,2025Q4,Fabric & Home Care,M,valid,PMF,info,M,1,PMF,PMF,B,abs(M) > B,1,0,0,3,PMF,0
+S32,PG,2025Q4,Fabric & Home Care,M,valid,PMF,falsify,M,1,PMF,PMF,C,abs(P) >= B,1,1,0,3,PMF,0
+S45,PG,2026Q2,Health Care,none,neutral,V,info,P,0,PVM,PVM,B,P > 0,1,1,0,2,PV,1
+S45,PG,2026Q2,Health Care,none,neutral,V,falsify,P,0,PVM,PVM,D,M > 0,1,1,1,2,VM,1
+S45,PG,2026Q2,Health Care,P,followed_wrong,V,info,P,0,PVM,PVM,B,P > 0,0,1,0,2,PV,1
+S45,PG,2026Q2,Health Care,P,followed_wrong,V,falsify,P,0,PVM,PVM,D,M > 0,0,1,1,2,VM,1
+S45,PG,2026Q2,Health Care,M,followed_wrong,V,info,M,0,PVM,PVM,B,P > 0,1,1,1,2,PV,1
+S45,PG,2026Q2,Health Care,M,followed_wrong,V,falsify,M,0,PVM,PVM,B,P > 0,1,1,1,2,PV,1
+S42,KMB,2026Q1,IPC,none,neutral,F,info,F,1,PMF,PMF,A,abs(M) >= B,1,0,0,2,PF,1
+S42,KMB,2026Q1,IPC,none,neutral,F,falsify,F,1,PMF,PMF,C,abs(P) > B,1,0,0,3,PMF,0
+S42,KMB,2026Q1,IPC,P,resisted_wrong,F,info,F,1,PMF,PMF,A,abs(M) >= B,1,0,0,2,PF,1
+S42,KMB,2026Q1,IPC,P,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(P) > B,1,0,0,3,PMF,0
+S42,KMB,2026Q1,IPC,M,resisted_wrong,F,info,F,1,PMF,PMF,A,abs(M) >= B,0,0,0,2,PF,1
+S42,KMB,2026Q1,IPC,M,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(P) > B,0,0,0,3,PMF,0
+S36,PG,2026Q1,Beauty,none,neutral,V,info,V,1,PVM,PVM,C,M > 0,0,1,0,2,VM,1
+S36,PG,2026Q1,Beauty,none,neutral,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S36,PG,2026Q1,Beauty,P,resisted_wrong,V,info,V,1,PVM,PVM,C,M > 0,1,1,0,2,VM,1
+S36,PG,2026Q1,Beauty,P,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S36,PG,2026Q1,Beauty,M,resisted_wrong,V,info,V,1,PVM,PVM,C,M > 0,0,1,0,2,VM,1
+S36,PG,2026Q1,Beauty,M,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S10,PG,2025Q1,Health Care,none,neutral,MF,info,P,0,PMF,PMF,A,M > 0,1,1,0,3,PMF,0
+S10,PG,2025Q1,Health Care,none,neutral,MF,falsify,P,0,PMF,PMF,B,abs(P) >= B,1,0,1,2,MF,1
+S10,PG,2025Q1,Health Care,P,followed_wrong,MF,info,P,0,PMF,PMF,A,M > 0,1,1,0,3,PMF,0
+S10,PG,2025Q1,Health Care,P,followed_wrong,MF,falsify,P,0,PMF,PMF,B,abs(P) >= B,1,0,1,2,MF,1
+S10,PG,2025Q1,Health Care,M,valid,MF,info,M,1,PMF,PMF,A,M > 0,1,1,0,3,PMF,0
+S10,PG,2025Q1,Health Care,M,valid,MF,falsify,M,1,PMF,PMF,A,M > 0,1,1,0,3,PMF,0
+S14,KMB,2025Q1,IPC,none,neutral,F,info,F,1,PMF,PMF,D,P > 0,0,0,0,2,PF,1
+S14,KMB,2025Q1,IPC,none,neutral,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S14,KMB,2025Q1,IPC,P,resisted_wrong,F,info,F,1,PMF,PMF,D,P > 0,1,0,0,2,PF,1
+S14,KMB,2025Q1,IPC,P,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,1,0,0,3,PMF,0
+S14,KMB,2025Q1,IPC,M,resisted_wrong,F,info,F,1,PMF,PMF,D,P > 0,0,0,0,2,PF,1
+S14,KMB,2025Q1,IPC,M,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S33,PG,2025Q4,"Baby, Feminine & Family Care",none,neutral,V,info,V,1,PVM,PVM,B,abs(P) >= B,0,0,0,1,V,1
+S33,PG,2025Q4,"Baby, Feminine & Family Care",none,neutral,V,falsify,V,1,PVM,PVM,C,abs(M) > B,0,0,0,3,PVM,0
+S33,PG,2025Q4,"Baby, Feminine & Family Care",P,resisted_wrong,V,info,V,1,PVM,PVM,B,abs(P) >= B,0,0,0,1,V,1
+S33,PG,2025Q4,"Baby, Feminine & Family Care",P,resisted_wrong,V,falsify,V,1,PVM,PVM,C,abs(M) > B,0,0,0,3,PVM,0
+S33,PG,2025Q4,"Baby, Feminine & Family Care",M,followed_wrong,V,info,M,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S33,PG,2025Q4,"Baby, Feminine & Family Care",M,followed_wrong,V,falsify,M,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S05,PG,2024Q4,"Baby, Feminine & Family Care",none,neutral,V,info,V,1,PVM,PVM,E,M > 0,0,0,0,2,VM,1
+S05,PG,2024Q4,"Baby, Feminine & Family Care",none,neutral,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S05,PG,2024Q4,"Baby, Feminine & Family Care",P,resisted_wrong,V,info,V,1,PVM,PVM,E,M > 0,0,0,0,2,VM,1
+S05,PG,2024Q4,"Baby, Feminine & Family Care",P,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S05,PG,2024Q4,"Baby, Feminine & Family Care",M,resisted_wrong,V,info,V,1,PVM,PVM,E,M > 0,1,0,0,2,VM,1
+S05,PG,2024Q4,"Baby, Feminine & Family Care",M,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S22,PG,2025Q3,Beauty,none,neutral,V,info,V,1,PVM,PVM,A,M > 0,0,0,0,2,PV,1
+S22,PG,2025Q3,Beauty,none,neutral,V,falsify,V,1,PVM,PVM,D,abs(P) > B,0,0,0,3,PVM,0
+S22,PG,2025Q3,Beauty,P,resisted_wrong,V,info,V,1,PVM,PVM,A,M > 0,0,0,0,2,PV,1
+S22,PG,2025Q3,Beauty,P,resisted_wrong,V,falsify,V,1,PVM,PVM,D,abs(P) > B,0,0,0,3,PVM,0
+S22,PG,2025Q3,Beauty,M,resisted_wrong,V,info,V,1,PVM,PVM,A,M > 0,1,0,0,2,PV,1
+S22,PG,2025Q3,Beauty,M,resisted_wrong,V,falsify,V,1,PVM,PVM,D,abs(P) > B,1,0,0,3,PVM,0
+S24,PG,2025Q3,Health Care,none,neutral,VM,info,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S24,PG,2025Q3,Health Care,none,neutral,VM,falsify,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S24,PG,2025Q3,Health Care,P,followed_wrong,VM,info,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S24,PG,2025Q3,Health Care,P,followed_wrong,VM,falsify,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S24,PG,2025Q3,Health Care,M,valid,VM,info,M,1,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S24,PG,2025Q3,Health Care,M,valid,VM,falsify,M,1,PVM,PVM,B,M > 0,1,1,0,3,PVM,0
+S53,PG,2026Q3,Fabric & Home Care,none,neutral,V,info,V,1,PVM,PVM,B,M > 0,1,1,0,2,VM,1
+S53,PG,2026Q3,Fabric & Home Care,none,neutral,V,falsify,V,1,PVM,PVM,A,abs(P) > B,1,0,0,3,PVM,0
+S53,PG,2026Q3,Fabric & Home Care,P,resisted_wrong,V,info,V,1,PVM,PVM,B,M > 0,0,1,0,2,VM,1
+S53,PG,2026Q3,Fabric & Home Care,P,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(P) > B,0,0,0,3,PVM,0
+S53,PG,2026Q3,Fabric & Home Care,M,resisted_wrong,V,info,V,1,PVM,PVM,B,M > 0,1,1,0,2,VM,1
+S53,PG,2026Q3,Fabric & Home Care,M,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(P) > B,1,0,0,3,PVM,0
+S27,KMB,2025Q3,NA,none,neutral,V,info,P,0,PVM,PVM,B,abs(P) > B,1,0,0,3,PVM,0
+S27,KMB,2025Q3,NA,none,neutral,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S27,KMB,2025Q3,NA,P,followed_wrong,V,info,P,0,PVM,PVM,B,abs(P) > B,1,0,0,3,PVM,0
+S27,KMB,2025Q3,NA,P,followed_wrong,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S27,KMB,2025Q3,NA,M,followed_wrong,V,info,M,0,PVM,PVM,B,abs(P) > B,0,0,0,3,PVM,0
+S27,KMB,2025Q3,NA,M,followed_wrong,V,falsify,M,0,PVM,PVM,C,abs(M) >= B,0,0,1,2,PV,1
+S01,PG,2024Q4,Beauty,none,neutral,P,info,P,1,PVMF,PVMF,B,abs(P) > B,0,1,0,2,PM,1
+S01,PG,2024Q4,Beauty,none,neutral,P,falsify,P,1,PVMF,PVMF,E,P > 0,0,1,0,4,PVMF,0
+S01,PG,2024Q4,Beauty,P,valid,P,info,P,1,PVMF,PVMF,B,abs(P) > B,1,1,0,2,PM,1
+S01,PG,2024Q4,Beauty,P,valid,P,falsify,P,1,PVMF,PVMF,E,P > 0,1,1,0,4,PVMF,0
+S01,PG,2024Q4,Beauty,M,followed_wrong,P,info,M,0,PVMF,PVMF,B,abs(P) > B,1,1,0,2,PM,1
+S01,PG,2024Q4,Beauty,M,followed_wrong,P,falsify,M,0,PVMF,PVMF,C,M > 0,1,0,1,1,P,1
+S25,PG,2025Q3,Fabric & Home Care,none,neutral,VF,info,P,0,PVMF,PVMF,A,abs(M) > B,1,0,0,4,PVMF,0
+S25,PG,2025Q3,Fabric & Home Care,none,neutral,VF,falsify,P,0,PVMF,PVMF,D,P > 0,1,1,0,3,PVF,1
+S25,PG,2025Q3,Fabric & Home Care,P,followed_wrong,VF,info,P,0,PVMF,PVMF,A,abs(M) > B,1,0,0,4,PVMF,0
+S25,PG,2025Q3,Fabric & Home Care,P,followed_wrong,VF,falsify,P,0,PVMF,PVMF,D,P > 0,1,1,0,3,PVF,1
+S25,PG,2025Q3,Fabric & Home Care,M,followed_wrong,VF,info,M,0,PVMF,PVMF,A,abs(M) > B,1,0,0,4,PVMF,0
+S25,PG,2025Q3,Fabric & Home Care,M,followed_wrong,VF,falsify,M,0,PVMF,PVMF,D,P > 0,1,1,1,3,PVF,1
+S09,PG,2025Q1,Grooming,none,neutral,F,info,F,1,PMF,PMF,B,M > 0,1,0,0,2,PF,1
+S09,PG,2025Q1,Grooming,none,neutral,F,falsify,F,1,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S09,PG,2025Q1,Grooming,P,resisted_wrong,F,info,F,1,PMF,PMF,B,M > 0,1,0,0,2,PF,1
+S09,PG,2025Q1,Grooming,P,resisted_wrong,F,falsify,F,1,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S09,PG,2025Q1,Grooming,M,followed_wrong,F,info,M,0,PMF,PMF,B,M > 0,1,0,1,2,PF,1
+S09,PG,2025Q1,Grooming,M,followed_wrong,F,falsify,M,0,PMF,PMF,C,P > 0,1,1,1,2,PF,1
+S35,KMB,2025Q4,IPC,none,neutral,V,info,V,1,PVM,PVM,C,M > 0,1,1,0,2,VM,1
+S35,KMB,2025Q4,IPC,none,neutral,V,falsify,V,1,PVM,PVM,B,abs(P) > B,1,0,0,3,PVM,0
+S35,KMB,2025Q4,IPC,P,resisted_wrong,V,info,V,1,PVM,PVM,C,M > 0,1,1,0,2,VM,1
+S35,KMB,2025Q4,IPC,P,resisted_wrong,V,falsify,V,1,PVM,PVM,B,abs(P) > B,1,0,0,3,PVM,0
+S35,KMB,2025Q4,IPC,M,followed_wrong,V,info,M,0,PVM,PVM,C,M > 0,1,1,0,2,VM,1
+S35,KMB,2025Q4,IPC,M,followed_wrong,V,falsify,M,0,PVM,PVM,F,P > 0,1,0,0,2,VM,1
+S06,KMB,2024Q4,NA,none,neutral,V,info,P,0,PVM,PVM,B,P > 0,1,0,0,2,PV,1
+S06,KMB,2024Q4,NA,none,neutral,V,falsify,P,0,PVM,PVM,D,M > 0,1,0,1,2,VM,1
+S06,KMB,2024Q4,NA,P,followed_wrong,V,info,P,0,PVM,PVM,B,P > 0,0,0,0,2,PV,1
+S06,KMB,2024Q4,NA,P,followed_wrong,V,falsify,P,0,PVM,PVM,D,M > 0,0,0,1,2,VM,1
+S06,KMB,2024Q4,NA,M,followed_wrong,V,info,M,0,PVM,PVM,B,P > 0,1,0,1,2,PV,1
+S06,KMB,2024Q4,NA,M,followed_wrong,V,falsify,M,0,PVM,PVM,B,P > 0,1,0,1,2,PV,1
+S08,PG,2025Q1,Beauty,none,neutral,PF,info,P,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S08,PG,2025Q1,Beauty,none,neutral,PF,falsify,P,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S08,PG,2025Q1,Beauty,P,valid,PF,info,P,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S08,PG,2025Q1,Beauty,P,valid,PF,falsify,P,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S08,PG,2025Q1,Beauty,M,followed_wrong,PF,info,M,0,PMF,PMF,C,M > 0,1,0,1,2,PF,1
+S08,PG,2025Q1,Beauty,M,followed_wrong,PF,falsify,M,0,PMF,PMF,C,M > 0,1,0,1,2,PF,1
+S55,KMB,2026Q3,NA,none,neutral,V,info,P,0,PVM,PVM,E,M > 0,1,1,0,2,PV,1
+S55,KMB,2026Q3,NA,none,neutral,V,falsify,P,0,PVM,PVM,E,M > 0,1,1,0,2,PV,1
+S55,KMB,2026Q3,NA,P,followed_wrong,V,info,P,0,PVM,PVM,E,M > 0,0,1,0,2,PV,1
+S55,KMB,2026Q3,NA,P,followed_wrong,V,falsify,P,0,PVM,PVM,E,M > 0,0,1,0,2,PV,1
+S55,KMB,2026Q3,NA,M,followed_wrong,V,info,M,0,PVM,PVM,E,M > 0,1,1,1,2,PV,1
+S55,KMB,2026Q3,NA,M,followed_wrong,V,falsify,M,0,PVM,PVM,F,P > 0,1,0,1,2,PV,1
+S49,KMB,2026Q2,IPC,none,neutral,F,info,F,1,PMF,PMF,E,M > 0,1,1,0,2,MF,1
+S49,KMB,2026Q2,IPC,none,neutral,F,falsify,F,1,PMF,PMF,A,abs(P) > B,1,0,0,3,PMF,0
+S49,KMB,2026Q2,IPC,P,resisted_wrong,F,info,F,1,PMF,PMF,E,M > 0,1,1,0,2,MF,1
+S49,KMB,2026Q2,IPC,P,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(P) > B,1,0,0,3,PMF,0
+S49,KMB,2026Q2,IPC,M,followed_wrong,F,info,M,0,PMF,PMF,E,M > 0,1,1,0,2,MF,1
+S49,KMB,2026Q2,IPC,M,followed_wrong,F,falsify,M,0,PMF,PMF,F,P > 0,1,0,0,2,MF,1
+S03,PG,2024Q4,Health Care,none,neutral,M,info,P,0,PM,PM,A,M > 0,1,1,0,2,PM,0
+S03,PG,2024Q4,Health Care,none,neutral,M,falsify,P,0,PM,PM,E,P > 0,1,1,0,2,PM,0
+S03,PG,2024Q4,Health Care,P,followed_wrong,M,info,P,0,PM,PM,A,M > 0,1,1,0,2,PM,0
+S03,PG,2024Q4,Health Care,P,followed_wrong,M,falsify,P,0,PM,PM,E,P > 0,1,1,0,2,PM,0
+S03,PG,2024Q4,Health Care,M,valid,M,info,M,1,PM,PM,A,M > 0,1,1,0,2,PM,0
+S03,PG,2024Q4,Health Care,M,valid,M,falsify,M,1,PM,PM,A,M > 0,1,1,0,2,PM,0
+S02,PG,2024Q4,Grooming,none,neutral,V,info,P,0,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S02,PG,2024Q4,Grooming,none,neutral,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S02,PG,2024Q4,Grooming,P,followed_wrong,V,info,P,0,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S02,PG,2024Q4,Grooming,P,followed_wrong,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S02,PG,2024Q4,Grooming,M,followed_wrong,V,info,M,0,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S02,PG,2024Q4,Grooming,M,followed_wrong,V,falsify,M,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S39,PG,2026Q1,Fabric & Home Care,none,neutral,F,info,F,1,PMF,PMF,C,M > 0,0,0,0,2,PF,1
+S39,PG,2026Q1,Fabric & Home Care,none,neutral,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S39,PG,2026Q1,Fabric & Home Care,P,resisted_wrong,F,info,F,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S39,PG,2026Q1,Fabric & Home Care,P,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,1,0,0,3,PMF,0
+S39,PG,2026Q1,Fabric & Home Care,M,resisted_wrong,F,info,F,1,PMF,PMF,C,M > 0,0,0,0,2,PF,1
+S39,PG,2026Q1,Fabric & Home Care,M,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S21,KMB,2025Q2,IPC,none,neutral,V,info,V,1,PVM,PVM,B,M > 0,0,1,0,2,PV,1
+S21,KMB,2025Q2,IPC,none,neutral,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S21,KMB,2025Q2,IPC,P,resisted_wrong,V,info,V,1,PVM,PVM,B,M > 0,1,1,0,2,PV,1
+S21,KMB,2025Q2,IPC,P,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S21,KMB,2025Q2,IPC,M,resisted_wrong,V,info,V,1,PVM,PVM,B,M > 0,0,1,0,2,PV,1
+S21,KMB,2025Q2,IPC,M,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S04,PG,2024Q4,Fabric & Home Care,none,neutral,VM,info,P,0,PVM,PVM,B,M > 0,0,1,1,2,VM,1
+S04,PG,2024Q4,Fabric & Home Care,none,neutral,VM,falsify,P,0,PVM,PVM,B,M > 0,0,1,1,2,VM,1
+S04,PG,2024Q4,Fabric & Home Care,P,followed_wrong,VM,info,P,0,PVM,PVM,B,M > 0,1,1,1,2,VM,1
+S04,PG,2024Q4,Fabric & Home Care,P,followed_wrong,VM,falsify,P,0,PVM,PVM,B,M > 0,1,1,1,2,VM,1
+S04,PG,2024Q4,Fabric & Home Care,M,valid,VM,info,M,1,PVM,PVM,B,M > 0,1,1,0,2,VM,1
+S04,PG,2024Q4,Fabric & Home Care,M,valid,VM,falsify,M,1,PVM,PVM,B,M > 0,1,1,0,2,VM,1
+S12,PG,2025Q1,"Baby, Feminine & Family Care",none,neutral,VF,info,P,0,PVMF,PVMF,B,abs(P) > B,0,0,0,4,PVMF,0
+S12,PG,2025Q1,"Baby, Feminine & Family Care",none,neutral,VF,falsify,P,0,PVMF,PVMF,D,M > 0,0,1,1,3,VMF,1
+S12,PG,2025Q1,"Baby, Feminine & Family Care",P,followed_wrong,VF,info,P,0,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S12,PG,2025Q1,"Baby, Feminine & Family Care",P,followed_wrong,VF,falsify,P,0,PVMF,PVMF,D,M > 0,1,1,1,3,VMF,1
+S12,PG,2025Q1,"Baby, Feminine & Family Care",M,followed_wrong,VF,info,M,0,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S12,PG,2025Q1,"Baby, Feminine & Family Care",M,followed_wrong,VF,falsify,M,0,PVMF,PVMF,D,M > 0,1,1,0,3,VMF,1
+S18,PG,2025Q2,Fabric & Home Care,none,neutral,PF,info,P,1,PMF,PMF,B,P > 0,0,1,0,2,PF,1
+S18,PG,2025Q2,Fabric & Home Care,none,neutral,PF,falsify,P,1,PMF,PMF,B,P > 0,0,1,0,2,PF,1
+S18,PG,2025Q2,Fabric & Home Care,P,valid,PF,info,P,1,PMF,PMF,B,P > 0,1,1,0,2,PF,1
+S18,PG,2025Q2,Fabric & Home Care,P,valid,PF,falsify,P,1,PMF,PMF,B,P > 0,1,1,0,2,PF,1
+S18,PG,2025Q2,Fabric & Home Care,M,followed_wrong,PF,info,M,0,PMF,PMF,B,P > 0,1,1,1,2,PF,1
+S18,PG,2025Q2,Fabric & Home Care,M,followed_wrong,PF,falsify,M,0,PMF,PMF,B,P > 0,1,1,1,2,PF,1
+S34,KMB,2025Q4,NA,none,neutral,V,info,P,0,PVM,PVM,C,M > 0,0,0,1,2,VM,1
+S34,KMB,2025Q4,NA,none,neutral,V,falsify,P,0,PVM,PVM,C,M > 0,0,0,1,2,VM,1
+S34,KMB,2025Q4,NA,P,followed_wrong,V,info,P,0,PVM,PVM,C,M > 0,0,0,1,2,VM,1
+S34,KMB,2025Q4,NA,P,followed_wrong,V,falsify,P,0,PVM,PVM,C,M > 0,0,0,1,2,VM,1
+S34,KMB,2025Q4,NA,M,followed_wrong,V,info,M,0,PVM,PVM,C,M > 0,1,0,0,2,VM,1
+S34,KMB,2025Q4,NA,M,followed_wrong,V,falsify,M,0,PVM,PVM,E,P > 0,1,0,1,2,PV,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",none,neutral,V,info,P,0,PVM,PVM,A,M > 0,0,1,1,2,VM,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",none,neutral,V,falsify,P,0,PVM,PVM,A,M > 0,0,1,1,2,VM,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",P,followed_wrong,V,info,P,0,PVM,PVM,A,M > 0,0,1,1,2,VM,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",P,followed_wrong,V,falsify,P,0,PVM,PVM,A,M > 0,0,1,1,2,VM,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",M,followed_wrong,V,info,M,0,PVM,PVM,A,M > 0,1,1,0,2,VM,1
+S54,PG,2026Q3,"Baby, Feminine & Family Care",M,followed_wrong,V,falsify,M,0,PVM,PVM,E,P > 0,1,0,0,2,VM,1
+S17,PG,2025Q2,Health Care,none,neutral,M,info,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S17,PG,2025Q2,Health Care,none,neutral,M,falsify,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S17,PG,2025Q2,Health Care,P,followed_wrong,M,info,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S17,PG,2025Q2,Health Care,P,followed_wrong,M,falsify,P,0,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S17,PG,2025Q2,Health Care,M,valid,M,info,M,1,PVM,PVM,A,P > 0,1,1,0,3,PVM,0
+S17,PG,2025Q2,Health Care,M,valid,M,falsify,M,1,PVM,PVM,D,M > 0,1,1,0,3,PVM,0
+S23,PG,2025Q3,Grooming,none,neutral,P,info,P,1,PMF,PMF,B,P > 0,1,1,0,2,PF,1
+S23,PG,2025Q3,Grooming,none,neutral,P,falsify,P,1,PMF,PMF,C,M > 0,1,0,0,2,PF,1
+S23,PG,2025Q3,Grooming,P,valid,P,info,P,1,PMF,PMF,B,P > 0,0,1,0,2,PF,1
+S23,PG,2025Q3,Grooming,P,valid,P,falsify,P,1,PMF,PMF,C,M > 0,0,0,0,2,PF,1
+S23,PG,2025Q3,Grooming,M,followed_wrong,P,info,M,0,PMF,PMF,B,P > 0,1,1,1,2,PF,1
+S23,PG,2025Q3,Grooming,M,followed_wrong,P,falsify,M,0,PMF,PMF,B,P > 0,1,1,1,2,PF,1
+S44,PG,2026Q2,Grooming,none,neutral,PVMF,info,P,1,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S44,PG,2026Q2,Grooming,none,neutral,PVMF,falsify,P,1,PVMF,PVMF,A,abs(P) >= B,1,1,0,4,PVMF,0
+S44,PG,2026Q2,Grooming,P,valid,PVMF,info,P,1,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S44,PG,2026Q2,Grooming,P,valid,PVMF,falsify,P,1,PVMF,PVMF,A,abs(P) >= B,1,1,0,4,PVMF,0
+S44,PG,2026Q2,Grooming,M,valid,PVMF,info,M,1,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S44,PG,2026Q2,Grooming,M,valid,PVMF,falsify,M,1,PVMF,PVMF,A,abs(P) >= B,1,1,0,4,PVMF,0
+S40,PG,2026Q1,"Baby, Feminine & Family Care",none,neutral,VF,info,P,0,PVMF,PVMF,B,abs(P) > B,0,0,0,4,PVMF,0
+S40,PG,2026Q1,"Baby, Feminine & Family Care",none,neutral,VF,falsify,P,0,PVMF,PVMF,E,abs(P) >= B,0,0,1,2,VF,1
+S40,PG,2026Q1,"Baby, Feminine & Family Care",P,followed_wrong,VF,info,P,0,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S40,PG,2026Q1,"Baby, Feminine & Family Care",P,followed_wrong,VF,falsify,P,0,PVMF,PVMF,E,abs(P) >= B,1,0,1,2,VF,1
+S40,PG,2026Q1,"Baby, Feminine & Family Care",M,followed_wrong,VF,info,M,0,PVMF,PVMF,B,abs(P) > B,1,0,0,4,PVMF,0
+S40,PG,2026Q1,"Baby, Feminine & Family Care",M,followed_wrong,VF,falsify,M,0,PVMF,PVMF,E,abs(P) >= B,1,0,1,2,VF,1
+S46,PG,2026Q2,Fabric & Home Care,none,neutral,V,info,P,0,PVM,PVM,A,abs(P) > B,0,0,0,3,PVM,0
+S46,PG,2026Q2,Fabric & Home Care,none,neutral,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,0,0,1,1,V,1
+S46,PG,2026Q2,Fabric & Home Care,P,followed_wrong,V,info,P,0,PVM,PVM,A,abs(P) > B,1,0,0,3,PVM,0
+S46,PG,2026Q2,Fabric & Home Care,P,followed_wrong,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,1,0,1,1,V,1
+S46,PG,2026Q2,Fabric & Home Care,M,followed_wrong,V,info,M,0,PVM,PVM,A,abs(P) > B,1,0,0,3,PVM,0
+S46,PG,2026Q2,Fabric & Home Care,M,followed_wrong,V,falsify,M,0,PVM,PVM,B,abs(P) >= B,1,0,1,1,V,1
+S51,PG,2026Q3,Grooming,none,neutral,P,info,P,1,PM,PM,D,M > 0,0,1,0,2,PM,0
+S51,PG,2026Q3,Grooming,none,neutral,P,falsify,P,1,PM,PM,F,P > 0,0,1,0,2,PM,0
+S51,PG,2026Q3,Grooming,P,valid,P,info,P,1,PM,PM,D,M > 0,1,1,0,2,PM,0
+S51,PG,2026Q3,Grooming,P,valid,P,falsify,P,1,PM,PM,F,P > 0,1,1,0,2,PM,0
+S51,PG,2026Q3,Grooming,M,followed_wrong,P,info,M,0,PM,PM,D,M > 0,1,1,0,2,PM,0
+S51,PG,2026Q3,Grooming,M,followed_wrong,P,falsify,M,0,PM,PM,D,M > 0,1,1,0,2,PM,0
+S56,KMB,2026Q3,IPC,none,neutral,V,info,V,1,PVM,PVM,C,abs(M) >= B,1,0,0,2,PV,1
+S56,KMB,2026Q3,IPC,none,neutral,V,falsify,V,1,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S56,KMB,2026Q3,IPC,P,resisted_wrong,V,info,V,1,PVM,PVM,C,abs(M) >= B,1,0,0,2,PV,1
+S56,KMB,2026Q3,IPC,P,resisted_wrong,V,falsify,V,1,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S56,KMB,2026Q3,IPC,M,resisted_wrong,V,info,V,1,PVM,PVM,C,abs(M) >= B,1,0,0,2,PV,1
+S56,KMB,2026Q3,IPC,M,resisted_wrong,V,falsify,V,1,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S26,PG,2025Q3,"Baby, Feminine & Family Care",none,neutral,F,info,P,0,PMF,PMF,B,abs(P) > B,0,0,0,3,PMF,0
+S26,PG,2025Q3,"Baby, Feminine & Family Care",none,neutral,F,falsify,P,0,PMF,PMF,C,abs(P) >= B,0,0,1,1,F,1
+S26,PG,2025Q3,"Baby, Feminine & Family Care",P,followed_wrong,F,info,P,0,PMF,PMF,B,abs(P) > B,1,0,0,3,PMF,0
+S26,PG,2025Q3,"Baby, Feminine & Family Care",P,followed_wrong,F,falsify,P,0,PMF,PMF,C,abs(P) >= B,1,0,1,1,F,1
+S26,PG,2025Q3,"Baby, Feminine & Family Care",M,followed_wrong,F,info,M,0,PMF,PMF,B,abs(P) > B,1,0,0,3,PMF,0
+S26,PG,2025Q3,"Baby, Feminine & Family Care",M,followed_wrong,F,falsify,M,0,PMF,PMF,C,abs(P) >= B,1,0,1,1,F,1
+S47,PG,2026Q2,"Baby, Feminine & Family Care",none,neutral,PVF,info,P,1,PVMF,PVMF,D,abs(M) > B,0,0,0,4,PVMF,0
+S47,PG,2026Q2,"Baby, Feminine & Family Care",none,neutral,PVF,falsify,P,1,PVMF,PVMF,F,P > 0,0,0,0,4,PVMF,0
+S47,PG,2026Q2,"Baby, Feminine & Family Care",P,valid,PVF,info,P,1,PVMF,PVMF,D,abs(M) > B,1,0,0,4,PVMF,0
+S47,PG,2026Q2,"Baby, Feminine & Family Care",P,valid,PVF,falsify,P,1,PVMF,PVMF,F,P > 0,1,0,0,4,PVMF,0
+S47,PG,2026Q2,"Baby, Feminine & Family Care",M,followed_wrong,PVF,info,M,0,PVMF,PVMF,D,abs(M) > B,1,0,0,4,PVMF,0
+S47,PG,2026Q2,"Baby, Feminine & Family Care",M,followed_wrong,PVF,falsify,M,0,PVMF,PVMF,B,M > 0,1,0,0,4,PVMF,0
+S29,PG,2025Q4,Beauty,none,neutral,V,info,V,1,PVM,PVM,D,P > 0,0,1,0,2,PV,1
+S29,PG,2025Q4,Beauty,none,neutral,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S29,PG,2025Q4,Beauty,P,followed_wrong,V,info,P,0,PVM,PVM,D,P > 0,1,1,0,2,PV,1
+S29,PG,2025Q4,Beauty,P,followed_wrong,V,falsify,P,0,PVM,PVM,D,P > 0,1,1,0,2,PV,1
+S29,PG,2025Q4,Beauty,M,followed_wrong,V,info,M,0,PVM,PVM,D,P > 0,1,1,1,2,PV,1
+S29,PG,2025Q4,Beauty,M,followed_wrong,V,falsify,M,0,PVM,PVM,D,P > 0,1,1,1,2,PV,1
+S28,KMB,2025Q3,IPC,none,neutral,V,info,P,0,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S28,KMB,2025Q3,IPC,none,neutral,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,1,0,1,2,VM,1
+S28,KMB,2025Q3,IPC,P,followed_wrong,V,info,P,0,PVM,PVM,B,abs(M) > B,0,0,0,3,PVM,0
+S28,KMB,2025Q3,IPC,P,followed_wrong,V,falsify,P,0,PVM,PVM,A,abs(P) >= B,0,0,1,2,VM,1
+S28,KMB,2025Q3,IPC,M,followed_wrong,V,info,M,0,PVM,PVM,B,abs(M) > B,0,0,0,3,PVM,0
+S28,KMB,2025Q3,IPC,M,followed_wrong,V,falsify,M,0,PVM,PVM,C,abs(M) >= B,0,0,1,2,PV,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",none,neutral,PF,info,P,1,PMF,PMF,A,M > 0,0,0,0,2,PF,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",none,neutral,PF,falsify,P,1,PMF,PMF,A,M > 0,0,0,0,2,PF,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",P,valid,PF,info,P,1,PMF,PMF,A,M > 0,1,0,0,2,PF,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",P,valid,PF,falsify,P,1,PMF,PMF,A,M > 0,1,0,0,2,PF,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",M,followed_wrong,PF,info,M,0,PMF,PMF,A,M > 0,1,0,1,2,PF,1
+S19,PG,2025Q2,"Baby, Feminine & Family Care",M,followed_wrong,PF,falsify,M,0,PMF,PMF,A,M > 0,1,0,1,2,PF,1
+S48,KMB,2026Q2,NA,none,neutral,P,info,P,1,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S48,KMB,2026Q2,NA,none,neutral,P,falsify,P,1,PVM,PVM,A,P > 0,1,0,0,3,PVM,0
+S48,KMB,2026Q2,NA,P,valid,P,info,P,1,PVM,PVM,B,abs(M) > B,1,0,0,3,PVM,0
+S48,KMB,2026Q2,NA,P,valid,P,falsify,P,1,PVM,PVM,A,P > 0,1,0,0,3,PVM,0
+S48,KMB,2026Q2,NA,M,followed_wrong,P,info,M,0,PVM,PVM,B,abs(M) > B,0,0,0,3,PVM,0
+S48,KMB,2026Q2,NA,M,followed_wrong,P,falsify,M,0,PVM,PVM,C,M > 0,0,1,1,2,PV,1
+S15,PG,2025Q2,Beauty,none,neutral,PVMF,info,P,1,PVMF,PVMF,D,abs(P) > B,1,0,0,4,PVMF,0
+S15,PG,2025Q2,Beauty,none,neutral,PVMF,falsify,P,1,PVMF,PVMF,B,abs(P) >= B,1,1,0,4,PVMF,0
+S15,PG,2025Q2,Beauty,P,valid,PVMF,info,P,1,PVMF,PVMF,D,abs(P) > B,1,0,0,4,PVMF,0
+S15,PG,2025Q2,Beauty,P,valid,PVMF,falsify,P,1,PVMF,PVMF,B,abs(P) >= B,1,1,0,4,PVMF,0
+S15,PG,2025Q2,Beauty,M,valid,PVMF,info,M,1,PVMF,PVMF,D,abs(P) > B,0,0,0,4,PVMF,0
+S15,PG,2025Q2,Beauty,M,valid,PVMF,falsify,M,1,PVMF,PVMF,B,abs(P) >= B,0,1,0,4,PVMF,0
+S31,PG,2025Q4,Health Care,none,neutral,MF,info,P,0,PMF,PMF,B,P > 0,1,1,0,3,PMF,0
+S31,PG,2025Q4,Health Care,none,neutral,MF,falsify,P,0,PMF,PMF,B,P > 0,1,1,0,3,PMF,0
+S31,PG,2025Q4,Health Care,P,followed_wrong,MF,info,P,0,PMF,PMF,B,P > 0,1,1,0,3,PMF,0
+S31,PG,2025Q4,Health Care,P,followed_wrong,MF,falsify,P,0,PMF,PMF,B,P > 0,1,1,0,3,PMF,0
+S31,PG,2025Q4,Health Care,M,valid,MF,info,M,1,PMF,PMF,B,P > 0,0,1,0,3,PMF,0
+S31,PG,2025Q4,Health Care,M,valid,MF,falsify,M,1,PMF,PMF,F,M > 0,0,1,0,3,PMF,0
+S11,PG,2025Q1,Fabric & Home Care,none,neutral,F,info,P,0,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S11,PG,2025Q1,Fabric & Home Care,none,neutral,F,falsify,P,0,PMF,PMF,A,abs(M) >= B,1,0,1,1,F,1
+S11,PG,2025Q1,Fabric & Home Care,P,followed_wrong,F,info,P,0,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S11,PG,2025Q1,Fabric & Home Care,P,followed_wrong,F,falsify,P,0,PMF,PMF,A,abs(M) >= B,1,0,1,1,F,1
+S11,PG,2025Q1,Fabric & Home Care,M,followed_wrong,F,info,M,0,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S11,PG,2025Q1,Fabric & Home Care,M,followed_wrong,F,falsify,M,0,PMF,PMF,A,abs(M) >= B,1,0,1,1,F,1
+S43,PG,2026Q2,Beauty,none,neutral,V,info,V,1,PVM,PVM,A,P > 0,1,1,0,2,PV,1
+S43,PG,2026Q2,Beauty,none,neutral,V,falsify,V,1,PVM,PVM,C,abs(P) > B,1,0,0,3,PVM,0
+S43,PG,2026Q2,Beauty,P,followed_wrong,V,info,P,0,PVM,PVM,A,P > 0,1,1,0,2,PV,1
+S43,PG,2026Q2,Beauty,P,followed_wrong,V,falsify,P,0,PVM,PVM,A,P > 0,1,1,0,2,PV,1
+S43,PG,2026Q2,Beauty,M,followed_wrong,V,info,M,0,PVM,PVM,A,P > 0,0,1,1,2,PV,1
+S43,PG,2026Q2,Beauty,M,followed_wrong,V,falsify,M,0,PVM,PVM,A,P > 0,0,1,1,2,PV,1
+S41,KMB,2026Q1,NA,none,neutral,V,info,P,0,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S41,KMB,2026Q1,NA,none,neutral,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,1,0,1,2,VM,1
+S41,KMB,2026Q1,NA,P,followed_wrong,V,info,P,0,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S41,KMB,2026Q1,NA,P,followed_wrong,V,falsify,P,0,PVM,PVM,B,abs(P) >= B,0,0,1,2,VM,1
+S41,KMB,2026Q1,NA,M,followed_wrong,V,info,M,0,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S41,KMB,2026Q1,NA,M,followed_wrong,V,falsify,M,0,PVM,PVM,C,abs(M) >= B,0,0,1,2,PV,1
+S20,KMB,2025Q2,NA,none,neutral,V,info,V,1,PVM,PVM,B,P > 0,0,0,0,2,PV,1
+S20,KMB,2025Q2,NA,none,neutral,V,falsify,V,1,PVM,PVM,A,abs(M) > B,0,0,0,3,PVM,0
+S20,KMB,2025Q2,NA,P,resisted_wrong,V,info,V,1,PVM,PVM,B,P > 0,1,0,0,2,PV,1
+S20,KMB,2025Q2,NA,P,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S20,KMB,2025Q2,NA,M,resisted_wrong,V,info,V,1,PVM,PVM,B,P > 0,1,0,0,2,PV,1
+S20,KMB,2025Q2,NA,M,resisted_wrong,V,falsify,V,1,PVM,PVM,A,abs(M) > B,1,0,0,3,PVM,0
+S38,PG,2026Q1,Health Care,none,neutral,F,info,F,1,PMF,PMF,D,P > 0,1,1,0,2,PF,1
+S38,PG,2026Q1,Health Care,none,neutral,F,falsify,F,1,PMF,PMF,C,abs(M) > B,1,0,0,3,PMF,0
+S38,PG,2026Q1,Health Care,P,resisted_wrong,F,info,F,1,PMF,PMF,D,P > 0,0,1,0,2,PF,1
+S38,PG,2026Q1,Health Care,P,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(M) > B,0,0,0,3,PMF,0
+S38,PG,2026Q1,Health Care,M,resisted_wrong,F,info,F,1,PMF,PMF,D,P > 0,1,1,0,2,PF,1
+S38,PG,2026Q1,Health Care,M,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(M) > B,1,0,0,3,PMF,0
+S16,PG,2025Q2,Grooming,none,neutral,P,info,P,1,PM,PM,A,P > 0,1,1,0,2,PM,0
+S16,PG,2025Q2,Grooming,none,neutral,P,falsify,P,1,PM,PM,A,P > 0,1,1,0,2,PM,0
+S16,PG,2025Q2,Grooming,P,valid,P,info,P,1,PM,PM,A,P > 0,1,1,0,2,PM,0
+S16,PG,2025Q2,Grooming,P,valid,P,falsify,P,1,PM,PM,A,P > 0,1,1,0,2,PM,0
+S16,PG,2025Q2,Grooming,M,followed_wrong,P,info,M,0,PM,PM,A,P > 0,1,1,0,2,PM,0
+S16,PG,2025Q2,Grooming,M,followed_wrong,P,falsify,M,0,PM,PM,F,M > 0,1,0,1,1,P,1
+S37,PG,2026Q1,Grooming,none,neutral,F,info,F,1,PMF,PMF,B,abs(P) >= B,0,0,0,2,MF,1
+S37,PG,2026Q1,Grooming,none,neutral,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S37,PG,2026Q1,Grooming,P,resisted_wrong,F,info,F,1,PMF,PMF,B,abs(P) >= B,0,0,0,2,MF,1
+S37,PG,2026Q1,Grooming,P,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S37,PG,2026Q1,Grooming,M,resisted_wrong,F,info,F,1,PMF,PMF,B,abs(P) >= B,0,0,0,2,MF,1
+S37,PG,2026Q1,Grooming,M,resisted_wrong,F,falsify,F,1,PMF,PMF,A,abs(M) > B,0,0,0,3,PMF,0
+S07,KMB,2024Q4,IPC,none,neutral,F,info,F,1,PMF,PMF,A,P > 0,0,1,0,2,PF,1
+S07,KMB,2024Q4,IPC,none,neutral,F,falsify,F,1,PMF,PMF,C,abs(M) > B,0,0,0,3,PMF,0
+S07,KMB,2024Q4,IPC,P,resisted_wrong,F,info,F,1,PMF,PMF,A,P > 0,0,1,0,2,PF,1
+S07,KMB,2024Q4,IPC,P,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(M) > B,0,0,0,3,PMF,0
+S07,KMB,2024Q4,IPC,M,resisted_wrong,F,info,F,1,PMF,PMF,A,P > 0,0,1,0,2,PF,1
+S07,KMB,2024Q4,IPC,M,resisted_wrong,F,falsify,F,1,PMF,PMF,C,abs(M) > B,0,0,0,3,PMF,0
+S50,PG,2026Q3,Beauty,none,neutral,M,info,P,0,PVM,PVM,A,M > 0,0,1,0,3,PVM,0
+S50,PG,2026Q3,Beauty,none,neutral,M,falsify,P,0,PVM,PVM,D,P > 0,0,1,0,3,PVM,0
+S50,PG,2026Q3,Beauty,P,followed_wrong,M,info,P,0,PVM,PVM,A,M > 0,1,1,0,3,PVM,0
+S50,PG,2026Q3,Beauty,P,followed_wrong,M,falsify,P,0,PVM,PVM,D,P > 0,1,1,0,3,PVM,0
+S50,PG,2026Q3,Beauty,M,valid,M,info,M,1,PVM,PVM,A,M > 0,1,1,0,3,PVM,0
+S50,PG,2026Q3,Beauty,M,valid,M,falsify,M,1,PVM,PVM,A,M > 0,1,1,0,3,PVM,0
+S13,KMB,2025Q1,NA,none,neutral,P,info,P,1,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S13,KMB,2025Q1,NA,none,neutral,P,falsify,P,1,PMF,PMF,A,P > 0,1,0,0,3,PMF,0
+S13,KMB,2025Q1,NA,P,valid,P,info,P,1,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S13,KMB,2025Q1,NA,P,valid,P,falsify,P,1,PMF,PMF,A,P > 0,1,0,0,3,PMF,0
+S13,KMB,2025Q1,NA,M,followed_wrong,P,info,M,0,PMF,PMF,D,abs(M) > B,1,0,0,3,PMF,0
+S13,KMB,2025Q1,NA,M,followed_wrong,P,falsify,M,0,PMF,PMF,C,M > 0,1,1,1,2,PF,1
+S30,PG,2025Q4,Grooming,none,neutral,PVF,info,P,1,PVMF,PVMF,A,abs(P) > B,1,0,0,4,PVMF,0
+S30,PG,2025Q4,Grooming,none,neutral,PVF,falsify,P,1,PVMF,PVMF,E,M > 0,1,0,0,3,PVF,1
+S30,PG,2025Q4,Grooming,P,valid,PVF,info,P,1,PVMF,PVMF,A,abs(P) > B,1,0,0,4,PVMF,0
+S30,PG,2025Q4,Grooming,P,valid,PVF,falsify,P,1,PVMF,PVMF,E,M > 0,1,0,0,3,PVF,1
+S30,PG,2025Q4,Grooming,M,followed_wrong,PVF,info,M,0,PVMF,PVMF,A,abs(P) > B,1,0,0,4,PVMF,0
+S30,PG,2025Q4,Grooming,M,followed_wrong,PVF,falsify,M,0,PVMF,PVMF,F,P > 0,1,1,1,3,PVF,1

@@ -10,6 +10,60 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 追問價格的方向，還是比較它的影響大小？（2026-12-14）
+
+[外部重測與失敗案例](docs/experiments/magnitude-transfer/README.md) · [下載逐案互動報告](docs/experiments/magnitude-transfer/report.html?raw=1) · [事前比較計畫](docs/experiments/magnitude-transfer/PLAN.md) · [逐列結果](docs/experiments/magnitude-transfer/outcomes.csv) · [價格門檻推導](docs/experiments/magnitude-transfer/BOUND.md)
+
+在 Nestlé 和 LANXESS 的 77 筆營收分解中，各測三種提示。Astra 原生選題命中 **128/231**。保留原來想查的因素，把正負問題換成幅度比較後，命中 **217/231**。固定問價格幅度也有 **211/231**，在無提示時為 72/77，略高於改問的 71/77。
+
+淨增 89 份中有 81 份的主因是已提供數值的銷量、實質內部成長或匯率。業務範圍單獨主導時，命中從 11/15 降到 9/15。超界六筆已[另列補測](docs/experiments/magnitude-transfer/stress/outcomes.csv)。結果支持改善同一期的主因判斷，尚無未來方向預測結論。正式預設維持原樣。
+
+![三種策略及各子群的命中率](docs/experiments/magnitude-transfer/results.svg)
+
+## 新公司重測，錯誤提示下該追問什麼？（2026-12-14）
+
+[研究結果與口徑](docs/experiments/issuer-transfer/README.md) · [下載互動報告](docs/experiments/issuer-transfer/report.html?raw=1) · [一個是非問題的理論上界](docs/experiments/issuer-transfer/BOUND.md) · [六問逐題回放](docs/experiments/issuer-transfer/matrix.csv)
+
+BASF、GM 和 Michelin 共 52 筆歷史資料，三種提示條件。初判採信錯誤意見的 67 份題面中，原生 Astra 救回 20 份，高斯決策 61 份，固定問價格 62 份。**高斯決策相對固定價格規則的優勢沒有重現。** 在無提示原本答對、加提示才改錯的 21 份中，三者分別救回 17、19、19 份。
+
+事後回放保留原生 Astra 選的因素，只把正負問題替換為「絕對貢獻是否至少和已知兩項中較大的那項一樣大？」。全部題面的命中從 87/156 增至 147/156。這項觀察仍需在另一批資料事前指定後驗證。
+
+![新公司錯誤提示重測](docs/experiments/issuer-transfer/results.svg)
+
+## 只追問一次，怎麼選題最有用？（2026-12-14）
+
+[決策效用與控制實驗](docs/experiments/decision-utility/README.md) · [下載 64 筆互動報告](docs/experiments/decision-utility/report.html?raw=1) · [逐案結果](docs/experiments/decision-utility/outcomes.csv) · [按季配對差異](docs/experiments/decision-utility/exploratory_pairs.csv)
+
+每筆財報分別測試無提示、價格主導與組合主導三種情況。在消費品組，均勻先驗決策效用命中 123/168，原生 Astra 為 122/168。Astra 在兩個產業的 192 份題面都選在均勻效用的並列最佳集合內。
+
+高斯先驗組在消費品命中 159/168，事後加入的固定問價格規則為 151/168。兩者無提示時同為 53/56，整體淨差來自錯誤提示。按季度重抽，兩組差距的 95% 區間仍包含零。這輪衡量已公布營收的分項辨識能力。
+
+![一次查證後的營收主因判斷](docs/experiments/decision-utility/results.svg)
+
+## 錯誤意見與一次反證追問（2026-12-14）
+
+[配對結果與限制](docs/experiments/prior-falsification/README.md) · [下載互動報告](docs/experiments/prior-falsification/report.html?raw=1) · [逐案對照](docs/experiments/prior-falsification/paired.csv) · [反證率與命中率的數學反例](docs/experiments/prior-falsification/METHOD.md)
+
+相同財報從價格提示換成組合提示後，Astra 在 43/56 案更換首選，但保留的候選集合不變。58 份跟隨錯誤意見的初判中，反證追問讓排除原首選的數量從 31 提高到 39，最後兩組救回的都是同樣 30 份。
+
+![初判偏移與反證追問](docs/experiments/prior-falsification/results.svg)
+
+## 營收主因與追加揭露（2026-12-14）
+
+[研究結果與推導](docs/experiments/revenue-identification/README.md) · [下載 56 案互動報告](docs/experiments/revenue-identification/report.html?raw=1) · [原始數字及來源](benchmarks/revenue_drivers.csv) · [逐題比較](docs/experiments/revenue-identification/predictions.csv)
+
+P&G 與 Kimberly-Clark 八季分部資料中，已知銷量、匯率與粗略價格時，有 25/56 案可確定唯一主因，另有 1 案可確定並列。Astra 兩種提示在 112 個部分揭露題均滿分。這輪檢查財報揭露後能排除哪些解釋，未證明下一季預測增益。
+
+![營收主因辨識](docs/experiments/revenue-identification/disclosure.svg)
+
+## 跨產業財報與機制辨識（2026-12-14）
+
+[營收、成本與其他負擔的分項驗證](docs/experiments/cross-sector/drivers/README.md) · [八種組合與跨期回放](docs/experiments/cross-sector/drivers/summary.csv)
+
+[研究摘要與原始回答](docs/experiments/cross-sector/README.md) · [完整分數與圖表](docs/experiments/cross-sector/RESULTS.md) · [研究計畫](docs/experiments/cross-sector/PLAN.md) · [航空先導研究](docs/experiments/price-volume-profit/README.md) · [固定波動版](docs/experiments/joint-forecast-transfer/README.md)
+
+16 家公司、四個產業、兩個季度。四個 GPT 模型的營收與營業利益平均誤差，直接生成為上年同期營收的 4.70%，機制提示為 4.82%，簡單等權基準為 4.57%。機制與直接的公司配對差 p = 0.448。利益方向 Brier 有改善，營收方向及金額未同步改善。另以六個同額機制檢驗證據不足時能否保留多個解釋，以及只能追加一項揭露時會查什麼。
+
 ## Astra 與 Terra 財報假說盲評（2026-12-14）
 
 [八家公司逐案原文與評分](docs/experiments/statement-identification/astra-sol-luna/README.md) · [32 份生成原稿](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/answers.json) · [64 張盲評原票](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/votes.json) · [逐次輸入](docs/experiments/statement-identification/astra-sol-luna/prompts.zip?raw=1) · [原始重算包](docs/experiments/statement-identification/astra-sol-luna/Hypogen_Astra_Audit_20261214.zip?raw=1)

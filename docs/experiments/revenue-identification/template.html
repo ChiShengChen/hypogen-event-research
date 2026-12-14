@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypogen｜營收主因逐案查核</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,sans-serif;color:#143345;background:#edf2f2;margin:0}
+main{max-width:996px;margin:auto;padding:28px 20px}article,header{background:white;border-radius:18px;padding:26px 32px;margin-bottom:20px}
+header{background:#123549;color:white}b,a{color:#006b60}header small{color:#9ee2d8;letter-spacing:.15em}h1,h2,p{margin:8px 0}h1{font-size:clamp(23px,4vw,34px)}h2{font-size:22px}
+select,button{font:inherit;border:1px solid #bbced1;background:#fff;color:#16364a;border-radius:7px;padding:7px;cursor:pointer;max-width:100%}
+button{font-size:14px;margin:3px 4px 3px 0}button[aria-pressed=true]{color:white;background:#006b60}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:14px 0;text-align:right}
+td,th{padding:8px 6px;border-bottom:1px solid #dae4e6}th:first-child,td:first-child{text-align:left}th{color:#41616f;font-size:14px}
+#answer{background:#e5f5f0;padding:15px;margin:14px 0;border-radius:8px}#note,footer{color:#496571;font-size:14px}
+svg{width:100%;height:auto}summary{cursor:pointer;font-weight:bold}#chart{overflow:auto}#chart svg{min-width:620px}
+@media(max-width:620px){main{padding:10px}article,header{padding:16px}td,th{font-size:13px;padding:7px 2px}}
+</style>
+<main>
+<header><small>HYPOGEN　/　REVENUE DRIVERS　　2024 Q4 – 2026 Q3</small>
+<h1>同樣的營收變化，可能來自哪些因素？</h1>
+<p>用 P&amp;G 和 Kimberly-Clark 的 56 筆分部資料，逐步揭露數字。每種候選解釋都附上一組符合當前條件的數值。</p></header>
+<article><h2>選一個事業部季度</h2>
+<select id="case" aria-label="選擇案例"></select>
+<p><button id="a">匯率拖累 S09</button><button id="b">歷史範圍失效 S50</button><button id="c">兩項並列 S40</button></p>
+<h2>目前可見的證據</h2>
+<div id="nav"></div><p id="given"></p><p id="note"></p>
+<div id="answer"></div>
+<strong>每個可能主因的一組可行數值（百分點）</strong>
+<table><thead><tr><th>可能主因</th><th>價格</th><th>銷量</th><th>組合</th><th>匯率</th><th>合計</th></tr></thead><tbody id="rows"></tbody></table>
+<p>粗體表示該列中絕對貢獻最大者，包含並列。各列是數學上可行的例子，可能重複或落在邊界，未按經濟可能性排序。</p>
+<details id="reveal"><summary>查看公司完整揭露與來源</summary><p id="actual"></p><a id="source" rel="noopener noreferrer" target="_blank">開啟公司原始財報 ↗</a></details></article>
+<article><div id="chart"><!--FIGURE--></div>
+<h2>模型能否保留所有解釋？</h2><p>每案各測銷量與匯率、再加粗略價格兩種情況。Astra 直接回答與逐假說檢查各 112/112 題完全相符。兩臂都達到滿分，無法顯示提示增益。87 題有多個可行主因，中點補值法有 60 題只選一個。</p>
+<p>粗略價格已知時，允許追問精確價格或組合，直到所有可行解都給出相同主因集合。56 案中有 26 案可立即停止、29 案再問一項、1 案需問兩項。粗略價格本身的取得成本未計入。</p>
+</article><footer>按各公司公告精度遮蔽數據，未知數範圍為 ±8 個百分點。P&amp;G 的組合可能含地區差異，Kimberly-Clark 為組合及其他。此回放檢查揭露後的可辨識性，無法證明下季預測能力。</footer></main>
+<script>
+const [names,data]=/*DATA*/;
+const $=id=>document.getElementById(id),keys=[...'PVMF'],label={P:'價格',V:'銷量',M:'組合',F:'匯率'};
+const fmt=x=>String(Math.round(x*10)/10),list=s=>[...s].map(k=>label[k]).join('、');
+data.forEach(([c],i)=>$('case').add(new Option([c.id,c.issuer,c.quarter,c.segment].join(' · '),i)));
+function show(i,j){
+ $('case').selectedIndex=i;$('reveal').open=false;
+ const [c,net,other,url,steps]=data[i],[x,w,ask]=steps[j],ids=Object.keys(w);
+ $('nav').replaceChildren(...names.map((n,k)=>{let el=document.createElement('button');el.textContent=n;el.setAttribute('aria-pressed',j===k);el.onclick=()=>show(i,k);return el}));
+ const range=k=>[...new Set(x[k].map(v=>fmt(v/c.scale)))].join(' 至 ');
+ $('given').textContent='營收年增 '+net+'%　｜　另列項 '+other+' pp　｜　四項合計可落在 '+range('sum')+' pp';
+ $('note').textContent=keys.map(k=>label[k]+' '+range(k)).join('　｜　')+'（每格 '+fmt(1/c.scale)+' pp）';
+ let msg=ids.length===1?'唯一主因':j===5||ask===''?'確定並列':'可能主因';
+ $('answer').innerHTML='<b>'+msg+'　'+list(ids)+'</b>'+(ask?'<br>若只能先查一個精確數字，建議查'+label[ask[0]]+'。依格點等可能假設選擇。':'');
+ $('rows').innerHTML=ids.map(k=>{let a=w[k],peak=Math.max(...a.map(Math.abs));return '<tr><td>'+label[k]+'</td>'+a.map(v=>'<td>'+(Math.abs(v)===peak?'<b>'+fmt(v)+'</b>':fmt(v))+'</td>').join('')+'<td>'+fmt(a.reduce((p,q)=>p+q,0))+'</td></tr>'}).join('');
+ $('actual').textContent=keys.map(k=>label[k]+' '+fmt(c.y[k]/c.scale)).join('　｜　')+' pp。公布主因為'+list(Object.keys(steps[5][1]))+'。'+(i===49?'過去四季組合上限為 1 pp，即使多留 1 pp 仍會排除當季 2.5 pp 的實績。':'');
+ $('source').href=url;
+}
+$('case').onchange=e=>show(+e.target.value,3);$('a').onclick=()=>show(8,2);$('b').onclick=()=>show(49,3);$('c').onclick=()=>show(39,3);show(8,2);
+</script></html>

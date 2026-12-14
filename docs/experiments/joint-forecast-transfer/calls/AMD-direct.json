@@ -1,0 +1,121 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "forecast": {
+   "below": 30,
+   "within": 35,
+   "above": 35
+  },
+  "bull": {
+   "paths": [
+    {
+     "focus": "A",
+     "quote": "Instinct GPU 放量帶動",
+     "condition": "若 GPU 放量加快，使 A 超參照額逾 76.85 百萬美元，B 與其他項等於參照額。",
+     "mechanism": "若新增的 Instinct GPU 出貨於 Q2 認列，A 的增額可使合併營收越過上界。",
+     "A": "up",
+     "B": "flat",
+     "overturn": "Q2 若 A 超參照額至多 76.85 百萬美元，即推翻此單項驅動假設。",
+     "confound": "EPYC 需求增強也可能使 A 越界。"
+    },
+    {
+     "focus": "B",
+     "quote": "受 Ryzen 處理器需求帶動",
+     "condition": "若 Ryzen 需求增強，使 B 超參照額逾 76.85 百萬美元，A 與其他項等於參照額。",
+     "mechanism": "若 Ryzen 需求轉為 Q2 客戶端營收，且遊戲業務未抵銷增額，B 可帶動合併越界。",
+     "A": "flat",
+     "B": "up",
+     "overturn": "Q2 若 B 超參照額至多 76.85 百萬美元，即推翻此單項驅動假設。",
+     "confound": "遊戲營收走強也可能使 B 越界。"
+    }
+   ],
+   "gap": "兩項均有 Q1 需求證據，缺少 Q2 出貨與營收認列資料。"
+  },
+  "base": {
+   "paths": [
+    {
+     "focus": "A",
+     "quote": "EPYC 處理器需求與 Instinct GPU 放量帶動",
+     "condition": "若 A 維持 Q1 年增率，B 落在自身區間，其他項等於參照額。",
+     "mechanism": "若 EPYC 與 Instinct 合計銷售延續 Q1 年增幅，A 達參照額，合併落在區間內。",
+     "A": "flat",
+     "B": "flat",
+     "overturn": "Q2 若 A 偏離參照額逾 19.2125 百萬美元，即推翻 A 持平判讀。",
+     "confound": "EPYC 與 Instinct 的營收變化可能互相抵銷。"
+    },
+    {
+     "focus": "B",
+     "quote": "其中客戶端增 26%",
+     "condition": "若 B 高出參照額逾 19.2125 且至多 76.85 百萬美元，A 與其他項等於參照額。",
+     "mechanism": "若 Ryzen 帶動客戶端銷售，遊戲業務抵銷部分增額，B 可越過自身上界而合併仍在區間內。",
+     "A": "flat",
+     "B": "up",
+     "overturn": "Q2 若 B 落在自身區間，或合併高於上界，即推翻此路徑。",
+     "confound": "B 的小幅增額也可能來自遊戲營收。"
+    }
+   ],
+   "gap": "缺少客戶端與遊戲各自的 Q2 營收，難估兩者抵銷幅度。"
+  },
+  "bear": {
+   "paths": [
+    {
+     "focus": "A",
+     "quote": "Instinct GPU 放量帶動",
+     "condition": "若 GPU 放量放緩，使 A 低於參照額逾 76.85 百萬美元，B 與其他項等於參照額。",
+     "mechanism": "若 Q2 認列的 GPU 出貨增幅收窄，且 EPYC 未補足差額，A 可使合併跌破下界。",
+     "A": "down",
+     "B": "flat",
+     "overturn": "Q2 若 A 低於參照額的差額至多 76.85 百萬美元，即推翻此單項驅動假設。",
+     "confound": "EPYC 需求轉弱也可能造成 A 的缺口。"
+    },
+    {
+     "focus": "B",
+     "quote": "受 Ryzen 處理器需求帶動",
+     "condition": "若 Ryzen 需求增勢放緩，使 B 低於參照額逾 76.85 百萬美元，其餘等於參照額。",
+     "mechanism": "若客戶端營收增幅收窄，且遊戲營收未補足差額，B 的缺口可使合併跌破下界。",
+     "A": "flat",
+     "B": "down",
+     "overturn": "Q2 若 B 低於參照額的差額至多 76.85 百萬美元，即推翻此單項驅動假設。",
+     "confound": "遊戲營收下滑也可能造成 B 的缺口。"
+    }
+   ],
+   "gap": "所附資料僅顯示 Q1 成長，缺少 Q2 需求或放量已放緩的讀數。"
+  },
+  "wait": {
+   "paths": [
+    {
+     "focus": "A",
+     "quote": "EPYC 處理器需求與 Instinct GPU 放量帶動",
+     "condition": "待 Q2 公布，若 A 超參照額逾 76.85 百萬美元、B 在區間內且合併越上界，改判多。",
+     "mechanism": "若 EPYC 或 Instinct 銷售加快，A 的增額可推升合併營收。",
+     "A": "up",
+     "B": "flat",
+     "overturn": "若合併落在區間內，即使 A 越上界也改判基準。",
+     "confound": "其他項的增額也可能是合併越界的原因。"
+    },
+    {
+     "focus": "B",
+     "quote": "受 Ryzen 處理器需求帶動",
+     "condition": "待 Q2 公布，若 B 低於參照額逾 76.85 百萬美元、A 在區間內且合併破下界，改判空。",
+     "mechanism": "若 Ryzen 需求放緩使客戶端銷售增幅收窄，B 的缺口可拉低合併營收。",
+     "A": "flat",
+     "B": "down",
+     "overturn": "若合併落在區間內，即使 B 跌破下界也改判基準。",
+     "confound": "B 的缺口也可能來自遊戲業務走弱。"
+    }
+   ],
+   "gap": "待 Q2 公布 A、B 與合併營收，再由合併扣除 A、B 核對其他項。"
+  }
+ },
+ "receipt": {
+  "seconds": 50.540393002998826,
+  "usage": {
+   "input_tokens": 15066,
+   "cached_input_tokens": 11264,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 1649,
+   "reasoning_output_tokens": 0
+  }
+ },
+ "prompt_sha256": "9328e7ceef0ce2a4fa0559280a32ca018383e14b36ca7bab1c4156a99f7d21e3"
+}
