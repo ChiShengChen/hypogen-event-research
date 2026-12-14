@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 20.08,
+   "asm": 83100,
+   "load_pct": 82.8,
+   "other": 1430,
+   "casm_c": 15.72,
+   "total": 15246.41,
+   "op": 2183.09,
+   "mechanism": "首選預測是運能增幅持續高於客運量增幅，航空公司為填補夏季新增座位而增加低票價銷售，使載客率與每旅客英里收益均低於上年同季。預估合併營收較 anchor 低 536.33 百萬美元，每座位英里費用下降可抵銷部分收入缺口，營業利益較 anchor 低 369.46 百萬美元。",
+   "falsifier": "若第二季每旅客英里收益達 20.40 美分以上，便可推翻低票價銷售使整體收益率低於上年同季的判斷。"
+  },
+  "rival": {
+   "yield_c": 20.62,
+   "asm": 83200,
+   "load_pct": 83.4,
+   "other": 1450,
+   "casm_c": 16.08,
+   "total": 15757.97,
+   "op": 2379.41,
+   "mechanism": "另一可能是旺季高票價需求支撐每旅客英里收益，使營收接近 anchor。第一季單位費用降幅部分來自特殊費用貸項，若這項效益消退，第二季每座位英里費用降幅便會收窄，使營業利益低於 anchor。",
+   "falsifier": "若第二季合併每座位英里費用為 15.83 美分以下，即表示單位費用同比降幅至少延續第一季幅度，推翻成本降幅收窄的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 21.773213393998958,
+  "usage": {
+   "input_tokens": 14363,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 657,
+   "reasoning_output_tokens": 191
+  }
+ },
+ "prompt_sha256": "9ba8ae4401ce25e2bf35c6fab4c51dc87ea9d2f4ecc686167932741e5576c248"
+}

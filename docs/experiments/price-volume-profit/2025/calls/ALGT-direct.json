@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 14.03,
+   "asm": 5520,
+   "load_pct": 82.5,
+   "other": 79,
+   "casm_c": 11.64,
+   "total": 717.93,
+   "op": 75.4,
+   "mechanism": "預期第二季需求吸收部分新增運能，載客率回升至 82.5%，使營收高於參照 8.41 百萬美元。第一季特殊費用由支出轉為回沖，預期這項同比成本改善在第二季縮小，使單位費用降幅收窄，營業利益低於參照 9.52 百萬美元。",
+   "falsifier": "若第二季合併每可售座位英里費用低於或等於 11.26 美分，便推翻單位費用降幅收窄的判斷。"
+  },
+  "rival": {
+   "yield_c": 13.82,
+   "asm": 5540,
+   "load_pct": 80,
+   "other": 78,
+   "casm_c": 11.45,
+   "total": 690.5,
+   "op": 56.17,
+   "mechanism": "若運能擴張快於需求，航空公司可能以較低票價吸引旅客，載客率仍低於第一季的 80.51%，使客運收入與營業利益雙雙低於參照。",
+   "falsifier": "若第二季載客率達到或超過 80.52%，便推翻新增運能使載客率進一步下滑的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 21.71233134400063,
+  "usage": {
+   "input_tokens": 14396,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 555,
+   "reasoning_output_tokens": 152
+  }
+ },
+ "prompt_sha256": "31c62f3d70b4ae9dffdb8aebbfc81325f816de409de1b1f35f74a97fcac08805"
+}

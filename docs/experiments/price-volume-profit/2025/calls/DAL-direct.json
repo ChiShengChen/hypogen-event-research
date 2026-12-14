@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 21.02,
+   "asm": 77350,
+   "load_pct": 85.2,
+   "other": 2860,
+   "casm_c": 19.06,
+   "total": 16712.64,
+   "op": 1969.73,
+   "mechanism": "第一季運能增幅已超過旅客里程增幅，預期第二季旺季需求仍難以填滿新增座位，票價折讓將使每旅客英里收益略低於上年同期。預測合併營收較 anchor 低 317.97 百萬美元，營業利益低 300.63 百萬美元。",
+   "falsifier": "若第二季每旅客英里收益達 21.22 美分以上，即推翻收益受壓而年減的判斷。"
+  },
+  "rival": {
+   "yield_c": 21.4,
+   "asm": 77600,
+   "load_pct": 86.5,
+   "other": 2790,
+   "casm_c": 18.9,
+   "total": 17154.54,
+   "op": 2488.14,
+   "mechanism": "若旺季高票價旅客需求較強，每旅客英里收益可高於上年同期，載客率的同比降幅也會小於第一季。運能增加可攤薄固定成本，使營業利益高於 anchor。",
+   "falsifier": "若第二季載客率為 86.0% 或以下，其同比降幅便大於第一季，推翻旺季需求使降幅收窄的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 19.983263098998577,
+  "usage": {
+   "input_tokens": 14363,
+   "cached_input_tokens": 13056,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 626,
+   "reasoning_output_tokens": 226
+  }
+ },
+ "prompt_sha256": "4a29ffcfbde789d4b628dafece583d551b3445693f49a19214025f5b399e3243"
+}

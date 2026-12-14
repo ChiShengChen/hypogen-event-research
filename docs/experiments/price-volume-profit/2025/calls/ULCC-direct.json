@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 11.23,
+   "asm": 11060,
+   "load_pct": 81.0,
+   "other": 32,
+   "casm_c": 9.12,
+   "total": 1038.05,
+   "op": 29.38,
+   "mechanism": "首選預測是第二季需求增幅超過運能增幅，載客率升至 81%，客運收益率的同比跌幅也較第一季收窄。每座位英里費用接近參照下，營收預測高於 anchor 12.00 百萬美元，營業利益高於 anchor 16.93 百萬美元。",
+   "falsifier": "若第二季客運收益率低於或等於 11.117 美分，則收益率同比跌幅收窄的判斷不成立。"
+  },
+  "rival": {
+   "yield_c": 11.05,
+   "asm": 11150,
+   "load_pct": 79.8,
+   "other": 32,
+   "casm_c": 9.2,
+   "total": 1015.2,
+   "op": -10.6,
+   "mechanism": "競爭假說是新增座位主要靠折價售出，使載客率雖高於上年同期，客運收益率的同比跌幅卻超過第一季。每座位英里費用若也延續升勢，客流成長仍會伴隨營業虧損。",
+   "falsifier": "若第二季客運收益率達 11.12 美分或以上，則收益率同比跌幅擴大的判斷不成立。"
+  }
+ },
+ "receipt": {
+  "seconds": 20.085533994999423,
+  "usage": {
+   "input_tokens": 14341,
+   "cached_input_tokens": 10880,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 587,
+   "reasoning_output_tokens": 178
+  }
+ },
+ "prompt_sha256": "f557bc3e9b396a396f0981c69bc57c5cab7946edfaae9a150e2dbabaedd4ac6d"
+}
