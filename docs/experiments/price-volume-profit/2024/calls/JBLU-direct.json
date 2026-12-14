@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 16.05,
+   "asm": 16880,
+   "load_pct": 85.5,
+   "other": 160,
+   "casm_c": 14.75,
+   "total": 2476.4,
+   "op": -13.4,
+   "mechanism": "預期第二季旺季需求可使載客率回到上年同期附近，但每旅客英里收益仍低於上年，合併營收較 anchor 高 1.4 百萬美元，屬持平。首季特殊營業費用的同比增額高於總費用增額，預期這筆負擔在第二季大幅回落，使營業利益較 anchor 高 217.4 百萬美元。",
+   "falsifier": "若第二季財報獨立列示的特殊營業費用達 200 百萬美元以上，即推翻首選對該項負擔回落幅度的判斷。"
+  },
+  "rival": {
+   "yield_c": 16.0,
+   "asm": 16880,
+   "load_pct": 85.0,
+   "other": 158,
+   "casm_c": 16.0,
+   "total": 2453.68,
+   "op": -247.12,
+   "mechanism": "若首季特殊費用所反映的支出跨季認列，第二季仍可能承擔至少 200 百萬美元的特殊營業費用，使每可售座位英里合併費用維持在約 16 美分，即使載客率回升仍有顯著營業虧損。",
+   "falsifier": "若第二季財報揭露的特殊營業費用合計低於 200 百萬美元，即推翻此跨季認列假說。"
+  }
+ },
+ "receipt": {
+  "seconds": 22.139479815999948,
+  "usage": {
+   "input_tokens": 14351,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 656,
+   "reasoning_output_tokens": 216
+  }
+ },
+ "prompt_sha256": "608e58eb9da0921a9147f630c86c474dba44cdcef081c8fe5ff5e29014302cb8"
+}

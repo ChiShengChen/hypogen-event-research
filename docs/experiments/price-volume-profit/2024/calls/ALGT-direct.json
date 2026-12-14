@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 14.67,
+   "asm": 4990,
+   "load_pct": 85.2,
+   "other": 78,
+   "casm_c": 12.9,
+   "total": 701.692,
+   "op": 57.982,
+   "mechanism": "預期第二季客運需求季節性回升，在運能僅小幅年增下，載客率與客運每旅客英里收益的同比降幅都較第一季收窄。營收因此高於 anchor 12.192 百萬美元，但每可售座位英里費用也高於 anchor，營業利益僅高出 4.264 百萬美元，依門檻算持平。",
+   "falsifier": "若第二季客運每旅客英里收益低於或等於 14.45 美分，其同比跌幅便未較第一季收窄。"
+  },
+  "rival": {
+   "yield_c": 14.25,
+   "asm": 5000,
+   "load_pct": 84.4,
+   "other": 78,
+   "casm_c": 13.15,
+   "total": 679.35,
+   "op": 21.85,
+   "mechanism": "若新增運能主要靠低價客流填補，客運每旅客英里收益的同比跌幅會擴大，載客率仍低於 anchor。非客運收入雖延續第一季的較高水準，仍難抵客運收入走弱與單位費用上升對營業利益的壓力。",
+   "falsifier": "若第二季客運每旅客英里收益達 14.46 美分以上，其同比跌幅便小於第一季，推翻低價客流使跌幅擴大的假說。"
+  }
+ },
+ "receipt": {
+  "seconds": 26.479072443000405,
+  "usage": {
+   "input_tokens": 14391,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 666,
+   "reasoning_output_tokens": 226
+  }
+ },
+ "prompt_sha256": "8defe9640eb1c51838e6f3845e987ff53529a7cdd44c9cde05071003ce04a40a"
+}

@@ -1,0 +1,38 @@
+{
+ "model": "gpt-6.2-astra",
+ "result": {
+  "first": {
+   "yield_c": 21.17,
+   "asm": 73500,
+   "load_pct": 87.8,
+   "other": 2800,
+   "casm_c": 19.15,
+   "total": 16461.64,
+   "op": 2386.39,
+   "mechanism": "上年第二季載客率已達 88.13%，預測旺季新增座位須靠較低票價吸收，非客運收入僅抵銷部分客運缺口，合併營收較 anchor 低 301.45 百萬美元。增班也會推高燃油與人力支出，使每座位英里費用僅從第一季的 20.04 美分降至 19.15 美分，營業利益較 anchor 低 1191.32 百萬美元。",
+   "falsifier": "若當季載客率達 89.0% 或以上，即推翻新增座位使載客率低於上年旺季的判斷。"
+  },
+  "rival": {
+   "yield_c": 21.3,
+   "asm": 73700,
+   "load_pct": 89.5,
+   "other": 2660,
+   "casm_c": 18.5,
+   "total": 16709.8,
+   "op": 3075.3,
+   "mechanism": "若旺季需求足以讓載客率延續同比升勢，客運收益可接近 anchor，合併營收也可與 anchor 持平。較高的飛機利用率可讓更多座位英里分攤固定費用，使單位費用低於上年第二季。",
+   "falsifier": "若當季每座位英里合併費用達 18.97 美分或以上，即推翻單位費用同比下降的判斷。"
+  }
+ },
+ "receipt": {
+  "seconds": 21.097492876000615,
+  "usage": {
+   "input_tokens": 14362,
+   "cached_input_tokens": 0,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 686,
+   "reasoning_output_tokens": 235
+  }
+ },
+ "prompt_sha256": "2866c85acad6d8c7141c2b3ea1f0948ccb446138b658240b84615ba32402b7d4"
+}
