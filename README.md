@@ -10,6 +10,16 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 追問價格的方向，還是比較它的影響大小？（2026-12-14）
+
+[外部重測與失敗案例](docs/experiments/magnitude-transfer/README.md) · [下載逐案互動報告](docs/experiments/magnitude-transfer/report.html?raw=1) · [事前比較計畫](docs/experiments/magnitude-transfer/PLAN.md) · [逐列結果](docs/experiments/magnitude-transfer/outcomes.csv) · [價格門檻推導](docs/experiments/magnitude-transfer/BOUND.md)
+
+在 Nestlé 和 LANXESS 的 77 筆營收分解中，各測三種提示。Astra 原生選題命中 **128/231**。保留原來想查的因素，把正負問題換成幅度比較後，命中 **217/231**。固定問價格幅度也有 **211/231**，在無提示時為 72/77，略高於改問的 71/77。
+
+淨增 89 份中有 81 份的主因是已提供數值的銷量、實質內部成長或匯率。業務範圍單獨主導時，命中從 11/15 降到 9/15。超界六筆已[另列補測](docs/experiments/magnitude-transfer/stress/outcomes.csv)。結果支持改善同一期的主因判斷，尚無未來方向預測結論。正式預設維持原樣。
+
+![三種策略及各子群的命中率](docs/experiments/magnitude-transfer/results.svg)
+
 ## 新公司重測，錯誤提示下該追問什麼？（2026-12-14）
 
 [研究結果與口徑](docs/experiments/issuer-transfer/README.md) · [下載互動報告](docs/experiments/issuer-transfer/report.html?raw=1) · [一個是非問題的理論上界](docs/experiments/issuer-transfer/BOUND.md) · [六問逐題回放](docs/experiments/issuer-transfer/matrix.csv)
