@@ -126,3 +126,31 @@ def test_complete_archive(model):
     if example:
         assert example["previous"]["S"] > example["update"]["S"]
         assert example["previous"]["T"] < example["update"]["T"]
+
+
+@pytest.mark.parametrize("model", MODELS)
+def test_posthoc_headroom(model):
+    import csv
+    from analysis import RESULTS
+    from diagnostics import exact_loss
+
+    answers, _ = replay(model)
+    packets = bank()
+    with (RESULTS / model / "headroom_tasks.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 48 * 8
+    for z in rows:
+        b, k, a = int(z["packet"]), z["key"], z["arm"]
+        row = packets[b][k]
+        cards = [answers[b, a, r][k] for r in range(3)]
+        first = cards[0]
+        chosen = min(cards, key=lambda h: errors(row, h))
+        opt = full_solution(row["task"])[0]
+        headroom = exact_loss(row["task"], first) - opt
+        improvement = errors(row, first) - errors(row, chosen)
+        excess = exact_loss(row["task"], chosen) - opt
+        gain = errors(row, first, "T") - errors(row, chosen, "T")
+        assert gain == int(z["heldout_gain"]) == headroom - improvement - excess
+        assert int(z["negative_certificate"]) == int(improvement > headroom)
+        if improvement > headroom:
+            assert gain < 0
