@@ -1,0 +1,89 @@
+\section{Learning a routing rule}
+\paragraph{Data generation.}
+Each independent matrix has a bank of 512 vectors drawn uniformly with replacement on $\{-4,\ldots,4\}^n$. We observe two linear projections of a uniformly sampled bank entry, each perturbed by an independent uniform integer in $[-3,3]$. Conditioning retains all bank entries within both slabs with equal mass and multiplicity. Each matrix supplies two observations. The bank represents an available prior and includes the sampled world by construction. No single hidden index is disclosed.
+
+Training uses 100 full-row-rank two-row dense random sign matrices per dimension $3,4,5,6$. Each observation is crossed with prices $.01,.04,.08,.12$ and $(e,\rho)$ pairs $(.05,0),(.15,0),(.15,.6),(.25,.6)$, producing 12,800 labeled rows. Tests use iid ternary matrix entries $-1,0,1$ with equal probabilities, again conditioning on full row rank. The primary test uses 80 matrices per dimension $7,8,10$, prices $.02,.06,.10$ and pairs $(.10,.3),(.20,.8)$. This gives 2,880 rows in 240 independent clusters. The channel is known to the policy. Each coordinate permits magnitude thresholds 1 to 4 and repeat measurements. The common flip can affect different questions. This is distinct from caching an answer to a repeated question.
+
+\paragraph{Training.}
+We regress $g$ on 33 features with 96 extremely randomized trees, minimum leaf size 12, and seeds 11, 29 and 47. The first four inputs are the largest posterior hit probability, price, flip probability and correlation. Additional inputs summarize winner ambiguity, the gap between the top two one-step queries, the fraction of potentially useful queries, terminal rewards after each bit, branch balance, decision margins, and the upper screen. The router sees neither a realized response nor a deep value. It pays for planning when $\hat g>\lambda$. We evaluate each seed as a separate deployable model and average their paired differences. All models use the same original training rows. We compare with one-step VOI, always planning, the original threshold below .8 and a flexible forest with only the first four inputs. A free router with exact $g$ gives a ceiling for this two-policy choice.
+
+\paragraph{Exact labels.}
+For each query pair, let $s_i=2q_i(x)-1$ and $p_i=e+(1-2e)q_i(x)$. The probability of two positive reports is
+\[
+ p_1p_2+\rho e(1-e)s_1s_2.
+\]
+Indeed the shared flip induces covariance $e(1-e)s_1s_2$ conditional on the world and the mixture preserves both marginals. Subtraction yields the other cells. Maximization over second tests occurs separately for each first response. An independent integer implementation enumerating flip patterns reproduced both root actions, all continuation choices on their paths and values on all 15,680 training and primary test rows.
+
+\section{Experiments}
+\paragraph{Prespecified analysis.}
+The endpoint is mean net reward minus the strongest individual baseline mean. We resample matrices with replacement within dimension 10,000 times, keeping observations, channels, prices and seeds together. For $K$ controls, percentile endpoints use $.025/K$ and $1-.025/K$ for each contrast. Taking the smallest lower and smallest upper endpoints yields an approximate simultaneous interval for the minimum contrast. Success requires a strictly positive lower endpoint. All intervals condition on the training sample. The protocols were committed sequentially, each before generating the corresponding test results.
+
+\begin{table}[t]
+\caption{Net reward. A dash denotes a comparator added only to the replication contract. Percentages are how often the proposed router buys deeper planning.}
+\centering\small
+\begin{tabular}{lrr}\toprule
+Policy & Primary & Replication\\\midrule
+One-step VOI & .655895 & .650840\\
+Always deep & .653204 & .645469\\
+Confidence below .8 & .653423 & .645662\\
+Learned confidence & .658047 & .650637\\
+Channel only & --- & .650453\\
+Compact tree & --- & .651071\\
+Proposed & .658413 & .651235\\
+Exact free router & .660804 & .653429\\\midrule
+Proposed planning rate & 20.09\% & 15.94\%\\\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Primary transfer.}
+Against the strongest prespecified baseline, learned confidence, the improvement was .000366 [.000084,.000688], or .0557\% relative. All three training seeds favored the proposed model. The mean difference in dimension seven was slightly negative ($-.000019$). The improvement against one-step VOI was .002518 [.001970,.003076]. Proposed used 1.026 asks per row versus .796 for VOI. Additional observations contribute to its utility and are charged.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.84\textwidth]{transfer.png}
+\caption{Primary test. Left shows paired, Bonferroni-adjusted intervals. Right shows dimension-specific changes relative to one-step VOI. The model-specific fee is fixed across dimensions.}
+\end{figure*}
+
+\paragraph{Independent replication.}
+The primary evaluation coupled error and correlation. We therefore locked a second design crossing both error levels with all three correlations $0,.3,.8$ and three prices. We drew 60 new matrices per test dimension, giving 6,480 rows in 180 clusters. Additional comparators were a forest using only the price and channel and a depth-five regression tree with minimum leaf size 40 using the four confidence inputs, best one-step advantage and first-to-second score gap. The proposed model beat the strongest comparator, the compact tree, by .000164 [.000010,.000332]. This narrow margin holds under the stated equal router fee. Single-regime inspection then revealed that the proposed policy was never highest among all policies in any of the 18 cells. This inspection is descriptive.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.79\textwidth]{regimes.png}
+\caption{Replication differences multiplied by 1,000. The two panels use different color scales. The large gain over myopic acquisition at high shared noise and low price coexists with losses in many other regimes.}
+\end{figure*}
+\paragraph{Matched-regime challenge.}
+Before the third draw we froze a selector taking the best of six baselines for each observed regime on the replication data. It chose one-step VOI in 14 cells, the compact tree in three and the old threshold in one. A second table chose only between VOI and always planning. We evaluated both on 180 fresh matrices under the same 18 conditions. Each selected policy retains its original costs. The table lookup is free and calibration uses extra data. This addresses recurring environments, a different deployment contract from unseen channels.
+
+\begin{table}[h]
+\centering\small
+\caption{Fresh matched regimes. Differences are proposed minus comparator in thousandths of reward. The first comparison was locked as primary for this challenge.}
+\begin{tabular}{lrr}\toprule
+Comparator & Net & Difference [95\% CI]\\\midrule
+Six-way table & .655455 & $-.630$ [$-.819,-.396$]\\
+Two-way table & .655161 & $-.336$ [$-.565,-.059$]\\
+Myopic & .654017 & $.807$ [$.515,1.136$]\\
+Proposed & .654825 & ---\\\bottomrule
+\end{tabular}
+\end{table}
+The proposed policy lost .0961\% relative to the six-way table. Dropping any one of 18 regimes left the contrast negative, between $-.000706$ and $-.000536$. An additional lookup charge of .000630 per case would erase the average advantage. On the fresh sample, the empirical free instance oracle gains .002984 over myopic and its context-only analog gains .001144. Their difference .001840 estimates the potential residual under this prior with ideal routing. It is a sample diagnostic using evaluation labels. The actual learned model fails to capture that potential after costs.
+
+\paragraph{When can a known answer help?}
+A question whose truthful answer is constant has no immediate target information. Yet it reveals the flip on that read. With common flips, a second answer can be corrected using the first. Removing constant questions and resolving both trees on the primary supports caused no deep reward loss at $\rho=0$ or $.3$ in our sweep. At $e=.2,\rho=.8,c=.02$ the average deep loss was .000409. The gain of optimal routing over myopic actually rose from .02173 to .02265 in that cell because the myopic reference also deteriorated. This intervention illustrates why a relative gain can mask a weaker absolute policy.
+
+\section{Native classification transfer}
+After primary testing we separately locked a transfer to two public datasets with their original labels. No router was fitted on either domain. We split by stratified random sampling with 40\% held out and used the 48 nearest reference records in free standardized features as the local prior. On Digits the four central blocks of a $4\times4$ grid of two-by-two pixel averages were free. On Wisconsin Diagnostic Breast Cancer (WDBC) the first two columns were free. Twelve remaining block means or columns 3--14 had four tests each at reference quintile cuts. Class decisions use the same terminal rule. For each held-out record, we integrated the four flip patterns against its actual sensor bits and label. This evaluates a simulated channel on observed data. There is no clinical application claim.
+
+\begin{table}[h]
+\centering\small
+\caption{Native targets under six primary price/channel settings. Case-clustered intervals are descriptive.}
+\begin{tabular}{@{}lrr@{}}\toprule
+ & Digits & WDBC\\\midrule
+Held-out records & 719 & 228\\
+Myopic & .763827 & .908220\\
+Proposed & .764388 & .902704\\
+Difference $\times1000$ & .561 & $-5.516$\\
+95\% interval $\times1000$ & [$-3.352,4.583$] & [$-10.642,-.783$]\\\bottomrule
+\end{tabular}
+\end{table}
+Myopic was the strongest comparator on both tasks. On WDBC, gross planning gain predicted by the local posterior averaged .001416, while realized gross gain was $-.004705$. The posterior can therefore reward deeper optimization of a misspecified model. The design cannot isolate prior misspecification from feature or task shift.
+
+\section{Measured computational overhead}
+We timed CPU work separately from the nominal reward study. With one BLAS thread, the mean per-row full backup took about 936 microseconds after a shared scan. The proposed feature computation took 269 microseconds and batched forest inference 8.8 more. Using .01 as the price of a mean backup and scaling the router fee proportionally gives gains over myopic of .000551 for the proposed router, .003101 for confidence and .003226 for the compact tree. This changes the ranking. At single-row batch size the Python forest overhead alone exceeds the backup cost. These figures are implementation-dependent. Regenerating all training features and exact labels took 7.21 CPU seconds in one run, excluding disk writes. A proposed forest fit took about 3.02 CPU seconds versus .023 for the compact tree. The nominal trial excludes amortization.

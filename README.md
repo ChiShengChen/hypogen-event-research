@@ -1,5 +1,9 @@
 # 事件驅動交易假說研究系統
 
+**When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
+
+跨維度學習規劃收益，首次測試與獨立重測分別領先最強單一對照 0.0557% 與 0.0252%。把重測結果用於校準各價格與噪音條件的選擇表後，學習式策略在第三批新矩陣落後 0.0961%。兩個公開分類任務未呈現一致優勢。
+
 **When to Think and When to Ask** · [研究與重現](research/think_ask/README.md) · [ICML 草稿](research/think_ask/paper/main.pdf) · [Overleaf ZIP](research/think_ask/Overleaf.zip) · [文獻對照](research/think_ask/LITERATURE.md)
 
 5,000 個合成案例中，按信心決定是否多算一步，相對單步 Bayesian VOI 的淨效用下降 1.63%。逐一驗算 27 種合計中心後，只有 ±7 的規劃收益足以支付設定成本。另附兩個公開資料集的衍生任務及兩家公司、兩個真實模型的探索性結果。

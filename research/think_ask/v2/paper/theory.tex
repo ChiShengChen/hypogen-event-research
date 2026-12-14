@@ -1,0 +1,35 @@
+\section{When one-step information is insufficient}
+A predictor could seem redundant if all one-step scores already determined the optimal depth. We give a counterexample even when the complete joint law of the target and each single answer is known. This limitation concerns the router's representation. Access to the full support would distinguish the examples.
+
+\begin{theorem}[Matched one-step statistics]\label{xor}
+Let $U,V$ be independent fair bits and let a binary target $Y$ be either their parity (task A) or independent and fair (task B). Permit tests of $U,V$ only. In the two-use channel, independently of the world, with probability $\rho$ both flips equal a common Bernoulli($e$) bit, otherwise the two flips are iid Bernoulli($e$), $0\le e<1/2$. Each test costs $c>0$ and abstention pays $r\ge1/2$ with $r\le1$. Let
+\[
+ H=[1-2(1-\rho)e(1-e)-2c-r]_+.
+\]
+Both tasks have identical laws $(Y,B_q)$ for every single response $B_q$, yet their planning gains are $H$ and zero. If $0<\lambda<H$, a router restricted to these laws incurs at least $\min(\lambda,H-\lambda)/2$ average regret on an equal mixture against a free router with task identity, before router overhead.
+\end{theorem}
+\begin{proof}
+One noisy answer is independent of the target in both tasks. The myopic policy takes $r$. In A the parity of both distinct responses equals the target except for an odd number of flips. The posterior error is the odd-flip probability for every response pair because the uniform input pair masks the noise. After one answer the continuation value is independent of its sign. Repeating the same query never reveals the other fair bit, so either stop immediately or ask both distinct questions. In B no history changes target odds. A common routing probability $s$ therefore loses $[(1-s)(H-\lambda)+s\lambda]/2$ on average. Minimizing over $s$ proves the claim.
+\end{proof}
+This example embeds in a restricted coordinate menu via $x=(4Y,4(1-Y),U,V)$ with queries on the last two coordinates. Allowing direct tests of the first two defeats the construction. With $r=.6$, $c=.06$, $e=.2$ and $\rho=.8$, $H=.216$. Complementary tests and XOR are classical. Our use is to quantify the price-dependent loss of one-step routing features.
+
+\begin{prop}[Cheap upper screen]\label{screen}
+For each first query and bit, let $m$ denote the branch mass, $u_1,u_2$ the two largest unnormalized terminal rewards, including abstention, and $f=(1-\rho)e$. Set $v=u_1+u_2$. The branch value with at most one further test is at most
+\[
+ U=\max\{u_1,fv+(1-2f)
+ \min(m,v)-cm\}.
+\]
+Replace each branch in the two-step backup by $U$ and subtract the best one-step value. The result upper bounds $g$ and can certify skipping planning when at most $\lambda$.
+\end{prop}
+\begin{proof}
+Given the world and the first bit, each second-bit probability is at least $f$ since both mixture components have identical first marginals. For two distinct terminal decisions with pointwise payoffs $a,b\in[0,1]$, their conditional reward is at most $f(a+b)+(1-2f)\max(a,b)$. Integrate over the branch and bound the maximum by both 1 and the sum. Identical decisions are covered by stopping. The myopic first action with optional continuation is worth at least its one-step value. Subtracting this lower bound proves the screen.
+\end{proof}
+The screen is a feature in the learned model. Applied alone it rules out just 2.85\% of primary rows. Its channel floor requires the stipulated mixture. Perfect anticorrelation conditional on the world can invalidate a positive floor.
+
+\paragraph{Separating context from instance value.}
+Write $Z=(e,\rho,c)$ and $D=g-\lambda$. With free routing, the advantage of observing the instance over knowing only $Z$ is
+\[
+ \E[D_+]-\E[(\E[D\mid Z])_+]
+ =\tfrac12(\E|D|-\E|\E[D\mid Z]|).
+\]
+This follows from $t_+=(t+|t|)/2$. The gap vanishes exactly when $D$ has a constant weak sign almost surely within each context, by equality in the triangle inequality. Opposite signs of equal magnitude within one context instead give a strictly positive gap. For a predictor $\hat g$, routing regret before overhead equals $\E[|D|\one\{\text{wrong gate}\}]$ and is bounded by $\E|\hat g-g|$ since a wrong decision crosses the threshold. This explains why regression error alone need not rank routers by net reward.
