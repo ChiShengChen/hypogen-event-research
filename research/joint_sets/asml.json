@@ -1,0 +1,383 @@
+{
+  "assumptions_only": true,
+  "plan": {
+    "instruments": [
+      {
+        "id": "hypothesis-d63054880cd84a06ae4a9749",
+        "prior": 0.5,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-1f43ea1d64cbebc287a0396b",
+        "prior": 0.5,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-4e47e009d6eae3090e6bd719",
+        "prior": 0.5,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-bbb02b0c64cc45299d833891",
+        "prior": 0.2,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-2baa1163b7928a08ccda1d44",
+        "prior": 0.5,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-6438963913c0c72546b38540",
+        "prior": 0.8,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.06
+      },
+      {
+        "id": "hypothesis-85d71841446bd49c3f294d97",
+        "prior": 0.5,
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost": 0.04
+      }
+    ],
+    "edges": [
+      {
+        "parent": "hypothesis-85d71841446bd49c3f294d97",
+        "child": "hypothesis-bbb02b0c64cc45299d833891",
+        "odds_ratio": 16.0
+      },
+      {
+        "parent": "hypothesis-85d71841446bd49c3f294d97",
+        "child": "hypothesis-6438963913c0c72546b38540",
+        "odds_ratio": 0.0625
+      }
+    ],
+    "budget": 0.1,
+    "depth": 2,
+    "size": 3,
+    "false_cost": 0.8,
+    "read_cost": 0.05,
+    "coverage": 0.4,
+    "diversity": 0.2,
+    "redundancy": 0.35
+  },
+  "mapping": {
+    "H1": {
+      "id": "hypothesis-d63054880cd84a06ae4a9749",
+      "title": "EUV → Intel / High-NA EUV",
+      "prediction": "雙方任一方明示 Intel 因擴產時程將量產導入目標由 2025 年移至更晚年份。"
+    },
+    "H2": {
+      "id": "hypothesis-1f43ea1d64cbebc287a0396b",
+      "title": "",
+      "prediction": "ASML 2025 年第一、二季至少一季 EUV 訂單高於 2024 年第三季約 14 億歐元。此為產品類別代理指標，無法辨識是否來自原先延後的客戶。"
+    },
+    "H3": {
+      "id": "hypothesis-4e47e009d6eae3090e6bd719",
+      "title": "",
+      "prediction": "若交付遞延超過原指引已涵蓋的程度，ASML 在 2025 年第三季業績公告給出的全年淨營收指引上限將低於原上限 350 億歐元，且管理層將部分變動歸因於先進邏輯設備交付時程。"
+    },
+    "H4": {
+      "id": "hypothesis-bbb02b0c64cc45299d833891",
+      "title": "EUV 採購跨季回補",
+      "prediction": "兩季中至少一季高於 2024 年第三季同口徑水準。"
+    },
+    "H5": {
+      "id": "hypothesis-2baa1163b7928a08ccda1d44",
+      "title": "既有指引已涵蓋擴產遞延",
+      "prediction": "該次公布的全年毛利率指引落在原區間內。"
+    },
+    "H6": {
+      "id": "hypothesis-6438963913c0c72546b38540",
+      "title": "設備收入跨年",
+      "prediction": "上限降至 350 億歐元以下，且管理層指出交付時程為原因之一。"
+    },
+    "H7": {
+      "id": "hypothesis-85d71841446bd49c3f294d97",
+      "title": "確認第三季接單低點是否延續",
+      "prediction": "若 2024 年第四季高於 26.33 億歐元，支持整體採購已自低點回升，仍須核對 EUV 組成。"
+    }
+  },
+  "initial": {
+    "posterior": {
+      "H1": 0.5,
+      "H2": 0.5,
+      "H3": 0.5,
+      "H4": 0.5,
+      "H5": 0.5,
+      "H6": 0.5,
+      "H7": 0.5
+    },
+    "selected": [
+      "H1",
+      "H6",
+      "H7"
+    ],
+    "spent": 0.0,
+    "decision": "positive_net_value",
+    "stop_value": 0.6895833,
+    "net": 0.592514,
+    "ask": "H7",
+    "outcomes": {
+      "support": {
+        "posterior": {
+          "H1": 0.5,
+          "H2": 0.5,
+          "H3": 0.5,
+          "H4": 0.68,
+          "H5": 0.5,
+          "H6": 0.32,
+          "H7": 0.8
+        },
+        "selected": [
+          "H1",
+          "H4",
+          "H7"
+        ],
+        "spent": 0.04,
+        "decision": "positive_net_value",
+        "stop_value": 1.4676667,
+        "net": 0.175905,
+        "ask": "H1",
+        "outcomes": {
+          "support": {
+            "posterior": {
+              "H1": 0.8,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.68,
+              "H5": 0.5,
+              "H6": 0.32,
+              "H7": 0.8
+            },
+            "selected": [
+              "H1",
+              "H4",
+              "H7"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 2.0350667,
+            "net": 0.0
+          },
+          "contradict": {
+            "posterior": {
+              "H1": 0.2,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.68,
+              "H5": 0.5,
+              "H6": 0.32,
+              "H7": 0.8
+            },
+            "selected": [
+              "H4",
+              "H5",
+              "H7"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 1.4245,
+            "net": 0.0
+          },
+          "unknown": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.68,
+              "H5": 0.5,
+              "H6": 0.32,
+              "H7": 0.8
+            },
+            "selected": [
+              "H1",
+              "H4",
+              "H7"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 1.4676667,
+            "net": 0.0
+          }
+        }
+      },
+      "contradict": {
+        "posterior": {
+          "H1": 0.5,
+          "H2": 0.5,
+          "H3": 0.5,
+          "H4": 0.32,
+          "H5": 0.5,
+          "H6": 0.68,
+          "H7": 0.2
+        },
+        "selected": [
+          "H1",
+          "H5",
+          "H6"
+        ],
+        "spent": 0.04,
+        "decision": "positive_net_value",
+        "stop_value": 0.88775,
+        "net": 0.18165,
+        "ask": "H5",
+        "outcomes": {
+          "support": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.32,
+              "H5": 0.8,
+              "H6": 0.68,
+              "H7": 0.2
+            },
+            "selected": [
+              "H5",
+              "H6"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 1.444,
+            "net": 0.0
+          },
+          "contradict": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.32,
+              "H5": 0.2,
+              "H6": 0.68,
+              "H7": 0.2
+            },
+            "selected": [
+              "H1",
+              "H6"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 0.8685,
+            "net": 0.0
+          },
+          "unknown": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.32,
+              "H5": 0.5,
+              "H6": 0.68,
+              "H7": 0.2
+            },
+            "selected": [
+              "H1",
+              "H5",
+              "H6"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 0.88775,
+            "net": 0.0
+          }
+        }
+      },
+      "unknown": {
+        "posterior": {
+          "H1": 0.5,
+          "H2": 0.5,
+          "H3": 0.5,
+          "H4": 0.5,
+          "H5": 0.5,
+          "H6": 0.5,
+          "H7": 0.5
+        },
+        "selected": [
+          "H1",
+          "H6",
+          "H7"
+        ],
+        "spent": 0.04,
+        "decision": "positive_net_value",
+        "stop_value": 0.6895833,
+        "net": 0.3230175,
+        "ask": "H4",
+        "outcomes": {
+          "support": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.8,
+              "H5": 0.5,
+              "H6": 0.392,
+              "H7": 0.68
+            },
+            "selected": [
+              "H1",
+              "H4",
+              "H7"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 1.4676667,
+            "net": 0.0
+          },
+          "contradict": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.2,
+              "H5": 0.5,
+              "H6": 0.608,
+              "H7": 0.32
+            },
+            "selected": [
+              "H1",
+              "H5",
+              "H6"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 0.76265,
+            "net": 0.0
+          },
+          "unknown": {
+            "posterior": {
+              "H1": 0.5,
+              "H2": 0.5,
+              "H3": 0.5,
+              "H4": 0.5,
+              "H5": 0.5,
+              "H6": 0.5,
+              "H7": 0.5
+            },
+            "selected": [
+              "H1",
+              "H6",
+              "H7"
+            ],
+            "spent": 0.1,
+            "decision": "budget",
+            "stop_value": 0.6895833,
+            "net": 0.0
+          }
+        }
+      }
+    }
+  }
+}
