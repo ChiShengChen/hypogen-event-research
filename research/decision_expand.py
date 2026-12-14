@@ -1,5 +1,6 @@
 """Generate threshold queries in O(n log n) by class-count sweeps."""
 
+import json
 from collections import Counter, defaultdict
 from pathlib import Path
 from research.decision_inputs import ROOT, receipt, automotive, panel, fingerprint
@@ -87,13 +88,18 @@ def plan():
                 str(int(ans)): counterexamples([w for w in ws if test(a, w) == ans], x)
                 for ans in (False, True)
             }
+    # Compare the original payload after JSON normalization (tuples become arrays).
+    payload = json.loads((ROOT / "threshold_lock.json").read_text())
+    assert digest(rows) == payload["choices"]
+    assert payload["examples"] == json.loads(json.dumps(extra))
+    assert fingerprint(ROOT / "EXPANSION.md") == payload["spec"]
     write_once(
-        ROOT / "threshold_lock.json",
+        ROOT / "threshold_replay.json",
         dict(
             code=fingerprint(Path(__file__)),
             spec=fingerprint(ROOT / "EXPANSION.md"),
             choices=digest(rows),
-            examples=extra,
+            examples_digest=digest(extra),
         ),
     )
     save(ROOT / "thresholds.csv", rows)
@@ -102,7 +108,6 @@ def plan():
 
 
 def run(rows, items, extra, limit, workers):
-    import json
 
     main = json.loads((ROOT / "answers.json").read_text())
     cases = {c["id"]: c for c in [*panel(), *automotive()]}
