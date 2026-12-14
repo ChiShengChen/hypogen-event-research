@@ -4,21 +4,28 @@ from collections import Counter
 from pathlib import Path
 
 
-def verify(path=Path("results/k21.proof")):
+def verify(path=Path("results/k21.proof"), half=False):
+    cap, margin, radius, depth, expected = (
+        (20, 2, 3, 5, 6492) if half else (21, 1, 1, 6, 3786)
+    )
     # Construct the exact support independently by residual and label.
     worlds, labels = [], [0, 0, 0]
-    for a in range(-21, 22):
-        for b in range(-21, 22):
-            for residual in (-1, 0, 1):
+    for a in range(-cap, cap + 1):
+        for b in range(-cap, cap + 1):
+            for residual in range(-radius, radius + 1):
                 c = residual - a - b
                 m = (abs(a), abs(b), abs(c))
                 peak = max(m)
-                if peak > 21 or m.count(peak) != 1:
+                if peak > cap or peak - sorted(m)[1] < margin:
                     continue
                 labels[m.index(peak)] |= 1 << len(worlds)
                 worlds.append(m + (a, b, c))
-    if len(worlds) != 3786:
+    if len(worlds) != expected:
         raise ValueError("wrong support")
+    return check(path, worlds, labels, depth)
+
+
+def check(path, worlds, labels, depth):
     full = (1 << len(worlds)) - 1
     # Build feature masks from equal-value sets. A prefix and suffix both
     # include their pivot. Any real cut leaves at least one of them intact.
@@ -66,7 +73,7 @@ def verify(path=Path("results/k21.proof")):
             for region in regions[v]:
                 check(mask & region, r - 1)
 
-    check(full, 6)
+    check(full, depth)
     if cursor != len(rows):
         raise ValueError("unused proof rows")
     return dict(sorted(counts.items()))
@@ -74,3 +81,4 @@ def verify(path=Path("results/k21.proof")):
 
 if __name__ == "__main__":
     print("Verified hard states by remaining depth", verify())
+    print("Half-grid verified", verify(Path("results/k10_half.proof"), half=True))

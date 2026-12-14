@@ -3,7 +3,7 @@
 from collections import Counter
 from policies import (
     capacity,
-    depth_interval,
+    parameter_interval,
     recursive,
     sparse,
     geometric,
@@ -40,8 +40,8 @@ def certify(K, sparse_only=False, use_geometry=False, equality=False):
     """Replay answer prefixes, verifying each leaf on an outer bin domain."""
     totals = Counter()
     peak = 0
-    lower, upper = depth_interval(K, equality)
     gap, eps = (1, 1) if equality else (2, 3)
+    lower, upper = parameter_interval(K * gap, gap, eps)
     if sparse_only:
         lower = upper = (3 * K - 1).bit_length()
     policy = sparse if sparse_only else geometric if use_geometry else recursive
@@ -135,11 +135,14 @@ def audits():
     for eq in (False, True):
         caps = {geometric_capacity(d, eq) for d in range(2, 15)}
         for K in sorted(
-            caps | {k + 1 for k in caps} | {21, 85, 86, 100, 114, 128, 341}
+            caps
+            | {k + 1 for k in caps}
+            | {21, 42, 83, 84, 85, 86, 100, 114, 128, 129, 155, 156, 170, 341}
         ):
             yield certify(K, use_geometry=True, equality=eq)
     for K in sorted(
-        {capacity(d) for d in range(2, 15)} | {21, 85, 86, 100, 114, 128, 341}
+        {capacity(d) for d in range(2, 15)}
+        | {21, 42, 83, 84, 85, 86, 100, 114, 128, 129, 155, 156, 170, 341}
     ):
         yield certify(K, equality=True)
     for K in sorted({(1 << d) // 3 for d in range(2, 15)} | {100}):

@@ -1,0 +1,55 @@
+\section{An exact test at every resolution}\label{app:exact}
+The classifier treats a continuous domain. The tests at a node may use any real threshold. Here and below $b=B/\gap$ and $\rho=\eps/\gap$. We normalize the gap to one.
+
+\begin{theorem}[Finite witnesses]\label{th:witness}
+Consider a compact input space, finitely many disjoint compact label classes covering it, and $m\ge1$ continuous real features. A depth-$d$ threshold tree fails to exist if and only if it fails on some subset of at most $2(2m)^d$ points. Whenever a tree exists, one also exists at the same depth with both answers allowed at equality, requiring correctness along either path.
+\end{theorem}
+\begin{proof}
+At depth zero an obstruction consists of two differently labeled points. At depth $r>0$ take two depth-$(r-1)$ obstructions for each feature $f$. Require the largest $f$ in the first to be at most the smallest $f$ in the second. Each threshold leaves one entire obstruction on one side, even if equality goes only to the high side. This proves sufficiency for failure and gives the size bound.
+
+Conversely the set of such ordered tuples is compact at each depth, by finite products, compact label classes and weak inequalities. If there is no smaller obstruction, induction gives a tree with a spare query. Otherwise let $A_f$ be the minimum over smaller obstructions of their largest $f$, and $B_f$ the maximum of their smallest $f$. Both extrema are attained. If $A_f\le B_f$ for every feature, the attaining tuples assemble into the required obstruction. Otherwise choose $B_f<t<A_f$. Neither closed restriction $f\le t$ or $f\ge t$ contains a smaller obstruction. Both domains are compact, so induction supplies the two trees, including correct routing on the overlap. Empty restrictions permit arbitrary labels.
+\end{proof}
+
+\paragraph{Where a depth first fails.}
+For the six features here let $\tau_d(\rho)$ be the least $b\ge1$ admitting a depth-$d$ obstruction, at $\rho\ge1$. Such a failure occurs by $b=C_d+1$ from Section~\ref{sec:zero}. Assign signs and winner labels to the terminal points of an obstruction. Each pair of children at a feature admits a separating pivot with weak inequalities on all descendant points, in the order specified in the proof. These constraints, the box, the margin and the residual are linear. The resulting set of $(b,\rho)$ is a finite union of projected rational polyhedra, hence closed. Thus the least failing $b$ is attained. The set is upward closed in both parameters by inclusion of domains. Consequently $\tau_d$ is nonincreasing and piecewise affine with rational coefficients, allowing singleton pieces at breakpoints. No continuity assumption is needed. In particular, for $1\le\rho<2$,
+\[
+ D=h+\ind\{b\ge\tau_h(\rho)\}.
+\]
+One could compute every piece by elimination. A point query can use a much smaller feasibility problem.
+
+\paragraph{Tree synthesis.}
+Use a full depth-$d$ tree, padding shorter paths. At each internal node select one of six features and a real threshold. The first coordinate can be fixed at the root by symmetry. Propagate closed lower and upper bounds on each magnitude separately for each sign. A magnitude test updates both sign intervals. A signed test on a negative ray reverses the inequality and negates the threshold. Zero may have either sign. Theorem~\ref{th:witness} justifies closed paths in this existential formulation. An arbitrary correct tree need not itself tolerate both routes on its cuts.
+
+For a proposed winner and fixed orthant, write the three magnitude intervals as $[l,u]$, $[a,A]$, $[c,C]$, with the winner first. Require nonempty intervals and define $L=\max(l,a+1,c+1)$. A winner exists if $L\le u$ and the corresponding test passes:
+\begin{itemize}
+\item Both losers share its sign. Require $L+a+c\le\rho$.
+\item Both oppose it. Require
+$\max(L,a+c-\rho)\le\min(u,A+C+\rho)$.
+\item Only the first loser shares it. Require $a+1\le\rho$ and $L+a-C\le\rho$. Swap losers for the other case.
+\end{itemize}
+Indeed for a winner of magnitude $w\ge L$ each loser is capped at $w-1$. In the second case the attainable sum of losers runs from $a+c$ to $\min(A,w-1)+\min(C,w-1)$. Intersect with $[w-\rho,w+\rho]$. Expanding the two minima leaves just the claimed inequalities since $\rho\ge1$ and $w\ge1$. In the mixed case the smallest residual is $\max(w+a-C,a+1)>0$, minimized at $L$. The common-sign case takes all minima. The tests in the code are also checked against direct real quantifier elimination for each sign pattern.
+
+Disjoin over eight orthants for each label. Require at most one possible label per leaf. This quantifier-free linear real arithmetic formula is satisfiable exactly when depth $d$ suffices. Its directed acyclic representation has $O(2^d)$ operations by sharing path bounds, hence $O(K)$ at depth $h$. This is a size bound. Search can still be exponential. For $\rho\ge2$ use monotonicity in $d$ and binary search up to the generic upper bound. Smaller radii use Theorem~\ref{th:main}. A solver timeout leaves the instance undecided.
+
+\paragraph{Certificate size.}
+At depth $h$, both feasibility and infeasibility admit witnesses of polynomial bit length in $K$ and the rational parameter encoding length. For feasibility fix the Boolean choices and branches of piecewise-linear expressions, using an auxiliary variable per shared expression. The remaining rational linear system has polynomial size, and strict inequalities can use a common positive slack capped at one. Maximizing that slack in standard form gives a rational basic solution of polynomial bit length by the determinant bound. For infeasibility the obstruction has at most $2\cdot12^h$ points and $O(h12^h)$ inequalities after fixing signs and labels. The same rational bound applies. This statement measures resolution in unary. It gives no polynomial time guarantee in $\log K$.
+
+\section{The sharp five-question boundary}\label{app:diagonal}
+Fix $10\le b<11$ and $1\le\rho<2$. The exact decision is
+\[
+ D=\begin{cases}5 & b+2\rho<13,\\6 & b+2\rho\ge13.\end{cases}
+\]
+We prove the two directions along the segment from $(11,1)$ to $(10,3/2)$. Monotonicity then covers the entire strip. The lower bound of five and upper bound of six already follow from Theorem~\ref{th:depth}.
+
+\paragraph{Below the segment.}
+Allow magnitudes in the half-open interval $[0,13-2\rho)$. Use the topology and initial cuts of the cap-ten tree. Linearly interpolate each cut to its second endpoint using \texttt{slopes.json}, with weight $2(\rho-1)$. The checker verifies containment in each parent interval at both endpoints. At a leaf, for each wrong winner let its box be $[l,u)\times[a,A)\times[c,C)$. If either loser interval is empty, this label is impossible. Otherwise any such winner must satisfy
+\[
+ \max(l,a+1,c+1,a+c-\rho)<\min(u,A+C+\rho).
+\]
+This follows because the least absolute signed sum is the absolute difference between the winner and the sum of the losers. The checker finds one common failed inequality for each wrong label at both endpoints, including possible empty intervals. Every term is affine, so the same violation holds throughout. All 29 leaves at depth at most five pass. The strict upper endpoint is essential.
+
+\paragraph{On the segment.}
+Let $\delta=\rho-1\in[0,1/2]$. Use 32 ordered magnitudes given by zero, the levels $i+j\delta$ with $1\le i\le10$ and $j\in\{-2,-1,0\}$, and $11-2\delta$. The order is weakly preserved at both endpoints. Form every triple with the winner opposed by both losers whose gap and residual inequalities hold at both endpoints. Include all winner positions and both global signs. This yields 16,452 labeled index triples. Every triple remains valid by linearity. A real threshold on a signed or absolute coordinate induces a threshold on its signed or absolute index, even if some levels coincide. Index queries can therefore be more informative at endpoints. The obstruction on indices still rules out five queries, with 9,150 distinct terminal states. This includes $(10,3/2)$, which also has a separate half-grid check on 6,492 inputs. Increasing $b$ or $\rho$ preserves hardness. Run \texttt{python -O phase10.py} to check both sides of the segment.
+
+\paragraph{Two additional sufficient regions.}
+For $(K,m)=(41,2)$ and $(82,11)$ the same endpoint test certifies depth $h$ when $b+m(\rho-1)<K+1$. Interpolate from $(K+1,1)$ to $(K,1+1/m)$. Each internal cut is its base cut plus the stored integer slope times $\rho-1$. There are 123 and 247 leaves respectively. The checker multiplies all endpoint values by $m$ and verifies a common failed inequality per wrong label as above. These two lines carry no matching lower claim.

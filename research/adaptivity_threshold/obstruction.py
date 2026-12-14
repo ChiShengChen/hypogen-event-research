@@ -9,8 +9,12 @@ from pathlib import Path
 from exact import worlds
 
 
-def build(K=21, depth=6):
-    rows = list(worlds(3, K, 1, 1))
+def build(K=21, depth=6, gap=1, radius=1):
+    rows = list(worlds(3, K, gap, radius))
+    return generate(rows, depth)
+
+
+def generate(rows, depth):
     labels = [
         sum(1 << i for i, (_, label) in enumerate(rows) if j == label) for j in range(3)
     ]
@@ -19,13 +23,15 @@ def build(K=21, depth=6):
         for j in range(3):
             values = [f(x[j]) for x, _ in rows]
             start = min(values)
-            cuts = [
-                sum(1 << i for i, v in enumerate(values) if v >= t)
-                for t in range(start, max(values) + 2)
-            ]
+            atoms = [0] * (max(values) - start + 1)
+            for i, v in enumerate(values):
+                atoms[v - start] |= 1 << i
+            cuts = atoms + [0]
+            for j_rev in reversed(range(len(atoms))):
+                cuts[j_rev] |= cuts[j_rev + 1]
             features.append((start, cuts))
 
-    @lru_cache(maxsize=90000)
+    @lru_cache(maxsize=min(90000, 500000000 // len(rows)))
     def obstruct(mask, r):
         # None means feasible. Otherwise return a pivot per feature (r >= 2).
         active = [mask & m for m in labels if m & mask]
@@ -96,3 +102,7 @@ def build(K=21, depth=6):
 
 if __name__ == "__main__":
     Path("results/k21.proof").write_text(build())
+    Path("results/k10_half.proof").write_text(build(20, 5, 2, 3))
+    from phase10 import hard_rows
+
+    Path("results/diagonal.proof").write_text(generate(list(hard_rows()), 5))

@@ -69,7 +69,21 @@ def synthesize(K, depth, radius):
 
 
 def generate():
+    import subprocess, tempfile
+
     trees = {str(k): synthesize(k, d, r) for k, d, r in CASES}
+    # The larger bases use interval DP. Their verification replays all
+    # admissible bins without using the optimizer or its pruning rules.
+    with tempfile.TemporaryDirectory() as work:
+        binary = Path(work) / "bases"
+        subprocess.run(
+            ["g++", "-O3", "-std=c++17", "interval_dp.cpp", "-o", str(binary)],
+            check=True,
+        )
+        for k, d, r in [(40, 7, 2), (41, 7, 1), (81, 8, 2), (82, 8, 1)]:
+            trees[str(k)] = json.loads(
+                subprocess.check_output([str(binary), str(k), str(d), str(r)])
+            )
     return json.dumps(trees, separators=(",", ":")) + "\n"
 
 

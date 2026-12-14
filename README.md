@@ -400,13 +400,19 @@ V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/
 |---|---:|---:|---:|
 | 20 | 6 | 6 | 0 |
 | 21 | 6 | **7** | 1 |
+| 42 | 7 | **8** | 1 |
+| 83 | 8 | **9** | 1 |
 | 85 | 8 | **9** | 1 |
 | 100 | 9 | 9 | 0 |
 | 341 | 10 | **11** | 1 |
 
 **為什麼 21 層需要第七問？** [獨立驗證器](research/adaptivity_threshold/verify_obstruction.py) 讀入 [10,054 行證明](research/adaptivity_threshold/results/k21.proof)，在 3,786 個可行整數輸入上驗證所有實數門檻都無法保證六問內答對。沿著前兩問與零值一致的答案可保留一個較小的同類問題。因此若 85 層能用 8 問解決，21 層就能用 6 問解決，與證明矛盾。這個推理可反覆套用到無限多個解析度。
 
-結合新的上界，**85 至 127 層都精確需要 9 問**。合計容許誤差恰好等於領先差距時，128 層也成立。129 層仍可能需要 9 或 10 問。[下界推導](research/adaptivity_threshold/paper/depth.tex) · [上界與證明格式](research/adaptivity_threshold/paper/geometry.tex) · [各深度適用區間](research/adaptivity_threshold/results/windows.csv)
+**同一個解析度也可能需要不同問數。** 設 $b=B/\gamma$、$\rho=\epsilon/\gamma$，在 $K=10$ 且 $1\le\rho<2$ 時，$b+2\rho<13$ 最少需要 5 問，等於或超過 13 則需要 6 問。固定 $B=10$、$\gamma=1$，把合計容許誤差從 1 提到 1.5，就會跨過這條界線。
+
+**當 $\epsilon=\gamma$ 時，已逐一確定 $K=1$ 到 $156$ 的最優問數。** 其中 21、42、83、84、85 比小幅度保證多一問。放寬到整個 $1\le\rho<2$ 範圍，**83 至 155 層都精確需要 9 問**。更大的解析度可用連續門檻的精確判定程序，尚未得到全域閉式公式。求解逾時的案例保留上下界。
+
+[分類程式](research/adaptivity_threshold/classify.py) · [連續分界與證明](research/adaptivity_threshold/paper/classification.tex) · [各深度適用區間](research/adaptivity_threshold/results/windows.csv) · [文獻與原創性比對](research/adaptivity_threshold/PRIOR_ART.md)
 
 ![三項因素在容許誤差達到領先差距時，固定題組從 3 問跳至 200 問，自適應從 3 問變成 9 問。右圖標出已證明最優的區間。](research/adaptivity_threshold/phase.png)
 

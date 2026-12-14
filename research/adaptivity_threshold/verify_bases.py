@@ -8,7 +8,16 @@ from pathlib import Path
 def verify(path=Path("results/base_trees.json")):
     trees = json.loads(path.read_text())
     counts = {}
-    for cap, depth, radius in [(5, 4, 2), (9, 5, 2), (10, 5, 1), (20, 6, 2)]:
+    for cap, depth, radius in [
+        (5, 4, 2),
+        (9, 5, 2),
+        (10, 5, 1),
+        (20, 6, 2),
+        (40, 7, 2),
+        (41, 7, 1),
+        (81, 8, 2),
+        (82, 8, 1),
+    ]:
         total = 0
         for bins in product(range(2 * cap + 4), range(cap + 1), range(cap + 1)):
             top, second, last = sorted(bins, reverse=True)

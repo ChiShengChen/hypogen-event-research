@@ -2,7 +2,7 @@
 
 ### A Sharp Threshold for Identifying Dominant Factors under Partial Observability
 
-[Manuscript and appendix](paper/main.pdf) · [Overleaf source](Overleaf.zip?raw=1) · [Study plan](PLAN.md) · [Queries](policies.py) · [Reproduce](#reproduce)
+[Manuscript and appendix](paper/main.pdf) · [Overleaf source](Overleaf.zip?raw=1) · [Prior work and originality](PRIOR_ART.md) · [Study plan](PLAN.md) · [Queries](policies.py) · [Reproduce](#reproduce)
 
 Three signed contributions nearly cancel. A measurement returns one bit about one coordinate. When does the right to choose the next threshold after seeing previous answers save more than a constant factor?
 
@@ -24,27 +24,48 @@ Let $h=\lceil\log_2(3K)\rceil$. The first two rows assume a nonempty domain. The
 
 **At $B=100$ and $\epsilon=\gamma=1$, the optimum is 200 fixed queries or 9 adaptive queries.** This is a 95.5% reduction in the worst case. Both optima apply to real inputs with the promised gap. They also hold on the unit integer grid allowing ties and accepting any maximizer.
 
-### When the third live coordinate costs one bit
+### Classifying any resolution
 
-The sparse lower bound $h$ is sometimes unattainable without the extra promise. For $\gamma\le\epsilon<2\gamma$,
+Let $b=B/\gamma$ and $\rho=\epsilon/\gamma$. The integer resolution $K$ alone loses information. On the strip $10\le b<11$ and $1\le\rho<2$, the exact optimum is **five if $b+2\rho<13$, six otherwise**. For example, with $B=10$ and $\gamma=1$, moving $\epsilon$ from 1 to 1.5 costs one query. At $\rho=1.25$, changing $b$ from 10.49 to 10.50 has the same effect.
 
-$$
-K=(4^m-1)/3,\qquad m\ge3 \quad\Longrightarrow\quad D=2m+1=h+1.
-$$
+The [checker](phase10.py) verifies 29 leaves with cuts that vary linearly with the radius. It also checks a [lower certificate](results/diagonal.proof) on 16,452 ordered signed index triples valid along the entire line. Equality belongs to the harder side. Two additional sufficient conditions give seven queries when $K=41$ and $b+2(\rho-1)<42$, and eight when $K=82$ and $b+11(\rho-1)<83$. These last two lines are upper constructions only.
 
-| Resolution | Sparse optimum | General optimum | Extra cost |
-|---:|---:|---:|---:|
-| 20 | 6 | 6 | 0 |
-| 21 | 6 | 7 | 1 |
-| 85 | 8 | 9 | 1 |
-| 100 | 9 | 9 | 0 |
-| 341 | 10 | 11 | 1 |
+| Exact range at $\rho=1$ | Minimum worst-case queries |
+|---|---:|
+| 1 | 2 |
+| 2 | 3 |
+| 3–5 | 4 |
+| 6–10 | 5 |
+| 11–20 | 6 |
+| 21–41 | 7 |
+| 42–82 | 8 |
+| 83–156 | 9 |
 
-**Finite obstruction.** At $K=21$ there are 3,786 signed integer triples with unit gap and radius. The [proof](results/k21.proof) contains 10,054 rows. At each state one pivot per feature certifies two overlapping hard restrictions, collectively covering every real cut on that feature. An [independent checker](verify_obstruction.py) verifies all 51,798 terminal states without running the search. This rules out six queries even when signed and magnitude thresholds are both allowed.
+This gives an uninterrupted table through 156 at equality. Across the full band $1\le\rho<2$, **83–155** always take nine queries. The [geometric construction](paper/geometry.tex) uses eight independently verified [base trees](results/base_trees.json) and gives early pairs of bins an extra query by assigning them two consecutive slots in a binary search. In the [range table](results/windows.csv), `all_near` and `at_boundary` give sufficient caps. A value above `necessary_cap` rules out that depth. A gap between the columns does not prove that the extra question is needed.
 
-**Lifting to infinitely many scales.** The [two-answer argument](paper/depth.tex) preserves a smaller general problem. If eight reads worked at 85, the two answers consistent with zero would leave a six-read solution at $85-64=21$. Iteration gives the infinite family. The obstruction transfers to real coordinates by scaling the integer inputs by the margin.
+**Exact decision procedure.** The [proof](paper/classification.tex) shows that failure at depth $d$ has a witness of at most $2\cdot12^d$ worlds, and that feasible trees can tolerate both answers at equality. For every fixed depth the first failing $b$ is a nonincreasing piecewise-affine function of $\rho\ge1$. [classify.py](classify.py) determines depth for rational normalized parameters by applying the explicit results first, then testing existence of a tree over the continuous support with exact linear real arithmetic. In the near-boundary regime a single depth-$h$ decision suffices. For $\rho\ge2$ the procedure searches the larger known interval.
 
-**Larger upper bound.** The [geometric recursion](paper/geometry.tex) uses the aggregate bound to distinguish the two rivals of a large candidate in two questions after localizing its bin pair. Four [finite base trees](results/base_trees.json) are checked on unclipped bin ranges. Together these give exactly nine reads throughout **85–127**, also at 128 when $\epsilon=\gamma$. At equality all depths for $1\le K\le33$ are determined. The [range table](results/windows.csv) distinguishes the previous construction, the new sufficient caps and the necessary cap. At 129 the interval is still 9–10.
+```bash
+python classify.py 10 149/100
+python classify.py 10 3/2
+python classify.py 129 1
+python classify.py 157 1 --bounds-only
+python classify.py 5/2 3/2 --emit 3 > small.smt2
+```
+
+These return depths 5, 6 and 9, the interval 9–10, and an SMT-LIB instance respectively. Use integers, fractions or exact decimal strings. The general formula has linear shared size in $K$ at depth $h$ but solving can be exponential. Even direct depth-four synthesis at $K=5$ timed out in a ten-second pilot. The certified fast path handles that case. `--timeout-ms` limits each solver call after construction. A timeout exits with an error and supplies no depth verdict. Use `--bounds-only` for large inputs before attempting synthesis. This is an algorithmic classification. A closed-form table for all parameter pairs remains open. The query policies implement the constructive bounds. A solver-derived tree, when returned, is a separate result in normalized units.
+
+### Why an extra bit can be necessary
+
+For $C_d=\lfloor2^d/3\rfloor$, the extra question is necessary at **every $K=C_d$ for $d\ge6$**. For even $d\ge8$ this extends to $C_d-2$ and $C_d-1$. The [two-answer argument](paper/depth.tex) preserves a smaller signed problem. For example, eight reads at 85 would imply six at $85-64=21$. Each proof supplies overlapping hard restrictions for every signed and magnitude feature. Together they cover all real cuts.
+
+| Cap | Excluded depth | Signed inputs | Terminal checks | Certificate |
+|---:|---:|---:|---:|---|
+| 21 | 6 | 3,786 | 51,798 | [Shared states](results/k21.proof) |
+| 42 | 7 | 15,504 | 2,985,984 | [Full preorder](results/k42.xz) |
+| 83 | 8 | 61,260 | 35,831,808 | [Full preorder](results/k83.xz) |
+
+The first row counts distinct states. The other rows include repeated visits. The integer inputs embed into every normalized continuous domain containing them. The [originality review](PRIOR_ART.md) separates the signed-support claims from existing work on unary extrema search, lossless argmax quantization and optimal decision trees.
 
 ### Worst case versus average cost
 
@@ -95,16 +116,19 @@ Numbers are mean binary reads. The three columns return correct winners on every
 
 ## Reproduce
 
-For the computer-assisted parts alone, run these commands here or inside the supplementary directory in the Overleaf ZIP. Both checks use only the Python standard library and work with assertions disabled.
+Run the proof checks here or in the supplementary directory in the Overleaf ZIP. The first four require only the standard library. The fifth compiles a separate C++17 verifier and checks the full depth-seven and depth-eight proofs. No verifier uses the synthesis code.
 
 ```bash
 python -O verify_obstruction.py
 python -O verify_bases.py
+python -O phase10.py
+python -O verify_lift.py
+python verify_large.py
 ```
 
-The verifier [for the four upper bounds](verify_bases.py) checks 287, 935, 844 and 4,697 possible bin triples for caps 5, 9, 10 and 20 respectively. These are abstract bins, distinct from the signed integer worlds used for the lower bound. To reconstruct the proof and the trees themselves use [obstruction.py](obstruction.py) and [base_trees.py](base_trees.py), or run the full study below.
+For a fresh search of the depth-eight proof, use `python make_lift.py 83` or set `REBUILD_LARGE=1` for the full run. The default script checks the supplied proof. It regenerates the smaller obstructions and the base trees and checks the stored [affine slopes](results/slopes.json) by exact arithmetic. The slope file is indexed by cap, then by binary heap node with the low child at twice its parent's address.
 
-Use Python 3.12.16 from this directory. The solver and simulations use the CPU. No model key, paid call, or new financial data download is needed. The script regenerates the tables before checking their hashes, so use a clean checkout to preserve local edits.
+Use Python 3.12.16 from this directory. The solver and simulations use the CPU. Install a C++17 compiler available as g++. No model key, paid call, or new financial data download is needed. The script regenerates the tables before checking their hashes, so use a clean checkout to preserve local edits.
 
 ```bash
 python -m venv .venv
@@ -113,9 +137,9 @@ python -m pip install -r requirements.txt
 sh reproduce.sh
 ```
 
-The numerical environment is pinned in [requirements.txt](requirements.txt). [exact.py](exact.py) writes finite optima, [study.py](study.py) runs checks, scaling, replays and noise, [boundary.py](boundary.py) exhausts the large triples, [certificates.py](certificates.py) checks abstract answer paths and depth intervals, and [figures.py](figures.py) draws the figures. [checks.py](checks.py) has 19 tests, including rejection of corrupted certificates. Digests for nine tables and the two proof artifacts are in [SHA256SUMS](SHA256SUMS). Results regenerate independently of the manuscript typesetting.
+The numerical environment is pinned in [requirements.txt](requirements.txt). [exact.py](exact.py) writes finite optima, [study.py](study.py) runs checks, scaling, replays and noise, [boundary.py](boundary.py) exhausts the large triples, [certificates.py](certificates.py) checks abstract answer paths and depth intervals, and [figures.py](figures.py) draws the figures. [checks.py](checks.py) has 23 tests, including rejection of corrupted certificates. Digests for nine tables and seven certificate files are in [SHA256SUMS](SHA256SUMS). Results regenerate independently of the manuscript typesetting.
 
-To rebuild the PDF, run `cd paper && tectonic main.tex`. The ZIP has main.tex at its root. The main text ends on page eight. The PDF has eleven pages including references and appendices. The draft uses the repository's ICML 2026 style and is anonymous. Check the target year's instructions and anonymize supporting files before submission. No submission has been made.
+To rebuild the PDF, run `cd paper && tectonic main.tex`. The ZIP has main.tex at its root. The main text ends on page eight. The PDF includes references and mathematical appendices. The draft uses the repository's ICML 2026 style and is anonymous. Check the target year's instructions and anonymize supporting files before submission. No submission has been made.
 
 ## Relation to earlier experiments and audit trail
 
