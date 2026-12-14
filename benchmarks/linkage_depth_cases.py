@@ -9,12 +9,13 @@ def snapshot(identifier, issuer, day, horizon, question, sources, *, positive, c
     for source_id, url, location, quote, paragraphs in sources:
         documents.append(archived(source_id, day, url, **paragraphs, original=quote))
         anchors[source_id] = {"location": location, "quote": quote}
+    # This fixed historical snapshot predates the optional question generator.
     return identifier, {
         "issuer": issuer, "split": "pilot" if identifier.startswith("P-") else "holdout",
         "event": Event.model_validate({
             "event_text": question, "research_target": issuer, "research_horizon": horizon,
             "as_of": f"{day}T23:59:59Z", "documents": documents,
-        }).model_dump(mode="json"),
+        }).model_dump(mode="json", exclude={"perspective_count"}),
         "anchors": anchors,
         "gold": {"positive": positive, "category": category, "standard": standard},
     }

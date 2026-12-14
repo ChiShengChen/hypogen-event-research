@@ -72,8 +72,12 @@ def frozen_cases():
             raise ValueError(f"{key} 和已公布的 V9 快照不一致")
         if not set(selection["anchors"]) <= {row["id"] for row in point_in_time["evidence"]}:
             raise ValueError(f"{key} 原文定位超出當時可見範圍")
+        # The sealed cases predate perspective questions. Keep a nonzero setting visible to the hash guard.
+        wire = event.model_dump(mode="json")
+        if wire.get("perspective_count") == 0:
+            del wire["perspective_count"]
         cases[key] = {k: v for k, v in selection.items() if k != "event"} | {
-            "input": point_in_time, "event": event.model_dump(mode="json"),
+            "input": point_in_time, "event": wire,
             "judge_only": future_disclosures(event),
         }
         requests[key] = {
