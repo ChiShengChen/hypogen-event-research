@@ -150,3 +150,32 @@ def test_cluster_unit_and_scores():
         rows = list(csv.DictReader(f))
     assert len(rows) == 896
     assert all(len(x["answer"]) == 6 for x in rows)
+
+
+def test_query_cost_integrates_over_possible_truths():
+    from research import sector_query as q
+
+    assert q.utility([1, 1, 1, 1, 1, 1]) == (6, 0)
+    assert q.utility([1, 2, 3, 4, 5, 6]) == (1, 1)
+    assert q.utility([1, 1, 2, 3, 4, 5]) == pytest.approx((8 / 6, 4 / 6))
+    for readings, fields in q.items():
+        assert set(fields.values()) == set("XYQF")
+        for seq in readings.values():
+            survivors = [sum(x == y for x in seq) for y in seq]
+            assert q.utility(seq)[0] == pytest.approx(sum(survivors) / 6)
+    assert len(q.freeze()) == 32
+
+
+def test_cohort_and_available_dates():
+    for q in [2, 3]:
+        prev = g.source(2025, q - 1)
+        prior = g.source(2024, q)
+        result = g.source(2025, q)
+        assert len(result) == 16
+        for p, b, y in zip(prev, prior, result, strict=True):
+            assert b["filed"] < p["filed"] < y["period"] < y["filed"]
+            for key in ("R", "C", "O"):
+                delta = y["comparative"][key] - b["values"][key]
+                assert delta == pytest.approx(
+                    27 if y["ticker"] == "TGT" and key == "C" else 0
+                )
