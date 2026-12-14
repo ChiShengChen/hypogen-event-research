@@ -158,7 +158,7 @@ def validate(z, key, req):
     return ans
 
 
-def live(reqs, cache, workers):
+def live(reqs, cache, workers, filename="responses.jsonl"):
     from research.economic_eval import codex
 
     cache.mkdir(exist_ok=True, parents=True)
@@ -201,7 +201,7 @@ def live(reqs, cache, workers):
                 print("failed", k, type(e).__name__, flush=True)
     if set(out) != set(reqs):
         raise RuntimeError("missing responses")
-    frozen(ROOT / "responses.jsonl", "".join(dump(out[k]) + "\n" for k in sorted(out)))
+    frozen(ROOT / filename, "".join(dump(out[k]) + "\n" for k in sorted(out)))
 
 
 if __name__ == "__main__":

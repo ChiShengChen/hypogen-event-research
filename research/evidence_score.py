@@ -23,10 +23,10 @@ NBOOT = 10000
 BOOTSEED = 20261222
 
 
-def responses(reqs):
+def responses(reqs, filename="responses.jsonl"):
     results = {}
     usage = []
-    for raw in (ROOT / "responses.jsonl").read_text().splitlines():
+    for raw in (ROOT / filename).read_text().splitlines():
         z = json.loads(raw)
         k = z["key"]
         if k in results:
