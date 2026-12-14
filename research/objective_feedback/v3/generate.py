@@ -1,10 +1,10 @@
 """Fixed token generation with a shared-prefix trie and isolated sequence IDs."""
 
-import time, sys, hashlib, json
+import time, sys, json, os
 import numpy as np
 import llama_cpp as lib
 from llama_cpp._internals import LlamaContext
-from tasks import MODELS, INP, GEN, SLOTS, LOGS, cases, seed, first, prompt
+from tasks import MODELS, INP, GEN, SLOTS, LOGS, cases, seed, prompt
 from fetch import get
 from decode_text import unpack
 
@@ -144,6 +144,9 @@ class Engine:
 def run(folder, key):
     path = get(folder, key)
     engine = Engine(path)
+    # Control CPU contention without changing any decoding parameters.
+    threads = int(os.environ.get("V3_THREADS", "4"))
+    lib.llama_set_n_threads(engine.ctx.ctx, threads, threads)
     LOGS.mkdir(exist_ok=True)
     start = time.monotonic()
     try:
