@@ -70,6 +70,13 @@ class Store:
                     PRIMARY KEY (report_id, revision, kind, action_key),
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
+                CREATE TABLE IF NOT EXISTS joint_log (
+                    report_id TEXT NOT NULL, revision INTEGER NOT NULL,
+                    version INTEGER NOT NULL, session INTEGER NOT NULL,
+                    recorded_at TEXT NOT NULL, payload TEXT NOT NULL,
+                    PRIMARY KEY (report_id, revision, version),
+                    FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
+                );
                 CREATE TABLE IF NOT EXISTS hypothesis_nodes (
                     sequence INTEGER PRIMARY KEY,
                     report_id TEXT NOT NULL,
@@ -189,12 +196,14 @@ class Store:
             payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
         return Event.model_validate_json(payload)
 
-    def _hypothesis_nodes(self, report):
-        with self.connection() as db:
-            saved = db.execute(
-                "SELECT payload FROM hypothesis_nodes WHERE report_id = ? AND revision = ? ORDER BY sequence",
-                (report["report_id"], report["revision"]),
-            ).fetchall()
+    def _hypothesis_nodes(self, report, connection=None):
+        if connection is None:
+            with self.connection() as db:
+                return self._hypothesis_nodes(report, connection=db)
+        saved = connection.execute(
+            "SELECT payload FROM hypothesis_nodes WHERE report_id = ? AND revision = ? ORDER BY sequence",
+            (report["report_id"], report["revision"]),
+        ).fetchall()
         return seed_nodes(report) + [json.loads(row[0]) for row in saved]
 
     def hypothesis_tree(self, report_id, revision):
