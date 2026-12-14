@@ -1,0 +1,210 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs}
+\usepackage{icml2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\icmltitlerunning{When to Think and When to Ask}
+\begin{document}
+\twocolumn[
+\icmltitle{When to Think and When to Ask:\\Adaptive Information Acquisition under Partial Observability}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.org}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\input{new}
+\subsection{Cost-aware decision policy}
+On a finite support use posterior $p$, history $h'$ and remaining ask budget $j$. For abstention reward $r$ define
+\[
+ L(p)=\max\{r,\max_i p(i\in W)\},\quad V_0=L,
+\]
+\[
+ V_j=\max\{L,\max_q[-c_q+\sum_b P(b|q,h')V_{j-1}(p_{qb})]\}.
+\]
+The posterior multiplies by the conditional likelihood and normalizes. History is implicit in $V$ for dependent sources. Stop returns a best index when it reaches $r$, otherwise Abstain. Ask buys the maximizing query only for strict improvement. One-step VOI recomputes $V_1$ after every observation. Think buys optimization of the first query using $V_2$ instead, for price $\lambda$. It adds no evidence. The response channel below uses marginal flip probability $e$ and shared-flip probability $\rho$. Our initial V1 gate bought it once if the best hit probability is below 0.8. The resulting procedure uses at most two asks. Ties prefer stopping then lowest index or lexicographic query. A dense scan takes $O(|S||Q|)$ operations for fixed $n$, versus $O(|S||Q|^2)$ for two steps. Prices model incremental planning, excluding shared updates and caching.
+
+\begin{prop}[Value of planning]\label{voc}
+For two questions, let $a_1$ be the myopic first action and $R(a)$ its expected reward including optimal one-step continuation, before planning cost. Set $g=\max_a R(a)-R(a_1)$. For any gate $s\in[0,1]$ conditional on current data, net improvement is $s(g-\lambda)$. A free exact gate buys planning iff $g>\lambda$ up to ties.
+\end{prop}
+The exact gate is diagnostic: computing $g$ already solves the expensive problem. Maximizing uncertainty reduction can also be wasteful: if all worlds share a winner, distinguishing different tie sets has no decision value.
+
+\input{theory}
+\input{empirical}
+\input{closing}
+\section*{Impact statement}
+Incorrect confidence could suppress needed data collection. Certificates rely on the stated observation model. Historical attribution here supports no investment or treatment decision.
+
+\section*{References}
+\small
+\noindent Altschuler, J., Brunel, V.-E., and Malek, A. Best arm identification for contaminated bandits. JMLR, 2019.\par
+\noindent Arumugam, D. and Van Roy, B. The value of information when deciding what to learn. NeurIPS, 2021.\par
+\noindent Boyle, B. et al. Interactive scalar quantization for distributed resource allocation. arXiv:1505.04202, 2015.\par
+\noindent Chen, Y., Hassani, S. H., and Krause, A. Near-optimal Bayesian active learning with correlated and noisy tests. AISTATS, 2017.\par
+\noindent Gu, Y., Li, X., and Xu, Y. A unified lower bound on the noisy query complexity of Boolean functions. COLT, 2026.\par
+\noindent Javdani, S. et al. Near optimal Bayesian active learning for decision making. AISTATS, 2014.\par
+\noindent Kaufmann, E., Capp\'e, O., and Garivier, A. On the complexity of best-arm identification in multi-armed bandit models. JMLR, 2016.\par
+\noindent Ren, J. et al. Overhead performance tradeoffs: A resource allocation perspective. arXiv:1408.3661, 2014.\par
+\noindent Snell, C. et al. Scaling LLM test-time compute optimally can be more effective than scaling parameters for reasoning. ICLR, 2025.\par
+\noindent Valancius, M., Lennon, M., and Oliva, J. Acquisition conditioned oracle for nongreedy active feature acquisition. ICML, 2024.\par
+\noindent Wald, A. Sequential tests of statistical hypotheses. Annals of Mathematical Statistics, 1945.\par
+\noindent Wang, X. et al. Self-consistency improves chain of thought reasoning in language models. ICLR, 2023.\par
+\noindent Yao, S. et al. ReAct: Synergizing reasoning and acting in language models. ICLR, 2023.
+\par\noindent Callaway, F. et al. Learning to select computations. UAI, 2018.\par
+\noindent Li, Y. and Oliva, J. Towards cost sensitive decision making. AISTATS, 2025.\par
+\noindent Manvi, R. et al. Zero-overhead introspection for adaptive test-time compute. ICLR, 2026.\par
+\noindent Alpaydin, E. and Kaynak, C. Optical recognition of handwritten digits. UCI Machine Learning Repository, 1998.\par
+\noindent Wolberg, W. et al. Breast Cancer Wisconsin (Diagnostic). UCI Machine Learning Repository, 1995.
+\normalsize
+\clearpage
+\onecolumn
+\appendix
+\section{Further experimental details}
+The forest uses all input features at each split with squared-error loss and one job. For each observation, 33 inputs consist of four confidence inputs, second-largest hit probability, dispersion and sum of index hit probabilities, best net one-step advantage over stopping, gap between the best two query values, dispersion of net query values, fraction with strict positive advantage, upper-screen gap, fraction of queries switching the best terminal decision between responses, and four summaries (minimum, mean, maximum, standard deviation) of each of five arrays. These arrays contain normalized branch terminal values, smaller response probabilities, net one-step advantages, upper advantages and normalized branch margins. All fits reuse only the initial 12,800 rows. We used NumPy generator seeds indexed by split, dimension and matrix, estimator seeds 11,29,47, and bootstrap seeds 802,803,804 for primary, replication and challenge. External splits used seed 244 and paired case bootstrap seed 344. Aggregate tables average policies across seeds rather than thresholding averaged predictions. In the matched challenge, table entries maximize means over the replication set in each regime. The two-way table uses deep planning only for $e=.2$, $c=.02$ and $\rho\in\{0,.8\}$. The six-way table substitutes the shallow tree in three cells and the earlier confidence threshold in one. Individual selection is scored on the third draw without updating the table.
+
+\section{Observation model}
+Let $n\ge2$, $B>0$, and
+\[
+ S=\{x\in[-B,B]^n:\ell\le Ax\le u\}.
+\]
+Let $W(x)=\arg\max_i |x_i|$. Assume $S$ nonempty, finite matrix $A$ known, and componentwise bounds trustworthy. Where specified, intersect $S$ with a grid or margin promise. Each question tests $x_i\ge t$ or $|x_i|\ge t$. Every member of $W$ earns credit. A certificate on $C\subseteq S$ is a member of $\cap_{x\in C}W(x)$. A possible winner belongs to the union. In a noiseless transcript, internal random computation independent of $x$ conditional on the transcript cannot create a certificate: every compatible world remains compatible. This statement excludes external memory with private evidence.
+
+\section{Query complexity}
+Write $F$ for minimum fixed count and $D$ for minimum adaptive worst depth, deterministic, noiseless, zero error, no abstention. The next section supplies proofs and scope checks.
+
+\begin{theorem}[Support and ties]\label{bad}
+For finite $S$, call a set bad if it has no common winner. $F$ equals the minimum number of queries such that every bad subset of size at most $n$ has a nonconstant query. On a finite menu, $D$ is the minimum over root queries of one plus the larger child depth, with depth zero for certified cells and infinity for unresolved unsplittable cells. For $0<D<\infty$,
+\[
+ D\le F\le 2^D-1.
+\]
+\end{theorem}
+This is the overlapping decision-region viewpoint of Javdani et al.\ (2014). Pairwise disjoint winners alone can miss an obstruction.
+
+\begin{theorem}[Layer bounds]\label{layer}
+Let $B=Mh$ with integer $M\ge1$ and grid spacing $h>0$. For $t=1,\ldots,M$ form a graph $G_t$ on coordinates. Join $i,j$ if some two feasible worlds agree elsewhere, preserve a chosen sign on each coordinate (zero allowed), and exchange magnitudes $(t-1)h,th$ at $i,j$ with unique winners interchanged. Writing $\tau$ for minimum vertex cover,
+\begin{align*}
+ \sum_t\tau(G_t)&\le F\le(n-1)M,\\
+ D&\le(n-1)\lceil\log_2(M+1)\rceil+1.
+\end{align*}
+For the single slab $|\sum_i x_i|\le h$, $F=(n-1)M$ and $D\ge\lceil\log_2(M+1)\rceil$. Hence $F/D=\Theta(M/\log M)$ for fixed $n$ as $M$ grows.
+\end{theorem}
+The full-support adjacency construction follows Ren et al. The support check is essential: $A=I$ and exact coordinates give zero cost. The graph bound can be loose. With $n=3$, exact sum zero and $M=1$, nonzero feasible vectors are permutations of $(1,-1,0)$, so there are no unique winners but no common winner either. At arbitrary resolution three sign questions suffice for this exact sum, since the singleton sign side balances the other two (all nonnegative implies zero). Permitting unit error changes the fixed cost to $2M$.
+
+\begin{prop}[Continuum]\label{real}
+On the full real box, $F,D$ are infinite. Under a unique top-two magnitude gap at least $\gamma\in(0,B]$, let $K=\lfloor B/\gamma\rfloor$. For any $A$, $D\le(n-1)\lceil\log_2(K+1)\rceil+1$ and $F\le nK$. For the full box $F\ge(n-1)K$.
+\end{prop}
+Arbitrary pairwise comparisons would allow a tournament in $n-1$ comparisons without a gap. Measurement restrictions drive the result.
+
+\begin{theorem}[Noisy information]\label{noise}
+Suppose answers pass through independent binary symmetric channels with flip probability $0<e<1/2$. Require error at most $0<\delta<1/2$ on every world, counting abstention as error. A noiseless depth-$d$ tree, $d\ge1$, can be simulated with $dm$ votes at most, for the first odd integer
+\[
+ m\ge 2\log(d/\delta)/(1-2e)^2.
+\]
+Let $J(p)=(1-2p)\log((1-p)/p)$. For any disjoint-winner pair $x,y$, finite-mean adaptive procedures satisfy
+\[
+ \sum_{q:q(x)\ne q(y)}\E_x N_q\ge J(\delta)/J(e)
+\]
+on a finite menu with $N_q$ the count of $q$. Fixed schedules, even randomized independently of answers, thus require
+$\E T\ge\sum_t\tau^*(G_t)J(\delta)/J(e)$, using fractional vertex cover. With $k\ge2$ pairwise disjoint winner sets under a uniform prior on those worlds,
+\[
+ \E T\ge\frac{(1-\delta)\log k-\log 2}{\log 2-H_b(e)}
+\]
+where $H_b$ is binary entropy in nats.
+\end{theorem}
+
+\begin{prop}[Source dependence]\label{dep}
+For repeated votes on a node, suppose conditional on the past at entry there are $m$ independent blocks of $b$ votes, with expected error fraction per block at most $e$. Arbitrary within-block dependence is allowed. The same guarantee holds at cost at most $dbm$ by averaging block fractions. With a persistent flip per distinct query, repetition alone need never reduce error.
+\end{prop}
+
+\section{Proofs and boundary cases}
+\paragraph{Theorem \ref{bad}.}
+If a bad set has a constant answer vector, any fixed decoder fails somewhere in that cell. Conversely a bad cell contains, for each index $i$, a witness world in which $i$ loses. These at most $n$ worlds form an unseparated bad set. Thus separating all small bad sets suffices. For the adaptive recursion discard nonsplitting tests. Any root requires both subtrees to solve their restricted problems, and concatenating optimal subtrees achieves the bound by induction on cell size. A fixed list is a tree in a prescribed order, and collecting all internal queries of a depth-$D$ tree simulates it nonadaptively. For a counterexample to pair separation, take permutations of $(1,-1,0)$ in three dimensions. Each pair shares a winner but the intersection is empty. A menu testing only the first coordinate cannot distinguish $(0,1,0)$ from $(0,0,1)$.
+
+\paragraph{Theorem \ref{layer}.}
+Charge a signed threshold to a coordinate and the unique adjacent magnitude boundary it could distinguish along either fixed-sign ray. A threshold at zero distinguishes $-h$ from zero. Magnitude tests also cut at most one boundary. For each edge of $G_t$, one endpoint must be charged at $t$, since the witness worlds agree everywhere else. This gives the cover lower bound, even if a charge on the wrong sign fails to distinguish its witness.
+
+At each magnitude level $1,\dots,M$ query all coordinates except one, cycling the omitted index. A coordinate has at most two adjacent possible levels because consecutive omissions never occur. At the largest possible upper endpoint $u$, choose a coordinate known to equal $u$ if available. Otherwise at most one coordinate can straddle $u-1,u$ and it dominates every other coordinate even at its lower endpoint. This proves the upper bound. Binary search on the first $n-1$ magnitudes followed by one strict comparison of the final magnitude to the incumbent proves the depth bound.
+
+In the slab use $(th,-(t-1)h)$ and $((t-1)h,-th)$ on any pair and zeros elsewhere. Each layer is complete. For depth, take the $M+1$ points $(jh,-jh,0,\ldots)$ for $0\le j\le M$. On this sign orthant each leaf is a box intersected with the slab. A leaf containing two such points also contains both adjacent crossed worlds at some intermediate cut, a contradiction. Counting leaves yields the logarithmic lower bound. Changing the slab to the exact two-coordinate sum zero makes either index always valid.
+
+\paragraph{Proposition \ref{real}.}
+Any finite tree contains only finitely many threshold locations. Select two distinct positive values in one open gap between them below $B$, swap them on the first two coordinates and put zeros elsewhere. The path is identical. With the gap promise, quantize by $\lfloor |x_i|/\gamma\rfloor$. Distinct top and runner-up bins follow from the gap. Query every bin boundary, or binary search the first $n-1$ bins and compare the last. On the full box adjacent swapped values $t\gamma,(t-1)\gamma$ with other values zero have the required gap, giving a complete graph at every boundary. The no-margin impossibility does not apply when $A$ already determines a common winner.
+
+\paragraph{Theorem \ref{noise}.}
+Hoeffding's inequality bounds majority error conditional on entering a node by $\exp[-m(1-2e)^2/2]$. Sum over at most $d$ steps. For the lower bound, include the random seed and pad a stopped transcript by a deterministic end symbol. Conditional KL contributions vanish at matching bits or after stopping and equal $J(e)$ otherwise. The chain rule and nonnegative summation give the expected count identity by taking increasing finite prefixes. The event of output in $W(x)$ has probabilities at least $1-\delta$ and at most $\delta$ under $x,y$. Data processing gives the inequality. For a fixed schedule divide expected boundary charges by $J(\delta)/J(e)$. Each edge has endpoint weights summing to at least one. Summation gives the fractional bound, which on complete layers equals $n/2$ per layer by summing edge constraints and assigning weight $1/2$. Adaptive schedules do not share these weights across worlds.
+
+For the packing inequality, correct prediction identifies the sampled world. Given the prediction, the error indicator contributes at most $\log 2$ nats and mistakes contribute at most $\delta\log k$. Subtract this conditional entropy bound from $\log k$. The seed carries zero initial information. Each active response adds at most $\log 2-H_b(e)$ conditional mutual information, since its entropy is at most $\log 2$ and its entropy given the world is $H_b(e)$. At a fixed padded position the active status is known from history, so summing active probabilities gives $\E T$. Overlapping sets can invalidate decoding: arbitrarily many worlds sharing one winner require no bits. At $e=1/2$ answers carry no information.
+
+\paragraph{Proposition \ref{dep}.}
+Block error fractions are independent bounded variables in $[0,1]$ conditional on entry, so the same Hoeffding bound applies to their mean. Perfect copies within each block attain only one independent observation per block. With two opposite unique labels, equal prior, and one available separating bit corrupted once and replayed forever, the Bayes error remains $e$ after any positive number of reads. Marginal errors alone therefore cannot justify amplification. If each independent source costs $b$ votes and supplies only copies, the KL lower bound in independent reads scales by $b$ in billed votes.
+
+\paragraph{Proposition \ref{voc}.}
+Condition on the observation. The mixture value is $(1-s)R(a_1)+s(\max_a R(a)-\lambda)$. Subtraction gives the claim. The Bellman recursion follows by conditioning on the next bit, whose two probabilities weight optimal continuations. Induction begins at the better terminal action. A computation that only recomputes the same choice has zero gross gain. A positive planning gain is possible with unchanged data because the initial policy is restricted.
+
+\clearpage
+\twocolumn
+\section{Earlier V1 experiments and model pilots}
+Throughout this section, proposed denotes the original V1 confidence threshold. These observations motivated V2 and are excluded from its primary endpoint.
+\paragraph{Locked test.}
+Five seeds each generate 1,000 independent triples uniform on $\{-4,\ldots,4\}^3$. Observe the sum plus uniform integer jitter in $\{-1,0,1\}$. The posterior is uniform on the resulting slab before questions. Use magnitude thresholds 1 through 4, $e=0.10$, $c_q=0.04$, $\lambda=0.01$, $r=0.60$, reward one for a hit and zero for a miss. Methods share flips by acquisition order. The criterion was a positive lower endpoint of a two-sided 95\% paired percentile interval against one-step VOI, resampling worlds as clusters within seed 10,000 times. Comparisons to other controls are descriptive.
+
+\begin{table}[t]
+\caption{Locked synthetic test. Hit includes abstentions in its denominator. Coverage is the fraction answered.}
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Hit & Cover & Asks & Net\\\midrule
+Random & .424 & .591 & 2 & .5892\\
+Fixed & .705 & .981 & 2 & .6358\\
+Information gain & .599 & .762 & 2 & .6623\\
+One-step VOI & .758 & 1 & 1.953 & .6797\\
+Sequential & .316 & .415 & 1.968 & .5885\\
+Repeat & .061 & .124 & 0 & .5669\\
+Plurality & .027 & .049 & 0 & .5780\\
+Always plan & .753 & .993 & 1.953 & .6686\\
+Proposed & .753 & .993 & 1.953 & .6686\\
+Clairvoyant & 1 & 1 & 0 & 1\\\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Failure of the primary hypothesis.}
+The proposed gate scored 0.668584 against 0.679696 for the strongest non-oracle baseline, a relative loss of 1.63\%. The paired difference was $-0.011112$ [$-0.013430,-0.008792$]. All five differences were negative. The gate paid for planning in 4,996 worlds. Identical query counts rule out saving measurements on average as compensation. This interval conditions on the generator and price schedule.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{gain.png}
+\caption{Exact incremental reward before planning cost, multiplied by 100. Only centers $-7$ and $7$ clear the price.}
+\end{figure}
+
+\paragraph{Post hoc diagnosis.}
+Enumerating the $729\times3$ world-jitter pairs and both vote outcomes gives population net 0.691340 for myopic and 0.681985 for proposed. At center 7 the first threshold changes from 3 to 4 and $g=0.010875$. By sign symmetry this also holds at $-7$. Elsewhere $g=0$. These two centers carry $128/2187$ mass. Even free routing followed by paid planning improves net by only 0.0000512. Full planning has expected gross advantage 0.0006365. Thus the slightly negative sampled gross difference is compatible with exact optimization. At 10\% flips and doubled query price, the profitable absolute centers expand to 4 through 7. Across 20 exploratory settings, an unrestricted lookup on exact confidence matched a center lookup. The failed threshold does not establish that confidence necessarily discards useful information.
+
+\paragraph{External stress.}
+We derived magnitude tasks from held-out rows of UCI Iris and Wine. The first three columns were centered and scaled on disjoint rows, doubled, rounded and clipped to the grid. These are botanical and chemical measurements with synthetic targets. Differences against one-step VOI were $-0.0100$ on Iris ($n=75$) and $+0.00111$ on Wine ($n=90$, paired row interval $[-0.0100,0.02333]$). On nine Quaker Houghton regional rows the gate scored 0.6967 versus information gain at 0.8311. Clipping created five new ties. Copying a first answer on repeat in the synthetic test reduced sequential net from 0.5885 to 0.5756 while leaving proposed net unchanged.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{results.png}
+\caption{Net rewards on the synthetic and derived public tasks. Repeat and plurality here are numerical integrations.}
+\end{figure}
+
+\paragraph{Real model pilots.}
+We used isolated schema-constrained subscription inference with shell, web and multi-agent tools disabled. In nine unclipped Quaker cases, first, repeat, third, plurality and truthful weak magnitude bit scores were $6,7,6,6,8$ for gpt-6.2-astra and $6,7,7,7,7$ for gpt-6.1-terra. An exploratory follow-up used the same regions plus three annual H.B. Fuller rows and changed precision and bounds. Volume $V$ and the subtotal within one point were given. The target was one largest absolute contribution among price/mix $P$, volume and currency. Strict magnitude asks $|P|>|V|$. Selected optimizes one-bit expected hit on $P$ under independent centered Gaussian weights (SD five points) truncated to the slab. Route uses magnitude when the no-bit formula favors volume, otherwise selected. The formula uses the same posterior to decode.
+\begin{table}[h]
+\centering\small
+\caption{Exploratory hits out of 12. Each model cell is one batch, with no autonomous tool choice.}
+\begin{tabular}{lrrrr}\toprule
+Decoder & Base & Magnitude & Selected & Route\\\midrule
+Astra & 6 & 10 & 6 & 9\\
+Terra & 4 & 8 & 5 & 8\\
+Formula & 9 & 11 & 10 & 10\\\bottomrule
+\end{tabular}
+\end{table}
+Across eight batches per model Astra consumed 130,159 input and 2,013 output tokens and Terra 116,868 and 2,895, including shared context in inputs. Monetary charges were unavailable. These pilots evaluate injected evidence separately from the numerical planning policy. Two firms and shared batches preclude reliable generalization.
+
+\section{V1 reproduction details}
+The query menu orders coordinates first, thresholds second. Fixed asks threshold three on coordinates one and two. Random draws with replacement. Greedy information gain maximizes mutual information with the first winning index under lexicographic tie breaking. Both ask twice. Sequential testing starts with the information-gain question and repeats it unless posterior best hit reaches 0.85, capped at two. This is a truncated confidence test. Repeat and plurality compute three independent 32-sample posterior approximations and take the last decision or most frequent decision, breaking vote ties by first appearance. Each pays two extra compute units. Only the separate language model pilot is actual repeated model inference.
+
+For the integer check, scale payoffs by 100 and each binary likelihood by 100. Pad unused branches with total weight 100 per missing draw. For each first query and response maximize over all second queries and immediate terminal reward, then sum branch values. Compare with the myopic first choice under identical continuation. This permits exact integer arithmetic for the price grid. The perfect gate omits the cost of evaluating its routing function. External row bootstrap intervals describe sampling within a derived task and hold the fitted preprocessing fixed. No real-world significance is inferred.
+\end{document}

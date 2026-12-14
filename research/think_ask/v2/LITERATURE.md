@@ -1,0 +1,14 @@
+# V2 novelty and reviewer audit
+
+Read alongside the [V1 matrix](../LITERATURE.md). Targeted review using terms learning to select computations, metareasoning, cost sensitive active acquisition, classifier cascade, introspection for adaptive test-time compute, correlated tests and nonmyopic acquisition. Comparisons are scoped to accessible descriptions and papers. This is not an exhaustive priority search.
+
+| Work | Established overlap | What remains here |
+|---|---|---|
+| [Callaway et al., UAI 2018](https://arxiv.org/abs/1711.06892) | Learning which computations to buy from value-of-information features and upper and lower bounds. Closest conceptual precedent. | Direct supervised targets from exact paired first-action backups, regime selection controls and price-sensitive failure analysis. No first learned metareasoning claim. |
+| [Chen et al., AISTATS 2012](https://proceedings.mlr.press/v22/chen12c.html) | Feature cost and classifier cascades. | Compute and observation have different costs here. The shallow tree is a material alternative. |
+| [Chen et al., AISTATS 2017](https://proceedings.mlr.press/v54/chen17b.html) | Correlated noisy tests. | A specific common-flip mixture and explicit probe-removal audit. No general dependence theorem. |
+| [Javdani et al., AISTATS 2014](https://proceedings.mlr.press/v33/javdani14.html) | Overlapping decisions, hyperedges. | An exact two-question utility model with abstention. HEC and ECED require target and budget alignment before a direct comparison. |
+| [Valancius et al., ICML 2024](https://proceedings.mlr.press/v235/valancius24a.html), [Li and Oliva, AISTATS 2025](https://proceedings.mlr.press/v258/li25h.html) | Nongreedy acquisition and active-acquisition POMDPs. | Routing between two planners. No claim to outperform learned acquisition agents. |
+| [Manvi et al., ICLR 2026](https://openreview.net/pdf?id=GqZYGOYuF2), [Bilal et al., ICML 2026](https://proceedings.mlr.press/v306/bilal26a.html) | Predicting inference needs, adaptive reasoning tools and stopping. | Cheap pre-decision scan under a known measurement law. No transformer or autonomous tool result in V2. |
+
+The best candidate contribution is an evaluation protocol that separates gains from matching a price/noise regime from gains attributable to decisions within it. The identity using expected absolute gain is elementary. XOR synergy, value of information, contextual algorithm selection and regret from thresholding a regressor are established ideas. The narrow branch certificate depends on an explicit noise floor and rules out few cases here. The strongest adversarial review would request equal calibration data for all methods, many more native tasks, realistic cost accounting, longer horizons and a stronger interaction-aware model. A matched comparison should include the cost of estimating the channel and selecting the table, and hold out both channel families and tasks.
