@@ -2,7 +2,7 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
-[系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
+[系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
 **When to Think and When to Ask · V2** · [研究總覽](research/think_ask/v2/README.md) · [ICML PDF](research/think_ask/v2/paper/main.pdf) · [Overleaf](research/think_ask/v2/Overleaf.zip)
 
@@ -104,6 +104,40 @@ flowchart TD
 ```
 
 [建議下一問](research_app/hypothesis_questions.py) 會區分現在可查（`ask`）、等候具體披露（`wait`）與沒有可行查核點（`stop`）。選擇追問或等待時，須列出同一觀察下至少兩種解釋、各自的預期結果與改判方式。[分支與版本程式](research_app/store.py) 保留原稿，僅把有更新的內容存成對應節點或子版。
+
+## In-context learning 與推論階段的目標函數
+
+同一份公告交給同一個模型，哪些數學訊號能讓它改寫假說，並在沒見過的情境答得更好？先分清楚模型在生成時看見了什麼。
+
+| 方法 | 模型在這一輪看得到什麼 | 實際影響 |
+|---|---|---|
+| [V12 生成](research_app/research.py) | 截止日前的證據與任務要求 | 先產生有前提和否證條件的假說。主假說不讀取假設批量與試算 EPS。 |
+| [反事實提示](research/counterfactual_compare.py) | 公式、損益兩平的推導要求 | 直接提示模型找出翻轉條件。只給公式屬於指令引導。 |
+| 少樣本示範（few-shot ICL） | 已解出的其他輸入與答案 | 讓模型在當次上下文中參考「資料 → 規則」示例。 |
+| [Nr4](research/economic_eval_revise_v4.py) 與外部回饋 | 上一稿、查不到來源的數字或被違反的約束 | 程式給出可修正的問題，下一次呼叫才可能改變答案。 |
+| [固定清單](research_app/hypothesis_shortlist.py)、P1、E4、偏好損失 | 除非另行回傳，模型看不到評分 | 分別用於展示、候選選擇或離線評估，不能據此推論模型已學會規則。 |
+
+在[先前 12 案盲評](docs/experiments/counterfactual-evidence/blind-2026-12-14/README.md)裡，CF 對 Nr4 有 8 案獲兩位評審一致偏好，但原生與 CF 在 96 個合成方向題都答對 96 題。要分辨「更像好答案」和「推論更準確」，需要可獨立評估的測試情境。
+
+```mermaid
+flowchart TD
+    A["凍結事件、證據與預測目標"] --> B["模型提出可驗證假說"]
+    B --> C["外部程式在可見情境計算損失"]
+    C --> D{"還有修訂預算？"}
+    D -->|有| E["依實驗組回傳分數或反例"]
+    E --> B
+    D -->|用完| F["依可見損失保留最佳稿"]
+    F --> G["獨立評估未見情境"]
+```
+
+令 $h_t$ 為第 $t$ 稿，$S$ 為驗證器可用的情境，$F$ 為送回模型的訊號。模型權重 $\theta$ 固定，下一稿依賴當次上下文。
+
+$
+h_{t+1}\sim p_\theta(\cdot\mid x,h_t,F(h_t,S)),\qquad
+\hat h=\arg\min_{h\in\{h_1,h_2,h_3\}} L_S(h).
+$
+
+[實驗計畫、公式與驗收條件](research/in_context_objectives/PLAN.md) ｜ [先前 48 張卡片](docs/experiments/counterfactual-evidence/blind-2026-12-14/cards.csv)
 
 ## 公式用在哪裡
 
