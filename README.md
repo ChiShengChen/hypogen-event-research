@@ -217,8 +217,10 @@ flowchart TD
 設 $V_0(p)$ 為現在作答與棄答兩者中較高的期望效用。單步選題比較每個問題 $q$ 的淨資訊價值，$p_{q,b}$ 是收到回答 $b$ 後的分布，$c_q$ 為該次查詢成本。
 
 $$
-\operatorname{VOI}_{\mathrm{net}}(q)=\sum_b P(b\mid q,p)V_0(p_{q,b})-V_0(p)-c_q.
+\mathrm{VOI}_{\mathrm{net}}(q)=\sum_b P(b\mid q,p)V_0(p_{q,b})-V_0(p)-c_q.
 $$
+
+換句話說，先把每種回答帶來的最佳效用按機率加權，再扣掉現在就能拿到的效用和查詢成本。單步決策只在最高淨資訊價值大於零時追問。
 
 V1 在最佳命中機率低於 0.8 時多規劃一步。[V2](research/think_ask/v2/README.md) 改用 [Extra Trees 回歸](research/think_ask/v2/study.py) 預測更換第一題的期望收益 $\hat g$。當 $\hat g>0.01$ 才啟用額外規劃，無論是否啟用都計入 0.001 的模型成本。兩者都是實驗設定的效用單位。
 
