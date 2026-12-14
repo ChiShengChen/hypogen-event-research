@@ -10,6 +10,12 @@
 
 **Hypogen 假說生成與驗證方法（2026-12-07）**　[論文方法 PDF](docs/methods/2026-12-07/Hypogen_Methods.pdf) · [Markdown 全文](docs/methods/2026-12-07/Hypogen_Methods.md) · [含公式的開發流程圖](docs/methods/2026-12-07/Hypogen_Development.svg) · [實驗結果資訊圖](docs/methods/2026-12-07/Hypogen_Figure.svg) · [完整圖文包 ZIP](docs/methods/2026-12-07/Hypogen_Methods_and_Figures.zip?raw=1)
 
+## 跨產業財報與機制辨識（2026-12-14）
+
+[研究摘要與原始回答](docs/experiments/cross-sector/README.md) · [完整分數與圖表](docs/experiments/cross-sector/RESULTS.md) · [研究計畫](docs/experiments/cross-sector/PLAN.md) · [航空先導研究](docs/experiments/price-volume-profit/README.md) · [固定波動版](docs/experiments/joint-forecast-transfer/README.md)
+
+16 家公司、四個產業、兩個季度。四個 GPT 模型的營收與營業利益平均誤差，直接生成為上年同期營收的 4.70%，機制提示為 4.82%，簡單等權基準為 4.57%。機制與直接的公司配對差 p = 0.448。利益方向 Brier 有改善，營收方向及金額未同步改善。另以六個同額機制檢驗證據不足時能否保留多個解釋，以及只能追加一項揭露時會查什麼。
+
 ## Astra 與 Terra 財報假說盲評（2026-12-14）
 
 [八家公司逐案原文與評分](docs/experiments/statement-identification/astra-sol-luna/README.md) · [32 份生成原稿](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/answers.json) · [64 張盲評原票](docs/experiments/statement-identification/astra-sol-luna/astra_experiment/records/votes.json) · [逐次輸入](docs/experiments/statement-identification/astra-sol-luna/prompts.zip?raw=1) · [原始重算包](docs/experiments/statement-identification/astra-sol-luna/Hypogen_Astra_Audit_20261214.zip?raw=1)
