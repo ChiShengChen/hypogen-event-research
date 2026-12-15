@@ -447,8 +447,16 @@ class EarningsBranch(Schema):
         return self
 
 
+class IssuerForecastKey(MetricKey):
+    issuer: Nonempty
+    metric: Metric | Literal["gross_profit"]
+
+
+ForecastMetricKey = MetricKey | IssuerForecastKey
+
+
 class ForecastRegistration(Schema):
-    key: MetricKey
+    key: ForecastMetricKey
     low: Amount
     high: Amount
     deadline: AwareDatetime
@@ -468,7 +476,7 @@ class ForecastResolution(Schema):
     status: Literal["reported", "not_disclosed", "redefined"]
     document: Document
     paragraph_id: Nonempty
-    key: MetricKey | None = None
+    key: ForecastMetricKey | None = None
     value: Amount | None = None
     note: Nonempty
 

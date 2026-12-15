@@ -1,0 +1,242 @@
+const labels = { revenue: "營收", gross_margin: "毛利率", gross_profit: "毛利", operating_income: "營業利益",
+  eps: "稀釋 EPS" };
+const allLabels = { ...labels, net_income: "淨利", opex: "營業費用" };
+const verdict = { revised_only: "只有修正情境命中", baseline_only: "只有原基準命中",
+  neither: "兩者都落空", both: "兩者都命中，無法區分", not_comparable: "無法比較" };
+const status = { selected: "優先查核", pending: "待查線索", supply: "供應鏈線索",
+  hypothesis: "研究假說", link: "單一假說", plan: "整體情境" };
+
+function format(metric, value, delta = false) {
+  const rate = metric === "gross_margin";
+  const n = Number(value) * (rate ? 100 : 1);
+  return (delta && n > 0 ? "+" : "") + n.toLocaleString("zh-TW", { maximumFractionDigits: 8 })
+    + (rate ? (delta ? " 個百分點" : "%") : "");
+}
+
+export async function renderTranslation(body, { report, request, node, fields, evidenceLinks }) {
+  const base = "/reports/" + encodeURIComponent(report.report_id) + "/revisions/" + report.revision;
+  const path = base + "/forecast-translation";
+  const root = node("section", null, "forecast");
+  body.append(root);
+  const error = (box, e) => box.replaceChildren(node("p", e.message, "error-text"));
+  const data = report.forecast_translation || await request(path);
+  if (!data.cards.length) {
+    root.append(node("p", "這份報告尚無可轉譯的假說或季度情境。"));
+    return;
+  }
+
+  function input(box, name, title, value = "", type = "text", options) {
+    const label = node("label", title);
+    const el = node(options ? "select" : type === "textarea" ? "textarea" : "input");
+    if (options) {
+      for (const [key, text] of Object.entries(options)) el.add(new Option(text, key));
+    } else if (type !== "textarea") {
+      el.type = type;
+      if (type === "number") el.step = "any";
+    }
+    el.name = name;
+    el.value = value;
+    label.append(el);
+    box.append(label);
+    return el;
+  }
+  function button(box, title, handler) {
+    const action = node("button", title, "button primary");
+    action.type = "button";
+    action.onclick = async () => {
+      action.disabled = true;
+      try { await handler(); } finally { action.disabled = false; }
+    };
+    box.append(action);
+  }
+  function table(rows) {
+    return fields(Object.entries(rows).map(([metric, item]) => [allLabels[metric],
+      format(metric, item.baseline) + " → " + format(metric, item.revised)
+        + "（" + format(metric, item.delta, true) + "）"]));
+  }
+  function ranges(item) {
+    const m = item.key.metric;
+    const band = b => format(m, b.low) + " ～ " + format(m, b.high);
+    return fields([["指標", item.key.issuer + " · " + labels[m] + " · " + item.key.currency + " · " + item.key.basis + " · " + item.key.scope],
+      ["基準區間", band(item.baseline_band)], ["修正區間", band(item.revised_band)],
+      ["辨識力", item.overlap ? "區間有重疊，落在重疊處無法區分。" : "區間分離，實績也可能兩邊都落空。"],
+      ["反證條件", item.falsifier]]);
+  }
+  function documentFields(box) {
+    const source = input(box, "source", "公告或原始連結");
+    const quote = input(box, "quote", "原文段落", "", "textarea");
+    const published = input(box, "published", "公開時間（本機時區）", "", "datetime-local");
+    const obtained = input(box, "obtained", "取得時間（本機時區）", "", "datetime-local");
+    return id => {
+      if (![source, quote, published, obtained].some(el => el.value)) return null;
+      if (![source, quote, published, obtained].every(el => el.value.trim())) throw Error("請填齊公告、原文與兩個時間。");
+      return { id, kind: "disclosure", source: source.value, paragraphs: { excerpt: quote.value },
+        published_at: new Date(published.value).toISOString(), obtained_at: new Date(obtained.value).toISOString() };
+    };
+  }
+  function fold(box, title) {
+    const details = node("details", null, "item");
+    details.append(node("summary", title));
+    box.append(details);
+    return details;
+  }
+  function manual(box, card) {
+    const grid = node("div", null, "forecast-grid");
+    box.append(node("p", "金額一律填原幣元，比例填小數。未變動的差額請明填 0。", "form-note"), grid);
+    const issuer = input(grid, "issuer", "查核公司（與原文一致）", card.issuer || (card.origin === "hypothesis" ? report.target : ""));
+    const end = input(grid, "period_end", "財報期末", "", "date");
+    const duration = input(grid, "duration", "期間", card.status === "sensitivity" ? "year" : "quarter", "", { quarter: "單季", year: "全年" });
+    const currency = input(grid, "currency", "幣別代碼", card.currency || "");
+    const basis = input(grid, "basis", "會計口徑", "", "", { "": "請選擇", IFRS: "IFRS", US_GAAP: "US GAAP", adjusted: "經調整" });
+    const scope = input(grid, "scope", "合併或指定分部", "consolidated");
+    const source = input(grid, "baseline_source", "基準來源與日期");
+    const n = (area, name, title, value) => input(area, name, title, value, "number");
+    const rev = n(grid, "revenue", "原營收", card.rows?.revenue?.baseline);
+    const gm = n(grid, "gross_margin", "原毛利率（52% 填 0.52）", card.rows?.gross_margin?.baseline);
+    const mode = input(box, "mode", "修正方法", "direct", "", { direct: "營收及毛利率變動", units: "受影響產品的認列量、淨價與成本" });
+    const changes = node("div", null, "forecast-grid");
+    box.append(changes);
+    const delta = {};
+    function method() {
+      changes.replaceChildren();
+      if (mode.value === "direct") {
+        delta.rev = n(changes, "revenue_delta", "營收差額");
+        delta.gm = n(changes, "margin_delta", "毛利率差（降 1 個百分點填 -0.01）");
+      } else {
+        for (const [key, text] of [["recognized", "認列量"], ["net_price", "淨售價"], ["unit_cogs", "單位銷貨成本"]]) {
+          delta["before" + key] = n(changes, "before_" + key, "原" + text);
+          delta["after" + key] = n(changes, "after_" + key, "新" + text);
+        }
+      }
+    }
+    method();
+    mode.onchange = method;
+    const extra = fold(box, "選填營業利益與 EPS 所需假設");
+    const other = {};
+    for (const [key, title] of Object.entries({ opex: "原營業費用", opex_delta: "費用差額",
+      tax_rate: "有效稅率", diluted_shares: "稀釋股數", other_after_tax: "其他稅後損益" })) other[key] = n(extra, key, title);
+    const assumption = input(box, "assumption", "數字為何改變", "", "textarea");
+    const flip = input(box, "falsifier", "什麼觀察會推翻機制", card.falsifier || "", "textarea");
+    const references = fold(box, "登記前選擇原始證據或補附公開披露");
+    const refs = report.evidence.filter(e => e.kind === "disclosure" && !e.synthetic)
+      .map(e => input(references, "ref", e.id + " · " + e.quote.slice(0, 60), e.id, "checkbox"));
+    const document = documentFields(references);
+    return metric => {
+      const model = { revenue: rev.value, gross_margin: gm.value };
+      if (mode.value === "direct") Object.assign(model, { revenue_delta: delta.rev.value, margin_delta: delta.gm.value });
+      else for (const phase of ["before", "after"]) {
+        model[phase] = Object.fromEntries(["recognized", "net_price", "unit_cogs"].map(k => [k, delta[phase + k].value]));
+      }
+      for (const [key, widget] of Object.entries(other)) if (widget.value) model[key] = widget.value;
+      return { key: { metric, issuer: issuer.value, period_end: end.value, duration: duration.value, currency: currency.value.toUpperCase(),
+        basis: basis.value, scope: scope.value }, baseline_source: source.value, model,
+        assumption: assumption.value, falsifier: flip.value, evidence_ids: refs.filter(e => e.checked).map(e => e.value),
+        disclosure: document("forecast-source") };
+    };
+  }
+
+  const records = node("div");
+  async function refresh() {
+    const entries = (await request(base + "/earnings")).forecasts.filter(f => f.translation);
+    records.replaceChildren(node("h3", "本版已登記 " + entries.length + " 筆"));
+    for (const entry of entries) {
+      const t = entry.translation;
+      const comparison = entry.resolution?.comparison;
+      const box = fold(records, [t.card_id, entry.key.period_end, labels[entry.key.metric],
+        entry.purpose === "live" ? "正式" : "回放", comparison ? verdict[comparison.verdict] : "待核對"].join(" · "));
+      box.append(node("p", t.question), fields([["基準", t.baseline_source], ["假設", t.assumption],
+        ["算法", t.formula], ["來源段落", t.evidence_ids.join("、")]]), table(t.rows), ranges(t),
+        node("p", entry.resolution_source + " · 截止 " + entry.deadline));
+      if (comparison) {
+        if (comparison.actual != null) box.append(fields([["實績", format(entry.key.metric, comparison.actual)],
+          ["實績減基準", format(entry.key.metric, comparison.baseline_error, true)],
+          ["實績減修正", format(entry.key.metric, comparison.revised_error, true)]]));
+        else box.append(node("p", comparison.reason));
+        const observation = entry.resolution.observation;
+        box.append(fields([["查核說明", observation.note], ["來源", observation.document.source],
+          ["原文", observation.document.paragraphs[observation.paragraph_id]]]));
+        continue;
+      }
+      const kind = input(box, "status", "核對結果", "reported", "", { reported: "已披露相同口徑", not_disclosed: "未披露", redefined: "口徑變更" });
+      const amount = input(box, "actual", "實績（毛利率填小數）", "", "number");
+      const note = input(box, "note", "公司、口徑與機制查核說明");
+      const doc = documentFields(box);
+      const alert = node("div");
+      button(box, "確認並鎖定實績", async () => {
+        try {
+          const payload = { status: kind.value, note: note.value, document: doc("actual"), paragraph_id: "excerpt" };
+          if (kind.value === "reported") Object.assign(payload, { key: entry.key, value: amount.value });
+          await request(base + "/forecasts/" + entry.id + "/resolve", payload);
+          await refresh();
+        } catch (e) { error(alert, e); }
+      });
+      box.append(alert);
+    }
+  }
+  function registration(area, payload, preview) {
+    if (!preview.evidence_ids.length) {
+      area.append(node("p", "目前僅試算。登記時須附原稿截止時已可取得的公開披露。", "notice"));
+      return;
+    }
+    const panel = fold(area, "登記預測並鎖定兩個區間");
+    const purpose = input(panel, "purpose", "用途", "historical_replay", "", { historical_replay: "歷史回放", live: "事前正式登記" });
+    const deadline = input(panel, "deadline", "核對截止（本機時區）", "", "datetime-local");
+    const source = input(panel, "resolution_source", "將核對哪份財報與欄位");
+    const alert = node("div");
+    button(panel, "確認登記", async () => {
+      try {
+        if (!deadline.value || !source.value.trim()) throw Error("請填截止時間和核對來源。");
+        await request(path + "/register", { ...payload, purpose: purpose.value,
+          deadline: new Date(deadline.value).toISOString(), resolution_source: source.value });
+        panel.replaceWith(node("p", "已登記。可在下方核對實績。", "notice"));
+        await refresh();
+      } catch (e) { error(alert, e); }
+    });
+    panel.append(alert);
+  }
+
+  const download = node("a", "下載 Excel · 假說、預估、實績與來源", "button quiet");
+  download.href = path + ".xlsx";
+  root.append(download);
+  const picker = input(root, "card", "選擇要核對的假說或情境", data.cards[0].id, "",
+    Object.fromEntries(data.cards.map(c => [c.id, [c.id, status[c.origin], c.period_end, c.question].filter(Boolean).join(" · ")])));
+  const view = node("section");
+  root.append(view, records);
+  function show() {
+    const c = data.cards.find(card => card.id === picker.value);
+    view.replaceChildren(node("h3", c.question), fields([["研究範圍", c.scope], ["觀察期", c.period],
+      ["機制", c.mechanism], ["另一解釋", c.rival], ["算法", c.formula], ["查核", c.public_check],
+      ["改判條件", c.falsifier], ["待補", c.missing.join("、")], ["對照情境", c.scenario_ids?.join("、")]]));
+    if (c.evidence_ids.length) view.append(evidenceLinks(c.evidence_ids));
+    if (c.rows) {
+      view.append(node("p", [c.period_end_label || c.period_end, c.currency, c.basis, c.assumption].filter(Boolean).join(" · "), "notice"));
+      if (c.baseline_method) view.append(node("p", c.baseline_method, "small"));
+      if (c.source_excerpt) view.append(node("p", (c.reference_kind === "unverified_text" ? "貼文待核 · " : "披露 · ") + c.source_excerpt));
+      view.append(table(c.rows));
+    }
+    const edit = fold(view, c.status === "scenario" ? "設定查核指標與誤差" : "補入估值模型數字");
+    const read = c.status === "scenario" ? null : manual(edit, c);
+    const metric = input(edit, "metric", "查核指標", c.metric, "", labels);
+    const tol = input(edit, "tolerance", "兩邊各容許 ±（金額用元，毛利率 1 個百分點填 0.01）", "", "number");
+    const out = node("div");
+    let epoch = 0;
+    edit.oninput = () => { ++epoch; out.replaceChildren(); };
+    button(edit, "試算並比較區間", async () => {
+      const current = ++epoch;
+      try {
+        const payload = { card_id: c.id, metric: metric.value, tolerance: tol.value };
+        if (read) payload.case = read(metric.value);
+        const result = await request(path + "/preview", payload);
+        if (current !== epoch) return;
+        out.replaceChildren(node("p", result.formula), table(result.rows), ranges(result));
+        if (result.break_even_recognized != null)
+          out.append(node("p", "依新售價與成本，維持原營業利益至少需認列 " + result.break_even_recognized + " 單位。不可分割的單位請向上取整。", "notice"));
+        registration(out, payload, result);
+      } catch (e) { if (current === epoch) error(out, e); }
+    });
+    view.append(out, node("p", data.notice, "form-note"));
+  }
+  picker.onchange = show;
+  show();
+  await refresh();
+}

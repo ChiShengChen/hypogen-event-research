@@ -1,3 +1,4 @@
+import { renderTranslation } from "./forecast-translation.js?v=1";
 import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
@@ -743,6 +744,14 @@ function supplyResearchBlock(supply) {
 }
 
 function renderOverview(body, report) {
+  const cards = report.forecast_translation?.cards;
+  if (cards?.length) {
+    const open = node("button", "查看財報轉譯 · " + cards.filter(c => c.rows).length + " 組試算，" +
+      cards.filter(c => c.status === "needs_inputs").length + " 條待補數字", "button quiet");
+    open.type = "button";
+    open.onclick = () => selectTab("translation");
+    body.append(open);
+  }
   if (report.supply_research) body.append(supplyResearchBlock(report.supply_research));
   const auto = report.auto_questions;
   if (auto) {
@@ -1240,7 +1249,7 @@ function renderEarnings(body, report) {
     for (const forecast of data.forecasts) {
       const label = { pending: "待核對", overdue: "已到期", hit: "命中", miss: "落空",
         late: "逾期披露", not_disclosed: "未披露", redefined: "口徑變更" }[forecast.status];
-      records.append(node("p", `${forecast.key.period_end} ${financialMetric[forecast.key.metric]} · ${label} · ${forecast.purpose}`, "notice"));
+      records.append(node("p", `${forecast.key.period_end} ${(forecast.key.metric === "gross_profit" ? "毛利" : financialMetric[forecast.key.metric])} · ${label} · ${forecast.purpose}`, "notice"));
       if (!forecast.resolution) {
         records.append(jsonAction("核對實績", {
           status: "reported", key: forecast.key, value: "", paragraph_id: "actual", note: "",
@@ -1271,6 +1280,8 @@ function selectTab(name) {
   const report = state.report;
   if (!report) return;
   if (name === "overview") renderOverview(body, report);
+  if (name === "translation") renderTranslation(body, { report, request, node, fields, evidenceLinks })
+    .catch(error => body.append(node("p", error.message, "error-text")));
   if (name === "joint") renderJoint(body, { report, request, node, fields, loadReport });
   if (name === "tree") renderHypothesisTree(body, {
     report, request, node, fields, evidenceLinks, enabled: ["codex", "live"].includes(state.config.mode),

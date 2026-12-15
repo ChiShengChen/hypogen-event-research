@@ -16,6 +16,7 @@ from .api import ArchivedMemoGuidance, FullRevenueRevisionCheck, RevenueRevision
 from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
+from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
 from .memo_export import printable, workbook
 from .schema import (
@@ -120,7 +121,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         if view == "full":
             return result
         fields = ("report_id", "revision", "parent_revision", "adapter", "target", "event_text", "as_of", "horizon", "claims",
-                  "hypotheses", "hypothesis_shortlist", "stance_cases", "competition", "auto_questions", "supply_research", "assessment", "business_linkages",
+                  "hypotheses", "hypothesis_shortlist", "forecast_translation", "stance_cases", "competition", "auto_questions", "supply_research", "assessment", "business_linkages",
                   "business_linkage_gap", "evidence")
         return {name: result[name] for name in fields if name in result}
 
@@ -287,6 +288,21 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         except ValidationError as exc:
             raise ToolError("共識的來源、截點或 CSV 不符合匯入格式。") from exc
         return await post("consensus_import", request_id, f"/reports/{report_id}/earnings/consensus", serial(data))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_translate(report_id: ReportID, revision: Revision,
+                                 inputs: Translation | None = None) -> dict[str, Any]:
+        """List hypothesis cards or preview a financial bridge with symmetric absolute tolerances."""
+        path = revision_path(report_id, revision) + "/forecast-translation"
+        if inputs is None:
+            return await request("GET", path)
+        return await request("POST", path + "/preview", body=serial(inputs))
+
+    @mcp.tool()
+    async def forecast_translate_register(report_id: ReportID, revision: Revision, inputs: Freeze) -> dict[str, Any]:
+        """Freeze an explicit paired forecast for future comparison via forecast_resolve."""
+        path = revision_path(report_id, revision) + "/forecast-translation/register"
+        return await request("POST", path, body=serial(inputs))
 
     @mcp.tool()
     async def forecast_register(report_id: ReportID, revision: Revision, forecast: ForecastRegistration) -> dict[str, Any]:

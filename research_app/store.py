@@ -27,7 +27,7 @@ from .research import (
     render,
 )
 from .revision_bridge import RevisionQuote, RevisionRequest, evaluate_revision
-from .schema import EarningsPlan, Event, FinancialInputs, ForecastRegistration, MetricKey
+from .schema import Document, EarningsPlan, Event, FinancialInputs, ForecastRegistration, MetricKey
 
 
 class MissingReport(Exception):
@@ -104,6 +104,8 @@ class Store:
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
     def create(self, event, adapter, *, live_now=False):
+        from . import forecast_translation
+
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
             from .supply_search import POLICY, enrich
@@ -138,7 +140,7 @@ class Store:
         request_key = hashlib.sha256(encode({
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
             "event": payload, "adapter": adapter.identity, "formula_version": FORMULA_VERSION,
-            "report_version": REPORT_VERSION,
+            "report_version": REPORT_VERSION, "translation_version": forecast_translation.VERSION,
             "discovery_version": DISCOVERY_VERSION if event.search_mode != "off" else None,
             **({"earnings_driver_version": EARNINGS_DRIVER_VERSION, "earnings_attribution_version": 1}
                if event.earnings_plan and event.earnings_plan.generate_drivers else {}),
@@ -307,6 +309,8 @@ class Store:
         competing.attach(data)
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
+        from . import forecast_translation
+        forecast_translation.attach(data)
         data["markdown"] = render(data)
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -495,7 +499,7 @@ class Store:
                        (report_id, revision, kind, key, recorded_at, encoded))
         return {"id": key, "recorded_at": recorded_at, **payload}
 
-    def register_forecast(self, report_id, revision, request):
+    def register_forecast(self, report_id, revision, request, *, translation=None):
         report = self.revision(report_id, revision)
         snapshot = datetime.fromisoformat(report["as_of"])
         now = datetime.now(timezone.utc)
@@ -505,8 +509,14 @@ class Store:
             raise EarningsError("已結束的觀測期間只能登記為歷史回放")
         if request.purpose == "live" and request.deadline <= now:
             raise EarningsError("正式登記時截止日尚未到期")
-        available_evidence(request.evidence_ids, {row["id"]: row for row in report["evidence"]}, snapshot)
+        visible = {row["id"]: row for row in report["evidence"]}
+        if translation and (case := translation["inputs"]["case"]) and case["disclosure"]:
+            for row in document_evidence(Document.model_validate(case["disclosure"])):
+                visible[row["id"]] = row
+        available_evidence(request.evidence_ids, visible, snapshot)
         payload = {**request.model_dump(mode="json"), "snapshot_as_of": report["as_of"], "target": report["target"]}
+        if translation:
+            payload["translation"] = translation
         key = hashlib.sha256(encode(payload).encode()).hexdigest()[:24]
         return self._earnings_action(report_id, revision, "forecast", key, payload, now)
 
@@ -522,6 +532,7 @@ class Store:
             raise MissingReport("找不到預測登記")
         raw = json.loads(stored[1])
         snapshot, target = raw.pop("snapshot_as_of"), raw.pop("target")
+        translation = raw.pop("translation", None)
         forecast = ForecastRegistration.model_validate(raw)
         registration = {**forecast.model_dump(), "key": forecast.key}
         registration["snapshot_as_of"] = datetime.fromisoformat(snapshot)
@@ -532,6 +543,9 @@ class Store:
             "forecast_id": forecast_id, "outcome": outcome, "brier_score": score, "target": target,
             "observation": request.model_dump(mode="json"),
         }
+        if translation:
+            from . import forecast_translation
+            payload["comparison"] = forecast_translation.compare(translation, outcome, request.value)
         return self._earnings_action(report_id, revision, "resolution", forecast_id, payload, now)
 
     def research_review(self, report_id, revision, request):
