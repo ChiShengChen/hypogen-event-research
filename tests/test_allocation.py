@@ -67,3 +67,56 @@ def test_v6_drafts_and_review(monkeypatch, budget, stop):
         assert set(panel["protected"]) <= set(panel["included"])
         assert "fake" not in panel["included"] + panel["omitted"]
     assert bool(log["steps"]) == (budget == 10000)
+
+
+@pytest.mark.parametrize("bad", ["nan", "inf", "-0.01"])
+def test_v7_cost_config(monkeypatch, bad):
+    monkeypatch.setenv("RESEARCH_TOKEN_COST_PER_100", bad)
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v6")
+    configure({})
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v7")
+    with pytest.raises(ValueError, match="COST_PER_100"):
+        configure({})
+
+
+def test_v7_recompute_and_stop(monkeypatch):
+    from research_app.token_efficiency import V7
+
+    rows = [dict(id=c, quote="no economic keywords") for c in "abcd"]
+    initial = {"base": rows[:1], "bear": rows}
+    packet = dict(event_text="", evidence=rows)
+    monkeypatch.setattr(allocation, "token_count", lambda: lambda text: text.count('"id":') * 10)
+    monkeypatch.setattr(allocation, "predict", lambda rows, p, r:
+                        (0.9 if r["id"] == "c" else 0.5) if len(p) == 1 else 0.01)
+    identity = dict(token_efficiency=V7, token_extra_budget=100, token_cost_per_100=0.2)
+    final, log = allocation.allocate(packet, initial, identity)
+    assert final["base"] == [rows[0], rows[2]] and final["bear"] == rows
+    assert log["remaining"] == 90 and log["stop"] == "nonpositive_gain"
+    assert log["rejected"]["net"] < 0
+    assert len(log["steps"]) == 1
+    identity["token_extra_budget"] = 9
+    assert allocation.allocate(packet, initial, identity)[1]["stop"] == "budget"
+
+
+def test_v7_integration(monkeypatch):
+    from research_app.token_efficiency import V7
+
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v7")
+    monkeypatch.setenv("RESEARCH_TOKEN_EXTRA_BUDGET", "8000")
+    monkeypatch.setenv("RESEARCH_TOKEN_COST_PER_100", "0.1")
+    monkeypatch.setenv("RESEARCH_TOKEN_CACHE_DISCOUNT", "0")
+    monkeypatch.setattr(allocation, "token_count", lambda: len)
+    engine = with_generation(Replay(), "v20")
+    assert engine.identity["token_efficiency"] == V7 and engine.identity["token_weights"]
+    path = Path(__file__).resolve().parents[1] / "research_app/examples/asml-q3.json"
+    context = build_context(Event.model_validate_json(path.read_bytes()))
+    engine.responses["bull"]["case"]["evidence_ids"] = ["asml-q3:actual"]
+    _, audit = collect(engine, context)
+    log = audit["routing"]["allocation"]
+    assert log["cost_per_100"] == 0.1 and log["stop"] == "nonpositive_gain"
+    assert log["steps"] and all(s["net"] > 0 for s in log["steps"])
+    assert engine.calls[-1]["evidence"] == context["evidence"]
+    for call in engine.calls[:4]:
+        actual = [r["id"] for r in call["evidence"]]
+        panel = audit["stance_evidence"][call["stance"]]
+        assert actual == panel["included"] and set(panel["protected"]) <= set(actual)

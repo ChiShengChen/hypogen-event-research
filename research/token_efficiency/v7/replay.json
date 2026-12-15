@@ -1,0 +1,640 @@
+{
+  "cases": {
+    "asml-earnings": {
+      "codex/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 9,
+          "missing": 9,
+          "qwen": 14,
+          "tokens": 6667
+        }
+      },
+      "codex/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "codex",
+          "remaining": 56,
+          "spent": {
+            "base": 0,
+            "bear": 72,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "supply"
+              ],
+              "id": "asml-annual:supplier",
+              "stance": "bear",
+              "tokens": 72,
+              "units": 1
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 72,
+          "llama": 8,
+          "missing": 8,
+          "qwen": 14,
+          "tokens": 6739
+        }
+      },
+      "codex/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "codex",
+          "remaining": 1,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 127,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "asml-annual:competition",
+              "net": 0.34964249198497366,
+              "predicted_hits": 0.47664249198497366,
+              "stance": "bull",
+              "tokens": 127
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 127,
+          "llama": 11,
+          "missing": 8,
+          "qwen": 14,
+          "tokens": 6794
+        }
+      },
+      "live/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 9,
+          "missing": 9,
+          "qwen": 14,
+          "tokens": 8371
+        }
+      },
+      "live/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 56,
+          "spent": {
+            "base": 0,
+            "bear": 72,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "supply"
+              ],
+              "id": "asml-annual:supplier",
+              "stance": "bear",
+              "tokens": 72,
+              "units": 1
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 72,
+          "llama": 8,
+          "missing": 8,
+          "qwen": 14,
+          "tokens": 8443
+        }
+      },
+      "live/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 1,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 127,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "asml-annual:competition",
+              "net": 0.34964249198497366,
+              "predicted_hits": 0.47664249198497366,
+              "stance": "bull",
+              "tokens": 127
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 127,
+          "llama": 11,
+          "missing": 8,
+          "qwen": 14,
+          "tokens": 8498
+        }
+      }
+    },
+    "asml-q3": {
+      "codex/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 5,
+          "missing": 5,
+          "qwen": 17,
+          "tokens": 4812
+        }
+      },
+      "codex/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "codex",
+          "remaining": 20,
+          "spent": {
+            "base": 48,
+            "bear": 0,
+            "bull": 30,
+            "wait": 30
+          },
+          "steps": [
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "bull",
+              "tokens": 30,
+              "units": 1
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "wait",
+              "tokens": 30,
+              "units": 1
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "base",
+              "tokens": 48,
+              "units": 1
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "extra": 108,
+          "llama": 8,
+          "missing": 2,
+          "qwen": 18,
+          "tokens": 4920
+        }
+      },
+      "codex/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "codex",
+          "remaining": 20,
+          "spent": {
+            "base": 48,
+            "bear": 0,
+            "bull": 30,
+            "wait": 30
+          },
+          "steps": [
+            {
+              "id": "asml-annual:competition",
+              "net": 0.48045901327082585,
+              "predicted_hits": 0.5104590132708259,
+              "stance": "bull",
+              "tokens": 30
+            },
+            {
+              "id": "asml-annual:competition",
+              "net": 0.48045901327082585,
+              "predicted_hits": 0.5104590132708259,
+              "stance": "wait",
+              "tokens": 30
+            },
+            {
+              "id": "asml-annual:competition",
+              "net": 0.3448697891193325,
+              "predicted_hits": 0.3928697891193325,
+              "stance": "base",
+              "tokens": 48
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 108,
+          "llama": 8,
+          "missing": 2,
+          "qwen": 18,
+          "tokens": 4920
+        }
+      },
+      "live/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 5,
+          "missing": 5,
+          "qwen": 17,
+          "tokens": 6516
+        }
+      },
+      "live/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 20,
+          "spent": {
+            "base": 48,
+            "bear": 0,
+            "bull": 30,
+            "wait": 30
+          },
+          "steps": [
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "bull",
+              "tokens": 30,
+              "units": 1
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "wait",
+              "tokens": 30,
+              "units": 1
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "asml-annual:competition",
+              "stance": "base",
+              "tokens": 48,
+              "units": 1
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "extra": 108,
+          "llama": 8,
+          "missing": 2,
+          "qwen": 18,
+          "tokens": 6624
+        }
+      },
+      "live/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 20,
+          "spent": {
+            "base": 48,
+            "bear": 0,
+            "bull": 30,
+            "wait": 30
+          },
+          "steps": [
+            {
+              "id": "asml-annual:competition",
+              "net": 0.48045901327082585,
+              "predicted_hits": 0.5104590132708259,
+              "stance": "bull",
+              "tokens": 30
+            },
+            {
+              "id": "asml-annual:competition",
+              "net": 0.48045901327082585,
+              "predicted_hits": 0.5104590132708259,
+              "stance": "wait",
+              "tokens": 30
+            },
+            {
+              "id": "asml-annual:competition",
+              "net": 0.3448697891193325,
+              "predicted_hits": 0.3928697891193325,
+              "stance": "base",
+              "tokens": 48
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "extra": 108,
+          "llama": 8,
+          "missing": 2,
+          "qwen": 18,
+          "tokens": 6624
+        }
+      }
+    },
+    "intel-high-na": {
+      "codex/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 2908
+        }
+      },
+      "codex/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 2908
+        }
+      },
+      "codex/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 2908
+        }
+      },
+      "live/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 4612
+        }
+      },
+      "live/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 4612
+        }
+      },
+      "live/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 8,
+          "tokens": 4612
+        }
+      }
+    },
+    "nvidia-h20": {
+      "codex/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 3452
+        }
+      },
+      "codex/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 3452
+        }
+      },
+      "codex/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 3452
+        }
+      },
+      "live/adaptive-v4": {
+        "allocation": null,
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 5156
+        }
+      },
+      "live/allocation-v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 5156
+        }
+      },
+      "live/learned-v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "full"
+        },
+        "metrics": {
+          "extra": 0,
+          "llama": 4,
+          "missing": 0,
+          "qwen": 4,
+          "tokens": 5156
+        }
+      }
+    }
+  },
+  "totals": {
+    "codex/adaptive-v4": {
+      "extra": 0,
+      "llama": 22,
+      "missing": 14,
+      "qwen": 43,
+      "tokens": 17839
+    },
+    "codex/allocation-v6": {
+      "extra": 180,
+      "llama": 24,
+      "missing": 10,
+      "qwen": 44,
+      "tokens": 18019
+    },
+    "codex/learned-v7": {
+      "extra": 235,
+      "llama": 27,
+      "missing": 10,
+      "qwen": 44,
+      "tokens": 18074
+    },
+    "live/adaptive-v4": {
+      "extra": 0,
+      "llama": 22,
+      "missing": 14,
+      "qwen": 43,
+      "tokens": 24655
+    },
+    "live/allocation-v6": {
+      "extra": 180,
+      "llama": 24,
+      "missing": 10,
+      "qwen": 44,
+      "tokens": 24835
+    },
+    "live/learned-v7": {
+      "extra": 235,
+      "llama": 27,
+      "missing": 10,
+      "qwen": 44,
+      "tokens": 24890
+    }
+  }
+}

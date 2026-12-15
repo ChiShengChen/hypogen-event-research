@@ -3,6 +3,7 @@
 from copy import copy
 from hashlib import sha256
 import json
+from math import isfinite
 import os
 
 
@@ -11,28 +12,35 @@ V3 = "stance-v3"
 V4 = "adaptive-v4"
 V5 = "marginal-v5"
 V6 = "allocation-v6"
-PACKED = (V2, V3, V4, V5, V6)
+V7 = "learned-v7"
+PACKED = (V2, V3, V4, V5, V6, V7)
 PROFILES = {"off": None, "false": None, "0": None,
             "on": "compact-v1", "true": "compact-v1", "1": "compact-v1",
-            "v2": V2, "v3": V3, "v4": V4, "v5": V5, "v6": V6}
+            "v2": V2, "v3": V3, "v4": V4, "v5": V5, "v6": V6, "v7": V7}
 
 
 def configure(identity):
     """Keep the historical cache key when the feature is disabled."""
     value = os.getenv("RESEARCH_TOKEN_EFFICIENCY", "off").strip().lower()
     if value not in PROFILES:
-        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2, v3, v4, v5 or v6")
+        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2, v3, v4, v5, v6 or v7")
     if value == "v5":
         price = int(os.getenv("RESEARCH_TOKEN_VALUE_CHARS", "160"))
         if not 0 <= price <= 1000000:
             raise ValueError("RESEARCH_TOKEN_VALUE_CHARS must be between 0 and 1000000")
         identity["token_value_chars"] = price
-    if value == "v6":
+    if value == "v7":
+        from .retrieval_weights import WEIGHTS
+        cost = float(os.getenv("RESEARCH_TOKEN_COST_PER_100", "0.1"))
+        if not isfinite(cost) or cost < 0:
+            raise ValueError("RESEARCH_TOKEN_COST_PER_100 must be finite and nonnegative")
+        identity.update(token_cost_per_100=cost, token_weights=sha256(repr(WEIGHTS).encode()).hexdigest())
+    if value in ("v6", "v7"):
         budget = int(os.getenv("RESEARCH_TOKEN_EXTRA_BUDGET", "128"))
         if budget < 0:
             raise ValueError("RESEARCH_TOKEN_EXTRA_BUDGET must be nonnegative")
         identity["token_extra_budget"] = budget
-    if value in ("v4", "v5", "v6"):
+    if value in ("v4", "v5", "v6", "v7"):
         discount = float(os.getenv("RESEARCH_TOKEN_CACHE_DISCOUNT", "0"))
         risk = int(os.getenv("RESEARCH_TOKEN_OMISSION_CHARS", "32"))
         if not 0 <= discount <= 1:
