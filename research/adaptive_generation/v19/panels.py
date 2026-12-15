@@ -75,19 +75,43 @@ def blind(row):
     ]
 
 
-def panel(records, i):
+def display(auto, desk=False):
+    cards = [blind(row) for row in auto["selected"]]
+    if desk:
+        for p in auto.get("pending", []):
+            if q := p.get("lead"):
+                cards.append(
+                    [
+                        q["stance"],
+                        q["baseline"],
+                        q["question"],
+                        q["counter_question"],
+                        [q["scope"] + "／" + q["metric"], q["source"], q["period"]],
+                        [q["mechanism"], p["confounder"], "暫緩。" + p["reason"]],
+                        [q["rival"], "需另查資料", p["needed"]],
+                        q["profit_flip"],
+                    ]
+                )
+    return cards
+
+
+def panel(records, i, desk=False):
     order = CASES[2 * i :] + CASES[: 2 * i]
-    mapping = assignment(i)
+    if desk:
+        order = order[1:] + order[:1]
+    mapping = assignment(i, desk)
     return {
-        "instruction": JUDGE,
+        "instruction": JUDGE
+        + (
+            " 若題面僅提出待查的探索線索，請依同一標準評估其研究價值。指出限制本身不代表已能排除解釋，不能自動加分。"
+            if desk
+            else ""
+        ),
         "cases": {
             k: dict(
                 text=sample(k).text,
                 date=sample(k).as_of.date().isoformat(),
-                groups={
-                    label: [blind(r) for r in records[k][a]["selected"]]
-                    for label, a in mapping[k].items()
-                },
+                groups={label: display(records[k][a], desk) for label, a in mapping[k].items()},
             )
             for k in order
         },
@@ -111,3 +135,4 @@ if __name__ == "__main__":
         )
     for i in range(4):
         write(Path(sys.argv[1]) / f"judge{i}.json", panel(records, i))
+        write(Path(sys.argv[1]) / f"desk{i}.json", panel(records, i, True))

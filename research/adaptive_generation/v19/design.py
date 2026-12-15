@@ -45,8 +45,8 @@ def request(group, arm):
     )
 
 
-def assignment(i):
-    rng = Random("discrimination-v19")
+def assignment(i, desk=False):
+    rng = Random("desk-labels-v19" if desk else "discrimination-v19")
     mapping = {}
     # Each event occupies each side twice, and each judge sees each arm first four times.
     for block in GROUPS:

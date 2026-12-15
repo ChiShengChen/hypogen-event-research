@@ -110,15 +110,15 @@ def audit(row, test):
                 )
             return text
 
-        return None, "相同觀察仍符合兩種解釋，例如「" + describe(result["overlap"][0]) + "」。"
+        return result, "相同觀察仍符合兩種解釋，例如「" + describe(result["overlap"][0]) + "」。"
     if route == "single" and (row["proxy"] or test["scope_match"] != "matched"):
-        return None, "總體、間接或口徑不明的指標無法單獨排除另一種解釋"
+        return result, "總體、間接或口徑不明的指標無法單獨排除另一種解釋"
     if route != "control" and test["access"] != "public":
-        return None, "主指標欠缺可確認的公開查核途徑"
+        return result, "主指標欠缺可確認的公開查核途徑"
     if route != "single" and control["access"] != "public":
-        return None, "必要的對照指標尚無明確公開途徑"
+        return result, "必要的對照指標尚無明確公開途徑"
     if route == "paired" and test["scope_match"] == "unknown":
-        return None, "合併查核前須先釐清主指標口徑"
+        return result, "合併查核前須先釐清主指標口徑"
 
     # Full cells retain contradictions even when one marginal is sufficient.
     updates = dict(
@@ -171,3 +171,66 @@ def lines(row):
         out.append(f"- {cell['observation']} → {names[cell['decision']]}。{cell['update']}")
     out.append("- 若假設不成立，還需查核　" + plan["needed"])
     return out
+
+
+def leads(provisional, result, limit):
+    """Use free display slots for research leads. Never store a conditional verdict on a lead."""
+    from .auto_select import _grade, _key, _observable, _display
+
+    def tags(row):
+        yield ("question", _key(row["question"]))
+        yield ("mechanism", _key(row["mechanism"]), _key(row["driver"]))
+        yield ("check", _observable(row))
+        if control := row.get("audit", {}).get("control"):
+            yield ("check", _observable(control))
+
+    seen = {tag for q in result["selected"] for tag in tags(q)}
+    slots = limit - len(result["selected"])
+    pending = []
+    for row, test, reason in sorted(provisional, key=lambda item: _display(item[0])):
+        score, problem = _grade(row)
+        checks = set(tags(row))
+        if not score or seen.intersection(checks):
+            result["rejected"].append(
+                dict(question=row["question"], reason=problem if not score else "重複查核或解釋")
+            )
+            continue
+        seen.update(checks)
+        item = dict(
+            question=row["question"],
+            reason=reason,
+            confounder=test["confounder"],
+            needed=test["needed"],
+        )
+        if len(pending) < slots:
+            item["lead"] = {
+                k: row[k]
+                for k in (
+                    "stance",
+                    "question",
+                    "baseline",
+                    "counter_question",
+                    "mechanism",
+                    "rival",
+                    "scope",
+                    "metric",
+                    "period",
+                    "source",
+                    "profit_flip",
+                    "evidence_ids",
+                )
+            }
+        pending.append(item)
+    return pending
+
+
+def lead_lines(q):
+    return [
+        "- 探索線索，尚不能據此改判。",
+        "- 基準　" + q["baseline"],
+        "- 反問　" + q["counter_question"],
+        "- 可能解釋　" + q["mechanism"],
+        "- 另一種可能　" + q["rival"],
+        "- 待核查　" + " · ".join(q[k] for k in ("scope", "metric", "period", "source")),
+        "- 損益翻轉　" + q["profit_flip"],
+    ]

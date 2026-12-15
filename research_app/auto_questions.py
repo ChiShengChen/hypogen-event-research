@@ -204,7 +204,7 @@ def compile_batch(batch, data, limit):
     from .auto_select import select
 
     tested = isinstance(batch, discrimination.TestedBatch)
-    good, rejected, pending = [], [], []
+    good, rejected, pending, provisional = [], [], [], []
     for candidate in batch.candidates:
         row = candidate.model_dump()
         test = row.pop("test", None)
@@ -216,19 +216,16 @@ def compile_batch(batch, data, limit):
         if tested:
             audit, reason = discrimination.audit(row, test)
             if reason:
-                pending.append(
-                    dict(
-                        question=row["question"],
-                        reason=reason,
-                        confounder=test["confounder"],
-                        needed=test["needed"],
-                    )
-                )
+                if audit is None:
+                    rejected.append(dict(question=row["question"], reason=reason))
+                else:
+                    provisional.append((row, test, reason))
                 continue
             row["audit"] = audit
         good.append(row)
     result = select(good, limit)
     if tested:
+        pending = discrimination.leads(provisional, result, limit)
         result.update(discrimination=True, pending=pending)
     result["rejected"].extend(rejected)
     gaps = list(batch.gaps)
@@ -347,6 +344,7 @@ def lines(auto):
             out.extend(
                 [
                     f"**{p['question']}**",
+                    *(discrimination.lead_lines(p["lead"]) if "lead" in p else []),
                     f"- 暫緩原因　{p['reason']}",
                     f"- 混淆因素　{p['confounder']}",
                     f"- 還需查核　{p['needed']}",

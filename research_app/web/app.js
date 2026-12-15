@@ -505,10 +505,30 @@ function autoQuestionBlock(auto) {
     section.append(heading("待補資料", auto.pending.length + " 題尚無法區分解釋"));
     for (const row of auto.pending) {
       const block = node("details", null, "item auto-pending");
-      block.open = !auto.selected.length;
-      block.append(node("summary", row.question), fields([
+      block.open = !!row.lead || !auto.selected.length;
+      block.append(node("summary", row.question));
+      if (row.lead) {
+        const lead = row.lead;
+        block.append(node("p", "探索線索 · 尚不能據此改判", "small"), fields([
+          ["比較基準", lead.baseline], ["反問", lead.counter_question],
+          ["可能解釋", lead.mechanism], ["另一種可能", lead.rival],
+          ["待核指標", [lead.scope, lead.metric, lead.period].join(" · ")],
+          ["擬查來源", lead.source], ["損益翻轉", lead.profit_flip],
+        ]));
+      }
+      block.append(fields([
         ["暫緩原因", row.reason], ["混淆因素", row.confounder], ["還需查核", row.needed],
       ]));
+      if (row.lead) {
+        const ask = node("button", "追查缺少的資料", "button quiet");
+        ask.type = "button";
+        ask.addEventListener("click", () => {
+          selectAction("question");
+          $("#question").value = row.question + " 請先核對資料缺口。 " + row.needed;
+          $("#question").focus();
+        });
+        block.append(ask);
+      }
       section.append(block);
     }
   }
