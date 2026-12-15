@@ -725,7 +725,15 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ## 本機執行
 
+### 數字與引文驗證開關
+
+[本機證據修復與費用拆解](research/evidence_repair/README.md) · 設定 `RESEARCH_EVIDENCE_REPAIR=on` 會啟用 V21、補查原始揭露並重新驗算。預設關閉。固定 286 張草稿重播後，通過數從 62 增至 67。
+
+[驗證器 V21 與 286 張草稿重播](research/verification_v21/README.md) · 設定 `RESEARCH_EVIDENCE_VERIFICATION=v21` 可逐欄追溯引文並驗算數字。預設關閉。凍結同一批覆核決定後，通過數從 0 增至 62，實際預測能力仍待驗證。
+
 ### Token efficiency 開關
+
+[12 案品質與成本盲評](research/quality_cost_v1/README.md) · 以 gpt-6.2-astra 比較七種流程。V7 比關閉節省功能少用 5.50% token。六組 Hypogen 都沒有交付最終假說，報告附草稿盲評、數字引文診斷與離線重播。
 
 [端到端評測與失敗案例](research/token_efficiency/e2e/README.md) · ASML 單案本機 Qwen 1.5B 實測，原版、V2、V5、V6、V7 皆未保留假說。允許棄答時 V5 少用 23.17%，強制起草時 V6 少用 20.19%。尚無足夠證據判斷哪一版能兼顧假說品質和用量。
 
