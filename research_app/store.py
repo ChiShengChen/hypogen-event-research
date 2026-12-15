@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .adapters import AdapterError, EARNINGS_DRIVER_VERSION
-from . import competing
+from . import competing, token_efficiency
 from .scenario_research import scenario_fields
 from .business_linkage import LinkedAnswer, linkage_fields, linkage_refs, merged_linkages, validate_linkages
 from .consensus import parse_consensus
@@ -148,6 +148,7 @@ class Store:
             existing = db.execute(lookup, (request_key,)).fetchone()
         if existing:
             return self.result(existing)
+        adapter = token_efficiency.for_report(adapter)
         discovery = None
         if supply_mode:
             event, search = enrich(self, event, adapter, live_now=live_now)
@@ -161,6 +162,8 @@ class Store:
             event = event.model_copy(update={"documents": event.documents + found})
             payload = event.model_dump(mode="json")
         report = build_report(event, adapter, discovery=discovery)
+        if hasattr(adapter, "token_receipts"):
+            report["token_receipts"] = adapter.token_receipts
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
             existing = db.execute(lookup, (request_key,)).fetchone()

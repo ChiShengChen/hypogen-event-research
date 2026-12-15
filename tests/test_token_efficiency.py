@@ -91,3 +91,104 @@ def test_workbench_cache_switch(tmp_path, monkeypatch):
         ids.append(result.json()["report_id"])
     assert ids[0] == ids[2] != ids[1]
     assert calls == [None, "compact-v1"]
+
+
+def test_v2_metadata_and_stance_prefix():
+    from research_app.token_efficiency import V2, serialize
+
+    identity = {"token_efficiency": V2}
+    rows = [dict(id=f"d:{i}", document_id="d", paragraph=str(i), source="https://issuer/" + "a"*90,
+                 quote=f"原文  {i}", obtained_at="2025-01-01", published_at="2024-12-01")
+            for i in range(3)]
+    strings = [serialize(dict(stance=side, evidence=rows), identity) for side in ("bull", "bear")]
+    assert strings[0].rsplit('"stance"', 1)[0] == strings[1].rsplit('"stance"', 1)[0]
+    assert strings[0].endswith('"stance":"bull"}')
+    evidence = json.loads(strings[0])["evidence"]
+    assert [dict(evidence["shared_by_all_paragraphs"], **r) for r in evidence["paragraphs"]] == rows
+    rows[1]["source"] = "different"
+    assert json.loads(serialize({"evidence": rows}, identity))["evidence"] == rows
+
+
+def test_v2_live_receipts_and_key(monkeypatch):
+    from research_app.token_efficiency import for_report
+
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v2")
+    monkeypatch.setenv("RESEARCH_LLM_API_KEY", "offline")
+    monkeypatch.setenv("RESEARCH_LLM_MODEL", "offline")
+    monkeypatch.delenv("RESEARCH_LLM_BASE_URL", raising=False)
+    sent = []
+
+    def post(url, **kwargs):
+        sent.append(kwargs["json"])
+        return SimpleNamespace(raise_for_status=lambda: None, json=lambda: {
+            "usage": {"prompt_tokens": 500, "prompt_tokens_details": {"cached_tokens": 100}},
+            "choices": [{"message": {"content": json.dumps(REPLY)}}]
+        })
+
+    monkeypatch.setattr("research_app.adapters.httpx.post", post)
+    engine = ScenarioLive()
+    scoped = for_report(engine)
+    for side in ["bull", "bear"]:
+        scoped._generate(SupplyBatch, PROMPT, dict(DATA, stance=side))
+    assert sent[0]["prompt_cache_key"] == sent[1]["prompt_cache_key"]
+    assert sent[0]["messages"] != sent[1]["messages"]
+    assert scoped.token_receipts == [
+        dict(stage="SupplyBatch", input_tokens=500, cached_input_tokens=100, output_tokens=None)
+    ] * 2
+    assert not hasattr(engine, "token_receipts")
+    assert for_report(engine).token_receipts == []
+    monkeypatch.setenv("RESEARCH_LLM_BASE_URL", "https://example.invalid/v1")
+    ScenarioLive()._generate(SupplyBatch, PROMPT, dict(DATA, stance="bull"))
+    assert "prompt_cache_key" not in sent[-1]
+
+
+def test_v2_codex_usage_published_once(tmp_path, monkeypatch):
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v2")
+    monkeypatch.setenv("RESEARCH_MODE", "codex")
+    monkeypatch.setenv("RESEARCH_SEARCH_MODE", "off")
+    usage = dict(input_tokens=2110, cached_input_tokens=1024, output_tokens=450)
+    calls = []
+
+    def run(command, **kwargs):
+        assert "--json" in command
+        calls.append(command)
+        Path(command[command.index("--output-last-message") + 1]).write_text(json.dumps(REPLY))
+        return SimpleNamespace(returncode=0, stdout=json.dumps({"type": "turn.completed", "usage": usage}))
+
+    monkeypatch.setattr("research_app.adapters.subprocess.run", run)
+    db = Store(tmp_path / "reports")
+    client = TestClient(create_app(db))
+    data = {"text": "公司宣布季內調整交貨時程。", "as_of": "2025-01-01T00:00:00Z"}
+    for _ in range(2):
+        response = client.post("/events/auto?generation=v20", json=data)
+        assert response.status_code == 200, response.text
+        report = db.revision(response.json()["report_id"], 1)
+        assert report["token_receipts"] == [dict(stage="SupplyBatch", **usage)]
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("name", ["asml-earnings", "asml-q3", "nvidia-h20", "intel-high-na"])
+def test_v2_reconstructs_every_visible_paragraph(name, monkeypatch):
+    from research_app.research import build_context
+    from research_app.schema import Event
+    from research_app.supply_research import packet
+
+    path = Path(__file__).resolve().parents[1] / "research_app/examples" / f"{name}.json"
+    data = packet(build_context(Event.model_validate_json(path.read_bytes())), 6)
+    original = json.dumps(data, ensure_ascii=False)
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v2")
+    live = ScenarioLive()._messages(SupplyBatch, PROMPT, data)[1]["content"]
+    codex = ScenarioCodex()._prompt(PROMPT, data).rsplit("\n\n", 1)[1]
+    assert live == codex
+    decoded = json.loads(live)
+    packed = decoded["evidence"]
+    if name != "intel-high-na":
+        assert isinstance(packed, dict)
+    if isinstance(packed, dict):
+        decoded["evidence"] = [
+            packed["shared_by_all_paragraphs"]
+            | packed.get("by_document_id", {}).get(row["document_id"], {})
+            | row for row in packed["paragraphs"]
+        ]
+    assert decoded == json.loads(original)
+    assert json.dumps(data, ensure_ascii=False) == original
