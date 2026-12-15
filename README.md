@@ -727,6 +727,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
+[端到端評測與失敗案例](research/token_efficiency/e2e/README.md) · ASML 單案本機 Qwen 1.5B 實測，原版、V2、V5、V6、V7 皆未保留假說。允許棄答時 V5 少用 23.17%，強制起草時 V6 少用 20.19%。尚無足夠證據判斷哪一版能兼顧假說品質和用量。
+
 [V7 學習式選證與停止評測](research/token_efficiency/v7/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v7` 以歷史引文定位得失估計補回段落的價值。沿用 V6 額外輸入上限。預估收益不足以抵銷成本時提前停止。這是小樣本實驗，尚未驗證交易假說品質。
 
 [V6 四立場共用證據預算與評測](research/token_efficiency/v6/README.md) · 安裝 [V6 依賴](research/token_efficiency/v6/requirements.txt) 後設定 `RESEARCH_TOKEN_EFFICIENCY=v6`。每案在 V4 起草輸入之外共用 `RESEARCH_TOKEN_EXTRA_BUDGET=128` 個額外 token。設為 0 即沿用 V4。此上限只適用於補回的輸入。
