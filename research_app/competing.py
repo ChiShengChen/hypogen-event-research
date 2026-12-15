@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from . import stance_evidence, token_efficiency, evidence_verification as ev
+from . import stance_evidence, token_efficiency, evidence_verification as ev, evidence_repair
 from .business_linkage import RankedBusinessHypothesis
 from .scenario_research import STANCE_LABELS, ScenarioCase, ScenarioHypotheses, Stance, case_supported
 from .schema import CompanyExposure, Nonempty, Schema, TradeOpportunity
@@ -264,14 +264,23 @@ def collect(engine, context):
     counts = Counter(i.stance for i in review.items) if review else {}
     decisions = {i.stance: i for i in review.items if counts[i.stance] == 1} if review else {}
     valid = {}
+    config = engine.identity.get("evidence_repair")
+    loop = evidence_repair.Loop(config, packet) if enhanced and config else None
+    repaired = set()
     for side, case in drafts.items():
         final, gap = grade(case, decisions.get(side), packet, sources,
                            verification=verification.setdefault(side, {}) if enhanced else None)
+        if loop and gap and ev.errors(verification[side]):
+            result = loop.run(side, case, decisions[side], verification[side], packet, sources, grade)
+            if result:
+                final, decisions[side], verification[side] = result
+                repaired.add(side)
+                gap = None
         if gap:
             gaps[side] = gap
         else:
             valid[side] = final
-    ordered = sorted(valid, key=lambda s: rank_key(valid[s], decisions[s]))
+    ordered = sorted(valid, key=lambda s: (s in repaired, rank_key(valid[s], decisions[s])))
     accepted, used_mechanisms, used_predictions = {}, set(), set()
     for side in ordered:
         case = valid[side]
@@ -287,6 +296,9 @@ def collect(engine, context):
     audit = dict(drafts=raw, flags=flags, gaps=gaps, errors=errors,
                  review={s: i.model_dump(mode="json") for s, i in decisions.items()},
                  calls=(4 if evidence else 0) + int(review is not None), accepted=list(accepted))
+    if loop:
+        loop.audit["retained"] = sorted(repaired.intersection(accepted))
+        audit["evidence_repair"] = loop.audit
     if enhanced:
         audit["evidence_verification"] = dict(profile=ev.PROFILE, fields=verification)
     if routing:
@@ -429,6 +441,11 @@ def summary_lines(report):
     lines = ["", "## V17 交叉覆核", "",
              f"獨立起草 {len(audit['drafts'])} 條，通過 {len(audit['accepted'])} 條。"
              "先查直接指標、數值門檻和較早可核對的劇本，同類驅動延後。順位不代表機率或報酬。", ""]
+    if "evidence_repair" in audit:
+        repairs = audit["evidence_repair"]
+        lines.append(f"本機證據修復查核 {len(repairs['attempts'])} 條，額外保留 {len(repairs['retained'])} 條。")
+        for side in repairs["retained"]:
+            lines.append(f"- {STANCE_LABELS[side]}補強後查核　{audit['review'][side]['check_now']}")
     for s, reason in audit["gaps"].items():
         lines.append(f"- {STANCE_LABELS[s]}暫緩　{reason}")
     lines.extend(["", "### 財務情境與預期差", "", "以下依輸入假設獨立試算，沒有將劇本視為已實現的預測。"])

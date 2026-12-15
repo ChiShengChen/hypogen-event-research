@@ -1,0 +1,2597 @@
+{
+  "totals": {
+    "drafts": 286,
+    "before": 62,
+    "after": 67,
+    "repaired": 5,
+    "attempts": 100,
+    "spent": 20167
+  },
+  "unique": {
+    "drafts": 239,
+    "before": 53,
+    "after": 58,
+    "repaired": 5,
+    "attempts": 85,
+    "spent": 18771
+  },
+  "groups": {
+    "off": {
+      "drafts": 48,
+      "before": 17,
+      "after": 18,
+      "repaired": 1,
+      "attempts": 12,
+      "spent": 2542
+    },
+    "v2": {
+      "drafts": 48,
+      "before": 10,
+      "after": 11,
+      "repaired": 1,
+      "attempts": 16,
+      "spent": 4759
+    },
+    "v5": {
+      "drafts": 47,
+      "before": 9,
+      "after": 9,
+      "repaired": 0,
+      "attempts": 15,
+      "spent": 1396
+    },
+    "v6": {
+      "drafts": 47,
+      "before": 9,
+      "after": 9,
+      "repaired": 0,
+      "attempts": 15,
+      "spent": 1396
+    },
+    "v7": {
+      "drafts": 48,
+      "before": 10,
+      "after": 12,
+      "repaired": 2,
+      "attempts": 20,
+      "spent": 2277
+    },
+    "random": {
+      "drafts": 48,
+      "before": 7,
+      "after": 8,
+      "repaired": 1,
+      "attempts": 22,
+      "spent": 7797
+    }
+  },
+  "stops": {
+    "verified": 5,
+    "no_progress": 95
+  },
+  "cases": {
+    "2024-AAL/off": {
+      "before": [
+        "base",
+        "bull",
+        "bear"
+      ],
+      "after": [
+        "base",
+        "bull",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-AAL/v2": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear",
+        "bull"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "客運收入年增額至少為（本季RPM－（60020））×（12978／60020），單位為百萬美元。"
+              },
+              "cost": 484,
+              "errors": [],
+              "gap": null
+            }
+          ],
+          "stop": "verified",
+          "initial_errors": [
+            "-60020"
+          ],
+          "original_review": {
+            "stance": "bull",
+            "keep": true,
+            "axis": "volume",
+            "issues": [
+              "trivial_prediction",
+              "no_rival",
+              "check_not_today"
+            ],
+            "reason": "保留客運量帶動增收增利的情境。原條件已足以推出兩項損益結果，可另驗證新增座位是否更充分售出。第一季每英里客運收入其實下滑，第二季收益守穩仍是必要假設。",
+            "patches": [
+              {
+                "field": "baseline",
+                "value": "無事件時採上年第二季合併營收14055、營業利益2163為基準。"
+              },
+              {
+                "field": "public_metric",
+                "value": "單季合併營收、營業利益及載客率。載客率以同季RPM／ASM核算。"
+              },
+              {
+                "field": "public_source",
+                "value": "AAL第二季季報的合併損益表、營收明細及客運統計。"
+              },
+              {
+                "field": "observation_period",
+                "value": "本年第二季對上年第二季，於本年第三季查核。"
+              },
+              {
+                "field": "prediction",
+                "value": "原條件成立時，預期第二季合併營收＞14055、營業利益＞2163，且RPM／ASM＞60020／69658。末項檢驗客運量增加是否伴隨載客率改善。"
+              },
+              {
+                "field": "falsifier",
+                "value": "原條件成立時，合併營收≤14055或營業利益≤2163即推翻兩者同增的預測。RPM／ASM≤60020／69658則推翻載客率改善的預測。"
+              }
+            ],
+            "rival": "擴充運能本身也能帶動RPM增加，即使座位售出的比例持平或下降。",
+            "discriminator": "查第二季RPM／ASM。需求吸收新增運能的解釋預期其高於60020／69658，單靠擴充運能的解釋容許其等於或低於該值。",
+            "flip": "以上年第二季為無事件對照。若合併費用年增額＞客運收入年增額＋非客運營收年增額，則即使客運量增加，營業利益仍＜2163。兩側相等時營業利益＝2163。",
+            "check_now": "以q1:a、q1:e核對57473／70516＞52014／65006，再以q1:d核對11458／57473＜11103／52014。第一季載客率改善，但每英里客運收入下降。",
+            "proxy": true,
+            "test": null
+          }
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "查第二季每ASM非燃油營業費用。單位成本解釋預期高於（11892－2723）／69658，純運能擴張且單位成本不變則預期等於該值。（補引 prior:b、prior:c）"
+              },
+              "cost": 643,
+              "errors": [
+                "69658"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "69658"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 1127
+    },
+    "2024-AAL/v5": {
+      "before": [
+        "bull",
+        "base",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "base",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-AAL/v6": {
+      "before": [
+        "bull",
+        "base",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "base",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-AAL/v7": {
+      "before": [
+        "bull",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "bear",
+        "wait"
+      ],
+      "attempts": {
+        "wait": {
+          "rounds": [
+            {
+              "edits": {
+                "review.check_now": "用 q1:b、q1:c、q1:f 核對第一季。燃油費用 2980＜3167，但合併費用增額（12563－11751）仍大於營收增額（12570－12189）。這支持拆查非燃油費用，無法據以判定第二季成本成因。若第二季 R≤14055，本項不啟動。（補引 prior:a）。第一季同口徑年增額拆解。總營業費用變化 12563－11751＝812。燃油費用變化 2980－3167＝-187。非燃油營業費用變化 （12563－2980）－（11751－3167）＝999。"
+              },
+              "cost": 933,
+              "errors": [],
+              "gap": null
+            }
+          ],
+          "stop": "verified",
+          "initial_errors": [
+            "14055"
+          ],
+          "original_review": {
+            "stance": "wait",
+            "keep": true,
+            "axis": "other",
+            "issues": [
+              "vague_mechanism",
+              "check_not_today"
+            ],
+            "reason": "保留為條件式結果檢驗。營收超過同期只用來啟動檢驗，費用增額是否吸收新增營收仍是未知數。觸發後可用單一公開利益金額判定。",
+            "patches": [
+              {
+                "field": "mechanism",
+                "value": "若燃油以外的營業費用增加，且燃油費用的變動未能將合併費用增額壓至新增營收以內，新增營收就不足以維持上年同季的營業利益。"
+              },
+              {
+                "field": "public_source",
+                "value": "AAL 第二季季度申報的合併損益表。"
+              },
+              {
+                "field": "observation_period",
+                "value": "本年第二季單季對上年第二季單季。"
+              }
+            ],
+            "rival": "若燃油支出節省或其他費用增勢放緩，使合併費用增額低於營收增額，新增營收即足以帶動利益年增。",
+            "discriminator": "在 R＞14055 時核對 E－11892 與 R－14055。前者大於後者符合利益年減，前者小於後者符合費用增勢較緩而利益年增。兩者相等時利益持平。",
+            "flip": "無事件時以上年同期利益 2163 持平為對照。在 R＞14055 下，E－11892＞R－14055 使利益低於基準，E－11892＜R－14055 則使利益高於基準。",
+            "check_now": "用 q1:b、q1:c、q1:f 核對第一季。燃油費用 2980＜3167，但合併費用增額（12563－11751）仍大於營收增額（12570－12189）。這支持拆查非燃油費用，無法據以判定第二季成本成因。若第二季 R≤14055，本項不啟動。",
+            "proxy": true,
+            "test": {
+              "op": "lt",
+              "threshold": "2163",
+              "unit": "百萬美元"
+            }
+          }
+        }
+      },
+      "spent": 933
+    },
+    "2024-AAL/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0",
+            "1",
+            "14055",
+            "2163"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14055",
+            "2163"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-DAL/off": {
+      "before": [
+        "bull"
+      ],
+      "after": [
+        "bull"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-DAL/v2": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "合併營收年增額至少為（本季 RPM−（60804））×（13205÷60804）百萬美元。"
+              },
+              "cost": 472,
+              "errors": [
+                "13087"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-60804",
+            "13087"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 472
+    },
+    "2024-DAL/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13205",
+            "15578",
+            "2491",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13087",
+            "13205",
+            "15578",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-DAL/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13205",
+            "15578",
+            "2491",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13087",
+            "13205",
+            "15578",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-DAL/v7": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13205",
+            "15578",
+            "2491",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "prediction",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13205",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-DAL/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "在 RPM＞60804 時，比較第二季客運收入／RPM 與 13205／60804。多方情境預期前者≥後者，單位收入遭稀釋的解釋預期前者＜後者。（補引 prior:a、prior:b）"
+              },
+              "cost": 644,
+              "errors": [
+                "-60804",
+                "13205",
+                "15578",
+                "2491",
+                "60804"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-60804",
+            "13205",
+            "15578",
+            "2491",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "運能增加時，第二季每 ASM 合併營收＝15578／68993 符合基準情境，低於該值則符合運能稀釋收入的解釋。（補引 prior:a、prior:b）"
+              },
+              "cost": 595,
+              "errors": [
+                "68993"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "68993"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "當客運收入＜13205 時，查核每 RPM 客運收入。若該值≥13205／60804，客運量必低於同期，且價格下滑的必要條件失效。若該值＜同期，則仍須核對里程變化以判讀量價各自的影響。（補引 prior:a、prior:b）"
+              },
+              "cost": 732,
+              "errors": [
+                "-13205",
+                "60804"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-13205",
+            "60804"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 1971
+    },
+    "2024-UAL/off": {
+      "before": [
+        "bear",
+        "bull",
+        "wait"
+      ],
+      "after": [
+        "bear",
+        "bull",
+        "wait"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-UAL/v2": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "若單位收益持穩或上升，客運增收至少為（本季RPM−（63541））×13002／63541。"
+              },
+              "cost": 465,
+              "errors": [
+                "-12661",
+                "-13002",
+                "-14178"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-12661",
+            "-13002",
+            "-14178",
+            "-63541"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 465
+    },
+    "2024-UAL/v5": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-UAL/v6": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-UAL/v7": {
+      "before": [
+        "bull",
+        "base"
+      ],
+      "after": [
+        "bull",
+        "base"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-UAL/random": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2024-LUV/off": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-6409",
+            "-7037"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-7037"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "比較第二季（營業費用−燃油費用）÷ASM 與（6242−1403）÷42579。單位非燃油費用承壓預期前者較高，純運能擴張解釋則預期前者小於或等於後者。（補引 prior:b、prior:c）"
+              },
+              "cost": 677,
+              "errors": [
+                "-6242",
+                "-7037"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-7037",
+            "42579"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 677
+    },
+    "2024-LUV/v2": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-7037"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "查第二季（營業費用－燃油費用）／ASM。單位非燃油成本上升的解釋預期該比率＞（6242－1403）／42579。單位非燃油成本守穩、客運收益轉弱的解釋預期該比率≤此門檻。（補引 prior:b、prior:c）",
+                "review.check_now": "以 q1:b、q1:e、q1:f 核對第一季（6722－1531）／42248＞（5990－1547）／38062。這個差額包含各類非燃油營業費用。q1:g 記載特殊營業費用未單列，因此無法從差額分辨經常性成本與特殊項目。第一季同口徑年增額拆解。總營業費用變化 6722－5990＝732。燃油費用變化 1531－1547＝-16。非燃油營業費用變化 （6722－1531）－（5990－1547）＝748。"
+              },
+              "cost": 1389,
+              "errors": [
+                "-7037"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-7037",
+            "1403",
+            "6242"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 1389
+    },
+    "2024-LUV/v5": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "7037",
+            "795"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "6409"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-LUV/v6": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "7037",
+            "795"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "6409"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-LUV/v7": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-7037",
+            "7037",
+            "795"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242",
+            "-7037",
+            "6242",
+            "7037",
+            "795"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-LUV/random": {
+      "before": [],
+      "after": [
+        "base"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-35505",
+            "-6242",
+            "-6409",
+            "-7037"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "營收年增額至少為（本季 RPM－（35505））×（6409／35505）百萬美元。"
+              },
+              "cost": 381,
+              "errors": [],
+              "gap": null
+            }
+          ],
+          "stop": "verified",
+          "initial_errors": [
+            "-35505"
+          ],
+          "original_review": {
+            "stance": "base",
+            "keep": true,
+            "axis": "volume",
+            "issues": [
+              "no_rival",
+              "trivial_prediction",
+              "check_not_today",
+              "unsupported_number"
+            ],
+            "reason": "可驗的判斷是首季 RPM 年增能否延續，以及新增營收能否覆蓋新增費用。與多方情境的差異在於，此處允許非客運增收協助覆蓋費用，無須由客運增收單獨覆蓋。",
+            "patches": [
+              {
+                "field": "observation_period",
+                "value": "本年第二季對上年第二季，於本年第三季內查核。"
+              },
+              {
+                "field": "prediction",
+                "value": "預期第二季 RPM＞35505、客運收入／RPM≥6409／35505、非客運營收≥7037−6409，且合併營業費用年增額＜合併營收年增額。第二季合併營收＞7037 且營業利益＞795。"
+              },
+              {
+                "field": "falsifier",
+                "value": "RPM≤35505 推翻量增延續假設。每 RPM 客運收入＜6409／35505、非客運營收＜7037−6409 或費用年增額≥營收年增額，任一項即使必要條件落空。合併營收≤7037 或營業利益≤795 即與財務預測相反。"
+              }
+            ],
+            "rival": "運能擴張也能帶來更多付費里程，但若出售新增座位須降低單位收益，費用可能吃掉增收。",
+            "discriminator": "在 RPM＞35505 時查每 RPM 客運收入。基準情境要求該比率≥6409／35505，靠降低單位收益帶動量增的解釋則預期該比率＜6409／35505。航線與票種組合也會改變此比率。",
+            "flip": "以無事件時沿用上年同期損益為對照，即使合併營收＞7037，只要營業費用年增額＞合併營收年增額，營業利益便＜795。",
+            "check_now": "q1:a、q1:b、q1:c 顯示首季 33087＞29547，且 6722−5990＞6329−5706。當下可核實量增與費用增額超過營收增額同時出現，首季資料只能間接支持第二季量增假設。",
+            "proxy": true,
+            "test": null
+          }
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6242"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 381
+    },
+    "2024-JBLU/off": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2375",
+            "-2610"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0"
+          ],
+          "unresolved_fields": [
+            "conditions[2]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-JBLU/v2": {
+      "before": [
+        "bull"
+      ],
+      "after": [
+        "bull"
+      ],
+      "attempts": {
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0"
+          ],
+          "unresolved_fields": [
+            "conditions[2]"
+          ]
+        },
+        "wait": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2375"
+          ],
+          "unresolved_fields": [
+            "conditions[2]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-JBLU/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14798",
+            "235",
+            "2375",
+            "2610"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-JBLU/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14798",
+            "235",
+            "2375",
+            "2610"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-JBLU/v7": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14798",
+            "235",
+            "2460",
+            "2610",
+            "unknown citation prior:a",
+            "unknown citation prior:b",
+            "unknown citation prior:c"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14798",
+            "2375",
+            "2610",
+            "unknown citation prior:a",
+            "unknown citation prior:b",
+            "unknown citation prior:c"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-JBLU/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0",
+            "14798",
+            "235",
+            "2460",
+            "2610"
+          ],
+          "unresolved_fields": [
+            "conditions[0]",
+            "conditions[1]",
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14798",
+            "235",
+            "2460",
+            "2570",
+            "2610",
+            "2928",
+            "8",
+            "92"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "conditions[1]",
+            "conditions[2]",
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2375"
+          ],
+          "unresolved_fields": [
+            "conditions[2]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-ALK/off": {
+      "before": [
+        "bull",
+        "base"
+      ],
+      "after": [
+        "bull",
+        "base"
+      ],
+      "attempts": {
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2501"
+          ],
+          "unresolved_fields": [
+            "conditions[2]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-ALK/v2": {
+      "before": [
+        "bear",
+        "bull"
+      ],
+      "after": [
+        "bear",
+        "bull"
+      ],
+      "attempts": {
+        "wait": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2598"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-ALK/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2838",
+            "337"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2598"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-ALK/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2838",
+            "337"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2598"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2024-ALK/v7": {
+      "before": [
+        "bull"
+      ],
+      "after": [
+        "bull",
+        "wait"
+      ],
+      "attempts": {
+        "wait": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "客運收入高於 2598 時，核對當季 RPM。若 RPM＝14936，每 RPM 客運收入必高於去年同期。若 RPM＞14936，且當季客運收入／RPM≤2598/14936，則可由量增解釋客運增收。（補引 prior:a、prior:b）"
+              },
+              "cost": 679,
+              "errors": [],
+              "gap": null
+            }
+          ],
+          "stop": "verified",
+          "initial_errors": [
+            "14936"
+          ],
+          "original_review": {
+            "stance": "wait",
+            "keep": true,
+            "axis": "price",
+            "issues": [
+              "no_rival",
+              "check_not_today"
+            ],
+            "reason": "保留。三項持平條件均未限定客運收入方向。先核對條件，再用客運收入是否大於 2598 檢驗收益率續升。任一條件失效時，交由人工判讀合併損益。",
+            "patches": [
+              {
+                "field": "observation_period",
+                "value": "本年第二季對去年第二季，均取單季合併數。"
+              }
+            ],
+            "rival": "若 RPM 增加，客運收入可因運量而超過 2598，即使每 RPM 客運收入持平或下降。",
+            "discriminator": "客運收入高於 2598 時，核對當季 RPM。若 RPM＝14936，每 RPM 客運收入必高於去年同期。若 RPM＞14936，且當季客運收入／RPM≤2598/14936，則可由量增解釋客運增收。",
+            "flip": "以去年第二季為無事件基準。三項持平條件均成立時，客運收入＞2598 對應營業利益＞337，客運收入＝2598 對應營業利益＝337，客運收入＜2598 對應營業利益＜337。",
+            "check_now": "以 prior:a、prior:b、prior:c 核對 RPM 基準 14936、其他營收基準 2838－2598 及費用基準 2501，並核對 2838－2501＝337。q1:a 與 q1:d 可驗算第一季平均收益率已上升，但航線或旅客組合改變也會影響這項平均值。",
+            "proxy": true,
+            "test": {
+              "op": "gt",
+              "threshold": "2598",
+              "unit": "百萬美元"
+            }
+          }
+        }
+      },
+      "spent": 679
+    },
+    "2024-ALK/random": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.flip": "以無事件時營業利益持平於 337 百萬美元為對照。若客運增收加非客運營收年差＞營業費用年差，則利益年增。若合計≤營業費用年差，則利益持平或年減。（補引 prior:a）"
+              },
+              "cost": 693,
+              "errors": [
+                "2838",
+                "337",
+                "unknown citation prior:a"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2838",
+            "337",
+            "unknown citation prior:a"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 693
+    },
+    "2025-AAL/off": {
+      "before": [
+        "base",
+        "bull"
+      ],
+      "after": [
+        "base",
+        "bull"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-AAL/v2": {
+      "before": [
+        "bull",
+        "base"
+      ],
+      "after": [
+        "bull",
+        "base"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-AAL/v5": {
+      "before": [
+        "bull",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-AAL/v6": {
+      "before": [
+        "bull",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-AAL/v7": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "1384",
+            "14334",
+            "65144"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14334"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-AAL/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "evidence_ids": [
+                  "q1:e",
+                  "q1:c",
+                  "prior:c",
+                  "prior:a"
+                ],
+                "scale_basis_or_gap": "令 ΔR 為合併營收年增額。利益年增門檻為本季營業費用低於 12950＋ΔR。依 prior:a 核算去年第二季隱含營業費用（合併營收減營業利益） 14334－（1384）＝12950。",
+                "review.check_now": "用 q1:e、q1:c 核對 69904＜70516，並比較 12551／69904 與 12570／70516，第一季每 ASM 合併營收已上升。以 q1:b、q1:f 核對 12821－2587＞12563－2980，確認非燃油費用上升的競爭解釋有當期依據。第一季同口徑年增額拆解。總營業費用變化 12821－12563＝258。燃油費用變化 2587－2980＝-393。非燃油營業費用變化 （12821－2587）－（12563－2980）＝651。"
+              },
+              "cost": 1235,
+              "errors": [
+                "invalid relation ) 14334-(1384)=12950"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "1384",
+            "14334",
+            "unknown citation prior:a"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 1235
+    },
+    "2025-DAL/off": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "review.flip": "以上年第二季作無事件比較基準。若合併營收＞16658，但（合併營收−16658）≤（營業費用−14391），營業利益即≤2267，增收增利的預測失效。（補引 prior:a、prior:c）"
+              },
+              "cost": 656,
+              "errors": [
+                "metric mismatch 客運收入 55678"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14391",
+            "metric mismatch 客運收入 55678"
+          ],
+          "unresolved_fields": [
+            "review.check_now"
+          ]
+        }
+      },
+      "spent": 656
+    },
+    "2025-DAL/v2": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-13841",
+            "-14391",
+            "-16658"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "比較第二季 RPM／ASM 與 65241／74656。運能利用壓力預期前者較小，載客率穩定而單位成本上升的解釋預期前者大於或等於後者。（補引 prior:b）"
+              },
+              "cost": 647,
+              "errors": [
+                "-14391",
+                "-16658",
+                "65241",
+                "74656"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-14391",
+            "-16658",
+            "65241",
+            "74656"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 647
+    },
+    "2025-DAL/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "16658",
+            "2267"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14391",
+            "2813",
+            "74656"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "16658",
+            "2267"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-DAL/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "16658",
+            "2267"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14391",
+            "2813",
+            "74656"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "16658",
+            "2267"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-DAL/v7": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "單位費用解釋預期第二季（營業費用－燃油費用）／ASM＞（14391－2813）／74656。若該比率≤上年同期且 ASM 增加，則較支持運能規模解釋。（補引 prior:b、prior:c）"
+              },
+              "cost": 665,
+              "errors": [
+                "-14391",
+                "-16658"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-14391",
+            "-16658",
+            "74656"
+          ],
+          "unresolved_fields": [
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "16658",
+            "2267",
+            "74656"
+          ],
+          "unresolved_fields": [
+            "public_metric",
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 665
+    },
+    "2025-DAL/random": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "營收增量至少為（本季 RPM−（65241））×13841／65241（百萬美元）。"
+              },
+              "cost": 451,
+              "errors": [
+                "-14391",
+                "-16658"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-14391",
+            "-16658",
+            "-65241"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "1",
+            "invalid relation /65241>1"
+          ],
+          "unresolved_fields": [
+            "conditions[0]"
+          ]
+        }
+      },
+      "spent": 451
+    },
+    "2025-UAL/off": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "scale_basis_or_gap": "客運增收下限為（本季 RPM－（67064））×（13680／67064），單位百萬美元。"
+              },
+              "cost": 473,
+              "errors": [
+                "3133"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-67064",
+            "3133"
+          ],
+          "unresolved_fields": [
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 473
+    },
+    "2025-UAL/v2": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-13057",
+            "-14986",
+            "-1929",
+            "-3133"
+          ],
+          "unresolved_fields": [
+            "review.discriminator",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-UAL/v5": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14986",
+            "1929"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13057",
+            "14986"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-UAL/v6": {
+      "before": [
+        "wait"
+      ],
+      "after": [
+        "wait"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14986",
+            "1929"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "13057",
+            "14986"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-UAL/v7": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-13057",
+            "-14986",
+            "14986",
+            "1929"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-14986",
+            "-1929",
+            "13057",
+            "14986",
+            "1929"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-UAL/random": {
+      "before": [
+        "bull",
+        "base"
+      ],
+      "after": [
+        "bull",
+        "base"
+      ],
+      "attempts": {
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-13057"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/off": {
+      "before": [
+        "bear",
+        "bull"
+      ],
+      "after": [
+        "bear",
+        "bull"
+      ],
+      "attempts": {
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6712"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/v2": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6712"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "41432",
+            "42248",
+            "invalid relation 30629/41432<33087/42248( )",
+            "unknown citation q1:e"
+          ],
+          "unresolved_fields": [
+            "driver"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "1",
+            "398",
+            "7354"
+          ],
+          "unresolved_fields": [
+            "conditions[1]",
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "1",
+            "398",
+            "7354"
+          ],
+          "unresolved_fields": [
+            "conditions[1]",
+            "falsifier",
+            "prediction"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/v7": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "38221",
+            "398",
+            "6712",
+            "7354"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "38221",
+            "398",
+            "6712",
+            "6956",
+            "7354"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-LUV/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-398",
+            "-6956",
+            "-7354"
+          ],
+          "unresolved_fields": [
+            "prediction",
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "在相同三項營收與運能條件下，查第二季合併營業費用。原預期為費用<6956，競爭解釋預期費用≥6956。（補引 prior:c）",
+                "review.check_now": "用 q1:a、q1:d、q1:e 核對首季。5811/41432>5712/42248，但30629/41432<33087/42248，故每 ASM 客運收入改善與載客率下降並存。另用 q1:b、q1:f 核對非燃油費用上升，並以 prior:a、prior:b、prior:c 核對第二季比較基期。第一季同口徑年增額拆解。總營業費用變化 6651－6722＝-71。燃油費用變化 1249－1531＝-282。非燃油營業費用變化 （6651－1249）－（6722－1531）＝211。"
+              },
+              "cost": 1290,
+              "errors": [
+                "-6956",
+                "-7354",
+                "398",
+                "6956",
+                "7354"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-6956",
+            "-7354",
+            "398",
+            "6956",
+            "7354"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.flip"
+          ]
+        }
+      },
+      "spent": 1290
+    },
+    "2025-JBLU/off": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2265",
+            "-2371",
+            "-2428"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "52",
+            "69"
+          ],
+          "unresolved_fields": [
+            "conditions[0]",
+            "conditions[1]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-JBLU/v2": {
+      "before": [
+        "base",
+        "bear"
+      ],
+      "after": [
+        "base",
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-JBLU/v5": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0",
+            "14192",
+            "2265",
+            "2428",
+            "57"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.flip": "以無新事件時量價走弱、節費足以抵銷減收為對照。設 R、E 為本年第二季合併營收、營業費用。在 R＜2428 下，2371－E＞2428－R 時利益年增，兩端相等時利益持平，左端較小時利益年減。（補引 prior:a、prior:c）",
+                "review.check_now": "用 q1:b、q1:c、q1:f、q1:g 比較總節費、燃油節省及特殊費用年差，並用 prior:a、prior:c 核對 2428－2371＝57。第一季分解可辨識基期影響，第二季各項費用仍待揭露。第一季同口徑年增額拆解。總營業費用變化 2314－2928＝-614。燃油費用變化 511－625＝-114。非燃油營業費用變化 （2314－511）－（2928－625）＝-500。"
+              },
+              "cost": 1396,
+              "errors": [
+                "2314",
+                "2928",
+                "511",
+                "562",
+                "625",
+                "626"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2314",
+            "2371",
+            "2928",
+            "511",
+            "562",
+            "625",
+            "626"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 1396
+    },
+    "2025-JBLU/v6": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "0",
+            "14192",
+            "2265",
+            "2428",
+            "57"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.flip": "以無新事件時量價走弱、節費足以抵銷減收為對照。設 R、E 為本年第二季合併營收、營業費用。在 R＜2428 下，2371－E＞2428－R 時利益年增，兩端相等時利益持平，左端較小時利益年減。（補引 prior:a、prior:c）",
+                "review.check_now": "用 q1:b、q1:c、q1:f、q1:g 比較總節費、燃油節省及特殊費用年差，並用 prior:a、prior:c 核對 2428－2371＝57。第一季分解可辨識基期影響，第二季各項費用仍待揭露。第一季同口徑年增額拆解。總營業費用變化 2314－2928＝-614。燃油費用變化 511－625＝-114。非燃油營業費用變化 （2314－511）－（2928－625）＝-500。"
+              },
+              "cost": 1396,
+              "errors": [
+                "2314",
+                "2928",
+                "511",
+                "562",
+                "625",
+                "626"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "2314",
+            "2371",
+            "2928",
+            "511",
+            "562",
+            "625",
+            "626"
+          ],
+          "unresolved_fields": [
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 1396
+    },
+    "2025-JBLU/v7": {
+      "before": [
+        "base"
+      ],
+      "after": [
+        "base"
+      ],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14192",
+            "16887",
+            "2428",
+            "57"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "14192",
+            "16887",
+            "2371",
+            "2428",
+            "57"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-JBLU/random": {
+      "before": [
+        "bull",
+        "bear"
+      ],
+      "after": [
+        "bull",
+        "bear"
+      ],
+      "attempts": {
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "52",
+            "86"
+          ],
+          "unresolved_fields": [
+            "conditions[0]",
+            "conditions[2]"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-ALK/off": {
+      "before": [
+        "bear",
+        "bull"
+      ],
+      "after": [
+        "bear",
+        "bull",
+        "base"
+      ],
+      "attempts": {
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "以 E、F、A 分別代表第二季營業費用、燃油費用與 ASM。若（E−F）／A＞（2575−615）／18196，符合非燃油單位成本上升的預期。若小於或等於該門檻，即使損益預測命中，也應捨棄此成本解釋。（補引 prior:b、prior:c）"
+              },
+              "cost": 736,
+              "errors": [],
+              "gap": null
+            }
+          ],
+          "stop": "verified",
+          "initial_errors": [
+            "18196"
+          ],
+          "original_review": {
+            "stance": "base",
+            "keep": true,
+            "axis": "unit_cost",
+            "issues": [
+              "vague_mechanism",
+              "no_rival",
+              "wrong_metric",
+              "check_not_today"
+            ],
+            "reason": "保留。費用增額高於營收增額只能解釋利益年減的算術關係。改用每 ASM 非燃油營業費用檢驗成本壓力是否延續，並保留收入認列口徑與客運收入的原條件。",
+            "patches": [
+              {
+                "field": "mechanism",
+                "value": "客運收入高於 2651 時，若其他營收的減少小於客運增收，合併營收便年增。假說預期每 ASM 非燃油營業費用年增，使營運每單位運能所需的費用上升，推動總費用增額超過合併營收增額。"
+              },
+              {
+                "field": "financial_metric",
+                "value": "第二季合併營收與營業利益（百萬美元）。"
+              },
+              {
+                "field": "public_metric",
+                "value": "以單季合併營收及營業利益判定結果。核對客運收入與認列口徑，並以（營業費用−燃油費用）／ASM 檢驗成本機制。"
+              },
+              {
+                "field": "public_source",
+                "value": "ALK 第二季季報的合併損益表、客運收入、燃油費用、運能統計及認列口徑說明。"
+              },
+              {
+                "field": "observation_period",
+                "value": "本年第二季對上年第二季，採各期單季合併數。"
+              }
+            ],
+            "rival": "運能擴張可拉高總費用。若每 ASM 非燃油費用持平或下降，單位營收走弱或燃油負擔增加，仍可能出現營收年增而利益年減。",
+            "discriminator": "以 E、F、A 分別代表第二季營業費用、燃油費用與 ASM。若（E−F）／A＞（2575−615）／18196，符合非燃油單位成本上升的預期。若小於或等於該門檻，即使損益預測命中，也應捨棄此成本解釋。",
+            "flip": "以無新事件時第一季費用增額大於營收增額的情形延續為對照。若第二季 R−2897＞E−2575，則營業利益＞322，方向翻為年增。兩增額相等時利益持平。",
+            "check_now": "以 q1:b、q1:c 核對 3334−2398＞3137−2232。再以 q1:e、q1:f 核對（3334−681）／21219＞（2398−565）／15378。q1:g 顯示兩期單列特殊營業費用不同，應另核對扣除各期單列項目後的不等式是否仍成立。",
+            "proxy": true,
+            "test": null
+          }
+        }
+      },
+      "spent": 736
+    },
+    "2025-ALK/v2": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "base": {
+          "rounds": [
+            {
+              "edits": {
+                "review.discriminator": "比較第二季（營業費用－燃油費用）／ASM 與（2575－615）／18196。費用率壓力預期前者＞後者，單純運能擴張的解釋容許前者≤後者。（補引 prior:b、prior:c）"
+              },
+              "cost": 659,
+              "errors": [
+                "-2575",
+                "-2897"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2575",
+            "-2897",
+            "18196"
+          ],
+          "unresolved_fields": [
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2575",
+            "-2897"
+          ],
+          "unresolved_fields": [
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 659
+    },
+    "2025-ALK/v5": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-ALK/v6": {
+      "before": [
+        "bear"
+      ],
+      "after": [
+        "bear"
+      ],
+      "attempts": {},
+      "spent": 0
+    },
+    "2025-ALK/v7": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2575",
+            "-2651",
+            "-2897",
+            "15309",
+            "2651",
+            "2897",
+            "322"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip"
+          ]
+        },
+        "bear": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-2575",
+            "-2897",
+            "15309",
+            "18196",
+            "2897",
+            "322"
+          ],
+          "unresolved_fields": [
+            "baseline",
+            "falsifier",
+            "prediction",
+            "review.discriminator",
+            "review.flip",
+            "scale_basis_or_gap"
+          ]
+        }
+      },
+      "spent": 0
+    },
+    "2025-ALK/random": {
+      "before": [],
+      "after": [],
+      "attempts": {
+        "bull": {
+          "rounds": [
+            {
+              "edits": {
+                "review.flip": "以無量價或費用變動、營業利益為 322 作對照。新增費用＜V 時，原條件足以支持增利。新增費用＝實際合併增收時利益持平，新增費用＞實際合併增收時轉為減利。（補引 prior:a）"
+              },
+              "cost": 609,
+              "errors": [
+                "-15309",
+                "-2897",
+                "322"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-15309",
+            "-2897",
+            "322"
+          ],
+          "unresolved_fields": [
+            "conditions[2]",
+            "falsifier",
+            "prediction",
+            "public_metric"
+          ]
+        },
+        "base": {
+          "rounds": [],
+          "stop": "no_progress",
+          "initial_errors": [
+            "-15309",
+            "-2897",
+            "15309",
+            "2651",
+            "322"
+          ],
+          "unresolved_fields": [
+            "falsifier",
+            "prediction",
+            "public_metric"
+          ]
+        },
+        "bear": {
+          "rounds": [
+            {
+              "edits": {
+                "review.rival": "非燃油費用增加就可能吃掉增收。第一季單列特殊營業費用由 34 升至 91，是可辨認的替代來源。（補引 q1:g）",
+                "review.check_now": "用 q1:e、q1:f 核算 681／21219＜565／15378。再用 q1:b、q1:f、q1:g 比較剔除燃油及單列特殊費用後的費用，3334－681－91＞2398－565－34。兩項查核都支持保留非燃油成本解釋。第一季同口徑年增額拆解。總營業費用變化 3334－2398＝936。燃油費用變化 681－565＝116。非燃油營業費用變化 （3334－681）－（2398－565）＝820。"
+              },
+              "cost": 1167,
+              "errors": [
+                "18196"
+              ],
+              "gap": "修補後仍有未能對應引文的數字"
+            }
+          ],
+          "stop": "no_progress",
+          "initial_errors": [
+            "18196",
+            "34",
+            "91"
+          ],
+          "unresolved_fields": [
+            "mechanism"
+          ]
+        }
+      },
+      "spent": 1776
+    }
+  }
+}
