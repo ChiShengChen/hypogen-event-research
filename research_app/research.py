@@ -632,7 +632,11 @@ def render(report):
         lines.extend(render_earnings(report["earnings"], cite))
     else:
         lines.extend(["## 市場預期與估值", ""])
-        lines.extend(f"- {gap}" for gap in report["valuation"]["gaps"])
+        baselines = report.get("forecast_translation", {}).get("baselines", [])
+        if any(b["references"].get("consensus") for b in baselines):
+            lines.append("- 具名共識只反映獲利或營運預期。判斷股價已反映多少，仍需當時股價與可辯護的估值倍數。")
+        else:
+            lines.extend(f"- {gap}" for gap in report["valuation"]["gaps"])
     lines.extend(["", "## 主張索引", ""])
     summaries = {item["id"] for item in report["evidence"] if item["text_format"] == "summary"}
     for claim in report["claims"]:

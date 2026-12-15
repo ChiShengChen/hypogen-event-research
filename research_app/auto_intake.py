@@ -38,6 +38,7 @@ PublicDomain = Annotated[
 
 
 class AutoInput(Schema):
+    baseline_event_at: AwareDatetime | None = None
     industry: bool = Field(default=False, strict=True)
     economic_selection: bool = Field(default=False, strict=True)
     text: str | None = Field(default=None, min_length=1, max_length=MAX_TEXT)

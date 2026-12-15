@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
-  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-translation">
-  <script type="module" src="/workbench-assets/app.js?v=20261215-translation"></script>
+  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-baselines">
+  <script type="module" src="/workbench-assets/app.js?v=20261215-baselines"></script>
 </head>
 <body>
 <div class="shell">
@@ -180,6 +180,11 @@
             <input id="v20-domains" value="sec.gov" placeholder="sec.gov, example.com" disabled required>
           </div>
         </fieldset>
+        <details>
+          <summary>財報基準時間（選填）</summary>
+          <label>事件發生時間（本機時區）<input type="datetime-local" id="baseline-time"></label>
+          <p class="small">有設定基準檔時，只比對事件前已取得的快照。留空則以研究截點為準。</p>
+        </details>
         <div class="auto-limit-row">
           <label for="auto-limit">最多幾題？<small>依可查核的機制決定實際題數。</small></label>
           <input id="auto-limit" type="number" min="1" max="6" step="1" value="6" required>

@@ -14,7 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
-from . import observations, forecast_translation
+from . import observations, forecast_translation, earnings_baseline
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -148,8 +148,8 @@ def create_app(store=None, adapter=None):
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         if payload.public_domains:
-            return db.create(event, selected, live_now=True)
-        return db.create(event, selected)
+            return db.create(event, selected, live_now=True, baseline_event_at=payload.baseline_event_at)
+        return db.create(event, selected, baseline_event_at=payload.baseline_event_at)
 
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,
@@ -258,6 +258,10 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/earnings/consensus")
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
+
+    @app.post("/reports/{id}/revisions/{v}/forecast-translation/baselines")
+    def import_baselines(id: str, v: int, body: earnings_baseline.ImportBook, db=Depends(storage)):
+        return earnings_baseline.import_book(db, id, v, body)
 
     @app.get("/reports/{id}/revisions/{v}/forecast-translation")
     def translation_cards(id: str, v: int, db=Depends(storage)):
