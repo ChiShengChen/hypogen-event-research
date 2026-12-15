@@ -131,3 +131,63 @@ def test_v4_invalid_settings_isolated(monkeypatch, key, bad):
     monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v4")
     with pytest.raises(ValueError):
         configure(identity)
+
+
+@pytest.mark.parametrize("value,restored", [("0", False), ("160", True)])
+def test_marginal_review_and_provenance(monkeypatch, value, restored):
+    from research_app.competing import collect
+    from research_app.research import build_context
+
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v5")
+    monkeypatch.setenv("RESEARCH_TOKEN_VALUE_CHARS", value)
+    monkeypatch.setenv("RESEARCH_TOKEN_CACHE_DISCOUNT", "0")
+    engine = with_generation(Recorder(), "v20")
+    context = build_context(Event.model_validate_json((EXAMPLES / "asml-q3.json").read_bytes()))
+    context["evidence"].append(dict(context["evidence"][0], synthetic=True, id="fake"))
+    _, audit = collect(engine, context)
+    marginal = audit["routing"]["marginal"]
+    assert engine.identity["token_value_chars"] == marginal["value_chars"] == int(value)
+    assert audit["routing"]["choice"] == "stance"
+    assert len(engine.calls) == 5
+    assert engine.calls[-1]["evidence"] == context["evidence"][:-1]
+    assert ("bull" in audit["drafts"]) == restored
+    assert marginal["final"]["omitted"] == (2 if restored else 5)
+    if restored:
+        assert marginal["steps"][0]["restored"] == "asml-annual:competition"
+        assert marginal["steps"][-1]["restored"] is None
+    for call, instruction in zip(engine.calls[:4], engine.instructions):
+        panel = audit["stance_evidence"][call["stance"]]
+        assert panel["included"] == [r["id"] for r in call["evidence"]]
+        assert "fake" not in panel["included"] + panel["omitted"]
+        assert set(panel["protected"]) <= set(panel["included"])
+        assert instruction.endswith(SUBSET_NOTE) == bool(panel["omitted"])
+
+
+def test_marginal_recomputes_after_each_restoration():
+    from research_app.marginal_value import expand
+
+    rows = [dict(id=str(i), quote=q) for i, q in enumerate(
+        ("demand", "new supplier", "supplier", "variable cost", "unrelated"))]
+    packet = dict(event_text="supply chain", evidence=rows)
+
+    def measure(panels):
+        return dict(score=100 * len(panels["bull"]))
+
+    result, audit = expand(packet, {"bull": rows[:1]}, measure, 110)
+    assert [step["restored"] for step in audit["steps"]] == ["1", "3", None]
+    assert audit["steps"][0]["offers"][0]["units"] == 2
+    assert audit["steps"][1]["offers"][0]["units"] == 0
+    assert result["bull"] == [rows[i] for i in (0, 1, 3)]
+    packet["evidence"] = rows * 13
+    assert expand(packet, result, measure, 110)[1]["skipped"] == "large_packet"
+
+
+def test_marginal_config_scoped(monkeypatch):
+    from research_app.token_efficiency import configure
+
+    monkeypatch.setenv("RESEARCH_TOKEN_VALUE_CHARS", "-1")
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v4")
+    configure({})
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v5")
+    with pytest.raises(ValueError, match="VALUE_CHARS"):
+        configure({})

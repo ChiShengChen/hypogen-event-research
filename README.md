@@ -723,6 +723,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
+[V5 逐段補回證據與評測](research/token_efficiency/v5/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v5` 在 V4 後評估每段未選證據。若它能補足某立場缺少的經濟機制，且價值足以抵銷輸入成本，就補回該段。這是關鍵詞規則，改寫措辭可能漏選。
+
 [V4 自動選證與評測](research/token_efficiency/v4/README.md) · 設定 `RESEARCH_TOKEN_EFFICIENCY=v4`。依快取折扣與遺漏代價，在完整證據、共用聯集、各立場精選之間切換。預設不假設快取命中，交叉覆核保留全文。
 
 [V3 分立場選證據與成本比較](research/token_efficiency/v3/README.md) · 設定 `RESEARCH_TOKEN_EFFICIENCY=v3`。V17–V20 各立場起草時可讀不同段落，交叉覆核仍取得全部可見揭露。報告的 `competition.stance_evidence` 列出每個立場看到和略過的段落。四案草稿相對 V2 的可見輸入減少 Live 5.39%、Codex 7.30%，同時減少共用前綴。四段以內與缺乏相反訊號時沿用完整證據。
@@ -736,6 +738,7 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 | `v2` | `evidence-v2` | 壓縮 JSON、共用來源欄位、記錄用量 |
 | `v3` | `stance-v3` | V2 加上四立場起草時的證據篩選 |
 | `v4` | `adaptive-v4` | 自動選證並記錄三種方案的成本 |
+| `v5` | `marginal-v5` | V4 加逐段價值評估與補回紀錄 |
 
 在啟動 API、MCP 或示範程式的環境設定開關。以下用 V20 搭配 Codex 啟動 V2。
 
