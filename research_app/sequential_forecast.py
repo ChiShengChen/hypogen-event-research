@@ -280,10 +280,11 @@ def run(request, as_of, event, previous, base, history, ranking, trace, referenc
 
 def outcome(forecast, target, residuals):
     """Resolve all applied signals plus the decision, against the original frozen comparator."""
-    directions = {}
+    directions, tax = {}, {}
     for driver in forecast["applied"]:
         if driver == "tax_rate":
             rate = tax_rate(target)
+            tax = {"actual_tax_rate": fmt(rate) if rate is not None else None}
             if rate is None:
                 directions[driver] = "unavailable"
                 continue
@@ -297,5 +298,5 @@ def outcome(forecast, target, residuals):
         )
     actual = direction(target.eps, forecast["target_eps"], D(forecast["band_eps"]))
     return dict(
-        driver_directions=directions, actual_verdict=actual, verdict_hit=actual == forecast["verdict"]
+        **tax, driver_directions=directions, actual_verdict=actual, verdict_hit=actual == forecast["verdict"]
     )

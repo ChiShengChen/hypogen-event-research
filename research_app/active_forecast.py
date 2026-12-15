@@ -569,7 +569,7 @@ def freeze(store, report_id, revision, request):
 def settle(store, report_id, revision, key, snapshot):
     record = records(store, report_id, revision).get(key)
     if not record:
-        raise EarningsError("無此版本的 V22 登記")
+        raise EarningsError("無此版本的財報查證登記")
     actual = resolve(
         record["forecast"], snapshot, registered_at=datetime.fromisoformat(record["recorded_at"])
     )
@@ -577,6 +577,7 @@ def settle(store, report_id, revision, key, snapshot):
         if (
             record["actual"]["source"] != actual["source"]
             or record["actual"]["residuals"] != actual["residuals"]
+            or record["actual"].get("actual_tax_rate") != actual.get("actual_tax_rate")
         ):
             raise EarningsError("實績已鎖定，不能以不同申報或數字覆寫")
         return record["actual"]

@@ -1,4 +1,4 @@
-"""Single-quarter SEC inputs shared by historical benchmarks and the V22 evidence reader."""
+"""Single-quarter SEC inputs shared by historical benchmarks and the V22 and V23 evidence readers."""
 
 import argparse
 import json
@@ -217,7 +217,7 @@ def download(ticker, user_agent):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Download a single SEC Company Facts snapshot for V22.")
+    parser = argparse.ArgumentParser(description="Download a single SEC Company Facts snapshot for V22 or V23.")
     parser.add_argument("ticker")
     parser.add_argument("--user-agent", required=True, help="Organization and contact address")
     parser.add_argument("--out", type=Path, required=True)

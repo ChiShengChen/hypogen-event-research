@@ -294,7 +294,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_active(report_id: ReportID, revision: Revision,
                               inputs: ActiveRequest | None = None) -> dict[str, Any]:
-        """List V22 gaps and registered checks or simulate one quarterly signal without any network call."""
+        """List gaps and checks or simulate a quarterly forecast offline. V22 checks up to one signal. Select strategy v23 for up to four steps."""
         path = revision_path(report_id, revision) + "/forecast-translation/active"
         if inputs is None:
             return await request("GET", path)
@@ -310,14 +310,14 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool()
     async def forecast_active_register(report_id: ReportID, revision: Revision, inputs: ActiveRequest,
                                        request_id: str) -> dict[str, Any]:
-        """Recompute and freeze a V22 forecast. Defaults to historical replay."""
+        """Recompute and freeze a V22 or V23 forecast. Defaults to historical replay."""
         path = revision_path(report_id, revision) + "/forecast-translation/active/register"
         return await post("forecast_active_register", request_id, path, serial(inputs))
 
     @mcp.tool()
     async def forecast_active_resolve(report_id: ReportID, revision: Revision, key: MemoID, snapshot: Snapshot,
                                       request_id: str) -> dict[str, Any]:
-        """Resolve a V22 forecast with a new, matching SEC quarter snapshot."""
+        """Resolve a V22 or V23 forecast with a new, matching SEC quarter snapshot."""
         path = revision_path(report_id, revision) + f"/forecast-translation/active/{key}/resolve"
         return await post("forecast_active_resolve", request_id, path, serial(snapshot))
 
