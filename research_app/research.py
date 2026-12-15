@@ -290,7 +290,7 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     ]
     if rejected:
         context["rejected_proposals"] = rejected
-    reviewed = adapter.identity.get("prompt_version") == 17
+    reviewed = getattr(adapter, "prompt_version", None) == 17
     if reviewed:
         generated, report["competition"] = competing.collect(adapter, context)
         if not event.research_target and not report["model_inputs"]:

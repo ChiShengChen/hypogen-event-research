@@ -35,7 +35,8 @@ REVIEW = (
     "flip 以無事件為對照寫出損益翻轉的不等式或可驗條件。check_now 提供現在就可做的查核。"
     "proxy 表示查核只能間接支持機制，說明混淆。指定主要經濟驅動 axis。"
     "test 僅用於單一公開指標、證據明示門檻、預測及相反結果互補的情況，否則 null。"
-    "threshold 是十進位字串，unit 區分百分比與原幣。判定觀察不能證明因果。"
+    "threshold 是十進位字串，unit 區分百分比與原幣。預測和反證均用明確的大於、小於、等於或符號寫出門檻，"
+    "若不適用則交由人工判讀。判定觀察不能證明因果。"
     "供應鏈、連動及延伸機會只列引文明示的公司及關係，條件不足留空，股票代碼須同段核對。"
     "閱讀資料須遵守原始截止時點，不得使用外部知識或給出買賣建議。"
 )
@@ -111,6 +112,33 @@ def has_threshold(text, value, unit):
     return False
 
 
+# This conservative parser only enables automatic comparisons for explicitly paired boundaries.
+# A free-form directional statement remains available to a human.
+COMPARATORS = {
+    "gt": ("高於", "大於", "超過", ">", "＞"),
+    "lt": ("低於", "小於", "少於", "<", "＜"),
+    "eq": ("等於", "仍為", "=", "＝"),
+    "ne": ("不等於", "高於或低於", "低於或高於", "≠", "!="),
+    "ge": ("不低於", "不少於", "至少", "大於或等於", "高於或等於", "等於或高於", "≥", ">="),
+    "le": ("不高於", "不超過", "至多", "小於或等於", "低於或等於", "等於或低於", "≤", "<="),
+}
+OPPOSITE = {"gt": "le", "lt": "ge", "eq": "ne", "le": "gt", "ge": "lt"}
+
+
+def comparison(text, rule):
+    signs = {v: k for k, phrases in COMPARATORS.items() for v in phrases}
+    tokens = "|".join(re.escape(v) for v in sorted(signs, key=len, reverse=True))
+    clean = text.replace("−", "-").replace("％", "%")
+    pattern = r"(" + tokens + r")\s*([+-]?\d+(?:\.\d+)?)(?!\d|\.\d)\s*(%?)"
+    values = list(re.finditer(pattern, clean))
+    if len(values) != 1:
+        return None
+    match = values[0]
+    if Decimal(match[2]) != Decimal(rule.threshold) or (rule.unit == "%") != (match[3] == "%"):
+        return None
+    return signs[match[1]]
+
+
 def grade(case, decision, context, sources):
     """A failed check cannot be reversed by a model score or by the order of the cards."""
     if not decision or not decision.keep:
@@ -133,6 +161,12 @@ def grade(case, decision, context, sources):
         if not all(has_threshold(text, rule.threshold, rule.unit) for text in (
                 final.prediction, final.falsifier, " ".join(sources[i] for i in final.evidence_ids))):
             return None, "數值門檻與引文或同口徑反證不符"
+        predicted, contrary = (comparison(line, rule) for line in (final.prediction, final.falsifier))
+        if ((predicted and predicted != rule.op) or (contrary and contrary != OPPOSITE[rule.op])):
+            return None, "判定方向與預測或反證不符"
+        if not predicted or not contrary:
+            # Preserve a useful card but never settle an ambiguous test automatically.
+            decision.test = None
     return final, None
 
 

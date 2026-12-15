@@ -28,4 +28,4 @@ class Replay(ScenarioCodex):
 
 if __name__ == "__main__":
     report = build_report(Event.model_validate(read("costco.json")), with_generation(Replay(), "v17"))
-    print(report["markdown"])
+    print(report["markdown"].rstrip())
