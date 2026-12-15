@@ -10,7 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from . import stance_evidence, token_efficiency
+from . import stance_evidence, token_efficiency, evidence_verification as ev, evidence_repair
 from .business_linkage import RankedBusinessHypothesis
 from .scenario_research import STANCE_LABELS, ScenarioCase, ScenarioHypotheses, Stance, case_supported
 from .schema import CompanyExposure, Nonempty, Schema, TradeOpportunity
@@ -162,7 +162,7 @@ def comparison(text, rule):
     return signs[match[1]]
 
 
-def grade(case, decision, context, sources):
+def grade(case, decision, context, sources, *, verification=None):
     """A failed check cannot be reversed by a model score or by the order of the cards."""
     if not decision or not decision.keep:
         return None, decision.reason if decision else "缺少唯一覆核決定"
@@ -177,12 +177,19 @@ def grade(case, decision, context, sources):
     extras = (decision.rival, decision.discriminator, decision.check_now, decision.flip)
     if key(decision.rival) == key(final.mechanism) or any(not key(x) for x in extras):
         return None, "缺少可區分的競爭解釋"
-    if unsupported(final, sources, context, extras):
+    if verification is not None:
+        verification.update(ev.verify(final, sources, context, decision))
+        rejected = ev.errors(verification)
+    else:
+        rejected = unsupported(final, sources, context, extras)
+    if rejected:
         return None, "修補後仍有未能對應引文的數字"
     if decision.test is not None:
         rule = decision.test
-        if not all(has_threshold(text, rule.threshold, rule.unit) for text in (
-                final.prediction, final.falsifier, " ".join(sources[i] for i in final.evidence_ids))):
+        texts = (final.prediction, final.falsifier, " ".join(sources[i] for i in final.evidence_ids))
+        if verification is not None:
+            texts = tuple(ev.normalize(ev.CITATION.sub(" ", t), int(context["as_of"][:4])) for t in texts)
+        if not all(has_threshold(text, rule.threshold, rule.unit) for text in texts):
             return None, "數值門檻與引文或同口徑反證不符"
         predicted, contrary = (comparison(line, rule) for line in (final.prediction, final.falsifier))
         if ((predicted and predicted != rule.op) or (contrary and contrary != OPPOSITE[rule.op])):
@@ -208,6 +215,8 @@ def collect(engine, context):
     packet["evidence"] = evidence
     sources = {r["id"]: r["quote"] for r in evidence}
     drafts, gaps, flags, errors = {}, {}, {}, []
+    enhanced = engine.identity.get("evidence_verification") == ev.PROFILE
+    verification = {}
     profile = engine.identity.get("token_efficiency")
     routed = profile in (token_efficiency.V4, token_efficiency.V5, token_efficiency.V6, token_efficiency.V7)
     selective = routed or profile == token_efficiency.V3
@@ -238,7 +247,8 @@ def collect(engine, context):
                 gaps[side] = "草稿引用該立場未收到的證據，未納入覆核。"
                 continue
             drafts[side] = proposal.case
-            flags[side] = unsupported(proposal.case, sources, packet)
+            flags[side] = (ev.errors(ev.verify(proposal.case, sources, packet)) if enhanced
+                           else unsupported(proposal.case, sources, packet))
         if len(errors) == len(STANCE_LABELS):
             raise AdapterError("V17 四個立場均未能生成，請檢查模型連線與格式")
     else:
@@ -254,13 +264,23 @@ def collect(engine, context):
     counts = Counter(i.stance for i in review.items) if review else {}
     decisions = {i.stance: i for i in review.items if counts[i.stance] == 1} if review else {}
     valid = {}
+    config = engine.identity.get("evidence_repair")
+    loop = evidence_repair.Loop(config, packet) if enhanced and config else None
+    repaired = set()
     for side, case in drafts.items():
-        final, gap = grade(case, decisions.get(side), packet, sources)
+        final, gap = grade(case, decisions.get(side), packet, sources,
+                           verification=verification.setdefault(side, {}) if enhanced else None)
+        if loop and gap and ev.errors(verification[side]):
+            result = loop.run(side, case, decisions[side], verification[side], packet, sources, grade)
+            if result:
+                final, decisions[side], verification[side] = result
+                repaired.add(side)
+                gap = None
         if gap:
             gaps[side] = gap
         else:
             valid[side] = final
-    ordered = sorted(valid, key=lambda s: rank_key(valid[s], decisions[s]))
+    ordered = sorted(valid, key=lambda s: (s in repaired, rank_key(valid[s], decisions[s])))
     accepted, used_mechanisms, used_predictions = {}, set(), set()
     for side in ordered:
         case = valid[side]
@@ -276,6 +296,11 @@ def collect(engine, context):
     audit = dict(drafts=raw, flags=flags, gaps=gaps, errors=errors,
                  review={s: i.model_dump(mode="json") for s, i in decisions.items()},
                  calls=(4 if evidence else 0) + int(review is not None), accepted=list(accepted))
+    if loop:
+        loop.audit["retained"] = sorted(repaired.intersection(accepted))
+        audit["evidence_repair"] = loop.audit
+    if enhanced:
+        audit["evidence_verification"] = dict(profile=ev.PROFILE, fields=verification)
     if routing:
         audit["routing"] = routing
     if selective:
@@ -416,6 +441,11 @@ def summary_lines(report):
     lines = ["", "## V17 交叉覆核", "",
              f"獨立起草 {len(audit['drafts'])} 條，通過 {len(audit['accepted'])} 條。"
              "先查直接指標、數值門檻和較早可核對的劇本，同類驅動延後。順位不代表機率或報酬。", ""]
+    if "evidence_repair" in audit:
+        repairs = audit["evidence_repair"]
+        lines.append(f"本機證據修復查核 {len(repairs['attempts'])} 條，額外保留 {len(repairs['retained'])} 條。")
+        for side in repairs["retained"]:
+            lines.append(f"- {STANCE_LABELS[side]}補強後查核　{audit['review'][side]['check_now']}")
     for s, reason in audit["gaps"].items():
         lines.append(f"- {STANCE_LABELS[s]}暫緩　{reason}")
     lines.extend(["", "### 財務情境與預期差", "", "以下依輸入假設獨立試算，沒有將劇本視為已實現的預測。"])
