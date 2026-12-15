@@ -1,4 +1,5 @@
 """Three-arm frozen quick-input packets. No product or historical answer is modified."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -42,52 +43,56 @@ def sample(case):
     if case in ("S1", "S2"):
         text = {
             "S1": "某大型雲端服務商宣布推出自研 AI 晶片。",
-            "S2": "某車用連接器廠因停電宣布主廠停線四週。車廠表示手上還有六週庫存，第二供應商已完成認證，未公布本季分單。"
+            "S2": "某車用連接器廠因停電宣布主廠停線四週。車廠表示手上還有六週庫存，第二供應商已完成認證，未公布本季分單。",
         }[case]
         day = "2024-10-15T23:59:59Z"
     elif case == "S3":
         e = LINKS["H-02"]["event"]
-        text = "".join(x for k,x in e["documents"][0]["paragraphs"].items() if k != "original")
+        text = "".join(x for k, x in e["documents"][0]["paragraphs"].items() if k != "original")
         day = e["as_of"]
     else:
         assert case == "S4"
-        e = read(HERE.parents[2]/"research_app/examples/asml-q3.json")
+        e = read(HERE.parents[2] / "research_app/examples/asml-q3.json")
         text = "".join(e["documents"][0]["paragraphs"].values())
         day = e["as_of"]
     return AutoInput(text=text, as_of=day, max_questions=2)
 
 
 def event(case, arm):
-    return to_event(sample(case).model_copy(update={"industry":arm=="industry"}))
+    return to_event(sample(case).model_copy(update={"industry": arm == "industry"}))
 
 
 def packet(group, arm):
-    schema, instruction = original.ARMS["v18" if arm=="v18" else "v19"]
-    inputs={}
+    schema, instruction = original.ARMS["v18" if arm == "v18" else "v19"]
+    inputs = {}
     for key in GROUPS[group]:
-        report=build_context(event(key, arm))
-        inputs[key]=context(report, 2)
-        if arm=="industry":
-            inputs[key]["industry"]=discover(report)
-    return dict(instruction=instruction+(PROMPT if arm=="industry" else ""), format=FORMAT,
-                data=inputs, response_schema=schema.model_json_schema())
+        report = build_context(event(key, arm))
+        inputs[key] = context(report, 2)
+        if arm == "industry":
+            inputs[key]["industry"] = discover(report)
+    return dict(
+        instruction=instruction + (PROMPT if arm == "industry" else ""),
+        format=FORMAT,
+        data=inputs,
+        response_schema=schema.model_json_schema(),
+    )
 
 
 def jobs():
     for i, arms in enumerate(ORDER):
         for j, arm in enumerate(arms):
-            yield f"g{i*3+j+1}",i,arm
+            yield f"g{i*3+j+1}", i, arm
 
 
 def prepare(where):
-    where.mkdir(parents=True,exist_ok=True)
-    manifest={}
+    where.mkdir(parents=True, exist_ok=True)
+    manifest = {}
     for job, group, arm in jobs():
-        p=packet(group,arm)
-        write(where/f"{job}.json",p)
-        manifest[job]=dict(arm=arm,cases=GROUPS[group],sha256=digest(p),chars=len(compact(p)))
-    write(HERE/"requests.json",manifest)
+        p = packet(group, arm)
+        write(where / f"{job}.json", p)
+        manifest[job] = dict(arm=arm, cases=GROUPS[group], sha256=digest(p), chars=len(compact(p)))
+    write(HERE / "requests.json", manifest)
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     prepare(Path(sys.argv[1]))

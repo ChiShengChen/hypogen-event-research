@@ -1,0 +1,200 @@
+{
+  "rejections": [
+    {
+      "case": "D10",
+      "arm": "v18",
+      "batch": "g3",
+      "index": 1,
+      "question": "若部門利益降幅屬實，將售價與製造成本的影響相加後，是否仍能緩衝量縮？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "7.07",
+          "unit": "億美元"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "v18",
+      "batch": "g7",
+      "index": 0,
+      "question": "若兩季總額及第三季 EUV 數字屬實，EUV 是否占總接單減額過半？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "-2934",
+          "unit": "百萬歐元"
+        },
+        {
+          "value": "50",
+          "unit": "%"
+        },
+        {
+          "value": "52.7",
+          "unit": "%"
+        },
+        {
+          "value": "1400",
+          "unit": "百萬歐元"
+        },
+        {
+          "value": "2867",
+          "unit": "百萬歐元"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "v18",
+      "batch": "g7",
+      "index": 1,
+      "question": "若指引核實，2025 年每元收入毛利能否使全年毛利達到中點試算值？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "0.52",
+          "unit": "億歐元"
+        },
+        {
+          "value": "318.87",
+          "unit": "億歐元"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "v19",
+      "batch": "g8",
+      "index": 0,
+      "question": "若總淨訂單確實季減，EUV 金額下降是否占總減額過半？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "-2934",
+          "unit": "百萬歐元"
+        },
+        {
+          "value": "52.7",
+          "unit": "%"
+        },
+        {
+          "value": "1400",
+          "unit": "百萬"
+        },
+        {
+          "value": "1467",
+          "unit": "百萬"
+        },
+        {
+          "value": "2867",
+          "unit": "百萬"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "v19",
+      "batch": "g8",
+      "index": 1,
+      "question": "若指引屬實，從兩項中點分別壓至各自下限，營收變動對全年毛利的影響是否較大？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "3.25",
+          "unit": "億"
+        },
+        {
+          "value": "13",
+          "unit": "億"
+        },
+        {
+          "value": "16",
+          "unit": "億"
+        },
+        {
+          "value": "25",
+          "unit": "億歐元"
+        },
+        {
+          "value": "56.33",
+          "unit": "%"
+        },
+        {
+          "value": "153",
+          "unit": "億"
+        },
+        {
+          "value": "300",
+          "unit": "億"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "industry",
+      "batch": "g9",
+      "index": 0,
+      "question": "若兩季數字與季減均獲核實，EUV 是否貢獻超過一半淨新增訂單降幅？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "52.7",
+          "unit": "%"
+        },
+        {
+          "value": "1400",
+          "unit": "百萬歐元"
+        },
+        {
+          "value": "2867",
+          "unit": "百萬歐元"
+        },
+        {
+          "value": "2934",
+          "unit": "百萬歐元"
+        }
+      ]
+    },
+    {
+      "case": "S4",
+      "arm": "industry",
+      "batch": "g9",
+      "index": 1,
+      "question": "若兩次可比展望均存在且中點毛利下修，營收規模造成的毛利減額是否大於毛利率造成的減額？",
+      "reason": "金額或比例未能對應引文或試算",
+      "unmatched": [
+        {
+          "value": "325",
+          "unit": "億"
+        }
+      ]
+    }
+  ],
+  "arithmetic_checks": {
+    "deere": "7.07",
+    "bookings_millions": 2934,
+    "euv_threshold_millions": 2867,
+    "midpoint_gross_profit": "169.00"
+  },
+  "unit_only_sensitivity": {
+    "case": "S4",
+    "arm": "industry",
+    "index": 1,
+    "field": "profit_flip",
+    "replace": [
+      "325 億時",
+      "325 億歐元時"
+    ],
+    "before": {
+      "selected": 0,
+      "shown": 0,
+      "rejected": 2
+    },
+    "after": {
+      "selected": 0,
+      "shown": 1,
+      "rejected": 1
+    }
+  }
+}
