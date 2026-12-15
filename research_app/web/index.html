@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
   <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-joint">
-  <script type="module" src="/workbench-assets/app.js?v=20261215-joint"></script>
+  <script type="module" src="/workbench-assets/app.js?v=20261215-v16"></script>
 </head>
 <body>
 <div class="shell">
@@ -119,6 +119,14 @@
     <button type="button" data-input="json" aria-pressed="false">事件 JSON</button>
   </div>
   <form id="event-form">
+    <div id="generation-field" hidden>
+      <label for="generation">假說生成版本</label>
+      <select id="generation">
+        <option value="">沿用伺服器設定</option>
+        <option value="v12">V12 · 原稿順序</option>
+        <option value="v16">V16 · 競爭假說與聯合選擇（實驗）</option>
+      </select>
+    </div>
     <div id="simple-input">
       <label for="intake">事件敘述</label>
       <textarea id="intake" required rows="4" placeholder="描述已發生的事件、研究標的與關鍵問題。"></textarea>

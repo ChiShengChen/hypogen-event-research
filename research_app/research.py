@@ -274,6 +274,12 @@ def build_report(event, adapter, inputs=None, *, discovery=None):
     report = build_context(event, inputs)
     if event.earnings_plan is not None:
         validate_plan(event.earnings_plan, event.as_of, report["evidence"])
+    populate_hypotheses(event, report, adapter)
+    return finish_report(event, adapter, report, discovery)
+
+
+def populate_hypotheses(event, report, adapter, *, rejected=None):
+    """Fill the hypothesis sections using the same evidence and validation on each pass."""
     context = {key: report[key] for key in ("event_text", "as_of", "target", "horizon", "supply_edges")}
     context["evidence"] = [item for item in report["evidence"] if item["kind"] != "scenario"]
     visible = {item["id"] for item in context["evidence"]}
@@ -281,6 +287,8 @@ def build_report(event, adapter, inputs=None, *, discovery=None):
         claim for claim in report["claims"]
         if claim["id"] not in {"lots", "eps"} and claim.get("evidence_id", "") in visible | {""}
     ]
+    if rejected:
+        context["rejected_proposals"] = rejected
     generated = adapter.hypotheses(context)
     hypotheses = generated.hypotheses
     ids = {claim["id"] for claim in context["claims"]}
@@ -333,6 +341,9 @@ def build_report(event, adapter, inputs=None, *, discovery=None):
         report["stance_cases"] = verify_stance_cases(generated, report, context["evidence"], company_key)
     report["adapter"] = adapter.identity
     report["report_version"] = REPORT_VERSION
+
+
+def finish_report(event, adapter, report, discovery):
     if discovery is not None:
         report["discovery"] = discovery
     if event.earnings_plan is not None:
@@ -388,8 +399,10 @@ def shortlist_lines(report, cite):
     candidates = {item["id"]: item for item in shortlist["candidates"]}
     selected = [candidates[key] for key in shortlist["selected_ids"] if key in candidates]
     remaining = [item for key, item in candidates.items() if key not in shortlist["selected_ids"]]
-    lines = ["", "## 跨欄假說清單", "",
-             "依原稿欄位順序整理，先列至多三項；完整候選與原始假說保留。引用可追溯，推論待覆核。", ""]
+    note = ("V16 依預設先驗與查核前的聯合效用選取，允許保留判斷。查核後的選擇請見聯合決策。"
+            if shortlist["selection_method"] == "joint_prior" else
+            "依原稿欄位順序整理，先列至多三項；完整候選與原始假說保留。引用可追溯，推論待覆核。")
+    lines = ["", "## 跨欄假說清單", "", note, ""]
 
     def card_lines(item):
         source = labels.get(item["source_field"], item["source_field"])

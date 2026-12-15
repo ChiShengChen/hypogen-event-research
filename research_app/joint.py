@@ -146,7 +146,8 @@ def any_term(coeff, indices, weight):
 
 
 class Optimizer:
-    def __init__(self, plan, cards):
+    def __init__(self, plan, cards, *, prefer_disagreement=False):
+        self.prefer_disagreement = prefer_disagreement
         self.plan = plan
         self.q = plan.instruments
         self.ids = [q.id for q in self.q]
@@ -255,6 +256,12 @@ class Optimizer:
                     outcomes=outcomes,
                 )
             )
+        # The V16 tie break preserves the cost threshold and maximized utility.
+        # Measure which choices would change, without treating stances as exclusive.
+        if self.prefer_disagreement:
+            for row in scores:
+                choices = {o["outcome"]: set(o["selected_ids"]) for o in row["outcomes"]}
+                row["changed_ids"] = sorted(choices.get("support", set()) ^ choices.get("contradict", set()))
         winner = None
         for row in scores:
             if (
@@ -265,7 +272,10 @@ class Optimizer:
                     or row["net"] > winner["net"] + EPS
                     or (
                         abs(row["net"] - winner["net"]) <= EPS
-                        and row["one_step_net"] > winner["one_step_net"] + EPS
+                        and (row["one_step_net"] > winner["one_step_net"] + EPS
+                             or (self.prefer_disagreement
+                                 and abs(row["one_step_net"] - winner["one_step_net"]) <= EPS
+                                 and len(row["changed_ids"]) > len(winner["changed_ids"])))
                     )
                 )
             ):

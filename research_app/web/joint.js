@@ -56,7 +56,7 @@ function network(data, alias, node) {
   return area;
 }
 
-export function renderJoint(body, {report, node, request, fields}) {
+export function renderJoint(body, {report, node, request, fields, loadReport}) {
   const base = `/reports/${encodeURIComponent(report.report_id)}/revisions/${report.revision}/joint`;
   const panel = node("section",null,"joint");
   const status = node("p","正在計算聯合決策…","form-note");
@@ -92,6 +92,7 @@ export function renderJoint(body, {report, node, request, fields}) {
     try {
       const data=await request(base+suffix,payload);
       if (panel.isConnected) {
+        if (suffix === "/regenerate") return await loadReport(data.report_id, data.revision);
         draw(data);
         status.textContent=payload ? "已另存決策 v"+data.version+"，原始報告不變。" : "";
       }
@@ -157,12 +158,19 @@ export function renderJoint(body, {report, node, request, fields}) {
     let recordButton;
     if (!q) {
       right.append(node("h3","停止追問"),node("p",reasons[data.reason],"notice"));
+      if (data.can_regenerate && !older) {
+        right.append(node("p","所有合格候選已記錄反證。沿用原始證據，保留舊版，另建新稿。","small"),
+          button("重新生成假說（呼叫模型一次）",()=>load("/regenerate",{token:data.token})));
+      }
     } else {
       const c=index.get(q.id);
       right.append(node("span","下一個查核點 · "+alias(q.id),"section-kicker"),node("h3",c.prediction),
         fields([["反駁條件",c.invalidation],["查核方式",c.public_check || c.condition],
           ["查核成本",num(q.cost)],["單步淨值",num(q.one_step_net)],
           ...(data.plan.depth===2 ? [["兩步淨值",num(q.net)]] : [])]));
+      if (q.changed_ids?.length) {
+        right.append(node("p","支持和反駁會改變以下假說的入選結果　"+names(q.changed_ids),"small"));
+      }
       for (const branch of q.outcomes) {
         const next=branch.next_id ? "，再查 "+alias(branch.next_id) : "";
         right.append(node("p",`${labels[branch.outcome]} · ${pct(branch.probability)}　→　${names(branch.selected_ids)}${next}`,"small"));

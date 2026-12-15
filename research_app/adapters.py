@@ -1,3 +1,4 @@
+from copy import copy
 import json
 import os
 import subprocess
@@ -501,12 +502,39 @@ class LinkedFixture(Fixture):
                                 business_linkage_gap="本機示範未生成業務連動。請使用模型模式分析可查核的公開披露。")
 
 
+V16_EXTRA = (
+    "先比較競爭解釋，找出能讓兩者判斷分歧的公開觀察。寫明無事件基準與變動的損益項，"
+    "適用時以價格、數量、單位成本或固定成本推導損益翻轉條件。缺數字時用符號或方向，"
+    "列明缺項。優先選能以一次查核排除一種解釋的預測。"
+)
+
+
+def with_generation(engine, generation=None):
+    """Override one request without mutating a shared client or its cache identity."""
+    if generation is None:
+        return engine
+    if generation not in ("v12", "v16"):
+        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12 or v16")
+    if not isinstance(engine, ScenarioResearchGeneration):
+        raise ValueError("切換假說版本需要 codex 或 live 模式")
+    selected = copy(engine)
+    selected.prompt_version = int(generation[1:])
+    selected.identity = {**engine.identity, "prompt_version": selected.prompt_version}
+    selected.hypothesis_extension = type(engine).hypothesis_extension
+    if generation == "v16":
+        selected.hypothesis_extension += "\n" + V16_EXTRA
+    return selected
+
+
 def configured_adapter():
     mode = os.getenv("RESEARCH_MODE", "fixture")
+    version = os.getenv("RESEARCH_HYPOTHESIS_VERSION")
     if mode == "fixture":
+        if version not in (None, "v12"):
+            raise ValueError("離線範例不支援假說生成版本切換")
         return LinkedFixture()
     if mode == "live":
-        return ScenarioLive()
+        return with_generation(ScenarioLive(), version)
     if mode == "codex":
-        return ScenarioCodex()
+        return with_generation(ScenarioCodex(), version)
     raise ValueError("RESEARCH_MODE must be fixture, live, or codex")

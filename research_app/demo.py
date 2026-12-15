@@ -1,10 +1,11 @@
 import argparse
 import json
+import os
 from datetime import datetime
 from difflib import unified_diff
 from pathlib import Path
 
-from .adapters import AdapterError, LinkedFixture, ScenarioCodex, ScenarioLive
+from .adapters import AdapterError, LinkedFixture, ScenarioCodex, ScenarioLive, with_generation
 from .schema import Event, Question
 from .store import Store
 
@@ -15,12 +16,18 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--codex", action="store_true")
+    parser.add_argument("--generation", choices=["v12", "v16"])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     fixtures = Path(__file__).parent / "fixtures"
     event = Event.model_validate_json((fixtures / "shutdown.json").read_text(encoding="utf-8"))
     db = Store(args.output / "research.sqlite3")
     engine = ScenarioCodex() if args.codex else ScenarioLive() if args.live else LinkedFixture()
+    if args.generation or args.live or args.codex:
+        try:
+            engine = with_generation(engine, args.generation or os.getenv("RESEARCH_HYPOTHESIS_VERSION"))
+        except ValueError as exc:
+            parser.error(str(exc))
     evidence_check = None
     extra_reports = {}
     try:
