@@ -719,6 +719,30 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ## 本機執行
 
+### Token efficiency 開關
+
+在啟動 API、MCP 或示範程式的環境設定 `RESEARCH_TOKEN_EFFICIENCY=on`，預設為 `off`。以下用 V20 搭配 Codex 啟動服務。
+
+```bash
+RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=on \
+  python -m uvicorn research_app.api:app --host 127.0.0.1 --port 8000
+```
+
+切換後重新啟動服務。查詢 `GET /workbench/config` 的 `token_efficiency`，確認為 `compact-v1` 或 `off`。開關獨立於生成版本，套用到 Live 和 Codex 的模型請求，包含 Codex 搜尋。離線 fixture 顯示 off。啟用後使用獨立的報告與供應鏈查詢快取，首次切換可能需要重新生成。關閉時沿用原快取身分。
+
+[第一版](research_app/token_efficiency.py)移除 JSON 分隔符旁的空白，schema 直接使用 Unicode。字串內的空白、引文、數字、欄位和驗證限制都保留。模型的閱讀格式會改變，答案品質仍需配對盲評。
+
+[離線重算](benchmarks/token_efficiency.py)使用 D01–D15 的公告建立初始情境，計算每版出題一步的 15 案合計。安裝選用的 `tiktoken==0.14.0` 後執行 `python -m benchmarks.token_efficiency`。首次取得 o200k_base 詞表需連網。Live 計入兩則訊息正文，Codex 計入標準輸入。CLI 另交的 schema 檔、平台包裝、其他輪次、搜尋結果、推理與輸出均在統計範圍外。
+
+| 版本 | Live 關 → 開 | 節省 | Codex 關 → 開 | 節省 |
+| --- | ---: | ---: | ---: | ---: |
+| V18 | 29,610 → 25,595 | 13.56% | 16,620 → 16,055 | 3.40% |
+| V19 | 47,550 → 41,450 | 12.83% | 26,205 → 25,640 | 2.16% |
+| V20 | 62,798 → 54,887 | 12.60% | 35,003 → 34,292 | 2.03% |
+
+另用 V18 封存的 D04、D06、D10、D12 重播四立場草稿、交叉覆核和出題，每案六次呼叫。24 次可見輸入合計，Live 從 44,910 降至 37,939（−15.52%），Codex 從 23,298 降至 21,763（−6.59%）。重播沿用舊答案建立下一輪輸入，與上表的單步口徑分開計算。
+
+
 使用 Python 3.11 以上。若專案所在磁碟不支援符號連結，可把虛擬環境建在支援符號連結的位置。
 
 ```bash
