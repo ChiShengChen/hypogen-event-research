@@ -8,6 +8,7 @@ import re
 from openpyxl import Workbook
 from openpyxl.styles import Alignment
 
+from .earnings_baseline import panel_text
 from .forecast_translation import LABELS, view
 from .memo_export import finish, text_cells
 
@@ -42,6 +43,7 @@ def workbook(report, forecasts):
             "引文",
             "原稿截止",
             "報告版本",
+            "原比較基準",
         ],
     )
     append(
@@ -132,7 +134,48 @@ def workbook(report, forecasts):
                 ],
             )
 
+    def reverse(item, code, cutoff):
+        for group in item.get("reverse_checks", []):
+            for c in group["checks"]:
+                append(
+                    cases,
+                    [
+                        code,
+                        "優先查核" if c["priority"] else "共識反推",
+                        c.get("question", c["label"]),
+                        group["notice"],
+                        c["reason"],
+                        c["public_check"],
+                        c.get("falsifier"),
+                        "目標營業利益 = (EPS × 稀釋股數 − 稅後其他) ÷ (1 − 稅率)",
+                        group.get("input_source"),
+                        group["source"],
+                        cutoff,
+                        f"{report['report_id']} / {report['revision']}",
+                    ],
+                )
+        if src := item.get("product_source"):
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    src["source"],
+                    src["published_at"],
+                    src["obtained_at"],
+                    json.dumps(src["product"], ensure_ascii=False),
+                    "product",
+                ],
+            )
+
     data = view(report)
+    if record := report.get("v21"):
+        from .enrichment import LABELS as supplement_labels
+        extra = book.create_sheet("V21 補強")
+        append(extra, ["編號", "原稿", "狀態", *supplement_labels.values(), "快照"])
+        for item in record["items"]:
+            append(extra, [item["card_id"], item["prediction"], item["reason"] or "採用",
+                           *[(item["supplement"] or {}).get(k) for k in supplement_labels], record["fingerprint"]])
     for c in data["cards"]:
         append(
             cases,
@@ -149,6 +192,7 @@ def workbook(report, forecasts):
                 "、".join(c["evidence_ids"]),
                 report["as_of"],
                 f"{report['report_id']} / {report['revision']}",
+                c.get("baseline"),
             ],
         )
         numbers(c, c)
@@ -156,6 +200,52 @@ def workbook(report, forecasts):
         code = f"B{i}"
         key = b["key"]
         update = b.get("event_update", {})
+        reverse(b, code, b["cutoff"])
+        if q := b.get("remaining_quarter"):
+            src = q["source"]
+            append(
+                cases,
+                [
+                    code,
+                    "第四季門檻",
+                    q["question"],
+                    "全年沿用九個月稀釋加權平均股數",
+                    None,
+                    "年報稀釋 EPS 與分子、加權股數",
+                    "假設改變須重算",
+                    "全年目標 EPS × 假設股數 − 前三季稀釋分子",
+                    "、".join(b["gaps"]),
+                    code,
+                    b["cutoff"],
+                    f"{report['report_id']} / {report['revision']}",
+                ],
+            )
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    src["source"],
+                    src["published_at"],
+                    src["obtained_at"],
+                    json.dumps(src["nine_months"], ensure_ascii=False),
+                    "nine_months",
+                ],
+            )
+        if change := b.get("consensus_change"):
+            prior = change["previous"]
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    prior["source"],
+                    prior["published_at"],
+                    prior["obtained_at"],
+                    panel_text("eps", prior) + "，至本次變動 " + change["delta"],
+                    "prior_consensus",
+                ],
+            )
         if b.get("question"):
             append(
                 cases,
@@ -256,7 +346,7 @@ def workbook(report, forecasts):
                         ref["source"],
                         ref["published_at"],
                         ref["obtained_at"],
-                        f"{ref['provider']} {metric} {ref['low']} ~ {ref['high']}",
+                        f"{ref['provider']} {panel_text(metric,ref)}",
                         kind,
                     ],
                 )
@@ -278,6 +368,7 @@ def workbook(report, forecasts):
             continue
         key = f["key"]
         numbers(t, key, f["id"])
+        reverse(t, f["id"], report["as_of"])
         resolution = f["resolution"] or {}
         observation = resolution.get("observation", {})
         comparison = resolution.get("comparison", {})

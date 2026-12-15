@@ -28,6 +28,44 @@ class History(Schema):
     tax_rate: Rate
 
 
+class Panel(Schema):
+    """A surveyed *mean* with a separately reported median, not a low/high range."""
+
+    count: Annotated[int, Field(strict=True, gt=0)]
+    median: Amount
+    release_date: date | None = None
+    sha256: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
+class NineMonths(Schema):
+    """Calendar year-to-date, consolidated. Use the diluted EPS numerator, not rounded EPS."""
+
+    period_end: date
+    revenue: Annotated[Amount, Field(gt=0)]
+    diluted_numerator: Amount
+    diluted_shares: Annotated[Amount, Field(gt=0)]
+
+
+class ProductRange(Schema):
+    low: Annotated[Amount, Field(ge=0)]
+    high: Annotated[Amount, Field(ge=0)]
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.low > self.high:
+            raise ValueError("產品區間上下限錯置")
+        return self
+
+
+class Product(Schema):
+    name: Nonempty
+    unit: Nonempty
+    recognized: ProductRange
+    net_price: ProductRange
+    unit_cogs: ProductRange
+    other_gross_profit: Amount
+
+
 class Record(Schema):
     issuer: Nonempty
     period_end: date
@@ -39,7 +77,10 @@ class Record(Schema):
     obtained_at: AwareDatetime
     source: Nonempty
     provider: Nonempty
-    kind: Literal["history", "issuer_guidance", "consensus"]
+    kind: Literal["history", "issuer_guidance", "consensus", "nine_months", "product"]
+    product: Product | None = None
+    panel: Panel | None = None
+    nine_months: NineMonths | None = None
     history: History | None = None
     metric: Literal["revenue", "gross_margin", "eps"] | None = None
     low: Amount | None = None
@@ -52,6 +93,37 @@ class Record(Schema):
             raise ValueError("來源須為無登入資訊的 HTTPS 網址")
         if self.obtained_at < self.published_at:
             raise ValueError("取得時間不得早於公開時間")
+        if self.panel and (
+            (self.panel.release_date and self.panel.release_date > self.published_at.date())
+            or self.kind != "consensus"
+            or self.high != self.low
+            or (self.metric == "revenue" and self.panel.median <= 0)
+            or (self.metric == "gross_margin" and self.panel.median > 1)
+        ):
+            raise ValueError("樣本數與中位數限用於單點平均共識")
+        if self.kind == "product":
+            if not self.product or any(
+                item is not None
+                for item in (self.nine_months, self.history, self.metric, self.low, self.high)
+            ):
+                raise ValueError("產品範圍需單獨列出量價成本與其餘產品毛利")
+            return self
+        if self.product:
+            raise ValueError("產品範圍須獨立提供")
+        if self.kind == "nine_months":
+            if (
+                not self.nine_months
+                or self.history
+                or self.duration != "year"
+                or self.period_end != date(self.period_end.year, 12, 31)
+                or self.nine_months.period_end != date(self.period_end.year, 9, 30)
+                or self.published_at.date() < self.nine_months.period_end
+                or any(x is not None for x in (self.metric, self.low, self.high))
+            ):
+                raise ValueError("前三季實績須為同一曆年的九月底累計數")
+            return self
+        if self.nine_months:
+            raise ValueError("前三季實績須獨立提供")
         if self.kind == "history":
             if not self.history or any(x is not None for x in (self.metric, self.low, self.high)):
                 raise ValueError("歷史基準須有獨立的同期財報")
@@ -168,7 +240,16 @@ def select(rows, gaps, label):
     def signature(r):
         if r.get("history"):
             return History.model_validate(r["history"])
-        return (Decimal(r["low"]), Decimal(r["high"]))
+        if r.get("product"):
+            return Product.model_validate(r["product"])
+        if r.get("nine_months"):
+            return NineMonths.model_validate(r["nine_months"])
+        panel = r.get("panel")
+        return (
+            Decimal(r["low"]),
+            Decimal(r["high"]),
+            (panel["count"], Decimal(panel["median"])) if panel else None,
+        )
 
     if any(signature(r) != signature(same[0]) for r in same[1:]):
         gaps.append(label + "同一時點有衝突，暫不使用")
@@ -184,7 +265,7 @@ def band(row):
         "mid": fmt((lo + hi) / 2),
         **{
             k: row[k]
-            for k in ("provider", "source", "published_at", "obtained_at", "evidence_ids")
+            for k in ("provider", "source", "published_at", "obtained_at", "evidence_ids", "panel")
             if k in row
         },
     }
@@ -197,6 +278,7 @@ def gap(eps, reference):
         model_eps=fmt(eps),
         consensus=reference,
         vs_mid=fmt(eps - mid),
+        **({"vs_median": fmt(eps - Decimal(reference["panel"]["median"]))} if reference.get("panel") else {}),
         vs_low=fmt(eps - low),
         vs_high=fmt(eps - high),
         relation="above" if eps > high else "below" if eps < low else "within",
@@ -288,6 +370,39 @@ def groups(report, issuer, cutoff):
     return buckets
 
 
+def remaining_quarter(key, actual, eps, sales):
+    """Translate a fixed FY target to the remaining diluted numerator. Do not add per-period EPS."""
+    ytd = actual["nine_months"]
+    shares = Decimal(ytd["diluted_shares"])
+    earned = Decimal(ytd["diluted_numerator"])
+
+    def needed(k):
+        return fmt(Decimal(eps[k]) * shares - earned)
+
+    amount = needed("mid")
+    value = {
+        "source": actual,
+        "assumed_fy_diluted_shares": fmt(shares),
+        "target_eps": eps["mid"],
+        "required_diluted_numerator": amount,
+        "required_at_low": needed("low"),
+        "required_at_high": needed("high"),
+        "predates_interim": instant(eps["published_at"]) < instant(actual["published_at"]),
+        "per_million_shares": fmt(Decimal(eps["mid"]) * 1000000),
+    }
+    if sales and all(sales[k] == eps[k] for k in ("provider", "source", "published_at")):
+        revenue = Decimal(sales["mid"]) - Decimal(ytd["revenue"])
+        if revenue > 0:
+            value["required_revenue"] = fmt(revenue)
+    unit = key["currency"]
+    year = key["period_end"][:4]
+    value["question"] = (
+        f"{key['issuer']} {year} 年若沿用前三季稀釋加權平均股數 {shares:,f} 股，"
+        f"第四季對稀釋 EPS 分子的貢獻能否達 {Decimal(amount):,f} {unit}，使全年 EPS 達到 {eps['mid']} {unit}？"
+    )
+    return value
+
+
 def calculate(key, rows, cutoff, timing):
     gaps = []
     refs = {}
@@ -348,6 +463,38 @@ def calculate(key, rows, cutoff, timing):
         references=refs,
         gaps=gaps,
     )
+    if eps_ref:
+        products = [r for r in rows if r["kind"] == "product"]
+        if len({(r["product"]["name"], r["product"]["unit"]) for r in products}) > 1:
+            gaps.append("同一期間含不同品項或計量單位，請分開試算。")
+        elif item := select(products, gaps, "量價成本"):
+            out["product_source"] = item
+        interim = select([r for r in rows if r["kind"] == "nine_months"], gaps, "前三季實績")
+        if interim:
+            out["remaining_quarter"] = remaining_quarter(
+                key, interim, eps_ref, refs["consensus"].get("revenue")
+            )
+            if out["remaining_quarter"]["predates_interim"]:
+                gaps.append("全年共識早於前三季實績，僅供檢驗原目標，須另查更新後的市場預期。")
+        if eps_ref.get("panel"):
+            prev = select(
+                [
+                    r
+                    for r in rows
+                    if r["kind"] == "consensus"
+                    and r["metric"] == "eps"
+                    and r.get("panel")
+                    and r["provider"] == eps_ref["provider"]
+                    and instant(r["published_at"]) < instant(eps_ref["published_at"])
+                ],
+                gaps,
+                "前次 EPS 共識",
+            )
+            if prev:
+                out["consensus_change"] = {
+                    "previous": band(prev),
+                    "delta": fmt(Decimal(eps_ref["mid"]) - Decimal(prev["low"])),
+                }
     for kind in ("event_guidance", "issuer_guidance"):
         direct = refs.get(kind, {}).get("eps")
         if direct and eps_ref:
@@ -550,6 +697,14 @@ def import_book(store, report_id, revision, request):
     return store.revision(report_id, child)
 
 
+def panel_text(metric, ref):
+    panel = ref.get("panel")
+    if not panel:
+        return f"{metric} {ref['low']} 至 {ref['high']}"
+    stamp = f" · {panel['release_date']}" if panel.get("release_date") else ""
+    return f"{metric} 平均 {ref['mid']}，中位數 {panel['median']}，{panel['count']} 份估計{stamp}"
+
+
 def lines(rows):
     if not rows:
         return []
@@ -597,9 +752,19 @@ def lines(rows):
                 "event_guidance": "本次指引",
             }[origin]
             for metric, v in items.items():
-                lines.append(
-                    f"- {name}　{metric} {v['low']} 至 {v['high']} · {v['provider']} · {v['published_at']}"
-                )
+                lines.append(f"- {name}　{panel_text(metric,v)} · {v['provider']} · {v['published_at']}")
+        if rev := b.get("consensus_change"):
+            lines.append(
+                f"- 同來源 EPS 共識較前次 {rev['previous']['mid']} 變動 {rev['delta']}。樣本可能不同。"
+            )
+        if q := b.get("remaining_quarter"):
+            lines.append("- 第四季門檻　" + q["question"])
+            if q.get("required_revenue"):
+                lines.append("- 達到同次全年營收目標還需 " + q["required_revenue"] + " " + k["currency"])
+            lines.append(
+                "- 股數每增加一百萬股，所需分子變動 " + q["per_million_shares"] + " " + k["currency"]
+            )
+            lines.append("- 前三季來源　" + q["source"]["source"])
         if direct := b.get("issuer_eps_gap"):
             lines.append("- 公司 EPS 指引中點減共識中點　" + direct["vs_mid"])
         if g := b.get("eps_gap"):
@@ -610,6 +775,28 @@ def lines(rows):
             lines.append(
                 f"- 營收及毛利率區間端點的 EPS 壓力試算　{bounds['low']} 至 {bounds['high']}，不代表機率區間。"
             )
+        for group in b.get("reverse_checks", []):
+            lines.append("- 共識反推 · " + group.get("product", "合併損益") + "　" + group["notice"])
+            if group.get("product"):
+                lines.append(
+                    f"  - 固定其餘產品毛利 {group['other_gross_profit']} 及營業費用 {group['fixed']['opex']} {group['currency']}。"
+                )
+            for check in group["checks"]:
+                line = "優先查核" if check["priority"] else "查核"
+                lines.append("  - " + line + "　" + check.get("question", "") + check["reason"])
+                if bounds := check.get("bounds"):
+                    lines.append(
+                        f"    - 參考範圍 {bounds['low']} 至 {bounds['high']}，對應 EPS {check['eps_min']} 至 {check['eps_max']}。"
+                    )
+                if "falsifier" in check:
+                    lines.append("    - " + check["public_check"] + "。" + check["falsifier"])
+            if joint := group.get("joint"):
+                lines.append(
+                    f"  - 同時改變量價成本，EPS 範圍 {joint['eps_min']} 至 {joint['eps_max']}。"
+                    + joint["note"]
+                )
+            if group.get("input_source"):
+                lines.append("  - 產品資料　" + group["input_source"])
         if b.get("question"):
             lines.append("- 查核問題　" + b["question"])
         if s := b.get("sensitivity"):

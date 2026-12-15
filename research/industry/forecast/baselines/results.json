@@ -517,6 +517,65 @@
           }
         }
       },
+      "reverse_checks": [
+        {
+          "anchor_eps": "2.096",
+          "checks": [
+            {
+              "anchor": "1100000000",
+              "direction": "at_least",
+              "driver": "revenue",
+              "falsifier": "同口徑營收低於 1,011,904,761.90476191 TWD，此單項路徑未達標。",
+              "label": "營收",
+              "priority": false,
+              "public_check": "損益表營收與收入認列附註",
+              "question": "若毛利率 42%、營業費用 200,000,000 TWD，其餘假設固定，營收能否達到 1,011,904,761.90476191 TWD，使稀釋 EPS 達到 1.8 TWD？",
+              "reason": "缺少同口徑的外部範圍，暫不排序。",
+              "status": "unrated",
+              "threshold": "1011904761.90476191"
+            },
+            {
+              "anchor": "0.42",
+              "direction": "at_least",
+              "driver": "gross_margin",
+              "falsifier": "同口徑毛利率低於 38.636364%，此單項路徑未達標。",
+              "label": "毛利率",
+              "priority": false,
+              "public_check": "同口徑毛利除以營收",
+              "question": "若營收 1,100,000,000 TWD、營業費用 200,000,000 TWD，其餘假設固定，毛利率能否達到 38.636364%，使稀釋 EPS 達到 1.8 TWD？",
+              "reason": "缺少同口徑的外部範圍，暫不排序。",
+              "status": "unrated",
+              "threshold": "0.38636364"
+            },
+            {
+              "anchor": "200000000",
+              "direction": "at_most",
+              "driver": "opex",
+              "falsifier": "同口徑營業費用高於 237,000,000 TWD，此單項路徑未達標。",
+              "label": "營業費用",
+              "priority": false,
+              "public_check": "損益表營業費用及一次性費用",
+              "question": "若營收 1,100,000,000 TWD、毛利率 42%，其餘假設固定，營業費用能否不超過 237,000,000 TWD，使稀釋 EPS 達到 1.8 TWD？",
+              "reason": "缺少同口徑的外部範圍，暫不排序。",
+              "status": "unrated",
+              "threshold": "237000000"
+            }
+          ],
+          "currency": "TWD",
+          "fixed": {
+            "diluted_shares": "100000000",
+            "other_after_tax": "0",
+            "tax_rate": "0.2"
+          },
+          "issuer": "柏河科技",
+          "notice": "每次只改一項，其餘固定。先查全區間未達標者，再查跨越門檻者。同級並列，優先順序不代表出錯機率。",
+          "period_end": "2025-12-31",
+          "provider": "虛構共識教學案例",
+          "required_operating_income": "225000000",
+          "source": "https://vendor.example/illustrative-eps",
+          "target_eps": "1.8"
+        }
+      ],
       "sensitivity": {
         "eps_per_margin_point": "0.08",
         "margin_points_to_consensus": "2.5",

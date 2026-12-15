@@ -4,6 +4,8 @@
 
 [原始輸出](results.json) · [虛構快照](sample.json) · [重播程式](demo.py) · [同季 SEC 轉換](prepare_sec.py) · [測試](../../../../tests/test_earnings_baseline.py)
 
+[Tesla 真實四季對帳與多公司共識匯入](../consensus/README.md) 提供分析師平均值、中位數、樣本數和前三季實績反推範例。
+
 ## 看一則新聞如何改變預估
 
 > 柏河科技 指引 2025 年營收 10 至 12 億新台幣，毛利率 41% 至 43%。

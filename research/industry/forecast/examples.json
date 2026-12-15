@@ -221,7 +221,7 @@
         }
       },
       "target": "ASML",
-      "version": 2
+      "version": 4
     },
     "observation": {
       "document": {
@@ -373,12 +373,13 @@
       }
     },
     "target": "某車用連接器廠及受影響車廠。原廠按合格交付取得零件收入，車廠風險取決於能否維持組裝。",
-    "version": 2
+    "version": 4
   },
   "v20": [
     {
       "cards": [
         {
+          "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
           "driver": "equipment",
           "evidence_ids": [],
           "falsifier": "若降價與對照品相同或新增承諾與客戶折讓耗盡價差，不計額外議價收益。",
@@ -400,6 +401,7 @@
           "status": "needs_inputs"
         },
         {
+          "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
           "driver": "cost",
           "evidence_ids": [],
           "falsifier": "若原任務仍在舊方案且新任務總量同幅增加，該案例不扣舊服務貢獻。",
@@ -447,6 +449,7 @@
     {
       "cards": [
         {
+          "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
           "driver": "volume",
           "evidence_ids": [],
           "falsifier": "若第二來源到貨晚於原廠恢復，或原廠原單全數補交且增購只為補庫，撤回永久轉單估算。",
@@ -468,6 +471,7 @@
           "status": "needs_inputs"
         },
         {
+          "baseline": "無停電時按原節拍補料與組裝。若兩項週數屬同日同料，情境緩衝為六週減四週，約兩週。",
           "driver": "inventory",
           "evidence_ids": [],
           "falsifier": "設緩衝 H、復線至穩定到貨時間 L。無其他補貨且按原排產時，L > H 才出現缺料窗口。若加急費低於可挽回交車貢獻與停工費，加急才縮小相對基準的損失。",
@@ -515,6 +519,7 @@
     {
       "cards": [
         {
+          "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
           "driver": "timing",
           "evidence_ids": [],
           "falsifier": "若原批仍履約、新單來自擴充或只有交期後移，移除同客戶轉單損益。",
@@ -536,6 +541,7 @@
           "status": "needs_inputs"
         },
         {
+          "baseline": "同一用途若只需購入 NVIDIA GPU，網路由其他合格方案提供，NVIDIA 每套網路貢獻按零起算。",
           "driver": "attach_rate",
           "evidence_ids": [],
           "falsifier": "若每套實購網路件數 n 乘每件貢獻 m 大於每套新增折讓與支援費 d，網路搭配才比只供 GPU 多賺。最低件數不能代替已售套數。",
@@ -584,6 +590,7 @@
       "cards": [
         {
           "assumption": "合用兩個指引中點，固定營收，毛利率下調 1 個百分點。僅作壓力測試。",
+          "baseline": "若指引屬實，以 2025 年營收 325 億歐元、沿用 Q3 實際毛利率 g 作無額外利潤率變化的情境，基準毛利為 325×g 億歐元。",
           "currency": "EUR",
           "driver": "margin",
           "evidence_ids": [],
@@ -627,6 +634,7 @@
           "status": "sensitivity"
         },
         {
+          "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
           "driver": "cost",
           "evidence_ids": [],
           "falsifier": "若零件可原價轉用或延期且無額外費用，或客戶全額補償，取消額外毛利扣減，只評估資金占用。",

@@ -1,0 +1,132 @@
+{
+  "post_study_without_rescoring": {
+    "accepted": 23
+  },
+  "original_twelve_cases": {
+    "total": 23,
+    "preserved": 23,
+    "original_templates": 10
+  },
+  "inventory": {
+    "illustrative_only": true,
+    "source_card": "question-bef3aba0a619ea78bdba2a84",
+    "request": {
+      "card_id": "F1",
+      "metric": "eps",
+      "tolerance": "0.002",
+      "case": {
+        "key": {
+          "metric": "eps",
+          "period_end": "2025-06-30",
+          "duration": "quarter",
+          "scope": "consolidated",
+          "basis": "US_GAAP",
+          "currency": "USD",
+          "issuer": "虛構農機廠"
+        },
+        "baseline_source": "教學模型，借用通路去庫存問題。所有金額、日期、件數及稅率均為假設，無公司預測或共識。",
+        "assumption": "每台貢獻兩萬美元。固定零售量，通路少進一百台，公司另省五十萬美元費用。",
+        "falsifier": "同機型批發量未低於零售量且庫存沒有減少，撤回去庫存影響。",
+        "model": {
+          "revenue": "1000000000",
+          "gross_margin": "0.30",
+          "opex": "200000000",
+          "tax_rate": "0.2",
+          "diluted_shares": "100000000",
+          "other_after_tax": "0",
+          "opex_delta": "-500000",
+          "revenue_delta": null,
+          "margin_delta": null,
+          "before": {
+            "recognized": "1000",
+            "net_price": "100000",
+            "unit_cogs": "80000"
+          },
+          "after": {
+            "recognized": "900",
+            "net_price": "100000",
+            "unit_cogs": "80000"
+          }
+        },
+        "evidence_ids": [],
+        "disclosure": null
+      }
+    },
+    "before_analyst_inputs": {
+      "financial_driver": "other",
+      "formula": "營業利益 = 認列營收 × 毛利率 − 營業費用",
+      "financial_impact": null,
+      "consensus_gap": null,
+      "break_even": null,
+      "reverse_checks": [],
+      "resolution": {
+        "metric": "operating_income",
+        "period": "2025財年第二季",
+        "scope": "生產與精準農業部門中公司同時列示庫存與零售的同區同款新機，固定樣本",
+        "issuer": null,
+        "source": "期限內查公司第二季法說通路資料。優先取期初末台數，若列同口徑批售及零售台數則以兩者差額核算。",
+        "check": "查次季法說同區同款批零差及零售同比，去庫且需求未弱時批售低於零售且零售未減，純需求弱則批零相等且零售減，缺配對難判。",
+        "falsifier": "較等量補貨，節省費用及折讓若超過去庫台數乘單台貢獻，去庫才增利。",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "可歸因的營收、毛利率或費用變化"
+        ]
+      }
+    },
+    "after_analyst_inputs": {
+      "id": "question-bef3aba0a619ea78bdba2a84",
+      "financial_driver": "volume",
+      "formula": "其餘產品固定，替換該產品認列量 × 淨價及認列量 × 單位銷貨成本。稅率、股數與稅後其他損益固定，虧損假設可認列完整稅盾",
+      "financial_impact": {
+        "revenue": {
+          "baseline": "1000000000",
+          "revised": "990000000",
+          "delta": "-10000000"
+        },
+        "gross_margin": {
+          "baseline": "0.3",
+          "revised": "0.3010101",
+          "delta": "0.0010101"
+        },
+        "gross_profit": {
+          "baseline": "300000000",
+          "revised": "298000000",
+          "delta": "-2000000"
+        },
+        "opex": {
+          "baseline": "200000000",
+          "revised": "199500000",
+          "delta": "-500000"
+        },
+        "operating_income": {
+          "baseline": "100000000",
+          "revised": "98500000",
+          "delta": "-1500000"
+        },
+        "net_income": {
+          "baseline": "80000000",
+          "revised": "78800000",
+          "delta": "-1200000"
+        },
+        "eps": {
+          "baseline": "0.8",
+          "revised": "0.788",
+          "delta": "-0.012"
+        }
+      },
+      "consensus_gap": null,
+      "break_even": "975",
+      "reverse_checks": [],
+      "resolution": {
+        "metric": "eps",
+        "period": "2025-06-30",
+        "scope": "consolidated",
+        "issuer": "虛構農機廠",
+        "source": "教學模型，借用通路去庫存問題。所有金額、日期、件數及稅率均為假設，無公司預測或共識。",
+        "check": "查次季法說同區同款批零差及零售同比，去庫且需求未弱時批售低於零售且零售未減，純需求弱則批零相等且零售減，缺配對難判。",
+        "falsifier": "同機型批發量未低於零售量且庫存沒有減少，撤回去庫存影響。",
+        "missing": []
+      }
+    }
+  }
+}
