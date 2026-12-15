@@ -1,6 +1,6 @@
 # Hypogen V20 · 哪個環節真的限制交付？
 
-[四案互動試算](Hypogen_V20.html?raw=1) · [模型原答](raw/) · [生成結果](results.json) · [搜尋模擬](budget.json) · [上一版 V19](../v19/README.md)
+[四案互動試算](Hypogen_V20.html?raw=1) · [四組十六案盲評](trial/README.md) · [逐案盲投](trial/Hypogen_V20_Blind.html?raw=1) · [模型原答](raw/) · [生成結果](results.json) · [搜尋模擬](budget.json) · [上一版 V19](../v19/README.md)
 
 把新聞或財報放進工作台，選 V20 即可。你可以先看「供應鏈與瓶頸」裡的傳導問題，再看「研究問題」裡哪些觀察足以改變判斷。兩組分開計數。V20 為選用版本，模型模式預設仍是 V12。
 
