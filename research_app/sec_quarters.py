@@ -1,4 +1,4 @@
-"""Single-quarter SEC inputs shared by historical benchmarks and the V22 evidence reader."""
+"""Single-quarter SEC inputs shared by historical benchmarks and the V22 and V23 evidence readers."""
 
 import argparse
 import json
@@ -95,6 +95,8 @@ class Quarter(Schema):
     net: Amount
     shares: Annotated[Amount, Field(gt=0)]
     eps: Amount
+    pretax: Amount | None = None
+    income_tax: Amount | None = None
 
     @property
     def published(self):
@@ -102,6 +104,8 @@ class Quarter(Schema):
 
     @model_validator(mode="after")
     def consistent(self):
+        if (self.pretax is None) != (self.income_tax is None):
+            raise ValueError("稅前損益與所得稅須來自同一季報且成對提供")
         if not 0 <= (self.filed - self.end).days <= 70:
             raise ValueError("10-Q 公告與期末日期不符")
         if self.gross > self.revenue or self.operating_income > self.gross:
@@ -141,15 +145,45 @@ class Snapshot(Schema):
         }
 
 
+TAX_TAGS = {
+    "pretax": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+    "income_tax": "IncomeTaxExpenseBenefit",
+}
+
+
+def tax_pairs(data):
+    """Use only a unique same-start pair from one filing. Never mix YTD and quarter facts."""
+    pairs = {}
+    for name, tag in TAX_TAGS.items():
+        for row in data["facts"]["us-gaap"].get(tag, {}).get("units", {}).get("USD", []):
+            if row.get("form") != "10-Q" or not row.get("start") or not row.get("fp"):
+                continue
+            end, start = date.fromisoformat(row["end"]), date.fromisoformat(row["start"])
+            if not 75 <= (end - start).days <= 110:
+                continue
+            key = (row["accn"], date.fromisoformat(row["filed"]), row["fp"], end)
+            pairs.setdefault(key, {}).setdefault(name, set()).add((start, Decimal(str(row["val"]))))
+    matched = {}
+    for key, fields in pairs.items():
+        if not all(len(fields.get(k, ())) == 1 for k in TAX_TAGS):
+            continue
+        chosen = {name: next(iter(values)) for name, values in fields.items()}
+        if len({pair[0] for pair in chosen.values()}) == 1:
+            matched[key] = {name: pair[1] for name, pair in chosen.items()}
+    return matched
+
+
 def extract(raw, ticker, cik, captured_at):
     data = json.loads(raw, parse_float=Decimal)
     if str(int(data["cik"])).zfill(10) != cik:
         raise ValueError("SEC 公司編號與指定公司不同")
     rows = []
+    taxes = tax_pairs(data)
     for f in filing_index(data).values():
         if f["filed"].year >= 2018:
             rows.append(
                 Quarter(
+                    **taxes.get((f["accession"], f["filed"], f["fp"], f["end"]), {}),
                     **{k: f[k] for k in ("end", "fp", "filed", "accession")},
                     **{
                         k: f["values"][k][0]
@@ -183,7 +217,7 @@ def download(ticker, user_agent):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Download a single SEC Company Facts snapshot for V22.")
+    parser = argparse.ArgumentParser(description="Download a single SEC Company Facts snapshot for V22 or V23.")
     parser.add_argument("ticker")
     parser.add_argument("--user-agent", required=True, help="Organization and contact address")
     parser.add_argument("--out", type=Path, required=True)

@@ -530,9 +530,9 @@ def render(report):
     else:
         lines.extend(competing.summary_lines(report))
         lines.extend(shortlist_lines(report, cite))
-    if report.get("v22"):
+    if active := report.get("v23") or report.get("v22"):
         from . import active_forecast
-        lines.extend(active_forecast.lines(report["v22"]))
+        lines.extend(active_forecast.lines(active))
     lines.extend(enrichment.lines(report.get("v21")))
     lines.extend(forecast_translation.lines(report.get("forecast_translation")))
     if checks := assessment["public_checks"]:

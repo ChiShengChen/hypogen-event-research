@@ -1,0 +1,2401 @@
+{
+  "fingerprint": "9e0250fe7d4dd91baeb730a05dda461594a1c27ba011c6f5b954855418a3adc9",
+  "cases": {
+    "AAPL": {
+      "as_of": "2025-01-31T23:59:59+00:00",
+      "input_sha256": "c490cc5e44d2444935ece09e25b90b091f0a9082cdf19fb2aac1ee8d0cb82703",
+      "trace_sha256": "90fdf25b2ce41272c50679679152a6ebefd33df10cfa616df28531cb1abc2432",
+      "target": "1.52838311",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "1.52838311",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "matched": {
+          "eps": "1.61371066",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "static": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "all": {
+          "eps": "1.641916",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap1": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap2": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap3": {
+          "eps": "1.47929133",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cost01": {
+          "eps": "1.52838311",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "1.52838311",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [
+        {
+          "driver": "opex",
+          "before": "1.52838311",
+          "after": "1.47929133",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "15443000000",
+            "previous": "14482000000",
+            "change": "961000000"
+          },
+          "stress": null,
+          "gain_eps": "0.00688423",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "1.31615905",
+        "high": "2.04954098",
+        "can_flip": true,
+        "scenarios": 42,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "gross_margin": "-0.01360304",
+        "tax_rate": "-0.03874976",
+        "revenue": "-0.10394597"
+      }
+    },
+    "MSFT": {
+      "as_of": "2025-10-29T23:59:59+00:00",
+      "input_sha256": "288d39d7ce696791ef07d8d11ea0445b12912c73c487fbf2b37d5f0683f9ca8b",
+      "trace_sha256": "2e47dcb639a89af49e0bddec8f3832682544c0dac19349f145bee554f80df899",
+      "target": "3.22817354",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "3.22817354",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "static": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "all": {
+          "eps": "4.05871673",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap1": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap3": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cost01": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cost05": {
+          "eps": "4.1607841",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "3.22817354",
+          "after": "4.1607841",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "77673000000",
+            "previous": "65585000000",
+            "change": "0.18431044"
+          },
+          "stress": null,
+          "gain_eps": "0.13427915",
+          "support": 6
+        }
+      ],
+      "stop_code": "stable",
+      "remaining_stress": {
+        "low": "3.83290816",
+        "high": "4.39413107",
+        "can_flip": false,
+        "scenarios": 26,
+        "insufficient": {
+          "tax_rate": 2
+        }
+      },
+      "remaining_net_eps": {
+        "gross_margin": "0.086016",
+        "opex": "0.05964539"
+      }
+    },
+    "AMZN": {
+      "as_of": "2025-05-02T23:59:59+00:00",
+      "input_sha256": "158bced8d7cdc95bcebbb0afe4703db81a47ba9ffcb9896ef53d1fc8dc3b44a4",
+      "trace_sha256": "960411c284c3e40ffd796c49d31c5370efd9e0536e52cdc8e0da1ba096183b66",
+      "target": "1.25933881",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "1.51483978",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "1.25933881",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.47378062",
+        "opex": "-2.71856431",
+        "revenue": "-4.36863118"
+      }
+    },
+    "META": {
+      "as_of": "2025-05-01T23:59:59+00:00",
+      "input_sha256": "90d8eb3657aa27ea7c46f07c1cb70a92826e50adcc9d7e5becc6440c7160e1d5",
+      "trace_sha256": "5b7e090839a9764303a172e5958a17111a1abc0ae630b39e89266ce335d76ee5",
+      "target": "5.15900383",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "5.15900383",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "6.70416752",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "same_first": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "6.79040096",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "6.70416752",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "6.34397595",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "cap3": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "6.38782611",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "6.34397595",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "5.15900383",
+          "after": "6.70416752",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "42314000000",
+            "previous": "36455000000",
+            "change": "0.16071869"
+          },
+          "stress": null,
+          "gain_eps": "0.57815765",
+          "support": 6
+        },
+        {
+          "driver": "opex",
+          "before": "6.70416752",
+          "after": "6.34397595",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "17187000000",
+            "previous": "15997000000",
+            "change": "1190000000"
+          },
+          "stress": {
+            "low": "3.9388335",
+            "high": "8.1360638",
+            "can_flip": true,
+            "scenarios": 38,
+            "insufficient": {}
+          },
+          "gain_eps": "0.28434918",
+          "support": 6
+        },
+        {
+          "driver": "gross_margin",
+          "before": "6.34397595",
+          "after": "6.38782611",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.82105213",
+            "previous": "0.81785763",
+            "change": "0.0031945"
+          },
+          "stress": {
+            "low": "4.78720821",
+            "high": "7.68825792",
+            "can_flip": true,
+            "scenarios": 16,
+            "insufficient": {}
+          },
+          "gain_eps": "0.04807261",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "5.13898961",
+        "high": "7.21222598",
+        "can_flip": true,
+        "scenarios": 5,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "tax_rate": "-0.14247826"
+      }
+    },
+    "CSCO": {
+      "as_of": "2025-11-18T23:59:59+00:00",
+      "input_sha256": "1a0cb597c90dec8ad4941d9a1acf2b60817e0def350cdb7db92e671b567ab132",
+      "trace_sha256": "93ec9a01ee7e5c9e5d2d4c586b2c0aac32d4684084db122b9dc3c4a4840c5523",
+      "target": "0.6062422",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "0.80419945",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "0.6062422",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.00941115",
+        "revenue": "-0.01665348",
+        "opex": "-0.03667607"
+      }
+    },
+    "TXN": {
+      "as_of": "2025-04-24T23:59:59+00:00",
+      "input_sha256": "d8a3db97974de1595c4d8432299a937f7decfd936b2ddcac869a76881269517d",
+      "trace_sha256": "081caba143c83b84b7450c90c8576cb3f5d4f3a4b260ab6d224de964ea5a7597",
+      "target": "1.22633297",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "1.22633297",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "1.43814994",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "1.26952678",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "same_first": {
+          "eps": "1.26952678",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "1.26952678",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "gross_margin",
+            "opex"
+          ]
+        },
+        "all": {
+          "eps": "1.37368226",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "1.56428806",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "tax_rate",
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "1.43814994",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "1.58139793",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "tax_rate"
+          ]
+        },
+        "cap3": {
+          "eps": "1.56428806",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "tax_rate",
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "1.43814994",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cost05": {
+          "eps": "1.43814994",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.22633297",
+          "after": "1.43814994",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "4069000000",
+            "previous": "3661000000",
+            "change": "0.11144496"
+          },
+          "stress": null,
+          "gain_eps": "0.24556452",
+          "support": 6
+        },
+        {
+          "driver": "tax_rate",
+          "before": "1.43814994",
+          "after": "1.58139793",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.07601881",
+            "previous": "0.1453983",
+            "change": "-0.06937949"
+          },
+          "stress": {
+            "low": "1.09913265",
+            "high": "1.63157768",
+            "can_flip": true,
+            "scenarios": 42,
+            "insufficient": {}
+          },
+          "gain_eps": "0.00878366",
+          "support": 5
+        },
+        {
+          "driver": "gross_margin",
+          "before": "1.58139793",
+          "after": "1.56428806",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.56844434",
+            "previous": "0.57224802",
+            "change": "-0.00380368"
+          },
+          "stress": {
+            "low": "1.21454779",
+            "high": "1.80450848",
+            "can_flip": true,
+            "scenarios": 18,
+            "insufficient": {}
+          },
+          "gain_eps": "0.01918749",
+          "support": 5
+        }
+      ],
+      "stop_code": "stable",
+      "remaining_stress": {
+        "low": "1.511342",
+        "high": "1.6913586",
+        "can_flip": false,
+        "scenarios": 6,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "opex": "0.03905116"
+      }
+    },
+    "AMD": {
+      "as_of": "2025-05-07T23:59:59+00:00",
+      "input_sha256": "179e95861fa6e8287e689c66be6c0a25b6e31d863d8f33f8c0c8f4b139556271",
+      "trace_sha256": "17afc49d49c4acc07d7b52cad9f6945d21959daebff120644f1f1f6efb83b694",
+      "target": "0.16188149",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.16188149",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "matched": {
+          "eps": "0.65811779",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "0.59434825",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap2": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "0.25912845",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "0.16188149",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [
+        {
+          "driver": "gross_margin",
+          "before": "0.16188149",
+          "after": "0.25912845",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.50228556",
+            "previous": "0.46775078",
+            "change": "0.03453478"
+          },
+          "stress": null,
+          "gain_eps": "0.02425769",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "-0.19547143",
+        "high": "1.63331643",
+        "can_flip": true,
+        "scenarios": 18,
+        "insufficient": {
+          "tax_rate": 0
+        }
+      },
+      "remaining_net_eps": {
+        "opex": "-0.03318512",
+        "revenue": "-0.08409746"
+      }
+    },
+    "INTC": {
+      "as_of": "2025-04-25T23:59:59+00:00",
+      "input_sha256": "8e02e80e441dd23b1effc8127f8ba8462bcbb0f5ed38a9842aa009026093bdd8",
+      "trace_sha256": "a90e9e208130962b0070de11b6484a3c978bbfb64e85f5de2a448eb2afebbcd5",
+      "target": "-0.37731427",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "-0.23539701",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "-0.37731427",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "revenue": "-0.03438059",
+        "gross_margin": "-0.07159572",
+        "opex": "-0.14424262"
+      }
+    },
+    "KO": {
+      "as_of": "2025-05-01T23:59:59+00:00",
+      "input_sha256": "8b478785380baaa0639ea26ebe354b2a279d24ecc1a1764a36eab155d7078d0e",
+      "trace_sha256": "4038b0381c4f1e68b94546808885f6cfa1169025a2728b355c79661aab75ee0e",
+      "target": "0.55823107",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "0.83514604",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "0.55823107",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.00994058",
+        "revenue": "-0.03349123",
+        "opex": "-0.06255432"
+      }
+    },
+    "PEP": {
+      "as_of": "2025-04-24T23:59:59+00:00",
+      "input_sha256": "1aa6fda30497b88c3c866593a6647278d36558efdfd61154687b523790dc6e4d",
+      "trace_sha256": "01498f67741ae180c250bcd72cd89b5c82dcb57441412a8344eaba2577390215",
+      "target": "2.23567803",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "2.23567803",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "2.10494731",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "2.03333745",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "same_first": {
+          "eps": "2.03333745",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "static": {
+          "eps": "2.22672129",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "2.12448506",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "2.22672129",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "2.10494731",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "2.22672129",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "2.22672129",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "2.10494731",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cost05": {
+          "eps": "2.10494731",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "2.23567803",
+          "after": "2.10494731",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "17919000000",
+            "previous": "18250000000",
+            "change": "-0.01813699"
+          },
+          "stress": null,
+          "gain_eps": "0.05120013",
+          "support": 6
+        },
+        {
+          "driver": "gross_margin",
+          "before": "2.10494731",
+          "after": "2.22672129",
+          "applied": true,
+          "verdict": "within",
+          "value": {
+            "current": "0.55767621",
+            "previous": "0.54805479",
+            "change": "0.00962142"
+          },
+          "stress": {
+            "low": "-0.0313181",
+            "high": "3.61171311",
+            "can_flip": true,
+            "scenarios": 41,
+            "insufficient": {}
+          },
+          "gain_eps": "0.00549087",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "0.06041196",
+        "high": "3.74040435",
+        "can_flip": true,
+        "scenarios": 18,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "tax_rate": "-0.05666634",
+        "opex": "-0.44683677"
+      }
+    },
+    "PG": {
+      "as_of": "2025-10-24T23:59:59+00:00",
+      "input_sha256": "02ce0139e4548960d3025c435cbd69356de5ca1d9c3551cc5676293dfccd6186",
+      "trace_sha256": "eb7a8e693725409ef236b8455270eebc4bc18be607226b802b0238dbaf258ae3",
+      "target": "1.88356861",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "1.88356861",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "1.84371669",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "matched": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "same_first": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "opex",
+            "revenue"
+          ]
+        },
+        "static": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "opex",
+            "revenue"
+          ]
+        },
+        "all": {
+          "eps": "1.90361856",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "opex",
+            "revenue"
+          ]
+        },
+        "cap1": {
+          "eps": "1.84371669",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap2": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "opex",
+            "revenue"
+          ]
+        },
+        "cap3": {
+          "eps": "1.95372078",
+          "queries": 2,
+          "order": [
+            "opex",
+            "revenue"
+          ]
+        },
+        "cost01": {
+          "eps": "1.88356861",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "1.88356861",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [
+        {
+          "driver": "opex",
+          "before": "1.88356861",
+          "after": "1.84371669",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "5643000000",
+            "previous": "5519000000",
+            "change": "124000000"
+          },
+          "stress": null,
+          "gain_eps": "0.00369106",
+          "support": 6
+        },
+        {
+          "driver": "revenue",
+          "before": "1.84371669",
+          "after": "1.95372078",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "22386000000",
+            "previous": "21737000000",
+            "change": "0.02985693"
+          },
+          "stress": {
+            "low": "1.5877327",
+            "high": "2.41250355",
+            "can_flip": true,
+            "scenarios": 18,
+            "insufficient": {
+              "tax_rate": 0
+            }
+          },
+          "gain_eps": "0.03815862",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "1.69009389",
+        "high": "2.28734751",
+        "can_flip": true,
+        "scenarios": 6,
+        "insufficient": {
+          "tax_rate": 0
+        }
+      },
+      "remaining_net_eps": {
+        "gross_margin": "-0.07760187"
+      }
+    },
+    "CL": {
+      "as_of": "2025-04-25T23:59:59+00:00",
+      "input_sha256": "4a0f71c0f3bf3fad0af7d01e184daf193a692c913656519750b7fed1ab31218b",
+      "trace_sha256": "3b596e762116e4b5f7355915150b7ef9129a70740bc7cddebcc6f462577b46d4",
+      "target": "0.88745903",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.88745903",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "matched": {
+          "eps": "0.79805204",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "0.92337745",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap2": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "0.92736595",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "gross_margin",
+          "before": "0.88745903",
+          "after": "0.92736595",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.60822643",
+            "previous": "0.6",
+            "change": "0.00822643"
+          },
+          "stress": null,
+          "gain_eps": "0.06845999",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "0.73031234",
+        "high": "1.22930169",
+        "can_flip": true,
+        "scenarios": 42,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "tax_rate": "-0.03788875",
+        "revenue": "-0.03938661",
+        "opex": "-0.0791622"
+      }
+    },
+    "CAT": {
+      "as_of": "2025-05-07T23:59:59+00:00",
+      "input_sha256": "67f9b490c9b860bcaccafab674be869e0348d75bdade5a687ca94f5ecb07222c",
+      "trace_sha256": "661c4bec5bac66f99f9d3173591d279249a1f11b8e03e15dcc576871b5446aee",
+      "target": "5.47701736",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "5.47701736",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "4.44166583",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "4.30125725",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "same_first": {
+          "eps": "4.30125725",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "static": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "3.87349669",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "4.44166583",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "4.01390527",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "5.47701736",
+          "after": "4.44166583",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "14249000000",
+            "previous": "15799000000",
+            "change": "-0.09810748"
+          },
+          "stress": null,
+          "gain_eps": "0.64114072",
+          "support": 5
+        },
+        {
+          "driver": "gross_margin",
+          "before": "4.44166583",
+          "after": "4.01390527",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "0.37083304",
+            "previous": "0.38844231",
+            "change": "-0.01760927"
+          },
+          "stress": {
+            "low": "3.06501619",
+            "high": "6.05720517",
+            "can_flip": true,
+            "scenarios": 15,
+            "insufficient": {
+              "tax_rate": 0
+            }
+          },
+          "gain_eps": "0.08489712",
+          "support": 5
+        }
+      ],
+      "stop_code": "stable",
+      "remaining_stress": {
+        "low": "2.63725563",
+        "high": "4.67560088",
+        "can_flip": false,
+        "scenarios": 5,
+        "insufficient": {
+          "tax_rate": 0
+        }
+      },
+      "remaining_net_eps": {
+        "opex": "-0.41263983"
+      }
+    },
+    "HD": {
+      "as_of": "2025-05-28T23:59:59+00:00",
+      "input_sha256": "0fd43459000bfec657845f5bdda15091be0ca799d4fdf0faca7b5b0b91af0187",
+      "trace_sha256": "4ed5476763e43d8b46629d02c985a6d440eb657ad33747d0c1502cb762350eeb",
+      "target": "4.59778226",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "4.64561025",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "4.59778226",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.05069655",
+        "revenue": "-0.19763427",
+        "opex": "-0.29645545"
+      }
+    },
+    "LOW": {
+      "as_of": "2025-05-29T23:59:59+00:00",
+      "input_sha256": "7ba2a2b11e0ae23b5167aa7eeab78bcff2ce0c4bf34661e69201f28309598198",
+      "trace_sha256": "8b86b8c5db6a713c483baa80b9ae43c0d634fce6074c5dd3ab1dd7dd96283b52",
+      "target": "4.18070175",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "4.18070175",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "matched": {
+          "eps": "3.95841605",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "3.94201165",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap2": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "4.24322254",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "4.18070175",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [
+        {
+          "driver": "gross_margin",
+          "before": "4.18070175",
+          "after": "4.24322254",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.33377926",
+            "previous": "0.33186669",
+            "change": "0.00191257"
+          },
+          "stress": null,
+          "gain_eps": "0.04491864",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "3.34334578",
+        "high": "6.9461931",
+        "can_flip": true,
+        "scenarios": 42,
+        "insufficient": {}
+      },
+      "remaining_net_eps": {
+        "tax_rate": "-0.00966873",
+        "opex": "-0.1773807",
+        "revenue": "-0.48453093"
+      }
+    },
+    "WMT": {
+      "as_of": "2025-06-06T23:59:59+00:00",
+      "input_sha256": "766bbee208075980ed289019d4cfb3833606c0b1a8393d4341a701362e00b09e",
+      "trace_sha256": "a3bf7e36d7d2e96ddf65f0b38bd2ce02c77c4d6baba231306074347ac9b0223b",
+      "target": "0.55698552",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.55698552",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.6581999",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "matched": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "same_first": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "static": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "all": {
+          "eps": "0.60722191",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "cap1": {
+          "eps": "0.6581999",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cap2": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "cap3": {
+          "eps": "0.57246422",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ]
+        },
+        "cost01": {
+          "eps": "0.6581999",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "cost05": {
+          "eps": "0.6581999",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.55698552",
+          "after": "0.6581999",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "163981000000",
+            "previous": "159938000000",
+            "change": "0.02527855"
+          },
+          "stress": null,
+          "gain_eps": "0.14436149",
+          "support": 6
+        },
+        {
+          "driver": "opex",
+          "before": "0.6581999",
+          "after": "0.57246422",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "32543000000",
+            "previous": "31666000000",
+            "change": "877000000"
+          },
+          "stress": {
+            "low": "0.40014246",
+            "high": "0.83173536",
+            "can_flip": true,
+            "scenarios": 26,
+            "insufficient": {
+              "tax_rate": 2
+            }
+          },
+          "gain_eps": "0.00294124",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "0.4174503",
+        "high": "0.74599968",
+        "can_flip": true,
+        "scenarios": 10,
+        "insufficient": {
+          "tax_rate": 2
+        }
+      },
+      "remaining_net_eps": {
+        "gross_margin": "-0.29915898"
+      }
+    },
+    "COST": {
+      "as_of": "2025-12-17T23:59:59+00:00",
+      "input_sha256": "5120afc04540f0a932b8ca8e1c0c33bd203f3f789b965ea58450f5181e225cf2",
+      "trace_sha256": "9ca6ad172c6604f8b03a02e33e2c2301d3c2712a96214b3d52d63745fbe132b6",
+      "target": "4.01900712",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "4.48779315",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "4.01900712",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.33708664",
+        "revenue": "-0.36136765",
+        "opex": "-0.92195977"
+      }
+    },
+    "ADBE": {
+      "as_of": "2025-03-26T23:59:59+00:00",
+      "input_sha256": "2dac29c75695f304986b8b1b67cafad96a4dc2cf9ad735982e662ab5b36040e1",
+      "trace_sha256": "48a2fd8401596c4601b2d6c9891940d2a1e7db91a234c4ca6e203f7cd500eff1",
+      "target": "3.48471422",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "matched": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "same_first": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "static": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "all": {
+          "eps": "5.70545975",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "cap1": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "cap2": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "cap3": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "cost01": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        },
+        "cost05": {
+          "eps": "3.48471422",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [],
+      "stop_code": "cost",
+      "remaining_stress": null,
+      "remaining_net_eps": {
+        "gross_margin": "-0.00486174",
+        "revenue": "-0.11882608",
+        "opex": "-0.70089051"
+      }
+    },
+    "CRM": {
+      "as_of": "2025-05-29T23:59:59+00:00",
+      "input_sha256": "a80c16f6b761af97bc5855b6ad0afe4575f24c25cdaa294382d9ce4b9c128363",
+      "trace_sha256": "556cf1694501c29946ffa4649c305ddb9340572895f019c02ce0c06ca53887da",
+      "target": "1.46865365",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "1.46865365",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "matched": {
+          "eps": "1.91204461",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "static": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "all": {
+          "eps": "1.58111495",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap1": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap2": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cap3": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost01": {
+          "eps": "1.51622661",
+          "queries": 1,
+          "order": [
+            "gross_margin"
+          ]
+        },
+        "cost05": {
+          "eps": "1.46865365",
+          "queries": 0,
+          "order": []
+        }
+      },
+      "steps": [
+        {
+          "driver": "gross_margin",
+          "before": "1.46865365",
+          "after": "1.51622661",
+          "applied": true,
+          "verdict": "above",
+          "value": {
+            "current": "0.76955947",
+            "previous": "0.76327603",
+            "change": "0.00628343"
+          },
+          "stress": null,
+          "gain_eps": "0.04353509",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "0.46722353",
+        "high": "3.28679881",
+        "can_flip": true,
+        "scenarios": 22,
+        "insufficient": {
+          "tax_rate": 0
+        }
+      },
+      "remaining_net_eps": {
+        "opex": "-0.207623",
+        "revenue": "-0.27367745"
+      }
+    },
+    "NVDA": {
+      "as_of": "2025-05-28T23:59:59+00:00",
+      "input_sha256": "47d78c8e959fe6f2346e3bfa7b747e446a4416562a373e6ea093857711ed057d",
+      "trace_sha256": "d1cb835b5dd2555f22c3c514a26a4ae67c4bb03eb6339deda2cb4bc69c18534d",
+      "target": "0.66802157",
+      "band": "0.01",
+      "models": {
+        "prior": {
+          "eps": "0.66802157",
+          "queries": 0,
+          "order": []
+        },
+        "v22": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "matched": {
+          "eps": "1.1645488",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ]
+        },
+        "same_first": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "static": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "all": {
+          "eps": "0.83848086",
+          "queries": 4,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin",
+            "tax_rate"
+          ]
+        },
+        "active": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap1": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap2": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cap3": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cost01": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        },
+        "cost05": {
+          "eps": "0.61928244",
+          "queries": 1,
+          "order": [
+            "opex"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "driver": "opex",
+          "before": "0.66802157",
+          "after": "0.61928244",
+          "applied": true,
+          "verdict": "below",
+          "value": {
+            "current": "5030000000",
+            "previous": "3497000000",
+            "change": "1533000000"
+          },
+          "stress": null,
+          "gain_eps": "0.10327475",
+          "support": 6
+        }
+      ],
+      "stop_code": "cost",
+      "remaining_stress": {
+        "low": "0.35803344",
+        "high": "2.97522946",
+        "can_flip": true,
+        "scenarios": 26,
+        "insufficient": {
+          "tax_rate": 1
+        }
+      },
+      "remaining_net_eps": {
+        "gross_margin": "-0.00558201",
+        "revenue": "-1.48883792"
+      }
+    }
+  }
+}

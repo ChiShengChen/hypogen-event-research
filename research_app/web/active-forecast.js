@@ -3,16 +3,44 @@ export async function activeForecast(area, { path, request, node, fields, input,
   table, gapBox, keyTitle, error, report }) {
   const url = path + "/active";
   const data = await request(url);
-  const title = node("h2", "V22 · 下一個值得查的數字");
-  area.append(title, node("p", "實驗功能。最近一期回放中，自選一項的 EPS 誤差高於同期基準。試算不會自動登記。", "small"));
-  const auto = report.v22;
+  const title = node("h2", "財報查證 · 下一個值得查的數字");
+  area.append(title, node("p", "實驗功能。兩批第二季回放中，V23 的誤差均高於同次數的固定順序。試算不會自動登記。", "small"));
+  const verdicts = {above: "高於目標", below: "低於目標", within: "在容許範圍內"};
+  const directions = {same: "方向一致", opposite: "方向相反", unchanged: "至少一邊無變化", unavailable: "實績不足"};
+  function timeline(box, p, actual) {
+    if (p.version !== 23 || !p.rows) return;
+    const target = p.target_kind === "consensus" ? "共識中點" : "去年同期模型";
+    box.append(node("h3", "V23 · " + p.queries + " / " + p.budget + " 項查證"),
+      fields([[target + " EPS", p.target_eps + " ± " + p.band_eps + " 美元"],
+        ["試算判斷", verdicts[p.verdict]], ["累計成本假設", p.total_cost_eps + " 美元／股"]]));
+    for (const step of p.steps) {
+      const choice = step.ranking[0];
+      const value = step.value;
+      const scale = step.driver === "opex" ? " 美元" : step.driver === "revenue" ? "%" : " 個百分點";
+      const change = value.failure || (Number(value.change) * (step.driver === "opex" ? 1 : 100))
+        .toLocaleString("zh-TW", {maximumFractionDigits: 4}) + scale;
+      const record = fold(box, step.number + " · " + step.label + "　EPS " + step.before + " → " + step.after);
+      record.append(node("p", step.question), fields([["查到的年變化", change],
+        ["歷史樣本", String(choice.support ?? p.history.length) + " 組"],
+        ["淨改善估計", choice.net_eps + " 美元／股"], ["本步判斷", verdicts[step.verdict]]]));
+      if (actual && step.applied) record.append(node("p", "下季核對　" + directions[actual.driver_directions[step.driver]]));
+    }
+    if (p.remaining_stress?.scenarios) {
+      box.append(node("p", "剩餘項目的歷史情境含目前試算，EPS 範圍 " + p.remaining_stress.low +
+        " ～ " + p.remaining_stress.high + " 美元。這是壓力測試，並非預測區間。", "small"));
+    }
+    if (p.question) box.append(node("p", p.stop, "notice"));
+    if (actual) box.append(node("p", "實績" + verdicts[actual.actual_verdict] + (actual.verdict_hit ? "，判斷命中。" : "，判斷未命中。")));
+  }
+  const auto = report.v23 || report.v22;
   if (auto) {
     area.append(node("p", auto.question || auto.stop));
     if (auto.rows) {
       area.append(table(auto.rows), node("p", auto.notice, "small"),
         fields(Object.values(auto.sources).map(s => [s.period_end, s.source])));
       if (auto.countercheck) area.append(node("p", auto.countercheck.question, "notice"));
-      if (auto.stop && auto.question) area.append(node("p", auto.stop, "notice"));
+      timeline(area, auto);
+      if (auto.version !== 23 && auto.stop && auto.question) area.append(node("p", auto.stop, "notice"));
     }
   }
   for (const group of data.priorities) {
@@ -49,8 +77,17 @@ export async function activeForecast(area, { path, request, node, fields, input,
     detail.append(result);
   }
   const box = fold(area, "用 SEC 季報試算下一季 EPS");
-  box.append(node("p", data.notice, "small"), node("p", "載入與標的 " + report.target +
-    " 相符的 SEC 季報快照。系統以過去各項查證降低的平均 EPS 誤差排序，最多查一項，也可不查。"));
+  box.append(node("p", "載入與標的 " + report.target +
+    " 相符的 SEC 季報快照。系統以歷史 EPS 誤差改善排序，可提早停止。"));
+  const strategy = input(box, "strategy", "查證方式", "v22", "",
+    {v22: "V22 · 最多一項", v23: "V23 · 依已查數字繼續追問"});
+  const limits = node("div");
+  box.append(limits);
+  const budget = input(limits, "budget", "最多查幾項", "4", "", {0:"0", 1:"1", 2:"2", 3:"3", 4:"4"});
+  const band = input(limits, "material_eps", "EPS 判斷幅度（± 美元）", "0.01", "number");
+  band.min = 0;
+  limits.append(node("p", "第一項沿用 V22。後續可追查營收、毛利率、費用或有效稅率，缺數字也計一次。", "small"));
+  limits.hidden = true;
   const file = input(box, "sec", "季報快照 JSON", "", "file");
   file.accept = "application/json,.json";
   const purpose = input(box, "v22-purpose", "用途", "historical_replay", "",
@@ -75,14 +112,14 @@ export async function activeForecast(area, { path, request, node, fields, input,
     ledger.replaceChildren();
     for (const r of records) {
       const p = r.forecast;
-      const item = fold(ledger, [p.issuer, p.period_end || p.quarter, p.purpose === "live" ? "正式" : "回放",
+      const item = fold(ledger, ["V" + p.version, p.issuer, p.period_end || p.quarter, p.purpose === "live" ? "正式" : "回放",
         r.actual ? "已核對" : "待核對"].join(" · "));
       item.append(node("p", p.question || p.stop), node("p", r.recorded_at, "small"), table(p.rows));
+      timeline(item, p, r.actual);
       if (r.actual) {
         const eps = r.actual.residuals.eps;
         const changes = r.actual.operating_bridge;
-        const direction = {same: "方向一致", opposite: "方向相反", unchanged: "至少一邊無變化"};
-        item.append(fields([["實際 EPS", eps.actual], ["主要變數的年變化", direction[r.actual.driver_direction]],
+        item.append(fields([["實際 EPS", eps.actual], ["主要變數的年變化", directions[r.actual.driver_direction]],
           ["毛利年差", changes.gross_profit], ["費用年差", changes.opex], ["營業利益年差", changes.operating_income], ["實績減預估", eps.vs_revised],
           ["絕對誤差減少", eps.improvement], ["公告", r.actual.source.source]]), node("p", r.actual.mechanism));
       } else {
@@ -98,17 +135,32 @@ export async function activeForecast(area, { path, request, node, fields, input,
       }
     }
   }
-  button(box, "選一項查證並試算", async () => {
+  const run = node("div");
+  box.append(run);
+  function configure() {
+    invalidate();
+    run.replaceChildren();
+    limits.hidden = strategy.value !== "v23";
+    button(run, limits.hidden ? "選一項查證並試算" : "逐步查證並試算", simulate);
+  }
+  strategy.onchange = configure;
+  configure();
+  async function simulate() {
     invalidate();
     const current = epoch;
     try {
       const payload = { period_end: end.value || null, purpose: purpose.value,
         card_id: picker ? picker.value : null, cost_eps: cost.value, snapshot: await load(file) };
+      if (current !== epoch) return;
+      if (strategy.value === "v23") Object.assign(payload,
+        {strategy: "v23", budget: Number(budget.value), material_eps: band.value});
       const p = await request(url + "/preview", payload);
       if (current !== epoch) return;
       view.append(node("h3", p.issuer + " · " + p.quarter + " · " + (p.period_end || "期末待確認")),
         node("p", p.question || p.stop), table(p.rows));
-      if (p.question && p.stop) view.append(node("p", p.stop, "notice"));
+      timeline(view, p);
+      view.append(node("p", p.notice, "small"));
+      if (p.version !== 23 && p.question && p.stop) view.append(node("p", p.stop, "notice"));
       if (p.eps_gap) view.append(gapBox(p.eps_gap));
       else view.append(node("p", "未比對同口徑市場共識。", "small"));
       if (p.ranking.length) view.append(node("p", "過去 " + p.history.length + " 組的平均誤差改善扣除成本（美元／股）"),
@@ -126,7 +178,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
       });
       view.append(message);
     } catch (e) { if (current === epoch) error(view, e); }
-  });
+  }
   box.append(view);
   area.append(ledger);
   showRecords(data.records);

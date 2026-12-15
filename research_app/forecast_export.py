@@ -408,7 +408,40 @@ def workbook(report, forecasts, active_records=()):
                         ],
                     )
     if active_records:
-        active = book.create_sheet("V22 查證")
+        versions = {entry["forecast"]["version"] for entry in active_records}
+        active = book.create_sheet(f"V{min(versions)} 查證" if len(versions) == 1 else "財報查證")
+        if 23 in versions:
+            steps = book.create_sheet("V23 步驟")
+            append(steps, [
+                "標的", "財季", "登記號碼", "順序", "指標", "觀察年變化", "查前 EPS", "查後 EPS",
+                "淨改善估計", "每項成本", "比較基準", "目標 EPS", "判斷幅度", "本步判斷", "未採用原因",
+                "停止原因", "實績判斷", "年變化核對", "查證方式",
+            ])
+            for entry in active_records:
+                f, actual = entry["forecast"], entry.get("actual", {})
+                if f["version"] != 23:
+                    continue
+                for step in f["steps"] or [{}]:
+                    value = step.get("value", {})
+                    append(steps, [
+                        f["issuer"], f["period_end"] or f["quarter"], entry["id"], step.get("number", 0),
+                        step.get("label", "未查"), Decimal(value["change"]) if "change" in value else None,
+                        Decimal(step.get("before", f["rows"]["eps"]["baseline"])),
+                        Decimal(step.get("after", f["rows"]["eps"]["revised"])),
+                        Decimal(step["ranking"][0]["net_eps"]) if step else None, Decimal(f["cost_eps"]),
+                        "共識中點" if f["target_kind"] == "consensus" else "去年同期模型",
+                        Decimal(f["target_eps"]), Decimal(f["band_eps"]), step.get("verdict", f["verdict"]),
+                        value.get("failure"), f["stop"] if step.get("number", 0) == f["queries"] else None,
+                        actual.get("actual_verdict"), actual.get("driver_directions", {}).get(step.get("driver")),
+                        step.get("question"),
+                    ])
+                    if step.get("driver") != "opex":
+                        steps.cell(steps.max_row, 6).number_format = "0.0000%"
+            finish(steps, [14, 16, 36, 10, 18, 20, 16, 16, 18, 14, 18, 16, 14, 14, 28, 42, 16, 16, 48])
+            steps.auto_filter.ref = steps.dimensions
+            for row in steps.iter_rows(min_row=2):
+                for cell in row:
+                    cell.alignment = Alignment(vertical="top", wrap_text=True)
         append(active, ["標的", "財季", "用途", "原題", "優先查證", "損益翻轉", "科目", "基準", "試算",
                         "實績", "實績減試算", "來源", "實績來源", "登記號碼", "登記時間"])
         for entry in active_records:

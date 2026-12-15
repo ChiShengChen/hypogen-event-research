@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V23 · 每查一項就重算 EPS](research/industry/forecast/v23/README.md)** · 兩批第二季推第三季的歷史回放各 20 家，V23 平均查 1.30、1.20 項，誤差均高於相同次數固定順序。維持選用，保留開放式研究提問。[2025 逐案結果](research/industry/forecast/v23/2025-Q2/results.json) · [2026 逐案結果](research/industry/forecast/v23/2026-Q2/results.json)
+
 **[V22 · 主動查證與下一季 EPS 試算](research/industry/forecast/v22/README.md)** · [11 張研究題的財務缺口](research/industry/forecast/v22/questions.json) · [20 案回放](research/industry/forecast/v22/results.json) · [跨期 16 案](research/industry/forecast/v22/later/results.json)。保留自由提問，另查驅動數字、損益翻轉與下一季實績。兩期自選科目都未勝過同預算的營收對照。自動試算預設關閉。
 
 **[V21 假說補強與四組盲評](research/adaptive_generation/v21/README.md)** · [逐案原稿與評分](research/adaptive_generation/v21/results.json) · [農機通路試算](research/adaptive_generation/v21/example.json)。選用一次額外呼叫，補前兩題的比較基準、增量損益、翻轉條件、競爭解釋與公開區辨訊號。六案 V20 由 72.80 升至 79.75 分，公開可查性與財報可驗證性略降。預設關閉。
