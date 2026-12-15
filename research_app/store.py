@@ -272,13 +272,15 @@ class Store:
             )
         return {"nodes": nodes, "selected_id": nodes[0]["id"]}
 
-    def save_child(self, report_id, parent_revision, report):
+    def save_child(self, report_id, parent_revision, report, *, check=None):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
         data["markdown"] = render(data)
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
+            if check is not None:
+                check(db)
             revision = db.execute(
                 "SELECT MAX(revision) + 1 FROM revisions WHERE report_id = ?", (report_id,)
             ).fetchone()[0]

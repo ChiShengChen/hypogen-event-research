@@ -9,7 +9,8 @@ from pydantic import Field
 
 from .hypothesis_shortlist import build_shortlist, _visible_evidence
 from .hypothesis_tree import branch_path
-from .joint import MAX_ACTIVE, Instrument, Plan, Observation, Optimizer, overlap
+from .joint import MAX_ACTIVE, Plan, Observation, Optimizer, overlap
+from .joint_cards import card_quality, has_contrast, initial_plan
 from .schema import Schema
 
 VERSION = 1
@@ -21,6 +22,10 @@ class Start(Schema):
     plan: Plan
 
 
+class Regenerate(Schema):
+    token: Token
+
+
 class Record(Schema):
     token: Token
     observation: Observation
@@ -30,25 +35,6 @@ class Conflict(Exception):
     pass
 
 
-def card_quality(c):
-    """Structural completeness is reward conditional on truth, never a probability."""
-    return (
-        sum(
-            bool(c.get(k, "").strip())
-            for k in (
-                "condition",
-                "mechanism",
-                "prediction",
-                "invalidation",
-                "baseline",
-                "financial_effect",
-                "public_check",
-            )
-        )
-        / 7
-    )
-
-
 def candidates(report, nodes):
     shortlist = build_shortlist(report)
     out = []
@@ -56,11 +42,7 @@ def candidates(report, nodes):
     rejected = list(shortlist["excluded"])
     for card in shortlist["candidates"]:
         c = {**card, "quality": card_quality(card), "ancestor": None}
-        if (
-            not c["prediction"]
-            or not c["invalidation"]
-            or c["prediction"] == c["invalidation"]
-        ):
+        if not has_contrast(c):
             rejected.append(dict(id=c["id"], reason="missing_contrast"))
             continue
         out.append(c)
@@ -141,15 +123,6 @@ def digest(obj):
     ).hexdigest()
 
 
-def initial_plan(cards):
-    # Use one per stance before filling from the original order. Never hide the rest.
-    first = {}
-    for c in cards:
-        first.setdefault(c["stance"], c["id"])
-    identifiers = list(dict.fromkeys([*first.values(), *(c["id"] for c in cards)]))
-    return Plan(instruments=[Instrument(id=i) for i in identifiers[:MAX_ACTIVE]])
-
-
 def evaluate(report, nodes, history=None, action=None, at=None):
     """Pure replay for GET. Only the API wrapper appends new snapshots to SQLite."""
     cards, rejected = candidates(report, nodes)
@@ -178,7 +151,8 @@ def evaluate(report, nodes, history=None, action=None, at=None):
         plan = initial_plan(cards)
         observations = []
         session = 1
-    model = Optimizer(plan, cards)
+    adaptive = report.get("adapter", {}).get("prompt_version") == 16
+    model = Optimizer(plan, cards, prefer_disagreement=adaptive)
     state = model.state(observations)
     if isinstance(action, Record):
         obs = action.observation
@@ -201,6 +175,10 @@ def evaluate(report, nodes, history=None, action=None, at=None):
         recorded_at=at if action is not None else history.get("recorded_at"),
     )
     active = set(model.ids)
+    if adaptive:
+        rejected_ids = {o.id for o in observations if o.outcome == "contradict"}
+        state["can_regenerate"] = (bool(cards) and rejected_ids == {c["id"] for c in cards}
+                                   and state["reason"] == "exhausted")
     links = []
     for i, a in enumerate(model.cards):
         for b in model.cards[i + 1 :]:
@@ -271,3 +249,61 @@ def session_view(store, report_id, revision, action=None, version=None):
         dict(version=v, recorded_at=t, session=s) for v, t, s in records
     ]
     return result
+
+
+def regenerate(store, report_id, revision, request, engine):
+    """One explicit call after every eligible candidate has a negative record."""
+    from .adapters import AdapterError, with_generation
+    from .research import company_key, populate_hypotheses
+
+    view = session_view(store, report_id, revision)
+    if request.token != view["token"]:
+        raise Conflict("決策已更新，請重新載入")
+    if not view.get("can_regenerate"):
+        raise ValueError("V16 必須逐一記錄所有合格候選的反證，才能重新生成")
+    report = store.revision(report_id, revision)
+    engine = with_generation(engine, "v16")
+    if engine.identity != report["adapter"]:
+        raise ValueError("請使用原報告的生成模型")
+
+    # The original revision and joint history are immutable. Recheck under
+    # the write lock so a concurrent plan or tree edit cannot publish stale work.
+    def check(db):
+        row = db.execute(
+            "SELECT payload FROM joint_log WHERE report_id=? AND revision=? ORDER BY version DESC LIMIT 1",
+            (report_id, revision),
+        ).fetchone()
+        nodes = store._hypothesis_nodes(report, connection=db)
+        _, current = evaluate(report, nodes, json.loads(row[0]) if row else None)
+        if request.token != current["token"]:
+            raise Conflict("查核紀錄或分支已變動")
+        if db.execute(
+            "SELECT 1 FROM revisions WHERE report_id=? AND parent_revision=? "
+            "AND json_extract(report, '$.regeneration.token')=?",
+            (report_id, revision, request.token),
+        ).fetchone():
+            raise Conflict("這一輪已產生新版本")
+
+    with store.connection() as db:
+        check(db)
+    rejected = [{k: c[k] for k in ("stance", "mechanism", "prediction", "invalidation")}
+                for c in view["cards"]]
+    engine.hypothesis_extension += (
+        "\nThe rejected_proposals are previously declined hypotheses. Propose distinct mechanisms and "
+        "predictions. Use them only as exclusions. They supply no new evidence."
+    )
+    # No user notes, future observations, new searches or extra model passes.
+    child = dict(report)
+    child["revision_kind"] = "regeneration"
+    child.pop("perspective_questions", None)
+    populate_hypotheses(store.event(report_id), child, engine, rejected=rejected)
+    fresh = build_shortlist(child)["candidates"]
+    previous = {k: {company_key(c[k]) for c in rejected} for k in ("mechanism", "prediction")}
+    if (not {"bull", "bear"} <= {c["stance"] for c in fresh
+                                 if c["source_field"] == "hypotheses" and has_contrast(c)}
+            or any(company_key(c[k]) in values for c in fresh for k, values in previous.items())):
+        raise AdapterError("新稿缺少可查核的多空假說或重複原有機制或預測，未建立版本")
+    child["regeneration"] = {"token": request.token, "joint_version": view["version"],
+                             "from_revision": revision, "excluded_ids": [c["id"] for c in view["cards"]]}
+    new_revision = store.save_child(report_id, revision, child, check=check)
+    return {"report_id": report_id, "revision": new_revision}

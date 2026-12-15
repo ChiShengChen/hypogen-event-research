@@ -8,6 +8,8 @@ from datetime import date, datetime
 from hashlib import sha256
 import json
 
+from .joint_cards import joint_selection
+
 
 SHORTLIST_VERSION = 1
 SELECTION_METHOD = "cross_field_source_order"
@@ -138,7 +140,7 @@ def _resolve(cited, field, visible, claims):
 
 
 def build_shortlist(report):
-    """Return all eligible saved cards and up to three fixed-order selections.
+    """Return all eligible cards, with the frozen selection rule for this report.
 
     No source report values are changed. A card is excluded in full if any
     citation cannot be resolved to an eligible disclosure. Source-less
@@ -175,9 +177,13 @@ def build_shortlist(report):
                          *(("stance_cases", group.get("evidence_gap")) for group in report.get("stance_cases", []))):
         if value:
             gaps.append({"source_field": field, "text": _text(value)})
-    return {"version": SHORTLIST_VERSION, "selection_method": SELECTION_METHOD,
-            "candidates": candidates, "selected_ids": [card["id"] for card in candidates[:MAX_SELECTED]],
-            "gaps": gaps, "excluded": excluded}
+    result = {"version": SHORTLIST_VERSION, "selection_method": SELECTION_METHOD,
+              "candidates": candidates, "selected_ids": [card["id"] for card in candidates[:MAX_SELECTED]],
+              "gaps": gaps, "excluded": excluded}
+    if report.get("adapter", {}).get("prompt_version") == 16:
+        result.update(version=2, selection_method="joint_prior", source_order_ids=result["selected_ids"],
+                      selected_ids=joint_selection(candidates))
+    return result
 
 
 def shortlist_fields(report):

@@ -1,4 +1,4 @@
-import { renderJoint } from "./joint.js?v=20261215-1";
+import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
 
@@ -94,7 +94,7 @@ function switchPage(view) {
 function keepReport(report) {
   const entry = {
     id: report.report_id, revision: report.revision, target: report.target,
-    kind: report.revision_kind, asOf: report.as_of,
+    kind: report.revision_kind, asOf: report.as_of, prompt: report.adapter?.prompt_version,
   };
   state.history = [entry, ...state.history.filter((item) => item.id !== entry.id || item.revision !== entry.revision)].slice(0, 50);
   try {
@@ -105,7 +105,8 @@ function keepReport(report) {
 }
 
 function versionName(entry) {
-  if (entry.revision === 1) return "原稿";
+  if (entry.revision === 1) return [12,16].includes(entry.prompt) ? "V" + entry.prompt + " 原稿" : "原稿";
+  if (entry.kind === "regeneration") return "V16 重新生成";
   return { earnings_scenario: "盈利重算", earnings_consensus: "共識快照", scenario: "情境重算",
     evidence_follow_up: "補搜證據", linkage_follow_up: "業務連動追問" }[entry.kind] || "研究版本";
 }
@@ -249,7 +250,9 @@ function hypothesisShortlistBlock(report) {
   const section = node("section", null, "hypothesis-shortlist");
   section.setAttribute("aria-label", "跨欄假說清單");
   section.append(heading("跨欄假說清單", `先列 ${selected.length} 條 · 共 ${candidates.length} 條候選`),
-    node("p", "依原稿欄位順序整理；完整候選與原始假說保留。", "small"),
+    node("p", shortlist.selection_method === "joint_prior"
+      ? "V16 依預設先驗及聯合效用選取。最新查核結果請見聯合決策。"
+      : (report.adapter?.prompt_version === 12 ? "V12 · " : "") + "依原稿欄位順序整理；完整候選與原始假說保留。", "small"),
     node("p", "引用可追溯，推論待覆核。", "form-note"));
 
   const sourceLocation = (path) => {
@@ -901,7 +904,7 @@ function selectTab(name) {
   const report = state.report;
   if (!report) return;
   if (name === "overview") renderOverview(body, report);
-  if (name === "joint") renderJoint(body, { report, request, node, fields });
+  if (name === "joint") renderJoint(body, { report, request, node, fields, loadReport });
   if (name === "tree") renderHypothesisTree(body, {
     report, request, node, fields, evidenceLinks, enabled: ["codex", "live"].includes(state.config.mode),
   });
@@ -926,12 +929,14 @@ function renderReport(report) {
   keepReport(report);
   switchPage("report");
   const synthetic = report.evidence?.some((item) => item.synthetic);
-  $("#report-label").textContent = synthetic ? "虛構示範" : "事件研究";
+  const promptVersion = report.adapter?.prompt_version;
+  $("#report-label").textContent = (synthetic ? "虛構示範" : "事件研究") +
+    ([12, 16].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
   $("#report-title").textContent = report.target === "由事件與可見證據識別" ? "事件研究報告" : report.target;
   $("#event-text").textContent = report.event_text;
   $("#report-date").textContent = `截止 ${dateText(report.as_of)}`;
   $("#report-horizon").textContent = report.horizon;
-  $("#report-revision").textContent = `版本 v${report.revision}`;
+  $("#report-revision").textContent = `報告第 ${report.revision} 版`;
   const outputs = report.model_outputs;
   const inputs = report.model_inputs;
   $("#metrics").replaceChildren(...(inputs && outputs ? [
@@ -961,8 +966,8 @@ async function loadReport(id, revision) {
   renderReport(await request(`/reports/${encodeURIComponent(id)}/revisions/${revision}`));
 }
 
-async function submitEvent(payload, exercise = null) {
-  const result = await request("/events", payload);
+async function submitEvent(payload, exercise = null, generation = "") {
+  const result = await request(generation ? "/events?generation=" + encodeURIComponent(generation) : "/events", payload);
   state.tab = payload.earnings_plan ? "earnings" : "overview";
   await loadReport(result.report_id, result.revision);
   if (exercise) {
@@ -1048,6 +1053,10 @@ function showDialog(payload, exercise = null) {
   pendingExercise = exercise;
   $("#event-error").textContent = "";
   $("#event-form").reset();
+  $("#generation-field").hidden = !state.config.generation;
+  if (state.config.generation) {
+    $("#generation").options[0].textContent = "沿用伺服器設定 · " + state.config.generation.toUpperCase();
+  }
   if (state.config.mode === "fixture") $("#perspective-count").value = "0";
   const localNow = new Date(Date.now() - new Date().getTimezoneOffset() * 60_000);
   $("#cutoff").value = localNow.toISOString().slice(0, 19);
@@ -1151,7 +1160,7 @@ $("#event-form").addEventListener("submit", (event) => {
   $("#event-error").textContent = "";
   perform(async () => {
     const exercise = pendingExercise;
-    await submitEvent(eventInput(), exercise);
+    await submitEvent(eventInput(), exercise, $("#generation").value);
     $("#event-dialog").close();
     if (exercise) $("#question").focus();
   }, "正在建立分析…", (error) => { $("#event-error").textContent = error.message; });

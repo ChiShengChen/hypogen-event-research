@@ -9,11 +9,11 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
-from .adapters import AdapterError, configured_adapter
+from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
-from .joint_session import Conflict, Record, Start, session_view
+from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -118,6 +118,8 @@ def create_app(store=None, adapter=None):
         return {
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
+            "generation": ("v" + str(engine.identity["prompt_version"])
+                           if engine.identity.get("prompt_version") in (12, 16) else None),
         }
 
     @app.get("/workbench/examples/{name}", include_in_schema=False)
@@ -127,12 +129,17 @@ def create_app(store=None, adapter=None):
         return FileResponse(PACKAGE / "examples" / f"{name}.json", media_type="application/json")
 
     @app.post("/events")
-    def create(event: Event, db=Depends(storage), engine=Depends(generator)):
+    def create(event: Event, generation: Literal["v12", "v16"] | None = None,
+               db=Depends(storage), engine=Depends(generator)):
         try:
             event = apply_search_defaults(event)
         except ValidationError as exc:
             raise HTTPException(status_code=422, detail="搜尋預設值無效，請檢查模式與來源網域") from exc
-        return db.create(event, engine)
+        try:
+            selected = with_generation(engine, generation)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return db.create(event, selected)
 
     @app.get("/runs/{id}")
     def run(id: str, db=Depends(storage)):
@@ -168,6 +175,15 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/revisions/{v}/joint/plan")
     def joint_plan(id: str, v: int, body: Start, db=Depends(storage)):
         return joint_result(db, id, v, body)
+
+    @app.post("/reports/{id}/revisions/{v}/joint/regenerate")
+    def joint_regenerate(id: str, v: int, body: Regenerate, db=Depends(storage), engine=Depends(generator)):
+        try:
+            return regenerate(db, id, v, body, engine)
+        except Conflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     @app.post("/reports/{id}/revisions/{v}/joint/observe")
     def joint_observe(id: str, v: int, body: Record, db=Depends(storage)):

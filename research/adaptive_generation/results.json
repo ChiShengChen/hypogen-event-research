@@ -1,0 +1,146 @@
+{
+  "compact": {
+    "cases": {
+      "D04": {
+        "target": "Spotify",
+        "v16_side_first": "B",
+        "votes": [
+          "v12",
+          "v12"
+        ],
+        "characters": {
+          "v12": 261,
+          "v16": 240
+        },
+        "consensus": "v12"
+      },
+      "D06": {
+        "target": "Duolingo",
+        "v16_side_first": "A",
+        "votes": [
+          "v12",
+          "v12"
+        ],
+        "characters": {
+          "v16": 231,
+          "v12": 209
+        },
+        "consensus": "v12"
+      },
+      "D10": {
+        "target": "Deere",
+        "v16_side_first": "A",
+        "votes": [
+          "v16",
+          "v12"
+        ],
+        "characters": {
+          "v16": 223,
+          "v12": 215
+        },
+        "consensus": "unresolved"
+      },
+      "D12": {
+        "target": "FedEx",
+        "v16_side_first": "B",
+        "votes": [
+          "v16",
+          "v16"
+        ],
+        "characters": {
+          "v12": 254,
+          "v16": 250
+        },
+        "consensus": "v16"
+      }
+    },
+    "consensus": {
+      "v12": 2,
+      "unresolved": 1,
+      "v16": 1
+    },
+    "agreements": 3,
+    "mean_characters": {
+      "v12": 234.75,
+      "v16": 236
+    },
+    "overruns": 0
+  },
+  "fixed_asml": {
+    "archive_sha256": "fa74ee0a299dc4857e343ed3e6bcda25c43896dbde2152f01c0bb57d273d88c6",
+    "cards": {
+      "H1": [
+        "bear",
+        "/business_linkages/0"
+      ],
+      "H2": [
+        "bull",
+        "/hypotheses/0"
+      ],
+      "H3": [
+        "bear",
+        "/hypotheses/1"
+      ],
+      "H4": [
+        "bull",
+        "/stance_cases/0/cases/0"
+      ],
+      "H5": [
+        "base",
+        "/stance_cases/1/cases/0"
+      ],
+      "H6": [
+        "bear",
+        "/stance_cases/2/cases/0"
+      ],
+      "H7": [
+        "wait",
+        "/stance_cases/3/cases/0"
+      ]
+    },
+    "v12": [
+      "H1",
+      "H2",
+      "H3"
+    ],
+    "v16": [
+      "H1",
+      "H5",
+      "H7"
+    ],
+    "first_check": "H7",
+    "responses": {
+      "support": {
+        "posterior": 0.8,
+        "selected": [
+          "H1",
+          "H5",
+          "H7"
+        ],
+        "next": "H6",
+        "spent": 0.04
+      },
+      "contradict": {
+        "posterior": 0.2,
+        "selected": [
+          "H1",
+          "H5",
+          "H4"
+        ],
+        "next": "H1",
+        "spent": 0.04
+      },
+      "unknown": {
+        "posterior": 0.5,
+        "selected": [
+          "H1",
+          "H5",
+          "H7"
+        ],
+        "next": "H4",
+        "spent": 0.04
+      }
+    },
+    "zero_budget": "budget"
+  }
+}

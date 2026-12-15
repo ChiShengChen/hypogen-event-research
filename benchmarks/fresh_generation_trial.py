@@ -29,12 +29,24 @@ MODEL = "gpt-6.2-astra"
 ROUND_IDS = ("review-1", "review-2")
 MAX_STARTS = 8
 MAX_RETRIES = 2
+# The historical path inventory is part of the protocol digest. Preserve it
+# independently of the installed app. New runs also seal every runtime module.
+ORIGINAL_APP_MODULES = (
+    '__init__.py adapters.py api.py business_linkage.py '
+    'consensus.py demo.py discovery.py earnings.py '
+    'financial_units.py full_revision.py goal_completeness.py goal_completeness_cli.py '
+    'guidance_arithmetic.py hypothesis_inputs.py hypothesis_questions.py hypothesis_shortlist.py '
+    'hypothesis_tree.py mcp_benchmarks.py mcp_guidance.py mcp_server.py '
+    'mcp_state.py memo_export.py memo_workflow.py observation_contract_cli.py '
+    'observation_contracts.py research.py revenue.py revision_bridge.py '
+    'revision_memo.py scenario_research.py schema.py store.py '
+).split()
 SEALED_FILES = [
     "benchmarks/fresh_generation_core.py", "benchmarks/fresh_generation_review.py",
     "benchmarks/fresh_generation_selection.py", "benchmarks/fresh_generation_trial.py",
     "benchmarks/verified_check_core.py", "benchmarks/hypothesis_evidence_e3.py",
     "benchmarks/objective_selector_trial.py",
-    *[str(p.relative_to(REPO)) for p in sorted((REPO / "research_app").glob("*.py"))],
+    *[f"research_app/{name}" for name in ORIGINAL_APP_MODULES],
     *[str(DOCS / n) for n in ("plan.md", "protocol.json", "review-rubric.md", "formulas.md", "references.md", "source-selection.md")],
 ]
 ACTION_CONTRACT_FILES = [
@@ -109,6 +121,12 @@ def sealed_files(action_contract_version=1, generation_policy="original", source
     return (SEALED_FILES + (ACTION_CONTRACT_FILES if version == 2 else [])
             + policy_files
             + frame_files)
+
+
+def runtime_files(version, policy, frame):
+    original = sealed_files(version, policy, frame)
+    installed = sorted(p.relative_to(REPO).as_posix() for p in (REPO / "research_app").glob("*.py"))
+    return list(dict.fromkeys([*original, *installed]))
 
 
 def _read_utf8(path):
@@ -303,7 +321,7 @@ def prepare(dataset_path, root, *, fixture=False, selection_manifest=None,
     version = _contract_version(action_contract_version)
     policy = core._generation_policy(generation_policy, version)
     frame = _source_frame_policy(source_frame_policy)
-    implementation_files = sealed_files(version, policy, frame)
+    implementation_files = runtime_files(version, policy, frame)
     if root.exists():
         raise ValueError("Use a new output directory")
     if type(fixture) is not bool:
@@ -365,7 +383,7 @@ def load_trial(root):
     frame = _artifact_source_frame(seal)
     if seal["study"] != "fresh_generation_check" or seal["version"] != 1:
         raise ValueError("Wrong study seal")
-    if set(seal["sealed_files"]) != set(sealed_files(version, policy, frame)):
+    if set(seal["sealed_files"]) != set(runtime_files(version, policy, frame)):
         raise ValueError("Sealed implementation coverage mismatch")
     if file_hash(root / "source-snapshot.json") != seal["source_file_sha256"]:
         raise ValueError("Private source snapshot changed")

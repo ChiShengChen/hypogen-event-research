@@ -4,6 +4,8 @@
 
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [聯合決策](#聯合假說決策) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
+**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16 可在同一個工作台試用。
+
 **Joint Hypothesis Set Optimization** · [動態機率、依賴網路與停止條件](#聯合假說決策) · [ASML 試用與公式](research/joint_sets/README.md)
 
 **Inference-Time Objectives · A0–A6** · [消融結果](#公式真的讓假說變好嗎) · [五頁研究報告](research/in_context_objectives/Hypogen_Objectives.pdf) · [兩輪修訂實例](research/in_context_objectives/WORKBENCH.md)
@@ -16,7 +18,7 @@
 
 ![Hypogen 工作台先鎖定證據時點，模型生成假說，程式另算財務，兩者合併成可追問與重算的版本化報告](docs/assets/hypogen-workflow.svg)
 
-[FastAPI 與 Pydantic](research_app/api.py) 驗證輸入。[模型模式](#模型模式) 使用 [V12](research_app/scenario_research.py) 在同一次生成中提出主假說、連動和多方、基準、空方、觀望四種立場的劇本。[報告建構程式](research_app/research.py) 把情境文件、假設批量與試算 EPS 排除在主假說的模型輸入之外。重送相同事件與設定會取回既有原稿。
+[FastAPI 與 Pydantic](research_app/api.py) 驗證輸入。[模型模式](#模型模式) 預設使用 [V12](research_app/scenario_research.py) 在同一次生成中提出主假說、連動和多方、基準、空方、觀望四種立場的劇本。[報告建構程式](research_app/research.py) 把情境文件、假設批量與試算 EPS 排除在主假說的模型輸入之外。重送相同事件與設定會取回既有原稿。
 
 > **工作台與研究實驗**　工作台預設以固定欄位順序展示假說。可另行啟用[重選與修訂](research/in_context_objectives/WORKBENCH.md)，保留原報告。下文的 P1、E4、反事實覆核與 Think / Ask 各自獨立評估，尚未啟用為預設策略。
 
@@ -30,6 +32,10 @@
 | 怎麼交給研究員？ | `markdown`、報告 JSON、[盈利修正稿](docs/revision-memo.md) | 工作台可匯出報告。有盈利計畫與可比版本時，另可產出單頁 HTML 和含公式的 XLSX。 |
 
 ### 首選假說怎麼來
+
+模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12` 或 `?generation=v16` 覆寫，兩版使用不同快取。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
+
+以下說明 V12 預設選擇規則。
 
 用 [ASML 2024 Q3 封存稿](docs/guidance-table/scenario-draft.json) 重跑目前的 [`build_shortlist`](research_app/hypothesis_shortlist.py)。下圖只重播選卡順序，不重新呼叫模型。
 

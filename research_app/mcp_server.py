@@ -117,15 +117,17 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         result = await request("GET", revision_path(report_id, revision))
         if view == "full":
             return result
-        fields = ("report_id", "revision", "parent_revision", "target", "event_text", "as_of", "horizon", "claims",
+        fields = ("report_id", "revision", "parent_revision", "adapter", "target", "event_text", "as_of", "horizon", "claims",
                   "hypotheses", "hypothesis_shortlist", "stance_cases", "assessment", "business_linkages",
                   "business_linkage_gap", "evidence")
         return {name: result[name] for name in fields if name in result}
 
     @mcp.tool()
-    async def report_create(event: Event, request_id: str) -> dict[str, Any]:
-        """Generate and save point-in-time research. Keep request_id stable if delivery is retried."""
-        result = await post("report_create", request_id, "/events", serial(event))
+    async def report_create(event: Event, request_id: str,
+                            generation: Literal["v12", "v16"] | None = None) -> dict[str, Any]:
+        """Generate research with the server default or a profile. Keep request_id stable across retries."""
+        path = "/events" if generation is None else f"/events?generation={generation}"
+        result = await post("report_create", request_id, path, serial(event))
         return result | {"report": await report_get(result["report_id"], result["revision"])}
 
     @mcp.tool()
