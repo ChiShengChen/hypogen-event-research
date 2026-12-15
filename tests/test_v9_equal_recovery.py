@@ -22,7 +22,6 @@ def fake_cli(tmp_path):
     executable.write_text(f"""#!{sys.executable}
 import json, os, sys, time
 from pathlib import Path
-from research_app.adapters import Fixture
 
 answer = Path(sys.argv[sys.argv.index('--output-last-message') + 1])
 job, round_name = answer.parent.name, answer.parents[2].name
@@ -39,6 +38,9 @@ if tag in os.environ.get('V9_RECOVERY_RATE', '').split(','):
     time.sleep(60)
 context = json.loads(sys.stdin.read().split('\\n\\n', 1)[1])
 if 'claims' in context:
+    # A deliberately blocked call should mark startup before loading the model fixtures.
+    from research_app.adapters import Fixture
+
     result = Fixture().hypotheses(context).model_dump_json()
 else:
     item = {{field: tag for field in ('company', 'mechanism', 'catalyst', 'prediction', 'invalidation', 'materiality')}}
