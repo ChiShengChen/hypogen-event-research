@@ -81,10 +81,17 @@ export async function renderTranslation(body, { report, request, node, fields, e
     b.key.duration === "year" ? "全年" : "單季", b.key.basis || "口徑待核", b.key.currency].join(" · ");
   const sourceLabel = { internal: "內部預估", history: "去年同期", issuer_guidance: "公司指引",
     event_guidance: "本次指引", issuer_outlook: "長期展望", consensus: "市場共識", excerpt: "指引文字" };
+  function prettyRef(k, r) {
+    if (r.panel) return "平均 " + format(k, r.mid) + "，中位數 " + format(k, r.panel.median) +
+      "（" + r.panel.count + " 份估計）";
+    return format(k, r.low) + " ～ " + format(k, r.high);
+  }
   function gapBox(g) {
     const ref = g.consensus;
-    return fields([["模型 EPS", g.model_eps], ["市場共識", ref.low + " ～ " + ref.high + " · " + ref.provider],
-      ["減共識中點", g.vs_mid + "（" + ({ above: "高於區間", below: "低於區間", within: "區間內" })[g.relation] + "）"],
+    return fields([["模型 EPS", g.model_eps], ["市場共識", prettyRef("eps", ref) + " · " + ref.provider],
+      [ref.panel ? "減共識平均" : "減共識中點", ref.panel ? g.vs_mid :
+        g.vs_mid + "（" + ({ above: "高於區間", below: "低於區間", within: "區間內" })[g.relation] + "）"],
+      ["減共識中位數", g.vs_median],
       ["快照", ref.published_at]]);
   }
   function baselineBox() {
@@ -118,6 +125,22 @@ export async function renderTranslation(body, { report, request, node, fields, e
         box.append(fields(metrics.map(m => [allLabels[m], [b.values[m], updated[m]]
           .filter(x => x != null).map(x => format(m, x)).join(" → ")])));
       }
+      const panel = b.references.consensus?.eps;
+      if (panel?.panel) box.append(fields([["稀釋 EPS 共識", prettyRef("eps", panel)],
+        ["來源", panel.provider + " · " + (panel.panel.release_date || panel.published_at.slice(0, 10))]]));
+      const change = b.consensus_change;
+      if (change) box.append(node("p", "同來源平均 EPS 從 " + change.previous.mid + " 變為 " +
+        panel.mid + "（" + format("eps", change.delta, true) + "），兩次樣本可能不同。"));
+      const q = b.remaining_quarter;
+      if (q) {
+        box.append(node("h3", "第四季還要賺多少？"));
+        if (q.predates_interim) box.append(node("p", "這是前三季公布前的共識，僅供核對原目標。", "notice"));
+        box.append(node("p", q.question), fields([
+          ["所需營收", q.required_revenue && format("revenue", q.required_revenue)],
+          ["股數敏感度", "全年加權平均股數每多一百萬股，所需分子變動 " +
+            format("net_income", q.per_million_shares, true) + " " + b.key.currency],
+          ["前三季實績", q.source.source]]));
+      }
       if (b.issuer_eps_gap) box.append(fields([["公司 EPS 指引中點", b.issuer_eps_gap.guidance.mid],
         ["指引減共識", b.issuer_eps_gap.vs_mid]]));
       if (b.event_update?.eps_gap || b.eps_gap) box.append(gapBox(b.event_update?.eps_gap || b.eps_gap));
@@ -133,10 +156,11 @@ export async function renderTranslation(body, { report, request, node, fields, e
       const detail = fold(box, "基準來源與假設");
       for (const [kind, entries] of Object.entries(b.references)) {
         for (const [k, ref] of Object.entries(entries)) {
-          detail.append(node("p", [sourceLabel[kind], labels[k], format(k, ref.low) + " ～ " + format(k, ref.high),
+          detail.append(node("p", [sourceLabel[kind], labels[k], prettyRef(k, ref),
             ref.provider, ref.published_at, ref.source].filter(Boolean).join(" · ")));
         }
       }
+      if (change) detail.append(node("p", "前次 EPS 共識 · " + change.previous.source));
       if (b.source?.source) detail.append(node("p", b.source.source));
       if (b.source?.evidence_ids) detail.append(evidenceLinks(b.source.evidence_ids));
       if (b.source?.excerpt || b.event_update?.source?.unverified_excerpt)

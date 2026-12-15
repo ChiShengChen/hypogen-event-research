@@ -8,6 +8,7 @@ import re
 from openpyxl import Workbook
 from openpyxl.styles import Alignment
 
+from .earnings_baseline import panel_text
 from .forecast_translation import LABELS, view
 from .memo_export import finish, text_cells
 
@@ -156,6 +157,51 @@ def workbook(report, forecasts):
         code = f"B{i}"
         key = b["key"]
         update = b.get("event_update", {})
+        if q := b.get("remaining_quarter"):
+            src = q["source"]
+            append(
+                cases,
+                [
+                    code,
+                    "第四季門檻",
+                    q["question"],
+                    "全年沿用九個月稀釋加權平均股數",
+                    None,
+                    "年報稀釋 EPS 與分子、加權股數",
+                    "假設改變須重算",
+                    "全年目標 EPS × 假設股數 − 前三季稀釋分子",
+                    "、".join(b["gaps"]),
+                    code,
+                    b["cutoff"],
+                    f"{report['report_id']} / {report['revision']}",
+                ],
+            )
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    src["source"],
+                    src["published_at"],
+                    src["obtained_at"],
+                    json.dumps(src["nine_months"], ensure_ascii=False),
+                    "nine_months",
+                ],
+            )
+        if change := b.get("consensus_change"):
+            prior = change["previous"]
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    prior["source"],
+                    prior["published_at"],
+                    prior["obtained_at"],
+                    panel_text("eps", prior) + "，至本次變動 " + change["delta"],
+                    "prior_consensus",
+                ],
+            )
         if b.get("question"):
             append(
                 cases,
@@ -256,7 +302,7 @@ def workbook(report, forecasts):
                         ref["source"],
                         ref["published_at"],
                         ref["obtained_at"],
-                        f"{ref['provider']} {metric} {ref['low']} ~ {ref['high']}",
+                        f"{ref['provider']} {panel_text(metric,ref)}",
                         kind,
                     ],
                 )
