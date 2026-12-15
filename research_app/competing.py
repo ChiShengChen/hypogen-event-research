@@ -10,6 +10,7 @@ from typing import Literal
 
 from pydantic import Field
 
+from . import stance_evidence, token_efficiency
 from .business_linkage import RankedBusinessHypothesis
 from .scenario_research import STANCE_LABELS, ScenarioCase, ScenarioHypotheses, Stance, case_supported
 from .schema import CompanyExposure, Nonempty, Schema, TradeOpportunity
@@ -199,7 +200,7 @@ def rank_key(case, decision):
 
 
 def collect(engine, context):
-    """Stateless role calls see only the same cutoff packet. No failed proposal becomes a vote."""
+    """Draft independently from cutoff-safe inputs, then review all visible evidence."""
     from .adapters import AdapterError
 
     evidence = [r for r in context["evidence"] if r["kind"] == "disclosure" and not r["synthetic"]]
@@ -207,16 +208,27 @@ def collect(engine, context):
     packet["evidence"] = evidence
     sources = {r["id"]: r["quote"] for r in evidence}
     drafts, gaps, flags, errors = {}, {}, {}, []
+    selective = engine.identity.get("token_efficiency") == token_efficiency.V3
+    selections = {}
     if evidence:
         for side in STANCE_LABELS:
+            visible = evidence
+            if selective:
+                visible, selections[side] = stance_evidence.select(packet, side)
+            instruction = DRAFT
+            if len(visible) < len(evidence):
+                instruction += stance_evidence.SUBSET_NOTE
             try:
-                proposal = engine._generate(Proposal, DRAFT, {**packet, "stance": side})
+                proposal = engine._generate(Proposal, instruction, {**packet, "evidence": visible, "stance": side})
             except (AdapterError, ValueError):
                 errors.append(side)
                 gaps[side] = "該立場生成失敗，沒有納入判斷。"
                 continue
             if proposal.case is None:
                 gaps[side] = proposal.gap or "無足夠證據"
+                continue
+            if selective and not set(proposal.case.evidence_ids) <= set(selections[side]["included"]):
+                gaps[side] = "草稿引用該立場未收到的證據，未納入覆核。"
                 continue
             drafts[side] = proposal.case
             flags[side] = unsupported(proposal.case, sources, packet)
@@ -257,6 +269,8 @@ def collect(engine, context):
     audit = dict(drafts=raw, flags=flags, gaps=gaps, errors=errors,
                  review={s: i.model_dump(mode="json") for s, i in decisions.items()},
                  calls=(4 if evidence else 0) + int(review is not None), accepted=list(accepted))
+    if selective:
+        audit["stance_evidence"] = selections
     if extract:
         from .industry import screened_links
         audit["industry_links"], audit["omitted_links"] = screened_links(review.links, sources)

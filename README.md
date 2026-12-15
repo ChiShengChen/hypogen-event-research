@@ -721,6 +721,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
+[V3 分立場選證據與成本比較](research/token_efficiency/v3/README.md) · 設定 `RESEARCH_TOKEN_EFFICIENCY=v3`。V17–V20 各立場起草時可讀不同段落，交叉覆核仍取得全部可見揭露。報告的 `competition.stance_evidence` 列出每個立場看到和略過的段落。四案草稿相對 V2 的可見輸入減少 Live 5.39%、Codex 7.30%，同時減少共用前綴。四段以內與缺乏相反訊號時沿用完整證據。
+
 [Token Efficiency V2 實驗與重算](research/token_efficiency/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v2` 啟用共用證據欄位、四立場前綴與建稿用量紀錄。V2 可與任一模型生成版本搭配。四份多段公告的 V20 四立場草稿合計，V2 相較 V1 的可見輸入減少 Live 9.90%、Codex 12.95%。這是離線輸入計數，實際回傳用量請查看原始報告的 `token_receipts`。
 
 | 環境變數值 | 工作台設定回傳 | 行為 |
@@ -728,6 +730,7 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 | `off`（預設） | `off` | 原始格式 |
 | `on` | `compact-v1` | 壓縮 JSON |
 | `v2` | `evidence-v2` | 壓縮 JSON、共用來源欄位、記錄用量 |
+| `v3` | `stance-v3` | V2 加上四立場起草時的證據篩選 |
 
 在啟動 API、MCP 或示範程式的環境設定開關。以下用 V20 搭配 Codex 啟動 V2。
 
@@ -736,7 +739,7 @@ RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=v2
   python -m uvicorn research_app.api:app --host 127.0.0.1 --port 8000
 ```
 
-切換後重新啟動服務。查詢 `GET /workbench/config` 的 `token_efficiency`，確認使用的設定。開關獨立於生成版本，套用到 Live 和 Codex 的模型請求，包含 Codex 搜尋。離線 fixture 顯示 off。三種模式各自使用獨立的報告與供應鏈查詢快取，首次切換可能需要重新生成。關閉時沿用原快取身分。
+切換後重新啟動服務。查詢 `GET /workbench/config` 的 `token_efficiency`，確認使用的設定。開關獨立於生成版本，套用到 Live 和 Codex 的模型請求，包含 Codex 搜尋。離線 fixture 顯示 off。各模式分別使用獨立的報告與供應鏈查詢快取，首次切換可能需要重新生成。關閉時沿用原快取身分。
 
 [第一版](research_app/token_efficiency.py)移除 JSON 分隔符旁的空白，schema 直接使用 Unicode。字串內的空白、引文、數字、欄位和驗證限制都保留。模型的閱讀格式會改變，答案品質仍需配對盲評。
 

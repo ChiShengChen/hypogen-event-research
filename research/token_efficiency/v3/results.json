@@ -1,0 +1,889 @@
+{
+  "cases": {
+    "asml-earnings": {
+      "live": {
+        "off": {
+          "input_tokens": 11944,
+          "prefix_overlap": 8952
+        },
+        "evidence-v2": {
+          "input_tokens": 9336,
+          "prefix_overlap": 6996
+        },
+        "stance-v3": {
+          "input_tokens": 8371,
+          "prefix_overlap": 4495
+        },
+        "union": {
+          "input_tokens": 9120,
+          "prefix_overlap": 6834
+        }
+      },
+      "selection": {
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ]
+          },
+          "fallback": null
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-annual:competition": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        }
+      },
+      "codex": {
+        "off": {
+          "input_tokens": 9652,
+          "prefix_overlap": 7233
+        },
+        "evidence-v2": {
+          "input_tokens": 7632,
+          "prefix_overlap": 5718
+        },
+        "stance-v3": {
+          "input_tokens": 6667,
+          "prefix_overlap": 3217
+        },
+        "union": {
+          "input_tokens": 7416,
+          "prefix_overlap": 5556
+        }
+      }
+    },
+    "asml-q3": {
+      "live": {
+        "off": {
+          "input_tokens": 9136,
+          "prefix_overlap": 6846
+        },
+        "evidence-v2": {
+          "input_tokens": 6956,
+          "prefix_overlap": 5211
+        },
+        "stance-v3": {
+          "input_tokens": 6516,
+          "prefix_overlap": 4030
+        },
+        "union": {
+          "input_tokens": 6956,
+          "prefix_overlap": 5211
+        }
+      },
+      "selection": {
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "omitted": [
+            "asml-annual:competition"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ]
+          },
+          "fallback": null
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "omitted": [
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-annual:competition": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "omitted": [
+            "asml-annual:competition"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        }
+      },
+      "codex": {
+        "off": {
+          "input_tokens": 6844,
+          "prefix_overlap": 5127
+        },
+        "evidence-v2": {
+          "input_tokens": 5252,
+          "prefix_overlap": 3933
+        },
+        "stance-v3": {
+          "input_tokens": 4812,
+          "prefix_overlap": 2752
+        },
+        "union": {
+          "input_tokens": 5252,
+          "prefix_overlap": 3933
+        }
+      }
+    },
+    "intel-high-na": {
+      "live": {
+        "off": {
+          "input_tokens": 5404,
+          "prefix_overlap": 4047
+        },
+        "evidence-v2": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "stance-v3": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "union": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        }
+      },
+      "selection": {
+        "bull": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "stance"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "base": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "rival"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "bear": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "rival"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "wait": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "stance"
+            ],
+            "high-na-delivery:delivery": [
+              "additional_lead"
+            ]
+          },
+          "fallback": "short_packet"
+        }
+      },
+      "codex": {
+        "off": {
+          "input_tokens": 3112,
+          "prefix_overlap": 2328
+        },
+        "evidence-v2": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "stance-v3": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "union": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        }
+      }
+    },
+    "nvidia-h20": {
+      "live": {
+        "off": {
+          "input_tokens": 6868,
+          "prefix_overlap": 5145
+        },
+        "evidence-v2": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "stance-v3": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "union": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        }
+      },
+      "selection": {
+        "bull": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-8k:estimate": [
+              "amount_or_rate",
+              "stance"
+            ],
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:license": [
+              "event_topic"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "base": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-8k:estimate": [
+              "amount_or_rate"
+            ],
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:license": [
+              "event_topic",
+              "rival"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "bear": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-8k:estimate": [
+              "amount_or_rate",
+              "rival"
+            ],
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:license": [
+              "event_topic"
+            ]
+          },
+          "fallback": "short_packet"
+        },
+        "wait": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-8k:estimate": [
+              "amount_or_rate"
+            ],
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:license": [
+              "event_topic",
+              "stance"
+            ]
+          },
+          "fallback": "short_packet"
+        }
+      },
+      "codex": {
+        "off": {
+          "input_tokens": 4576,
+          "prefix_overlap": 3426
+        },
+        "evidence-v2": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "stance-v3": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "union": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        }
+      }
+    }
+  },
+  "costs": {
+    "live": {
+      "off": {
+        "input": 33352,
+        "overlap": 24990,
+        "unique": 8362
+      },
+      "evidence-v2": {
+        "input": 26060,
+        "overlap": 19521,
+        "unique": 6539
+      },
+      "stance-v3": {
+        "input": 24655,
+        "overlap": 15839,
+        "unique": 8816
+      },
+      "union": {
+        "input": 25844,
+        "overlap": 19359,
+        "unique": 6485
+      },
+      "break_even_discount": 0.38158609451385117
+    },
+    "codex": {
+      "off": {
+        "input": 24184,
+        "overlap": 18114,
+        "unique": 6070
+      },
+      "evidence-v2": {
+        "input": 19244,
+        "overlap": 14409,
+        "unique": 4835
+      },
+      "stance-v3": {
+        "input": 17839,
+        "overlap": 10727,
+        "unique": 7112
+      },
+      "union": {
+        "input": 19028,
+        "overlap": 14247,
+        "unique": 4781
+      },
+      "break_even_discount": 0.38158609451385117
+    }
+  },
+  "coverage": {
+    "asml-earnings/bull": {
+      "v3_missing": [],
+      "first_n_missing": [
+        "asml-investor-day:outlook",
+        "asml-q1-2024:history"
+      ],
+      "last_n_missing": [
+        "asml-q3:actual",
+        "asml-q3:guidance"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": true
+    },
+    "asml-earnings/base": {
+      "v3_missing": [],
+      "first_n_missing": [
+        "asml-investor-day:outlook",
+        "asml-q1-2024:history",
+        "asml-q2-2024:q3-guidance"
+      ],
+      "last_n_missing": [
+        "asml-q3:actual",
+        "asml-q3:guidance"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": true
+    },
+    "asml-earnings/bear": {
+      "v3_missing": [],
+      "first_n_missing": [
+        "asml-investor-day:outlook",
+        "asml-q1-2024:history"
+      ],
+      "last_n_missing": [
+        "asml-q3:actual",
+        "asml-q3:guidance"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": true
+    },
+    "asml-earnings/wait": {
+      "v3_missing": [],
+      "first_n_missing": [
+        "asml-investor-day:outlook",
+        "asml-q1-2024:history"
+      ],
+      "last_n_missing": [
+        "asml-q3:actual",
+        "asml-q3:guidance"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": false
+    },
+    "asml-q3/bull": {
+      "v3_missing": [],
+      "first_n_missing": [],
+      "last_n_missing": [
+        "asml-q3:actual"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": false,
+      "missing_archived_citations": []
+    },
+    "asml-q3/base": {
+      "v3_missing": [],
+      "first_n_missing": [
+        "asml-annual:supplier"
+      ],
+      "last_n_missing": [
+        "asml-q3:actual",
+        "asml-q3:guidance"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": true,
+      "missing_archived_citations": []
+    },
+    "asml-q3/bear": {
+      "v3_missing": [],
+      "first_n_missing": [],
+      "last_n_missing": [
+        "asml-q3:actual"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": false,
+      "missing_archived_citations": []
+    },
+    "asml-q3/wait": {
+      "v3_missing": [],
+      "first_n_missing": [],
+      "last_n_missing": [
+        "asml-q3:actual"
+      ],
+      "reversed_v3_missing": [],
+      "changed_after_reversal": false,
+      "missing_archived_citations": []
+    }
+  },
+  "retrieval": {
+    "qwen": {
+      "bull": {
+        "total": 23,
+        "v2": 12,
+        "v3": 11,
+        "omitted": 3,
+        "lost_by_omission": 2,
+        "lost_while_visible": 0,
+        "gained": 1
+      },
+      "base": {
+        "total": 23,
+        "v2": 12,
+        "v3": 10,
+        "omitted": 5,
+        "lost_by_omission": 2,
+        "lost_while_visible": 2,
+        "gained": 2
+      },
+      "bear": {
+        "total": 23,
+        "v2": 12,
+        "v3": 11,
+        "omitted": 3,
+        "lost_by_omission": 0,
+        "lost_while_visible": 1,
+        "gained": 0
+      },
+      "wait": {
+        "total": 23,
+        "v2": 12,
+        "v3": 11,
+        "omitted": 3,
+        "lost_by_omission": 2,
+        "lost_while_visible": 0,
+        "gained": 1
+      }
+    },
+    "llama": {
+      "bull": {
+        "total": 23,
+        "v2": 6,
+        "v3": 4,
+        "omitted": 3,
+        "lost_by_omission": 1,
+        "lost_while_visible": 1,
+        "gained": 0
+      },
+      "base": {
+        "total": 23,
+        "v2": 6,
+        "v3": 6,
+        "omitted": 5,
+        "lost_by_omission": 1,
+        "lost_while_visible": 0,
+        "gained": 1
+      },
+      "bear": {
+        "total": 23,
+        "v2": 6,
+        "v3": 8,
+        "omitted": 3,
+        "lost_by_omission": 0,
+        "lost_while_visible": 0,
+        "gained": 2
+      },
+      "wait": {
+        "total": 23,
+        "v2": 6,
+        "v3": 4,
+        "omitted": 3,
+        "lost_by_omission": 1,
+        "lost_while_visible": 1,
+        "gained": 0
+      }
+    }
+  }
+}

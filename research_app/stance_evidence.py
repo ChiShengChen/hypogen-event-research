@@ -1,0 +1,93 @@
+"""Deterministic evidence selection for isolated proposal calls only."""
+
+import re
+
+from .token_efficiency import serialize, V3
+
+# Keep reported amounts and rates even when they contradict the requested stance.
+AMOUNT = re.compile(
+    r"[$€£¥]\s*\d|\d[\d.,]*\s*(?:[%％]|億|萬|百萬|美元|元|歐元|bps\b|million\b|billion\b|USD\b|EUR\b)"
+    r"|(?:USD|EUR)\s*\d|\d[\d.,]*\s*(?:台|套|件|批|顆|片|units?\b)", re.I,
+)
+QUALIFIER = re.compile(
+    r"未披露|未提供|未拆分|未點名|不得|禁止|但|然而|除非|無法|取決於|撤回|更正|下修|"
+    r"\b(?:however|unless|except|withdrawn|revised|not disclosed|subject to)\b", re.I,
+)
+CUES = {
+    "bull": ("訂單", "採購", "成長", "擴產", "提價", "回升", "需求", "order", "growth", "demand"),
+    "bear": ("限制", "延後", "成本", "下滑", "流失", "風險", "競爭", "delay", "risk", "cost", "decline"),
+    "base": ("上季", "去年", "同期", "基準", "指引", "原計畫", "比較", "prior", "guidance", "baseline"),
+    "wait": ("確認", "驗收", "公告", "時程", "里程碑", "尚未", "許可", "pending", "approval", "timing"),
+}
+TOPICS = (
+    ("供應鏈|瓶頸|supply chain", "供應商|供應能力|瓶頸|supplier|bottleneck"),
+    ("許可|監管|regulat", "許可|核准|監管|license|approval"),
+    ("競爭|替代|competit", "競爭|替代|competit|substitut"),
+    ("時點|提前|延期|timing", "提前|延後|延期|時程|行事曆|timing|delay"),
+)
+SUBSET_NOTE = "本輪僅見部分公告段落，未見資訊不得當成反證。"
+
+RIVAL = {"bull": "bear", "bear": "bull", "base": "wait", "wait": "base"}
+
+
+def select(packet, stance):
+    """Protect quantitative anchors, qualifications and a competing signal before ranking."""
+    rows = packet["evidence"]
+    texts = [row["quote"].casefold() for row in rows]
+    reasons = {}
+    for i, text in enumerate(texts):
+        if AMOUNT.search(text):
+            reasons.setdefault(i, []).append("amount_or_rate")
+        if QUALIFIER.search(text):
+            reasons.setdefault(i, []).append("qualification")
+
+    for topic, signals in TOPICS:
+        if re.search(topic, packet["event_text"], re.I):
+            for i, text in enumerate(texts):
+                if re.search(signals, text):
+                    reasons.setdefault(i, []).append("event_topic")
+
+    def scores(side):
+        return [sum(term in text for term in CUES[side]) for text in texts]
+
+    focus = scores(stance)
+    rival = scores(RIVAL[stance])
+    baseline = scores("base")
+    for label, values in (("baseline", baseline), ("rival", rival), ("stance", focus)):
+        if any(values):
+            reasons.setdefault(values.index(max(values)), []).append(label)
+
+    # Give each stance one additional lead beyond the common protected facts.
+    remaining = [i for i, strength in enumerate(focus) if strength and i not in reasons]
+    if remaining:
+        reasons[max(remaining, key=focus.__getitem__)] = ["additional_lead"]
+
+    fallback = None
+    if len(rows) <= 4:
+        fallback = "short_packet"
+    elif not any(focus) or not any(rival):
+        fallback = "missing_signal"
+    elif not any(baseline) and not any(AMOUNT.search(text) for text in texts):
+        fallback = "missing_baseline"
+    keep = set(reasons)
+    limit = max(3, (len(rows) + 1) // 2)
+    for i in sorted(range(len(rows)), key=lambda i: (-focus[i], -rival[i], i)):
+        if len(keep) >= limit:
+            break
+        keep.add(i)
+    selected = [row for i, row in enumerate(rows) if i in keep]
+    if not fallback:
+        identity = {"token_efficiency": V3}
+        candidate = {**packet, "evidence": selected}
+        if len(serialize(candidate, identity)) + len(SUBSET_NOTE) >= len(serialize(packet, identity)):
+            fallback = "no_reduction"
+    if fallback:
+        selected = rows
+    visible = {row["id"] for row in selected}
+    audit = {
+        "included": [row["id"] for row in selected],
+        "omitted": [row["id"] for row in rows if row["id"] not in visible],
+        "protected": {rows[i]["id"]: labels for i, labels in reasons.items()},
+        "fallback": fallback,
+    }
+    return selected, audit
