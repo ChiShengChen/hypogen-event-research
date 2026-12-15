@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import httpx
 from pydantic import ValidationError
 
-from . import token_efficiency
+from . import token_efficiency, evidence_verification
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
@@ -398,6 +398,7 @@ class Live(ModelAdapter):
             "base_url": os.getenv("RESEARCH_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/"),
         }
         token_efficiency.configure(self.identity)
+        evidence_verification.configure(self.identity)
 
     def _messages(self, schema, instruction, data):
         system = (
@@ -453,6 +454,7 @@ class Codex(ModelAdapter):
             "mode": "codex", "prompt_version": self.prompt_version, "model": self.model or "cli-default",
         }
         token_efficiency.configure(self.identity)
+        evidence_verification.configure(self.identity)
 
     def _generate(self, schema, instruction, data):
         result, _ = self._call(schema, instruction, data)
