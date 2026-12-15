@@ -1,0 +1,243 @@
+{
+  "illustrative_only": true,
+  "event": {
+    "research_target": "柏河科技",
+    "event_text": "柏河科技能否靠運算模組出貨成長達到今年的 EPS 目標？",
+    "as_of": "2025-04-02T00:00:00Z"
+  },
+  "automatic": [
+    {
+      "anchor_eps": "1.64",
+      "checks": [
+        {
+          "anchor": "1000000000",
+          "direction": "at_least",
+          "driver": "revenue",
+          "falsifier": "同口徑營收低於 1,049,382,716.04938272 TWD，此單項路徑未達標。",
+          "label": "營收",
+          "priority": false,
+          "public_check": "損益表營收與收入認列附註",
+          "question": "若毛利率 40.5%、營業費用 200,000,000 TWD，其餘假設固定，營收能否達到 1,049,382,716.04938272 TWD，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "1049382716.04938272"
+        },
+        {
+          "anchor": "0.405",
+          "direction": "at_least",
+          "driver": "gross_margin",
+          "falsifier": "同口徑毛利率低於 42.5%，此單項路徑未達標。",
+          "label": "毛利率",
+          "priority": false,
+          "public_check": "同口徑毛利除以營收",
+          "question": "若營收 1,000,000,000 TWD、營業費用 200,000,000 TWD，其餘假設固定，毛利率能否達到 42.5%，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "0.425"
+        },
+        {
+          "anchor": "200000000",
+          "direction": "at_most",
+          "driver": "opex",
+          "falsifier": "同口徑營業費用高於 180,000,000 TWD，此單項路徑未達標。",
+          "label": "營業費用",
+          "priority": false,
+          "public_check": "損益表營業費用及一次性費用",
+          "question": "若營收 1,000,000,000 TWD、毛利率 40.5%，其餘假設固定，營業費用能否不超過 180,000,000 TWD，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "180000000"
+        }
+      ],
+      "currency": "TWD",
+      "fixed": {
+        "diluted_shares": "100000000",
+        "other_after_tax": "0",
+        "tax_rate": "0.2"
+      },
+      "issuer": "柏河科技",
+      "notice": "每次只改一項，其餘固定。先查全區間未達標者，再查跨越門檻者。同級並列，優先順序不代表出錯機率。",
+      "period_end": "2025-12-31",
+      "provider": "虛構共識教學案例",
+      "required_operating_income": "225000000",
+      "source": "https://vendor.example/illustrative-eps",
+      "target_eps": "1.8"
+    },
+    {
+      "anchor_eps": "1.64",
+      "checks": [
+        {
+          "anchor": "2000000",
+          "bounds": {
+            "high": "2200000",
+            "low": "1800000"
+          },
+          "direction": "at_least",
+          "driver": "recognized",
+          "eps_max": "1.704",
+          "eps_min": "1.576",
+          "falsifier": "同口徑認列量低於 2,500,000 件，此單項路徑未達標。",
+          "label": "認列量",
+          "priority": true,
+          "public_check": "當期驗收並認列的數量，區分在手訂單與出貨",
+          "question": "若淨售價 100 TWD/件、單位銷貨成本 60 TWD/件，其餘假設固定，運算模組的認列量能否達到 2,500,000 件，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "單獨調整此項，即使取最有利端點也未達標。",
+          "status": "outside",
+          "threshold": "2500000"
+        },
+        {
+          "anchor": "100",
+          "bounds": {
+            "high": "110",
+            "low": "90"
+          },
+          "direction": "at_least",
+          "driver": "net_price",
+          "eps_max": "1.8",
+          "eps_min": "1.48",
+          "falsifier": "同口徑淨售價低於 110 TWD/件，此單項路徑未達標。",
+          "label": "淨售價",
+          "priority": false,
+          "public_check": "同品項扣除折讓後的營收除以認列量",
+          "question": "若認列量 2,000,000 件、單位銷貨成本 60 TWD/件，其餘假設固定，運算模組的淨售價能否達到 110 TWD/件，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "區間兩端會改變是否達標的判斷。",
+          "status": "crosses",
+          "threshold": "110"
+        },
+        {
+          "anchor": "60",
+          "bounds": {
+            "high": "71",
+            "low": "49"
+          },
+          "direction": "at_most",
+          "driver": "unit_cogs",
+          "eps_max": "1.816",
+          "eps_min": "1.464",
+          "falsifier": "同口徑單位銷貨成本高於 50 TWD/件，此單項路徑未達標。",
+          "label": "單位銷貨成本",
+          "priority": false,
+          "public_check": "同品項銷貨成本除以認列量，核對良率與固定成本分攤",
+          "question": "若認列量 2,000,000 件、淨售價 100 TWD/件，其餘假設固定，運算模組的單位銷貨成本能否不超過 50 TWD/件，使稀釋 EPS 達到 1.8 TWD？",
+          "reason": "區間兩端會改變是否達標的判斷。",
+          "status": "crosses",
+          "threshold": "50"
+        }
+      ],
+      "currency": "TWD",
+      "fixed": {
+        "diluted_shares": "100000000",
+        "opex": "200000000",
+        "other_after_tax": "0",
+        "tax_rate": "0.2"
+      },
+      "input_source": "https://issuer.example/product",
+      "issuer": "柏河科技",
+      "joint": {
+        "can_reach": true,
+        "eps_max": "2.0736",
+        "eps_min": "1.2736",
+        "note": "量價成本上下緣交叉試算，未假定各組合都能實現。"
+      },
+      "notice": "每次只改一項，其餘固定。先查全區間未達標者，再查跨越門檻者。同級並列，優先順序不代表出錯機率。",
+      "other_gross_profit": "325000000",
+      "period_end": "2025-12-31",
+      "product": "運算模組",
+      "provider": "虛構共識教學案例",
+      "required_operating_income": "225000000",
+      "source": "https://vendor.example/illustrative-eps",
+      "target_eps": "1.8",
+      "unit": "件"
+    }
+  ],
+  "manual": {
+    "model": {
+      "diluted_shares": "100000000",
+      "gross_margin": "0.405",
+      "opex": "200000000",
+      "other_after_tax": "0",
+      "revenue": "1000000000",
+      "tax_rate": "0.2",
+      "opex_delta": "0",
+      "before": {
+        "recognized": "2000000",
+        "net_price": "100",
+        "unit_cogs": "60"
+      },
+      "after": {
+        "recognized": "2200000",
+        "net_price": "100",
+        "unit_cogs": "60"
+      }
+    },
+    "eps": {
+      "baseline": "1.64",
+      "revised": "1.704",
+      "delta": "0.064"
+    },
+    "break_even_recognized": "2000000",
+    "reverse_checks": [
+      {
+        "issuer": "柏河科技",
+        "period_end": "2025-12-31",
+        "currency": "TWD",
+        "target_eps": "1.8",
+        "provider": "虛構共識教學案例",
+        "source": "https://vendor.example/illustrative-eps",
+        "notice": "每次只改一項，其餘固定。先查全區間未達標者，再查跨越門檻者。同級並列，優先順序不代表出錯機率。",
+        "anchor_eps": "1.704",
+        "required_operating_income": "225000000",
+        "fixed": {
+          "opex": "200000000",
+          "tax_rate": "0.2",
+          "diluted_shares": "100000000",
+          "other_after_tax": "0"
+        },
+        "checks": [
+          {
+            "driver": "recognized",
+            "label": "認列量",
+            "anchor": "2200000",
+            "public_check": "當期驗收並認列的數量，區分在手訂單與出貨",
+            "priority": false,
+            "threshold": "2500000",
+            "direction": "at_least",
+            "question": "若淨售價 100 TWD/單位、單位銷貨成本 60 TWD/單位，其餘假設固定，受影響產品的認列量能否達到 2,500,000 單位，使稀釋 EPS 達到 1.8 TWD？",
+            "falsifier": "同口徑認列量低於 2,500,000 單位，此單項路徑未達標。",
+            "status": "unrated",
+            "reason": "缺少同口徑的外部範圍，暫不排序。"
+          },
+          {
+            "driver": "net_price",
+            "label": "淨售價",
+            "anchor": "100",
+            "public_check": "同品項扣除折讓後的營收除以認列量",
+            "priority": false,
+            "threshold": "105.45454546",
+            "direction": "at_least",
+            "question": "若認列量 2,200,000 單位、單位銷貨成本 60 TWD/單位，其餘假設固定，受影響產品的淨售價能否達到 105.45454546 TWD/單位，使稀釋 EPS 達到 1.8 TWD？",
+            "falsifier": "同口徑淨售價低於 105.45454546 TWD/單位，此單項路徑未達標。",
+            "status": "unrated",
+            "reason": "缺少同口徑的外部範圍，暫不排序。"
+          },
+          {
+            "driver": "unit_cogs",
+            "label": "單位銷貨成本",
+            "anchor": "60",
+            "public_check": "同品項銷貨成本除以認列量，核對良率與固定成本分攤",
+            "priority": false,
+            "threshold": "54.54545454",
+            "direction": "at_most",
+            "question": "若認列量 2,200,000 單位、淨售價 100 TWD/單位，其餘假設固定，受影響產品的單位銷貨成本能否不超過 54.54545454 TWD/單位，使稀釋 EPS 達到 1.8 TWD？",
+            "falsifier": "同口徑單位銷貨成本高於 54.54545454 TWD/單位，此單項路徑未達標。",
+            "status": "unrated",
+            "reason": "缺少同口徑的外部範圍，暫不排序。"
+          }
+        ],
+        "product": "受影響產品",
+        "unit": "單位",
+        "other_gross_profit": "325000000"
+      }
+    ]
+  }
+}

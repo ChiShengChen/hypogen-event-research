@@ -46,6 +46,26 @@ class NineMonths(Schema):
     diluted_shares: Annotated[Amount, Field(gt=0)]
 
 
+class ProductRange(Schema):
+    low: Annotated[Amount, Field(ge=0)]
+    high: Annotated[Amount, Field(ge=0)]
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.low > self.high:
+            raise ValueError("產品區間上下限錯置")
+        return self
+
+
+class Product(Schema):
+    name: Nonempty
+    unit: Nonempty
+    recognized: ProductRange
+    net_price: ProductRange
+    unit_cogs: ProductRange
+    other_gross_profit: Amount
+
+
 class Record(Schema):
     issuer: Nonempty
     period_end: date
@@ -57,7 +77,8 @@ class Record(Schema):
     obtained_at: AwareDatetime
     source: Nonempty
     provider: Nonempty
-    kind: Literal["history", "issuer_guidance", "consensus", "nine_months"]
+    kind: Literal["history", "issuer_guidance", "consensus", "nine_months", "product"]
+    product: Product | None = None
     panel: Panel | None = None
     nine_months: NineMonths | None = None
     history: History | None = None
@@ -80,6 +101,15 @@ class Record(Schema):
             or (self.metric == "gross_margin" and self.panel.median > 1)
         ):
             raise ValueError("樣本數與中位數限用於單點平均共識")
+        if self.kind == "product":
+            if not self.product or any(
+                item is not None
+                for item in (self.nine_months, self.history, self.metric, self.low, self.high)
+            ):
+                raise ValueError("產品範圍需單獨列出量價成本與其餘產品毛利")
+            return self
+        if self.product:
+            raise ValueError("產品範圍須獨立提供")
         if self.kind == "nine_months":
             if (
                 not self.nine_months
@@ -210,6 +240,8 @@ def select(rows, gaps, label):
     def signature(r):
         if r.get("history"):
             return History.model_validate(r["history"])
+        if r.get("product"):
+            return Product.model_validate(r["product"])
         if r.get("nine_months"):
             return NineMonths.model_validate(r["nine_months"])
         panel = r.get("panel")
@@ -432,6 +464,11 @@ def calculate(key, rows, cutoff, timing):
         gaps=gaps,
     )
     if eps_ref:
+        products = [r for r in rows if r["kind"] == "product"]
+        if len({(r["product"]["name"], r["product"]["unit"]) for r in products}) > 1:
+            gaps.append("同一期間含不同品項或計量單位，請分開試算。")
+        elif item := select(products, gaps, "量價成本"):
+            out["product_source"] = item
         interim = select([r for r in rows if r["kind"] == "nine_months"], gaps, "前三季實績")
         if interim:
             out["remaining_quarter"] = remaining_quarter(
@@ -738,6 +775,28 @@ def lines(rows):
             lines.append(
                 f"- 營收及毛利率區間端點的 EPS 壓力試算　{bounds['low']} 至 {bounds['high']}，不代表機率區間。"
             )
+        for group in b.get("reverse_checks", []):
+            lines.append("- 共識反推 · " + group.get("product", "合併損益") + "　" + group["notice"])
+            if group.get("product"):
+                lines.append(
+                    f"  - 固定其餘產品毛利 {group['other_gross_profit']} 及營業費用 {group['fixed']['opex']} {group['currency']}。"
+                )
+            for check in group["checks"]:
+                line = "優先查核" if check["priority"] else "查核"
+                lines.append("  - " + line + "　" + check.get("question", "") + check["reason"])
+                if bounds := check.get("bounds"):
+                    lines.append(
+                        f"    - 參考範圍 {bounds['low']} 至 {bounds['high']}，對應 EPS {check['eps_min']} 至 {check['eps_max']}。"
+                    )
+                if "falsifier" in check:
+                    lines.append("    - " + check["public_check"] + "。" + check["falsifier"])
+            if joint := group.get("joint"):
+                lines.append(
+                    f"  - 同時改變量價成本，EPS 範圍 {joint['eps_min']} 至 {joint['eps_max']}。"
+                    + joint["note"]
+                )
+            if group.get("input_source"):
+                lines.append("  - 產品資料　" + group["input_source"])
         if b.get("question"):
             lines.append("- 查核問題　" + b["question"])
         if s := b.get("sensitivity"):

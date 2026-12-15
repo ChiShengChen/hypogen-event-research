@@ -1,5 +1,7 @@
 # 把假說接到財報預估
 
+[從 EPS 共識反推量、價與單位成本](reverse/README.md) · 維持原營業利益只要 200 萬件，為何要達到 EPS 共識卻需 250 萬件？
+
 **如果車廠真的轉單，第二供應商要多認列幾件，營業利益才會變好？** 先鎖定研究對象、期間和會計口徑，把機制換算成營收、毛利、營業利益與稀釋 EPS。財報出來後，再分別檢查數字及原因。
 
 [自動財報基準與 EPS 預期差](baselines/README.md) · [可重播範例](examples.json) · [重算程式](demo.py) · [轉譯模組](../../../research_app/forecast_translation.py) · [測試](../../../tests/test_forecast_translation.py)

@@ -94,6 +94,27 @@ export async function renderTranslation(body, { report, request, node, fields, e
       ["減共識中位數", g.vs_median],
       ["快照", ref.published_at]]);
   }
+  function reverseChecks(box, data) {
+    for (const group of data.reverse_checks || []) {
+      const d = fold(box, "共識反推 · " + (group.product || "合併損益") + " · EPS 目標 " + group.target_eps);
+      d.append(node("p", group.notice, "small"));
+      d.append(node("p", "這組條件的 EPS 為 " + group.anchor_eps + "，達標所需營業利益為 " +
+        format("operating_income", group.required_operating_income) + " " + group.currency + "。"));
+      if (group.product) d.append(node("p", "固定其餘產品毛利 " + format("gross_profit", group.other_gross_profit) +
+        "，營業費用 " + format("opex", group.fixed.opex) + " " + group.currency + "。"));
+      for (const c of [...group.checks].sort((a,b) => Number(b.priority) - Number(a.priority))) {
+        d.append(node("h4", (c.priority ? "優先查核 · " : "") + c.label));
+        if (c.question) d.append(node("p", c.question));
+        if (c.bounds) d.append(node("p", "參考範圍 " + prettyRef(c.driver, c.bounds) +
+          "，對應 EPS " + c.eps_min + " ～ " + c.eps_max));
+        d.append(node("p", c.reason, c.priority ? "notice" : "small"));
+        if (c.falsifier) d.append(node("p", c.public_check + "。" + c.falsifier, "small"));
+      }
+      if (group.joint) d.append(node("p", "同時改變量價成本，EPS 範圍 " + group.joint.eps_min +
+        " ～ " + group.joint.eps_max + "。" + group.joint.note));
+      if (group.input_source) d.append(node("p", group.input_source, "small"));
+    }
+  }
   function baselineBox() {
     root.append(node("h2", "財報基準與預期差"));
     const attach = fold(root, "匯入財報與共識快照");
@@ -152,6 +173,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
       const s = b.sensitivity;
       if (s) box.append(fields([["基準敏感度", "毛利率每升 1 個百分點，EPS 增加 " + s.eps_per_margin_point],
         ["達共識所需", s.margin_to_consensus && "按基準營收，毛利率須達 " + format("gross_margin", s.margin_to_consensus)]]));
+      reverseChecks(box, b);
       for (const msg of b.gaps) box.append(node("p", msg, "form-note"));
       const detail = fold(box, "基準來源與假設");
       for (const [kind, entries] of Object.entries(b.references)) {
@@ -258,6 +280,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
         ["算法", t.formula], ["來源段落", t.evidence_ids.join("、")]]), table(t.rows), ranges(t),
         node("p", entry.resolution_source + " · 截止 " + entry.deadline));
       if (t.eps_gap) box.append(gapBox(t.eps_gap));
+      reverseChecks(box, t);
       if (comparison) {
         if (comparison.actual != null) box.append(fields([["實績", format(entry.key.metric, comparison.actual)],
           ["實績減基準", format(entry.key.metric, comparison.baseline_error, true)],
@@ -347,6 +370,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
         if (current !== epoch) return;
         out.replaceChildren(node("p", result.formula), table(result.rows), ranges(result));
         if (result.eps_gap) out.append(gapBox(result.eps_gap));
+        reverseChecks(out, result);
         if (result.break_even_recognized != null)
           out.append(node("p", "依新售價與成本，維持原營業利益至少需認列 " + result.break_even_recognized + " 單位。不可分割的單位請向上取整。", "notice"));
         registration(out, payload, result);

@@ -133,6 +133,40 @@ def workbook(report, forecasts):
                 ],
             )
 
+    def reverse(item, code, cutoff):
+        for group in item.get("reverse_checks", []):
+            for c in group["checks"]:
+                append(
+                    cases,
+                    [
+                        code,
+                        "優先查核" if c["priority"] else "共識反推",
+                        c.get("question", c["label"]),
+                        group["notice"],
+                        c["reason"],
+                        c["public_check"],
+                        c.get("falsifier"),
+                        "目標營業利益 = (EPS × 稀釋股數 − 稅後其他) ÷ (1 − 稅率)",
+                        group.get("input_source"),
+                        group["source"],
+                        cutoff,
+                        f"{report['report_id']} / {report['revision']}",
+                    ],
+                )
+        if src := item.get("product_source"):
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    src["source"],
+                    src["published_at"],
+                    src["obtained_at"],
+                    json.dumps(src["product"], ensure_ascii=False),
+                    "product",
+                ],
+            )
+
     data = view(report)
     for c in data["cards"]:
         append(
@@ -157,6 +191,7 @@ def workbook(report, forecasts):
         code = f"B{i}"
         key = b["key"]
         update = b.get("event_update", {})
+        reverse(b, code, b["cutoff"])
         if q := b.get("remaining_quarter"):
             src = q["source"]
             append(
@@ -324,6 +359,7 @@ def workbook(report, forecasts):
             continue
         key = f["key"]
         numbers(t, key, f["id"])
+        reverse(t, f["id"], report["as_of"])
         resolution = f["resolution"] or {}
         observation = resolution.get("observation", {})
         comparison = resolution.get("comparison", {})
