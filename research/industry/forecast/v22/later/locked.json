@@ -1,0 +1,5366 @@
+{
+  "fingerprint": "3a8c7280e193c4dc82303ab4d7bdc21e7911638c7f13ecd7cb4cd2f0152f0537",
+  "cases": {
+    "AAPL": {
+      "forecast": {
+        "version": 22,
+        "issuer": "AAPL",
+        "entity": "Apple Inc.",
+        "cik": "0000320193",
+        "as_of": "2026-01-30T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.00111235",
+            "cost_eps": "0",
+            "net_eps": "-0.00111235"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.01433251",
+            "cost_eps": "0",
+            "net_eps": "-0.01433251"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.11988428",
+            "cost_eps": "0",
+            "net_eps": "-0.11988428"
+          }
+        ],
+        "history": [
+          {
+            "event": "2018-12-29",
+            "outcome": "2019-03-30",
+            "gains": {
+              "revenue": "0.16468583",
+              "gross_margin": "0.03969316",
+              "opex": "0.16319051"
+            }
+          },
+          {
+            "event": "2019-12-28",
+            "outcome": "2020-03-28",
+            "gains": {
+              "revenue": "-0.14552172",
+              "gross_margin": "0.03538047",
+              "opex": "-0.16184371"
+            }
+          },
+          {
+            "event": "2020-12-26",
+            "outcome": "2021-03-27",
+            "gains": {
+              "revenue": "-0.8573222",
+              "gross_margin": "-0.148828",
+              "opex": "0.20553996"
+            }
+          },
+          {
+            "event": "2021-12-25",
+            "outcome": "2022-03-26",
+            "gains": {
+              "revenue": "0.04895129",
+              "gross_margin": "0.08173625",
+              "opex": "-0.09151017"
+            }
+          },
+          {
+            "event": "2022-12-31",
+            "outcome": "2023-04-01",
+            "gains": {
+              "revenue": "-0.10291963",
+              "gross_margin": "-0.02816742",
+              "opex": "-0.06579589"
+            }
+          },
+          {
+            "event": "2023-12-30",
+            "outcome": "2024-03-30",
+            "gains": {
+              "revenue": "-0.0323911",
+              "gross_margin": "-0.12685319",
+              "opex": "-0.00827535"
+            }
+          },
+          {
+            "event": "2024-12-28",
+            "outcome": "2025-03-29",
+            "gains": {
+              "revenue": "0.08532755",
+              "gross_margin": "0.04671118",
+              "opex": "-0.04909178"
+            }
+          }
+        ],
+        "observed": {},
+        "selected": null,
+        "queries": 0,
+        "stop": "過去的平均誤差改善未超過查證成本。",
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "95359000000",
+            "revised": "95359000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.47050619",
+            "revised": "0.47050619",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "44867000000",
+            "revised": "44867000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "15278000000",
+            "revised": "15278000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "29589000000",
+            "revised": "29589000000",
+            "delta": "0"
+          },
+          "net_income": {
+            "baseline": "24780000000",
+            "revised": "24780000000",
+            "delta": "0"
+          },
+          "eps": {
+            "baseline": "1.64584093",
+            "revised": "1.64584093",
+            "delta": "0"
+          }
+        },
+        "inputs": {
+          "revenue": "95359000000",
+          "gross_margin": "0.47050619",
+          "opex": "15278000000",
+          "diluted_shares": "15056133000",
+          "tax_rate": "0.21",
+          "other_after_tax": "1404690000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2025-12-27",
+            "filed": "2026-01-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000006/0000320193-26-000006-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2024-12-28",
+            "filed": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000008/0000320193-25-000008-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-03-29",
+            "filed": "2025-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/0000320193-25-000057-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2017-12-30",
+            "filed": "2018-02-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000007/0000320193-18-000007-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-03-31",
+            "filed": "2018-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000070/0000320193-18-000070-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-06-30",
+            "filed": "2018-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019318000100/0000320193-18-000100-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2018-12-29",
+            "filed": "2019-01-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000010/0000320193-19-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-03-30",
+            "filed": "2019-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000066/0000320193-19-000066-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-06-29",
+            "filed": "2019-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019319000076/0000320193-19-000076-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-12-28",
+            "filed": "2020-01-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000010/0000320193-20-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-03-28",
+            "filed": "2020-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000052/0000320193-20-000052-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-06-27",
+            "filed": "2020-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019320000062/0000320193-20-000062-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-12-26",
+            "filed": "2021-01-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000010/0000320193-21-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-03-27",
+            "filed": "2021-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000056/0000320193-21-000056-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-06-26",
+            "filed": "2021-07-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019321000065/0000320193-21-000065-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-12-25",
+            "filed": "2022-01-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000007/0000320193-22-000007-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-03-26",
+            "filed": "2022-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000059/0000320193-22-000059-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-06-25",
+            "filed": "2022-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019322000070/0000320193-22-000070-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-12-31",
+            "filed": "2023-02-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000006/0000320193-23-000006-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-04-01",
+            "filed": "2023-05-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000064/0000320193-23-000064-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-07-01",
+            "filed": "2023-08-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000077/0000320193-23-000077-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-12-30",
+            "filed": "2024-02-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000006/0000320193-24-000006-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-03-30",
+            "filed": "2024-05-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000069/0000320193-24-000069-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-06-29",
+            "filed": "2024-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019324000081/0000320193-24-000081-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-12-28",
+            "filed": "2025-01-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000008/0000320193-25-000008-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-03-29",
+            "filed": "2025-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000057/0000320193-25-000057-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-06-28",
+            "filed": "2025-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000073/0000320193-25-000073-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:43:15.463933+00:00",
+        "snapshot_sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad"
+      },
+      "predictions": {
+        "none": "1.64584093",
+        "active": "1.64584093",
+        "revenue": "2.01432873",
+        "gross_margin": "1.70969298",
+        "opex": "1.4917881",
+        "all": "1.93412235"
+      }
+    },
+    "AMZN": {
+      "forecast": {
+        "version": 22,
+        "issuer": "AMZN",
+        "entity": "AMAZON.COM, INC.",
+        "cik": "0001018724",
+        "as_of": "2026-04-30T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.38687972",
+            "cost_eps": "0",
+            "net_eps": "-0.38687972"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-2.38197862",
+            "cost_eps": "0",
+            "net_eps": "-2.38197862"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-3.69175829",
+            "cost_eps": "0",
+            "net_eps": "-3.69175829"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-31",
+            "outcome": "2019-06-30",
+            "gains": {
+              "revenue": "-5.66023942",
+              "gross_margin": "-2.53511114",
+              "opex": "-4.7084"
+            }
+          },
+          {
+            "event": "2020-03-31",
+            "outcome": "2020-06-30",
+            "gains": {
+              "revenue": "-1.05395944",
+              "gross_margin": "-1.83070775",
+              "opex": "-9.18159045"
+            }
+          },
+          {
+            "event": "2021-03-31",
+            "outcome": "2021-06-30",
+            "gains": {
+              "revenue": "-15.01885727",
+              "gross_margin": "1.58846764",
+              "opex": "-15.58891945"
+            }
+          },
+          {
+            "event": "2022-03-31",
+            "outcome": "2022-06-30",
+            "gains": {
+              "revenue": "-5.48985207",
+              "gross_margin": "-0.6893046",
+              "opex": "13.87264591"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "0.39885892",
+              "gross_margin": "0.36516285",
+              "opex": "-0.66127076"
+            }
+          },
+          {
+            "event": "2024-03-31",
+            "outcome": "2024-06-30",
+            "gains": {
+              "revenue": "0.6122622",
+              "gross_margin": "0.25880931",
+              "opex": "-0.04385108"
+            }
+          },
+          {
+            "event": "2025-03-31",
+            "outcome": "2025-06-30",
+            "gains": {
+              "revenue": "0.36947905",
+              "gross_margin": "0.13452565",
+              "opex": "-0.36246451"
+            }
+          }
+        ],
+        "observed": {},
+        "selected": null,
+        "queries": 0,
+        "stop": "過去的平均誤差改善未超過查證成本。",
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "167702000000",
+            "revised": "167702000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.51813932",
+            "revised": "0.51813932",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "86893000000",
+            "revised": "86893000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "67722000000",
+            "revised": "67722000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "19171000000",
+            "revised": "19171000000",
+            "delta": "0"
+          },
+          "net_income": {
+            "baseline": "18164000000",
+            "revised": "18164000000",
+            "delta": "0"
+          },
+          "eps": {
+            "baseline": "1.68091801",
+            "revised": "1.68091801",
+            "delta": "0"
+          }
+        },
+        "inputs": {
+          "revenue": "167702000000",
+          "gross_margin": "0.51813932",
+          "opex": "67722000000",
+          "diluted_shares": "10806000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "3018910000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-31",
+            "filed": "2026-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000014/0001018724-26-000014-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000036/0001018724-25-000036-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000086/0001018724-25-000086-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000072/0001018724-18-000072-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000108/0001018724-18-000108-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-30",
+            "filed": "2018-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872418000159/0001018724-18-000159-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-31",
+            "filed": "2019-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000043/0001018724-19-000043-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-30",
+            "filed": "2019-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000071/0001018724-19-000071-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-30",
+            "filed": "2019-10-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000089/0001018724-19-000089-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-31",
+            "filed": "2020-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000010/0001018724-20-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-30",
+            "filed": "2020-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000021/0001018724-20-000021-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-30",
+            "filed": "2020-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000030/0001018724-20-000030-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-31",
+            "filed": "2021-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000010/0001018724-21-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-30",
+            "filed": "2021-07-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000020/0001018724-21-000020-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-30",
+            "filed": "2021-10-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000028/0001018724-21-000028-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-31",
+            "filed": "2022-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000013/0001018724-22-000013-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-30",
+            "filed": "2022-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000019/0001018724-22-000019-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-10-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872422000023/0001018724-22-000023-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000008/0001018724-23-000008-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-08-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000012/0001018724-23-000012-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872423000018/0001018724-23-000018-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-31",
+            "filed": "2024-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000083/0001018724-24-000083-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-30",
+            "filed": "2024-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000130/0001018724-24-000130-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-30",
+            "filed": "2024-11-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872424000161/0001018724-24-000161-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000036/0001018724-25-000036-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000086/0001018724-25-000086-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-30",
+            "filed": "2025-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872425000123/0001018724-25-000123-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:43:27.843199+00:00",
+        "snapshot_sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd"
+      },
+      "predictions": {
+        "none": "1.68091801",
+        "active": "1.68091801",
+        "revenue": "2.7358987",
+        "gross_margin": "1.83603604",
+        "opex": "0.9558375",
+        "all": "2.19169706"
+      }
+    },
+    "META": {
+      "forecast": {
+        "version": 22,
+        "issuer": "META",
+        "entity": "Meta Platforms, Inc.",
+        "cik": "0001326801",
+        "as_of": "2026-04-30T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.71630137",
+            "cost_eps": "0",
+            "net_eps": "0.71630137"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.07939835",
+            "cost_eps": "0",
+            "net_eps": "0.07939835"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "0.02642365",
+            "cost_eps": "0",
+            "net_eps": "0.02642365"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-31",
+            "outcome": "2019-06-30",
+            "gains": {
+              "revenue": "-0.7722783",
+              "gross_margin": "0.09180692",
+              "opex": "0.49137884"
+            }
+          },
+          {
+            "event": "2020-03-31",
+            "outcome": "2020-06-30",
+            "gains": {
+              "revenue": "0.65829982",
+              "gross_margin": "-0.03824043",
+              "opex": "0.15360348"
+            }
+          },
+          {
+            "event": "2021-03-31",
+            "outcome": "2021-06-30",
+            "gains": {
+              "revenue": "1.68426857",
+              "gross_margin": "-0.0053361",
+              "opex": "-0.35040986"
+            }
+          },
+          {
+            "event": "2022-03-31",
+            "outcome": "2022-06-30",
+            "gains": {
+              "revenue": "-0.43153075",
+              "gross_margin": "0.15261648",
+              "opex": "1.02065693"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "0.1817104",
+              "gross_margin": "0.01628473",
+              "opex": "-0.56228898"
+            }
+          },
+          {
+            "event": "2024-03-31",
+            "outcome": "2024-06-30",
+            "gains": {
+              "revenue": "2.14847614",
+              "gross_margin": "0.30087837",
+              "opex": "-0.20778331"
+            }
+          },
+          {
+            "event": "2025-03-31",
+            "outcome": "2025-06-30",
+            "gains": {
+              "revenue": "1.54516369",
+              "gross_margin": "0.03777846",
+              "opex": "-0.36019157"
+            }
+          }
+        ],
+        "observed": {
+          "revenue": {
+            "current": "56311000000",
+            "previous": "42314000000",
+            "change": "0.33078886"
+          }
+        },
+        "selected": "revenue",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "47516000000",
+            "revised": "63233763671.59805265",
+            "delta": "15717763671.59805265"
+          },
+          "gross_margin": {
+            "baseline": "0.8213023",
+            "revised": "0.8213023",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "39025000000",
+            "revised": "51934035425.62745191",
+            "delta": "12909035425.62745191"
+          },
+          "opex": {
+            "baseline": "18584000000",
+            "revised": "18584000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "20441000000",
+            "revised": "33350035425.62745191",
+            "delta": "12909035425.62745191"
+          },
+          "net_income": {
+            "baseline": "18337000000",
+            "revised": "28535137986.24568701",
+            "delta": "10198137986.24568701"
+          },
+          "eps": {
+            "baseline": "7.13501946",
+            "revised": "11.10316653",
+            "delta": "3.96814707"
+          }
+        },
+        "inputs": {
+          "revenue": "47516000000",
+          "gross_margin": "0.8213023",
+          "opex": "18584000000",
+          "diluted_shares": "2570000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "2188610000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-31",
+            "filed": "2026-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028526/0001628280-26-028526-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/0001326801-25-000054-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025036791/0001628280-25-036791-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680118000032/0001326801-18-000032-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680118000057/0001326801-18-000057-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-30",
+            "filed": "2018-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680118000067/0001326801-18-000067-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-31",
+            "filed": "2019-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680119000037/0001326801-19-000037-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-30",
+            "filed": "2019-07-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680119000055/0001326801-19-000055-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-30",
+            "filed": "2019-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680119000069/0001326801-19-000069-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-31",
+            "filed": "2020-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000048/0001326801-20-000048-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-30",
+            "filed": "2020-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000076/0001326801-20-000076-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-30",
+            "filed": "2020-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680120000084/0001326801-20-000084-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-31",
+            "filed": "2021-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000033/0001326801-21-000033-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-30",
+            "filed": "2021-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000049/0001326801-21-000049-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-30",
+            "filed": "2021-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680121000065/0001326801-21-000065-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-31",
+            "filed": "2022-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000057/0001326801-22-000057-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-30",
+            "filed": "2022-07-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000082/0001326801-22-000082-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680122000108/0001326801-22-000108-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000067/0001326801-23-000067-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000093/0001326801-23-000093-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000103/0001326801-23-000103-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-31",
+            "filed": "2024-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000049/0001326801-24-000049-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-30",
+            "filed": "2024-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000069/0001326801-24-000069-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-30",
+            "filed": "2024-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000081/0001326801-24-000081-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000054/0001326801-25-000054-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025036791/0001628280-25-036791-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-30",
+            "filed": "2025-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828025047240/0001628280-25-047240-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:43:40.309082+00:00",
+        "snapshot_sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
+        "question": "META 2026-03-31 的營收年增率若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營收年增率反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "7.13501946",
+        "active": "11.10316653",
+        "revenue": "11.10316653",
+        "gross_margin": "7.09837735",
+        "opex": "5.28021012",
+        "all": "9.19959428"
+      }
+    },
+    "TXN": {
+      "forecast": {
+        "version": 22,
+        "issuer": "TXN",
+        "entity": "TEXAS INSTRUMENTS INC",
+        "cik": "0000097476",
+        "as_of": "2026-04-24T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.2327006",
+            "cost_eps": "0",
+            "net_eps": "0.2327006"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.11688983",
+            "cost_eps": "0",
+            "net_eps": "0.11688983"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.03248",
+            "cost_eps": "0",
+            "net_eps": "-0.03248"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-31",
+            "outcome": "2019-06-30",
+            "gains": {
+              "revenue": "-0.00834616",
+              "gross_margin": "0.04525895",
+              "opex": "-0.01347041"
+            }
+          },
+          {
+            "event": "2020-03-31",
+            "outcome": "2020-06-30",
+            "gains": {
+              "revenue": "-0.1442494",
+              "gross_margin": "-0.00574279",
+              "opex": "0.03150052"
+            }
+          },
+          {
+            "event": "2021-03-31",
+            "outcome": "2021-06-30",
+            "gains": {
+              "revenue": "0.51166478",
+              "gross_margin": "0.06878143",
+              "opex": "-0.01193096"
+            }
+          },
+          {
+            "event": "2022-03-31",
+            "outcome": "2022-06-30",
+            "gains": {
+              "revenue": "0.37259727",
+              "gross_margin": "0.19152736",
+              "opex": "-0.01770544"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "0.33021659",
+              "gross_margin": "0.21220822",
+              "opex": "0.04247312"
+            }
+          },
+          {
+            "event": "2024-03-31",
+            "outcome": "2024-06-30",
+            "gains": {
+              "revenue": "0.41150404",
+              "gross_margin": "0.31869269",
+              "opex": "-0.10349345"
+            }
+          },
+          {
+            "event": "2025-03-31",
+            "outcome": "2025-06-30",
+            "gains": {
+              "revenue": "0.15551709",
+              "gross_margin": "-0.01249703",
+              "opex": "-0.15473341"
+            }
+          }
+        ],
+        "observed": {
+          "revenue": {
+            "current": "4825000000",
+            "previous": "4069000000",
+            "change": "0.18579504"
+          }
+        },
+        "selected": "revenue",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "4448000000",
+            "revised": "5274416318.50577537",
+            "delta": "826416318.50577537"
+          },
+          "gross_margin": {
+            "baseline": "0.57891187",
+            "revised": "0.57891187",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "2575000000",
+            "revised": "3053422216.76087491",
+            "delta": "478422216.76087491"
+          },
+          "opex": {
+            "baseline": "1012000000",
+            "revised": "1012000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "1563000000",
+            "revised": "2041422216.76087491",
+            "delta": "478422216.76087491"
+          },
+          "net_income": {
+            "baseline": "1295000000",
+            "revised": "1672953551.24109118",
+            "delta": "377953551.24109118"
+          },
+          "eps": {
+            "baseline": "1.41995614",
+            "revised": "1.83437889",
+            "delta": "0.41442275"
+          }
+        },
+        "inputs": {
+          "revenue": "4448000000",
+          "gross_margin": "0.57891187",
+          "opex": "1012000000",
+          "diluted_shares": "912000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "60230000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-31",
+            "filed": "2026-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000101/0000097476-26-000101-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000027/0000097476-25-000027-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000036/0000097476-25-000036-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-05-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000156459018010545/0001564590-18-010545-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000156459018018753/0001564590-18-018753-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-30",
+            "filed": "2018-11-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000156459018026405/0001564590-18-026405-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-31",
+            "filed": "2019-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000156459019014051/0001564590-19-014051-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-30",
+            "filed": "2019-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000156459019027328/0001564590-19-027328-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-30",
+            "filed": "2019-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747619000009/0000097476-19-000009-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-31",
+            "filed": "2020-04-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747620000017/0000097476-20-000017-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-30",
+            "filed": "2020-07-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747620000026/0000097476-20-000026-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-30",
+            "filed": "2020-10-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000162828020014630/0001628280-20-014630-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-31",
+            "filed": "2021-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747621000013/0000097476-21-000013-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-30",
+            "filed": "2021-07-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747621000020/0000097476-21-000020-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-30",
+            "filed": "2021-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747621000032/0000097476-21-000032-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-31",
+            "filed": "2022-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747622000028/0000097476-22-000028-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-30",
+            "filed": "2022-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747622000040/0000097476-22-000040-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747622000048/0000097476-22-000048-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747623000025/0000097476-23-000025-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747623000035/0000097476-23-000035-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-10-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747623000041/0000097476-23-000041-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-31",
+            "filed": "2024-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747624000021/0000097476-24-000021-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-30",
+            "filed": "2024-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747624000030/0000097476-24-000030-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-30",
+            "filed": "2024-10-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747624000042/0000097476-24-000042-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000027/0000097476-25-000027-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000036/0000097476-25-000036-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-30",
+            "filed": "2025-10-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747625000060/0000097476-25-000060-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:43:58.911458+00:00",
+        "snapshot_sha256": "5ac0e3044f2368fe3dcce665440317bda9ce766feb27fd382e563593192ee80d",
+        "question": "TXN 2026-03-31 的營收年增率若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營收年增率反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "1.41995614",
+        "active": "1.83437889",
+        "revenue": "1.83437889",
+        "gross_margin": "1.46487919",
+        "opex": "1.41822368",
+        "all": "1.88591596"
+      }
+    },
+    "AMD": {
+      "forecast": {
+        "version": 22,
+        "issuer": "AMD",
+        "entity": "ADVANCED MICRO DEVICES INC",
+        "cik": "0000002488",
+        "as_of": "2026-05-06T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.03468473",
+            "cost_eps": "0",
+            "net_eps": "0.03468473"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.00611657",
+            "cost_eps": "0",
+            "net_eps": "0.00611657"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.04127385",
+            "cost_eps": "0",
+            "net_eps": "-0.04127385"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-30",
+            "outcome": "2019-06-29",
+            "gains": {
+              "revenue": "0.04002017",
+              "gross_margin": "-0.05698202",
+              "opex": "0.00413252"
+            }
+          },
+          {
+            "event": "2020-03-28",
+            "outcome": "2020-06-27",
+            "gains": {
+              "revenue": "0.01812304",
+              "gross_margin": "0.05280261",
+              "opex": "-0.11255184"
+            }
+          },
+          {
+            "event": "2021-03-27",
+            "outcome": "2021-06-26",
+            "gains": {
+              "revenue": "0.39693324",
+              "gross_margin": "0.00330994",
+              "opex": "-0.18285249"
+            }
+          },
+          {
+            "event": "2022-03-26",
+            "outcome": "2022-06-25",
+            "gains": {
+              "revenue": "-0.83180956",
+              "gross_margin": "-0.04447258",
+              "opex": "0.00855519"
+            }
+          },
+          {
+            "event": "2023-04-01",
+            "outcome": "2023-07-01",
+            "gains": {
+              "revenue": "0.13295664",
+              "gross_margin": "0.12046685",
+              "opex": "0.1994424"
+            }
+          },
+          {
+            "event": "2024-03-30",
+            "outcome": "2024-06-29",
+            "gains": {
+              "revenue": "0.02659176",
+              "gross_margin": "0.07042133",
+              "opex": "-0.00971112"
+            }
+          },
+          {
+            "event": "2025-03-29",
+            "outcome": "2025-06-28",
+            "gains": {
+              "revenue": "0.26000072",
+              "gross_margin": "0.09724696",
+              "opex": "-0.19593158"
+            }
+          }
+        ],
+        "observed": {
+          "gross_margin": {
+            "current": "0.52823564",
+            "previous": "0.50228556",
+            "change": "0.02595008"
+          }
+        },
+        "selected": "gross_margin",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "7685000000",
+            "revised": "7685000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.39804815",
+            "revised": "0.42399822",
+            "delta": "0.02595007"
+          },
+          "gross_profit": {
+            "baseline": "3059000000",
+            "revised": "3258426347.24109762",
+            "delta": "199426347.24109762"
+          },
+          "opex": {
+            "baseline": "3193000000",
+            "revised": "3193000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "-134000000",
+            "revised": "65426347.24109762",
+            "delta": "199426347.24109762"
+          },
+          "net_income": {
+            "baseline": "872000000",
+            "revised": "1029546814.32046712",
+            "delta": "157546814.32046712"
+          },
+          "eps": {
+            "baseline": "0.53496933",
+            "revised": "0.63162381",
+            "delta": "0.09665448"
+          }
+        },
+        "inputs": {
+          "revenue": "7685000000",
+          "gross_margin": "0.39804815",
+          "opex": "3193000000",
+          "diluted_shares": "1630000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "977860000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-28",
+            "filed": "2026-05-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000076/0000002488-26-000076-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-29",
+            "filed": "2025-05-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000047/0000002488-25-000047-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-28",
+            "filed": "2025-08-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000108/0000002488-25-000108-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-05-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248818000068/0000002488-18-000068-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248818000128/0000002488-18-000128-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-29",
+            "filed": "2018-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248818000189/0000002488-18-000189-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-30",
+            "filed": "2019-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248819000045/0000002488-19-000045-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-29",
+            "filed": "2019-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248819000104/0000002488-19-000104-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-28",
+            "filed": "2019-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248819000159/0000002488-19-000159-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-28",
+            "filed": "2020-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248820000051/0000002488-20-000051-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-27",
+            "filed": "2020-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248820000103/0000002488-20-000103-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-26",
+            "filed": "2020-10-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248820000164/0000002488-20-000164-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-27",
+            "filed": "2021-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248821000056/0000002488-21-000056-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-26",
+            "filed": "2021-07-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248821000116/0000002488-21-000116-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-25",
+            "filed": "2021-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248821000178/0000002488-21-000178-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-26",
+            "filed": "2022-05-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248822000078/0000002488-22-000078-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-25",
+            "filed": "2022-08-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248822000123/0000002488-22-000123-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-24",
+            "filed": "2022-11-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248822000170/0000002488-22-000170-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-01",
+            "filed": "2023-05-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000076/0000002488-23-000076-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-01",
+            "filed": "2023-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000139/0000002488-23-000139-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-11-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248823000195/0000002488-23-000195-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-30",
+            "filed": "2024-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000056/0000002488-24-000056-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-29",
+            "filed": "2024-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000123/0000002488-24-000123-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-28",
+            "filed": "2024-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248824000163/0000002488-24-000163-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-29",
+            "filed": "2025-05-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000047/0000002488-25-000047-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-28",
+            "filed": "2025-08-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000108/0000002488-25-000108-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-27",
+            "filed": "2025-11-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248825000166/0000002488-25-000166-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:05.034131+00:00",
+        "snapshot_sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
+        "question": "AMD 2026-03-28 的毛利率年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季毛利率年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "0.53496933",
+        "active": "0.63162381",
+        "revenue": "1.09607051",
+        "gross_margin": "0.63162381",
+        "opex": "0.04546012",
+        "all": "0.73979585"
+      }
+    },
+    "INTC": {
+      "forecast": {
+        "version": 22,
+        "issuer": "INTC",
+        "entity": "Intel Corporation",
+        "cik": "0000050863",
+        "as_of": "2026-04-24T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.02893033",
+            "cost_eps": "0",
+            "net_eps": "-0.02893033"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.04739048",
+            "cost_eps": "0",
+            "net_eps": "-0.04739048"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.15836384",
+            "cost_eps": "0",
+            "net_eps": "-0.15836384"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-30",
+            "outcome": "2019-06-29",
+            "gains": {
+              "revenue": "0.00053963",
+              "gross_margin": "0.11230365",
+              "opex": "-0.05758163"
+            }
+          },
+          {
+            "event": "2020-03-28",
+            "outcome": "2020-06-27",
+            "gains": {
+              "revenue": "0.1274493",
+              "gross_margin": "0.11562004",
+              "opex": "-0.01100375"
+            }
+          },
+          {
+            "event": "2021-03-27",
+            "outcome": "2021-06-26",
+            "gains": {
+              "revenue": "-0.01514639",
+              "gross_margin": "-0.19750999",
+              "opex": "-0.40237628"
+            }
+          },
+          {
+            "event": "2022-04-02",
+            "outcome": "2022-07-02",
+            "gains": {
+              "revenue": "0.14544384",
+              "gross_margin": "0.1824365",
+              "opex": "-0.43658913"
+            }
+          },
+          {
+            "event": "2023-04-01",
+            "outcome": "2023-07-01",
+            "gains": {
+              "revenue": "-0.38936068",
+              "gross_margin": "-0.47691803",
+              "opex": "-0.11040731"
+            }
+          },
+          {
+            "event": "2024-03-30",
+            "outcome": "2024-06-29",
+            "gains": {
+              "revenue": "-0.07520924",
+              "gross_margin": "-0.1655065",
+              "opex": "0.15250239"
+            }
+          },
+          {
+            "event": "2025-03-29",
+            "outcome": "2025-06-28",
+            "gains": {
+              "revenue": "0.00377121",
+              "gross_margin": "0.09784099",
+              "opex": "-0.24309116"
+            }
+          }
+        ],
+        "observed": {},
+        "selected": null,
+        "queries": 0,
+        "stop": "過去的平均誤差改善未超過查證成本。",
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "12859000000",
+            "revised": "12859000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.2754491",
+            "revised": "0.2754491",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "3542000000",
+            "revised": "3542000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "6718000000",
+            "revised": "6718000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "-3176000000",
+            "revised": "-3176000000",
+            "delta": "0"
+          },
+          "net_income": {
+            "baseline": "-2918000000",
+            "revised": "-2918000000",
+            "delta": "0"
+          },
+          "eps": {
+            "baseline": "-0.66788739",
+            "revised": "-0.66788739",
+            "delta": "0"
+          }
+        },
+        "inputs": {
+          "revenue": "12859000000",
+          "gross_margin": "0.2754491",
+          "opex": "6718000000",
+          "diluted_shares": "4369000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-408960000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-28",
+            "filed": "2026-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000079/0000050863-26-000079-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-29",
+            "filed": "2025-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000074/0000050863-25-000074-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-28",
+            "filed": "2025-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000109/0000050863-25-000109-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086318000013/0000050863-18-000013-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086318000022/0000050863-18-000022-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-29",
+            "filed": "2018-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086318000029/0000050863-18-000029-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-30",
+            "filed": "2019-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000013/0000050863-19-000013-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-29",
+            "filed": "2019-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000023/0000050863-19-000023-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-28",
+            "filed": "2019-10-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086319000029/0000050863-19-000029-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-28",
+            "filed": "2020-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086320000017/0000050863-20-000017-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-27",
+            "filed": "2020-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086320000026/0000050863-20-000026-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-26",
+            "filed": "2020-10-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086320000043/0000050863-20-000043-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-27",
+            "filed": "2021-04-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086321000018/0000050863-21-000018-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-26",
+            "filed": "2021-07-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086321000030/0000050863-21-000030-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-25",
+            "filed": "2021-10-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086321000038/0000050863-21-000038-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-04-02",
+            "filed": "2022-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000020/0000050863-22-000020-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-02",
+            "filed": "2022-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000030/0000050863-22-000030-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-01",
+            "filed": "2022-10-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086322000038/0000050863-22-000038-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-01",
+            "filed": "2023-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000028/0000050863-23-000028-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-01",
+            "filed": "2023-07-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000069/0000050863-23-000069-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086323000103/0000050863-23-000103-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-30",
+            "filed": "2024-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000076/0000050863-24-000076-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-29",
+            "filed": "2024-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000124/0000050863-24-000124-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-28",
+            "filed": "2024-11-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086324000149/0000050863-24-000149-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-29",
+            "filed": "2025-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000074/0000050863-25-000074-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-28",
+            "filed": "2025-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000109/0000050863-25-000109-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-27",
+            "filed": "2025-11-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086325000179/0000050863-25-000179-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:12.099910+00:00",
+        "snapshot_sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d"
+      },
+      "predictions": {
+        "none": "-0.66788739",
+        "active": "-0.66788739",
+        "revenue": "-0.62187644",
+        "gross_margin": "-0.60976917",
+        "opex": "-1.30256352",
+        "all": "-1.19425912"
+      }
+    },
+    "KO": {
+      "forecast": {
+        "version": 22,
+        "issuer": "KO",
+        "entity": "COCA COLA CO",
+        "cik": "0000021344",
+        "as_of": "2026-04-30T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "0.00911051",
+            "cost_eps": "0",
+            "net_eps": "0.00911051"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.0076309",
+            "cost_eps": "0",
+            "net_eps": "-0.0076309"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.03097317",
+            "cost_eps": "0",
+            "net_eps": "-0.03097317"
+          }
+        ],
+        "history": [
+          {
+            "event": "2021-04-02",
+            "outcome": "2021-07-02",
+            "gains": {
+              "revenue": "0.03688895",
+              "gross_margin": "0.00438458",
+              "opex": "0.01043327"
+            }
+          },
+          {
+            "event": "2022-04-01",
+            "outcome": "2022-07-01",
+            "gains": {
+              "revenue": "-0.18835186",
+              "gross_margin": "0.00253147",
+              "opex": "0.03678654"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "0.05494264",
+              "gross_margin": "-0.00661008",
+              "opex": "-0.05462669"
+            }
+          },
+          {
+            "event": "2024-03-29",
+            "outcome": "2024-06-28",
+            "gains": {
+              "revenue": "-0.03744464",
+              "gross_margin": "-0.04006829",
+              "opex": "-0.24281041"
+            }
+          },
+          {
+            "event": "2025-03-28",
+            "outcome": "2025-06-27",
+            "gains": {
+              "revenue": "-0.02090095",
+              "gross_margin": "0.00160784",
+              "opex": "0.29576986"
+            }
+          }
+        ],
+        "observed": {
+          "opex": {
+            "current": "3493000000",
+            "previous": "3307000000",
+            "change": "186000000"
+          }
+        },
+        "selected": "opex",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "12535000000",
+            "revised": "12535000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.62393299",
+            "revised": "0.62393299",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "7821000000",
+            "revised": "7821000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "3541000000",
+            "revised": "3727000000",
+            "delta": "186000000"
+          },
+          "operating_income": {
+            "baseline": "4280000000",
+            "revised": "4094000000",
+            "delta": "-186000000"
+          },
+          "net_income": {
+            "baseline": "3810000000",
+            "revised": "3663060000",
+            "delta": "-146940000"
+          },
+          "eps": {
+            "baseline": "0.8829664",
+            "revised": "0.84891309",
+            "delta": "-0.03405331"
+          }
+        },
+        "inputs": {
+          "revenue": "12535000000",
+          "gross_margin": "0.62393299",
+          "opex": "3541000000",
+          "diluted_shares": "4315000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "428800000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-04-03",
+            "filed": "2026-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026028802/0001628280-26-028802-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-28",
+            "filed": "2025-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000029/0000021344-25-000029-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-27",
+            "filed": "2025-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000061/0000021344-25-000061-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-28",
+            "filed": "2019-07-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134419000034/0000021344-19-000034-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-27",
+            "filed": "2019-10-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134419000042/0000021344-19-000042-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-27",
+            "filed": "2020-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134420000014/0000021344-20-000014-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-26",
+            "filed": "2020-07-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134420000041/0000021344-20-000041-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-25",
+            "filed": "2020-10-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134420000046/0000021344-20-000046-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-04-02",
+            "filed": "2021-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134421000014/0000021344-21-000014-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-07-02",
+            "filed": "2021-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134421000024/0000021344-21-000024-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-01",
+            "filed": "2021-10-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134421000030/0000021344-21-000030-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-04-01",
+            "filed": "2022-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134422000016/0000021344-22-000016-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-01",
+            "filed": "2022-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134422000034/0000021344-22-000034-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134422000042/0000021344-22-000042-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134423000024/0000021344-23-000024-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134423000048/0000021344-23-000048-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-29",
+            "filed": "2023-10-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134423000060/0000021344-23-000060-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-29",
+            "filed": "2024-05-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000017/0000021344-24-000017-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-28",
+            "filed": "2024-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000044/0000021344-24-000044-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-27",
+            "filed": "2024-10-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134424000060/0000021344-24-000060-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-28",
+            "filed": "2025-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000029/0000021344-25-000029-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-27",
+            "filed": "2025-07-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000002134425000061/0000021344-25-000061-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-26",
+            "filed": "2025-10-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828025046054/0001628280-25-046054-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:18.025096+00:00",
+        "snapshot_sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081",
+        "question": "KO 2026-04-03 的營業費用年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營業費用年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "0.8829664",
+        "active": "0.84891309",
+        "revenue": "1.05576031",
+        "gross_margin": "0.89131535",
+        "opex": "0.84891309",
+        "all": "1.03106348"
+      }
+    },
+    "PEP": {
+      "forecast": {
+        "version": 22,
+        "issuer": "PEP",
+        "entity": "PEPSICO INC",
+        "cik": "0000077476",
+        "as_of": "2026-04-16T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.06256164",
+            "cost_eps": "0",
+            "net_eps": "0.06256164"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.00607042",
+            "cost_eps": "0",
+            "net_eps": "0.00607042"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.47078335",
+            "cost_eps": "0",
+            "net_eps": "-0.47078335"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-23",
+            "outcome": "2019-06-15",
+            "gains": {
+              "revenue": "0.1253481",
+              "gross_margin": "0.07745542",
+              "opex": "-0.04875176"
+            }
+          },
+          {
+            "event": "2020-03-21",
+            "outcome": "2020-06-13",
+            "gains": {
+              "revenue": "-0.39243624",
+              "gross_margin": "-0.00076631",
+              "opex": "0.16861604"
+            }
+          },
+          {
+            "event": "2021-03-20",
+            "outcome": "2021-06-12",
+            "gains": {
+              "revenue": "0.33978754",
+              "gross_margin": "-0.07903581",
+              "opex": "-0.00396985"
+            }
+          },
+          {
+            "event": "2022-03-19",
+            "outcome": "2022-06-11",
+            "gains": {
+              "revenue": "-0.54785172",
+              "gross_margin": "0.09507215",
+              "opex": "-1.33013689"
+            }
+          },
+          {
+            "event": "2023-03-25",
+            "outcome": "2023-06-17",
+            "gains": {
+              "revenue": "0.62469115",
+              "gross_margin": "0.12906264",
+              "opex": "-2.12088553"
+            }
+          },
+          {
+            "event": "2024-03-23",
+            "outcome": "2024-06-15",
+            "gains": {
+              "revenue": "0.15766196",
+              "gross_margin": "-0.05527178",
+              "opex": "-0.03196531"
+            }
+          },
+          {
+            "event": "2025-03-22",
+            "outcome": "2025-06-14",
+            "gains": {
+              "revenue": "0.13073072",
+              "gross_margin": "-0.12402339",
+              "opex": "0.07160986"
+            }
+          }
+        ],
+        "observed": {
+          "revenue": {
+            "current": "19443000000",
+            "previous": "17919000000",
+            "change": "0.08504939"
+          }
+        },
+        "selected": "revenue",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "22726000000",
+            "revised": "24658832412.52302026",
+            "delta": "1932832412.52302026"
+          },
+          "gross_margin": {
+            "baseline": "0.54659861",
+            "revised": "0.54659861",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "12422000000",
+            "revised": "13478483509.1243931",
+            "delta": "1056483509.1243931"
+          },
+          "opex": {
+            "baseline": "10633000000",
+            "revised": "10633000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "1789000000",
+            "revised": "2845483509.1243931",
+            "delta": "1056483509.1243931"
+          },
+          "net_income": {
+            "baseline": "1263000000",
+            "revised": "2097621972.20827055",
+            "delta": "834621972.20827055"
+          },
+          "eps": {
+            "baseline": "0.91988347",
+            "revised": "1.52776546",
+            "delta": "0.60788199"
+          }
+        },
+        "inputs": {
+          "revenue": "22726000000",
+          "gross_margin": "0.54659861",
+          "opex": "10633000000",
+          "diluted_shares": "1373000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-150310000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-21",
+            "filed": "2026-04-16",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000017/0000077476-26-000017-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-22",
+            "filed": "2025-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000019/0000077476-25-000019-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-14",
+            "filed": "2025-07-17",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000044/0000077476-25-000044-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-24",
+            "filed": "2018-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747618000032/0000077476-18-000032-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-16",
+            "filed": "2018-07-10",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747618000055/0000077476-18-000055-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-08",
+            "filed": "2018-10-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747618000076/0000077476-18-000076-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-23",
+            "filed": "2019-04-17",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747619000038/0000077476-19-000038-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-15",
+            "filed": "2019-07-09",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747619000070/0000077476-19-000070-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-07",
+            "filed": "2019-10-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747619000093/0000077476-19-000093-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-21",
+            "filed": "2020-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747620000041/0000077476-20-000041-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-13",
+            "filed": "2020-07-13",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747620000060/0000077476-20-000060-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-05",
+            "filed": "2020-10-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747620000068/0000077476-20-000068-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-20",
+            "filed": "2021-04-15",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747621000018/0000077476-21-000018-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-12",
+            "filed": "2021-07-13",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747621000039/0000077476-21-000039-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-04",
+            "filed": "2021-10-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747621000050/0000077476-21-000050-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-19",
+            "filed": "2022-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747622000020/0000077476-22-000020-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-11",
+            "filed": "2022-07-12",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747622000043/0000077476-22-000043-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-03",
+            "filed": "2022-10-12",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747622000052/0000077476-22-000052-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-25",
+            "filed": "2023-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747623000023/0000077476-23-000023-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-17",
+            "filed": "2023-07-13",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747623000046/0000077476-23-000046-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-09",
+            "filed": "2023-10-10",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747623000058/0000077476-23-000058-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-23",
+            "filed": "2024-04-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000017/0000077476-24-000017-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-15",
+            "filed": "2024-07-11",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000042/0000077476-24-000042-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-07",
+            "filed": "2024-10-08",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747624000052/0000077476-24-000052-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-22",
+            "filed": "2025-04-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000019/0000077476-25-000019-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-14",
+            "filed": "2025-07-17",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000044/0000077476-25-000044-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-06",
+            "filed": "2025-10-09",
+            "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747625000053/0000077476-25-000053-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:24.411752+00:00",
+        "snapshot_sha256": "a764921d09591614e55f734fd3e5f3532319c68fab9d691c61c17fc03b8a396b",
+        "question": "PEP 2026-03-21 的營收年增率若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營收年增率反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "0.91988347",
+        "active": "1.52776546",
+        "revenue": "1.52776546",
+        "gross_margin": "0.84462754",
+        "opex": "0.85774217",
+        "all": "1.38396776"
+      }
+    },
+    "CL": {
+      "forecast": {
+        "version": 22,
+        "issuer": "CL",
+        "entity": "COLGATE-PALMOLIVE COMPANY",
+        "cik": "0000021665",
+        "as_of": "2026-05-01T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.05941928",
+            "cost_eps": "0",
+            "net_eps": "0.05941928"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.00969823",
+            "cost_eps": "0",
+            "net_eps": "-0.00969823"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.03929646",
+            "cost_eps": "0",
+            "net_eps": "-0.03929646"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-31",
+            "outcome": "2019-06-30",
+            "gains": {
+              "revenue": "0.03634095",
+              "gross_margin": "0.04521733",
+              "opex": "-0.01536613"
+            }
+          },
+          {
+            "event": "2020-03-31",
+            "outcome": "2020-06-30",
+            "gains": {
+              "revenue": "0.00420055",
+              "gross_margin": "0.04547652",
+              "opex": "-0.09624086"
+            }
+          },
+          {
+            "event": "2021-03-31",
+            "outcome": "2021-06-30",
+            "gains": {
+              "revenue": "0.04999928",
+              "gross_margin": "0.01929995",
+              "opex": "-0.11037373"
+            }
+          },
+          {
+            "event": "2022-03-31",
+            "outcome": "2022-06-30",
+            "gains": {
+              "revenue": "-0.03009876",
+              "gross_margin": "0.08861558",
+              "opex": "0.07347539"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "-0.20272111",
+              "gross_margin": "0.06804874",
+              "opex": "0.0856445"
+            }
+          },
+          {
+            "event": "2024-03-31",
+            "outcome": "2024-06-30",
+            "gains": {
+              "revenue": "0.1637985",
+              "gross_margin": "0.1441018",
+              "opex": "-0.17961025"
+            }
+          },
+          {
+            "event": "2025-03-31",
+            "outcome": "2025-06-30",
+            "gains": {
+              "revenue": "-0.08940699",
+              "gross_margin": "0.00517502",
+              "opex": "-0.03260411"
+            }
+          }
+        ],
+        "observed": {
+          "gross_margin": {
+            "current": "0.60593539",
+            "previous": "0.60822643",
+            "change": "-0.00229104"
+          }
+        },
+        "selected": "gross_margin",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "5110000000",
+            "revised": "5110000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.60058708",
+            "revised": "0.59829604",
+            "delta": "-0.00229104"
+          },
+          "gross_profit": {
+            "baseline": "3069000000",
+            "revised": "3057292767.53561249",
+            "delta": "-11707232.46438751"
+          },
+          "opex": {
+            "baseline": "1989000000",
+            "revised": "1989000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "1080000000",
+            "revised": "1068292767.53561249",
+            "delta": "-11707232.46438751"
+          },
+          "net_income": {
+            "baseline": "743000000",
+            "revised": "733751286.35313387",
+            "delta": "-9248713.64686613"
+          },
+          "eps": {
+            "baseline": "0.91356203",
+            "revised": "0.9021902",
+            "delta": "-0.01137183"
+          }
+        },
+        "inputs": {
+          "revenue": "5110000000",
+          "gross_margin": "0.60058708",
+          "opex": "1989000000",
+          "diluted_shares": "813300000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-110200000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-31",
+            "filed": "2026-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000023/0000021665-26-000023-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000020/0000021665-25-000020-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000041/0000021665-25-000041-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-31",
+            "filed": "2018-04-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166518000008/0000021665-18-000008-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-30",
+            "filed": "2018-07-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166518000015/0000021665-18-000015-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-30",
+            "filed": "2018-10-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166518000018/0000021665-18-000018-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-31",
+            "filed": "2019-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166519000007/0000021665-19-000007-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-30",
+            "filed": "2019-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166519000020/0000021665-19-000020-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-30",
+            "filed": "2019-11-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166519000022/0000021665-19-000022-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-31",
+            "filed": "2020-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166520000007/0000021665-20-000007-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-30",
+            "filed": "2020-07-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166520000023/0000021665-20-000023-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-30",
+            "filed": "2020-10-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166520000026/0000021665-20-000026-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-31",
+            "filed": "2021-04-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166521000010/0000021665-21-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-30",
+            "filed": "2021-07-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166521000025/0000021665-21-000025-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-30",
+            "filed": "2021-10-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166521000027/0000021665-21-000027-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-31",
+            "filed": "2022-04-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166522000010/0000021665-22-000010-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-30",
+            "filed": "2022-07-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166522000025/0000021665-22-000025-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-10-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166522000027/0000021665-22-000027-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-04-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166523000016/0000021665-23-000016-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-07-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166523000031/0000021665-23-000031-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-10-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166523000037/0000021665-23-000037-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-31",
+            "filed": "2024-04-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166524000015/0000021665-24-000015-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-30",
+            "filed": "2024-07-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166524000031/0000021665-24-000031-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-30",
+            "filed": "2024-10-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166524000044/0000021665-24-000044-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-04-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000020/0000021665-25-000020-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000041/0000021665-25-000041-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-30",
+            "filed": "2025-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166525000053/0000021665-25-000053-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:36.440873+00:00",
+        "snapshot_sha256": "334b53709b5e5d67c058029e4f6c27a8a6395c46b4e707b248e1f5b0b8fb49b2",
+        "question": "CL 2026-03-31 的毛利率年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季毛利率年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "0.91356203",
+        "active": "0.9021902",
+        "revenue": "1.16426145",
+        "gross_margin": "0.9021902",
+        "opex": "0.57261773",
+        "all": "0.81098898"
+      }
+    },
+    "CAT": {
+      "forecast": {
+        "version": 22,
+        "issuer": "CAT",
+        "entity": "CATERPILLAR INC",
+        "cik": "0000018230",
+        "as_of": "2026-05-06T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.6473978",
+            "cost_eps": "0",
+            "net_eps": "0.6473978"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.18064206",
+            "cost_eps": "0",
+            "net_eps": "0.18064206"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.40895943",
+            "cost_eps": "0",
+            "net_eps": "-0.40895943"
+          }
+        ],
+        "history": [
+          {
+            "event": "2020-03-31",
+            "outcome": "2020-06-30",
+            "gains": {
+              "revenue": "1.30149048",
+              "gross_margin": "0.29131046",
+              "opex": "-0.40113419"
+            }
+          },
+          {
+            "event": "2021-03-31",
+            "outcome": "2021-06-30",
+            "gains": {
+              "revenue": "0.49259647",
+              "gross_margin": "0.13347166",
+              "opex": "-0.13928375"
+            }
+          },
+          {
+            "event": "2022-03-31",
+            "outcome": "2022-06-30",
+            "gains": {
+              "revenue": "0.31658604",
+              "gross_margin": "-0.54264418",
+              "opex": "-0.16312262"
+            }
+          },
+          {
+            "event": "2023-03-31",
+            "outcome": "2023-06-30",
+            "gains": {
+              "revenue": "1.05693358",
+              "gross_margin": "1.40147701",
+              "opex": "-1.26169256"
+            }
+          },
+          {
+            "event": "2024-03-31",
+            "outcome": "2024-06-30",
+            "gains": {
+              "revenue": "0.03809701",
+              "gross_margin": "-0.67405476",
+              "opex": "-0.62893204"
+            }
+          },
+          {
+            "event": "2025-03-31",
+            "outcome": "2025-06-30",
+            "gains": {
+              "revenue": "0.67868319",
+              "gross_margin": "0.47429216",
+              "opex": "0.14040858"
+            }
+          }
+        ],
+        "observed": {
+          "revenue": {
+            "current": "17415000000",
+            "previous": "14249000000",
+            "change": "0.22219103"
+          }
+        },
+        "selected": "revenue",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "16569000000",
+            "revised": "20250483191.80293354",
+            "delta": "3681483191.80293354"
+          },
+          "gross_margin": {
+            "baseline": "0.34775786",
+            "revised": "0.34775786",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "5762000000",
+            "revised": "7042264720.33125132",
+            "delta": "1280264720.33125132"
+          },
+          "opex": {
+            "baseline": "2902000000",
+            "revised": "2902000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2860000000",
+            "revised": "4140264720.33125132",
+            "delta": "1280264720.33125132"
+          },
+          "net_income": {
+            "baseline": "2179000000",
+            "revised": "3190409129.06168854",
+            "delta": "1011409129.06168854"
+          },
+          "eps": {
+            "baseline": "4.621421",
+            "revised": "6.76650929",
+            "delta": "2.14508829"
+          }
+        },
+        "inputs": {
+          "revenue": "16569000000",
+          "gross_margin": "0.34775786",
+          "opex": "2902000000",
+          "diluted_shares": "471500000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-80400000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-03-31",
+            "filed": "2026-05-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000021/0000018230-26-000021-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000016/0000018230-25-000016-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000040/0000018230-25-000040-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q3",
+            "period_end": "2018-09-30",
+            "filed": "2018-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823018000293/0000018230-18-000293-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-31",
+            "filed": "2019-05-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823019000153/0000018230-19-000153-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-06-30",
+            "filed": "2019-08-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823019000224/0000018230-19-000224-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-09-30",
+            "filed": "2019-10-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823019000281/0000018230-19-000281-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-03-31",
+            "filed": "2020-05-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823020000155/0000018230-20-000155-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-06-30",
+            "filed": "2020-08-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823020000214/0000018230-20-000214-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-09-30",
+            "filed": "2020-11-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823020000297/0000018230-20-000297-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-31",
+            "filed": "2021-05-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823021000151/0000018230-21-000151-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-30",
+            "filed": "2021-08-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823021000221/0000018230-21-000221-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-30",
+            "filed": "2021-11-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823021000260/0000018230-21-000260-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-31",
+            "filed": "2022-05-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823022000112/0000018230-22-000112-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-30",
+            "filed": "2022-08-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823022000183/0000018230-22-000183-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-30",
+            "filed": "2022-11-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823022000223/0000018230-22-000223-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-31",
+            "filed": "2023-05-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823023000022/0000018230-23-000022-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-30",
+            "filed": "2023-08-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823023000047/0000018230-23-000047-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-30",
+            "filed": "2023-11-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823023000056/0000018230-23-000056-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-31",
+            "filed": "2024-05-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823024000020/0000018230-24-000020-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-06-30",
+            "filed": "2024-08-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823024000045/0000018230-24-000045-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-09-30",
+            "filed": "2024-11-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823024000053/0000018230-24-000053-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-03-31",
+            "filed": "2025-05-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000016/0000018230-25-000016-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-06-30",
+            "filed": "2025-08-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000040/0000018230-25-000040-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-09-30",
+            "filed": "2025-11-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823025000048/0000018230-25-000048-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:44:57.018646+00:00",
+        "snapshot_sha256": "0fe50d57bf90ee91f2997ca309353b4b86c2adc192ba9c469623ea7c2f52cfb7",
+        "question": "CAT 2026-03-31 的營收年增率若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營收年增率反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "4.621421",
+        "active": "6.76650929",
+        "revenue": "6.76650929",
+        "gross_margin": "4.06498519",
+        "opex": "4.08693531",
+        "all": "5.55195275"
+      }
+    },
+    "HD": {
+      "forecast": {
+        "version": 22,
+        "issuer": "HD",
+        "entity": "HOME DEPOT, INC.",
+        "cik": "0000354950",
+        "as_of": "2026-05-27T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.05657913",
+            "cost_eps": "0",
+            "net_eps": "-0.05657913"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.32422967",
+            "cost_eps": "0",
+            "net_eps": "-0.32422967"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.35960582",
+            "cost_eps": "0",
+            "net_eps": "-0.35960582"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-05-05",
+            "outcome": "2019-08-04",
+            "gains": {
+              "revenue": "-0.17234256",
+              "gross_margin": "-0.07567945",
+              "opex": "-0.12651001"
+            }
+          },
+          {
+            "event": "2020-05-03",
+            "outcome": "2020-08-02",
+            "gains": {
+              "revenue": "0.5341122",
+              "gross_margin": "-0.02685938",
+              "opex": "-0.667798"
+            }
+          },
+          {
+            "event": "2021-05-02",
+            "outcome": "2021-08-01",
+            "gains": {
+              "revenue": "-2.08826326",
+              "gross_margin": "-0.02235062",
+              "opex": "-0.44891365"
+            }
+          },
+          {
+            "event": "2022-05-01",
+            "outcome": "2022-07-31",
+            "gains": {
+              "revenue": "0.38166611",
+              "gross_margin": "-0.05928981",
+              "opex": "-0.18968927"
+            }
+          },
+          {
+            "event": "2023-04-30",
+            "outcome": "2023-07-30",
+            "gains": {
+              "revenue": "0.31999504",
+              "gross_margin": "0.02737015",
+              "opex": "-0.16185366"
+            }
+          },
+          {
+            "event": "2024-04-28",
+            "outcome": "2024-07-28",
+            "gains": {
+              "revenue": "-0.16097313",
+              "gross_margin": "-0.14737016",
+              "opex": "-0.18396809"
+            }
+          },
+          {
+            "event": "2025-05-04",
+            "outcome": "2025-08-03",
+            "gains": {
+              "revenue": "-1.08380206",
+              "gross_margin": "-0.09187466",
+              "opex": "-0.73850806"
+            }
+          }
+        ],
+        "observed": {},
+        "selected": null,
+        "queries": 0,
+        "stop": "過去的平均誤差改善未超過查證成本。",
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "45277000000",
+            "revised": "45277000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.33405482",
+            "revised": "0.33405482",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "15125000000",
+            "revised": "15125000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "8570000000",
+            "revised": "8570000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "6555000000",
+            "revised": "6555000000",
+            "delta": "0"
+          },
+          "net_income": {
+            "baseline": "4551000000",
+            "revised": "4551000000",
+            "delta": "0"
+          },
+          "eps": {
+            "baseline": "4.57847082",
+            "revised": "4.57847082",
+            "delta": "0"
+          }
+        },
+        "inputs": {
+          "revenue": "45277000000",
+          "gross_margin": "0.33405482",
+          "opex": "8570000000",
+          "diluted_shares": "994000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-627450000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-05-03",
+            "filed": "2026-05-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828026038247/0001628280-26-038247-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-05-04",
+            "filed": "2025-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000165/0000354950-25-000165-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-08-03",
+            "filed": "2025-08-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000217/0000354950-25-000217-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-04-29",
+            "filed": "2018-05-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495018000034/0000354950-18-000034-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-07-29",
+            "filed": "2018-08-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495018000051/0000354950-18-000051-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-10-28",
+            "filed": "2018-11-20",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495018000065/0000354950-18-000065-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-05-05",
+            "filed": "2019-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495019000024/0000354950-19-000024-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-08-04",
+            "filed": "2019-08-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495019000057/0000354950-19-000057-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-11-03",
+            "filed": "2019-11-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495019000066/0000354950-19-000066-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-05-03",
+            "filed": "2020-05-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495020000041/0000354950-20-000041-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-08-02",
+            "filed": "2020-08-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495020000068/0000354950-20-000068-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-11-01",
+            "filed": "2020-11-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495020000103/0000354950-20-000103-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-05-02",
+            "filed": "2021-05-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495021000147/0000354950-21-000147-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-08-01",
+            "filed": "2021-08-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495021000189/0000354950-21-000189-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-31",
+            "filed": "2021-11-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495021000234/0000354950-21-000234-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-05-01",
+            "filed": "2022-05-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495022000158/0000354950-22-000158-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-31",
+            "filed": "2022-08-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495022000193/0000354950-22-000193-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-30",
+            "filed": "2022-11-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495022000239/0000354950-22-000239-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-30",
+            "filed": "2023-05-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495023000144/0000354950-23-000144-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-30",
+            "filed": "2023-08-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495023000185/0000354950-23-000185-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-10-29",
+            "filed": "2023-11-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495023000240/0000354950-23-000240-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-04-28",
+            "filed": "2024-05-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000152/0000354950-24-000152-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-07-28",
+            "filed": "2024-08-20",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000201/0000354950-24-000201-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-10-27",
+            "filed": "2024-11-19",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495024000240/0000354950-24-000240-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-05-04",
+            "filed": "2025-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000165/0000354950-25-000165-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-08-03",
+            "filed": "2025-08-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000035495025000217/0000354950-25-000217-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-11-02",
+            "filed": "2025-11-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828025053868/0001628280-25-053868-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:45:23.331385+00:00",
+        "snapshot_sha256": "0aa535de219a99716dc9bdcf2d26a28598ef883137f770741042ded520bd546c"
+      },
+      "predictions": {
+        "none": "4.57847082",
+        "active": "4.57847082",
+        "revenue": "5.15423986",
+        "gross_margin": "4.30047416",
+        "opex": "4.2017505",
+        "all": "4.48620756"
+      }
+    },
+    "LOW": {
+      "forecast": {
+        "version": 22,
+        "issuer": "LOW",
+        "entity": "LOWE’S COMPANIES, INC.",
+        "cik": "0000060667",
+        "as_of": "2026-05-28T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.04743323",
+            "cost_eps": "0",
+            "net_eps": "0.04743323"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.12205051",
+            "cost_eps": "0",
+            "net_eps": "-0.12205051"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.15702346",
+            "cost_eps": "0",
+            "net_eps": "-0.15702346"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-05-03",
+            "outcome": "2019-08-02",
+            "gains": {
+              "revenue": "0.15333811",
+              "gross_margin": "-0.64326174",
+              "opex": "0.17364865"
+            }
+          },
+          {
+            "event": "2020-05-01",
+            "outcome": "2020-07-31",
+            "gains": {
+              "revenue": "0.74321476",
+              "gross_margin": "0.34923793",
+              "opex": "-0.36212548"
+            }
+          },
+          {
+            "event": "2021-04-30",
+            "outcome": "2021-07-30",
+            "gains": {
+              "revenue": "-1.36637167",
+              "gross_margin": "0.05348732",
+              "opex": "-0.38083665"
+            }
+          },
+          {
+            "event": "2022-04-29",
+            "outcome": "2022-07-29",
+            "gains": {
+              "revenue": "-0.32508277",
+              "gross_margin": "0.22656745",
+              "opex": "0.15308345"
+            }
+          },
+          {
+            "event": "2023-05-05",
+            "outcome": "2023-08-04",
+            "gains": {
+              "revenue": "-0.38151597",
+              "gross_margin": "0.11642225",
+              "opex": "-0.62928012"
+            }
+          },
+          {
+            "event": "2024-05-03",
+            "outcome": "2024-08-02",
+            "gains": {
+              "revenue": "0.29953903",
+              "gross_margin": "0.16705862",
+              "opex": "0.26738462"
+            }
+          },
+          {
+            "event": "2025-05-02",
+            "outcome": "2025-08-01",
+            "gains": {
+              "revenue": "-0.2222857",
+              "gross_margin": "0.06252079",
+              "opex": "-0.07622807"
+            }
+          }
+        ],
+        "observed": {
+          "gross_margin": {
+            "current": "0.32684808",
+            "previous": "0.33377926",
+            "change": "-0.00693118"
+          }
+        },
+        "selected": "gross_margin",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "23959000000",
+            "revised": "23959000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.33811929",
+            "revised": "0.3311881",
+            "delta": "-0.00693119"
+          },
+          "gross_profit": {
+            "baseline": "8101000000",
+            "revised": "7934935767.54823905",
+            "delta": "-166064232.45176095"
+          },
+          "opex": {
+            "baseline": "4632000000",
+            "revised": "4632000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "3469000000",
+            "revised": "3302935767.54823905",
+            "delta": "-166064232.45176095"
+          },
+          "net_income": {
+            "baseline": "2398000000",
+            "revised": "2266809256.36310885",
+            "delta": "-131190743.63689115"
+          },
+          "eps": {
+            "baseline": "4.28214286",
+            "revised": "4.04787367",
+            "delta": "-0.23426919"
+          }
+        },
+        "inputs": {
+          "revenue": "23959000000",
+          "gross_margin": "0.33811929",
+          "opex": "4632000000",
+          "diluted_shares": "560000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "-342510000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-05-01",
+            "filed": "2026-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000072/0000060667-26-000072-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-05-02",
+            "filed": "2025-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000104/0000060667-25-000104-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-08-01",
+            "filed": "2025-08-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000174/0000060667-25-000174-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-05-04",
+            "filed": "2018-06-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066718000117/0000060667-18-000117-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-08-03",
+            "filed": "2018-09-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066718000157/0000060667-18-000157-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-11-02",
+            "filed": "2018-12-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066718000203/0000060667-18-000203-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-05-03",
+            "filed": "2019-06-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066719000086/0000060667-19-000086-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-08-02",
+            "filed": "2019-09-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066719000138/0000060667-19-000138-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-11-01",
+            "filed": "2019-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066719000184/0000060667-19-000184-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-05-01",
+            "filed": "2020-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066720000085/0000060667-20-000085-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-07-31",
+            "filed": "2020-08-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066720000138/0000060667-20-000138-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-10-30",
+            "filed": "2020-11-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066720000175/0000060667-20-000175-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-04-30",
+            "filed": "2021-05-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066721000074/0000060667-21-000074-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-07-30",
+            "filed": "2021-08-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066721000149/0000060667-21-000149-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-29",
+            "filed": "2021-11-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066721000168/0000060667-21-000168-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-04-29",
+            "filed": "2022-05-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066722000079/0000060667-22-000079-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-29",
+            "filed": "2022-08-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066722000139/0000060667-22-000139-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-28",
+            "filed": "2022-11-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066722000170/0000060667-22-000170-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-05-05",
+            "filed": "2023-06-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066723000114/0000060667-23-000114-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-08-04",
+            "filed": "2023-08-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066723000139/0000060667-23-000139-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-11-03",
+            "filed": "2023-11-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066723000164/0000060667-23-000164-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-05-03",
+            "filed": "2024-05-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066724000085/0000060667-24-000085-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-08-02",
+            "filed": "2024-08-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066724000140/0000060667-24-000140-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-11-01",
+            "filed": "2024-11-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066724000169/0000060667-24-000169-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-05-02",
+            "filed": "2025-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000104/0000060667-25-000104-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-08-01",
+            "filed": "2025-08-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000174/0000060667-25-000174-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-10-31",
+            "filed": "2025-11-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066725000210/0000060667-25-000210-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:45:28.795641+00:00",
+        "snapshot_sha256": "728985d8461419111c2bb51a7092f1c3e858910a505eee0f37ed4e2b857e5da2",
+        "question": "LOW 2026-05-01 的毛利率年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季毛利率年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "4.28214286",
+        "active": "4.04787367",
+        "revenue": "5.45499359",
+        "gross_margin": "4.04787367",
+        "opex": "3.58101786",
+        "all": "4.49555688"
+      }
+    },
+    "WMT": {
+      "forecast": {
+        "version": 22,
+        "issuer": "WMT",
+        "entity": "Walmart Inc.",
+        "cik": "0000104169",
+        "as_of": "2026-05-29T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "0.13819762",
+            "cost_eps": "0",
+            "net_eps": "0.13819762"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.02489913",
+            "cost_eps": "0",
+            "net_eps": "-0.02489913"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.22009485",
+            "cost_eps": "0",
+            "net_eps": "-0.22009485"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-04-30",
+            "outcome": "2019-07-31",
+            "gains": {
+              "revenue": "0.01837356",
+              "gross_margin": "-0.31648973",
+              "opex": "0.23034962"
+            }
+          },
+          {
+            "event": "2020-04-30",
+            "outcome": "2020-07-31",
+            "gains": {
+              "revenue": "0.75564112",
+              "gross_margin": "-0.23402548",
+              "opex": "-0.39981876"
+            }
+          },
+          {
+            "event": "2021-04-30",
+            "outcome": "2021-07-31",
+            "gains": {
+              "revenue": "-0.24700089",
+              "gross_margin": "-0.39167624",
+              "opex": "0.15422752"
+            }
+          },
+          {
+            "event": "2022-04-30",
+            "outcome": "2022-07-31",
+            "gains": {
+              "revenue": "0.2223168",
+              "gross_margin": "-0.34146387",
+              "opex": "-0.32167497"
+            }
+          },
+          {
+            "event": "2023-04-30",
+            "outcome": "2023-07-31",
+            "gains": {
+              "revenue": "0.7813597",
+              "gross_margin": "-0.07946119",
+              "opex": "-0.39053916"
+            }
+          },
+          {
+            "event": "2024-04-30",
+            "outcome": "2024-07-31",
+            "gains": {
+              "revenue": "-0.66452133",
+              "gross_margin": "-0.19731078",
+              "opex": "0.63889752"
+            }
+          },
+          {
+            "event": "2025-04-30",
+            "outcome": "2025-07-31",
+            "gains": {
+              "revenue": "0.10121438",
+              "gross_margin": "0.01976332",
+              "opex": "-0.08573567"
+            }
+          }
+        ],
+        "observed": {
+          "revenue": {
+            "current": "175684000000",
+            "previous": "163981000000",
+            "change": "0.07136802"
+          }
+        },
+        "selected": "revenue",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "175750000000",
+            "revised": "188292930278.50787591",
+            "delta": "12542930278.50787591"
+          },
+          "gross_margin": {
+            "baseline": "0.24454623",
+            "revised": "0.24454623",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "42979000000",
+            "revised": "46046326318.29297297",
+            "delta": "3067326318.29297297"
+          },
+          "opex": {
+            "baseline": "35693000000",
+            "revised": "35693000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "7286000000",
+            "revised": "10353326318.29297297",
+            "delta": "3067326318.29297297"
+          },
+          "net_income": {
+            "baseline": "7026000000",
+            "revised": "9449187791.45144864",
+            "delta": "2423187791.45144864"
+          },
+          "eps": {
+            "baseline": "0.87649701",
+            "revised": "1.17879089",
+            "delta": "0.30229388"
+          }
+        },
+        "inputs": {
+          "revenue": "175750000000",
+          "gross_margin": "0.24454623",
+          "opex": "35693000000",
+          "diluted_shares": "8016000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "1270060000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-04-30",
+            "filed": "2026-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000102/0000104169-26-000102-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-04-30",
+            "filed": "2025-06-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/0000104169-25-000090-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-07-31",
+            "filed": "2025-08-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000137/0000104169-25-000137-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-04-30",
+            "filed": "2018-06-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000054/0000104169-18-000054-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-07-31",
+            "filed": "2018-09-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000086/0000104169-18-000086-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-10-31",
+            "filed": "2018-11-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416918000110/0000104169-18-000110-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-04-30",
+            "filed": "2019-06-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416919000024/0000104169-19-000024-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-07-31",
+            "filed": "2019-09-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416919000064/0000104169-19-000064-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-10-31",
+            "filed": "2019-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416919000088/0000104169-19-000088-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-04-30",
+            "filed": "2020-06-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416920000020/0000104169-20-000020-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-07-31",
+            "filed": "2020-09-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416920000042/0000104169-20-000042-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-10-31",
+            "filed": "2020-12-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416920000076/0000104169-20-000076-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-04-30",
+            "filed": "2021-06-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416921000042/0000104169-21-000042-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-07-31",
+            "filed": "2021-09-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416921000058/0000104169-21-000058-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-31",
+            "filed": "2021-12-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416921000072/0000104169-21-000072-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-04-30",
+            "filed": "2022-06-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000029/0000104169-22-000029-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-31",
+            "filed": "2022-09-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000072/0000104169-22-000072-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-31",
+            "filed": "2022-12-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416922000083/0000104169-22-000083-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-30",
+            "filed": "2023-06-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416923000052/0000104169-23-000052-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-31",
+            "filed": "2023-09-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416923000097/0000104169-23-000097-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-10-31",
+            "filed": "2023-11-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416923000132/0000104169-23-000132-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-04-30",
+            "filed": "2024-06-07",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416924000105/0000104169-24-000105-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-07-31",
+            "filed": "2024-08-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416924000141/0000104169-24-000141-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-10-31",
+            "filed": "2024-12-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416924000178/0000104169-24-000178-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-04-30",
+            "filed": "2025-06-06",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000090/0000104169-25-000090-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-07-31",
+            "filed": "2025-08-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000137/0000104169-25-000137-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-10-31",
+            "filed": "2025-12-03",
+            "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000191/0000104169-25-000191-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:45:35.100909+00:00",
+        "snapshot_sha256": "05aff527f9a1343daa31292b3747885b9dc4dade59223c65e2e142698f9fe93b",
+        "question": "WMT 2026-04-30 的營收年增率若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營收年增率反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "0.87649701",
+        "active": "1.17879089",
+        "revenue": "1.17879089",
+        "gross_margin": "0.88795902",
+        "opex": "0.62124501",
+        "all": "0.93581894"
+      }
+    },
+    "ADBE": {
+      "forecast": {
+        "version": 22,
+        "issuer": "ADBE",
+        "entity": "ADOBE INC.",
+        "cik": "0000796343",
+        "as_of": "2026-03-25T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.00246975",
+            "cost_eps": "0",
+            "net_eps": "0.00246975"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.09268835",
+            "cost_eps": "0",
+            "net_eps": "-0.09268835"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.6596936",
+            "cost_eps": "0",
+            "net_eps": "-0.6596936"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-03-01",
+            "outcome": "2019-05-31",
+            "gains": {
+              "revenue": "-0.76199103",
+              "gross_margin": "-0.01622564",
+              "opex": "-0.53879439"
+            }
+          },
+          {
+            "event": "2020-02-28",
+            "outcome": "2020-05-29",
+            "gains": {
+              "revenue": "0.70665519",
+              "gross_margin": "0.02869901",
+              "opex": "-0.31003775"
+            }
+          },
+          {
+            "event": "2021-03-05",
+            "outcome": "2021-06-04",
+            "gains": {
+              "revenue": "-1.06218618",
+              "gross_margin": "-0.05985275",
+              "opex": "-0.49212046"
+            }
+          },
+          {
+            "event": "2022-03-04",
+            "outcome": "2022-06-03",
+            "gains": {
+              "revenue": "-0.17163787",
+              "gross_margin": "-0.0356826",
+              "opex": "-0.27275375"
+            }
+          },
+          {
+            "event": "2023-03-03",
+            "outcome": "2023-06-02",
+            "gains": {
+              "revenue": "0.070089",
+              "gross_margin": "-0.01382126",
+              "opex": "-0.55248257"
+            }
+          },
+          {
+            "event": "2024-03-01",
+            "outcome": "2024-05-31",
+            "gains": {
+              "revenue": "0.5061144",
+              "gross_margin": "0.0677128",
+              "opex": "-2.03915413"
+            }
+          },
+          {
+            "event": "2025-02-28",
+            "outcome": "2025-05-30",
+            "gains": {
+              "revenue": "0.06413802",
+              "gross_margin": "0.04645866",
+              "opex": "-0.41251218"
+            }
+          }
+        ],
+        "observed": {
+          "gross_margin": {
+            "current": "0.89621757",
+            "previous": "0.89114456",
+            "change": "0.00507301"
+          }
+        },
+        "selected": "gross_margin",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "5873000000",
+            "revised": "5873000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.89136727",
+            "revised": "0.89644028",
+            "delta": "0.00507301"
+          },
+          "gross_profit": {
+            "baseline": "5235000000",
+            "revised": "5264793792.20602168",
+            "delta": "29793792.20602168"
+          },
+          "opex": {
+            "baseline": "3126000000",
+            "revised": "3126000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2109000000",
+            "revised": "2138793792.20602168",
+            "delta": "29793792.20602168"
+          },
+          "net_income": {
+            "baseline": "1691000000",
+            "revised": "1714537095.84275713",
+            "delta": "23537095.84275713"
+          },
+          "eps": {
+            "baseline": "3.94264397",
+            "revised": "3.99752179",
+            "delta": "0.05487782"
+          }
+        },
+        "inputs": {
+          "revenue": "5873000000",
+          "gross_margin": "0.89136727",
+          "opex": "3126000000",
+          "diluted_shares": "428900000",
+          "tax_rate": "0.21",
+          "other_after_tax": "24890000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-02-27",
+            "filed": "2026-03-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000056/0000796343-26-000056-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-02-28",
+            "filed": "2025-03-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000059/0000796343-25-000059-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-05-30",
+            "filed": "2025-06-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000073/0000796343-25-000073-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-03-02",
+            "filed": "2018-03-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634318000065/0000796343-18-000065-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-06-01",
+            "filed": "2018-06-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634318000134/0000796343-18-000134-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-08-31",
+            "filed": "2018-09-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634318000160/0000796343-18-000160-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-03-01",
+            "filed": "2019-03-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634319000079/0000796343-19-000079-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-05-31",
+            "filed": "2019-06-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634319000142/0000796343-19-000142-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-08-30",
+            "filed": "2019-09-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634319000165/0000796343-19-000165-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-02-28",
+            "filed": "2020-03-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634320000064/0000796343-20-000064-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-05-29",
+            "filed": "2020-06-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634320000143/0000796343-20-000143-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-08-28",
+            "filed": "2020-09-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634320000201/0000796343-20-000201-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-03-05",
+            "filed": "2021-03-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634321000069/0000796343-21-000069-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-06-04",
+            "filed": "2021-06-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634321000159/0000796343-21-000159-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-09-03",
+            "filed": "2021-09-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634321000210/0000796343-21-000210-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-03-04",
+            "filed": "2022-03-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634322000099/0000796343-22-000099-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-06-03",
+            "filed": "2022-06-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634322000157/0000796343-22-000157-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-09-02",
+            "filed": "2022-09-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634322000196/0000796343-22-000196-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-03-03",
+            "filed": "2023-03-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000055/0000796343-23-000055-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-06-02",
+            "filed": "2023-06-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000153/0000796343-23-000153-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-09-01",
+            "filed": "2023-09-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634323000205/0000796343-23-000205-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-03-01",
+            "filed": "2024-03-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000065/0000796343-24-000065-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-05-31",
+            "filed": "2024-06-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000150/0000796343-24-000150-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-08-30",
+            "filed": "2024-09-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634324000208/0000796343-24-000208-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-02-28",
+            "filed": "2025-03-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000059/0000796343-25-000059-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-05-30",
+            "filed": "2025-06-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000073/0000796343-25-000073-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-08-29",
+            "filed": "2025-09-24",
+            "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634325000107/0000796343-25-000107-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:46:16.770536+00:00",
+        "snapshot_sha256": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4",
+        "question": "ADBE 2026-02-27 的毛利率年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季毛利率年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "3.94264397",
+        "active": "3.99752179",
+        "revenue": "5.09690384",
+        "gross_margin": "3.99752179",
+        "opex": "3.22982047",
+        "all": "4.44552736"
+      }
+    },
+    "CRM": {
+      "forecast": {
+        "version": 22,
+        "issuer": "CRM",
+        "entity": "Salesforce, Inc.",
+        "cik": "0001108524",
+        "as_of": "2026-05-28T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "0.04411193",
+            "cost_eps": "0",
+            "net_eps": "0.04411193"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-0.09131739",
+            "cost_eps": "0",
+            "net_eps": "-0.09131739"
+          },
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "-0.22169513",
+            "cost_eps": "0",
+            "net_eps": "-0.22169513"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-04-30",
+            "outcome": "2019-07-31",
+            "gains": {
+              "revenue": "-0.60364013",
+              "gross_margin": "-0.03541428",
+              "opex": "-0.02406977"
+            }
+          },
+          {
+            "event": "2020-04-30",
+            "outcome": "2020-07-31",
+            "gains": {
+              "revenue": "0.90884243",
+              "gross_margin": "-0.05234235",
+              "opex": "-1.13084277"
+            }
+          },
+          {
+            "event": "2021-04-30",
+            "outcome": "2021-07-31",
+            "gains": {
+              "revenue": "-0.74258623",
+              "gross_margin": "0.01330804",
+              "opex": "0.25962039"
+            }
+          },
+          {
+            "event": "2022-04-30",
+            "outcome": "2022-07-31",
+            "gains": {
+              "revenue": "-0.95453717",
+              "gross_margin": "0.0799604",
+              "opex": "-0.08808422"
+            }
+          },
+          {
+            "event": "2023-04-30",
+            "outcome": "2023-07-31",
+            "gains": {
+              "revenue": "0.49792886",
+              "gross_margin": "0.1113242",
+              "opex": "-0.28727273"
+            }
+          },
+          {
+            "event": "2024-04-30",
+            "outcome": "2024-07-31",
+            "gains": {
+              "revenue": "-0.18862045",
+              "gross_margin": "0.14437452",
+              "opex": "0.01107505"
+            }
+          },
+          {
+            "event": "2025-04-30",
+            "outcome": "2025-07-31",
+            "gains": {
+              "revenue": "0.44339096",
+              "gross_margin": "0.04757296",
+              "opex": "-0.29229188"
+            }
+          }
+        ],
+        "observed": {
+          "gross_margin": {
+            "current": "0.76915477",
+            "previous": "0.76955947",
+            "change": "-0.0004047"
+          }
+        },
+        "selected": "gross_margin",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "10236000000",
+            "revised": "10236000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.78096913",
+            "revised": "0.78056443",
+            "delta": "-0.0004047"
+          },
+          "gross_profit": {
+            "baseline": "7994000000",
+            "revised": "7989857472.67221248",
+            "delta": "-4142527.32778752"
+          },
+          "opex": {
+            "baseline": "5662000000",
+            "revised": "5662000000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2332000000",
+            "revised": "2327857472.67221248",
+            "delta": "-4142527.32778752"
+          },
+          "net_income": {
+            "baseline": "1887000000",
+            "revised": "1883727403.41104786",
+            "delta": "-3272596.58895214"
+          },
+          "eps": {
+            "baseline": "1.96153846",
+            "revised": "1.95813659",
+            "delta": "-0.00340187"
+          }
+        },
+        "inputs": {
+          "revenue": "10236000000",
+          "gross_margin": "0.78096913",
+          "opex": "5662000000",
+          "diluted_shares": "962000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "44720000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-04-30",
+            "filed": "2026-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000127/0001108524-26-000127-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-04-30",
+            "filed": "2025-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000030/0001108524-25-000030-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-07-31",
+            "filed": "2025-09-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000088/0001108524-25-000088-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-04-30",
+            "filed": "2018-05-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852418000035/0001108524-18-000035-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-07-31",
+            "filed": "2018-08-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852418000057/0001108524-18-000057-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-10-31",
+            "filed": "2018-11-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852418000087/0001108524-18-000087-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-04-30",
+            "filed": "2019-06-05",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852419000025/0001108524-19-000025-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-07-31",
+            "filed": "2019-08-23",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852419000052/0001108524-19-000052-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-10-31",
+            "filed": "2019-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852419000076/0001108524-19-000076-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-04-30",
+            "filed": "2020-06-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000007/0001108524-22-000007-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-07-31",
+            "filed": "2020-08-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852420000041/0001108524-20-000041-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-10-31",
+            "filed": "2020-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852420000047/0001108524-20-000047-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-04-30",
+            "filed": "2021-06-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852421000030/0001108524-21-000030-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-07-31",
+            "filed": "2021-08-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852421000047/0001108524-21-000047-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-31",
+            "filed": "2021-12-02",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852421000055/0001108524-21-000055-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-04-30",
+            "filed": "2022-06-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000022/0001108524-22-000022-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-31",
+            "filed": "2022-08-25",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000041/0001108524-22-000041-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-31",
+            "filed": "2022-12-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852422000060/0001108524-22-000060-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-30",
+            "filed": "2023-06-01",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000023/0001108524-23-000023-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-31",
+            "filed": "2023-08-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000040/0001108524-23-000040-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-10-31",
+            "filed": "2023-11-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852423000048/0001108524-23-000048-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-04-30",
+            "filed": "2024-05-30",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000009/0001108524-24-000009-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-07-31",
+            "filed": "2024-08-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000022/0001108524-24-000022-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-10-31",
+            "filed": "2024-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852424000034/0001108524-24-000034-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-04-30",
+            "filed": "2025-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000030/0001108524-25-000030-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-07-31",
+            "filed": "2025-09-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000088/0001108524-25-000088-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-10-31",
+            "filed": "2025-12-04",
+            "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000238/0001108524-25-000238-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:48:04.207895+00:00",
+        "snapshot_sha256": "b3dcfe9190ea38765fe8752e5cf2a9727b1ee31e9586595521f09dde5fcc29e4",
+        "question": "CRM 2026-04-30 的毛利率年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季毛利率年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "1.96153846",
+        "active": "1.95813659",
+        "revenue": "2.83247081",
+        "gross_margin": "1.95813659",
+        "opex": "1.4737422",
+        "all": "2.34082136"
+      }
+    },
+    "NVDA": {
+      "forecast": {
+        "version": 22,
+        "issuer": "NVDA",
+        "entity": "NVIDIA CORP",
+        "cik": "0001045810",
+        "as_of": "2026-05-20T23:59:59+00:00",
+        "purpose": "historical_replay",
+        "quarter": "Q2",
+        "period_end": null,
+        "basis": "US_GAAP",
+        "scope": "consolidated",
+        "duration": "quarter",
+        "currency": "USD",
+        "ranking": [
+          {
+            "driver": "opex",
+            "label": "營業費用年差",
+            "check": "同一季毛利減營業利益，另查一次性支出",
+            "gain_eps": "0.08155848",
+            "cost_eps": "0",
+            "net_eps": "0.08155848"
+          },
+          {
+            "driver": "gross_margin",
+            "label": "毛利率年差",
+            "check": "同一季毛利除以營收，分開查售價、成本及產品組合",
+            "gain_eps": "-0.07858295",
+            "cost_eps": "0",
+            "net_eps": "-0.07858295"
+          },
+          {
+            "driver": "revenue",
+            "label": "營收年增率",
+            "check": "同一季損益表營收，排除只看訂單或出貨的替代值",
+            "gain_eps": "-1.49444438",
+            "cost_eps": "0",
+            "net_eps": "-1.49444438"
+          }
+        ],
+        "history": [
+          {
+            "event": "2019-04-28",
+            "outcome": "2019-07-28",
+            "gains": {
+              "revenue": "0.76707539",
+              "gross_margin": "0.24063038",
+              "opex": "0.20822683"
+            }
+          },
+          {
+            "event": "2020-04-26",
+            "outcome": "2020-07-26",
+            "gains": {
+              "revenue": "-0.5777947",
+              "gross_margin": "-0.03336457",
+              "opex": "-0.11542208"
+            }
+          },
+          {
+            "event": "2021-05-02",
+            "outcome": "2021-08-01",
+            "gains": {
+              "revenue": "-2.40586607",
+              "gross_margin": "0.04681973",
+              "opex": "-0.70675719"
+            }
+          },
+          {
+            "event": "2022-05-01",
+            "outcome": "2022-07-31",
+            "gains": {
+              "revenue": "-0.61027824",
+              "gross_margin": "-0.02889402",
+              "opex": "0.58969195"
+            }
+          },
+          {
+            "event": "2023-04-30",
+            "outcome": "2023-07-30",
+            "gains": {
+              "revenue": "-0.12103635",
+              "gross_margin": "-0.01896832",
+              "opex": "0.33125994"
+            }
+          },
+          {
+            "event": "2024-04-28",
+            "outcome": "2024-07-28",
+            "gains": {
+              "revenue": "-7.84064031",
+              "gross_margin": "-0.58603182",
+              "opex": "0.31264906"
+            }
+          },
+          {
+            "event": "2025-04-27",
+            "outcome": "2025-07-27",
+            "gains": {
+              "revenue": "0.32742963",
+              "gross_margin": "-0.17027205",
+              "opex": "-0.04873913"
+            }
+          }
+        ],
+        "observed": {
+          "opex": {
+            "current": "7621000000",
+            "previous": "5030000000",
+            "change": "2591000000"
+          }
+        },
+        "selected": "opex",
+        "queries": 1,
+        "stop": null,
+        "notice": "單季合併 US GAAP，金額為美元。只延續查到的一項年變化，固定去年同期股數、其他稅後損益及假設稅率 21%。公司層級的試算無法證實個別訂單或產品機制。",
+        "rows": {
+          "revenue": {
+            "baseline": "46743000000",
+            "revised": "46743000000",
+            "delta": "0"
+          },
+          "gross_margin": {
+            "baseline": "0.72423678",
+            "revised": "0.72423678",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "33853000000",
+            "revised": "33853000000",
+            "delta": "0"
+          },
+          "opex": {
+            "baseline": "5413000000",
+            "revised": "8004000000",
+            "delta": "2591000000"
+          },
+          "operating_income": {
+            "baseline": "28440000000",
+            "revised": "25849000000",
+            "delta": "-2591000000"
+          },
+          "net_income": {
+            "baseline": "26422000000",
+            "revised": "24375110000",
+            "delta": "-2046890000"
+          },
+          "eps": {
+            "baseline": "1.07704223",
+            "revised": "0.99360468",
+            "delta": "-0.08343755"
+          }
+        },
+        "inputs": {
+          "revenue": "46743000000",
+          "gross_margin": "0.72423678",
+          "opex": "5413000000",
+          "diluted_shares": "24532000000",
+          "tax_rate": "0.21",
+          "other_after_tax": "3954400000"
+        },
+        "sources": {
+          "event": {
+            "quarter": "Q1",
+            "period_end": "2026-04-26",
+            "filed": "2026-05-20",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000052/0001045810-26-000052-index.htm"
+          },
+          "previous": {
+            "quarter": "Q1",
+            "period_end": "2025-04-27",
+            "filed": "2025-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/0001045810-25-000116-index.htm"
+          },
+          "baseline": {
+            "quarter": "Q2",
+            "period_end": "2025-07-27",
+            "filed": "2025-08-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/0001045810-25-000209-index.htm"
+          }
+        },
+        "training_sources": [
+          {
+            "quarter": "Q1",
+            "period_end": "2018-04-29",
+            "filed": "2018-05-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581018000080/0001045810-18-000080-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2018-07-29",
+            "filed": "2018-08-16",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581018000114/0001045810-18-000114-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2018-10-28",
+            "filed": "2018-11-15",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581018000150/0001045810-18-000150-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2019-04-28",
+            "filed": "2019-05-16",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581019000079/0001045810-19-000079-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2019-07-28",
+            "filed": "2019-08-15",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581019000144/0001045810-19-000144-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2019-10-27",
+            "filed": "2019-11-14",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581019000170/0001045810-19-000170-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2020-04-26",
+            "filed": "2020-05-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581020000065/0001045810-20-000065-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2020-07-26",
+            "filed": "2020-08-19",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581020000147/0001045810-20-000147-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2020-10-25",
+            "filed": "2020-11-18",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581020000189/0001045810-20-000189-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2021-05-02",
+            "filed": "2021-05-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581021000064/0001045810-21-000064-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2021-08-01",
+            "filed": "2021-08-20",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581021000131/0001045810-21-000131-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2021-10-31",
+            "filed": "2021-11-22",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581021000163/0001045810-21-000163-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2022-05-01",
+            "filed": "2022-05-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000079/0001045810-22-000079-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2022-07-31",
+            "filed": "2022-08-31",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000147/0001045810-22-000147-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2022-10-30",
+            "filed": "2022-11-18",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581022000166/0001045810-22-000166-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2023-04-30",
+            "filed": "2023-05-26",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000093/0001045810-23-000093-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2023-07-30",
+            "filed": "2023-08-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000175/0001045810-23-000175-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2023-10-29",
+            "filed": "2023-11-21",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581023000227/0001045810-23-000227-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2024-04-28",
+            "filed": "2024-05-29",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000124/0001045810-24-000124-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2024-07-28",
+            "filed": "2024-08-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000264/0001045810-24-000264-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2024-10-27",
+            "filed": "2024-11-20",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000316/0001045810-24-000316-index.htm"
+          },
+          {
+            "quarter": "Q1",
+            "period_end": "2025-04-27",
+            "filed": "2025-05-28",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000116/0001045810-25-000116-index.htm"
+          },
+          {
+            "quarter": "Q2",
+            "period_end": "2025-07-27",
+            "filed": "2025-08-27",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000209/0001045810-25-000209-index.htm"
+          },
+          {
+            "quarter": "Q3",
+            "period_end": "2025-10-26",
+            "filed": "2025-11-19",
+            "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581025000230/0001045810-25-000230-index.htm"
+          }
+        ],
+        "captured_at": "2026-12-15T10:46:27.840815+00:00",
+        "snapshot_sha256": "7988499a02062e73c52c5e49154dcd9c69f82a1d0809af3b5432f087e701de66",
+        "question": "NVDA 2026-04-26 的營業費用年差若延續到下一財季 Q2，稀釋 EPS 會差多少？",
+        "falsifier": "若下季營業費用年差反向或消失，撤回延續假設。另核對成本、稅率與股數。"
+      },
+      "predictions": {
+        "none": "1.07704223",
+        "active": "0.99360468",
+        "revenue": "2.00616206",
+        "gross_margin": "1.29394561",
+        "opex": "0.99360468",
+        "all": "2.32448951"
+      }
+    }
+  }
+}

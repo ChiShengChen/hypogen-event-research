@@ -25,10 +25,11 @@ def read(name):
     return json.loads((HERE / name).read_text())
 
 
-def prepare(folder):
+def prepare(folder, year=2025):
     """Project out only the pre-cutoff quarters before exposing data to the policy."""
     included, skipped = {}, {}
-    for ticker in ORDER:
+    tickers = ORDER if year == 2025 else json.loads((HERE.parent / "inputs.json").read_text())["cases"]
+    for ticker in tickers:
         path = folder / (ticker + ".json")
         if not path.exists():
             skipped[ticker] = "無本機 SEC 快照"
@@ -37,9 +38,9 @@ def prepare(folder):
         cik = str(json.loads(raw)["cik"]).zfill(10)
         try:
             snapshot = extract(raw, ticker, cik, datetime.fromtimestamp(path.stat().st_mtime, timezone.utc))
-            event = v.unique(q for q in snapshot.quarters if q.filed.year == 2025 and q.fp == "Q1")
+            event = v.unique(q for q in snapshot.quarters if q.filed.year == year and q.fp == "Q1")
             if not event:
-                raise ValueError("無唯一合格的 2025 年申報第一財季")
+                raise ValueError(f"無唯一合格的 {year} 年申報第一財季")
             rows = sorted([q for q in snapshot.quarters if q.filed <= event.filed], key=lambda q: q.end)
             _, _, _, history = v.context(rows, event.published, None)
             if len(list(v.training(history, "Q1"))) < 3:
@@ -117,13 +118,32 @@ def score(records, outcomes):
     return dict(n=n, fingerprint=records["fingerprint"], summary=summary, cases=cases)
 
 
+def matched(results):
+    """Descriptive check added after opening the 2025 outcomes. Keep the query mask fixed."""
+    rows = results["cases"]
+    excluded = sorted(rows, key=lambda k: -D(rows[k]["improvement"]))[:2]
+    def mean(names, arm):
+        def key(c):
+            return ("revenue" if c["queries"] else "none") if arm == "matched_revenue" else arm
+        return fmt(sum(D(rows[k]["errors"][key(rows[k])]) for k in names) / len(names))
+
+    return dict(matched_revenue_mae=mean(list(rows), "matched_revenue"),
+                queries=sum(c["queries"] for c in rows.values()), removed=excluded,
+                trimmed_mae={a: mean([k for k in rows if k not in excluded], a)
+                             for a in ("none", "active", "matched_revenue", "revenue")})
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("stage", choices=["prepare", "lock", "unseal", "score", "verify"])
     p.add_argument("--folder", type=Path)
+    p.add_argument("--year", type=int, choices=[2025, 2026], default=2025)
     args = p.parse_args()
+    if args.year == 2026:
+        HERE = HERE / "later"
+        HERE.mkdir(exist_ok=True)
     if args.stage == "prepare":
-        prepare(args.folder)
+        prepare(args.folder, args.year)
     elif args.stage == "lock":
         save("locked.json", lock())
     elif args.stage == "unseal":
@@ -134,6 +154,8 @@ if __name__ == "__main__":
         results = score(records, read("outcomes.json"))
         if args.stage == "score":
             save("results.json", results)
+            save("matched.json", matched(results))
         else:
             assert results == read("results.json")
+            assert matched(results) == read("matched.json")
         print(results["n"], results["summary"])
