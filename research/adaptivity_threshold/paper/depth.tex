@@ -10,9 +10,9 @@ For three coordinates and $\eps\ge\gap$, set $h=\ceil{\log_2(3K)}$. Then
 \]
 For $\gap\le\eps<2\gap$, $D\in\{h,h+1\}$. Both possibilities occur infinitely often. In particular,
 \[
- K=(4^m-1)/3,\quad m\ge3\quad\Longrightarrow\quad D=2m+1.
+ K=C_d=\floor{2^d/3},\quad d\ge6\quad\Longrightarrow\quad D=d+1.
 \]
-We have $D=9$ throughout $85\le K\le127$, also at $K=128$ if $\eps=\gap$. At equality the exact solution through $K=33$ is $D=h$ except at $K=21$.
+We have $D=9$ throughout $83\le K\le155$, also at $K=156$ if $\eps=\gap$. At equality, through $K=156$, $D=h$ except at 21, 42, 83, 84 and 85.
 \end{theorem}
 
 \subsection{Two answers consistent with zero}\label{sec:zero}
@@ -45,6 +45,15 @@ At $K=20$ a six-query tree exists. Raising the cap to 21 leaves $h=6$ unchanged 
 
 For each of the six features $f\in\{x_i,|x_i|\}_{i=1}^3$ the proof supplies a pivot $v_f$. Both restrictions $f\ge v_f$ and $f\le v_f$ must be hard with one fewer query. This covers \emph{all} real cuts on $f$. A threshold at or below $v_f$ retains the first set on its positive branch. A higher threshold retains the second on its negative branch. A separate checker expands the proof down to states with a single query left and tests separability directly. Appendix~\ref{app:proof} describes the certificate.
 
-For a general triple, the two zero answers in Section~\ref{sec:zero} retain every signed integer in the smaller box on each queried axis. This preserves the entire smaller \emph{general} problem, including triples without a zero. Write $C_d=\floor{2^d/3}$. At $K=C_d$ a depth-$d$ tree would thus solve $K=C_{d-2}$ in $d-2$ reads. Since $C_6=21$, every even $d\ge6$ fails at $K=C_d$. This applies at every $\eps\ge\gap$ by embedding the integer obstruction scaled by $\gap$.
+For a general triple, the two zero answers in Section~\ref{sec:zero} retain every signed integer in the smaller box on each queried axis. This preserves the entire smaller \emph{general} problem, including triples without a zero. Write $C_d=\floor{2^d/3}$. At $K=C_d$ a depth-$d$ tree would thus solve $K=C_{d-2}$ in $d-2$ reads. A second certificate rules out seven reads on 15,504 inputs at $K=42$. Since $C_6=21$ and $C_7=42$, iteration covers every $d\ge6$. A third certificate at $K=83=C_8-2$ strengthens the failure to all $C_d-2\le K\le C_d$ for even $d\ge8$ by the same recursion and nesting. This applies at every $\eps\ge\gap$ by embedding the integer obstruction scaled by $\gap$.
 
 For the matching upper bound, a large observed magnitude makes it possible to distinguish its two competitors using the residual. A recursive tree exploiting this fact covers the intervals in Appendix~\ref{app:geo}. A second, entirely analytic construction in Appendix~\ref{app:tree} already guarantees $D\le h+1$ throughout the near-boundary regime. Together these prove the theorem.
+
+\subsection{Why the resolution alone cannot decide depth}
+Write $b=B/\gap$ and $\rho=\eps/\gap$. At $K=10$ and $1\le\rho<2$, we obtain the sharp boundary
+\[
+ D=5+\ind\{b+2\rho\ge13\}.
+\]
+For example, keeping $b=10$ and changing $\rho$ from one to $3/2$ costs one question. A tree with affine cuts works below the line. On it a single ordered obstruction remains feasible as the coordinates move. Appendix~\ref{app:diagonal} gives both certificates.
+
+For every depth $d$ the first failing bound $\tau_d(\rho)$ is piecewise affine. At $1\le\rho<2$, $D=h+\ind\{b\ge\tau_h(\rho)\}$. We give an exact pointwise test with $O(K)$ operations in a shared logical formula. The key is a finite witness theorem for continuous threshold features. It justifies checking both branches at equality in a tree synthesis problem and certification by overlapping hard restrictions in its converse (Appendix~\ref{app:exact}). This yields an algorithmic classification. Explicit formulas for all pieces remain open.

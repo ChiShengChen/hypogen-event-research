@@ -7,6 +7,7 @@ at the physical threshold j*gamma. Indices are zero based.
 from dataclasses import dataclass
 from functools import lru_cache
 from math import ceil, log
+from phase10 import FRONTIERS, below
 
 
 @dataclass(frozen=True)
@@ -42,9 +43,7 @@ def bounds(n, B, gap, eps):
         cost = 2 + int(B + eps >= 3 * gap)
         return cost, cost, cost, cost
     if n == 3:
-        lower, upper = depth_interval(K, eps == gap)
-        if eps >= 2 * gap:
-            upper = min(2 * K, 2 * K.bit_length() + 1)
+        lower, upper = parameter_interval(B, gap, eps)
         return 2 * K, 2 * K, lower, upper
     lo = (n - 1) * (K if eps >= gap else K // 2)
     return (
@@ -282,8 +281,8 @@ def capacity(d):
 
 
 def necessary_cap(d):
-    """Dense triple capacity upper bound. The depth-six obstruction lifts by two."""
-    return (1 << d) // 3 - int(d >= 6 and d % 2 == 0)
+    """Dense triple capacity upper bound. Obstructions at depths six to eight lift by two."""
+    return (1 << d) // 3 - int(d >= 6) - 2 * int(d >= 8 and d % 2 == 0)
 
 
 def geometric_capacity(d, at_boundary=False):
@@ -292,11 +291,35 @@ def geometric_capacity(d, at_boundary=False):
         raise ValueError("at least two reads required")
     if d <= 4:
         return (1 << d) // 3
-    base = 5 if d % 2 else 6
-    value = (10 if at_boundary else 9) if base == 5 else 20
-    for k in range(base + 2, d + 1, 2):
-        value += 3 * (1 << (k - 4)) - 1
+    if d == 5:
+        return 10 if at_boundary else 9
+    if d == 6:
+        return 20
+    value = (40 if d % 2 else 81) + int(at_boundary)
+    for k in range(9 + (1 - d % 2), d + 1, 2):
+        value, _ = _extend(k, value + 1, 1 if at_boundary else 2)
     return value
+
+
+def _extend(d, t, s):
+    width = 1 << (d - 2)
+    pairs = max(0, (width - 2 + 2 * s - 2 * t + 7) // 8)
+    return t + width - 2 * pairs - 2, pairs
+
+
+def parameter_interval(B, gap, eps):
+    """Use the exact ten-bin frontier and two certified affine extensions."""
+    if not 0 < gap <= B or eps < gap:
+        raise ValueError("require a positive gap at most B and eps >= gap")
+    K = B // gap
+    if below(K, B, gap, eps):
+        d = FRONTIERS[K][1]
+        return d, d
+    if K == 10 and eps < 2 * gap:
+        return 6, 6
+    if eps >= 2 * gap:
+        return depth_interval(K)[0], min(2 * K, 2 * K.bit_length() + 1)
+    return depth_interval(K, eps == gap)
 
 
 def depth_interval(K, at_boundary=False):
@@ -371,42 +394,49 @@ def geometric(ask, B, gap, eps):
     if not (0 < gap <= B and gap <= eps < 2 * gap):
         raise ValueError("outside near-boundary regime")
     equality = eps == gap
-    _, d = depth_interval(B // gap, equality)
+    _, d = parameter_interval(B, gap, eps)
+    if not equality and below(B // gap, B, gap, eps):
+        from phase10 import policy
+
+        return policy(ask, _base_trees()[str(B // gap)], gap, eps, B // gap)
 
     def test(i, t):
         return ask(Query(i, t * gap))
 
     a, b, c = 0, 1, 2
-    while d >= 7:
-        width = 1 << (d - 4)
+    s = 1 if equality else 2
+    while d >= 9:
         floor = geometric_capacity(d - 2, equality) + 1
-        split = floor + width
+        cap, p = _extend(d, floor, s)
         if not test(a, floor):
             if test(b, floor):
-                return _duel(test, b, c, floor, split + 2 * width - 2)
+                return _duel(test, b, c, floor, cap)
             a, b, c = c, a, b
             d -= 2
             continue
-        if not test(a, split):
-            if not test(b, 1):
-                return _duel(test, a, c, floor, split - 1)
-            if test(c, 1):
-                return signs(ask)
-            return _duel(test, a, b, floor, split - 1)
-        # width-1 adjacent pairs, followed by an unbounded winning tail.
-        left, right = 0, width - 1
-        while left < right:
+
+        # Double the slots for early pairs so each gets an extra query.
+        def block(slot):
+            return slot // 2 if slot < 2 * p else slot - p
+
+        left, right = 0, (1 << (d - 3)) - 1
+        while block(left) != block(right):
             mid = (left + right + 1) // 2
-            if test(a, split + 2 * mid):
+            if test(a, floor + 2 * block(mid)):
                 left = mid
             else:
                 right = mid - 1
-        if left == width - 1:
+        idx = block(left)
+        level = floor + 2 * idx
+        if level == cap:
             return a
-        level = split + 2 * left
         if not test(b, level + 1):
             return c if test(c, level + 1) else a
-        return c if test(c, 2 * level - 1) else b
+        start = level + 1
+        length = 2 * (level - s)
+        if idx < p and test(b, start + length):
+            start += length
+        return c if test(c, start + level - s) else b
 
     if d == 2:
         return _two(test, a, b, c)
@@ -425,7 +455,7 @@ def recursive(ask, B, gap, eps):
     if not (0 < gap <= B and gap <= eps < 2 * gap):
         raise ValueError("outside near-boundary regime")
     K = B // gap
-    _, depth = depth_interval(K, eps == gap)
+    _, depth = parameter_interval(B, gap, eps)
     if K > capacity(depth):
         return geometric(ask, B, gap, eps)
     return _original_tree(ask, gap, depth)

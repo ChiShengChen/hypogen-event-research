@@ -1,6 +1,4 @@
 \section{Computational checks}
-We check minimax formulas by exact search and evaluate policies exhaustively. Channel simulations and replays test the costs of operating without reliable repeats or known margins.
-
 \subsection{Optimal trees and fixed schedules}
 We enumerate integer boxes and discard worlds outside the aggregate and margin constraints. One solver finds a minimum set of signed and magnitude cuts separating all pairs with different labels. A second memoizes whether any first cut makes both children feasible one level down, increasing depth until successful. Neither solver uses our analytic bounds.
 
@@ -39,12 +37,12 @@ $(B,\gap,\eps)$ & Worlds & Bounds & Max & Mean & Max & Mean\\
 \midrule
 $(20,1,1)$ & 3,426 & 6 & 8 & 6.09 & 6 & 5.94\\
 $(21,1,1)$ & 3,786 & 7 & 8 & 6.09 & 7 & 6.21\\
-$(85,1,1)$ & 64,266 & 9 & 10 & 6.05 & 9 & 7.99\\
+$(83,1,1)$ & 61,260 & 9 & 10 & 6.06 & 9 & 8.00\\
 $(100,1,1)$ & 89,106 & 9 & 10 & 6.05 & 9 & 7.87\\
-$(114,1,1)$ & 115,944 & 9 & 10 & 6.05 & 9 & 8.25\\
-$(128,1,1)$ & 146,310 & 9 & 10 & 6.04 & 9 & 8.31\\
-$(129,1,1)$ & 148,614 & 9--10 & 11 & 6.04 & 10 & 8.94\\
-$(255,2,3)$ & 1,338,942 & 9 & 10 & 6.05 & 9 & 8.31\\
+$(114,1,1)$ & 115,944 & 9 & 10 & 6.05 & 9 & 8.89\\
+$(128,1,1)$ & 146,310 & 9 & 10 & 6.04 & 9 & 8.91\\
+$(129,1,1)$ & 148,614 & 9 & 11 & 6.04 & 9 & 8.91\\
+$(255,2,3)$ & 1,338,942 & 9 & 10 & 6.05 & 9 & 8.90\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -85,11 +83,7 @@ A uniform margin promise makes the sharp boundary actionable. Supplying a realiz
 \paragraph{Four policies.}
 Binary tracks the current maximum while locating bins at unit precision, then compares the final coordinate to the incumbent. Refinement maintains intervals initially equal to $[0,B]$. In each pass it bisects each unresolved interval whose upper bound exceeds the best lower bound at the start of the pass. It stops once a lower bound meets or exceeds every competing upper bound. This certificate allows ties. Signs uses three sign queries and chooses the first index when there is no singleton. It can err off promise.
 
-The fourth policy screens triples before refinement. For two same-sign magnitudes $a,b$ and singleton magnitude $c$, testing $\min(a,b)\ge\eps$ can certify the singleton since
-\[
- c\ge a+b-\eps\ge\max(a,b).
-\]
-If all signs agree and $\eps=0$, every coordinate vanishes. Otherwise, when the screen fails, run refinement, caching any identical queries. This safe screen needs a bound on the sum, and never reads the actual gap.
+The fourth policy first checks signs. For two same-sign magnitudes $a,b$ and singleton $c$, if $\min(a,b)\ge\eps$ then $c\ge a+b-\eps\ge\max(a,b)$. Unanimous signs at zero radius imply all zeros. If neither certificate applies, run refinement, caching answers.
 
 \paragraph{Data and side information.}
 We replay 113 historical rows from 2020--2025 price or mix, volume and currency disclosures (PVF) and 48 rows with an additional portfolio or other term (PVMF). Triples come from Colgate-Palmolive, Dow, Coca-Cola and PepsiCo, quadruples from DuPont and Corteva. We retain issuer-specific definitions, using tenths of a percentage point with $B=1000$ and whole points with $B=100$, respectively. Selected factors need not sum to total revenue growth.
@@ -121,16 +115,18 @@ Only 13 PVF rows and 290 three-contrast images have a realized gap strictly larg
 \section{Related work}
 Active feature acquisition trades the cost of new observations against the quality of a decision. \citet{javdani} formalize overlapping decision regions. \citet{valancius} study nongreedy acquisition policies. Our unique-winner problem has disjoint decisions. The tied replay allows overlaps. We study worst-case identification under explicit constraints, leaving estimation of the support open.
 
-Distributed argmax quantization is the closest structural precedent. The adjacency restrictions of \citet{ren} motivate the alternating omissions in Lemma~\ref{lem:upper}. \citet{boyle} optimize rate and delay through successive refinement. \citet{torabi} use interactive scalar quantizers and Huffman coding for independent nodes. Our cost counts individually purchased binary thresholds. The restricted sum support determines which swap witnesses remain possible. This drives the exact transition, the near-boundary singleton argument and the four-factor obstruction.
+Unary extrema search already takes order $n+\log |U|$ on an unrestricted finite universe $U$ \citep{gao}. Applying this to magnitude bins and testing for the winning bin gives a generic logarithmic strategy at fixed dimension. Our question is which integer depth survives a constraint on the signed sum.
 
-Optimal classification trees also admit dynamic programming with depth constraints \citep{murtree}. We use ordered thresholds to certify infeasibility on a finite support and transfer it to infinitely many continuous problems. The transfer relies on the surviving box after two answers.
+Distributed argmax quantization also anticipates part of our construction. The adjacency restrictions of \citet{ren} motivate the alternating omissions in Lemma~\ref{lem:upper}. \citet{boyle} optimize rate and delay through successive refinement. \citet{torabi} use interactive scalar quantizers and Huffman coding for independent nodes. Our cost counts individually purchased binary thresholds. The restricted sum support determines which swap witnesses remain possible. This drives the exact transition, the near-boundary singleton argument and the four-factor obstruction.
+
+Optimal trees for training data admit SAT encodings \citep{sat} and dynamic programming \citep{murtree,contree}. Our continuous support is specified by inequalities. We eliminate each leaf's possible worlds and transfer finite obstructions to larger domains.
 
 Round-limited search \citep{rounds}, noisy comparisons \citep{feige}, and change of measure \citep{kaufmann} supply standard tools. Our contribution in these settings is the embedding of alternating chains and disjoint swap layers in a signed aggregate constraint. Correlated tests have been studied under Bayesian objectives \citep{chen}. Our copy channel isolates one departure from independence.
 
 \section{Limits and conclusion}
 For three contributors, the ratio of aggregate uncertainty to decision margin determines whether a fixed number of tests suffices at arbitrarily fine resolution. Four contributors can sustain hard swaps at zero residual. A shifted aggregate, cross-coordinate tests or a price per batch can change the optimal design.
 
-Outside the certified intervals, a one-bit uncertainty can remain near the boundary. At $K=129$ we still allow nine or ten. Optimizing mean cost subject to an optimal depth cap remains open. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure synthetic costs on recorded values. A direct next test would price the aggregate itself and ask whether early exits repay that cost.
+The exact test can be expensive even with a one-bit gap. Direct synthesis already timed out on a ten-second pilot at $K=5$, which the supplied base tree resolves immediately. Optimizing mean cost subject to an optimal depth cap remains open. For four or more factors the bounds can differ by a constant factor. The batch result fixes dimension. Replays measure simulated costs on recorded values.
 
 \section*{Impact statement}
 An incorrect bound can invalidate a measurement certificate. Repeated views of one source can also create false confidence. Financial disclosures illustrate retrospective decompositions and provide no evidence of investment performance.

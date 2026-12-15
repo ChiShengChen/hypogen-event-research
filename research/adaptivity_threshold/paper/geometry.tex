@@ -1,4 +1,4 @@
-\section{Checking the depth-six obstruction}\label{app:proof}
+\section{Checking finite obstructions}\label{app:proof}
 The proof is finite. Work in units of $\gap$, with integer inputs in $[-21,21]^3$, absolute sum at most one and a unique maximum magnitude. The six ordered features are the three magnitudes followed by the three signed coordinates. A state consists of a surviving input set $S$ and the remaining budget $r$. The claim at each state is that no correct depth-$r$ tree exists on $S$.
 
 \paragraph{File format.}
@@ -19,20 +19,19 @@ States & 1 & 12 & 132 & 1,194 & 8,715 & 51,798\\
 \end{center}
 The file has 10,054 rows. The 51,798 terminal states require no stored pivots. The checker reconstructs the support by choosing the first two entries and residual. The generator instead filters a Cartesian product. It finds pivots by exploiting monotonicity of feasibility under deletion of inputs. Only the checker and the proof file are needed to verify the lower bound. Run \texttt{python -O verify\_obstruction.py} in the supplementary directory.
 
+
+\paragraph{Odd-depth base.}
+For $K=42$ the proof file instead stores all 271,453 internal nodes, with six signed bytes per row, compressed using XZ. The first pivots are $(12,12,12,10,10,10)$. The same preorder includes repeats. The independent checker \texttt{verify\_lift.py} visits $12^6=2{,}985{,}984$ terminal calls. For two labels a remaining feature works precisely when the closed intervals from minimum to maximum for those labels are disjoint. The checker tests this using prefix masks on the 15,504 inputs.
+
+\paragraph{Depth eight.}
+At $K=83$ the same unshared format begins with $(22,22,22,19,19,19)$. There are 61,260 unit-gap inputs. The independent \texttt{verify\_large.cpp} checks 3,257,437 rows and 35,831,808 terminals. It scans each possible winning integer magnitude $w$. Every nonzero loser must oppose it, since a same-sign contribution would force residual at least two. Intersect each loser's interval with $[0,w-1]$ and their sum with $[w-1,w+1]$. Projecting this strip onto each axis gives the exact attainable extrema. A terminal passes if three labels remain or two remain with overlapping ranges on all features. This checker uses no synthesis cache or pruning.
+
 \section{A larger certified range}\label{app:geo}
-Let $a,b,c$ denote magnitude bins. Allow $a$ to be unrestricted while $b,c\le N_d$. Define
+Let $a,b,c$ denote magnitude bins. Allow $a$ to be unrestricted while $b,c\le N_d$. We give a depth-$d$ algorithm on this domain. It follows that $D=d$ for $L_{d-1}<K\le N_d$, where the necessary cap is
 \[
- N_2=1,\quad N_3=2,\quad N_4=5,\quad N_6=20,
+ L_j=C_j-\ind\{j\ge6\}-2\ind\{j\ge8,\ j\text{ even}\}.
 \]
-with $N_5=10$ at $\eps=\gap$ and $N_5=9$ for $\gap<\eps<2\gap$. For $d\ge7$ put
-\[
- N_d=N_{d-2}+3\cdot 2^{d-4}-1.
-\]
-We give a depth-$d$ algorithm on this domain. It follows that $D=d$ for $L_{d-1}<K\le N_d$, where
-\[
- L_j=C_j-\ind\{j\ge6\text{ and }j\text{ even}\}.
-\]
-Here $L_j$ is a necessary cap from the lower bound. We do not assert infeasibility beyond $N_d$ until $K>L_d$.
+ These sufficient and necessary caps need not coincide.
 
 \paragraph{Residual inequality.}
 Write $h_1\ge h_2\ge h_3$ for the sorted bins. For three sorted nonnegative magnitudes the least absolute signed sum is the absolute difference between the largest and the sum of the other two. Rounding each magnitude down in gap units then gives
@@ -42,31 +41,45 @@ Write $h_1\ge h_2\ge h_3$ for the sorted bins. For three sorted nonnegative magn
 where $s=1$ at equality and $s=2$ in the remaining near-boundary regime. Indeed the difference between the real and binned residual lies strictly between $-2$ and $1$. We use only this necessary condition and $h_1>h_2$. For integer ties at unit radius we also keep $h_1=h_2$ and $h_3\le1$.
 
 \paragraph{Finite bases.}
-Depths two and three use Appendix~\ref{app:tree}. For each other base with cap $m$, enumerate $b,c=0,\ldots,m$ and $a=0,\ldots,2m+3$, applying the residual inequality. Larger $a$ cannot occur. The policy stores a binary tree with nodes $[i,t,Y,N]$ testing bin $i\ge t$ and leaves naming a coordinate. The four supplied trees are checked by executing every retained input and verifying the declared depth and a maximizing output. During synthesis the first bin can be clipped at $m+1$ because it certainly wins there. We drop the lower residual inequality for this clipped value. The independent check uses no clipping. Run \texttt{python -O verify\_bases.py} to check 287, 935, 844 and 4,697 bin triples for caps 5, 9, 10 and 20 respectively.
+Depths two and three use Appendix~\ref{app:tree}. For each other base with cap $m$, enumerate $b,c=0,\ldots,m$ and $a=0,\ldots,2m+3$, applying the residual inequality. Larger $a$ cannot occur. The policy stores a binary tree with nodes $[i,t,Y,N]$ testing bin $i\ge t$ and leaves naming a coordinate. The eight supplied trees are checked by executing every retained input and verifying the declared depth and a maximizing output. The smaller trees use subset search and the larger trees use interval dynamic programming. Neither optimizer is trusted for correctness. Run \texttt{python -O verify\_bases.py} to check all bases at depths four through eight.
 
 \paragraph{Inductive step.}
-Let $w=2^{d-4}$, $T=N_{d-2}+1$, $S=T+w$. Thus $N_d=S+2w-2$. First test $a\ge T$. If false, test $b\ge T$. Two low answers leave $a,b\le N_{d-2}$ and we recurse with $c$ unrestricted. If $b\ge T$, it eliminates $a$. The duel of $b$ against $c$ fits in $d-2$ reads since $b$ occupies $3w-1\le 2^{d-2}$ levels.
+For $d\ge9$ put $W=2^{d-2}$, $T=N_{d-2}+1$ and
+\begin{align*}
+ p&=\max\{0,\ceil{(W-2+2s-2T)/8}\},\\
+ N_d&=T+W-2p-2.
+\end{align*}
+We have $T\ge W/4+2$ by induction from the table. Indeed this gives $0\le p\le W/16$, so $N_d\ge W+2$ and the inequality persists two depths later. Also
+\[
+ 3(T+2p)\ge N_d+2s,\qquad 5T\ge N_d+4s.
+\]
+The first follows from rounding $p$ up. For the second use $4T\ge W+8$ and $s\le2$.
 
-If $a\ge T$, test $a\ge S$. For $a\in[T,S-1]$, test the liveness of $b$ and, if live, of $c$. Three live entries allow three sign tests. Otherwise compare $a$ with the only possible live rival, using $a$ as pivot on $w$ levels. Both fit since $d-4\ge3$.
+Test $a\ge T$. If false, test $b\ge T$. Two low answers leave $a,b\le N_{d-2}$ so recurse with $c$ unrestricted. Otherwise $b$ eliminates $a$ and can duel $c$ within $d-2$ reads because $b$ occupies at most $W$ levels.
 
-For $a\ge S$, spend $d-4$ bits locating one of $w$ blocks. The first $w-1$ are adjacent pairs starting at $S$. The last is $[N_d,\infty)$ and immediately wins. In a pair $a\in\{\ell,\ell+1\}$ two bits remain. If $b<\ell+1$, choose $c$ exactly when $c\ge\ell+1$, otherwise $a$. If $b\ge\ell+1$, $b$ dominates $a$. Decide between $b$ and $c$ by the single test $c\ge2\ell-1$. Indeed, if $c$ wins the residual gives $c\ge a+b-2\ge2\ell-1$. If $b$ wins then $c\le b-a+2\le N_d-\ell+2<2\ell-1$ because $3\ell\ge3S\ge N_d+4$. This completes the induction. All tests examine one coordinate at a time.
+If $a\ge T$, group the levels from $T$ through $N_d-1$ into adjacent pairs and append a winning tail starting at $N_d$. Give the first $p$ pairs two consecutive slots each. All other pairs and the tail get one each. There are $(N_d-T)/2+p+1=W/2$ slots. Locate a block by balanced binary search on the ordered slots, terminating when both remaining slots are the same pair. Duplicates start at even zero-based indices, so no cut splits a pair. The first $p$ pairs have three reads left after localization. Later pairs have two.
+
+For a pair starting at $\ell$, test $b\ge\ell+1$. If false choose $c$ when $c\ge\ell+1$, otherwise $a$. If true then $b$ dominates $a$. If $c$ wins, $c\ge b+\ell-s$. If $b$ wins, $c\le b-\ell+s$. The possible $b$ occupy $N_d-\ell$ levels. For later pairs this is at most $2(\ell-s)$ by the first inequality. For early pairs it is at most $4(\ell-s)$ by the second. In the latter case first split the interval at $\ell+1+2(\ell-s)$. In either case let $z$ be the start of the resulting segment. A single test $c\ge z+\ell-s$ separates a win by $c$ from a win by $b$, as $b\le z+2(\ell-s)-1$. A tie between those two would require $\ell\le1$ on the optional unit grid.
 
 \paragraph{Selected ranges.}
-The necessary and sufficient caps refer to distinct claims. For example at depth nine the obstruction at 85 rules out depth eight. The construction certifies up to 127 uniformly and one level further at equality.
+Strict means $\gap<\eps<2\gap$. Equal means $\eps=\gap$.
 \begin{center}
 \small
 \begin{tabular}{@{}rrrrr@{}}
 \toprule
 $d$ & $L_{d-1}+1$ & $N_d$ (strict) & $N_d$ (equal) & $L_d$\\
 \midrule
+2 & 1 & 1 & 1 & 1\\
+3 & 2 & 2 & 2 & 2\\
+4 & 3 & 5 & 5 & 5\\
 5 & 6 & 9 & 10 & 10\\
 6 & 11 & 20 & 20 & 20\\
-7 & 21 & 32 & 33 & 42\\
-8 & 43 & 67 & 67 & 84\\
-9 & 85 & 127 & 128 & 170\\
-10 & 171 & 258 & 258 & 340\\
-11 & 341 & 510 & 511 & 682\\
+7 & 21 & 40 & 41 & 41\\
+8 & 42 & 81 & 82 & 82\\
+9 & 83 & 155 & 156 & 169\\
+10 & 170 & 312 & 313 & 338\\
+11 & 339 & 614 & 617 & 681\\
 \bottomrule
 \end{tabular}
 \end{center}
-Tightness of the lower choice $D=h$ also occurs infinitely often. For example, $K=C_{d-1}+1$ has $h=d$ and lies within the analytic capacity $M_d$ of Appendix~\ref{app:tree}.
+The lower choice $D=h$ occurs infinitely often. For example $K=C_{d-1}+1$ has $h=d$ and lies within the analytic capacity $M_d$ of Appendix~\ref{app:tree}.

@@ -170,13 +170,17 @@ def test_capacity_recurrences():
         assert capacity(d) == capacity(d - 2) + 1 + high_capacity(d - 1)
         assert (1 << (d - 1)) // 3 < capacity(d) <= (1 << d) // 3
     for d in range(6, 100):
-        if d >= 7:
+        if d >= 9:
             assert necessary_cap(d) == necessary_cap(d - 2) + (1 << (d - 2))
             for equality in [True, False]:
-                assert (
-                    geometric_capacity(d, equality)
-                    == geometric_capacity(d - 2, equality) + 3 * (1 << (d - 4)) - 1
-                )
+                from policies import _extend
+
+                t = geometric_capacity(d - 2, equality) + 1
+                r = 1 if equality else 2
+                cap, p = _extend(d, t, r)
+                assert cap == geometric_capacity(d, equality)
+                assert 3 * (t + 2 * p) >= cap + 2 * r and 5 * t >= cap + 4 * r
+                assert 0 <= p <= 1 << (d - 6)
         assert (
             necessary_cap(d - 1)
             < geometric_capacity(d)
@@ -190,16 +194,23 @@ def test_capacity_recurrences():
             assert h <= lo <= hi <= h + 1
             assert geometric_capacity(hi, equality) >= k
             assert necessary_cap(lo - 1) < k <= necessary_cap(lo)
-    for d in range(6, 31, 2):
+    for d in range(6, 31):
         k = (1 << d) // 3
         assert depth_interval(k) == (d + 1, d + 1)
+    for d in range(8, 31, 2):
+        k = (1 << d) // 3
+        assert depth_interval(k - 2) == (d + 1, d + 1)
+    for k in range(1, 157):
+        h = (3 * k - 1).bit_length()
+        d = h + int(k in {21, 42, 83, 84, 85})
+        assert depth_interval(k, True) == (d, d)
     assert depth_interval(20) == (6, 6)
     assert depth_interval(10, True) == (5, 5)
     assert depth_interval(10) == (5, 6)
-    assert depth_interval(84) == (8, 9)
-    assert all(depth_interval(k) == (9, 9) for k in range(85, 128))
-    assert depth_interval(128, True) == (9, 9)
-    assert depth_interval(128) == depth_interval(129, True) == (9, 10)
+    assert depth_interval(84) == (9, 9)
+    assert all(depth_interval(k) == (9, 9) for k in range(83, 156))
+    assert depth_interval(156, True) == (9, 9)
+    assert depth_interval(156) == depth_interval(157, True) == (9, 10)
 
 
 def test_obstruction(tmp_path):
@@ -222,7 +233,16 @@ def test_unclipped_base_trees(tmp_path):
     import json
     from verify_bases import verify
 
-    assert verify() == {5: 287, 9: 935, 10: 844, 20: 4697}
+    assert verify() == {
+        5: 287,
+        9: 935,
+        10: 844,
+        20: 4697,
+        40: 18977,
+        41: 13616,
+        81: 78263,
+        82: 54124,
+    }
     data = json.loads(Path("results/base_trees.json").read_text())
     data["20"] = 0
     path = tmp_path / "bad.json"
@@ -273,3 +293,100 @@ def test_sparse_all_radii_and_guard():
             break
     else:
         pytest.fail("missing off-promise witness")
+
+
+def test_full_diagonal(tmp_path):
+    from classify import classify
+    from phase10 import verify_upper, verify_lower
+
+    assert verify_upper() == 29
+    assert verify_lower() == {1: 9150, 2: 1206, 3: 132, 4: 12, 5: 1}
+    path = tmp_path / "short.proof"
+    path.write_bytes(Path("results/diagonal.proof").read_bytes()[:-19])
+    with pytest.raises(ValueError):
+        verify_lower(path)
+    for B, rho, d in [
+        (10, 1, 5),
+        (10, "1.49999999", 5),
+        (10, "3/2", 6),
+        ("10.5", "1.25", 6),
+        ("10.499999", "5/4", 5),
+        (10, "1.9", 6),
+        (42, 1, 8),
+        (170, 1, 10),
+        (129, "1.99", 9),
+        (100, 0, 3),
+    ]:
+        assert classify(B, rho)["depth"] == d
+    with pytest.raises(TypeError):
+        classify(10.0)
+    with pytest.raises(ValueError):
+        classify(1, 0)
+
+
+def test_continuous_solver():
+    from classify import decide
+    from fractions import Fraction
+    from exact import worlds
+
+    assert not decide(1, 1, 1)[0]
+    assert not decide(2, 1, 2)[0]
+    sat, tree = decide("5/2", "3/2", 3)
+    assert sat
+    for x, w in worlds(3, 5, 2, 3):
+        node = tree
+        while isinstance(node, list):
+            j, t, yes, no = node
+            value = x[j % 3] if j >= 3 else abs(x[j])
+            node = yes if value >= 2 * Fraction(t) else no
+        assert node == w
+
+
+def test_projection_identity():
+    """Independently eliminate 3 real variables for each relative sign pattern."""
+    import z3 as z
+    from classify import possible
+
+    r = z.Real("r")
+    intervals = [z.Reals("lo%d hi%d" % (i, i)) for i in range(3)]
+    w, u, v = z.Reals("w u v")
+    for s, t in product((1, -1), repeat=2):
+        # Make all but the given orthant empty.
+        box = [
+            [iv, (1, 0)] if sign == 1 else [(1, 0), iv]
+            for iv, sign in zip(intervals, (1, s, t))
+        ]
+        residual = w + s * u + t * v
+        domain = [z.And(l <= x, x <= h) for (l, h), x in zip(intervals, (w, u, v))]
+        direct = z.Exists(
+            [w, u, v],
+            z.And(*domain, w >= u + 1, w >= v + 1, residual <= r, residual >= -r),
+        )
+        projected = z.Tactic("qe")(direct).as_expr()
+        solver = z.SolverFor("QF_LRA")
+        solver.add(
+            r >= 1, *(l >= 0 for l, h in intervals), possible(box, 0, r) != projected
+        )
+        assert solver.check() == z.unsat
+
+
+def test_affine_extensions():
+    from phase10 import verify_upper
+    from policies import parameter_interval, recursive
+    from fractions import Fraction
+
+    for K, m, d, leaves in [(41, 2, 7, 123), (82, 11, 8, 247)]:
+        assert verify_upper(K) == leaves
+        r = 1 + Fraction(1, m)
+        assert parameter_interval(K, 1, r) == (d, d + 1)
+        assert parameter_interval(K, 1, r - Fraction(1, 1000)) == (d, d)
+        # Exact physical thresholds, moving bin cuts and the dispatch to them.
+        g, e = m + 1, m + 2
+        for a in range(1, K + 1):
+            for j in range(3):
+                x = [0, 0, 0]
+                x[j] = g * a
+                x[(j + 1) % 3] = g * (1 - a)
+                ask = Oracle(x)
+                assert recursive(ask, K * g, g, e) == j
+                assert len(ask.log) <= d
