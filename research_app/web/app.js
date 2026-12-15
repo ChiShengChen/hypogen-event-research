@@ -105,7 +105,7 @@ function keepReport(report) {
 }
 
 function versionName(entry) {
-  if (entry.revision === 1) return [12,16].includes(entry.prompt) ? "V" + entry.prompt + " 原稿" : "原稿";
+  if (entry.revision === 1) return [12, 16, 17, 18].includes(entry.prompt) ? "V" + entry.prompt + " 原稿" : "原稿";
   if (entry.kind === "regeneration") return "V16 重新生成";
   return { earnings_scenario: "盈利重算", earnings_consensus: "共識快照", scenario: "情境重算",
     evidence_follow_up: "補搜證據", linkage_follow_up: "業務連動追問" }[entry.kind] || "研究版本";
@@ -392,7 +392,115 @@ function scenarioBlock(report) {
   return fragment;
 }
 
+const axisLabels = {
+  price: "價格", volume: "數量", unit_cost: "單位成本", fixed_cost: "固定成本",
+  mix: "產品組合", timing: "時點", substitution: "替代", bottleneck: "瓶頸",
+  expectations: "市場預期", second_order: "間接影響", financing: "融資", other: "其他",
+};
+const intensityLabels = { low: "低", medium: "中", high: "高" };
+
+function researchQuestion(row, tied) {
+  const item = node("article", null, "auto-card");
+  const head = node("div", null, "auto-head");
+  head.append(node("span", (tied ? "並列 " : "") + "第 " + row.rank + " 順位", "auto-rank"),
+    node("span", row.stance + " · " + (axisLabels[row.axis] || row.axis), "auto-stance"),
+    node("span", row.action === "ask" ? "現在可查" : "等待揭露",
+      row.action === "ask" ? "badge" : "badge auto-wait"));
+  item.append(head, node("h3", row.question), node("p", row.mechanism),
+    fields([["損益翻轉", row.profit_flip], ["查核指標", [row.scope, row.metric, row.period].join(" · ")],
+      ["預定來源", row.source]]));
+  if (row.proxy) item.append(node("p", "這是代理指標，無法單獨判斷成因。", "small"));
+  const contrast = node("details");
+  const compare = node("div", null, "auto-paths");
+  for (const [label, observation, change] of [["符合原解釋", row.expected, row.update],
+    ["符合競爭解釋", row.alternative, row.alternative_update]]) {
+    const path = node("div");
+    path.append(node("strong", label), node("p", observation), node("p", "→ " + change));
+    compare.append(path);
+  }
+  contrast.append(node("summary", "反問與改判條件"),
+    fields([["關鍵變數", row.driver], ["比較基準", row.baseline],
+      ["競爭解釋", row.rival], ["反問", row.counter_question]]), compare,
+    node("p", "估計影響 " + intensityLabels[row.impact] + " · 查核成本 " + intensityLabels[row.effort] +
+      " · 排序分數 " + numberText(row.score), "small"));
+  if (row.rationale) contrast.append(node("p", row.rationale, "small"));
+  if (row.evidence_ids?.length) contrast.append(evidenceLinks(row.evidence_ids));
+  const fill = node("button", "帶入追問欄", "button quiet");
+  fill.type = "button";
+  fill.addEventListener("click", () => {
+    selectAction("question");
+    $("#question").value = row.question;
+    $("#question").focus();
+  });
+  contrast.append(fill);
+  item.append(contrast);
+  return item;
+}
+
+function autoQuestionBlock(auto) {
+  const section = node("section", null, "auto-questions");
+  section.id = "auto-questions";
+  section.setAttribute("aria-label", "自動產生的交易研究問題");
+  section.append(heading("交易研究問題", auto.event_type),
+    node("p", auto.verified_sources ? "已附截止前的來源，原文和因果關係仍需核對。" :
+      "輸入內容尚未核實。下列問題與試算均以輸入成立為前提。", "auto-basis"));
+  if (auto.selected.length) {
+    section.append(node("p", "順位反映查核優先度，無法推估交易報酬。" +
+      (auto.top_tied ? " 最高順位並列，同分題目沒有先後之分。" : "") +
+      (auto.cutoff_tied ? " 題數限制使部分同分題目未列出。" : ""), "small"));
+    const cards = node("div", null, "cards");
+    for (const row of auto.selected) {
+      const tied = (auto.top_tied && row.rank === auto.selected[0].rank) ||
+        auto.selected.some(other => other !== row && other.rank === row.rank);
+      cards.append(researchQuestion(row, tied));
+    }
+    section.append(cards);
+  } else {
+    section.append(node("p", "目前沒有足夠證據選出可區分解釋的問題。", "notice"));
+  }
+  const calculations = auto.finance.calculations;
+  if (calculations.length) {
+    section.append(heading("財務試算", "展開可查看算式及成立條件"));
+    for (const calc of calculations) {
+      const block = node("details", null, "item auto-calculation");
+      const title = node("summary", calc.label + "　");
+      title.append(node("strong", calc.value));
+      block.append(title, fields([["算式", calc.formula], ["假設與限制", calc.assumption]]));
+      if (calc.evidence_ids?.length) block.append(evidenceLinks(calc.evidence_ids));
+      section.append(block);
+    }
+  }
+  if (auto.market?.length) {
+    const market = node("details", null, "item");
+    market.append(node("summary", "市場預期與財務情境"));
+    for (const line of auto.market) market.append(node("p", line, "form-note"));
+    section.append(market);
+  }
+  const gaps = [...new Set([...(auto.gaps || []), ...(auto.finance.gaps || [])])];
+  if (gaps.length || auto.rejected?.length) {
+    const audit = node("details", null, "item auto-audit");
+    audit.open = auto.selected.length === 0;
+    audit.append(node("summary", "資料缺口與未入選原因"));
+    for (const gap of gaps) audit.append(node("p", gap, "form-note"));
+    for (const entry of auto.rejected || []) {
+      audit.append(node("p", entry.question), node("p", entry.reason, "form-note"));
+    }
+    section.append(audit);
+  }
+  return section;
+}
+
 function renderOverview(body, report) {
+  const auto = report.auto_questions;
+  if (auto) {
+    body.append(autoQuestionBlock(auto));
+    if (report.competition?.calls && report.competition.accepted.length) {
+      const review = node("details", null, "item");
+      review.append(node("summary", "已覆核的假說與公開指標追蹤"), competingBlock(report), scenarioBlock(report));
+      body.append(review);
+    }
+    return;
+  }
   const assessment = report.assessment || {};
   const intro = node("div", null, "thesis");
   intro.append(node("h2", "核心判斷"), node("p", assessment.thesis || "查閱報告全文以取得原始研究結論。"));
@@ -935,18 +1043,30 @@ function renderReport(report) {
   const synthetic = report.evidence?.some((item) => item.synthetic);
   const promptVersion = report.adapter?.prompt_version;
   $("#report-label").textContent = (synthetic ? "虛構示範" : "事件研究") +
-    ([12, 16, 17].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
-  $("#report-title").textContent = report.target === "由事件與可見證據識別" ? "事件研究報告" : report.target;
-  $("#event-text").textContent = report.event_text;
+    ([12, 16, 17, 18].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
+  const auto = report.auto_questions;
+  const target = auto?.target || report.target;
+  $("#research").classList.toggle("auto-mode", Boolean(auto));
+  $("#report-title").textContent = target === "由事件與可見證據識別" ? "事件研究報告" : target;
+  const original = $("#auto-original");
+  original.hidden = !auto || !auto.summary;
+  original.open = false;
+  original.querySelector("p").textContent = original.hidden ? "" : report.event_text;
+  $("#event-text").textContent = auto?.summary || report.event_text;
   $("#report-date").textContent = `截止 ${dateText(report.as_of)}`;
-  $("#report-horizon").textContent = report.horizon;
+  $("#report-horizon").textContent = auto?.horizon || report.horizon;
   $("#report-revision").textContent = `報告第 ${report.revision} 版`;
   const outputs = report.model_outputs;
   const inputs = report.model_inputs;
+  $("#metrics").classList.toggle("auto-counts", Boolean(auto && !(inputs && outputs)));
   $("#metrics").replaceChildren(...(inputs && outputs ? [
     metric("稀釋 EPS 增量", numberText(outputs.incremental_eps, true), `${inputs.currency}／股`),
     metric("增量營業利益", numberText(outputs.incremental_operating_profit, true), inputs.currency),
     metric("認列批量", numberText(inputs.lots), `批 · 損益兩平 ${numberText(outputs.break_even_lots)} 批`),
+  ] : auto ? [
+    metric("研究問題", auto.selected.length, "題 · 依可查性與機制篩選"),
+    metric("現在可查", auto.selected.filter(row => row.action === "ask").length, "題"),
+    metric("財務試算", auto.finance.calculations.length, "項 · 依輸入資料"),
   ] : [
     metric("供應鏈公司", report.assessment?.supply_chain?.length || 0, "家"),
     metric("延伸交易機會", report.assessment?.trade_opportunities?.length || 0, "項"),
@@ -970,9 +1090,12 @@ async function loadReport(id, revision) {
   renderReport(await request(`/reports/${encodeURIComponent(id)}/revisions/${revision}`));
 }
 
-async function submitEvent(payload, exercise = null, generation = "") {
-  const result = await request(generation ? "/events?generation=" + encodeURIComponent(generation) : "/events", payload);
-  state.tab = payload.earnings_plan ? "earnings" : "overview";
+async function submitEvent(payload, exercise = null, generation = "", autoIntake = false) {
+  const path = autoIntake ? "/events/auto" :
+    generation ? "/events?generation=" + encodeURIComponent(generation) : "/events";
+  const result = await request(path, payload);
+  const v18 = autoIntake || (generation || state.config.generation) === "v18";
+  state.tab = !v18 && payload.earnings_plan ? "earnings" : "overview";
   await loadReport(result.report_id, result.revision);
   if (exercise) {
     selectAction("question");
@@ -1046,12 +1169,9 @@ function selectInput(name) {
   });
   const simple = name === "simple";
   $("#simple-input").hidden = !simple;
-  showProfileNote();
   $("#json-input").hidden = simple;
-  $("#intake").disabled = !simple;
-  $("#cutoff").disabled = !simple;
-  $("#perspective-count").disabled = !simple || state.config.mode === "fixture";
   $("#event-json").disabled = simple;
+  showProfileNote();
 }
 
 function showDialog(payload, exercise = null) {
@@ -1059,7 +1179,6 @@ function showDialog(payload, exercise = null) {
   $("#event-error").textContent = "";
   $("#event-form").reset();
   $("#generation-field").hidden = !state.config.generation;
-  showProfileNote();
   if (state.config.generation) {
     $("#generation").options[0].textContent = "沿用伺服器設定 · " + state.config.generation.toUpperCase();
   }
@@ -1069,8 +1188,33 @@ function showDialog(payload, exercise = null) {
   $("#domains-row").hidden = true;
   $("#event-json").value = payload ? JSON.stringify(payload, null, 2) : "";
   selectInput(payload ? "json" : "simple");
-  $("#search-mode").disabled = state.config.mode !== "codex";
   $("#event-dialog").showModal();
+}
+
+async function automaticInput() {
+  const max_questions = $("#auto-limit").valueAsNumber;
+  const text = $("#intake").value.trim();
+  const file = $("#auto-pdf").files[0];
+  if (file && text) throw new Error("一次分析一份資料。請清空文字欄或移除 PDF。");
+  if (file) {
+    if (!/\.pdf$/i.test(file.name) || !file.size || file.size > 5 * 1024 * 1024) {
+      throw new Error("請選擇非空白、大小不超過 5 MiB 的 PDF。");
+    }
+    const pdf_base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reader.onabort = () => reject(new Error("無法讀取檔案，請重新選取。"));
+      reader.readAsDataURL(file);
+    });
+    return { pdf_base64, filename: file.name, max_questions };
+  }
+  if (!text) throw new Error("請貼上新聞、財報或一個公開網址，也可以選取 PDF。");
+  if (/^[a-z][a-z\d+.-]*:\/\/\S+$/i.test(text)) {
+    if (!/^https:\/\//i.test(text)) throw new Error("網址必須使用 HTTPS。");
+    return { url: text, max_questions };
+  }
+  if ([...text].length > 60000) throw new Error("請貼上不超過 60,000 字元的內容。");
+  return { text, max_questions };
 }
 
 function eventInput() {
@@ -1175,21 +1319,49 @@ $("#search-mode").addEventListener("change", (event) => {
     ? "請保留搜尋時間。截止後才取得的文件會被排除。"
     : "以公告日期的 UTC 日末作為歷史可得時點代理。";
 });
+const originalPlaceholder = $("#intake").placeholder;
 function showProfileNote() {
-  const enabled = ($("#generation").value || state.config.generation) === "v17";
-  $("#profile-note").hidden = !enabled;
-  $("#disclosure-input").hidden = !enabled || $("#simple-input").hidden;
+  const mode = $("#generation").value || state.config.generation;
+  const simple = !$("#simple-input").hidden;
+  const automatic = simple && mode === "v18";
+  const classic = simple && !automatic;
+  $("#profile-note").hidden = mode !== "v17";
+  $("#auto-json-note").hidden = mode !== "v18" || simple;
+  $("#auto-input").hidden = $("#auto-input").disabled = !automatic;
+  $("#classic-input").hidden = $("#classic-input").disabled = !classic;
+  $("#intake-label").textContent = automatic ? "新聞、財報文字或一個 HTTPS 網址" : "事件敘述";
+  $("#intake").placeholder = automatic ? "直接貼上原文或網址，系統會辨識標的、拆解損益並提出問題。" : originalPlaceholder;
+  $("#intake").disabled = !simple;
+  $("#intake").required = classic;
+  $("#auto-remove").hidden = !$("#auto-pdf").files.length;
+  $("#event-form button[type=submit]").textContent = mode === "v18" ? "產生研究問題" : "開始分析";
+  $("#perspective-count").disabled = !classic || state.config.mode === "fixture";
+  $("#search-mode").disabled = !classic || state.config.mode !== "codex";
+  $("#disclosure-input").hidden = mode !== "v17" || !simple;
   $("#disclosure-input").querySelectorAll("input,textarea").forEach(input => {
     input.disabled = $("#disclosure-input").hidden;
   });
 }
 $("#generation").addEventListener("change", showProfileNote);
+$("#auto-pdf").addEventListener("change", showProfileNote);
+$("#auto-remove").addEventListener("click", () => {
+  $("#auto-pdf").value = "";
+  showProfileNote();
+  $("#intake").focus();
+});
 $("#event-form").addEventListener("submit", (event) => {
   event.preventDefault();
   $("#event-error").textContent = "";
   perform(async () => {
     const exercise = pendingExercise;
-    await submitEvent(eventInput(), exercise, $("#generation").value);
+    const generation = $("#generation").value;
+    const auto = !$("#auto-input").hidden;
+    $("#event-progress").hidden = false;
+    try {
+      await submitEvent(auto ? await automaticInput() : eventInput(), exercise, generation, auto);
+    } finally {
+      $("#event-progress").hidden = true;
+    }
     $("#event-dialog").close();
     if (exercise) $("#question").focus();
   }, "正在建立分析…", (error) => { $("#event-error").textContent = error.message; });

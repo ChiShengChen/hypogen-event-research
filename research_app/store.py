@@ -275,6 +275,14 @@ class Store:
 
     def save_child(self, report_id, parent_revision, report, *, check=None):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
+        if "auto_questions" in data:
+            # A financial override or evidence revision must not silently reuse old priorities.
+            from .auto_finance import analyze
+            auto = dict(data["auto_questions"])
+            auto["finance"] = analyze(data)
+            auto["market"] = list(competing.readings(competing.market_context(data)))
+            auto["gaps"] = list(dict.fromkeys(["本次修訂保留原提問與順位。新數值僅供試算，未重跑提問模型。", *auto["gaps"]]))
+            data["auto_questions"] = auto
         competing.attach(data)
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
