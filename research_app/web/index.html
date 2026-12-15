@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
-  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-v17">
-  <script type="module" src="/workbench-assets/app.js?v=20261215-v17"></script>
+  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-v18">
+  <script type="module" src="/workbench-assets/app.js?v=20261215-v18"></script>
 </head>
 <body>
 <div class="shell">
@@ -57,6 +57,9 @@
             <div class="eyebrow" id="report-label">事件研究</div>
             <h1 id="report-title"></h1>
             <p id="event-text" class="event-description"></p>
+            <details id="auto-original" hidden>
+              <summary>檢視完整輸入</summary><p></p>
+            </details>
             <div class="metadata"><span id="report-date"></span><span id="report-horizon"></span><span id="report-revision"></span></div>
           </div>
           <div class="hero-actions">
@@ -126,50 +129,67 @@
         <option value="v12">V12 · 原稿順序</option>
         <option value="v16">V16 · 競爭假說與聯合選擇（實驗）</option>
         <option value="v17">V17 · 四立場獨立生成與交叉覆核（實驗）</option>
+        <option value="v18">V18 · 從新聞與財報自動提問（實驗）</option>
       </select>
       <p class="form-note" id="profile-note" hidden>V17 假說階段最多呼叫五次。搜尋、財務推導與額外提問另計。請提供有日期的公開揭露或啟用搜尋。</p>
+      <p class="form-note" id="auto-json-note" hidden>V18 會依事件證據自動設計問題。請使用事件 JSON 指定歷史截止時間和公開原文。</p>
     </div>
     <div id="simple-input">
-      <label for="intake">事件敘述</label>
+      <label for="intake" id="intake-label">事件敘述</label>
       <textarea id="intake" required rows="4" placeholder="描述已發生的事件、研究標的與關鍵問題。"></textarea>
-      <div class="form-row">
-        <div><label for="target">研究標的</label><input id="target" placeholder="例如 ASML"></div>
-        <div><label for="horizon">研究期間</label><input id="horizon" placeholder="例如 2025Q1"></div>
-      </div>
-      <details id="disclosure-input" class="item" hidden>
-        <summary>附上原始公告或新聞稿</summary>
-        <p class="form-note">只貼可核對的公開原文。來源與時間由你提供，系統不會自行讀取這個網址。</p>
-        <label for="disclosure-url">來源網址</label>
-        <input id="disclosure-url" type="url" placeholder="https://">
-        <label for="disclosure-quote">原文段落</label>
-        <textarea id="disclosure-quote" rows="4"></textarea>
-        <label for="disclosure-date">公開時間（本機時區）</label>
-        <input id="disclosure-date" type="datetime-local" step="1">
-        <label for="disclosure-seen">取得時間（本機時區）</label>
-        <input id="disclosure-seen" type="datetime-local" step="1">
-      </details>
-      <label for="cutoff">研究截止時點（瀏覽器本機時區）</label>
-      <input type="datetime-local" id="cutoff" required step="1">
-      <label for="perspective-count">主動提問組數（1–12，0 關閉）</label>
-      <input type="number" id="perspective-count" min="0" max="12" step="1" value="3" required>
-      <label for="search-mode">來源搜尋</label>
-      <select id="search-mode">
-        <option value="">沿用伺服器設定</option>
-        <option value="off">關閉網路搜尋</option>
-        <option value="historical_replay">歷史回放</option>
-        <option value="live">依實際取得時間</option>
-      </select>
-      <div id="domains-row" hidden>
-        <label for="domains">允許的來源網域（逗號分隔）</label>
-        <input id="domains" placeholder="asml.com, sec.gov">
-        <p id="search-help" class="form-note"></p>
-      </div>
+      <fieldset id="auto-input" disabled hidden>
+        <div class="auto-file">
+          <label for="auto-pdf">或選取一份文字版 PDF</label>
+          <button id="auto-remove" type="button" hidden>移除檔案</button>
+          <input id="auto-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="auto-note">
+        </div>
+        <p id="auto-note" class="form-note">上限為 60,000 字元或 5 MiB 的 PDF。網址限允許的公開來源。以取得時間為截止點，內容會交給目前模型分析，仍需核對原文。</p>
+        <div class="auto-limit-row">
+          <label for="auto-limit">最多幾題？<small>依可查核的機制決定實際題數。</small></label>
+          <input id="auto-limit" type="number" min="1" max="6" step="1" value="6" required>
+        </div>
+      </fieldset>
+      <fieldset id="classic-input">
+        <div class="form-row">
+          <div><label for="target">研究標的</label><input id="target" placeholder="例如 ASML"></div>
+          <div><label for="horizon">研究期間</label><input id="horizon" placeholder="例如 2025Q1"></div>
+        </div>
+        <details id="disclosure-input" class="item" hidden>
+          <summary>附上原始公告或新聞稿</summary>
+          <p class="form-note">只貼可核對的公開原文。來源與時間由你提供，系統不會自行讀取這個網址。</p>
+          <label for="disclosure-url">來源網址</label>
+          <input id="disclosure-url" type="url" placeholder="https://">
+          <label for="disclosure-quote">原文段落</label>
+          <textarea id="disclosure-quote" rows="4"></textarea>
+          <label for="disclosure-date">公開時間（本機時區）</label>
+          <input id="disclosure-date" type="datetime-local" step="1">
+          <label for="disclosure-seen">取得時間（本機時區）</label>
+          <input id="disclosure-seen" type="datetime-local" step="1">
+        </details>
+        <label for="cutoff">研究截止時點（瀏覽器本機時區）</label>
+        <input type="datetime-local" id="cutoff" required step="1">
+        <label for="perspective-count">主動提問組數（1–12，0 關閉）</label>
+        <input type="number" id="perspective-count" min="0" max="12" step="1" value="3" required>
+        <label for="search-mode">來源搜尋</label>
+        <select id="search-mode">
+          <option value="">沿用伺服器設定</option>
+          <option value="off">關閉網路搜尋</option>
+          <option value="historical_replay">歷史回放</option>
+          <option value="live">依實際取得時間</option>
+        </select>
+        <div id="domains-row" hidden>
+          <label for="domains">允許的來源網域（逗號分隔）</label>
+          <input id="domains" placeholder="asml.com, sec.gov">
+          <p id="search-help" class="form-note"></p>
+        </div>
+      </fieldset>
     </div>
     <div id="json-input" hidden>
       <label for="event-json">符合事件 API 格式的 JSON</label>
       <textarea id="event-json" rows="12" spellcheck="false"></textarea>
     </div>
     <p id="event-error" class="error-text" role="alert"></p>
+    <p id="event-progress" class="form-note" role="status" hidden>正在分析資料並比較不同解釋，請稍候…</p>
     <div class="dialog-actions"><button class="button quiet" type="button" id="cancel-dialog">取消</button><button class="button primary" type="submit">開始分析</button></div>
   </form>
 </dialog>

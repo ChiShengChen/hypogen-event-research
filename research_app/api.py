@@ -15,6 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations
+from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -120,7 +121,7 @@ def create_app(store=None, adapter=None):
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
             "generation": ("v" + str(engine.identity["prompt_version"])
-                           if engine.identity.get("prompt_version") in (12, 16, 17) else None),
+                           if engine.identity.get("prompt_version") in (12, 16, 17, 18) else None),
         }
 
     @app.get("/workbench/examples/{name}", include_in_schema=False)
@@ -129,8 +130,18 @@ def create_app(store=None, adapter=None):
             raise HTTPException(status_code=404, detail="找不到示範事件")
         return FileResponse(PACKAGE / "examples" / f"{name}.json", media_type="application/json")
 
+    @app.post("/events/auto")
+    def auto_create(payload: AutoInput, db=Depends(storage), engine=Depends(generator)):
+        """One unverified input. Never apply global live search to a private upload."""
+        try:
+            selected = with_generation(engine, "v18")
+            event = to_event(payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return db.create(event, selected)
+
     @app.post("/events")
-    def create(event: Event, generation: Literal["v12", "v16", "v17"] | None = None,
+    def create(event: Event, generation: Literal["v12", "v16", "v17", "v18"] | None = None,
                db=Depends(storage), engine=Depends(generator)):
         try:
             event = apply_search_defaults(event)

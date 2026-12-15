@@ -3,7 +3,7 @@ from datetime import timezone
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcontext
 
 from .adapters import AdapterError
-from . import competing
+from . import competing, auto_questions
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
 from .hypothesis_tree import selected_context
@@ -290,7 +290,7 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     ]
     if rejected:
         context["rejected_proposals"] = rejected
-    reviewed = getattr(adapter, "prompt_version", None) == 17
+    reviewed = getattr(adapter, "prompt_version", None) in (17, 18)
     if reviewed:
         generated, report["competition"] = competing.collect(adapter, context)
         if not event.research_target and not report["model_inputs"]:
@@ -359,8 +359,10 @@ def finish_report(event, adapter, report, discovery):
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
+    if getattr(adapter, "prompt_version", None) == 18:
+        auto_questions.attach(report, adapter, event.perspective_count)
     report["hypothesis_shortlist"] = build_shortlist(report)
-    if event.perspective_count and report.get("competition", {}).get("calls") != 0:
+    if "auto_questions" not in report and event.perspective_count and report.get("competition", {}).get("calls") != 0:
         if not hasattr(adapter, "perspective_questions"):
             raise AdapterError("主動多立場提問需要模型模式；離線範例請將組數設為 0。")
         question_context = selected_context(report, []) | {"perspective_count": event.perspective_count}
@@ -512,8 +514,11 @@ def render(report):
             f"{inputs['lots']:,} 批，稀釋 EPS 增量差 **"
             f"{Decimal(report['incremental_eps_delta']):+f} {inputs['currency']}/股**。"
         )
-    lines.extend(competing.summary_lines(report))
-    lines.extend(shortlist_lines(report, cite))
+    if report.get("auto_questions"):
+        lines.extend(auto_questions.lines(report["auto_questions"]))
+    else:
+        lines.extend(competing.summary_lines(report))
+        lines.extend(shortlist_lines(report, cite))
     if checks := assessment["public_checks"]:
         lines.extend(["", "## 公開查核點", ""])
         for check in checks:
@@ -647,7 +652,7 @@ def render(report):
             f'  - {timing}',
             f'  - {text_label}　{item["quote"]}',
         ])
-    if report.get("perspective_questions"):
+    if report.get("perspective_questions") and "auto_questions" not in report:
         lines.extend(["", "## 多立場研究問題"])
         for group in report["perspective_questions"]:
             check = group["check"]

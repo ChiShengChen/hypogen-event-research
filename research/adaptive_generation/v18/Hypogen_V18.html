@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypogen V18 · 從一則公告開始</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f3;--ink:#142b22;--soft:#eaf2ec;--green:#215a42;--line:#d6e1d9;--accent:#cbe975;--muted:#496357}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.7 system-ui,"Noto Sans CJK TC","PingFang TC",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.7rem,2.85vw,2.35rem);letter-spacing:-.035em;line-height:1.35}
+h2{font-size:1.32rem;line-height:1.5}h3{font-size:1.04rem}button,summary{font:inherit;color:inherit;cursor:pointer;text-align:left}button{border:1px solid var(--line);background:white;border-radius:10px}button:hover{border-color:var(--green)}
+button:focus-visible,summary:focus-visible{outline:3px solid #8ba83a;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+header,main,footer{width:min(1170px,92%);margin:auto}
+.row,nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{padding:18px 0}header b{font-size:1.33rem;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+header b:before{content:'H';display:inline-grid;place-items:center;width:34px;height:34px;background:var(--accent);border-radius:9px}
+small,.note{font-size:.86rem;color:var(--muted)}small{font-weight:650}nav{justify-content:flex-start}
+nav button{padding:8px 14px;font-size:.94rem;font-weight:650}
+.hero{padding:clamp(21px,3.4vw,38px);border-radius:19px;background:var(--ink);color:#fff;display:grid;grid-template-columns:1fr 1.45fr;gap:5%;align-items:center}
+.hero small{color:var(--accent)}.hero p{margin-top:10px;color:#def0e5;font-size:.94rem}
+#text{white-space:pre-line}
+.lead{margin:22px 0 13px}.focus{display:grid;grid-template-columns:minmax(250px,31%) 1fr;gap:18px;align-items:start}
+article,section.panel{background:white;border:1px solid var(--line);padding:clamp(17px,2.1vw,28px);border-radius:15px;min-width:0}
+#questions{display:grid;gap:10px}#questions button{padding:15px 17px;display:grid;gap:6px;width:100%}
+#questions button[aria-pressed=true]{background:var(--green)}
+#questions button[aria-pressed=true] small{color:#d9f6a0}
+#questions b{font-size:1rem;line-height:1.6}#questions small{font-size:.81rem}
+.pill{display:inline-block;background:var(--soft);border-radius:5px;color:var(--green);padding:3px 9px;font-size:.86rem;font-weight:650}
+#question{margin:14px 0 9px}#mechanism{color:#304d40}
+.flip{margin:17px 0;padding:14px 18px;border-left:4px solid #a8ca56;background:#f3f8e7;border-radius:0 10px 10px 0}
+.flip p{margin-top:4px}.alt{font-size:.95rem;color:var(--muted);margin:4px 0 12px}
+#paths{margin:10px 0;gap:6px}#paths button{padding:6px 11px;font-size:.9rem}
+.split{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.split.single{grid-template-columns:1fr}
+.path{padding:14px 16px;background:#ecf4ef;border-radius:10px;font-size:.94rem}
+.path p{margin-top:6px}.path p:last-child{padding-top:8px;border-top:1px solid #cddbd0}
+.path:nth-child(2){background:#faf1e9}.path:nth-child(2) small{color:#865127}
+details{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+summary{color:var(--green);font-weight:650}details p,dl{margin-top:9px;font-size:.94rem}
+dt{font-weight:650;color:var(--green)}dl{display:grid;grid-template-columns:5.5em 1fr;gap:8px}
+#calcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+#calcs details{margin:0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+#calcs summary{font-size:.9rem}#calcs strong{display:block;color:var(--ink);font-size:1.25rem;margin:5px 0}
+.panel{margin-top:18px}footer{padding:20px 0 35px}.panel .note{margin-top:6px}
+@media(max-width:850px){.hero,.focus{grid-template-columns:1fr;gap:17px}#questions,#calcs{grid-template-columns:repeat(2,minmax(0,1fr))}#questions button{align-content:start}#questions{gap:7px}}
+@media(max-width:560px){header{padding:13px 0}header nav{width:100%;gap:7px}header button{flex:1;padding:8px 5px;text-align:center;font-size:.87rem}
+.split,#calcs{grid-template-columns:1fr}#questions button{padding:10px 11px}#questions b{font-size:.92rem}
+#questions small{font-size:.77rem}#questions .row{gap:4px}#paths button{font-size:.84rem;padding:7px 9px}.hero{gap:13px}
+#article small{font-size:.8rem}dl{grid-template-columns:1fr;gap:5px}dd{margin-bottom:6px}.row{gap:6px}
+#calcs strong{margin:1px 0}.lead{margin-top:16px}}
+@media(max-width:360px){#questions{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="row"><b>Hypogen <small>V18</small></b>
+<nav id="company" aria-label="切換案例"><button data-case="costco">Costco 調漲年費</button><button data-case="asml">ASML 季度財報</button></nav>
+</header>
+<main>
+<div class="hero"><div><small>歷史案例　／　離線重播</small><h1>只貼原文，能問出什麼？</h1>
+<p>這兩次輸入都沒有附研究問題。選一個案例，看看哪些觀察會改變判斷。</p></div>
+<div><small id="date"></small><p id="text"></p></div></div>
+<div class="row lead"><h2 id="count"></h2><small id="ties"></small></div>
+<div class="focus">
+<div><nav id="questions" aria-label="切換研究問題"></nav><p class="note" style="margin-top:11px">排序依查核優先度。分數不代表機率或報酬，並列的問題沒有先後之分。</p></div>
+<article id="article" aria-live="polite">
+<div class="row"><span class="pill" id="axis"></span><small id="timing"></small></div>
+<h2 id="question"></h2><p id="mechanism"></p>
+<div class="flip"><h3>何時會改變損益方向？</h3><p id="flip"></p></div>
+<h3 id="counter"></h3><p class="alt" id="rival"></p>
+<nav id="paths" aria-label="選擇觀察結果"><button data-path="0">並排比較</button><button data-path="1">原解釋</button><button data-path="2">競爭解釋</button></nav>
+<div class="split" id="split"><div class="path"><small>若符合原解釋</small><p id="expected"></p><p id="update"></p></div>
+<div class="path"><small>若符合競爭解釋</small><p id="alternative"></p><p id="alternative_update"></p></div></div>
+<p id="proxy" class="note" style="margin-top:10px"></p>
+<details open><summary>從哪裡查證？</summary><dl id="where"></dl></details>
+<details id="ranking"><summary>為什麼排在這裡？</summary><p id="rationale"></p></details>
+</article></div>
+<section class="panel"><div class="row"><h2>財務試算</h2><small>點選數字展開算式與限制</small></div><p class="note">以輸入內容為條件。實際損益仍須查核收入認列、成本與比較基準。</p>
+<div id="calcs"></div>
+<details><summary>研究摘要與資料缺口</summary><p id="summary"></p><div id="gaps"></div></details>
+<details><summary id="dropped"></summary><div id="reject"></div></details>
+</section></main>
+<footer class="note">這是兩次獨立模型回答經 V18 篩選的離線重播。原始輸入來自歷史公告摘要，未附可驗證引文。畫面中的查核來源為提議路徑，沒有執行即時查詢。缺少揭露時應保留判斷。</footer>
+<script type="application/json" id="data">{"costco":{"text":"Costco。美加自2024-09-01起，普通年費增加5至65，行政會員年費由120升至130，行政會員年度獎勵上限由1,000升至1,250。\n受影響約5,200萬個會籍，行政會員略逾半數。","date":"2024-07-10","selected":[{"stance":"收費與認列時差可能改變首年利益","axis":"timing","driver":"新費率適用的續約月份與年費收入認列方式","metric":"年費在會員服務期內分期認列或於收款時全額認列的會計政策","scope":"Costco 合併會員年費收入，假設美加新費率沿用現行政策","period":"核對截至 2024-07-10 最近已公開年報的政策，推估假設生效後首十二個月及次十二個月","source":"查 Costco 截至 2024-07-10 已公開的最近一份年報中會員費收入認列政策附註。","baseline":"未漲價時，各批會籍以原年費及原政策認列，續約月份與續約數量均不變。","question":"若新費率自到期續約時適用，首十二個月收取的年費增額有多少可在同期進入損益？","counter_question":"公告的生效日是否足以代表全體會員開始支付新費率的日期，且收款時是否已完成全部會員服務？","mechanism":"若按服務期攤認，各批首年新增收入為增收年費乘以截至首年末已提供的服務期占比。若每月均勻續約、按月初起算且分十二個月等額認列，首年可認列全年增額的 6.5/12。這是條件試算。","rival":"首年新增收入偏低也可能源於實際付費戶數較少。若收款時全額認列，則不能用服務期攤認解釋落差。","expected":"截至 2024-07-10 最近已公開年報明列合併會員年費依會員服務期分期認列。","alternative":"截至 2024-07-10 最近已公開年報明列合併會員年費於收款時全額認列。","update":"依續約月份拆分首年與次年收入，將未滿服務期的增額遞延至後續期間。","alternative_update":"按實際收費月份計入首年增額，取消服務期攤認造成的遞延假設。","profit_flip":"設首年相對原方案新增收費 B、同期認列比例 r、新增獎勵與其他成本扣除新增商品貢獻後為 C。若 r × B 低於 C，首年增量利益轉負，即使全期收費足以覆蓋成本。","action":"ask","evidence_ids":[],"proxy":false,"effort":"low","impact":"high","score":84,"rationale":"損益影響 30、查核便利 20、直接性 20、時效 10、引文 0、條件區分 4（文字條件待核）","rank":1},{"stance":"先確認調價是否成立","axis":"price","driver":"正式公告中的適用會籍與每戶年費增額","metric":"官方公告與輸入所列調整方案是否相符","scope":"Costco 美國及加拿大普通與行政會籍，按各地原幣核對新舊年費、獎勵上限、適用戶數及行政占比","period":"截至 2024-07-10 公開的方案，預定生效日為 2024-09-01","source":"查 Costco 投資人關係網站截至截點的公司新聞稿原文，核對會員費調整段落。","baseline":"若沿用輸入暗示的普通年費 60、行政年費 120 及獎勵上限 1,000，原本會付費的會籍按原條件續約。","question":"截至截點，公司是否確已公告美加自 9 月 1 日起按所述條款調價，且約 5,200 萬個會籍適用、行政會員略逾半數？","counter_question":"即使新牌價正確，公告所稱適用會籍是否包含尚未到期、當日無須繳交新費率的會員？","mechanism":"若條款屬實，固定會籍數與組合，每國全年新增年費為 5 × 普通會籍數加 10 × 行政會籍數。兩方案漲幅均約 8.33%，跨國加總前須換算為同一幣別。","rival":"貼文可能把局部費率或適用範圍推廣至全部美加會籍，導致每戶增額或受影響基數偏高。","expected":"截至 2024-07-10 的公司公告明確列出美加兩方案自 2024-09-01 起年費分別由 60 升至 65、120 升至 130，上限由 1,000 升至 1,250，並確認所述約數及占比。","alternative":"截至 2024-07-10 的公司公告明確列出與上述美加調整方案至少一項相抵觸的條款、適用數量或占比。","update":"採用核實後的各國增額與適用範圍建立全年年費情境，另估續約與認列時點。","alternative_update":"捨棄相抵觸的輸入，以公告所列範圍和費率重算，未確認的部分暫不量化。","profit_flip":"若各國全年新增年費折成同一幣別後，低於相對原方案新增的獎勵、服務成本與流失或降級造成的淨貢獻損失，全年增量營業利益轉負。","action":"ask","evidence_ids":[],"proxy":false,"effort":"low","impact":"high","score":84,"rationale":"損益影響 30、查核便利 20、直接性 20、時效 10、引文 0、條件區分 4（文字條件待核）","rank":1},{"stance":"續約流失可能放大商品貢獻損失","axis":"volume","driver":"原本會續約的會員因漲價而離開","metric":"美加續約率相對基準的變化率，計為（觀察續約率 ÷ 基準續約率 − 1）× 100%，單位為百分比","scope":"公司披露的美加合計會員，採同口徑續約率作為原有付費戶留存的替代指標","period":"假設生效滿一年後首份年度業績披露，對比生效前最近一次已公布的同口徑年度數據","source":"待 Costco 公布涵蓋首輪調價續約的年度業績時，核對公開業績說明會中的美加續約率與基期同項數字。","baseline":"假設未漲價時美加續約率維持基期水準，到期戶數與兩方案組合固定。","question":"若調價成立，首輪續約率的相對降幅是否已耗盡全部年費漲幅？","counter_question":"若續約統計仍涵蓋舊費率戶，或到期會員年資結構改變，整體續約率能否反映真正面對新價格的會員反應？","mechanism":"依輸入試算，兩方案全期年費收入持平所容許的相對數量變化均為 −1/13，約 −7.69%。流失戶若原有正的購物淨貢獻，利潤可承受的流失幅度更小。續約率變化不能直接當成總付費戶數變化。","rival":"會員年資或統計涵蓋期變動可使美加合計續約率下降，即使同批會員對價格的反應有限。","expected":"> −100/13% 的美加續約率相對變化，按生效滿一年後首份年度業績與指定基期比較。","alternative":"≤ −100/13% 的美加續約率相對變化，按生效滿一年後首份年度業績與指定基期比較。","update":"在固定到期戶數與組合下保留續約年費增加的情境，再以流失戶購物貢獻檢驗利潤。","alternative_update":"在相同假設下，續約年費至多持平，調低原會員的全期貢獻估計，另列新入會能否彌補。","profit_flip":"逐方案設原年費 F、加價 d、每戶扣除獎勵與可避免成本後的原購物淨貢獻 G。其餘不變且 F+d+G 為正時，原本會續約者的流失比例超過 d ÷ (F+d+G)，該方案增量利益轉負。","action":"wait","evidence_ids":[],"proxy":true,"effort":"low","impact":"high","score":67,"rationale":"損益影響 30、查核便利 20、直接性 8、時效 5、引文 0、條件區分 4（文字條件待核）","rank":3},{"stance":"降級可能掩藏在穩定的續約率中","axis":"mix","driver":"行政與普通方案的年費差若由 60 擴至 65，原行政會員可能選擇普通方案","metric":"行政付費會籍占全部付費會籍比重的年變化，單位為百分點","scope":"Costco 全球同口徑付費會籍，作為美加方案轉換的替代指標，不以附卡人數作分母","period":"假設生效滿一年後首個年度報告期末，對比前一年度期末","source":"待 Costco 首輪調價後的年度報告公布，查會員統計中行政及全部付費會籍的本期與上期數字，計算占比變化。","baseline":"未調價時假設行政占比維持前一年度期末水準，總付費戶數固定。","question":"若費率與獎勵條款成立，續約戶是否仍願意支付較高的行政方案價差？","counter_question":"若新增獎勵主要吸引高消費戶，行政占比是否仍能維持，即使部分低消費戶降級？","mechanism":"依待核費率，每個原行政戶續為行政可多收 10，改為普通則較原 120 少收 55，兩條路徑相差 65。全球占比同時受新戶選案、海外成長及原戶升級影響，無法直接識別美加降級人數。","rival":"即使美加原有會員不降級，普通方案占比較高的地區新戶增加，也可能稀釋全球行政占比。","expected":"\u003c 0 個百分點的全球行政付費會籍占比年變化，按生效滿一年後首個年度期末計。","alternative":"≥ 0 個百分點的全球行政付費會籍占比年變化，按生效滿一年後首個年度期末計。","update":"下修全球每戶平均年費的組合假設，美加降級列為待分辨的原因。","alternative_update":"維持或上修全球行政方案權重，降低淨降級對整體年費的預估拖累，保留地區差異。","profit_flip":"在原行政會員全數留存且無新增升級下，設降級比例 q、每戶降級節省的獎勵淨成本 S、損失的購物貢獻 L，若 q × (65−S+L) 超過 10，原行政群組的全年增量利益轉負。各國分開計算。","action":"wait","evidence_ids":[],"proxy":true,"effort":"medium","impact":"medium","score":49,"rationale":"損益影響 20、查核便利 12、直接性 8、時效 5、引文 0、條件區分 4（文字條件待核）","rank":4}],"rejected":[{"question":"若獎勵上限提高，平均每戶新增的獎勵成本是否足以抵銷行政年費增額？","reason":"金額或比例未能對應引文或試算"}],"top_tied":true,"cutoff_tied":false,"target":"Costco 美國及加拿大會員業務，涵蓋年費收入與會員購物帶來的商品貢獻","horizon":"截至 2024-07-10 先核公告與會計政策。若 2024-09-01 生效，追蹤至 2025-08-31 的首輪續約，再追蹤至 2026-08-31 的收入認列與留存。","event_type":"美加會員年費及行政會員獎勵上限擬調整，公告待核","summary":"輸入待核，尚無可引用的公開證據。先確認 Costco 是否已公布所述條款。若屬實，兩種方案的年費試算均上升約 8.33%，但原會員流失會同時影響年費和購物貢獻。關鍵未知是首年能認列多少、多少會員會離開或降級，以及提高獎勵上限會增加多少實際支出。","verified_sources":false,"finance":{"calculations":[{"label":"普通年費調幅","value":"+8.33%","formula":"(65 ÷ (65 − 5) − 1) × 100%","assumption":"未核實輸入。同一方案、計價單位與期間。價格變化不代表實收或獲利變化。","evidence_ids":[]},{"label":"普通年費收入持平的數量變化","value":"-7.69%","formula":"((65 − 5) ÷ 65 − 1) × 100%","assumption":"未核實輸入。相對原本會續約或購買的數量，負值為可承受流失比例。僅試算全期收入，未計購物毛利、獎勵、轉案與遞延。","evidence_ids":[]},{"label":"行政會員年費調幅","value":"+8.33%","formula":"(130 ÷ 120 − 1) × 100%","assumption":"未核實輸入。同一方案、計價單位與期間。價格變化不代表實收或獲利變化。","evidence_ids":[]},{"label":"行政會員年費收入持平的數量變化","value":"-7.69%","formula":"(120 ÷ 130 − 1) × 100%","assumption":"未核實輸入。相對原本會續約或購買的數量，負值為可承受流失比例。僅試算全期收入，未計購物毛利、獎勵、轉案與遞延。","evidence_ids":[]}],"gaps":["未取得截點前可引用的公開揭露。輸入文字僅作未核實情境試算。"]},"market":["缺少同口徑事前市場共識與事件數值，預期差未知。","缺少可比股價或年度本益比假設，無法反推隱含 EPS。","缺少對應單位經濟參數，保留文字翻轉條件。"],"gaps":["輸入尚未核實。先取得原始公告與日期，以下問題均以輸入屬實為前提。","截至截點未取得可引用的公司公告。所有日期、金額、會籍數及占比均來自待核輸入，未找到公告或分項時維持未知。","缺少美加分國、分方案的付費會籍、幣別換算及實際續約月份，無法把適用戶數直接換成合併年費收入。","缺少同批到期會員在未漲價下的續約率、降級與升級流向，以及流失戶購物淨貢獻。整體續約率與全球占比不能識別因果。","尚無舊上限附近的獎勵分布、實際兌換率及新增消費貢獻。若年報未分列年度獎勵成本或無法估算全球分攤額 D，相關門檻無法實測，期末獎勵負債也不能直接當成全年費用。","未核實會計政策及適用新條款的完整報告年度。如追蹤期限內仍無完整年度揭露，該項結果保持待核。","缺少同口徑事前市場共識、可比股價及本益比假設，不能判斷預期差或反推隱含每股盈餘。"],"candidate_count":5,"reviewed_count":0,"limit":4,"action":"research"},"asml":{"text":"ASML。ASML 2024 年 Q2 與 Q3 的淨新增訂單分別為 5,567 與 2,633 百萬歐元。Q3 EUV 訂單約 14 億歐元，總淨營收 7,467 百萬歐元。\nASML 指引 2025 年淨營收 300 至 350 億歐元，毛利率 51% 至 53%。管理層提及部分先進邏輯客戶擴產延後，影響 EUV 需求時程，未點名個別客戶。","date":"2024-10-15","selected":[{"stance":"接單缺口待確認","axis":"volume","driver":"新增訂單能否維持前季的補充速度","metric":"淨新增訂單金額季變化率（%）","scope":"ASML 全公司同口徑淨新增訂單，以歐元計算","period":"2024 年第三季相對第二季","source":"截至 2024 年 10 月 15 日先查 ASML 投資人關係網站季度業績公告存檔，核對第三季公告發布時間及其中兩季淨新增訂單比較欄。","baseline":"暫以第二季接單持平為無新增衝擊情境，季變化率為 0%。若輸入的 5,567 與 2,633 百萬歐元同口徑，試算季減 52.7%。","question":"截至截點，官方是否已公布可重算的兩季數字，且第三季淨新增訂單確實較第二季減少？","counter_question":"若確有下滑，第二季是否因集中簽約而偏高，使單季落差誇大全年設備需求的變化？","mechanism":"若接單缺口涉及原可在 2025 年認列的設備，且既有訂單不足以填補，當年可認列的銷售量與毛利才會受壓。","rival":"簽約批次、設備單價與取消訂單均可改變淨額，接單金額只能代理設備需求量。","expected":"\u003c 0%（ASML 2024 年第三季相對第二季全公司淨新增訂單金額季變化率）","alternative":"≥ 0%（ASML 2024 年第三季相對第二季全公司淨新增訂單金額季變化率）","update":"確認接單減少後，以實際差額重算曝險，優先拆分產品來源，暫不等額扣減營收。","alternative_update":"撤回以全公司接單季減為前提的營收下修情境，另查特定產品是否仍有時程變動。","profit_flip":"相對前季接單持平情境，令 D 為少接的訂單金額，q 為其中原可於 2025 年認列的比例，m 為相應毛利率。其他條件固定，補單或提前交付帶來的額外毛利高於 D×q×m 時，2025 年毛利差由負轉正，等於時打平。","action":"ask","evidence_ids":[],"proxy":true,"effort":"low","impact":"high","score":78,"rationale":"損益影響 30、查核便利 20、直接性 8、時效 10、引文 0、條件區分 10","rank":1},{"stance":"檢驗交付放緩時的毛利韌性","axis":"fixed_cost","driver":"交付量改變下每歐元營收分攤的固定製造成本","metric":"全年實際毛利率與已核實之第三季公告所列次年毛利率指引中點的差（百分點）","scope":"ASML 全公司淨營收與銷售成本，同一會計口徑","period":"2025 全年實績相對 2024 年第三季公告的 2025 全年指引","source":"若先核實輸入指引，待 ASML 發布 2025 年第四季暨全年業績時，以全年損益表的毛利除以淨營收，對照原指引中點。","baseline":"若輸入指引成立，以 52% 為毛利率情境中點，固定營收 325 億歐元時，每變動 1 個百分點對應毛利變動 3.25 億歐元。","question":"若交付放緩而固定製造成本未同步降低，2025 全年每歐元營收留下的毛利是否低於原指引中點？","counter_question":"若設備售價或產品組合改善，是否足以抵銷固定成本分攤上升，即使交付量偏低也能維持毛利率？","mechanism":"若計入銷售成本的固定製造費用不變，認列營收下降會提高固定費用占比，使毛利降幅大於單按原毛利率推算的金額。","rival":"產品組合、單價及變動成本也會改變整體毛利率。全年毛利率只能檢驗淨效果，不能單獨識別固定成本。","expected":"\u003c 0 個百分點（ASML 2025 全年實際毛利率減 2024 年第三季公告的 2025 全年指引中點）","alternative":"≥ 0 個百分點（ASML 2025 全年實際毛利率減 2024 年第三季公告的 2025 全年指引中點）","update":"按實際營收另計毛利率下滑造成的損失，將成本分攤壓力列為待拆解原因。","alternative_update":"取消年度模型中低於中點的額外毛利率折減，保留售價或產品組合可能抵銷成本壓力的解釋。","profit_flip":"若原中點試算成立，令 R 為 2025 年實際淨營收（億歐元）。實際毛利率高於 169÷R 時，全年毛利才高於中點情境的 169 億歐元，低於該門檻則毛利落後。","action":"wait","evidence_ids":[],"proxy":true,"effort":"low","impact":"high","score":73,"rationale":"損益影響 30、查核便利 20、直接性 8、時效 5、引文 0、條件區分 10","rank":2},{"stance":"區分簽約遞延與年度認列下修","axis":"timing","driver":"既有訂單與其他交付能否維持原訂年度營收規模","metric":"2025 年全年淨營收展望中點較事件前最近一次同口徑公開展望中點的變化（億歐元）","scope":"ASML 全公司全年淨營收，限同範圍、同會計口徑且可比的公司展望","period":"2024 年第三季業績公告相對公告前最近一次可比展望，均指向 2025 全年","source":"截至 2024 年 10 月 15 日查 ASML 投資人關係網站歷次業績與展望原文，對照第三季公告與此前最近一次可比的 2025 年淨營收範圍。","baseline":"以事件前最近一次可比公司展望中點 R₀ 作為無事件參照，數值待查。若本次輸入屬實，新中點為 325 億歐元。兩者均不代表市場預期。","question":"若公司已發布所述指引，2025 年營收展望中點是否較事件前下移，顯示公司預計當年可認列的收入規模也會受影響？","counter_question":"若客戶延後的是下單時間，既有訂單與其他交付是否仍足以維持 2025 年收入規模？","mechanism":"若設備交付或驗收跨出年度且沒有替補，原訂於 2025 年認列的收入與毛利將遞延。","rival":"公司整體展望也會受售價、其他產品及規劃假設影響。中點變化只能代理全年認列壓力，無法單獨證明 EUV 遞延。","expected":"\u003c 0 億歐元（ASML 第三季公告的 2025 全年淨營收展望中點減公告前最近一次可比中點）","alternative":"≥ 0 億歐元（ASML 第三季公告的 2025 全年淨營收展望中點減公告前最近一次可比中點）","update":"下調以原公司展望為基礎的 2025 年營收情境，避免再把接單減額重複扣除。","alternative_update":"保留原年度營收基準，將接單波動的主要查核期延伸至後續交付，暫不認定收入跨年流失。","profit_flip":"令原展望毛利率為 m₀，新營收為 R。相對原情境 R₀×m₀，新毛利率須高於 R₀×m₀÷R 才能使毛利差轉正。若新中點為 325 億歐元、毛利率為 52%，則試算毛利 169 億歐元，須與原情境毛利比較。","action":"ask","evidence_ids":[],"proxy":true,"effort":"medium","impact":"high","score":70,"rationale":"損益影響 30、查核便利 12、直接性 8、時效 10、引文 0、條件區分 10","rank":3}],"rejected":[{"question":"若總接單確實下降，EUV 是否解釋了過半的淨減額，足以優先追查先進邏輯客戶延後擴產的影響？","reason":"金額或比例未能對應引文或試算"}],"top_tied":false,"cutoff_tied":false,"target":"ASML","horizon":"截至 2024 年 10 月 15 日，核對 2024 年第二至第三季接單，追蹤至 2025 年全年營收與毛利。","event_type":"待核實的季度接單變化、客戶擴產時程與次年財測","summary":"輸入待核。先確認 ASML 是否已公布所述接單數字、2025 年指引及客戶延後擴產的說法。若屬實，關鍵在於接單落差有多少來自 EUV、交付認列是否跨出 2025 年，以及每歐元營收能留下多少毛利。設備接單金額須經交付與收入認列，扣除銷售成本後才形成毛利。","verified_sources":false,"finance":{"calculations":[{"label":"毛利率上升 1 個百分點的毛利增量","value":"+74.67百萬歐元","formula":"7467 × 1%","assumption":"未核實輸入。「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。","evidence_ids":[]},{"label":"毛利率上升 1 個百分點的毛利增量","value":"+3.25億歐元","formula":"(300 + 350) ÷ 2 × 1%","assumption":"未核實輸入。「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。","evidence_ids":[]},{"label":"毛利試算","value":"169億歐元","formula":"((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%","assumption":"未核實輸入。「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。","evidence_ids":[]},{"label":"淨新增訂單 Q3 季變化率","value":"-52.7%","formula":"(2633 − 5567) ÷ 5567 × 100%","assumption":"未核實輸入。按原文同一年度連續兩季的百萬歐元金額比較，須核對口徑。","evidence_ids":[]}],"gaps":["未取得截點前可引用的公開揭露。輸入文字僅作未核實情境試算。"]},"market":["缺少同口徑事前市場共識與事件數值，預期差未知。","缺少可比股價或年度本益比假設，無法反推隱含 EPS。","缺少對應單位經濟參數，保留文字翻轉條件。"],"gaps":["輸入尚未核實。先取得原始公告與日期，以下問題均以輸入屬實為前提。","截至截點沒有可引用的公開原文。須先確認第三季公告是否已發布、數字口徑與管理層原話。若尚未公開或缺少分項，該項維持待核，不能據此判定相反結果。","缺第二季 EUV 接單額及兩季未四捨五入的可比數字。若約數造成占比跨越一半，產品歸因仍未定。","缺事件前可比的 2025 年公司展望。若僅有不同假設的長期情境，無法直接判定年度指引是否下修。","未取得客戶別排程、訂單取消與改期明細、設備單位毛利及固定製造成本，無法由接單額推回特定客戶、認列季度或實際毛利損失。","缺同口徑事前市場共識、可比股價與估值假設，無法衡量預期差或反推隱含每股盈餘。"],"candidate_count":4,"reviewed_count":0,"limit":4,"action":"research"}}</script>
+<script>
+const $=s=>document.getElementById(s),text=(id,v)=>$(id).textContent=v;
+const data=JSON.parse($("data").textContent);
+const labels={timing:"認列時點",price:"定價",volume:"業務量",mix:"組合",fixed_cost:"固定成本",unit_cost:"單位成本",other:"其他"};
+let cur;
+function add(parent,tag,content){
+  const el=document.createElement(tag);if(content!==undefined)el.textContent=content;parent.append(el);return el
+}
+function press(area,n){[...$(area).children].forEach((b,i)=>b.setAttribute("aria-pressed",String(n===i)))}
+function path(n){
+  press("paths",n);$("split").classList.toggle("single",n!==0);
+  [...$("split").children].forEach((p,i)=>p.hidden=!!n&&i+1!==n)
+}
+function select(i){
+  const q=cur.selected[i];press("questions",i);path(0);
+  text("axis",(labels[q.axis]||q.axis)+"　／　"+q.driver);
+  text("timing",q.action==="ask"?"現在可查":"等候新揭露");
+  text("question",q.question);text("mechanism",q.mechanism);text("flip",q.profit_flip);
+  text("counter",q.counter_question);text("rival",q.rival);
+  for(let k of ["expected","alternative","update","alternative_update"])text(k,(k.includes("update")?"改判　":"")+q[k]);
+  text("proxy",q.proxy?"這是代理指標，觀察結果無法單獨確認原因。":"兩種結果都要核對原始資料。");
+  $("where").replaceChildren();
+  for(let [t,v] of [["查核來源",q.source],["比較基準",q.baseline],["指標範圍",q.scope],["觀察期間",q.period],["查核指標",q.metric]]){
+    add($("where"),"dt",t);add($("where"),"dd",v)
+  }
+  text("rationale",q.rationale+"。總分 "+q.score+" 分。");
+}
+function show(k){
+  cur=data[k];press("company",k==="costco"?0:1);
+  text("text",cur.text);text("date","輸入摘要　·　研究截至 "+cur.date+"　·　待核實");
+  text("count","選擇研究問題　"+cur.selected.length+" 題");
+  text("ties",cur.top_tied?"最高順位並列　·　可切換各立場":"依查核優先度排列　·　可切換各立場");
+  $("questions").replaceChildren();
+  cur.selected.forEach((q,i)=>{
+    const b=add($("questions"),"button"),row=add(b,"span");row.className="row";
+    const tied=cur.selected.filter(r=>r.rank===q.rank).length>1;
+    add(row,"small",(tied?"並列":"")+"第 "+q.rank+" 順位");add(row,"small",q.score+" 分");add(b,"b",q.stance);
+    b.onclick=()=>select(i)
+  });
+  $("calcs").replaceChildren();
+  cur.finance.calculations.forEach(c=>{
+    const d=add($("calcs"),"details"),s=add(d,"summary",c.label);
+    add(s,"strong",c.value);add(d,"p",c.formula);add(d,"p",c.assumption)
+  });
+  text("summary",cur.summary);$("gaps").replaceChildren();$("reject").replaceChildren();
+  [...new Set([...cur.gaps,...cur.finance.gaps,...cur.market])].forEach(g=>add($("gaps"),"p","• "+g));
+  text("dropped","未入選的問題　"+cur.rejected.length+" 題");
+  cur.rejected.forEach(r=>{add($("reject"),"p",r.question);add($("reject"),"small",r.reason)});
+  document.querySelectorAll(".panel details").forEach(d=>d.open=false);
+  select(0)
+}
+document.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>show(b.dataset.case));
+document.querySelectorAll("[data-path]").forEach(b=>b.onclick=()=>path(Number(b.dataset.path)));
+show("costco");
+</script></body></html>

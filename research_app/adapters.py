@@ -12,6 +12,7 @@ from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
 from .competing import CrossReview, Proposal
+from .auto_questions import AutoBatch
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
@@ -266,6 +267,15 @@ class ModelAdapter:
             "question": question,
         }
         payload["stored_research"].update(shortlist_fields(context))
+        if auto := context.get("auto_questions"):
+            # Carry the full observation contract into a follow-up, never promote it to evidence.
+            selected = auto["selected"]
+            exact = [row for row in selected if row["question"] == question.strip()]
+            payload["stored_research"]["auto_questions"] = {
+                "selected": exact or selected, "finance": auto["finance"],
+                "verified_sources": auto["verified_sources"], "market": auto["market"],
+                "gaps": auto["gaps"],
+            }
         if getattr(self, "supports_stance_cases", False):
             payload["stored_research"].update(scenario_fields(context))
         if context.get("earnings"):
@@ -292,6 +302,13 @@ class ModelAdapter:
                 " For questions about stances, use the stored conditional cases, financial directions, "
                 " published evidence, activation conditions and falsifiers. Identify any evidence gap from the "
                 " selected case and distinguish the research scenario from realized results."
+            )
+        if context.get("auto_questions"):
+            instruction += (
+                " Use the retained auto_questions to compare rival explanations, the opposite observation,"
+                " and the conditions for a profit reversal. Their numbers are conditional calculations."
+                " If there is no verified source, treat pasted text as unverified and give a conditional"
+                " answer with a way to check it. Never cite the generated questions as disclosure evidence."
             )
         response_schema = DetailedAnswer
         if getattr(self, "supports_business_linkages", False):
@@ -362,7 +379,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview) else 30,
+                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -408,7 +425,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview):
+        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:
@@ -514,8 +531,8 @@ def with_generation(engine, generation=None):
     """Override one request without mutating a shared client or its cache identity."""
     if generation is None:
         return engine
-    if generation not in ("v12", "v16", "v17"):
-        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16 or v17")
+    if generation not in ("v12", "v16", "v17", "v18"):
+        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16, v17 or v18")
     if not isinstance(engine, ScenarioResearchGeneration):
         raise ValueError("切換假說版本需要 codex 或 live 模式")
     selected = copy(engine)

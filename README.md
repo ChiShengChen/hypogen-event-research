@@ -2,6 +2,8 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
+**[V18 · 貼上事件或財報，自動提出研究問題](research/adaptive_generation/v18/README.md)** · [下載 Costco 與 ASML 互動範例](research/adaptive_generation/v18/Hypogen_V18.html?raw=1) · [四案盲評與原票](research/adaptive_generation/v18/README.md#四案盲評)。V18 在公開可查性上得分較高，但改判能力仍弱。只比較最後提問階段，V18 平均 5.85/8，直接提問 5.90/8。
+
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [聯合決策](#聯合假說決策) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
 **[V12、V16、V17 六案盲評](research/adaptive_generation/v17/benchmark/README.md)** · [逐案互動比較](research/adaptive_generation/v17/benchmark/Hypogen_V17_Benchmark.html?raw=1)。前兩條假說的平均查核價值依序為 4.83、5.11、5.39 分，滿分 8 分。V17 的公開可查性最高，機制區分最低，對 V16 兩勝兩負兩案未決。六案屬開發集，三位評審為同家族模型，V17 使用較多生成批次。
@@ -10,7 +12,7 @@
 
 **V16 查核成本實驗** · [八案機制預測、兩模型等 token 改寫與重算](research/adaptive_generation/cost/README.md) · [兩頁英文補充稿](research/adaptive_generation/cost/paper/main.pdf)。提醒模型先數查核欄位後，八案選擇與第一季趨勢規則完全一致。工作台維持原設定。
 
-**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16 與 V17 可在同一個工作台試用。
+**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16、V17、V18 可在同一個工作台試用。
 
 **Joint Hypothesis Set Optimization** · [動態機率、依賴網路與停止條件](#聯合假說決策) · [ASML 試用與公式](research/joint_sets/README.md)
 
@@ -33,13 +35,13 @@
 | 當時知道什麼？ | `as_of`、`evidence`、`claims` | 從主張回到文件段落，區分已揭露事實、假設與計算結果。 |
 | 為什麼會影響獲利？ | `hypotheses`、`business_linkages`、`stance_cases` | 比較事件相對原計畫改變了哪個營運決策，核對預測與推翻條件。 |
 | 哪些假說被選中？ | `hypothesis_shortlist` | 從 `selected_ids` 回查 `candidates`，再看 `excluded` 與 `gaps`。 |
-| 還要追查什麼？ | `assessment`、`perspective_questions` | 找出關鍵缺口、公開查核點與供應鏈曝險。簡易表單預設提問 3 組，API 省略組數時關閉。 |
+| 還要追查什麼？ | `assessment`、`perspective_questions` | 找出關鍵缺口、公開查核點與供應鏈曝險。V12 至 V17 簡易表單預設提問 3 組，API 省略組數時關閉。V18 預設最多 6 題。 |
 | 假設改動值多少錢？ | `model_inputs`、`model_outputs`、`changes` | 比較母版與子版的營業利益、稀釋 EPS 和損益兩平量。 |
 | 怎麼交給研究員？ | `markdown`、報告 JSON、[盈利修正稿](docs/revision-memo.md) | 工作台可匯出報告。有盈利計畫與可比版本時，另可產出單頁 HTML 和含公式的 XLSX。 |
 
 ### 首選假說怎麼來
 
-模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12`、`?generation=v16` 或 `?generation=v17` 覆寫，三版使用不同快取。V17 的假說階段最多呼叫模型五次，分別起草多方、空方、基準與觀望，再交叉覆核。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
+模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12`、`?generation=v16`、`?generation=v17` 或 `?generation=v18` 覆寫，各版本使用不同快取。V18 可用 `POST /events/auto` 直接提交原文、允許的公告網址或文字版 PDF。V17 的假說階段最多呼叫模型五次，分別起草多方、空方、基準與觀望，再交叉覆核。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
 
 以下說明 V12 預設選擇規則。
 
@@ -684,7 +686,9 @@ Terra 先生成同一份原稿，三種覆核各再呼叫一次。本次公告�
 
 ## 主動產生多立場研究問題
 
-在工作台新增事件時，可設定「主動提問組數」。模型模式的簡易表單預設 3 組，可選 1–12 組，設為 0 即關閉。使用事件 JSON、API 或 MCP 時，在事件物件加入 `"perspective_count": 5` 即會產生五組，省略則關閉。離線 fixture 模式使用 0。
+[V18](research/adaptive_generation/v18/README.md) 在「新增分析」選擇版本後，可直接貼上原文、公告網址或上傳文字版 PDF。系統依經濟機制選題，最多 6 題，可並列也可停止。報告的 `auto_questions` 保留選題理由、反問、損益翻轉條件、試算和淘汰原因。
+
+V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」。模型模式的簡易表單預設 3 組，可選 1–12 組，設為 0 即關閉。使用事件 JSON、API 或 MCP 時，在事件物件加入 `"perspective_count": 5` 即會產生五組，省略則關閉。離線 fixture 模式使用 0。
 
 建立報告時，模型一次針對同一事件設計所有立場。展開總覽中的立場，可看到待驗前提、主問、挑戰該前提的反問、查核來源與期間，以及至少兩種觀察如何改變判斷。整批問題也會寫入 Markdown 與報告 JSON 的 `perspective_questions`。系統會檢查組數、文字重複和引用範圍；語意是否足夠多元仍需研究者判讀。
 
