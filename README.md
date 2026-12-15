@@ -2,6 +2,8 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
+**[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
+
 **[V19 · 什麼證據能區分兩種解釋？](research/adaptive_generation/v19/README.md)** · [八案互動比較](research/adaptive_generation/v19/Hypogen_V19.html?raw=1) · [反例試算](research/adaptive_generation/v19/counterexamples/README.md)。八案保留 9 題優先查核與 7 條探索線索。只看嚴格入選題並對缺題計零，V19 總分低於 V18。呈現兩層問題的探索性追試中，V19 為 7.17/8，V18 為 6.48/8，約 84% 的差距來自單一事件。
 
 **[V18 · 貼上事件或財報，自動提出研究問題](research/adaptive_generation/v18/README.md)** · [下載 Costco 與 ASML 互動範例](research/adaptive_generation/v18/Hypogen_V18.html?raw=1) · [四案盲評與原票](research/adaptive_generation/v18/README.md#四案盲評)。V18 在公開可查性上得分較高，但改判能力仍弱。只比較最後提問階段，V18 平均 5.85/8，直接提問 5.90/8。
@@ -14,7 +16,7 @@
 
 **V16 查核成本實驗** · [八案機制預測、兩模型等 token 改寫與重算](research/adaptive_generation/cost/README.md) · [兩頁英文補充稿](research/adaptive_generation/cost/paper/main.pdf)。提醒模型先數查核欄位後，八案選擇與第一季趨勢規則完全一致。工作台維持原設定。
 
-**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16、V17、V18、V19 可在同一個工作台試用。
+**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16、V17、V18、V19、V20 可在同一個工作台試用。
 
 **Joint Hypothesis Set Optimization** · [動態機率、依賴網路與停止條件](#聯合假說決策) · [ASML 試用與公式](research/joint_sets/README.md)
 
@@ -37,13 +39,14 @@
 | 當時知道什麼？ | `as_of`、`evidence`、`claims` | 從主張回到文件段落，區分已揭露事實、假設與計算結果。 |
 | 為什麼會影響獲利？ | `hypotheses`、`business_linkages`、`stance_cases` | 比較事件相對原計畫改變了哪個營運決策，核對預測與推翻條件。 |
 | 哪些假說被選中？ | `hypothesis_shortlist` | 從 `selected_ids` 回查 `candidates`，再看 `excluded` 與 `gaps`。 |
-| 還要追查什麼？ | `assessment`、`perspective_questions` | 找出關鍵缺口、公開查核點與供應鏈曝險。V12 至 V17 簡易表單預設提問 3 組，API 省略組數時關閉。V18 與 V19 預設最多 6 題。 |
+| 還要追查什麼？ | `assessment`、`perspective_questions` | 找出關鍵缺口、公開查核點與供應鏈曝險。V12 至 V17 簡易表單預設提問 3 組，API 省略組數時關閉。V18 至 V20 預設最多 6 題。 |
+| 哪一站限制交付？ | `supply_research` | V20 另列待核的供應與替代問題、庫存與交付上限、來源及補查紀錄。 |
 | 假設改動值多少錢？ | `model_inputs`、`model_outputs`、`changes` | 比較母版與子版的營業利益、稀釋 EPS 和損益兩平量。 |
 | 怎麼交給研究員？ | `markdown`、報告 JSON、[盈利修正稿](docs/revision-memo.md) | 工作台可匯出報告。有盈利計畫與可比版本時，另可產出單頁 HTML 和含公式的 XLSX。 |
 
 ### 首選假說怎麼來
 
-模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12`、`?generation=v16`、`?generation=v17`、`?generation=v18` 或 `?generation=v19` 覆寫，各版本使用不同快取。V18 與 V19 可用 `POST /events/auto` 直接提交原文、允許的公告網址或文字版 PDF。V17 的假說階段最多呼叫模型五次，分別起草多方、空方、基準與觀望，再交叉覆核。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
+模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12`、`?generation=v16`、`?generation=v17`、`?generation=v18`、`?generation=v19` 或 `?generation=v20` 覆寫，各版本使用不同快取。V18 至 V20 可用 `POST /events/auto` 直接提交原文、允許的公告網址或文字版 PDF。V17 的假說階段最多呼叫模型五次，分別起草多方、空方、基準與觀望，再交叉覆核。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
 
 以下說明 V12 預設選擇規則。
 
@@ -688,6 +691,8 @@ Terra 先生成同一份原稿，三種覆核各再呼叫一次。本次公告�
 
 ## 主動產生多立場研究問題
 
+[V20](research/adaptive_generation/v20/README.md) 在工作台或 `POST /events/auto?generation=v20` 直接接收事件。保留 V19 的問題檢查，另找供應關係、瓶頸、替代路線和獲利條件。預設不補查。公開文字可在 Codex 模式指定 `public_domains`。只有出現優先缺口且沒有可用快取時才補查，最多一輪。同一條件下成功結果可沿用 6 小時，空結果保留 30 分鐘。既有報告追問與 V20 歷史回放不啟動搜尋。
+
 [V19](research/adaptive_generation/v19/README.md) 在相同入口增加競爭解釋檢查。用 `POST /events/auto?generation=v19` 或工作台選 V19 即可。若同一觀察仍符合兩個解釋，會標示缺少的對照資料。有空位時列為探索線索，留給研究員繼續追查。
 
 [V18](research/adaptive_generation/v18/README.md) 在「新增分析」選擇版本後，可直接貼上原文、公告網址或上傳文字版 PDF。系統依經濟機制選題，最多 6 題，可並列也可停止。報告的 `auto_questions` 保留選題理由、反問、損益翻轉條件、試算和淘汰原因。
@@ -869,7 +874,7 @@ Decision audit 開發重播比較既有 Q1 與額外的主張審核提示：兩�
 
 報告 JSON 的 `assessment.trade_opportunities` 和 `assessment.trade_opportunities_gap` 保存這一區。追問和情境重算也會帶出對應版本的這兩個欄位。是否執行網路搜尋仍依送件或伺服器設定。
 
-Codex 與模型 API 模式在首稿產生「連動業務假說」，分別列事件起點、受影響業務、必要條件、財務影響、其他解釋與可查核的預測。開啟搜尋時，首稿會在既有補查輪次追查相關業務。追問沿用該版引文，有新的可驗證假說時另存子版。情境重算、盈利重算、共識匯入、指引核對與 Markdown 匯出都帶出對應版本的連動和引文。盈利草稿可使用有量化依據的內部連動，實際試算仍以該版的金額參數和適用口徑為準。工作台從「概觀」、「盈利」或供應鏈頁面即可開啟相應證據。
+Codex 與模型 API 模式在首稿產生「連動業務假說」，分別列事件起點、受影響業務、必要條件、財務影響、其他解釋與可查核的預測。V12 至 V19 開啟搜尋時，首稿會在既有補查輪次追查相關業務。V20 只針對一個優先問題決定是否補查。追問沿用該版引文，有新的可驗證假說時另存子版。情境重算、盈利重算、共識匯入、指引核對與 Markdown 匯出都帶出對應版本的連動和引文。盈利草稿可使用有量化依據的內部連動，實際試算仍以該版的金額參數和適用口徑為準。工作台從「概觀」、「盈利」或供應鏈頁面即可開啟相應證據。
 
 V11 在同一次生成內先比較公告明示的合約承諾、資源移轉、具名營運安排和通路變化，再依兩端證據、可能的財務規模、必要條件及公開反證排序。每稿最多三條。每條在工作台及 Markdown 顯示「排序理由」，規模未明時列出待查的數量、價格、期間或配置。
 
@@ -931,7 +936,7 @@ python -m benchmarks.linkage_rank --out output/linkage-rank-replay --phase run
 python -m benchmarks.linkage_rank --out output/linkage-rank-replay --phase report
 ```
 
-可為伺服器設定搜尋預設值。啟用後，使用者只需送事件與研究截止時點。
+以下搜尋預設值適用於 V12 至 V19 的結構化事件。V20 使用[獨立的補查規則](research/adaptive_generation/v20/README.md)，不繼承全域搜尋設定。
 
 ```bash
 RESEARCH_MODE=codex RESEARCH_CODEX_MODEL=gpt-6.2-astra \

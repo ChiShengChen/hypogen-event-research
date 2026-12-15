@@ -1,0 +1,88 @@
+{
+  "simulated": true,
+  "unit": "adapter.search calls per opted-in input, excluding model generation and report reuse",
+  "legacy_calls": 30,
+  "v20_calls": 4,
+  "rows": [
+    {
+      "minute": 0,
+      "condition": "quiet",
+      "status": "quiet",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 1,
+      "condition": "local_capacity",
+      "status": "local",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 2,
+      "condition": "new_outage",
+      "status": "searched",
+      "legacy_calls": 3,
+      "v20_calls": 1,
+      "v20_added_sources": 1
+    },
+    {
+      "minute": 3,
+      "condition": "repeat_outage",
+      "status": "hit",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 1
+    },
+    {
+      "minute": 4,
+      "condition": "new_switch",
+      "status": "empty",
+      "legacy_calls": 3,
+      "v20_calls": 1,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 5,
+      "condition": "repeat_switch",
+      "status": "negative_hit",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 6,
+      "condition": "supplied_notice",
+      "status": "covered",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 7,
+      "condition": "negated_outage",
+      "status": "quiet",
+      "legacy_calls": 3,
+      "v20_calls": 0,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 34,
+      "condition": "switch_after_30_minutes",
+      "status": "empty",
+      "legacy_calls": 3,
+      "v20_calls": 1,
+      "v20_added_sources": 0
+    },
+    {
+      "minute": 362,
+      "condition": "outage_after_6_hours",
+      "status": "searched",
+      "legacy_calls": 3,
+      "v20_calls": 1,
+      "v20_added_sources": 1
+    }
+  ]
+}

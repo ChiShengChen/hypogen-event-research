@@ -32,7 +32,8 @@ def source_key(url):
     return parts.hostname.lower().removeprefix("www."), parts.path.rstrip("/") or "/", parts.query
 
 
-def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=()):
+def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
+            supply_focus=None, live_now=False):
     if not callable(getattr(adapter, "search", None)):
         raise AdapterError("自動搜尋需要 RESEARCH_MODE=codex")
     context = {
@@ -110,6 +111,15 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=())
             name, task = tasks[0]
             tasks[0] = (name, task + " If the gap is about a linked business, find evidence for the precise "
                                      "transfer, affected operation, public metric, or competing explanation.")
+    if supply_focus is not None:
+        if question is not None or event.search_mode != "live":
+            raise ValueError("V20 補查僅限公開即時事件")
+        tasks = [("supply_gap", "Only investigate this single operating question. Find a dated primary "
+                   "source for the same product and period. Never infer a contract, bottleneck or order "
+                   "transfer from a peer comparison. Return no sources if the gap cannot be addressed.")]
+        context["operating_question"] = supply_focus
+        context["existing_urls"] = sorted(d.source for d in event.documents
+                                          if allowed(source_key(d.source)))
     gaps = []
     supplemented = set()
     for stage, task in tasks:
@@ -152,7 +162,8 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=())
             replay = event.search_mode == "historical_replay"
             obtained = day_end if replay else retrieved_at
             published = day_end if replay else min(day_end, retrieved_at)
-            if obtained > cutoff or candidate.published_on > retrieved_at.date():
+            deadline = retrieved_at if supply_focus and live_now else cutoff
+            if obtained > deadline or candidate.published_on > retrieved_at.date():
                 counts["after_cutoff"] += 1
                 continue
             doc_id = "web-" + hashlib.sha256(candidate.url.encode()).hexdigest()[:16]

@@ -121,7 +121,7 @@ def create_app(store=None, adapter=None):
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
             "generation": ("v" + str(engine.identity["prompt_version"])
-                           if engine.identity.get("prompt_version") in (12, 16, 17, 18, 19) else None),
+                           if engine.identity.get("prompt_version") in (12, 16, 17, 18, 19, 20) else None),
         }
 
     @app.get("/workbench/examples/{name}", include_in_schema=False)
@@ -131,26 +131,30 @@ def create_app(store=None, adapter=None):
         return FileResponse(PACKAGE / "examples" / f"{name}.json", media_type="application/json")
 
     @app.post("/events/auto")
-    def auto_create(payload: AutoInput, generation: Literal["v18", "v19"] | None = None,
+    def auto_create(payload: AutoInput, generation: Literal["v18", "v19", "v20"] | None = None,
                     db=Depends(storage), engine=Depends(generator)):
-        """One unverified input. Never apply global live search to a private upload."""
+        """Search only when a V20 caller explicitly opts public text into targeted discovery."""
         try:
-            default = "v19" if getattr(engine, "prompt_version", None) == 19 else "v18"
+            default = {19: "v19", 20: "v20"}.get(getattr(engine, "prompt_version", None), "v18")
             selected = with_generation(engine, generation or default)
+            if payload.public_domains and selected.prompt_version != 20:
+                raise ValueError("指定公開補查網域需要 V20。")
             event = to_event(payload)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if payload.public_domains:
+            return db.create(event, selected, live_now=True)
         return db.create(event, selected)
 
     @app.post("/events")
-    def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19"] | None = None,
+    def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,
                db=Depends(storage), engine=Depends(generator)):
         try:
-            event = apply_search_defaults(event)
+            selected = with_generation(engine, generation)
+            if selected.identity.get("prompt_version") != 20:
+                event = apply_search_defaults(event)
         except ValidationError as exc:
             raise HTTPException(status_code=422, detail="搜尋預設值無效，請檢查模式與來源網域") from exc
-        try:
-            selected = with_generation(engine, generation)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         return db.create(event, selected)

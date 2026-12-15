@@ -257,15 +257,22 @@ def attach(report, adapter, requested):
     from .adapters import AdapterError
 
     limit = min(requested or 6, 6)
-    data = context(report, limit)
-    if getattr(adapter, "prompt_version", None) == 19:
+    version = getattr(adapter, "prompt_version", None)
+    if version == 20:
+        from . import supply_research
+
+        data = supply_research.packet(report, limit)
+        batch = adapter._generate(supply_research.SupplyBatch, supply_research.PROMPT, data)
+    else:
         from . import discrimination
 
-        batch = adapter._generate(discrimination.TestedBatch, discrimination.PROMPT, data)
-    else:
-        batch = adapter._generate(AutoBatch, PROMPT, data)
+        data = context(report, limit)
+        batch = (adapter._generate(discrimination.TestedBatch, discrimination.PROMPT, data)
+                 if version == 19 else adapter._generate(AutoBatch, PROMPT, data))
     if len(batch.candidates) > data["candidate_limit"]:
         raise AdapterError("候選問題超過指定上限，請檢查生成結果。")
+    if version == 20:
+        supply_research.attach(report, data, batch, limit)
     auto = compile_batch(batch, data, limit)
     report["auto_questions"] = auto
     report["perspective_questions"] = [project(row) for row in auto["selected"]]

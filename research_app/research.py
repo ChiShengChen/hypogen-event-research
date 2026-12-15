@@ -290,7 +290,7 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     ]
     if rejected:
         context["rejected_proposals"] = rejected
-    reviewed = getattr(adapter, "prompt_version", None) in (17, 18, 19)
+    reviewed = getattr(adapter, "prompt_version", None) in (17, 18, 19, 20)
     if reviewed:
         generated, report["competition"] = competing.collect(adapter, context)
         if not event.research_target and not report["model_inputs"]:
@@ -359,7 +359,7 @@ def finish_report(event, adapter, report, discovery):
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
-    if getattr(adapter, "prompt_version", None) in (18, 19):
+    if getattr(adapter, "prompt_version", None) in (18, 19, 20):
         auto_questions.attach(report, adapter, event.perspective_count)
     report["hypothesis_shortlist"] = build_shortlist(report)
     if "auto_questions" not in report and event.perspective_count and report.get("competition", {}).get("calls") != 0:
@@ -514,6 +514,9 @@ def render(report):
             f"{inputs['lots']:,} 批，稀釋 EPS 增量差 **"
             f"{Decimal(report['incremental_eps_delta']):+f} {inputs['currency']}/股**。"
         )
+    if supply := report.get("supply_research"):
+        from . import supply_research
+        lines.extend(supply_research.lines(supply, cite))
     if report.get("auto_questions"):
         lines.extend(auto_questions.lines(report["auto_questions"]))
     else:
@@ -560,7 +563,7 @@ def render(report):
             f"- 交易前待查　{idea['evidence_gap']}",
         ])
     lines.extend(["", "## 事件與證據判讀", "", f"收件敘述（待核）　{report['event_text']}", ""])
-    if discovery := report.get("discovery"):
+    if (discovery := report.get("discovery")) and "supply_research" not in report:
         actions = sum(stage["web_actions"] for stage in discovery["rounds"])
         accepted = sum(stage["accepted"] for stage in discovery["rounds"])
         if discovery["mode"] == "historical_replay":

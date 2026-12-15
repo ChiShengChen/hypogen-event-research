@@ -13,7 +13,6 @@ from .business_linkage import (
 )
 from .competing import CrossReview, Proposal
 from .auto_questions import AutoBatch
-from .discrimination import TestedBatch
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
@@ -268,6 +267,8 @@ class ModelAdapter:
             "question": question,
         }
         payload["stored_research"].update(shortlist_fields(context))
+        if supply := context.get("supply_research"):
+            payload["stored_research"]["supply_research"] = supply
         if auto := context.get("auto_questions"):
             # Carry the full observation contract into a follow-up, never promote it to evidence.
             selected = auto["selected"]
@@ -311,6 +312,12 @@ class ModelAdapter:
                 " and the conditions for a profit reversal. Their numbers are conditional calculations."
                 " If there is no verified source, treat pasted text as unverified and give a conditional"
                 " answer with a way to check it. Never cite the generated questions as disclosure evidence."
+            )
+        if context.get("supply_research"):
+            instruction += (
+                " Treat supply_research paths, possible chains and flow bounds as conditional questions."
+                " Require same-product qualification, inventory and available capacity before inferring"
+                " order transfer. Separate the physical ceiling from actual shipments and profit."
             )
         if context.get("auto_questions", {}).get("discrimination"):
             instruction += (
@@ -361,6 +368,11 @@ class ModelAdapter:
         return result
 
 
+def _long_generation(schema):
+    return schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch,
+                      Proposal, CrossReview) or (isinstance(schema, type) and issubclass(schema, AutoBatch))
+
+
 class Live(ModelAdapter):
     def __init__(self):
         self.key = os.getenv("RESEARCH_LLM_API_KEY")
@@ -388,7 +400,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch) else 30,
+                timeout=180 if _long_generation(schema) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -434,7 +446,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch):
+        if self.call_timeout is None and _long_generation(schema):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:
@@ -540,8 +552,8 @@ def with_generation(engine, generation=None):
     """Override one request without mutating a shared client or its cache identity."""
     if generation is None:
         return engine
-    if generation not in ("v12", "v16", "v17", "v18", "v19"):
-        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16, v17, v18 or v19")
+    if generation not in ("v12", "v16", "v17", "v18", "v19", "v20"):
+        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16, v17, v18, v19 or v20")
     if not isinstance(engine, ScenarioResearchGeneration):
         raise ValueError("切換假說版本需要 codex 或 live 模式")
     selected = copy(engine)

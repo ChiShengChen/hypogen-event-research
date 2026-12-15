@@ -282,6 +282,21 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 
 /* Automatic intake and research questions */
 #event-form fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
+#event-form #v20-opt-in { padding: 12px; margin-bottom: 12px; border-radius: 9px; background: var(--canvas); }
+#v20-opt-in .checkbox { margin: 0 0 5px; color: var(--green); }
+#v20-search { flex: none; }
+.supply-research .auto-basis p { margin-top: 4px; }
+.supply-research .badge { white-space: normal; }
+.supply-flow { font-weight: 650; color: var(--green); margin: 4px 0 8px; }
+.capacity-line { display: grid; grid-template-columns: minmax(4rem, 24%) 1fr minmax(4rem, 24%); gap: 8px; align-items: center; margin-top: 6px; font-size: .9rem; }
+.capacity-line span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.capacity-track { background: var(--canvas); border-radius: 3px; overflow: hidden; }
+.capacity-track span { display: block; height: 8px; background: #729a7f; }
+.capacity-line.binding { color: #85450b; font-weight: 700; }
+.capacity-line.binding .capacity-track span { background: #c4782d; }
+.capacity-totals { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.capacity-totals > div { flex: 1 1 7rem; padding: 8px; background: var(--canvas); border-radius: 7px; font-size: .8rem; color: var(--muted); }
+.capacity-totals strong { display: block; color: var(--text); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .auto-file { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .auto-file label, .auto-limit-row label { margin: 0; }
 #auto-remove { border: 0; padding: 3px; color: var(--green); background: transparent; font-size: .88rem; text-decoration: underline; }
