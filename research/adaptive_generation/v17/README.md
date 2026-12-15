@@ -1,5 +1,7 @@
 # Hypogen V17｜四立場獨立生成與交叉覆核
 
+[V12、V16、V17 六案盲評](benchmark/README.md) · [逐案互動比較](benchmark/Hypogen_V17_Benchmark.html?raw=1) · [排序平手診斷](benchmark/diagnostic.json)
+
 [下載互動範例](Costco_V17.html?raw=1) · [工作台報告](report.md) · [公告快照](costco.json) · [四份原稿及覆核](responses.json) · [後續財報摘錄](actual.json) · [離線檢查](audit.json)
 
 V17 是研究工作台的選用設定。V12 仍為預設，也可切回 V16。範例中的「通過」只代表通過研究覆核，無法據此判斷買賣方向。程式不會下單。

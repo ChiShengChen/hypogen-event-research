@@ -4,6 +4,8 @@
 
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [聯合決策](#聯合假說決策) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
+**[V12、V16、V17 六案盲評](research/adaptive_generation/v17/benchmark/README.md)** · [逐案互動比較](research/adaptive_generation/v17/benchmark/Hypogen_V17_Benchmark.html?raw=1)。前兩條假說的平均查核價值依序為 4.83、5.11、5.39 分，滿分 8 分。V17 的公開可查性最高，機制區分最低，對 V16 兩勝兩負兩案未決。六案屬開發集，三位評審為同家族模型，V17 使用較多生成批次。
+
 **[V17 · 四立場獨立生成與交叉覆核](research/adaptive_generation/v17/README.md)** · [下載 Costco 互動範例](research/adaptive_generation/v17/Costco_V17.html?raw=1) · [重播報告](research/adaptive_generation/v17/report.md)。四份草稿經覆核保留兩份。後續財報達到多方門檻，排在第一的基準情境未達。這次歷史重播僅供試用，尚待新事件盲評。
 
 **V16 查核成本實驗** · [八案機制預測、兩模型等 token 改寫與重算](research/adaptive_generation/cost/README.md) · [兩頁英文補充稿](research/adaptive_generation/cost/paper/main.pdf)。提醒模型先數查核欄位後，八案選擇與第一季趨勢規則完全一致。工作台維持原設定。
