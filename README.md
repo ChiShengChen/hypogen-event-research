@@ -4,6 +4,8 @@
 
 **[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
+**[V20 損益選題與十二案盲評](research/industry/selection/README.md)** · [互動比較](research/industry/selection/Hypogen_V20_Selection.html?raw=1)。選用「依損益影響挑選探索題」可在主問題區追查實際轉單與競品替代。修正版盲評的產業洞察從 1.11 升到 1.69／2，公開可查性下降，品質從 6.46 變為 6.38／8。維持原版選法為預設。
+
 **[產業關係探索](research/industry/README.md)** · [自研晶片十問](research/industry/CHIP.md) · [ASML 具名查核](research/industry/ASML.md)。在 V18 或 V19 勾選「探索產業關係」，可追查共用供應商、同客戶、產品替代、同一筆預算競爭和利潤分配。V19 將未通過反證檢查的路徑保留為線索。
 
 **[V19 · 什麼證據能區分兩種解釋？](research/adaptive_generation/v19/README.md)** · [八案互動比較](research/adaptive_generation/v19/Hypogen_V19.html?raw=1) · [反例試算](research/adaptive_generation/v19/counterexamples/README.md)。八案保留 9 題優先查核與 7 條探索線索。只看嚴格入選題並對缺題計零，V19 總分低於 V18。呈現兩層問題的探索性追試中，V19 為 7.17/8，V18 為 6.48/8，約 84% 的差距來自單一事件。

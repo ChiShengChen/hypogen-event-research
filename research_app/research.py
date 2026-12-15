@@ -362,7 +362,10 @@ def finish_report(event, adapter, report, discovery):
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
     if getattr(adapter, "prompt_version", None) in (18, 19, 20):
-        auto_questions.attach(report, adapter, event.perspective_count, industry_mode=event.industry)
+        auto_questions.attach(
+            report, adapter, event.perspective_count,
+            industry_mode=event.industry, economic_selection=event.economic_selection,
+        )
     report["hypothesis_shortlist"] = build_shortlist(report)
     if "auto_questions" not in report and event.perspective_count and report.get("competition", {}).get("calls") != 0:
         if not hasattr(adapter, "perspective_questions"):

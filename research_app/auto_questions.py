@@ -199,7 +199,7 @@ def project(row):
     return group
 
 
-def compile_batch(batch, data, limit):
+def compile_batch(batch, data, limit, *, screened_paths=None):
     from . import discrimination
     from .auto_select import select
 
@@ -249,7 +249,16 @@ def compile_batch(batch, data, limit):
     else:
         result = select(good, limit)
     if tested:
-        pending = discrimination.leads(provisional, result, limit)
+        if screened_paths is None:
+            pending = discrimination.leads(provisional, result, limit)
+        else:
+            from .economic_selection import allocate
+
+            # Include leads beyond the old display cutoff, never unreviewed or rejected candidates.
+            pending = discrimination.leads(provisional, result, len(good) + len(provisional))
+            pending, result["selection"] = allocate(
+                result["selected"], pending, screened_paths, limit, data, result["rejected"] + rejected
+            )
         result.update(discrimination=True, pending=pending)
     result["rejected"].extend(rejected)
     gaps = list(batch.gaps)
@@ -277,7 +286,7 @@ def compile_batch(batch, data, limit):
     )
 
 
-def attach(report, adapter, requested, *, industry_mode=False):
+def attach(report, adapter, requested, *, industry_mode=False, economic_selection=False):
     from .adapters import AdapterError
 
     limit = min(requested or 6, 6)
@@ -302,9 +311,10 @@ def attach(report, adapter, requested, *, industry_mode=False):
         batch = adapter._generate(schema, instruction, data)
     if len(batch.candidates) > data["candidate_limit"]:
         raise AdapterError("候選問題超過指定上限，請檢查生成結果。")
+    screened = None
     if version == 20:
-        supply_research.attach(report, data, batch, limit)
-    auto = compile_batch(batch, data, limit)
+        screened = supply_research.attach(report, data, batch, limit)
+    auto = compile_batch(batch, data, limit, screened_paths=screened if economic_selection else None)
     report["auto_questions"] = auto
     report["perspective_questions"] = [project(row) for row in auto["selected"]]
     report.update(target=auto["target"], horizon=auto["horizon"])
@@ -376,12 +386,18 @@ def lines(auto):
                 "- 引文　" + ("、".join(q["evidence_ids"]) or "輸入待核"),
             ]
         )
+    if selection := auto.get("selection"):
+        out.extend(["", selection["notice"]])
     if auto.get("pending"):
         out.extend(["", "### 仍需補資料的問題", ""])
         for p in auto["pending"]:
             out.extend(
                 [
                     f"**{p['question']}**",
+                    *(["- 選題依據　" + p["priority"]["reason"]] if "priority" in p else []),
+                    *(["- 原文線索　" + p["path"]["signal"],
+                       "- 引文　" + ("、".join(p["lead"]["evidence_ids"]) or "輸入待核")]
+                      if "path" in p else []),
                     *(discrimination.lead_lines(p["lead"]) if "lead" in p else []),
                     f"- 暫緩原因　{p['reason']}",
                     f"- 混淆因素　{p['confounder']}",
