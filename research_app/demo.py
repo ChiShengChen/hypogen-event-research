@@ -16,7 +16,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--live", action="store_true")
     mode.add_argument("--codex", action="store_true")
-    parser.add_argument("--generation", choices=["v12", "v16", "v17", "v18"])
+    parser.add_argument("--generation", choices=["v12", "v16", "v17", "v18", "v19"])
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     fixtures = Path(__file__).parent / "fixtures"

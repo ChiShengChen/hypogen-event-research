@@ -19,6 +19,8 @@ const state = { report: null, tab: "overview", action: "question", busy: false, 
 let pendingExercise = null;
 let previewSelection = null;
 const modes = { fixture: "公開資料預覽", codex: "Codex CLI", live: "模型 API" };
+const profiles = [12, 16, 17, 18, 19];
+const automaticProfiles = ["v18", "v19"];
 const directions = { long_if: "條件式偏多", short_if: "條件式偏空", watch: "觀察" };
 const stances = { bull: "多方", bear: "空方", wait: "觀望" };
 const roles = { upstream: "上游", downstream: "下游", alternative: "替代與同業" };
@@ -105,7 +107,7 @@ function keepReport(report) {
 }
 
 function versionName(entry) {
-  if (entry.revision === 1) return [12, 16, 17, 18].includes(entry.prompt) ? "V" + entry.prompt + " 原稿" : "原稿";
+  if (entry.revision === 1) return profiles.includes(entry.prompt) ? "V" + entry.prompt + " 原稿" : "原稿";
   if (entry.kind === "regeneration") return "V16 重新生成";
   return { earnings_scenario: "盈利重算", earnings_consensus: "共識快照", scenario: "情境重算",
     evidence_follow_up: "補搜證據", linkage_follow_up: "業務連動追問" }[entry.kind] || "研究版本";
@@ -399,6 +401,45 @@ const axisLabels = {
 };
 const intensityLabels = { low: "低", medium: "中", high: "高" };
 
+function discriminationCheck(audit) {
+  const routes = {
+    single: "查核主要指標",
+    paired: "兩項指標須合併判讀",
+    control: "優先查核對照指標",
+  };
+  const box = node("div", null, "auto-check");
+  box.append(node("strong", routes[audit.route]));
+  const control = audit.control;
+  const rows = [];
+  if (control) {
+    rows.push([audit.route === "single" ? "選查對照" : "對照指標", [control.scope, control.metric, control.period].join(" · ")],
+      ["對照來源", control.source], ["對照條件", control.yes + " ／ " + control.no]);
+    if (control.access === "uncertain") rows.push(["資料限制", "尚待確認該來源是否公開所需欄位。"]);
+  }
+  rows.push(["混淆因素", audit.confounder], ["成立假設", audit.assumption]);
+  box.append(fields(rows));
+  return box;
+}
+
+function observationPaths(row) {
+  const compare = node("div", null, "auto-paths");
+  const labels = {
+    mechanism: "符合原解釋", rival: "符合競爭解釋",
+    both: "兩種解釋皆可能", neither: "兩種解釋皆不符",
+  };
+  const cases = row.audit ? row.audit.cells : [
+    { decision: "mechanism", observation: row.expected, update: row.update },
+    { decision: "rival", observation: row.alternative, update: row.alternative_update },
+  ];
+  for (const cell of cases) {
+    const path = node("div");
+    path.dataset.decision = cell.decision;
+    path.append(node("strong", labels[cell.decision]), node("p", cell.observation), node("p", "→ " + cell.update));
+    compare.append(path);
+  }
+  return compare;
+}
+
 function researchQuestion(row, tied) {
   const item = node("article", null, "auto-card");
   const head = node("div", null, "auto-head");
@@ -406,21 +447,20 @@ function researchQuestion(row, tied) {
     node("span", row.stance + " · " + (axisLabels[row.axis] || row.axis), "auto-stance"),
     node("span", row.action === "ask" ? "現在可查" : "等待揭露",
       row.action === "ask" ? "badge" : "badge auto-wait"));
-  item.append(head, node("h3", row.question), node("p", row.mechanism),
-    fields([["損益翻轉", row.profit_flip], ["查核指標", [row.scope, row.metric, row.period].join(" · ")],
-      ["預定來源", row.source]]));
+  item.append(head, node("h3", row.question));
+  if (!row.audit) item.append(node("p", row.mechanism));
+  item.append(fields([
+    ["原解釋", row.audit && row.mechanism], ["競爭解釋", row.audit && row.rival],
+    ["損益翻轉", row.profit_flip], ["查核指標", [row.scope, row.metric, row.period].join(" · ")],
+    ["預定來源", row.source],
+  ]));
   if (row.proxy) item.append(node("p", "這是代理指標，無法單獨判斷成因。", "small"));
+  if (row.audit) item.append(discriminationCheck(row.audit));
   const contrast = node("details");
-  const compare = node("div", null, "auto-paths");
-  for (const [label, observation, change] of [["符合原解釋", row.expected, row.update],
-    ["符合競爭解釋", row.alternative, row.alternative_update]]) {
-    const path = node("div");
-    path.append(node("strong", label), node("p", observation), node("p", "→ " + change));
-    compare.append(path);
-  }
-  contrast.append(node("summary", "反問與改判條件"),
+  const title = "反問與改判條件" + (row.audit ? " · " + row.audit.cells.length + " 種觀察結果" : "");
+  contrast.append(node("summary", title),
     fields([["關鍵變數", row.driver], ["比較基準", row.baseline],
-      ["競爭解釋", row.rival], ["反問", row.counter_question]]), compare,
+      ["競爭解釋", !row.audit && row.rival], ["反問", row.counter_question]]), observationPaths(row),
     node("p", "估計影響 " + intensityLabels[row.impact] + " · 查核成本 " + intensityLabels[row.effort] +
       " · 排序分數 " + numberText(row.score), "small"));
   if (row.rationale) contrast.append(node("p", row.rationale, "small"));
@@ -444,6 +484,9 @@ function autoQuestionBlock(auto) {
   section.append(heading("交易研究問題", auto.event_type),
     node("p", auto.verified_sources ? "已附截止前的來源，原文和因果關係仍需核對。" :
       "輸入內容尚未核實。下列問題與試算均以輸入成立為前提。", "auto-basis"));
+  if (auto.discrimination) {
+    section.append(node("p", "只在列出的假設與兩種解釋下判讀。資料缺漏時暫不改判，觀察結果也無法單獨證明因果。", "small"));
+  }
   if (auto.selected.length) {
     section.append(node("p", "順位反映查核優先度，無法推估交易報酬。" +
       (auto.top_tied ? " 最高順位並列，同分題目沒有先後之分。" : "") +
@@ -457,6 +500,37 @@ function autoQuestionBlock(auto) {
     section.append(cards);
   } else {
     section.append(node("p", "目前沒有足夠證據選出可區分解釋的問題。", "notice"));
+  }
+  if (auto.pending?.length) {
+    section.append(heading("待補資料", auto.pending.length + " 題尚無法區分解釋"));
+    for (const row of auto.pending) {
+      const block = node("details", null, "item auto-pending");
+      block.open = !!row.lead || !auto.selected.length;
+      block.append(node("summary", row.question));
+      if (row.lead) {
+        const lead = row.lead;
+        block.append(node("p", "探索線索 · 尚不能據此改判", "small"), fields([
+          ["比較基準", lead.baseline], ["反問", lead.counter_question],
+          ["可能解釋", lead.mechanism], ["另一種可能", lead.rival],
+          ["待核指標", [lead.scope, lead.metric, lead.period].join(" · ")],
+          ["擬查來源", lead.source], ["損益翻轉", lead.profit_flip],
+        ]));
+      }
+      block.append(fields([
+        ["暫緩原因", row.reason], ["混淆因素", row.confounder], ["還需查核", row.needed],
+      ]));
+      if (row.lead) {
+        const ask = node("button", "追查缺少的資料", "button quiet");
+        ask.type = "button";
+        ask.addEventListener("click", () => {
+          selectAction("question");
+          $("#question").value = row.question + " 請先核對資料缺口。 " + row.needed;
+          $("#question").focus();
+        });
+        block.append(ask);
+      }
+      section.append(block);
+    }
   }
   const calculations = auto.finance.calculations;
   if (calculations.length) {
@@ -1043,7 +1117,7 @@ function renderReport(report) {
   const synthetic = report.evidence?.some((item) => item.synthetic);
   const promptVersion = report.adapter?.prompt_version;
   $("#report-label").textContent = (synthetic ? "虛構示範" : "事件研究") +
-    ([12, 16, 17, 18].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
+    (profiles.includes(promptVersion) ? " · 生成 V" + promptVersion : "");
   const auto = report.auto_questions;
   const target = auto?.target || report.target;
   $("#research").classList.toggle("auto-mode", Boolean(auto));
@@ -1091,11 +1165,12 @@ async function loadReport(id, revision) {
 }
 
 async function submitEvent(payload, exercise = null, generation = "", autoIntake = false) {
-  const path = autoIntake ? "/events/auto" :
-    generation ? "/events?generation=" + encodeURIComponent(generation) : "/events";
+  const mode = generation || state.config.generation;
+  const profile = autoIntake ? mode : generation;
+  let path = autoIntake ? "/events/auto" : "/events";
+  if (profile) path += "?generation=" + encodeURIComponent(profile);
   const result = await request(path, payload);
-  const v18 = autoIntake || (generation || state.config.generation) === "v18";
-  state.tab = !v18 && payload.earnings_plan ? "earnings" : "overview";
+  state.tab = !automaticProfiles.includes(mode) && payload.earnings_plan ? "earnings" : "overview";
   await loadReport(result.report_id, result.revision);
   if (exercise) {
     selectAction("question");
@@ -1323,10 +1398,12 @@ const originalPlaceholder = $("#intake").placeholder;
 function showProfileNote() {
   const mode = $("#generation").value || state.config.generation;
   const simple = !$("#simple-input").hidden;
-  const automatic = simple && mode === "v18";
+  const autoQuestions = automaticProfiles.includes(mode);
+  const automatic = simple && autoQuestions;
   const classic = simple && !automatic;
   $("#profile-note").hidden = mode !== "v17";
-  $("#auto-json-note").hidden = mode !== "v18" || simple;
+  $("#discrimination-note").hidden = mode !== "v19";
+  $("#auto-json-note").hidden = !autoQuestions || simple;
   $("#auto-input").hidden = $("#auto-input").disabled = !automatic;
   $("#classic-input").hidden = $("#classic-input").disabled = !classic;
   $("#intake-label").textContent = automatic ? "新聞、財報文字或一個 HTTPS 網址" : "事件敘述";
@@ -1334,7 +1411,7 @@ function showProfileNote() {
   $("#intake").disabled = !simple;
   $("#intake").required = classic;
   $("#auto-remove").hidden = !$("#auto-pdf").files.length;
-  $("#event-form button[type=submit]").textContent = mode === "v18" ? "產生研究問題" : "開始分析";
+  $("#event-form button[type=submit]").textContent = autoQuestions ? "產生研究問題" : "開始分析";
   $("#perspective-count").disabled = !classic || state.config.mode === "fixture";
   $("#search-mode").disabled = !classic || state.config.mode !== "codex";
   $("#disclosure-input").hidden = mode !== "v17" || !simple;

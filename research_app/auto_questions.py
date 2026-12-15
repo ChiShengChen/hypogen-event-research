@@ -175,7 +175,7 @@ def rejection(row, data):
 
 
 def project(row):
-    return dict(
+    group = dict(
         stance=row["stance"],
         premise=row["baseline"],
         question=row["question"],
@@ -192,19 +192,41 @@ def project(row):
         ],
     )
 
+    if "audit" in row:
+        from .discrimination import project as project_test
+
+        return project_test(row, group)
+    return group
+
 
 def compile_batch(batch, data, limit):
+    from . import discrimination
     from .auto_select import select
 
-    good, rejected = [], []
+    tested = isinstance(batch, discrimination.TestedBatch)
+    good, rejected, pending, provisional = [], [], [], []
     for candidate in batch.candidates:
         row = candidate.model_dump()
-        reason = rejection(row, data)
+        test = row.pop("test", None)
+        check = dict(row, audit_text=discrimination.evidence_fields(test)) if tested else row
+        reason = rejection(check, data)
         if reason:
             rejected.append(dict(question=row["question"], reason=reason))
-        else:
-            good.append(row)
+            continue
+        if tested:
+            audit, reason = discrimination.audit(row, test)
+            if reason:
+                if audit is None:
+                    rejected.append(dict(question=row["question"], reason=reason))
+                else:
+                    provisional.append((row, test, reason))
+                continue
+            row["audit"] = audit
+        good.append(row)
     result = select(good, limit)
+    if tested:
+        pending = discrimination.leads(provisional, result, limit)
+        result.update(discrimination=True, pending=pending)
     result["rejected"].extend(rejected)
     gaps = list(batch.gaps)
     if not result["selected"]:
@@ -236,7 +258,12 @@ def attach(report, adapter, requested):
 
     limit = min(requested or 6, 6)
     data = context(report, limit)
-    batch = adapter._generate(AutoBatch, PROMPT, data)
+    if getattr(adapter, "prompt_version", None) == 19:
+        from . import discrimination
+
+        batch = adapter._generate(discrimination.TestedBatch, discrimination.PROMPT, data)
+    else:
+        batch = adapter._generate(AutoBatch, PROMPT, data)
     if len(batch.candidates) > data["candidate_limit"]:
         raise AdapterError("候選問題超過指定上限，請檢查生成結果。")
     auto = compile_batch(batch, data, limit)
@@ -256,6 +283,8 @@ def attach(report, adapter, requested):
         if auto["top_tied"]
         else top[0]["question"] if top else "待補足事件證據。"
     )
+    if auto.get("discrimination") and not top and auto["pending"]:
+        assessment["next_check"] = auto["pending"][0]["needed"]
     if not auto["verified_sources"]:
         report.pop("competition", None)
         # A conditional question is not an accepted disclosure-backed hypothesis.
@@ -271,6 +300,10 @@ def lines(auto):
         f"**{auto['event_type']}**　{auto['summary']}",
         "優先分數僅供安排查核順序，不代表勝率。",
     ]
+    if auto.get("discrimination"):
+        from . import discrimination
+
+        out.append(discrimination.LIMIT)
     if auto["top_tied"]:
         out.append("首位並列，沒有唯一首選。")
     for note in auto["gaps"]:
@@ -293,10 +326,29 @@ def lines(auto):
                 f"- 反問　{q['counter_question']}",
                 f"- 基準　{q['baseline']}",
                 f"- 查核　{q['scope']} · {q['metric']} · {q['period']} · {q['source']}",
-                f"- {q['mechanism']}。若{q['expected']}，{q['update']}",
-                f"- {q['rival']}。若{q['alternative']}，{q['alternative_update']}",
+                *(
+                    discrimination.lines(q)
+                    if "audit" in q
+                    else [
+                        f"- {q['mechanism']}。若{q['expected']}，{q['update']}",
+                        f"- {q['rival']}。若{q['alternative']}，{q['alternative_update']}",
+                    ]
+                ),
                 f"- 損益翻轉　{q['profit_flip']}",
                 "- 引文　" + ("、".join(q["evidence_ids"]) or "輸入待核"),
             ]
         )
+    if auto.get("pending"):
+        out.extend(["", "### 仍需補資料的問題", ""])
+        for p in auto["pending"]:
+            out.extend(
+                [
+                    f"**{p['question']}**",
+                    *(discrimination.lead_lines(p["lead"]) if "lead" in p else []),
+                    f"- 暫緩原因　{p['reason']}",
+                    f"- 混淆因素　{p['confounder']}",
+                    f"- 還需查核　{p['needed']}",
+                    "",
+                ]
+            )
     return out

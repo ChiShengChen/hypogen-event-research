@@ -148,7 +148,10 @@ def _display(row):
         "question", "counter_question", "update", "alternative_update", "profit_flip",
         "source", "action", "effort", "impact", "stance"
     )
-    return (_observable(row), row["axis"], tuple(_key(row[k]) for k in fields),
+    audit = row.get("audit", {})
+    secondary = audit.get("control")
+    return (_observable(row), row["axis"], _observable(secondary) if secondary else (),
+            tuple(_key(row[k]) for k in fields),
             tuple(sorted(row["evidence_ids"])), tuple(row[k] for k in (*fields, "scope", "metric", "period")))
 
 
@@ -184,7 +187,13 @@ def select(rows, limit=6):
         tier = []
         for row, score, detail in by_score[best]:
             # Swapping labels or baselines does not create another observation.
-            tags = {("check", _observable(row)), ("question", _key(row["question"])),
+            audit = row.get("audit", {})
+            check = _observable(row)
+            if audit.get("route") == "control":
+                check = _observable(audit["control"])
+            elif audit.get("route") == "paired":
+                check = tuple(sorted((check, _observable(audit["control"]))))
+            tags = {("check", check), ("question", _key(row["question"])),
                     ("mechanism", _key(row["mechanism"]), _key(row["driver"]))}
             if seen.intersection(tags):
                 reject(row, "查核指標與期間、主問或經濟機制重複")

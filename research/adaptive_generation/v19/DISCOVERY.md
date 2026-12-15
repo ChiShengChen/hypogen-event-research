@@ -1,0 +1,7 @@
+# Exploratory follow-up after the strict comparison
+
+The first comparison found 9/16 accepted V19 questions and 15/16 accepted V18 questions. The strict V19 total of 3.859375 fell below 6.5625 for V18. Preserve these results and freeze this follow-up before new ratings. The follow-up uses the same development events and was motivated by those scores.
+
+Compare V18 as displayed with V19 as a research desk showing two levels. Keep all strict cards first. In unused slots only, show pending questions as leads. Exclude malformed plans, unsourced amounts, duplicates and contradictory bounds. A lead keeps its original mechanism, rival, test and explicit limitation but contains no directional verdict. State what has to be checked next. Do not turn it into a selected decision, forecast or executable signal. Do not regenerate or rewrite any model response. Report strict coverage separately.
+
+Use the same fields and blind rubric, plus an explicit reminder that a proposal needing extra data earns no automatic exclusion credit. Four fresh isolated judges, new balanced side assignment and rotated event order. No version labels, scores, outcomes or original ballots. A limitation is visible where needed and may suggest arm identity. Score all 16 slots per arm, including any blanks. Report the complete comparison separately as exploratory. Compare versions within the new panel. Do not interpret cross-panel differences as paired causal effects or select a default based on this exercise.

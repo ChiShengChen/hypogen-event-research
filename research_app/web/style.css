@@ -280,7 +280,7 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .v17-fact button { justify-self: start; }
 @media (max-width: 840px) { .v17-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* V18 automatic intake and research questions */
+/* Automatic intake and research questions */
 #event-form fieldset { padding: 0; margin: 0; min-width: 0; border: 0; }
 .auto-file { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .auto-file label, .auto-limit-row label { margin: 0; }
@@ -310,8 +310,14 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .auto-card .button { margin-top: 10px; }
 .auto-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr)); gap: 8px; margin-bottom: 10px; }
 .auto-paths div { border-radius: 8px; background: var(--soft); padding: 12px; }
-.auto-paths div + div { background: #eef2f7; }
+.auto-paths [data-decision="rival"] { background: #eef2f7; }
+.auto-paths [data-decision="both"] { background: #fcf6e7; }
+.auto-paths [data-decision="neither"] { background: #f2f2f1; }
 .auto-paths p { margin-top: 4px; }
+.auto-check { margin-top: 12px; padding: 10px 12px; border-left: 3px solid #759b63; border-radius: 0 8px 8px 0; background: #f6f9f6; }
+.auto-check strong { color: var(--green); font-size: .94rem; }
+.auto-check .details, .auto-pending .details { margin-bottom: 0; }
+.auto-pending summary { color: #79500b; }
 .auto-calculation strong { color: var(--green); font-variant-numeric: tabular-nums; }
 .auto-audit summary { color: var(--muted); }
 @media (max-width: 520px) {
