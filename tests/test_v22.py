@@ -280,3 +280,26 @@ def test_later_time_transfer_reproduces_locked_numbers(monkeypatch):
         "opex": "12112000000",
         "operating_income": "-1666000000",
     }
+
+
+@pytest.mark.parametrize(
+    "question, variable",
+    [
+        ("客戶從年付換月付，扣掉前方案收入後還剩多少？", "每戶淨增收入"),
+        ("通路庫存下降是否來自零售量上升？", "通路庫存變動"),
+        ("現金資本支出會吃掉自由現金流嗎？", "自由現金流變動"),
+        ("平均售價是產品組合造成的嗎？", "同類淨價與組合"),
+        ("是否只是基期重列？", "可比基期"),
+    ],
+)
+def test_disclosure_priority_does_not_relabel_the_underlying_question(question, variable):
+    card = dict(
+        id="F1",
+        question=question,
+        status="needs_inputs",
+        driver="other",
+        supplement={"bridge": "原增量損益", "discriminator": "原訊號"},
+    )
+    result = v.gaps(card)
+    assert result["variable"] == variable and result["original"] == question
+    assert result["bridge"] == "原增量損益" and result["discriminator"] == "原訊號"

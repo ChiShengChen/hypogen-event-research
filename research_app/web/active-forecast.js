@@ -28,7 +28,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
   area.append(detail);
   function showGap() {
     const c = data.checks.find(item => item.card_id === picker.value);
-    detail.replaceChildren(node("p", c.original), fields([["追問", c.question], ["要找的數字", c.inputs],
+    detail.replaceChildren(node("p", c.original), fields([["追問", c.question], ["期間", c.period], ["損益推導", c.bridge], ["要找的數字", c.inputs],
       ["如何區分", c.discriminator], ["改判條件", c.falsifier]]), node("p", c.verification, "small"));
     if (!data.live_lookup) return;
     const result = node("div");

@@ -1,5 +1,6 @@
 """V22. One optional financial check, isolated from free-form discovery and stance review."""
 
+import re
 from datetime import date, datetime, timezone
 from decimal import Decimal as D
 from decimal import localcontext
@@ -315,14 +316,76 @@ CHECKS = {
 }
 
 
+# Prefer an explicit accounting question over incidental words in a longer mechanism.
+# These rules suggest where to look. They never impose a label on the original question.
+SPECIFIC = [
+    (
+        r"費率|單次.{0,8}費|一次性.{0,8}費|one.time expense",
+        "經常性費用",
+        "扣除單次項目後，與前期相比，費用率上升是費用增加還是營收分母縮小？",
+        "同口徑費用、單次調整明細與同期營收",
+    ),
+    (
+        r"重列|移出|分拆|deconsolidat|restat",
+        "可比基期",
+        "保持其餘交易不變，扣除移出業務並還原內部沖銷，前期營業利益需重列多少？",
+        "原報表、重列調節表、移出業務營益與合併沖銷",
+    ),
+    (
+        r"營業現金流|購建付現|自由現金流|free cash flow",
+        "自由現金流變動",
+        "同期間營業現金流的增加額，是否足以支付新增現金資本支出？",
+        "現金流量表的營業現金流與購置固定資產付現，排除非現金交易",
+    ),
+    (
+        r"月付|年付|月費|訂閱|付費合約|subscription|subscriber",
+        "每戶淨增收入",
+        "同一帳戶群每月新認列收入，扣掉流失的舊方案收入與折讓，淨增加多少？",
+        "生效月份、續約戶數、新舊方案重疊戶數、淨價、遞延收入與取消率",
+    ),
+    (
+        r"新機庫存|零售量|通路庫存|sell.through|channel inventory",
+        "通路庫存變動",
+        "同區同款批發進貨減去終端零售，再調整退貨與調撥，是否能解釋通路庫存變動？",
+        "同款期初與期末庫存、批發量、零售量、退貨與調撥",
+    ),
+    (
+        r"汰換|舊機|改買|改用競品|replacement cycle",
+        "替代與遞延量",
+        "少買的數量中，多少轉向其他選項，多少只延到下一期？",
+        "同期新舊品成交、品牌市占、取消訂單與後續補購",
+    ),
+    (
+        r"產線|增開.{0,8}線|運力|稼動率|utilization",
+        "可獲利的新增利用量",
+        "扣除上游供應限制及客戶驗收時間後，新增認列毛利與可省費用能否覆蓋閒置成本？",
+        "合格可用產能、實際利用量、驗收、單位貢獻與可避免成本",
+    ),
+    (
+        r"每件收入|單位收入|平均售價|組合效應|price.mix",
+        "同類淨價與組合",
+        "按前期各類銷量權重重算本期單位收入，與實際均價的差額有多少來自組合？",
+        "各品類兩期的銷量及扣除附加費後的淨收入",
+    ),
+]
+
+
 def gaps(card):
-    label, question, inputs = CHECKS.get(card.get("driver"), CHECKS["other"])
+    label, question, inputs = next(
+        (
+            (label, q, source)
+            for pattern, label, q, source in SPECIFIC
+            if re.search(pattern, card["question"], re.I)
+        ),
+        CHECKS.get(card.get("driver"), CHECKS["other"]),
+    )
     extra = card.get("supplement") or {}
     return dict(
         card_id=card["id"],
         variable=label,
         question=question,
         inputs=inputs,
+        bridge=extra.get("bridge") or card.get("formula"),
         scope=card.get("scope"),
         period=card.get("period"),
         original=card["question"],
@@ -555,7 +618,6 @@ def lookup(store, report_id, revision, request, adapter):
 def configured(target, as_of):
     """Optional point-in-time directory, read before generation but never sent to a model."""
     import os
-    import re
     from pathlib import Path
 
     root = os.getenv("RESEARCH_V22_SEC_DIR", "").strip()
