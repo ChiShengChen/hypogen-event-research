@@ -8,16 +8,25 @@ import os
 
 V2 = "evidence-v2"
 V3 = "stance-v3"
-PACKED = (V2, V3)
+V4 = "adaptive-v4"
+PACKED = (V2, V3, V4)
 PROFILES = {"off": None, "false": None, "0": None,
-            "on": "compact-v1", "true": "compact-v1", "1": "compact-v1", "v2": V2, "v3": V3}
+            "on": "compact-v1", "true": "compact-v1", "1": "compact-v1", "v2": V2, "v3": V3, "v4": V4}
 
 
 def configure(identity):
     """Keep the historical cache key when the feature is disabled."""
     value = os.getenv("RESEARCH_TOKEN_EFFICIENCY", "off").strip().lower()
     if value not in PROFILES:
-        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2 or v3")
+        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2, v3 or v4")
+    if value == "v4":
+        discount = float(os.getenv("RESEARCH_TOKEN_CACHE_DISCOUNT", "0"))
+        risk = int(os.getenv("RESEARCH_TOKEN_OMISSION_CHARS", "32"))
+        if not 0 <= discount <= 1:
+            raise ValueError("RESEARCH_TOKEN_CACHE_DISCOUNT must be between 0 and 1")
+        if risk < 0:
+            raise ValueError("RESEARCH_TOKEN_OMISSION_CHARS must be nonnegative")
+        identity.update(token_cache_discount=discount, token_omission_chars=risk)
     if PROFILES[value]:
         identity["token_efficiency"] = PROFILES[value]
 

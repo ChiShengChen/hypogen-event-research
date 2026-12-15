@@ -87,3 +87,47 @@ def test_select_protects_counterevidence_and_unknown_context():
     for side in STANCE_LABELS:
         rows, audit = select(packet, side)
         assert audit["fallback"] == "missing_signal" and rows == packet["evidence"]
+
+
+@pytest.mark.parametrize("discount,risk,choice", [("0", "32", "stance"), ("0.5", "32", "union"),
+                                                  ("0", "10000", "full")])
+def test_v4_switches_before_generation(monkeypatch, discount, risk, choice):
+    from research_app.competing import collect
+    from research_app.research import build_context
+
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v4")
+    monkeypatch.setenv("RESEARCH_TOKEN_CACHE_DISCOUNT", discount)
+    monkeypatch.setenv("RESEARCH_TOKEN_OMISSION_CHARS", risk)
+    engine = with_generation(Recorder(), "v20")
+    event = Event.model_validate_json((EXAMPLES / "asml-earnings.json").read_bytes())
+    context = build_context(event)
+    _, audit = collect(engine, context)
+    assert len(engine.calls) == 5
+    routing = audit["routing"]
+    assert routing["choice"] == choice
+    assert routing["cache_discount"] == engine.identity["token_cache_discount"] == float(discount)
+    assert routing["omission_chars"] == engine.identity["token_omission_chars"] == int(risk)
+    assert ("bull" in audit["drafts"]) == (choice != "stance")
+    assert engine.calls[-1]["evidence"] == context["evidence"]
+    for call, instruction in zip(engine.calls[:4], engine.instructions):
+        panel = audit["stance_evidence"][call["stance"]]
+        assert [row["id"] for row in call["evidence"]] == panel["included"]
+        assert set(panel["protected"]) <= set(panel["included"])
+        assert bool(panel["omitted"]) == instruction.endswith(SUBSET_NOTE)
+    assert routing["candidates"][choice]["omitted"] == sum(
+        len(panel["omitted"]) for panel in audit["stance_evidence"].values())
+
+
+@pytest.mark.parametrize("key,bad", [("CACHE_DISCOUNT", "nan"), ("CACHE_DISCOUNT", "1.01"),
+                                     ("CACHE_DISCOUNT", "-1"), ("OMISSION_CHARS", "-1")])
+def test_v4_invalid_settings_isolated(monkeypatch, key, bad):
+    from research_app.token_efficiency import configure
+
+    monkeypatch.setenv("RESEARCH_TOKEN_" + key, bad)
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "off")
+    identity = {}
+    configure(identity)
+    assert not identity
+    monkeypatch.setenv("RESEARCH_TOKEN_EFFICIENCY", "v4")
+    with pytest.raises(ValueError):
+        configure(identity)

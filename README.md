@@ -727,6 +727,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
+[V4 自動選證與評測](research/token_efficiency/v4/README.md) · 設定 `RESEARCH_TOKEN_EFFICIENCY=v4`。依快取折扣與遺漏代價，在完整證據、共用聯集、各立場精選之間切換。預設不假設快取命中，交叉覆核保留全文。
+
 [V3 分立場選證據與成本比較](research/token_efficiency/v3/README.md) · 設定 `RESEARCH_TOKEN_EFFICIENCY=v3`。V17–V20 各立場起草時可讀不同段落，交叉覆核仍取得全部可見揭露。報告的 `competition.stance_evidence` 列出每個立場看到和略過的段落。四案草稿相對 V2 的可見輸入減少 Live 5.39%、Codex 7.30%，同時減少共用前綴。四段以內與缺乏相反訊號時沿用完整證據。
 
 [Token Efficiency V2 實驗與重算](research/token_efficiency/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v2` 啟用共用證據欄位、四立場前綴與建稿用量紀錄。V2 可與任一模型生成版本搭配。四份多段公告的 V20 四立場草稿合計，V2 相較 V1 的可見輸入減少 Live 9.90%、Codex 12.95%。這是離線輸入計數，實際回傳用量請查看原始報告的 `token_receipts`。
@@ -737,6 +739,7 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 | `on` | `compact-v1` | 壓縮 JSON |
 | `v2` | `evidence-v2` | 壓縮 JSON、共用來源欄位、記錄用量 |
 | `v3` | `stance-v3` | V2 加上四立場起草時的證據篩選 |
+| `v4` | `adaptive-v4` | 自動選證並記錄三種方案的成本 |
 
 在啟動 API、MCP 或示範程式的環境設定開關。以下用 V20 搭配 Codex 啟動 V2。
 

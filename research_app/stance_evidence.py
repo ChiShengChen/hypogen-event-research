@@ -91,3 +91,43 @@ def select(packet, stance):
         "fallback": fallback,
     }
     return selected, audit
+
+
+def route(packet, sides, identity):
+    """Compare whole four-call plans. Reuse only identical evidence payloads."""
+    rows = packet["evidence"]
+    plans = {side: select(packet, side) for side in sides}
+    union = {ref for _, audit in plans.values() for ref in audit["included"]}
+    shared = [r for r in rows if r["id"] in union]
+    candidates = {
+        "full": dict.fromkeys(sides, rows),
+        "union": dict.fromkeys(sides, shared),
+        "stance": {side: pair[0] for side, pair in plans.items()},
+    }
+    discount = identity.get("token_cache_discount", 0.0)
+    risk = identity.get("token_omission_chars", 32)
+    metrics = {}
+    for name, panels in candidates.items():
+        seen = set()
+        size = reusable = omitted = 0
+        for visible in panels.values():
+            note = SUBSET_NOTE if len(visible) < len(rows) else ""
+            prefix = note + serialize(dict(packet, evidence=visible), identity)
+            size += len(prefix)
+            omitted += len(rows) - len(visible)
+            if prefix in seen:
+                reusable += len(prefix)
+            seen.add(prefix)
+        metrics[name] = dict(chars=size, reusable_chars=reusable, omitted=omitted,
+                             score=size - discount * reusable + risk * omitted)
+    # Insertion order resolves exact ties in favour of the widest coverage.
+    choice = min(metrics, key=lambda name: metrics[name]["score"])
+    visible = candidates[choice]
+    audits = {}
+    for side, panel in visible.items():
+        included = [r["id"] for r in panel]
+        ids = set(included)
+        audits[side] = dict(plans[side][1], included=included,
+                            omitted=[r["id"] for r in rows if r["id"] not in ids])
+    return visible, audits, dict(choice=choice, candidates=metrics, cache_discount=discount,
+                                 omission_chars=risk)
