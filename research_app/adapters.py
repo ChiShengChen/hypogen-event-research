@@ -415,18 +415,22 @@ class Live(ModelAdapter):
         if not self.key or not self.identity["model"]:
             raise AdapterError("設定 RESEARCH_LLM_API_KEY 和 RESEARCH_LLM_MODEL 才能使用 live 模式")
         try:
+            messages = self._messages(schema, instruction, data)
             response = httpx.post(
                 self.identity["base_url"] + "/chat/completions",
                 headers={"Authorization": f"Bearer {self.key}"},
                 json={
                     "model": self.identity["model"],
                     "response_format": {"type": "json_object"},
-                    "messages": self._messages(schema, instruction, data),
+                    "messages": messages,
+                    **token_efficiency.cache_options(self.identity, messages, data),
                 },
                 timeout=180 if _long_generation(schema) else 30,
             )
             response.raise_for_status()
-            return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
+            body = response.json()
+            token_efficiency.record(self, schema, body.get("usage") if isinstance(body, dict) else None)
+            return schema.model_validate_json(body["choices"][0]["message"]["content"])
         except httpx.TimeoutException as exc:
             raise AdapterError("模型請求逾時") from exc
         except httpx.HTTPStatusError as exc:
@@ -493,7 +497,8 @@ class Codex(ModelAdapter):
                     "--disable", "shell_tool", "--disable", "multi_agent",
                     "--output-schema", str(schema_path), "--output-last-message", str(result_path),
                 ]
-                if search or self.audit:
+                capture = search or self.audit or hasattr(self, "token_receipts")
+                if capture:
                     command.append("--json")
                 if not search:
                     command += ["-c", 'web_search="disabled"']
@@ -506,7 +511,11 @@ class Codex(ModelAdapter):
                     capture_output=True, timeout=timeout,
                 )
                 events = [json.loads(line) for line in result.stdout.splitlines()
-                          if line.strip()] if search or self.audit else []
+                          if line.strip()] if capture else []
+                if hasattr(self, "token_receipts"):
+                    turns = [event.get("usage") for event in events if event.get("type") == "turn.completed"]
+                    for usage in turns or [None]:
+                        token_efficiency.record(self, schema, usage)
                 if self.audit:
                     self.audit(events)
                 if result.returncode:

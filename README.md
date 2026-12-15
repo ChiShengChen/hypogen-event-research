@@ -721,14 +721,22 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
-在啟動 API、MCP 或示範程式的環境設定 `RESEARCH_TOKEN_EFFICIENCY=on`，預設為 `off`。以下用 V20 搭配 Codex 啟動服務。
+[Token Efficiency V2 實驗與重算](research/token_efficiency/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v2` 啟用共用證據欄位、四立場前綴與建稿用量紀錄。V2 可與任一模型生成版本搭配。四份多段公告的 V20 四立場草稿合計，V2 相較 V1 的可見輸入減少 Live 9.90%、Codex 12.95%。這是離線輸入計數，實際回傳用量請查看原始報告的 `token_receipts`。
+
+| 環境變數值 | 工作台設定回傳 | 行為 |
+| --- | --- | --- |
+| `off`（預設） | `off` | 原始格式 |
+| `on` | `compact-v1` | 壓縮 JSON |
+| `v2` | `evidence-v2` | 壓縮 JSON、共用來源欄位、記錄用量 |
+
+在啟動 API、MCP 或示範程式的環境設定開關。以下用 V20 搭配 Codex 啟動 V2。
 
 ```bash
-RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=on \
+RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=v2 \
   python -m uvicorn research_app.api:app --host 127.0.0.1 --port 8000
 ```
 
-切換後重新啟動服務。查詢 `GET /workbench/config` 的 `token_efficiency`，確認為 `compact-v1` 或 `off`。開關獨立於生成版本，套用到 Live 和 Codex 的模型請求，包含 Codex 搜尋。離線 fixture 顯示 off。啟用後使用獨立的報告與供應鏈查詢快取，首次切換可能需要重新生成。關閉時沿用原快取身分。
+切換後重新啟動服務。查詢 `GET /workbench/config` 的 `token_efficiency`，確認使用的設定。開關獨立於生成版本，套用到 Live 和 Codex 的模型請求，包含 Codex 搜尋。離線 fixture 顯示 off。三種模式各自使用獨立的報告與供應鏈查詢快取，首次切換可能需要重新生成。關閉時沿用原快取身分。
 
 [第一版](research_app/token_efficiency.py)移除 JSON 分隔符旁的空白，schema 直接使用 Unicode。字串內的空白、引文、數字、欄位和驗證限制都保留。模型的閱讀格式會改變，答案品質仍需配對盲評。
 

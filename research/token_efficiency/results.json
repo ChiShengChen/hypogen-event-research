@@ -1,0 +1,345 @@
+{
+  "profiles": [
+    "off",
+    "compact-v1",
+    "evidence-v2"
+  ],
+  "v20": {
+    "asml-earnings": {
+      "live": {
+        "question_tokens": [
+          7482,
+          6657,
+          6371
+        ],
+        "stance_tokens": [
+          {
+            "total": 11944,
+            "common_prefix": 2984,
+            "repeated": 8952
+          },
+          {
+            "total": 10480,
+            "common_prefix": 2618,
+            "repeated": 7854
+          },
+          {
+            "total": 9336,
+            "common_prefix": 2332,
+            "repeated": 6996
+          }
+        ]
+      },
+      "codex": {
+        "question_tokens": [
+          5629,
+          5284,
+          4998
+        ],
+        "stance_tokens": [
+          {
+            "total": 9652,
+            "common_prefix": 2411,
+            "repeated": 7233
+          },
+          {
+            "total": 8776,
+            "common_prefix": 2192,
+            "repeated": 6576
+          },
+          {
+            "total": 7632,
+            "common_prefix": 1906,
+            "repeated": 5718
+          }
+        ]
+      }
+    },
+    "asml-q3": {
+      "live": {
+        "question_tokens": [
+          6117,
+          5393,
+          5151
+        ],
+        "stance_tokens": [
+          {
+            "total": 9136,
+            "common_prefix": 2282,
+            "repeated": 6846
+          },
+          {
+            "total": 7924,
+            "common_prefix": 1979,
+            "repeated": 5937
+          },
+          {
+            "total": 6956,
+            "common_prefix": 1737,
+            "repeated": 5211
+          }
+        ]
+      },
+      "codex": {
+        "question_tokens": [
+          4264,
+          4020,
+          3778
+        ],
+        "stance_tokens": [
+          {
+            "total": 6844,
+            "common_prefix": 1709,
+            "repeated": 5127
+          },
+          {
+            "total": 6220,
+            "common_prefix": 1553,
+            "repeated": 4659
+          },
+          {
+            "total": 5252,
+            "common_prefix": 1311,
+            "repeated": 3933
+          }
+        ]
+      }
+    },
+    "intel-high-na": {
+      "live": {
+        "question_tokens": [
+          4537,
+          3972,
+          3972
+        ],
+        "stance_tokens": [
+          {
+            "total": 5404,
+            "common_prefix": 1349,
+            "repeated": 4047
+          },
+          {
+            "total": 4612,
+            "common_prefix": 1151,
+            "repeated": 3453
+          },
+          {
+            "total": 4612,
+            "common_prefix": 1151,
+            "repeated": 3453
+          }
+        ]
+      },
+      "codex": {
+        "question_tokens": [
+          2684,
+          2599,
+          2599
+        ],
+        "stance_tokens": [
+          {
+            "total": 3112,
+            "common_prefix": 776,
+            "repeated": 2328
+          },
+          {
+            "total": 2908,
+            "common_prefix": 725,
+            "repeated": 2175
+          },
+          {
+            "total": 2908,
+            "common_prefix": 725,
+            "repeated": 2175
+          }
+        ]
+      }
+    },
+    "nvidia-h20": {
+      "live": {
+        "question_tokens": [
+          5035,
+          4412,
+          4224
+        ],
+        "stance_tokens": [
+          {
+            "total": 6868,
+            "common_prefix": 1715,
+            "repeated": 5145
+          },
+          {
+            "total": 5908,
+            "common_prefix": 1475,
+            "repeated": 4425
+          },
+          {
+            "total": 5156,
+            "common_prefix": 1287,
+            "repeated": 3861
+          }
+        ]
+      },
+      "codex": {
+        "question_tokens": [
+          3182,
+          3039,
+          2851
+        ],
+        "stance_tokens": [
+          {
+            "total": 4576,
+            "common_prefix": 1142,
+            "repeated": 3426
+          },
+          {
+            "total": 4204,
+            "common_prefix": 1049,
+            "repeated": 3147
+          },
+          {
+            "total": 3452,
+            "common_prefix": 861,
+            "repeated": 2583
+          }
+        ]
+      }
+    }
+  },
+  "llama": {
+    "off": {
+      "input_tokens": 36605,
+      "correct": 4,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 1,
+        "asml-q3": 1,
+        "intel-high-na": 1,
+        "nvidia-h20": 1
+      },
+      "pareto": false
+    },
+    "compact-v1": {
+      "input_tokens": 32718,
+      "correct": 6,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 2,
+        "asml-q3": 2,
+        "intel-high-na": 1,
+        "nvidia-h20": 1
+      },
+      "pareto": false
+    },
+    "evidence-v2": {
+      "input_tokens": 27194,
+      "correct": 6,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 2,
+        "asml-q3": 2,
+        "intel-high-na": 1,
+        "nvidia-h20": 1
+      },
+      "pareto": true
+    },
+    "v2_vs_v1": {
+      "gained": [
+        [
+          "asml-earnings",
+          "asml-q3:actual"
+        ],
+        [
+          "asml-q3",
+          "asml-annual:competition"
+        ],
+        [
+          "asml-q3",
+          "asml-q3:actual"
+        ]
+      ],
+      "lost": [
+        [
+          "asml-earnings",
+          "asml-calendar:calendar"
+        ],
+        [
+          "asml-q3",
+          "asml-annual:supplier"
+        ],
+        [
+          "asml-q3",
+          "asml-calendar:calendar"
+        ]
+      ]
+    }
+  },
+  "qwen": {
+    "off": {
+      "input_tokens": 42728,
+      "correct": 14,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 6,
+        "asml-q3": 3,
+        "intel-high-na": 2,
+        "nvidia-h20": 3
+      },
+      "pareto": false
+    },
+    "compact-v1": {
+      "input_tokens": 38841,
+      "correct": 14,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 4,
+        "asml-q3": 6,
+        "intel-high-na": 2,
+        "nvidia-h20": 2
+      },
+      "pareto": true
+    },
+    "evidence-v2": {
+      "input_tokens": 31859,
+      "correct": 12,
+      "total": 23,
+      "by_case": {
+        "asml-earnings": 4,
+        "asml-q3": 5,
+        "intel-high-na": 2,
+        "nvidia-h20": 1
+      },
+      "pareto": true
+    },
+    "v2_vs_v1": {
+      "gained": [
+        [
+          "asml-earnings",
+          "asml-q3:actual"
+        ],
+        [
+          "asml-q3",
+          "asml-annual:supplier"
+        ]
+      ],
+      "lost": [
+        [
+          "asml-earnings",
+          "asml-q1-2024:history"
+        ],
+        [
+          "asml-q3",
+          "asml-q3:actual"
+        ],
+        [
+          "asml-q3",
+          "high-na-order:order"
+        ],
+        [
+          "nvidia-h20",
+          "nvidia-10k:memory"
+        ]
+      ]
+    }
+  }
+}
