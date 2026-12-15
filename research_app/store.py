@@ -114,6 +114,7 @@ class Store:
         )
 
         active = active_forecast.configured(event.research_target, event.as_of)
+        active_key = "v23" if active and active.get("version") == 23 else "v22"
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
             from .supply_search import POLICY, enrich
@@ -146,7 +147,7 @@ class Store:
                 if reference["provider"] is None:
                     reference.pop("provider")
         request_key = hashlib.sha256(encode({
-            **({"v22": active} if active else {}),
+            **({active_key: active} if active else {}),
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
             **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
                 "explicit_event": baseline_event_at is not None} if candidates or baseline_event_at else {}),
@@ -176,7 +177,7 @@ class Store:
             payload = event.model_dump(mode="json")
         report = build_report(event, adapter, discovery=discovery)
         if active and (report["target"].casefold() == event.research_target.strip().casefold()):
-            report["v22"] = active
+            report[active_key] = active
             report["markdown"] = render(report)
         if report.get("v21", {}).get("failure") == "batch_failed":
             # An unavailable supplement must not poison the normal request cache.

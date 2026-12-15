@@ -1,4 +1,4 @@
-"""V22. One optional financial check, isolated from free-form discovery and stance review."""
+"""Optional financial checks, isolated from free-form discovery and stance review."""
 
 import re
 from datetime import date, datetime, timezone
@@ -6,10 +6,10 @@ from decimal import Decimal as D
 from decimal import localcontext
 from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from .earnings import EarningsError
-from .earnings_baseline import fmt, scenario_gap, statement
+from .earnings_baseline import KEY, fmt, scenario_gap, statement
 from .enrichment import digest
 from .forecast_translation import bridge, view
 from .schema import Amount, Nonempty, Schema
@@ -29,8 +29,18 @@ class Request(Schema):
     purpose: Literal["historical_replay", "live"] = "historical_replay"
     card_id: Nonempty | None = None
     period_end: date | None = None
-    budget: Annotated[int, Field(strict=True, ge=0, le=1)] = 1
+    strategy: Literal["v22", "v23"] = "v22"
+    budget: Annotated[int, Field(strict=True, ge=0, le=4)] = Field(
+        default_factory=lambda data: 4 if data.get("strategy") == "v23" else 1
+    )
+    material_eps: Annotated[Amount, Field(ge=0)] = D("0.01")
     cost_eps: Annotated[Amount, Field(ge=0)] = D(0)
+
+    @model_validator(mode="after")
+    def validate_budget(self):
+        if self.strategy == "v22" and (self.budget > 1 or self.material_eps != D(".01")):
+            raise ValueError("多步預算與 EPS 判斷幅度只適用於 V23")
+        return self
 
 
 def unique(rows):
@@ -162,13 +172,16 @@ def context(rows, as_of, period_end):
     return event, previous, base, history
 
 
-def predict(request, as_of):
-    """Select first. Only then read the chosen current-quarter signal."""
+def predict(request, as_of, *, reference=None):
+    """Select before observing. Version 22 keeps its single-read contract."""
     with localcontext() as ctx:
         ctx.prec = 60
         book = request.snapshot
         event, previous, base, history = context(visible(request, as_of), as_of, request.period_end)
         ranking, trace = policy(history, event.fp, request.cost_eps)
+        if request.strategy == "v23":
+            from .sequential_forecast import run
+            return run(request, as_of, event, previous, base, history, ranking, trace, reference)
         chosen = None
         stop = None
         if not ranking:
@@ -223,7 +236,7 @@ def predict(request, as_of):
 
 def countercheck(result):
     """Operating income is unchanged on the line Δ gross profit = Δ operating expenses."""
-    if not result["selected"] or result["stop"]:
+    if not result["selected"] or (result["version"] == 22 and result["stop"]):
         return None
     rows = result["rows"]
     if result["selected"] == "opex":
@@ -253,7 +266,17 @@ def preview(report, request):
         card = next((c for c in data["cards"] if c["id"] == request.card_id), None)
         if not card:
             raise EarningsError("找不到原題")
-    result = predict(request, datetime.fromisoformat(report["as_of"]))
+    reference = None
+    if request.strategy == "v23" and request.period_end:
+        key = dict(issuer=book.issuer, period_end=request.period_end.isoformat(), duration="quarter",
+                   basis="US_GAAP", scope="consolidated", currency="USD")
+        matches = [b["references"]["consensus"]["eps"] for b in data.get("baselines", [])
+                   if all(b["key"].get(k) == key[k] for k in ("issuer", *KEY))
+                   and b["references"].get("consensus", {}).get("eps")]
+        reference = unique(matches)
+        if len(matches) > 1:
+            raise EarningsError("多份同口徑的共識未能唯一比對，請先確認")
+    result = predict(request, datetime.fromisoformat(report["as_of"]), reference=reference)
     result["countercheck"] = countercheck(result)
     result.update(report_id=report.get("report_id"), revision=report.get("revision"))
     if card:
@@ -489,7 +512,13 @@ def resolve(forecast, snapshot, *, registered_at=None):
         key: residuals[key]["vs_baseline"] for key in ("gross_profit", "opex", "operating_income")
     }
     direction = None
-    if forecast["selected"] and not forecast["stop"]:
+    if forecast.get("version") == 23:
+        from .sequential_forecast import outcome
+        extra = outcome(forecast, target, residuals)
+        direction = extra["driver_directions"].get(forecast["selected"])
+    else:
+        extra = {}
+    if forecast.get("version") != 23 and forecast["selected"] and not forecast["stop"]:
         driver = forecast["selected"]
         expected, observed = D(forecast["rows"][driver]["delta"]), D(residuals[driver]["vs_baseline"])
         direction = (
@@ -498,6 +527,7 @@ def resolve(forecast, snapshot, *, registered_at=None):
             else ("same" if expected * observed > 0 else "opposite")
         )
     return dict(
+        **extra,
         source=snapshot.source(target),
         snapshot_sha256=snapshot.sha256,
         operating_bridge=operating_bridge,
@@ -620,6 +650,8 @@ def configured(target, as_of):
     import os
     from pathlib import Path
 
+    strategy = os.getenv("RESEARCH_FORECAST_STRATEGY", "v22").strip()
+    version = {"version": 23} if strategy == "v23" else {}
     root = os.getenv("RESEARCH_V22_SEC_DIR", "").strip()
     ticker = (target or "").strip().upper()
     if not root or not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,11}", ticker):
@@ -633,21 +665,38 @@ def configured(target, as_of):
         book = Snapshot.model_validate_json(path.read_bytes())
         if ticker != book.issuer:
             raise ValueError
-        result = predict(Request(snapshot=book, purpose="live"), as_of)
+        if strategy == "v23":
+            try:
+                spec = Request(snapshot=book, purpose="live", strategy=strategy,
+                               budget=int(os.getenv("RESEARCH_V23_BUDGET", "4")),
+                               cost_eps=os.getenv("RESEARCH_V23_COST_EPS", "0"),
+                               material_eps=os.getenv("RESEARCH_V23_MATERIAL_EPS", "0.01"))
+            except ValueError:
+                return {"version": 23, "stop": "請檢查 V23 次數、成本及 EPS 判斷幅度。"}
+        elif strategy == "v22":
+            spec = Request(snapshot=book, purpose="live")
+        else:
+            return {"stop": "RESEARCH_FORECAST_STRATEGY 僅支援 v22 或 v23。"}
+        result = predict(spec, as_of)
         result["countercheck"] = countercheck(result)
         return result
     except EarningsError as e:
-        return {"stop": str(e)}
+        return {**version, "stop": str(e)}
     except (ValueError, OSError):
-        return {"stop": "SEC 快照格式或代號不符，已保留原稿。"}
+        return {**version, "stop": "SEC 快照格式或代號不符，已保留原稿。"}
 
 
 def lines(result):
     if not result:
         return []
-    out = ["", "## V22 財報查證", "", result.get("question") or result["stop"]]
+    out = ["", f"## V{result.get('version', 22)} 財報查證", "", result.get("question") or result["stop"]]
     if result.get("rows"):
         out.append(result["notice"])
+        if result.get("version") == 23:
+            out.append(f"比較目標 {result['target_eps']} 美元，判斷幅度 ±{result['band_eps']} 美元。")
+            for step in result["steps"]:
+                msg = step["value"].get("failure") or step["question"]
+                out.append(f"- 第 {step['number']} 步　{step['label']}，EPS {step['before']} → {step['after']}。{msg}")
         for k, label in [
             ("revenue", "營收"),
             ("gross_profit", "毛利"),
