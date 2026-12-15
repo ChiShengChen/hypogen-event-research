@@ -1,0 +1,1695 @@
+{
+  "off": {
+    "trace": [
+      "16d35471035252864262e544c0cd22580a2cd5ec902aed3c1b0321ac33002cac",
+      "89b6c733c9d1f83f33170cf00e3d688948a54fe44194df95e7a9b8472ab94af6",
+      "f77e208f021a3a8e836216c966eafe9f992726a2c57fe4c912891a9ced2149dc",
+      "9a4d6a32cabfcee975fd6bf582e0d8e3f8d52c01595818d3beff2c43314120cc",
+      "587ce302168c09d4b720b6e0a20984fbe0587b57c14a2c1935d25780e9d7e465"
+    ],
+    "usage": {
+      "prompt_tokens": 17084,
+      "completion_tokens": 253,
+      "total_tokens": 17337
+    },
+    "audit": {
+      "drafts": {},
+      "flags": {},
+      "gaps": {
+        "bull": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修",
+        "base": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修",
+        "bear": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "wait": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      },
+      "errors": [],
+      "review": {},
+      "calls": 4,
+      "accepted": [],
+      "target": "ASML",
+      "market": {
+        "comparisons": [],
+        "implied": [],
+        "sensitivity": {},
+        "notes": [
+          "缺少同口徑事前市場共識與事件數值，預期差未知。",
+          "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+          "缺少對應單位經濟參數，保留文字翻轉條件。"
+        ]
+      },
+      "readings": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ]
+    },
+    "final": [
+      {
+        "stance": "bull",
+        "cases": [],
+        "evidence_gap": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      },
+      {
+        "stance": "base",
+        "cases": [],
+        "evidence_gap": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      },
+      {
+        "stance": "bear",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "wait",
+        "cases": [],
+        "evidence_gap": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      }
+    ],
+    "questions": {
+      "selected": [],
+      "rejected": [],
+      "top_tied": false,
+      "cutoff_tied": false,
+      "discrimination": true,
+      "pending": [],
+      "target": "ASML",
+      "horizon": "截至 2025 Q1 財報公布",
+      "event_type": "N/A",
+      "summary": "ASML 提前公布 2024 Q3 財報，毛利率上升 1",
+      "verified_sources": true,
+      "finance": {
+        "calculations": [
+          {
+            "label": "淨新增訂單季變化率",
+            "value": "-52.70%",
+            "formula": "(2,633 − 5,567) ÷ 5,567 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "Q3 EUV 訂單占比",
+            "value": "約 53.17%",
+            "formula": "1,400 ÷ 2,633 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+74.67百萬歐元",
+            "formula": "7467 × 1%",
+            "assumption": "「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.25億歐元",
+            "formula": "(300 + 350) ÷ 2 × 1%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "169億歐元",
+            "formula": "((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.9億歐元",
+            "formula": "(88 + 92) ÷ 2 × 1%",
+            "assumption": "「公司對 2024 Q4 的淨營收指引為 88 至 92 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.7億歐元",
+            "formula": "(67 + 73) ÷ 2 × 1%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "35.35億歐元",
+            "formula": "((67 + 73) ÷ 2) × ((50 + 51) ÷ 2)%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.5億歐元",
+            "formula": "(300 + 400) ÷ 2 × 1%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "192.5億歐元",
+            "formula": "((300 + 400) ÷ 2) × ((54 + 56) ÷ 2)%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "gaps": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+      ],
+      "candidate_count": 0,
+      "reviewed_count": 0,
+      "limit": 6,
+      "action": "stop"
+    }
+  },
+  "v2": {
+    "trace": [
+      "16691b2115bc86cb8cc318bc2bd7f2026250cd2fcd5c9b7176aeef0dbe1a6c68",
+      "1f0da0865395307a9a04ba8358a36dc06d56e73c62c910775ca7d962343f6aa8",
+      "08af2222b340594ccf935f908b91e5ec6505746d268c61333c881173d89bd158",
+      "9fc118455aaec5bbcd5ceb0bbb1f0a0158bdc33931507e9cda7f109b64a14ea5",
+      "684f70d023174f93f9e71a81a127a82c347c63364c99fe715a91c55a09495ce0"
+    ],
+    "usage": {
+      "prompt_tokens": 14035,
+      "completion_tokens": 409,
+      "total_tokens": 14444
+    },
+    "audit": {
+      "drafts": {},
+      "flags": {},
+      "gaps": {
+        "bull": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修",
+        "base": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "bear": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "wait": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      },
+      "errors": [],
+      "review": {},
+      "calls": 4,
+      "accepted": [],
+      "target": "ASML",
+      "market": {
+        "comparisons": [],
+        "implied": [],
+        "sensitivity": {},
+        "notes": [
+          "缺少同口徑事前市場共識與事件數值，預期差未知。",
+          "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+          "缺少對應單位經濟參數，保留文字翻轉條件。"
+        ]
+      },
+      "readings": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ]
+    },
+    "final": [
+      {
+        "stance": "bull",
+        "cases": [],
+        "evidence_gap": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      },
+      {
+        "stance": "base",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "bear",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "wait",
+        "cases": [],
+        "evidence_gap": ">>ASML 提前公布 2024 Q3 財報。以當時可知資料研究未來兩季認列、盈利修"
+      }
+    ],
+    "questions": {
+      "selected": [],
+      "rejected": [],
+      "top_tied": false,
+      "cutoff_tied": false,
+      "discrimination": true,
+      "pending": [],
+      "target": "ASML",
+      "horizon": "截至 2025 Q1 財報公布",
+      "event_type": "財報揭露",
+      "summary": "ASML 提前公布 2024 Q3 財報，毛利率上升 1",
+      "verified_sources": true,
+      "finance": {
+        "calculations": [
+          {
+            "label": "淨新增訂單季變化率",
+            "value": "-52.70%",
+            "formula": "(2,633 − 5,567) ÷ 5,567 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "Q3 EUV 訂單占比",
+            "value": "約 53.17%",
+            "formula": "1,400 ÷ 2,633 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+74.67百萬歐元",
+            "formula": "7467 × 1%",
+            "assumption": "「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.25億歐元",
+            "formula": "(300 + 350) ÷ 2 × 1%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "169億歐元",
+            "formula": "((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.9億歐元",
+            "formula": "(88 + 92) ÷ 2 × 1%",
+            "assumption": "「公司對 2024 Q4 的淨營收指引為 88 至 92 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.7億歐元",
+            "formula": "(67 + 73) ÷ 2 × 1%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "35.35億歐元",
+            "formula": "((67 + 73) ÷ 2) × ((50 + 51) ÷ 2)%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.5億歐元",
+            "formula": "(300 + 400) ÷ 2 × 1%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "192.5億歐元",
+            "formula": "((300 + 400) ÷ 2) × ((54 + 56) ÷ 2)%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "gaps": [
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+      ],
+      "candidate_count": 0,
+      "reviewed_count": 0,
+      "limit": 6,
+      "action": "stop"
+    }
+  },
+  "v5": {
+    "trace": [
+      "1dbe4640b4f883cd6aca207e514bdadc1ceda9ae235780d1c60eeee94d0c7c20",
+      "0e6a7205078d1f4fa92e27c06161178b3d374e098f7d21ca9ee61eb706b686b3",
+      "4a6990b3f0c2da629239fc92dbf804efc4f4bcdd047d558a3febe2f6aa28aa14",
+      "53efecefb1045609ecc556d17dc302370971e9a64b0cc78d642f47abde02f634",
+      "684f70d023174f93f9e71a81a127a82c347c63364c99fe715a91c55a09495ce0"
+    ],
+    "usage": {
+      "prompt_tokens": 12901,
+      "completion_tokens": 419,
+      "total_tokens": 13320
+    },
+    "audit": {
+      "drafts": {},
+      "flags": {},
+      "gaps": {
+        "bull": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "base": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日",
+        "bear": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "wait": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      "errors": [],
+      "review": {},
+      "calls": 4,
+      "accepted": [],
+      "routing": {
+        "choice": "stance",
+        "candidates": {
+          "full": {
+            "chars": 15676,
+            "reusable_chars": 11757,
+            "omitted": 0,
+            "score": 15676.0
+          },
+          "union": {
+            "chars": 15132,
+            "reusable_chars": 11349,
+            "omitted": 4,
+            "score": 15260.0
+          },
+          "stance": {
+            "chars": 13138,
+            "reusable_chars": 3437,
+            "omitted": 9,
+            "score": 13426.0
+          }
+        },
+        "cache_discount": 0.0,
+        "omission_chars": 32,
+        "marginal": {
+          "value_chars": 160,
+          "steps": [
+            {
+              "offers": [
+                {
+                  "id": "asml-annual:competition",
+                  "new": {
+                    "bull": [
+                      "competition"
+                    ],
+                    "base": [
+                      "competition"
+                    ],
+                    "wait": [
+                      "competition"
+                    ]
+                  },
+                  "units": 3,
+                  "delta_score": 942.0,
+                  "net": -462.0
+                },
+                {
+                  "id": "asml-annual:supplier",
+                  "new": {
+                    "bull": [
+                      "supply"
+                    ],
+                    "base": [
+                      "supply"
+                    ],
+                    "bear": [
+                      "supply"
+                    ],
+                    "wait": [
+                      "supply"
+                    ]
+                  },
+                  "units": 4,
+                  "delta_score": 1125.0,
+                  "net": -485.0
+                },
+                {
+                  "id": "high-na-order:order",
+                  "new": {
+                    "base": [],
+                    "bear": []
+                  },
+                  "units": 0,
+                  "delta_score": 892.0,
+                  "net": -892.0
+                }
+              ],
+              "restored": null
+            }
+          ],
+          "final": {
+            "chars": 13138,
+            "reusable_chars": 3437,
+            "omitted": 9,
+            "score": 13426.0
+          }
+        }
+      },
+      "stance_evidence": {
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ]
+          },
+          "fallback": null
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-annual:competition": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        }
+      },
+      "target": "ASML",
+      "market": {
+        "comparisons": [],
+        "implied": [],
+        "sensitivity": {},
+        "notes": [
+          "缺少同口徑事前市場共識與事件數值，預期差未知。",
+          "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+          "缺少對應單位經濟參數，保留文字翻轉條件。"
+        ]
+      },
+      "readings": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ]
+    },
+    "final": [
+      {
+        "stance": "bull",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "base",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日"
+      },
+      {
+        "stance": "bear",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "wait",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      }
+    ],
+    "questions": {
+      "selected": [],
+      "rejected": [],
+      "top_tied": false,
+      "cutoff_tied": false,
+      "discrimination": true,
+      "pending": [],
+      "target": "ASML",
+      "horizon": "截至 2025 Q1 財報公布",
+      "event_type": "財報揭露",
+      "summary": "ASML 提前公布 2024 Q3 財報，毛利率上升 1",
+      "verified_sources": true,
+      "finance": {
+        "calculations": [
+          {
+            "label": "淨新增訂單季變化率",
+            "value": "-52.70%",
+            "formula": "(2,633 − 5,567) ÷ 5,567 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "Q3 EUV 訂單占比",
+            "value": "約 53.17%",
+            "formula": "1,400 ÷ 2,633 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+74.67百萬歐元",
+            "formula": "7467 × 1%",
+            "assumption": "「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.25億歐元",
+            "formula": "(300 + 350) ÷ 2 × 1%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "169億歐元",
+            "formula": "((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.9億歐元",
+            "formula": "(88 + 92) ÷ 2 × 1%",
+            "assumption": "「公司對 2024 Q4 的淨營收指引為 88 至 92 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.7億歐元",
+            "formula": "(67 + 73) ÷ 2 × 1%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "35.35億歐元",
+            "formula": "((67 + 73) ÷ 2) × ((50 + 51) ÷ 2)%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.5億歐元",
+            "formula": "(300 + 400) ÷ 2 × 1%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "192.5億歐元",
+            "formula": "((300 + 400) ÷ 2) × ((54 + 56) ÷ 2)%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "gaps": [
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+      ],
+      "candidate_count": 0,
+      "reviewed_count": 0,
+      "limit": 6,
+      "action": "stop"
+    }
+  },
+  "v6": {
+    "trace": [
+      "1dbe4640b4f883cd6aca207e514bdadc1ceda9ae235780d1c60eeee94d0c7c20",
+      "0e6a7205078d1f4fa92e27c06161178b3d374e098f7d21ca9ee61eb706b686b3",
+      "d8fb509afc53dfad3ac2b90705cccff0a9def60a5ac530f9dabb39b6dbcdfd57",
+      "53efecefb1045609ecc556d17dc302370971e9a64b0cc78d642f47abde02f634",
+      "684f70d023174f93f9e71a81a127a82c347c63364c99fe715a91c55a09495ce0"
+    ],
+    "usage": {
+      "prompt_tokens": 12970,
+      "completion_tokens": 419,
+      "total_tokens": 13389
+    },
+    "audit": {
+      "drafts": {},
+      "flags": {},
+      "gaps": {
+        "bull": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "base": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日",
+        "bear": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "wait": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      "errors": [],
+      "review": {},
+      "calls": 4,
+      "accepted": [],
+      "routing": {
+        "choice": "stance",
+        "candidates": {
+          "full": {
+            "chars": 15676,
+            "reusable_chars": 11757,
+            "omitted": 0,
+            "score": 15676.0
+          },
+          "union": {
+            "chars": 15132,
+            "reusable_chars": 11349,
+            "omitted": 4,
+            "score": 15260.0
+          },
+          "stance": {
+            "chars": 13138,
+            "reusable_chars": 3437,
+            "omitted": 9,
+            "score": 13426.0
+          }
+        },
+        "cache_discount": 0.0,
+        "omission_chars": 32,
+        "allocation": {
+          "budget": 128,
+          "spent": {
+            "bull": 0,
+            "base": 0,
+            "bear": 72,
+            "wait": 0
+          },
+          "remaining": 56,
+          "steps": [
+            {
+              "stance": "bear",
+              "id": "asml-annual:supplier",
+              "added": [
+                "supply"
+              ],
+              "units": 1,
+              "tokens": 72
+            }
+          ],
+          "encoding": "o200k_base",
+          "format": "codex",
+          "stop": "budget"
+        }
+      },
+      "stance_evidence": {
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ]
+          },
+          "fallback": null
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-annual:competition": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        }
+      },
+      "target": "ASML",
+      "market": {
+        "comparisons": [],
+        "implied": [],
+        "sensitivity": {},
+        "notes": [
+          "缺少同口徑事前市場共識與事件數值，預期差未知。",
+          "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+          "缺少對應單位經濟參數，保留文字翻轉條件。"
+        ]
+      },
+      "readings": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ]
+    },
+    "final": [
+      {
+        "stance": "bull",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "base",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日"
+      },
+      {
+        "stance": "bear",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "wait",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      }
+    ],
+    "questions": {
+      "selected": [],
+      "rejected": [],
+      "top_tied": false,
+      "cutoff_tied": false,
+      "discrimination": true,
+      "pending": [],
+      "target": "ASML",
+      "horizon": "截至 2025 Q1 財報公布",
+      "event_type": "財報揭露",
+      "summary": "ASML 提前公布 2024 Q3 財報，毛利率上升 1",
+      "verified_sources": true,
+      "finance": {
+        "calculations": [
+          {
+            "label": "淨新增訂單季變化率",
+            "value": "-52.70%",
+            "formula": "(2,633 − 5,567) ÷ 5,567 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "Q3 EUV 訂單占比",
+            "value": "約 53.17%",
+            "formula": "1,400 ÷ 2,633 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+74.67百萬歐元",
+            "formula": "7467 × 1%",
+            "assumption": "「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.25億歐元",
+            "formula": "(300 + 350) ÷ 2 × 1%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "169億歐元",
+            "formula": "((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.9億歐元",
+            "formula": "(88 + 92) ÷ 2 × 1%",
+            "assumption": "「公司對 2024 Q4 的淨營收指引為 88 至 92 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.7億歐元",
+            "formula": "(67 + 73) ÷ 2 × 1%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "35.35億歐元",
+            "formula": "((67 + 73) ÷ 2) × ((50 + 51) ÷ 2)%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.5億歐元",
+            "formula": "(300 + 400) ÷ 2 × 1%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "192.5億歐元",
+            "formula": "((300 + 400) ÷ 2) × ((54 + 56) ÷ 2)%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "gaps": [
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+      ],
+      "candidate_count": 0,
+      "reviewed_count": 0,
+      "limit": 6,
+      "action": "stop"
+    }
+  },
+  "v7": {
+    "trace": [
+      "11128f0661a5e78080b88fdca5774e8cdf1918168aeac60da5c4416a1a7b7a5b",
+      "0e6a7205078d1f4fa92e27c06161178b3d374e098f7d21ca9ee61eb706b686b3",
+      "4a6990b3f0c2da629239fc92dbf804efc4f4bcdd047d558a3febe2f6aa28aa14",
+      "53efecefb1045609ecc556d17dc302370971e9a64b0cc78d642f47abde02f634",
+      "684f70d023174f93f9e71a81a127a82c347c63364c99fe715a91c55a09495ce0"
+    ],
+    "usage": {
+      "prompt_tokens": 13067,
+      "completion_tokens": 419,
+      "total_tokens": 13486
+    },
+    "audit": {
+      "drafts": {},
+      "flags": {},
+      "gaps": {
+        "bull": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "base": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日",
+        "bear": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利",
+        "wait": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      "errors": [],
+      "review": {},
+      "calls": 4,
+      "accepted": [],
+      "routing": {
+        "choice": "stance",
+        "candidates": {
+          "full": {
+            "chars": 15676,
+            "reusable_chars": 11757,
+            "omitted": 0,
+            "score": 15676.0
+          },
+          "union": {
+            "chars": 15132,
+            "reusable_chars": 11349,
+            "omitted": 4,
+            "score": 15260.0
+          },
+          "stance": {
+            "chars": 13138,
+            "reusable_chars": 3437,
+            "omitted": 9,
+            "score": 13426.0
+          }
+        },
+        "cache_discount": 0.0,
+        "omission_chars": 32,
+        "allocation": {
+          "budget": 128,
+          "spent": {
+            "bull": 127,
+            "base": 0,
+            "bear": 0,
+            "wait": 0
+          },
+          "remaining": 1,
+          "steps": [
+            {
+              "stance": "bull",
+              "id": "asml-annual:competition",
+              "predicted_hits": 0.47664249198497366,
+              "net": 0.34964249198497366,
+              "tokens": 127
+            }
+          ],
+          "encoding": "o200k_base",
+          "cost_per_100": 0.1,
+          "format": "codex",
+          "stop": "budget"
+        }
+      },
+      "stance_evidence": {
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ]
+          },
+          "fallback": null
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-annual:competition": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          },
+          "fallback": null
+        }
+      },
+      "target": "ASML",
+      "market": {
+        "comparisons": [],
+        "implied": [],
+        "sensitivity": {},
+        "notes": [
+          "缺少同口徑事前市場共識與事件數值，預期差未知。",
+          "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+          "缺少對應單位經濟參數，保留文字翻轉條件。"
+        ]
+      },
+      "readings": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ]
+    },
+    "final": [
+      {
+        "stance": "bull",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "base",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，並在 2024 年 10 月 15日"
+      },
+      {
+        "stance": "bear",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      },
+      {
+        "stance": "wait",
+        "cases": [],
+        "evidence_gap": ">> ASML 提前公布 2024 Q3 財報，以當時可知資料研究未來兩季認列、盈利"
+      }
+    ],
+    "questions": {
+      "selected": [],
+      "rejected": [],
+      "top_tied": false,
+      "cutoff_tied": false,
+      "discrimination": true,
+      "pending": [],
+      "target": "ASML",
+      "horizon": "截至 2025 Q1 財報公布",
+      "event_type": "財報揭露",
+      "summary": "ASML 提前公布 2024 Q3 財報，毛利率上升 1",
+      "verified_sources": true,
+      "finance": {
+        "calculations": [
+          {
+            "label": "淨新增訂單季變化率",
+            "value": "-52.70%",
+            "formula": "(2,633 − 5,567) ÷ 5,567 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "Q3 EUV 訂單占比",
+            "value": "約 53.17%",
+            "formula": "1,400 ÷ 2,633 × 100%",
+            "assumption": "沿用事件指定的同單位數值，須核對輸入口徑。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+74.67百萬歐元",
+            "formula": "7467 × 1%",
+            "assumption": "「Q3 EUV 訂單約 14 億歐元,總淨營收 7,467 百萬歐元」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:actual"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.25億歐元",
+            "formula": "(300 + 350) ÷ 2 × 1%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "169億歐元",
+            "formula": "((300 + 350) ÷ 2) × ((51 + 53) ÷ 2)%",
+            "assumption": "「ASML 指引 2025 年淨營收 300 至 350 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.9億歐元",
+            "formula": "(88 + 92) ÷ 2 × 1%",
+            "assumption": "「公司對 2024 Q4 的淨營收指引為 88 至 92 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q3:guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+0.7億歐元",
+            "formula": "(67 + 73) ÷ 2 × 1%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "35.35億歐元",
+            "formula": "((67 + 73) ÷ 2) × ((50 + 51) ÷ 2)%",
+            "assumption": "「2024 年 7 月 17 日 ASML 預計 2024 Q3 的淨營收為 67 至 73 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-q2-2024:q3-guidance"
+            ]
+          },
+          {
+            "label": "毛利率上升 1 個百分點的毛利增量",
+            "value": "+3.5億歐元",
+            "formula": "(300 + 400) ÷ 2 × 1%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」區間取算術中點，不代表市場共識。營收與其他條件固定，下調同幅時影響反向。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          },
+          {
+            "label": "毛利試算",
+            "value": "192.5億歐元",
+            "formula": "((300 + 400) ÷ 2) × ((54 + 56) ÷ 2)%",
+            "assumption": "「2022 年投資者日的 2025 年市場機會模型為年營收約 300 至 400 億歐元」假設相鄰的營收與利潤率屬同期間、同範圍與同會計口徑。區間取中點，仍須核對原文。",
+            "evidence_ids": [
+              "asml-investor-day:outlook"
+            ]
+          }
+        ],
+        "gaps": []
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "gaps": [
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+      ],
+      "candidate_count": 0,
+      "reviewed_count": 0,
+      "limit": 6,
+      "action": "stop"
+    }
+  }
+}
