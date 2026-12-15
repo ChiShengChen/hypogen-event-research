@@ -208,12 +208,18 @@ def collect(engine, context):
     packet["evidence"] = evidence
     sources = {r["id"]: r["quote"] for r in evidence}
     drafts, gaps, flags, errors = {}, {}, {}, []
-    selective = engine.identity.get("token_efficiency") == token_efficiency.V3
+    profile = engine.identity.get("token_efficiency")
+    selective = profile in (token_efficiency.V3, token_efficiency.V4)
+    routing = None
     selections = {}
     if evidence:
+        if profile == token_efficiency.V4:
+            panels, selections, routing = stance_evidence.route(packet, STANCE_LABELS, engine.identity)
         for side in STANCE_LABELS:
             visible = evidence
-            if selective:
+            if routing:
+                visible = panels[side]
+            elif selective:
                 visible, selections[side] = stance_evidence.select(packet, side)
             instruction = DRAFT
             if len(visible) < len(evidence):
@@ -269,6 +275,8 @@ def collect(engine, context):
     audit = dict(drafts=raw, flags=flags, gaps=gaps, errors=errors,
                  review={s: i.model_dump(mode="json") for s, i in decisions.items()},
                  calls=(4 if evidence else 0) + int(review is not None), accepted=list(accepted))
+    if routing:
+        audit["routing"] = routing
     if selective:
         audit["stance_evidence"] = selections
     if extract:

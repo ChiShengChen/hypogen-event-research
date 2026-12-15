@@ -1,0 +1,2773 @@
+{
+  "cases": {
+    "asml-earnings": {
+      "codex": {
+        "compact-v1": {
+          "input_tokens": 8776,
+          "prefix_overlap": 6576
+        },
+        "evidence-v2": {
+          "input_tokens": 7632,
+          "prefix_overlap": 5718
+        },
+        "first": {
+          "input_tokens": 6030,
+          "prefix_overlap": 4061
+        },
+        "off": {
+          "input_tokens": 9652,
+          "prefix_overlap": 7233
+        },
+        "random": {
+          "input_tokens": 6488,
+          "prefix_overlap": 2018
+        },
+        "stance-v3": {
+          "input_tokens": 6667,
+          "prefix_overlap": 3217
+        },
+        "union": {
+          "input_tokens": 7416,
+          "prefix_overlap": 5556
+        }
+      },
+      "first": {
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ]
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance"
+          ]
+        },
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance"
+          ]
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance"
+          ]
+        }
+      },
+      "live": {
+        "compact-v1": {
+          "input_tokens": 10480,
+          "prefix_overlap": 7854
+        },
+        "evidence-v2": {
+          "input_tokens": 9336,
+          "prefix_overlap": 6996
+        },
+        "first": {
+          "input_tokens": 7734,
+          "prefix_overlap": 5339
+        },
+        "off": {
+          "input_tokens": 11944,
+          "prefix_overlap": 8952
+        },
+        "random": {
+          "input_tokens": 8192,
+          "prefix_overlap": 3296
+        },
+        "stance-v3": {
+          "input_tokens": 8371,
+          "prefix_overlap": 4495
+        },
+        "union": {
+          "input_tokens": 9120,
+          "prefix_overlap": 6834
+        }
+      },
+      "random": {
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history"
+          ]
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ]
+        },
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ]
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-investor-day:outlook"
+          ]
+        }
+      },
+      "routes": {
+        "0": "stance-v3",
+        "0.2": "stance-v3",
+        "0.3": "union",
+        "0.5": "union",
+        "0.9": "union"
+      },
+      "selection": {
+        "base": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ]
+          }
+        },
+        "bear": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-annual:competition": [
+              "additional_lead"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ]
+          }
+        },
+        "bull": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          }
+        },
+        "wait": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "high-na-order:order",
+            "asml-q2-2024:q3-guidance",
+            "asml-q1-2024:history",
+            "asml-investor-day:outlook"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "protected": {
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-investor-day:outlook": [
+              "amount_or_rate"
+            ],
+            "asml-q1-2024:history": [
+              "amount_or_rate"
+            ],
+            "asml-q2-2024:q3-guidance": [
+              "amount_or_rate"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          }
+        }
+      }
+    },
+    "asml-q3": {
+      "codex": {
+        "compact-v1": {
+          "input_tokens": 6220,
+          "prefix_overlap": 4659
+        },
+        "evidence-v2": {
+          "input_tokens": 5252,
+          "prefix_overlap": 3933
+        },
+        "first": {
+          "input_tokens": 4516,
+          "prefix_overlap": 3034
+        },
+        "off": {
+          "input_tokens": 6844,
+          "prefix_overlap": 5127
+        },
+        "random": {
+          "input_tokens": 4875,
+          "prefix_overlap": 1665
+        },
+        "stance-v3": {
+          "input_tokens": 4812,
+          "prefix_overlap": 2752
+        },
+        "union": {
+          "input_tokens": 5252,
+          "prefix_overlap": 3933
+        }
+      },
+      "first": {
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition"
+          ]
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ]
+        },
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ]
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ]
+        }
+      },
+      "live": {
+        "compact-v1": {
+          "input_tokens": 7924,
+          "prefix_overlap": 5937
+        },
+        "evidence-v2": {
+          "input_tokens": 6956,
+          "prefix_overlap": 5211
+        },
+        "first": {
+          "input_tokens": 6220,
+          "prefix_overlap": 4312
+        },
+        "off": {
+          "input_tokens": 9136,
+          "prefix_overlap": 6846
+        },
+        "random": {
+          "input_tokens": 6579,
+          "prefix_overlap": 2943
+        },
+        "stance-v3": {
+          "input_tokens": 6516,
+          "prefix_overlap": 4030
+        },
+        "union": {
+          "input_tokens": 6956,
+          "prefix_overlap": 5211
+        }
+      },
+      "random": {
+        "base": {
+          "included": [
+            "asml-q3:actual",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ]
+        },
+        "bear": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "high-na-order:order"
+          ]
+        },
+        "bull": {
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ]
+        },
+        "wait": {
+          "included": [
+            "asml-q3:actual",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ]
+        }
+      },
+      "routes": {
+        "0": "stance-v3",
+        "0.2": "stance-v3",
+        "0.3": "evidence-v2",
+        "0.5": "evidence-v2",
+        "0.9": "evidence-v2"
+      },
+      "selection": {
+        "base": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier"
+          ],
+          "omitted": [
+            "asml-annual:competition",
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ]
+          }
+        },
+        "bear": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:competition",
+            "asml-annual:supplier"
+          ],
+          "omitted": [
+            "high-na-order:order"
+          ],
+          "protected": {
+            "asml-annual:competition": [
+              "additional_lead"
+            ],
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ]
+          }
+        },
+        "bull": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "omitted": [
+            "asml-annual:competition"
+          ],
+          "protected": {
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          }
+        },
+        "wait": {
+          "fallback": null,
+          "included": [
+            "asml-q3:actual",
+            "asml-q3:guidance",
+            "asml-release:statement",
+            "asml-calendar:calendar",
+            "asml-annual:supplier",
+            "high-na-order:order"
+          ],
+          "omitted": [
+            "asml-annual:competition"
+          ],
+          "protected": {
+            "asml-annual:supplier": [
+              "event_topic"
+            ],
+            "asml-calendar:calendar": [
+              "event_topic"
+            ],
+            "asml-q3:actual": [
+              "amount_or_rate"
+            ],
+            "asml-q3:guidance": [
+              "amount_or_rate",
+              "qualification",
+              "event_topic",
+              "baseline",
+              "rival",
+              "stance"
+            ],
+            "asml-release:statement": [
+              "event_topic"
+            ],
+            "high-na-order:order": [
+              "additional_lead"
+            ]
+          }
+        }
+      }
+    },
+    "intel-high-na": {
+      "codex": {
+        "compact-v1": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "evidence-v2": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "first": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "off": {
+          "input_tokens": 3112,
+          "prefix_overlap": 2328
+        },
+        "random": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "stance-v3": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        },
+        "union": {
+          "input_tokens": 2908,
+          "prefix_overlap": 2175
+        }
+      },
+      "first": {
+        "base": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "bear": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "bull": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "wait": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        }
+      },
+      "live": {
+        "compact-v1": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "evidence-v2": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "first": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "off": {
+          "input_tokens": 5404,
+          "prefix_overlap": 4047
+        },
+        "random": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "stance-v3": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        },
+        "union": {
+          "input_tokens": 4612,
+          "prefix_overlap": 3453
+        }
+      },
+      "random": {
+        "base": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "bear": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "bull": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        },
+        "wait": {
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ]
+        }
+      },
+      "routes": {
+        "0": "evidence-v2",
+        "0.2": "evidence-v2",
+        "0.3": "evidence-v2",
+        "0.5": "evidence-v2",
+        "0.9": "evidence-v2"
+      },
+      "selection": {
+        "base": {
+          "fallback": "short_packet",
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "rival"
+            ]
+          }
+        },
+        "bear": {
+          "fallback": "short_packet",
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "rival"
+            ]
+          }
+        },
+        "bull": {
+          "fallback": "short_packet",
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-order:order": [
+              "stance"
+            ]
+          }
+        },
+        "wait": {
+          "fallback": "short_packet",
+          "included": [
+            "high-na-order:order",
+            "high-na-delivery:delivery"
+          ],
+          "omitted": [],
+          "protected": {
+            "high-na-delivery:delivery": [
+              "additional_lead"
+            ],
+            "high-na-order:order": [
+              "stance"
+            ]
+          }
+        }
+      }
+    },
+    "nvidia-h20": {
+      "codex": {
+        "compact-v1": {
+          "input_tokens": 4204,
+          "prefix_overlap": 3147
+        },
+        "evidence-v2": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "first": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "off": {
+          "input_tokens": 4576,
+          "prefix_overlap": 3426
+        },
+        "random": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "stance-v3": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        },
+        "union": {
+          "input_tokens": 3452,
+          "prefix_overlap": 2583
+        }
+      },
+      "first": {
+        "base": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "bear": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "bull": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "wait": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        }
+      },
+      "live": {
+        "compact-v1": {
+          "input_tokens": 5908,
+          "prefix_overlap": 4425
+        },
+        "evidence-v2": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "first": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "off": {
+          "input_tokens": 6868,
+          "prefix_overlap": 5145
+        },
+        "random": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "stance-v3": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        },
+        "union": {
+          "input_tokens": 5156,
+          "prefix_overlap": 3861
+        }
+      },
+      "random": {
+        "base": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "bear": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "bull": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        },
+        "wait": {
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ]
+        }
+      },
+      "routes": {
+        "0": "evidence-v2",
+        "0.2": "evidence-v2",
+        "0.3": "evidence-v2",
+        "0.5": "evidence-v2",
+        "0.9": "evidence-v2"
+      },
+      "selection": {
+        "base": {
+          "fallback": "short_packet",
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:estimate": [
+              "amount_or_rate"
+            ],
+            "nvidia-8k:license": [
+              "event_topic",
+              "rival"
+            ]
+          }
+        },
+        "bear": {
+          "fallback": "short_packet",
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:estimate": [
+              "amount_or_rate",
+              "rival"
+            ],
+            "nvidia-8k:license": [
+              "event_topic"
+            ]
+          }
+        },
+        "bull": {
+          "fallback": "short_packet",
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:estimate": [
+              "amount_or_rate",
+              "stance"
+            ],
+            "nvidia-8k:license": [
+              "event_topic"
+            ]
+          }
+        },
+        "wait": {
+          "fallback": "short_packet",
+          "included": [
+            "nvidia-8k:estimate",
+            "nvidia-8k:license",
+            "nvidia-10k:foundry",
+            "nvidia-10k:memory"
+          ],
+          "omitted": [],
+          "protected": {
+            "nvidia-10k:foundry": [
+              "qualification",
+              "event_topic"
+            ],
+            "nvidia-10k:memory": [
+              "qualification"
+            ],
+            "nvidia-8k:estimate": [
+              "amount_or_rate"
+            ],
+            "nvidia-8k:license": [
+              "event_topic",
+              "stance"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "asml-earnings": {
+      "compact-v1": {
+        "hits": {
+          "llama": 8,
+          "qwen": 16
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "evidence-v2": {
+        "hits": {
+          "llama": 8,
+          "qwen": 16
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "first": {
+        "hits": {},
+        "missing": [
+          "bull/asml-q1-2024:history",
+          "bull/asml-investor-day:outlook",
+          "base/asml-q2-2024:q3-guidance",
+          "base/asml-q1-2024:history",
+          "base/asml-investor-day:outlook",
+          "bear/asml-q1-2024:history",
+          "bear/asml-investor-day:outlook",
+          "wait/asml-q1-2024:history",
+          "wait/asml-investor-day:outlook"
+        ],
+        "protected_missing": [
+          "bull/asml-q1-2024:history",
+          "bull/asml-investor-day:outlook",
+          "base/asml-q2-2024:q3-guidance",
+          "base/asml-q1-2024:history",
+          "base/asml-investor-day:outlook",
+          "bear/asml-q1-2024:history",
+          "bear/asml-investor-day:outlook",
+          "wait/asml-q1-2024:history",
+          "wait/asml-investor-day:outlook"
+        ]
+      },
+      "off": {
+        "hits": {
+          "llama": 4,
+          "qwen": 24
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "random": {
+        "hits": {},
+        "missing": [
+          "bull/asml-release:statement",
+          "bull/asml-annual:competition",
+          "base/asml-q3:guidance",
+          "base/asml-annual:competition",
+          "base/asml-investor-day:outlook",
+          "bear/asml-calendar:calendar",
+          "bear/asml-q2-2024:q3-guidance",
+          "wait/asml-calendar:calendar",
+          "wait/asml-q1-2024:history"
+        ],
+        "protected_missing": [
+          "bull/asml-release:statement",
+          "base/asml-q3:guidance",
+          "base/asml-investor-day:outlook",
+          "bear/asml-calendar:calendar",
+          "bear/asml-q2-2024:q3-guidance",
+          "wait/asml-calendar:calendar",
+          "wait/asml-q1-2024:history"
+        ]
+      },
+      "stance-v3": {
+        "hits": {
+          "llama": 9,
+          "qwen": 14
+        },
+        "missing": [
+          "bull/asml-annual:competition",
+          "bull/asml-annual:supplier",
+          "base/asml-annual:competition",
+          "base/asml-annual:supplier",
+          "base/high-na-order:order",
+          "bear/asml-annual:supplier",
+          "bear/high-na-order:order",
+          "wait/asml-annual:competition",
+          "wait/asml-annual:supplier"
+        ],
+        "protected_missing": []
+      },
+      "union": {
+        "hits": {
+          "llama": 12,
+          "qwen": 12
+        },
+        "missing": [
+          "bull/asml-annual:supplier",
+          "base/asml-annual:supplier",
+          "bear/asml-annual:supplier",
+          "wait/asml-annual:supplier"
+        ],
+        "protected_missing": []
+      }
+    },
+    "asml-q3": {
+      "compact-v1": {
+        "hits": {
+          "llama": 8,
+          "qwen": 24
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "evidence-v2": {
+        "hits": {
+          "llama": 8,
+          "qwen": 20
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "first": {
+        "hits": {},
+        "missing": [
+          "bull/high-na-order:order",
+          "base/asml-annual:supplier",
+          "base/high-na-order:order",
+          "bear/high-na-order:order",
+          "wait/high-na-order:order"
+        ],
+        "protected_missing": [
+          "bull/high-na-order:order",
+          "base/asml-annual:supplier",
+          "wait/high-na-order:order"
+        ]
+      },
+      "off": {
+        "hits": {
+          "llama": 4,
+          "qwen": 12
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "random": {
+        "hits": {},
+        "missing": [
+          "bull/asml-annual:competition",
+          "base/asml-q3:guidance",
+          "base/asml-release:statement",
+          "bear/asml-annual:supplier",
+          "wait/asml-q3:guidance"
+        ],
+        "protected_missing": [
+          "base/asml-q3:guidance",
+          "base/asml-release:statement",
+          "bear/asml-annual:supplier",
+          "wait/asml-q3:guidance"
+        ]
+      },
+      "stance-v3": {
+        "hits": {
+          "llama": 5,
+          "qwen": 17
+        },
+        "missing": [
+          "bull/asml-annual:competition",
+          "base/asml-annual:competition",
+          "base/high-na-order:order",
+          "bear/high-na-order:order",
+          "wait/asml-annual:competition"
+        ],
+        "protected_missing": []
+      },
+      "union": {
+        "hits": {
+          "llama": 8,
+          "qwen": 20
+        },
+        "missing": [],
+        "protected_missing": []
+      }
+    },
+    "intel-high-na": {
+      "compact-v1": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "evidence-v2": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "first": {
+        "hits": {},
+        "missing": [],
+        "protected_missing": []
+      },
+      "off": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "random": {
+        "hits": {},
+        "missing": [],
+        "protected_missing": []
+      },
+      "stance-v3": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "union": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      }
+    },
+    "nvidia-h20": {
+      "compact-v1": {
+        "hits": {
+          "llama": 4,
+          "qwen": 8
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "evidence-v2": {
+        "hits": {
+          "llama": 4,
+          "qwen": 4
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "first": {
+        "hits": {},
+        "missing": [],
+        "protected_missing": []
+      },
+      "off": {
+        "hits": {
+          "llama": 4,
+          "qwen": 12
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "random": {
+        "hits": {},
+        "missing": [],
+        "protected_missing": []
+      },
+      "stance-v3": {
+        "hits": {
+          "llama": 4,
+          "qwen": 4
+        },
+        "missing": [],
+        "protected_missing": []
+      },
+      "union": {
+        "hits": {
+          "llama": 4,
+          "qwen": 4
+        },
+        "missing": [],
+        "protected_missing": []
+      }
+    }
+  },
+  "summary": {
+    "codex": {
+      "0": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 22108,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 17839,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 19244,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 16906,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 24184,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 17723,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 17839,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 19028,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 17839,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.2": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 18796.6,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 15693.6,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 16362.2,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 14535.4,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 20561.2,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 16034.8,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 15693.6,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 16178.6,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 15693.6,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.3": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 17140.9,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 14620.9,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 14921.3,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 13350.1,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 18749.8,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 15190.7,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 14620.9,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 14753.9,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 14753.9,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.5": {
+        "cost_vs_missing": [
+          "cost_oracle",
+          "evidence-v2",
+          "first",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 13829.5,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 11904.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 12039.5,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 10979.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 15127.0,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 13502.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 12475.5,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 11904.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 11904.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.9": {
+        "cost_vs_missing": [
+          "cost_oracle",
+          "evidence-v2",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 7206.7,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 6205.7,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 6275.9,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 6238.3,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 7881.4,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 10126.1,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 8184.7,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 6205.7,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 6205.7,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      }
+    },
+    "live": {
+      "0": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 28924,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 24655,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 26060,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 23722,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 33352,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 24539,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 24655,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 25844,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 24655,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.2": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 24590.2,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 21487.2,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 22155.8,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 20329.0,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 28354.0,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 21828.4,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 21487.2,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 21972.2,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 21487.2,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.3": {
+        "cost_vs_missing": [
+          "evidence-v2",
+          "first",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 22423.3,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 19903.3,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 20203.7,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 18632.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 25855.0,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 20473.1,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 19903.3,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 20036.3,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 20036.3,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.5": {
+        "cost_vs_missing": [
+          "cost_oracle",
+          "evidence-v2",
+          "first",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 18089.5,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 16164.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 16299.5,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 15239.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 20857.0,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 17762.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 16735.5,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 16164.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 16164.5,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      },
+      "0.9": {
+        "cost_vs_missing": [
+          "cost_oracle",
+          "evidence-v2",
+          "union",
+          "v4"
+        ],
+        "totals": {
+          "compact-v1": {
+            "cost": 9421.9,
+            "hits": {
+              "llama": 24,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "compact-v1",
+              "asml-q3": "compact-v1",
+              "intel-high-na": "compact-v1",
+              "nvidia-h20": "compact-v1"
+            },
+            "protected_missing": 0
+          },
+          "cost_oracle": {
+            "cost": 8420.9,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "evidence-v2": {
+            "cost": 8491.1,
+            "hits": {
+              "llama": 24,
+              "qwen": 48
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "evidence-v2",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          },
+          "first": {
+            "cost": 8453.5,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "first",
+              "asml-q3": "first",
+              "intel-high-na": "first",
+              "nvidia-h20": "first"
+            },
+            "protected_missing": 12
+          },
+          "off": {
+            "cost": 10861.0,
+            "hits": {
+              "llama": 16,
+              "qwen": 56
+            },
+            "missing": 0,
+            "plans": {
+              "asml-earnings": "off",
+              "asml-q3": "off",
+              "intel-high-na": "off",
+              "nvidia-h20": "off"
+            },
+            "protected_missing": 0
+          },
+          "random": {
+            "cost": 12341.3,
+            "hits": {},
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "random",
+              "asml-q3": "random",
+              "intel-high-na": "random",
+              "nvidia-h20": "random"
+            },
+            "protected_missing": 11
+          },
+          "stance-v3": {
+            "cost": 10399.9,
+            "hits": {
+              "llama": 22,
+              "qwen": 43
+            },
+            "missing": 14,
+            "plans": {
+              "asml-earnings": "stance-v3",
+              "asml-q3": "stance-v3",
+              "intel-high-na": "stance-v3",
+              "nvidia-h20": "stance-v3"
+            },
+            "protected_missing": 0
+          },
+          "union": {
+            "cost": 8420.9,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "union",
+              "intel-high-na": "union",
+              "nvidia-h20": "union"
+            },
+            "protected_missing": 0
+          },
+          "v4": {
+            "cost": 8420.9,
+            "hits": {
+              "llama": 28,
+              "qwen": 44
+            },
+            "missing": 4,
+            "plans": {
+              "asml-earnings": "union",
+              "asml-q3": "evidence-v2",
+              "intel-high-na": "evidence-v2",
+              "nvidia-h20": "evidence-v2"
+            },
+            "protected_missing": 0
+          }
+        }
+      }
+    }
+  }
+}
