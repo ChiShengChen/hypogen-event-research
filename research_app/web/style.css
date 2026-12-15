@@ -265,3 +265,17 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .joint-grid, .joint-edge { grid-template-columns:minmax(0,1fr); }
   .joint .item { padding:10px; }
 }
+
+.v17 { display: grid; gap: .85rem; min-width: 0; overflow-wrap: anywhere; }
+.v17-roles { display: grid; gap: .6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.v17-role { padding: .85rem; background: var(--canvas); border-radius: .65rem; border: 1px solid var(--border); }
+.v17-role.accepted { background: #ebf6e9; border-color: #bfdabb; }
+.v17-role[open] { grid-column: 1 / -1; }
+.v17-role summary span { float: right; color: var(--muted); font-size: .8rem; }
+.v17-role.accepted summary span { color: var(--green); font-weight: 700; }
+.v17 .badge { margin-left: .7rem; display: inline-block; }
+.v17-fact, .v17-checks { display: grid; gap: .65rem; min-width: 0; }
+.v17-fact label { display: grid; gap: .25rem; }
+.v17-fact input { width: 100%; min-width: 0; }
+.v17-fact button { justify-self: start; }
+@media (max-width: 840px) { .v17-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

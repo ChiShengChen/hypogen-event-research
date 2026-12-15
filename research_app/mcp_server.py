@@ -15,6 +15,7 @@ from . import mcp_benchmarks as benchmarks, mcp_guidance as guidance
 from .api import ArchivedMemoGuidance, FullRevenueRevisionCheck, RevenueRevisionCheck, create_app, default_store
 from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
+from .observations import Observation
 from .memo_export import printable, workbook
 from .schema import (
     ConsensusImport, EarningsBranch, Event, ForecastRegistration, ForecastResolution, Question, ResearchReview, Schema,
@@ -118,17 +119,29 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         if view == "full":
             return result
         fields = ("report_id", "revision", "parent_revision", "adapter", "target", "event_text", "as_of", "horizon", "claims",
-                  "hypotheses", "hypothesis_shortlist", "stance_cases", "assessment", "business_linkages",
+                  "hypotheses", "hypothesis_shortlist", "stance_cases", "competition", "assessment", "business_linkages",
                   "business_linkage_gap", "evidence")
         return {name: result[name] for name in fields if name in result}
 
     @mcp.tool()
     async def report_create(event: Event, request_id: str,
-                            generation: Literal["v12", "v16"] | None = None) -> dict[str, Any]:
+                            generation: Literal["v12", "v16", "v17"] | None = None) -> dict[str, Any]:
         """Generate research with the server default or a profile. Keep request_id stable across retries."""
         path = "/events" if generation is None else f"/events?generation={generation}"
         result = await post("report_create", request_id, path, serial(event))
         return result | {"report": await report_get(result["report_id"], result["revision"])}
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def report_observations(report_id: ReportID, revision: Revision) -> dict[str, Any]:
+        """List V17 tests, deadlines and separately recorded metric observations."""
+        return await request("GET", revision_path(report_id, revision) + "/observations")
+
+    @mcp.tool()
+    async def report_observe(report_id: ReportID, revision: Revision, observation: Observation,
+                             request_id: str) -> dict[str, Any]:
+        """Lock an analyst-supplied reading against a V17 metric. Cannot overwrite a previous value."""
+        return await post("report_observe", request_id, revision_path(report_id, revision) + "/observations",
+                          serial(observation))
 
     @mcp.tool()
     async def report_ask(report_id: ReportID, question: Question, request_id: str) -> dict[str, Any]:

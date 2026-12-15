@@ -3,6 +3,7 @@ from datetime import timezone
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcontext
 
 from .adapters import AdapterError
+from . import competing
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
 from .hypothesis_tree import selected_context
@@ -289,7 +290,13 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     ]
     if rejected:
         context["rejected_proposals"] = rejected
-    generated = adapter.hypotheses(context)
+    reviewed = getattr(adapter, "prompt_version", None) == 17
+    if reviewed:
+        generated, report["competition"] = competing.collect(adapter, context)
+        if not event.research_target and not report["model_inputs"]:
+            report["target"] = report["competition"]["target"]
+    else:
+        generated = adapter.hypotheses(context)
     hypotheses = generated.hypotheses
     ids = {claim["id"] for claim in context["claims"]}
     for hypothesis in hypotheses:
@@ -304,7 +311,7 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     limits = [entry.evidence_id for entry in generated.assessment.evidence_limits]
     if set(limits) - visible or len(set(limits)) != len(limits):
         raise AdapterError("模型摘要使用了不存在、不可見或重複的證據引用")
-    if visible and not limits:
+    if visible and not limits and not reviewed:
         raise AdapterError("模型摘要須說明對核心證據的判讀")
     if any(set(check.evidence_ids) - visible for check in generated.assessment.public_checks):
         raise AdapterError("公開查核點使用了不存在或不可見的證據引用")
@@ -316,15 +323,18 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
         if not name or not any(name in cited_text[ref] for ref in exposure.evidence_ids):
             raise AdapterError(f"供應鏈公司未見於所引來源：{exposure.company}")
     by_stance = {hypothesis.stance: hypothesis for hypothesis in hypotheses}
-    if len(by_stance) != len(hypotheses) or not {"bull", "bear"} <= by_stance.keys():
+    if len(by_stance) != len(hypotheses) or (not reviewed and not {"bull", "bear"} <= by_stance.keys()):
         raise AdapterError("模型必須分別提供一項多方及空方假說")
     for field in ("target", "horizon"):
         values = {getattr(hypothesis, field) for hypothesis in hypotheses}
+        if reviewed and not values:
+            continue
         if len(values) != 1:
             raise AdapterError("多空假說須使用相同的研究標的與期間")
         report[field] = values.pop()
     for field in ("mechanism", "prediction"):
-        if getattr(by_stance["bull"], field) == getattr(by_stance["bear"], field):
+        if ("bull" in by_stance and "bear" in by_stance and
+                getattr(by_stance["bull"], field) == getattr(by_stance["bear"], field)):
             raise AdapterError("多方與空方必須提出可區分的機制及預測")
     report["hypotheses"] = [hypothesis.model_dump() for hypothesis in hypotheses]
     complete_supply_chain(generated.assessment, report, cited_text)
@@ -348,8 +358,9 @@ def finish_report(event, adapter, report, discovery):
         report["discovery"] = discovery
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
+    competing.attach(report)
     report["hypothesis_shortlist"] = build_shortlist(report)
-    if event.perspective_count:
+    if event.perspective_count and report.get("competition", {}).get("calls") != 0:
         if not hasattr(adapter, "perspective_questions"):
             raise AdapterError("主動多立場提問需要模型模式；離線範例請將組數設為 0。")
         question_context = selected_context(report, []) | {"perspective_count": event.perspective_count}
@@ -402,6 +413,8 @@ def shortlist_lines(report, cite):
     note = ("V16 依預設先驗與查核前的聯合效用選取，允許保留判斷。查核後的選擇請見聯合決策。"
             if shortlist["selection_method"] == "joint_prior" else
             "依原稿欄位順序整理，先列至多三項；完整候選與原始假說保留。引用可追溯，推論待覆核。")
+    if "competition" in report:
+        note = "V17 僅列已覆核的假說。間接指標無法單獨判定成因。"
     lines = ["", "## 跨欄假說清單", "", note, ""]
 
     def card_lines(item):
@@ -416,6 +429,12 @@ def shortlist_lines(report, cite):
                            ("invalidation", "推翻條件")):
             if item.get(key):
                 lines.append(f"- {label}　{item[key]}")
+        if "flip" in item:
+            for k, label in (("rival", "競爭解釋"), ("discriminator", "判別觀察"), ("flip", "損益翻轉"),
+                             ("check_now", "立即查核"), ("reason", "覆核意見")):
+                lines.append(f"- {label}　{item[k]}")
+            tag = "代理指標" if item["proxy"] else "直接指標"
+            lines.append(f"- {tag}　{competing.rule_label(item['test'])}，覆核日 {item['review_by']}")
         if item["assumption_ids"]:
             lines.append("- 待查假設　" + "、".join(f"`{key}`" for key in item["assumption_ids"]))
         lines.extend(["- 引文　" + "、".join(cite(ref) for ref in item["evidence_ids"]), ""])
@@ -493,6 +512,7 @@ def render(report):
             f"{inputs['lots']:,} 批，稀釋 EPS 增量差 **"
             f"{Decimal(report['incremental_eps_delta']):+f} {inputs['currency']}/股**。"
         )
+    lines.extend(competing.summary_lines(report))
     lines.extend(shortlist_lines(report, cite))
     if checks := assessment["public_checks"]:
         lines.extend(["", "## 公開查核點", ""])

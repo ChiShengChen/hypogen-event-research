@@ -4,9 +4,11 @@
 
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [聯合決策](#聯合假說決策) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
+**[V17 · 四立場獨立生成與交叉覆核](research/adaptive_generation/v17/README.md)** · [下載 Costco 互動範例](research/adaptive_generation/v17/Costco_V17.html?raw=1) · [重播報告](research/adaptive_generation/v17/report.md)。四份草稿經覆核保留兩份。後續財報達到多方門檻，排在第一的基準情境未達。這次歷史重播僅供試用，尚待新事件盲評。
+
 **V16 查核成本實驗** · [八案機制預測、兩模型等 token 改寫與重算](research/adaptive_generation/cost/README.md) · [兩頁英文補充稿](research/adaptive_generation/cost/paper/main.pdf)。提醒模型先數查核欄位後，八案選擇與第一季趨勢規則完全一致。工作台維持原設定。
 
-**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16 可在同一個工作台試用。
+**假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16 與 V17 可在同一個工作台試用。
 
 **Joint Hypothesis Set Optimization** · [動態機率、依賴網路與停止條件](#聯合假說決策) · [ASML 試用與公式](research/joint_sets/README.md)
 
@@ -35,7 +37,7 @@
 
 ### 首選假說怎麼來
 
-模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12` 或 `?generation=v16` 覆寫，兩版使用不同快取。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
+模型模式在「新增分析」選擇生成版本，或以 `RESEARCH_HYPOTHESIS_VERSION=v16` 設定伺服器預設值。單次請求可用 `POST /events?generation=v12`、`?generation=v16` 或 `?generation=v17` 覆寫，三版使用不同快取。V17 的假說階段最多呼叫模型五次，分別起草多方、空方、基準與觀望，再交叉覆核。V16 要求比較競爭解釋與損益條件，依聯合效用選取假說。全部合格假說有反證後，可手動重新生成並保留原稿。四案精簡主假說盲評由 V12 勝兩案、V16 勝一案、一案分歧，因此維持 V12 預設。[方法、原票與限制](research/adaptive_generation/README.md)
 
 以下說明 V12 預設選擇規則。
 

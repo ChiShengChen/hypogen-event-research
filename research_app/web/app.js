@@ -250,7 +250,9 @@ function hypothesisShortlistBlock(report) {
   const section = node("section", null, "hypothesis-shortlist");
   section.setAttribute("aria-label", "跨欄假說清單");
   section.append(heading("跨欄假說清單", `先列 ${selected.length} 條 · 共 ${candidates.length} 條候選`),
-    node("p", shortlist.selection_method === "joint_prior"
+    node("p", shortlist.selection_method === "reviewed_mechanisms"
+      ? "V17 · 優先查核直接指標、明確門檻及較早可驗證的劇本。同類驅動延後。順位不代表獲利機率。"
+      : shortlist.selection_method === "joint_prior"
       ? "V16 依預設先驗及聯合效用選取。最新查核結果請見聯合決策。"
       : (report.adapter?.prompt_version === 12 ? "V12 · " : "") + "依原稿欄位順序整理；完整候選與原始假說保留。", "small"),
     node("p", "引用可追溯，推論待覆核。", "form-note"));
@@ -283,7 +285,8 @@ function hypothesisShortlistBlock(report) {
         ["可驗證預測", candidate.prediction], ["推翻條件", candidate.invalidation],
         ["公開查核", candidate.public_check], ["替代解釋", candidate.rival],
         ["區分方式", candidate.discriminator], ["比較基準出處", candidate.anchor_id],
-        ["原稿位置", locations.join("；")],
+        ["損益翻轉", candidate.flip], ["現在可查", candidate.check_now],
+        ["覆核意見", candidate.reason], ["原稿位置", locations.join("、")],
         ["待查假設", (candidate.assumption_ids || []).join("、")],
       ]));
       if (candidate.evidence_ids?.length) item.append(node("p", "來源證據", "small"), evidenceLinks(candidate.evidence_ids));
@@ -394,6 +397,7 @@ function renderOverview(body, report) {
   const intro = node("div", null, "thesis");
   intro.append(node("h2", "核心判斷"), node("p", assessment.thesis || "查閱報告全文以取得原始研究結論。"));
   body.append(intro, fields([["首要待查", assessment.key_gap], ["下一步", assessment.next_check]]));
+  if (report.competition) body.append(competingBlock(report));
   body.append(hypothesisShortlistBlock(report));
   if (report.perspective_questions?.length) {
     body.append(heading("多立場研究問題"));
@@ -931,7 +935,7 @@ function renderReport(report) {
   const synthetic = report.evidence?.some((item) => item.synthetic);
   const promptVersion = report.adapter?.prompt_version;
   $("#report-label").textContent = (synthetic ? "虛構示範" : "事件研究") +
-    ([12, 16].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
+    ([12, 16, 17].includes(promptVersion) ? " · 生成 V" + promptVersion : "");
   $("#report-title").textContent = report.target === "由事件與可見證據識別" ? "事件研究報告" : report.target;
   $("#event-text").textContent = report.event_text;
   $("#report-date").textContent = `截止 ${dateText(report.as_of)}`;
@@ -1042,6 +1046,7 @@ function selectInput(name) {
   });
   const simple = name === "simple";
   $("#simple-input").hidden = !simple;
+  showProfileNote();
   $("#json-input").hidden = simple;
   $("#intake").disabled = !simple;
   $("#cutoff").disabled = !simple;
@@ -1054,6 +1059,7 @@ function showDialog(payload, exercise = null) {
   $("#event-error").textContent = "";
   $("#event-form").reset();
   $("#generation-field").hidden = !state.config.generation;
+  showProfileNote();
   if (state.config.generation) {
     $("#generation").options[0].textContent = "沿用伺服器設定 · " + state.config.generation.toUpperCase();
   }
@@ -1071,6 +1077,20 @@ function eventInput() {
   if (!$("#json-input").hidden) return JSON.parse($("#event-json").value);
   const payload = { event_text: $("#intake").value.trim(), as_of: new Date($("#cutoff").value).toISOString() };
   payload.perspective_count = $("#perspective-count").valueAsNumber;
+  if (!$("#disclosure-input").hidden) {
+    const source = $("#disclosure-url").value.trim(), excerpt = $("#disclosure-quote").value.trim();
+    const published = $("#disclosure-date").value, seen = $("#disclosure-seen").value;
+    if (source || excerpt || published || seen) {
+      $("#disclosure-input").open = true;
+      if (!source.startsWith("https://") || !excerpt || !published || !seen)
+        throw new Error("請填妥 HTTPS 網址、原文、公開及取得時間。");
+      const published_at = new Date(published).toISOString(), obtained_at = new Date(seen).toISOString();
+      if (published_at > obtained_at || obtained_at > payload.as_of)
+        throw new Error("請確認公開時間不晚於取得時間，且取得時間不晚於研究截止時點。");
+      payload.documents = [{ id: "announcement", kind: "disclosure", source, published_at,
+        obtained_at, paragraphs: { excerpt } }];
+    }
+  }
   const target = $("#target").value.trim();
   const horizon = $("#horizon").value.trim();
   const mode = $("#search-mode").value;
@@ -1155,6 +1175,15 @@ $("#search-mode").addEventListener("change", (event) => {
     ? "請保留搜尋時間。截止後才取得的文件會被排除。"
     : "以公告日期的 UTC 日末作為歷史可得時點代理。";
 });
+function showProfileNote() {
+  const enabled = ($("#generation").value || state.config.generation) === "v17";
+  $("#profile-note").hidden = !enabled;
+  $("#disclosure-input").hidden = !enabled || $("#simple-input").hidden;
+  $("#disclosure-input").querySelectorAll("input,textarea").forEach(input => {
+    input.disabled = $("#disclosure-input").hidden;
+  });
+}
+$("#generation").addEventListener("change", showProfileNote);
 $("#event-form").addEventListener("submit", (event) => {
   event.preventDefault();
   $("#event-error").textContent = "";
@@ -1231,3 +1260,110 @@ async function boot() {
 }
 
 boot();
+
+function competingBlock(report) {
+  const audit = report.competition;
+  const block = node("section", null, "v17");
+  block.setAttribute("aria-label", "V17 交叉覆核");
+  block.append(heading("V17 · 四立場交叉覆核", "通過 " + audit.accepted.length + " / 4"));
+  const roles = { bull: "多方", base: "基準", bear: "空方", wait: "觀望" };
+  const summary = node("div", null, "v17-roles");
+  for (const [id, name] of Object.entries(roles)) {
+    const ok = audit.accepted.includes(id);
+    const result = node("details", null, "v17-role" + (ok ? " accepted" : ""));
+    const label = node("summary", name);
+    label.append(node("span", ok ? "保留" : "暫緩"));
+    result.append(label);
+    const review = audit.review[id];
+    result.append(fields([
+      ["原稿", audit.drafts[id]?.title], ["初稿待核數字", audit.flags[id]?.join("、")],
+      ["處理理由", audit.gaps[id] || review?.reason], ["查核方式", review?.discriminator],
+      ["損益翻轉", review?.flip], ["先查", review?.check_now],
+    ]));
+    for (const edit of review?.patches || []) {
+      if (!ok) continue;
+      const patch = node("details");
+      patch.append(node("summary", "修訂 · " + edit.field),
+        fields([["原文", audit.drafts[id][edit.field]], ["修訂", edit.value]]));
+      result.append(patch);
+    }
+    summary.append(result);
+  }
+  block.append(summary, node("p", "展開立場可查看修補內容與暫緩理由。假說階段呼叫 " + audit.calls + " 次。", "small"));
+  const prices = node("details", null, "item");
+  prices.append(node("summary", "財務情境與市場預期差"),
+    node("p", "僅依已提供的財務假設試算，不能據此判定調整已反映於市場。", "small"));
+  for (const line of audit.readings) prices.append(node("p", line));
+  block.append(prices);
+  if (report.report_id && audit.accepted.length) {
+    const checks = node("div", null, "v17-checks");
+    block.append(checks);
+    const path = "/reports/" + encodeURIComponent(report.report_id) + "/revisions/" + report.revision + "/observations";
+    refreshChecks(checks, path, roles);
+  }
+  return block;
+}
+
+async function refreshChecks(box, path, roles) {
+  const status = { manual: "人工判讀", pending: "待揭露", overdue: "逾期未核", met: "達門檻", missed: "未達門檻" };
+  const op = { gt: ">", lt: "<", eq: "=", le: "≤", ge: "≥" };
+  let rows;
+  try {
+    rows = (await request(path)).items;
+  } catch (error) {
+    box.replaceChildren(node("p", error.message, "notice"));
+    return;
+  }
+  box.replaceChildren(node("h3", "公開指標追蹤"));
+  for (const row of rows) {
+    const test = row.test;
+    const line = node("details", null, "item");
+    const label = node("summary", roles[row.stance] + " · " + row.metric +
+      (test ? " " + op[test.op] + " " + test.threshold + test.unit : ""));
+    label.append(node("span", status[row.status], "badge"));
+    line.append(label, fields([["期間", row.period], ["覆核期限", row.due], ["預定來源", row.source],
+      ["性質", row.proxy ? "代理指標，無法單獨證明因果" : "直接指標，仍須確認歸因"]]));
+    if (row.resolution) {
+      const fact = row.resolution.observation;
+      line.append(fields([["觀察值", fact.value + fact.unit], ["公布時間", dateText(fact.published_at)],
+        ["來源", fact.source], ["摘錄", fact.excerpt], ["登錄時間", dateText(row.resolution.recorded_at)]]));
+    } else if (test) {
+      const form = node("form", null, "v17-fact");
+      const inputs = [
+        ["value", "實際值（" + test.unit + "）", "number"], ["published", "公布時間（當地時區）", "datetime-local"],
+        ["source", "公開來源 HTTPS 網址", "url"], ["excerpt", "可核對數值的原文", "text"],
+      ];
+      for (const [name, prompt, type] of inputs) {
+        const label = node("label", prompt);
+        const field = node("input");
+        field.type = type;
+        field.name = name;
+        field.required = true;
+        if (type === "number") field.step = "any";
+        label.append(field);
+        form.append(label);
+      }
+      const save = node("button", "確認同口徑並鎖定紀錄", "button primary");
+      save.type = "submit";
+      const error = node("p", "", "form-note");
+      error.setAttribute("role", "alert");
+      form.append(node("p", "請先核對原文與期間。寫入後無法改寫。系統不會抓取或驗證網址。", "small"), save, error);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        save.disabled = true;
+        const data = new FormData(form);
+        try {
+          await request(path, { card_id: row.card_id, metric: row.metric, period: row.period, unit: test.unit,
+            value: data.get("value"), published_at: new Date(data.get("published")).toISOString(),
+            source: data.get("source"), excerpt: data.get("excerpt") });
+          await refreshChecks(box, path, roles);
+        } catch (err) {
+          error.textContent = err.message;
+          save.disabled = false;
+        }
+      });
+      line.append(form);
+    }
+    box.append(line);
+  }
+}

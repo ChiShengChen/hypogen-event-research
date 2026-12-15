@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hypogen V17｜Costco 調高會費後，能留住多少獲利？</title>
+<style>
+:root{--ink:#142e2c;--green:#0e6758;--grey:#586660;--line:#d5ded7;--wash:#f3f5ef;--hot:#a34023}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);font:16px/1.75 system-ui,"Noto Sans TC",sans-serif;color:var(--ink)}
+a{color:var(--green);text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4.6vw,3.5rem);line-height:1.29;letter-spacing:-.04em;max-width:850px;margin:19px 0 18px}
+h2{font-size:1.4rem;line-height:1.45;margin-bottom:12px}h3{font-size:1.08rem}header,footer,main{width:min(1100px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:19px 0;color:var(--green)}header b{font-size:20px;letter-spacing:-.04em}
+.hero{background:#112f2d;color:white;padding:clamp(23px,4.7vw,54px);border-radius:22px;position:relative;overflow:hidden}
+.hero p{max-width:810px;color:#dce8e2}.hero .tag{color:#d9f89f}small,.sub{font-size:.87rem;color:var(--grey)}.tag{font-size:.79rem;font-weight:700;letter-spacing:.1em;color:var(--green)}article,section.panel{padding:clamp(17px,2.5vw,29px);border:1px solid var(--line);border-radius:18px;background:white;min-width:0}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:18px 0}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:9px 15px;font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #c48b23}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:20px 0}.tabs button{padding:8px 2px}.tabs small{display:block;font-weight:400}button[aria-pressed=true],button.primary{background:var(--green);color:white;border-color:var(--green)}
+button[aria-pressed=true] small{color:#e0fff3}.readout{border-top:1px solid var(--line);padding:12px 0;margin-top:15px}.readout b{font-size:.85rem;color:var(--green);display:block}
+label{display:block;margin-top:17px}output{font-variant-numeric:tabular-nums;font-weight:650}input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
+.result{border-radius:13px;background:#eff6ef;padding:16px 20px;margin:16px 0 10px}.result.loss{background:#fcf0e9;color:var(--hot)}strong{font-variant-numeric:tabular-nums;letter-spacing:-.04em;font-size:2.15rem;line-height:1.15}
+.result p{margin-top:7px;font-size:.94rem}.track{display:grid;grid-template-columns:1fr 1fr;height:9px;margin:12px 0}.track>div{background:#dae5de;display:flex}
+.track>div:first-child{justify-content:flex-end;border-right:2px solid #697e72}.track i{display:block;height:100%;background:var(--green)}#neg{background:#b65438}
+#reveal{margin-top:20px;padding:17px 20px;border-left:4px solid var(--green);background:#f2f7ee}
+footer{padding:20px 0 35px;font-size:.85rem}summary{cursor:pointer;font-size:.9rem;color:var(--green)}details{margin-top:14px}
+@media(max-width:740px){.grid{grid-template-columns:1fr}.hero{border-radius:15px}header{padding:13px 0}.primary{width:100%}strong{font-size:1.85rem}.tabs small{font-size:.77rem}.row{gap:7px}}
+</style>
+</head>
+<body>
+<header><b>Hypogen <span class="tag">/ V17</span></b><small>歷史事件回放　·　研究截點 2024-07-10</small></header>
+<main>
+<section class="hero">
+<div class="tag">COSTCO　 /　會員經濟　 /　FY2025 第三季</div>
+<h1>調高會費之後，<br>Costco 能留住多少獲利？</h1>
+<p>美加行政會員年費從 120 調至 130，年度獎勵上限也從 1,000 調至 1,250。調費收入分期認列，流失的購物毛利及追加獎勵，都可能吃掉增收。</p>
+</section>
+<div class="grid">
+<article>
+<div class="tag">01　 /　四份獨立草稿</div><h2>哪些假說值得追查？</h2>
+<div class="tabs" aria-label="選擇立場">
+<button data-role="bull" aria-pressed="true">多方<small>保留</small></button>
+<button data-role="base" aria-pressed="false">基準<small>保留</small></button>
+<button data-role="bear" aria-pressed="false">空方<small>暫緩</small></button>
+<button data-role="wait" aria-pressed="false">觀望<small>暫緩</small></button></div>
+<div id="case" aria-live="polite"></div>
+</article>
+<article>
+<div class="row"><div class="tag">02　 /　年度敏感度試算</div><button id="reset" class="sub">重設</button></div>
+<h2>每個原有行政會籍的損益</h2>
+<p class="sub">示範假設，調整下列數字找出損益翻轉點。金額採與會費相同的單位。</p>
+<label for="loss" class="row">額外流失率<output id="lost"></output></label>
+<input type="range" id="loss" min="0" max="12" step=".1" value="3">
+<label for="margin" class="row">每位流失會員的年購物貢獻毛利<output id="gross"></output></label>
+<input type="range" id="margin" min="0" max="400" step="5" value="100">
+<label for="reward" class="row">每位留存會員的年追加獎勵成本<output id="extra"></output></label>
+<input type="range" id="reward" min="0" max="20" step=".5" value="2">
+<div class="result" id="result" aria-live="polite">
+<div class="row"><b>每會籍年度增量</b><strong id="delta"></strong></div>
+<div class="track" aria-hidden="true"><div><i id="neg"></i></div><div><i id="pos"></i></div></div>
+<p id="switch"></p></div>
+<details><summary>公式與限制</summary><p class="sub">令流失率為 l，購物貢獻毛利為 g，額外獎勵為 e。每個原會籍的年度增量為 (1 − l)(130 + g − e) − (120 + g)。假設未調費會續約、商品毛利已扣原有獎勵、其他變數不變。這是單一群組的穩態敏感度，不能直接推算當季公司獲利。獎勵上限也不能當作每位會員實付成本。</p></details>
+</article>
+</div>
+<section class="panel">
+<div class="row"><div><div class="tag">03　 /　事後核對</div><h2>只驗證事前寫下的指標</h2>
+<p class="sub">兩條可核對路徑使用相同的合併會費收入年增率，按整數百分比判讀。</p></div>
+<button id="open" class="primary" aria-expanded="false" aria-controls="reveal">揭示觀察季財報</button></div>
+<div id="reveal" hidden><h3>FY2025 第三季為 10%　·　多方過門檻，基準未達</h3>
+<p>公司同時提到新增會員與調高會費。收入增幅高於 8%，無法單靠這個數字判斷調費的淨獲利。案例未提供當時市場共識、股價與可比倍數，保留觀望。</p>
+<p class="sub">歷史開發案例，兩條門檻來自同一則公告。未進行前瞻測試或報酬評估。<a href="https://www.sec.gov/Archives/edgar/data/909832/000090983225000033/cost-20250511.htm">核對實績</a></p></div>
+</section>
+</main>
+<footer><span>研究用示例　·　文字濃縮自封存模型回答，試算假設由使用者調整</span>
+<a href="https://investor.costco.com/news/news-details/2024/Costco-Wholesale-Corporation-Reports-June-Sales-Results-and-Announces-Quarterly-Cash-Dividend-and-Plans-for-Membership-Fee-Increase/default.aspx">原始公告</a>
+<a href="https://www.sec.gov/Archives/edgar/data/909832/000090983224000029/cost-20240512.htm">調費前季報</a></footer>
+<script>
+const cards={
+bull:["費率提高，會費收入加速","若會員流失有限，續約後逐步認列的新費率可推升收入。","以去年同季增速 8% 為假設基準。觀察季合併會費年增若高於 8% 即過門檻，等於或低於則推翻預測。","新增會員或升級也能提高會費收入。還需要會員組合及追加獎勵的實付成本。"],
+base:["遞延認列，增速可能維持原狀","並非所有會員都同時續約，年費又分期認列。即使標價提高，第一年的部分季度仍可能只見較小貢獻。","觀察季會費年增率按整數列示為 8% 即符合基準，其他讀數則推翻。","提價與流失正好抵銷也能產生同樣結果。遞延本身不能推出恰好 8%。"],
+bear:["會員流失可能抵銷提價","如果續約率下降，原有會費及購物毛利都可能流失，留存會員還可能領取更多獎勵。","原稿要求美加續約率低於 93.0%，且合併會費年增低於 8%。","續約率採落後七至十八個月資料，包含調費前會籍。須取得受調費影響的到期群組續約率，才能重啟這條判斷。"],
+wait:["等待淨增會費與流失毛利的分拆","超額會費若能覆蓋流失的購物毛利與追加獎勵，才支持獲利提高。","需要同期間的調費淨增收、流失毛利與追加獎勵實付額。","原稿未指出哪份公開資料能分別取得這些數字。保留缺口，暫不把這條列為可驗證的預測。"]};
+const el=id=>document.getElementById(id);
+function select(role){
+ document.querySelectorAll("[data-role]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.role===role)));
+ const [title,premise,test,limit]=cards[role];
+ el("case").innerHTML="<h3>"+title+"</h3><p>"+premise+"</p><div class='readout'><b>事前檢驗</b>"+test+"</div><div class='readout'><b>覆核與競爭解釋</b>"+limit+"</div>";
+}
+function calculate(){
+ const l=Number(el("loss").value)/100,g=Number(el("margin").value),e=Number(el("reward").value);
+ const d=10-e-l*(130+g-e);
+ el("lost").value=(100*l).toFixed(1)+"%";el("gross").value=g;el("extra").value=e.toFixed(1);
+ el("delta").textContent=(d>0?"+":"")+d.toFixed(2);
+ el("result").classList.toggle("loss",d<0);
+ const cut=(10-e)/(130+g-e)*100;
+ el("switch").textContent=cut>0?"流失率低於 "+cut.toFixed(2)+"% 時，提價可帶來正增量。":"即使沒有額外流失，追加獎勵也已抵銷全部增收。";
+ el("neg").style.width=Math.min(100,Math.max(0,-d*4))+"%";el("pos").style.width=Math.min(100,Math.max(0,d*4))+"%";
+}
+document.querySelectorAll("[data-role]").forEach(b=>b.onclick=()=>select(b.dataset.role));
+document.querySelectorAll("input").forEach(i=>i.oninput=calculate);
+el("reset").onclick=()=>{document.querySelectorAll("input").forEach(i=>i.value=i.defaultValue);calculate();};
+el("open").onclick=()=>{const r=el("reveal");r.hidden=!r.hidden;el("open").setAttribute("aria-expanded",String(!r.hidden));el("open").textContent=r.hidden?"揭示觀察季財報":"隱藏實績";};
+select("bull");calculate();
+</script>
+</body>
+</html>
