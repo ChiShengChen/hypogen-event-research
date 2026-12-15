@@ -290,7 +290,7 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     ]
     if rejected:
         context["rejected_proposals"] = rejected
-    reviewed = getattr(adapter, "prompt_version", None) in (17, 18)
+    reviewed = getattr(adapter, "prompt_version", None) in (17, 18, 19)
     if reviewed:
         generated, report["competition"] = competing.collect(adapter, context)
         if not event.research_target and not report["model_inputs"]:
@@ -359,7 +359,7 @@ def finish_report(event, adapter, report, discovery):
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
-    if getattr(adapter, "prompt_version", None) == 18:
+    if getattr(adapter, "prompt_version", None) in (18, 19):
         auto_questions.attach(report, adapter, event.perspective_count)
     report["hypothesis_shortlist"] = build_shortlist(report)
     if "auto_questions" not in report and event.perspective_count and report.get("competition", {}).get("calls") != 0:

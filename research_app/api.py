@@ -121,7 +121,7 @@ def create_app(store=None, adapter=None):
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
             "generation": ("v" + str(engine.identity["prompt_version"])
-                           if engine.identity.get("prompt_version") in (12, 16, 17, 18) else None),
+                           if engine.identity.get("prompt_version") in (12, 16, 17, 18, 19) else None),
         }
 
     @app.get("/workbench/examples/{name}", include_in_schema=False)
@@ -131,17 +131,19 @@ def create_app(store=None, adapter=None):
         return FileResponse(PACKAGE / "examples" / f"{name}.json", media_type="application/json")
 
     @app.post("/events/auto")
-    def auto_create(payload: AutoInput, db=Depends(storage), engine=Depends(generator)):
+    def auto_create(payload: AutoInput, generation: Literal["v18", "v19"] | None = None,
+                    db=Depends(storage), engine=Depends(generator)):
         """One unverified input. Never apply global live search to a private upload."""
         try:
-            selected = with_generation(engine, "v18")
+            default = "v19" if getattr(engine, "prompt_version", None) == 19 else "v18"
+            selected = with_generation(engine, generation or default)
             event = to_event(payload)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         return db.create(event, selected)
 
     @app.post("/events")
-    def create(event: Event, generation: Literal["v12", "v16", "v17", "v18"] | None = None,
+    def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19"] | None = None,
                db=Depends(storage), engine=Depends(generator)):
         try:
             event = apply_search_defaults(event)

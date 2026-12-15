@@ -13,6 +13,7 @@ from .business_linkage import (
 )
 from .competing import CrossReview, Proposal
 from .auto_questions import AutoBatch
+from .discrimination import TestedBatch
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
@@ -275,6 +276,7 @@ class ModelAdapter:
                 "selected": exact or selected, "finance": auto["finance"],
                 "verified_sources": auto["verified_sources"], "market": auto["market"],
                 "gaps": auto["gaps"],
+                **({"pending": auto["pending"]} if auto.get("discrimination") else {}),
             }
         if getattr(self, "supports_stance_cases", False):
             payload["stored_research"].update(scenario_fields(context))
@@ -309,6 +311,13 @@ class ModelAdapter:
                 " and the conditions for a profit reversal. Their numbers are conditional calculations."
                 " If there is no verified source, treat pasted text as unverified and give a conditional"
                 " answer with a way to check it. Never cite the generated questions as disclosure evidence."
+            )
+        if context.get("auto_questions", {}).get("discrimination"):
+            instruction += (
+                " Use audit.route and audit.cells only under the named assumptions. A paired route needs"
+                " both observations. For a control route check the control first. Don't infer causality,"
+                " treat missing data as an observed result, or promote pending tests. If evidence conflicts"
+                " with both explanations, revisit the assumptions."
             )
         response_schema = DetailedAnswer
         if getattr(self, "supports_business_linkages", False):
@@ -379,7 +388,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch) else 30,
+                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -425,7 +434,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch):
+        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:
@@ -531,8 +540,8 @@ def with_generation(engine, generation=None):
     """Override one request without mutating a shared client or its cache identity."""
     if generation is None:
         return engine
-    if generation not in ("v12", "v16", "v17", "v18"):
-        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16, v17 or v18")
+    if generation not in ("v12", "v16", "v17", "v18", "v19"):
+        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16, v17, v18 or v19")
     if not isinstance(engine, ScenarioResearchGeneration):
         raise ValueError("切換假說版本需要 codex 或 live 模式")
     selected = copy(engine)
