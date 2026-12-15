@@ -12,6 +12,8 @@
 
 **[自動財報基準與 EPS 預期差](research/industry/forecast/baselines/README.md)** · [三階段試算](research/industry/forecast/baselines/results.json)。相同的營收指引，毛利率要多少才能達到共識？可用同期財報及具名共識快照自動反推，並檢查指引下緣是否改變結論。沒有可比共識就保留缺口。
 
+**[六則產業假說原文與 EPS 試算](research/industry/forecast/review/README.md)** · 讀自研晶片、伺服器轉單、車用連接器、EUV 延期與農機庫存的研究問題及反證，試算第二供應商要多認列幾件才能達到假設的 EPS 目標。
+
 **[假說與財報預估](research/industry/forecast/README.md)** · [四案原始輸出與試算](research/industry/forecast/examples.json)。開啟工作台的「財報轉譯」，從認列量、淨售價與單位成本推算營收、毛利、營業利益和稀釋 EPS。可單獨移除一條已連結的假說，對照兩套數字，登記查核區間並匯出 Excel。資料不足會列出缺口。
 
 **[產業關係探索](research/industry/README.md)** · [自研晶片十問](research/industry/CHIP.md) · [ASML 具名查核](research/industry/ASML.md)。在 V18 或 V19 勾選「探索產業關係」，可追查共用供應商、同客戶、產品替代、同一筆預算競爭和利潤分配。V19 將未通過反證檢查的路徑保留為線索。
