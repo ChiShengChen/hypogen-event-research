@@ -727,6 +727,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### 數字與引文驗證開關
 
+[本機證據修復與費用拆解](research/evidence_repair/README.md) · 設定 `RESEARCH_EVIDENCE_REPAIR=on` 會啟用 V21、補查原始揭露並重新驗算。預設關閉。固定 286 張草稿重播後，通過數從 62 增至 67。
+
 [驗證器 V21 與 286 張草稿重播](research/verification_v21/README.md) · 設定 `RESEARCH_EVIDENCE_VERIFICATION=v21` 可逐欄追溯引文並驗算數字。預設關閉。凍結同一批覆核決定後，通過數從 0 增至 62，實際預測能力仍待驗證。
 
 ### Token efficiency 開關

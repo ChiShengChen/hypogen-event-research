@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 import httpx
 from pydantic import ValidationError
 
-from . import token_efficiency, evidence_verification
+from . import token_efficiency, evidence_verification, evidence_repair
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
@@ -399,6 +399,7 @@ class Live(ModelAdapter):
         }
         token_efficiency.configure(self.identity)
         evidence_verification.configure(self.identity)
+        evidence_repair.configure(self.identity)
 
     def _messages(self, schema, instruction, data):
         system = (
@@ -455,6 +456,7 @@ class Codex(ModelAdapter):
         }
         token_efficiency.configure(self.identity)
         evidence_verification.configure(self.identity)
+        evidence_repair.configure(self.identity)
 
     def _generate(self, schema, instruction, data):
         result, _ = self._call(schema, instruction, data)
