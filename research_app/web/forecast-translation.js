@@ -1,3 +1,4 @@
+import { activeForecast } from "./active-forecast.js?v=1";
 const labels = { revenue: "營收", gross_margin: "毛利率", gross_profit: "毛利", operating_income: "營業利益",
   eps: "稀釋 EPS" };
 const allLabels = { ...labels, net_income: "淨利", opex: "營業費用" };
@@ -332,6 +333,10 @@ export async function renderTranslation(body, { report, request, node, fields, e
   const download = node("a", "下載 Excel · 假說、預估、實績與來源", "button quiet");
   download.href = path + ".xlsx";
   root.append(download);
+  const active = node("section");
+  root.append(active);
+  activeForecast(active, { path, request, node, fields, input, fold, button, table, gapBox, keyTitle, error, report })
+    .catch(e => error(active, e));
   baselineBox();
   if (report.v21) {
     const items = report.v21.items;

@@ -14,7 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
-from . import observations, forecast_translation, earnings_baseline
+from . import observations, forecast_translation, earnings_baseline, active_forecast
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -259,6 +259,30 @@ def create_app(store=None, adapter=None):
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
 
+    active_path = "/reports/{id}/revisions/{v}/forecast-translation/active"
+
+    @app.get(active_path)
+    def active_plan(id: str, v: int, db=Depends(storage)):
+        return {**active_forecast.plan(db.revision(id, v)),
+                "records": list(active_forecast.records(db, id, v).values()),
+                "live_lookup": db.event(id).search_mode == "live"}
+
+    @app.post(active_path + "/preview")
+    def active_preview(id: str, v: int, body: active_forecast.Request, db=Depends(storage)):
+        return active_forecast.preview(db.revision(id, v), body)
+
+    @app.post(active_path + "/lookup")
+    def active_lookup(id: str, v: int, body: active_forecast.Lookup, db=Depends(storage), engine=Depends(generator)):
+        return active_forecast.lookup(db, id, v, body, engine)
+
+    @app.post(active_path + "/register")
+    def active_register(id: str, v: int, body: active_forecast.Request, db=Depends(storage)):
+        return active_forecast.freeze(db, id, v, body)
+
+    @app.post(active_path + "/{key}/resolve")
+    def active_resolve(id: str, v: int, key: str, body: active_forecast.Snapshot, db=Depends(storage)):
+        return active_forecast.settle(db, id, v, key, body)
+
     @app.post("/reports/{id}/revisions/{v}/forecast-translation/baselines")
     def import_baselines(id: str, v: int, body: earnings_baseline.ImportBook, db=Depends(storage)):
         return earnings_baseline.import_book(db, id, v, body)
@@ -270,7 +294,8 @@ def create_app(store=None, adapter=None):
     @app.get("/reports/{id}/revisions/{v}/forecast-translation.xlsx")
     def translation_export(id: str, v: int, db=Depends(storage)):
         from .forecast_export import workbook as forecast_book
-        content = forecast_book(db.revision(id, v), db.earnings_status(id, v)["forecasts"])
+        content = forecast_book(db.revision(id, v), db.earnings_status(id, v)["forecasts"],
+                                list(active_forecast.records(db, id, v).values()))
         return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Content-Disposition": f'attachment; filename="hypogen-forecasts-v{v}.xlsx"'})
 

@@ -13,7 +13,7 @@ from .forecast_translation import LABELS, view
 from .memo_export import finish, text_cells
 
 
-def workbook(report, forecasts):
+def workbook(report, forecasts, active_records=()):
     book = Workbook()
     cases = book.active
     cases.title = "原始假說"
@@ -407,6 +407,28 @@ def workbook(report, forecasts):
                             doc["kind"],
                         ],
                     )
+    if active_records:
+        active = book.create_sheet("V22 查證")
+        append(active, ["標的", "財季", "用途", "原題", "優先查證", "損益翻轉", "科目", "基準", "試算",
+                        "實績", "實績減試算", "來源", "實績來源", "登記號碼", "登記時間"])
+        for entry in active_records:
+            f, actual = entry["forecast"], entry.get("actual", {})
+            for metric, row in f["rows"].items():
+                result = actual.get("residuals", {}).get(metric)
+                append(active, [
+                    f["issuer"], f["period_end"] or f["quarter"], f["purpose"], f.get("original", {}).get("question"),
+                    f.get("question") or f["stop"], (f.get("countercheck") or {}).get("question"), LABELS[metric],
+                    Decimal(row["baseline"]), Decimal(row["revised"]), Decimal(result["actual"]) if result else None,
+                    Decimal(result["vs_revised"]) if result else None, f["sources"]["event"]["source"],
+                    actual.get("source", {}).get("source"), entry["id"], entry["recorded_at"],
+                ])
+        finish(active, [14, 16, 22, 42, 48, 48, 16, 22, 22, 22, 22, 44, 44, 44, 28])
+        active.auto_filter.ref = active.dimensions
+        for row in active.iter_rows(min_row=2):
+            for cell in row:
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+                if 8 <= cell.column <= 11:
+                    cell.number_format = "0.0000%" if row[6].value == "毛利率" else "#,##0.00######"
     for sheet, widths, cols in [
         (cases, [10, 24, 48, 42, 36, 36, 36, 36, 36, 32, 26, 40], ()),
         (

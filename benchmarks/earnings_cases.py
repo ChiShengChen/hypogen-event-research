@@ -1,13 +1,13 @@
 """Build vintage-safe semiconductor cases from SEC Company Facts 10-Q instances."""
 
 import json
-from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from pathlib import Path
 
 from research_app.research import build_context
-from research_app.sec_quarters import TAGS, disclosure, filing_index
 from research_app.schema import Event
+from research_app.sec_quarters import TAGS as TAGS
+from research_app.sec_quarters import disclosure, filing_index
 
 TICKERS = {
     "AMD": "0000002488", "INTC": "0000050863", "MU": "0000723125",

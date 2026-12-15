@@ -1,11 +1,13 @@
 """Run prepare, lock and score separately. lock reads no future filings."""
-from datetime import datetime, timezone
-from decimal import Decimal as D, localcontext
+
 import argparse
-from pathlib import Path
-from random import Random
 import json
 import re
+from datetime import datetime, timezone
+from decimal import Decimal as D
+from decimal import localcontext
+from pathlib import Path
+from random import Random
 
 from research_app import active_forecast as v
 from research_app.earnings_baseline import fmt, statement
@@ -48,7 +50,11 @@ def prepare(folder, year=2025):
             if not v.following(snapshot.quarters, event):
                 raise ValueError("無可核對的下一季 10-Q")
         except ValueError as e:
-            skipped[ticker] = str(e) if isinstance(e, v.EarningsError) or type(e) is ValueError else "缺完整可對帳的單季財報"
+            skipped[ticker] = (
+                str(e)
+                if isinstance(e, v.EarningsError) or type(e) is ValueError
+                else "缺完整可對帳的單季財報"
+            )
             continue
         included[ticker] = snapshot.model_copy(update={"quarters": rows}).model_dump(mode="json")
         if len(included) == 20:
@@ -100,9 +106,15 @@ def score(records, outcomes):
         errors = {k: abs(actual.eps - D(y)) for k, y in entry["predictions"].items()}
         errors["uniform"] = sum(errors[d] for d in v.DRIVERS) / 3
         assert fmt(errors["none"] - errors["active"]) == result["residuals"]["eps"]["improvement"]
-        cases[ticker] = dict(selected=forecast["selected"], queries=forecast["queries"], actual=fmt(actual.eps),
-                             predictions=entry["predictions"], errors={k: fmt(e) for k, e in errors.items()},
-                             source=result["source"], improvement=result["residuals"]["eps"]["improvement"])
+        cases[ticker] = dict(
+            selected=forecast["selected"],
+            queries=forecast["queries"],
+            actual=fmt(actual.eps),
+            predictions=entry["predictions"],
+            errors={k: fmt(e) for k, e in errors.items()},
+            source=result["source"],
+            improvement=result["residuals"]["eps"]["improvement"],
+        )
     n = len(cases)
     rng = Random(22)
     samples = [rng.choices(range(n), k=n) for _ in range(10000)]
@@ -110,11 +122,15 @@ def score(records, outcomes):
     for arm in ARMS:
         diff = [float(c["errors"][arm]) - float(c["errors"]["active"]) for c in cases.values()]
         draws = sorted(sum(diff[i] for i in sample) / n for sample in samples)
-        summary[arm] = dict(mae=round(sum(float(c["errors"][arm]) for c in cases.values()) / n, 6),
-                            queries=dict(none=0, all=3, active=sum(c["queries"] for c in cases.values())/n).get(arm, 1),
-                            active_gain=round(sum(diff)/n, 6),
-                            gain_ci95=[round(draws[i], 6) for i in (249, 9749)],
-                            active_wins=sum(d>0 for d in diff), ties=diff.count(0), active_losses=sum(d<0 for d in diff))
+        summary[arm] = dict(
+            mae=round(sum(float(c["errors"][arm]) for c in cases.values()) / n, 6),
+            queries=dict(none=0, all=3, active=sum(c["queries"] for c in cases.values()) / n).get(arm, 1),
+            active_gain=round(sum(diff) / n, 6),
+            gain_ci95=[round(draws[i], 6) for i in (249, 9749)],
+            active_wins=sum(d > 0 for d in diff),
+            ties=diff.count(0),
+            active_losses=sum(d < 0 for d in diff),
+        )
     return dict(n=n, fingerprint=records["fingerprint"], summary=summary, cases=cases)
 
 
@@ -122,15 +138,22 @@ def matched(results):
     """Descriptive check added after opening the 2025 outcomes. Keep the query mask fixed."""
     rows = results["cases"]
     excluded = sorted(rows, key=lambda k: -D(rows[k]["improvement"]))[:2]
+
     def mean(names, arm):
         def key(c):
             return ("revenue" if c["queries"] else "none") if arm == "matched_revenue" else arm
+
         return fmt(sum(D(rows[k]["errors"][key(rows[k])]) for k in names) / len(names))
 
-    return dict(matched_revenue_mae=mean(list(rows), "matched_revenue"),
-                queries=sum(c["queries"] for c in rows.values()), removed=excluded,
-                trimmed_mae={a: mean([k for k in rows if k not in excluded], a)
-                             for a in ("none", "active", "matched_revenue", "revenue")})
+    return dict(
+        matched_revenue_mae=mean(list(rows), "matched_revenue"),
+        queries=sum(c["queries"] for c in rows.values()),
+        removed=excluded,
+        trimmed_mae={
+            a: mean([k for k in rows if k not in excluded], a)
+            for a in ("none", "active", "matched_revenue", "revenue")
+        },
+    )
 
 
 if __name__ == "__main__":
