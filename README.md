@@ -2,6 +2,8 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
+**[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
+
 **[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四組十六案盲評](research/adaptive_generation/v20/trial/README.md) · [逐案盲投](research/adaptive_generation/v20/trial/Hypogen_V20_Blind.html?raw=1) · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
 **[V20 損益選題與十二案盲評](research/industry/selection/README.md)** · [互動比較](research/industry/selection/Hypogen_V20_Selection.html?raw=1)。選用「依損益影響挑選探索題」可在主問題區追查實際轉單與競品替代。修正版盲評的產業洞察從 1.11 升到 1.69／2，公開可查性下降，品質從 6.46 變為 6.38／8。維持原版選法為預設。
