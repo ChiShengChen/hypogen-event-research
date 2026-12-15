@@ -372,3 +372,16 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .industry-path summary { grid-template-columns: minmax(0,1fr) auto; }
   .industry-trail { grid-row: 2; grid-column: 1 / -1; }
 }
+
+.content-grid[data-view="translation"] { grid-template-columns: minmax(0, 1fr); }
+.content-grid[data-view="translation"] .tools-column { display: none; }
+.forecast { max-width: 54rem; width: 100%; margin: auto; overflow-wrap: anywhere; }
+.forecast .item, .forecast h3, .forecast button, .forecast .notice { margin-block: 12px; }
+.forecast .details dd { font-variant-numeric: tabular-nums; }
+.forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 0 14px; }
+.forecast input, .forecast select { max-width: 100%; min-width: 0; }
+@media (max-width: 540px) {
+  .forecast .details div { grid-template-columns: 1fr; gap: 2px; }
+  .forecast .item { padding: 10px; }
+  .forecast button { width: 100%; }
+}

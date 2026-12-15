@@ -14,7 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
-from . import observations
+from . import observations, forecast_translation
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -258,6 +258,25 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/earnings/consensus")
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
+
+    @app.get("/reports/{id}/revisions/{v}/forecast-translation")
+    def translation_cards(id: str, v: int, db=Depends(storage)):
+        return forecast_translation.view(db.revision(id, v))
+
+    @app.get("/reports/{id}/revisions/{v}/forecast-translation.xlsx")
+    def translation_export(id: str, v: int, db=Depends(storage)):
+        from .forecast_export import workbook as forecast_book
+        content = forecast_book(db.revision(id, v), db.earnings_status(id, v)["forecasts"])
+        return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        headers={"Content-Disposition": f'attachment; filename="hypogen-forecasts-v{v}.xlsx"'})
+
+    @app.post("/reports/{id}/revisions/{v}/forecast-translation/preview")
+    def translation_preview(id: str, v: int, body: forecast_translation.Translation, db=Depends(storage)):
+        return forecast_translation.preview(db.revision(id, v), body)
+
+    @app.post("/reports/{id}/revisions/{v}/forecast-translation/register")
+    def translation_register(id: str, v: int, body: forecast_translation.Freeze, db=Depends(storage)):
+        return forecast_translation.register(db, id, v, body)
 
     @app.post("/reports/{id}/revisions/{v}/forecasts")
     def register_forecast(id: str, v: int, body: ForecastRegistration, db=Depends(storage)):
