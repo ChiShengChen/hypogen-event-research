@@ -16,6 +16,7 @@ from .api import ArchivedMemoGuidance, FullRevenueRevisionCheck, RevenueRevision
 from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
+from .earnings_baseline import ImportBook
 from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
 from .memo_export import printable, workbook
@@ -288,6 +289,13 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         except ValidationError as exc:
             raise ToolError("共識的來源、截點或 CSV 不符合匯入格式。") from exc
         return await post("consensus_import", request_id, f"/reports/{report_id}/earnings/consensus", serial(data))
+
+    @mcp.tool()
+    async def forecast_baselines_import(report_id: ReportID, revision: Revision, book: ImportBook,
+                                        request_id: str) -> dict[str, Any]:
+        """Build a new revision from a replacement set of dated issuer history, guidance and consensus."""
+        path = revision_path(report_id, revision) + "/forecast-translation/baselines"
+        return await post("forecast_baselines_import", request_id, path, serial(book))
 
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_translate(report_id: ReportID, revision: Revision,

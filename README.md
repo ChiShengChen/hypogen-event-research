@@ -6,6 +6,8 @@
 
 **[V20 損益選題與十二案盲評](research/industry/selection/README.md)** · [互動比較](research/industry/selection/Hypogen_V20_Selection.html?raw=1)。選用「依損益影響挑選探索題」可在主問題區追查實際轉單與競品替代。修正版盲評的產業洞察從 1.11 升到 1.69／2，公開可查性下降，品質從 6.46 變為 6.38／8。維持原版選法為預設。
 
+**[自動財報基準與 EPS 預期差](research/industry/forecast/baselines/README.md)** · [三階段試算](research/industry/forecast/baselines/results.json)。相同的營收指引，毛利率要多少才能達到共識？可用同期財報及具名共識快照自動反推，並檢查指引下緣是否改變結論。沒有可比共識就保留缺口。
+
 **[假說與財報預估](research/industry/forecast/README.md)** · [四案原始輸出與試算](research/industry/forecast/examples.json)。開啟工作台的「財報轉譯」，從認列量、淨售價與單位成本推算營收、毛利、營業利益和稀釋 EPS。可單獨移除一條已連結的假說，對照兩套數字，登記查核區間並匯出 Excel。資料不足會列出缺口。
 
 **[產業關係探索](research/industry/README.md)** · [自研晶片十問](research/industry/CHIP.md) · [ASML 具名查核](research/industry/ASML.md)。在 V18 或 V19 勾選「探索產業關係」，可追查共用供應商、同客戶、產品替代、同一筆預算競爭和利潤分配。V19 將未通過反證檢查的路徑保留為線索。

@@ -103,8 +103,15 @@ class Store:
     def result(row):
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
-    def create(self, event, adapter, *, live_now=False):
-        from . import forecast_translation
+    def create(self, event, adapter, *, live_now=False, baseline_event_at=None):
+        from . import earnings_baseline, forecast_translation
+
+        cutoff = event.earnings_plan.event_at if event.earnings_plan else baseline_event_at or event.as_of
+        if cutoff > event.as_of:
+            raise EarningsError("事件時點不可晚於研究截止時點")
+        candidates = earnings_baseline.eligible(
+            earnings_baseline.configured(), event.event_text, event.research_target, cutoff,
+        )
 
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
@@ -139,6 +146,8 @@ class Store:
                     reference.pop("provider")
         request_key = hashlib.sha256(encode({
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
+            **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
+                "explicit_event": baseline_event_at is not None} if candidates or baseline_event_at else {}),
             "event": payload, "adapter": adapter.identity, "formula_version": FORMULA_VERSION,
             "report_version": REPORT_VERSION, "translation_version": forecast_translation.VERSION,
             "discovery_version": DISCOVERY_VERSION if event.search_mode != "off" else None,
@@ -164,6 +173,13 @@ class Store:
             payload = event.model_dump(mode="json")
         report = build_report(event, adapter, discovery=discovery)
         with self.connection() as db:
+            if baseline_event_at:
+                report["baseline_event_at"] = cutoff.isoformat()
+            if candidates and earnings_baseline.bind(
+                report, candidates, cutoff, explicit=bool(event.earnings_plan or baseline_event_at)
+            ):
+                forecast_translation.attach(report)
+                report["markdown"] = render(report)
             db.execute("BEGIN IMMEDIATE")
             existing = db.execute(lookup, (request_key,)).fetchone()
             if existing:

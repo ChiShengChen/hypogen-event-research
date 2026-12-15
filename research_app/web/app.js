@@ -1,4 +1,4 @@
-import { renderTranslation } from "./forecast-translation.js?v=1";
+import { renderTranslation } from "./forecast-translation.js?v=2";
 import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
@@ -745,6 +745,17 @@ function supplyResearchBlock(supply) {
 
 function renderOverview(body, report) {
   const cards = report.forecast_translation?.cards;
+  const baselines = report.forecast_translation?.baselines || [];
+  if (baselines.length) {
+    const b = baselines.find(b => b.event_update?.eps_gap || b.eps_gap) || baselines[0];
+    const v = b.event_update?.values || b.values;
+    const gap = b.event_update ? b.event_update.eps_gap : b.eps_gap;
+    const msg = [b.key.issuer, b.key.period_end || b.key.period_label, b.key.currency,
+      v?.eps ? (b.event_update ? "事件試算 EPS " : "基準 EPS ") + v.eps : "EPS 資料不足",
+      gap ? "減共識中點 " + gap.vs_mid : "尚無可比 EPS 差額",
+      b.unverified || b.event_update?.source?.unverified_excerpt ? "原文待核" : ""];
+    body.append(node("p", msg.filter(Boolean).join(" · "), "notice"));
+  }
   if (cards?.length) {
     const open = node("button", "查看財報轉譯 · " + cards.filter(c => c.rows).length + " 組試算，" +
       cards.filter(c => c.status === "needs_inputs").length + " 條待補數字", "button quiet");
@@ -1280,7 +1291,7 @@ function selectTab(name) {
   const report = state.report;
   if (!report) return;
   if (name === "overview") renderOverview(body, report);
-  if (name === "translation") renderTranslation(body, { report, request, node, fields, evidenceLinks })
+  if (name === "translation") renderTranslation(body, { report, request, node, fields, evidenceLinks, renderReport })
     .catch(error => body.append(node("p", error.message, "error-text")));
   if (name === "joint") renderJoint(body, { report, request, node, fields, loadReport });
   if (name === "tree") renderHypothesisTree(body, {
@@ -1697,6 +1708,8 @@ $("#event-form").addEventListener("submit", (event) => {
           as_of: $("#industry-day").value + "T23:59:59Z"};
         quick = false;
       }
+      if (quick && $("#baseline-time").value)
+        payload.baseline_event_at = new Date($("#baseline-time").value).toISOString();
       await submitEvent(payload, exercise, generation, quick);
     } finally {
       $("#event-progress").hidden = true;

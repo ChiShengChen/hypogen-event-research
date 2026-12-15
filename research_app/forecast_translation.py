@@ -1,13 +1,15 @@
 """Bridge research questions to falsifiable statement estimates without another model call."""
 
-from datetime import datetime
-from decimal import Decimal, localcontext, ROUND_HALF_UP
+from datetime import date, datetime
+from decimal import Decimal, localcontext
 import re
 from typing import Annotated, Literal
 from unicodedata import normalize
 
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
+from . import earnings_baseline
+from .earnings_baseline import fmt as number
 from .auto_finance import _MARGIN, _REVENUE, _num, _unit, _visible
 from .earnings import EarningsError, calculate_earnings, operating_numbers
 from .schema import (
@@ -21,7 +23,7 @@ from .schema import (
     Schema,
 )
 
-VERSION = 1
+VERSION = 2
 NOTICE = "先比同公司、同期間與同口徑的數字，再查機制。命中財報區間不能單獨證明因果。"
 LABELS = {
     "revenue": "營收",
@@ -90,14 +92,6 @@ def route(text):
     return "other"
 
 
-def number(value):
-    # ForecastRegistration uses at most eight decimal places. Use the same centers for display and scoring.
-    with localcontext() as ctx:
-        ctx.prec = max(60, value.adjusted() + 12)
-        rounded = value.quantize(Decimal("0.00000001"), rounding=ROUND_HALF_UP)
-        return format(rounded.normalize(), "f") if rounded else "0"
-
-
 def bridge(before, after):
     rows = {}
     for key in LABELS:
@@ -156,7 +150,7 @@ def question_card(origin, item):
 
 
 def guidance(report):
-    """A narrow, unambiguous annual range in one sentence. Never promote pasted text to evidence."""
+    """A narrow, unambiguous annual or dated quarterly range in one sentence. Never promote pasted text to evidence."""
     sources = [
         (row["id"], row["quote"]) for row in report.get("evidence", []) if _visible(row, report.get("as_of"))
     ]
@@ -165,17 +159,25 @@ def guidance(report):
         text = re.sub(r"\s+", " ", normalize("NFKC", raw))
         for m in _REVENUE.finditer(text):
             lead = re.search(
-                r"(?:^|[。!?】]) *([\w.&-]{2,36}?) *指引 *(20[0-9]{2}) *年 *(?:全年 *)?$", text[: m.start()]
+                r"(?:^|[。!?】]) *([\w.&-]{2,36}?) *指引 *(?:截至 *)?(20[0-9]{2})"
+                r"(?: *年 *(?:全年 *)?|(-[01][0-9]-[0-3][0-9]) *(?:止 *)?(?:的 *)?單季 *)$",
+                text[: m.start()],
             )
             margin = _MARGIN.match(text, m.end())
             if not (
                 lead and margin and margin["kind"] == "毛利率" and margin["high"] and m["n2"] and _unit(m)
             ):
                 continue
-            issuer, year = lead.groups()
-            if not report["target"].casefold().startswith(issuer.casefold()) or int(year) < int(
-                report["as_of"][:4]
-            ):
+            issuer, year, end = lead.groups()
+            if end:
+                try:
+                    if date.fromisoformat(year + end) < date.fromisoformat(report["as_of"][:10]):
+                        continue
+                except ValueError:
+                    continue
+            if not re.match(re.escape(issuer) + r"(?:$|[\s,，。:：、(（])", report["target"], re.I) or int(
+                year
+            ) < int(report["as_of"][:4]):
                 continue
             currency = {"美元": "USD", "歐元": "EUR", "新台幣": "TWD", "新臺幣": "TWD", "日圓": "JPY"}.get(
                 m["u2"]
@@ -190,7 +192,10 @@ def guidance(report):
             yield dict(
                 issuer=issuer,
                 year=year,
+                quarter_end=year + end if end else None,
                 currency=currency,
+                revenue_bounds=(lo, hi),
+                margin_bounds=(low, high),
                 revenue=(lo + hi) / 2,
                 gross_margin=(low + high) / 2,
                 evidence_id=ref,
@@ -204,7 +209,8 @@ def sensitivity(card, anchors):
     matches = [
         a
         for a in anchors
-        if a["year"] in (card["period"] or "")
+        if not a["quarter_end"]
+        and a["year"] in (card["period"] or "")
         and re.match(re.escape(a["issuer"]) + r" *(全公司|合併)", card["scope"] or "", re.I)
     ]
     if len({(a["currency"], a["revenue"], a["gross_margin"]) for a in matches}) != 1:
@@ -388,7 +394,16 @@ def build(report):
             if card["scenario_ids"]:
                 card.update(status="linked", missing=[])
         cards.append(card)
+    baselines = earnings_baseline.build(report, anchors)
+    for card in cards:
+        if card["status"] == "scenario":
+            reference = earnings_baseline.scenario_gap(
+                baselines, dict(card, issuer=report["target"]), card["rows"]
+            )
+            if reference:
+                card["eps_gap"] = reference
     return {
+        "baselines": baselines,
         "version": VERSION,
         "notice": NOTICE,
         "cards": [{"id": f"F{i}", **c} for i, c in enumerate(cards, 1)],
@@ -407,9 +422,12 @@ def display(key, value, delta=False):
 
 
 def lines(data):
-    if not data or not data["cards"]:
+    if not data:
         return []
-    result = ["", "## 假說與財報預估", "", NOTICE, ""]
+    result = earnings_baseline.lines(data.get("baselines"))
+    if not data["cards"]:
+        return result
+    result.extend(["", "## 假說與財報預估", "", NOTICE, ""])
     for c in data["cards"]:
         tag = {
             "needs_inputs": "待補數字",
@@ -444,6 +462,8 @@ def lines(data):
                 result.append(
                     f"- {LABELS[key]}　{display(key,row['baseline'])} → {display(key,row['revised'])}（差額 {display(key,row['delta'],True)}）"
                 )
+        if g := c.get("eps_gap"):
+            result.append(f"- 修正 EPS 減共識中點　{g['vs_mid']} · {g['consensus']['provider']}")
         if c["missing"]:
             result.append("- 待補　" + "、".join(c["missing"]))
         for key, title in (("public_check", "查核"), ("falsifier", "改判條件")):
@@ -632,6 +652,7 @@ def preview(report, request):
                 needed = old.recognized * (old.net_price - old.unit_cogs) + case.model.opex_delta
                 break_even = number(max(Decimal(0), needed / (new.net_price - new.unit_cogs)))
     return dict(
+        eps_gap=earnings_baseline.scenario_gap(data.get("baselines", []), key, rows),
         break_even_recognized=break_even,
         version=data["version"],
         target=report["target"],

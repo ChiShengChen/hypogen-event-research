@@ -63,6 +63,10 @@ def workbook(report, forecasts):
             "期間",
             "計算方式",
             "分析師模型輸入",
+            "EPS 共識下限",
+            "EPS 共識上限",
+            "EPS 減共識中點",
+            "共識提供者",
         ],
     )
     append(
@@ -90,6 +94,17 @@ def workbook(report, forecasts):
     )
     append(evidence, ["登記編號", "段落", "來源", "公開時間", "取得時間", "內容", "種類"])
 
+    def comparison(item, metric):
+        g = item.get("eps_gap") if metric == "eps" else None
+        if not g:
+            return [None] * 4
+        return [
+            Decimal(g["consensus"]["low"]),
+            Decimal(g["consensus"]["high"]),
+            Decimal(g["vs_mid"]),
+            g["consensus"]["provider"],
+        ]
+
     def numbers(item, key, forecast_id=None):
         for metric, row in item.get("rows", {}).items():
             append(
@@ -113,10 +128,12 @@ def workbook(report, forecasts):
                         if item.get("inputs", {}).get("case")
                         else None
                     ),
+                    *comparison(item, metric),
                 ],
             )
 
-    for c in view(report)["cards"]:
+    data = view(report)
+    for c in data["cards"]:
         append(
             cases,
             [
@@ -135,6 +152,114 @@ def workbook(report, forecasts):
             ],
         )
         numbers(c, c)
+    for i, b in enumerate(data.get("baselines", []), 1):
+        code = f"B{i}"
+        key = b["key"]
+        update = b.get("event_update", {})
+        if b.get("question"):
+            append(
+                cases,
+                [
+                    code,
+                    "財報門檻",
+                    b["question"],
+                    "固定費用、稅率、股數及其他稅後損益",
+                    None,
+                    "同口徑財報與共識快照",
+                    None,
+                    "目標營業利益 = (共識 EPS × 稀釋股數 − 稅後其他) ÷ (1 − 稅率)",
+                    "、".join(b["gaps"]),
+                    code,
+                    b["cutoff"],
+                    f"{report['report_id']} / {report['revision']}",
+                ],
+            )
+        if direct := b.get("issuer_eps_gap"):
+            append(
+                estimates,
+                [
+                    code,
+                    key["issuer"],
+                    key["period_end"],
+                    key["basis"],
+                    key["currency"],
+                    "稀釋 EPS",
+                    Decimal(direct["consensus"]["mid"]),
+                    Decimal(direct["guidance"]["mid"]),
+                    Decimal(direct["vs_mid"]),
+                    "EPS 共識中點",
+                    "公司 EPS 指引中點",
+                    None,
+                    key["scope"],
+                    key["duration"],
+                    "公司指引中點減共識中點",
+                    None,
+                    *comparison({"eps_gap": direct}, "eps"),
+                ],
+            )
+        for metric in dict.fromkeys([*b["values"], *update.get("values", {})]):
+            old = b["values"].get(metric)
+            new = update.get("values", {}).get(metric)
+            source = b.get("source") or {}
+            note = (
+                "貼文敏感度，來源與口徑待核"
+                if b.get("unverified") or update.get("source", {}).get("unverified_excerpt")
+                else b["timing"]
+            )
+            append(
+                estimates,
+                [
+                    code,
+                    key["issuer"],
+                    key["period_end"] or key.get("period_label"),
+                    key["basis"] or "待核",
+                    key["currency"],
+                    LABELS[metric],
+                    Decimal(old) if old else None,
+                    Decimal(new) if new else None,
+                    Decimal(new) - Decimal(old) if new and old else None,
+                    source.get("method"),
+                    note,
+                    None,
+                    key["scope"],
+                    key["duration"],
+                    json.dumps(b["drivers"], ensure_ascii=False),
+                    json.dumps(b["inputs"], ensure_ascii=False),
+                    *comparison(update if new else b, metric),
+                ],
+            )
+        if b["source"] and b["source"].get("source"):
+            h = b["source"]
+            append(
+                evidence,
+                [
+                    None,
+                    code,
+                    h["source"],
+                    h["published_at"],
+                    h["obtained_at"],
+                    json.dumps(h.get("history"), ensure_ascii=False),
+                    h["kind"],
+                ],
+            )
+        if excerpt := update.get("source", {}).get("unverified_excerpt") or (b["source"] or {}).get(
+            "excerpt"
+        ):
+            append(evidence, [None, code, "原文", None, None, excerpt, "excerpt"])
+        for kind, fields in b["references"].items():
+            for metric, ref in fields.items():
+                append(
+                    evidence,
+                    [
+                        None,
+                        code,
+                        ref["source"],
+                        ref["published_at"],
+                        ref["obtained_at"],
+                        f"{ref['provider']} {metric} {ref['low']} ~ {ref['high']}",
+                        kind,
+                    ],
+                )
     for row in report["evidence"]:
         append(
             evidence,
@@ -193,7 +318,11 @@ def workbook(report, forecasts):
                     )
     for sheet, widths, cols in [
         (cases, [10, 24, 48, 42, 36, 36, 36, 36, 36, 32, 26, 40], ()),
-        (estimates, [10, 28, 18, 15, 10, 15, 22, 22, 22, 40, 48, 30, 22, 12, 50, 62], (7, 8, 9)),
+        (
+            estimates,
+            [10, 28, 18, 15, 10, 15, 22, 22, 22, 40, 48, 30, 22, 12, 50, 62, 20, 20, 20, 30],
+            (7, 8, 9, 17, 18, 19),
+        ),
         (outcomes, [10, 24, 18, 15, 22, 22, 22, 22, 22, 24, 30, 36, 20, 26, 36, 30, 32, 28], (5, 6, 7, 8, 9)),
         (evidence, [30, 26, 42, 26, 26, 72, 16], ()),
     ]:
