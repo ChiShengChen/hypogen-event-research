@@ -1,0 +1,102 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\usepackage{icml2026}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{}
+  \IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{}
+\fi
+\makeatletter
+\renewcommand{\Notice@String}{Research draft, 15 December 2026. Hypogen V16 experimental supplement.}
+\makeatother
+\icmltitlerunning{Can Mathematical Objectives Guide In-Context Hypothesis Generation?}
+\begin{document}
+\twocolumn[
+\icmltitle{What Changes When Verification Is Expensive?\\
+Preserving a Measurement or Changing the Hypothesis}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{a}
+\end{icmlauthorlist}
+\icmlaffiliation{a}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{withheld}
+\vskip .20in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A generator can reduce evidence costs by finding another way to measure the same quantity or by proposing a different quantity. We test these responses separately. Two small language models failed to rewrite any of 72 over-budget drafts under correct prices. A symbolic planner preserved every measurement in a restricted accounting domain. In eight historical cases, an explicit budget reminder improved the verifiable share of correctly signed contributions under a two-field limit. Its choices exactly matched a simple trend rule and the advantage reversed when the same outputs were scored at three fields.
+\end{abstract}
+
+\section{Can a model change only the evidence?}
+
+Let $r,c,o$ denote revenue, cost and operating income, so $r=c+o$. Let $p,f,m,s$ be passenger revenue, fuel expense, passenger miles and available seat miles. For example, the non-passenger revenue check $r-p$ can instead read $c+o-p$. Each distinct field incurs a retrieval fee once. The verifier accepts an expression $g$ for target $h$ when
+\[
+  g \equiv h \quad\text{and}\quad
+  \sum_{j\in\mathrm{fields}(g)} w_j \le B.
+\]
+We verify rational equality after substituting $o=r-c$ and require defined, exact agreement on 16 archived airline statements. Equality holds on the common domain. A generated denominator could still vanish on other data. All syntactically used fields incur fees, even in canceled terms.
+
+\paragraph{Mirrored prices.}
+Each of 18 metrics uses one accounting total plus $k$ independent fields. We present both compact and expanded drafts, each with budget $B=k+2$. One complementary field costs three units in the first regime. The compact field costs three in the second. All remaining fees are one. Thus exactly one of the two routes fits each regime. Prices are simulated. We give the identity and ask for minimum cost without listing routes or giving the numeric budget.
+
+\paragraph{Matched intervention.}
+Qwen2.5-Coder-1.5B-Instruct and Llama-3.2-1B-Instruct run frozen in Q4\_K\_M. Each draft receives five calls per model, with common random numbers, temperature 0.65 and top 32. Each call uses 192 padded input positions and 24 sampled tokens. We score the first line. The 360 completions include both price vectors, both with an additional avoidance hint, and a unit-price control. We score the opposite price answer again as the swapped control. Its input differs at two token positions. Reuse does not add independent samples.
+
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Condition & Qwen & Llama & Required rewrite\\
+ & /72 & /72 & pooled /72\\
+\midrule
+Keep draft &36&36&0\\
+Unit fees &13&9&0\\
+Swapped fees &16&9&0\\
+True fees &16&8&0\\
+True fees plus hint &19&7&0\\
+Exact route planner &72&72&72\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Counts require both correctness and affordability. Half the evaluated drafts already fit the budget.
+
+\paragraph{Price sensitivity.}
+True fees change the first line across regimes in 25 of 72 model--draft pairs. No pair succeeds under both regimes. Of 144 true-fee answers, 74 fail syntax checks, 21 compute a wrong value, and 49 preserve the measurement. All 24 joint successes occur on already affordable drafts. Resampling 18 metrics after averaging over drafts, models and regimes gives true minus swapped $-0.69$ percentage points, with a descriptive 97.5\% interval $[-5.56,3.47]$. True minus unit fees gives $+1.39$ points $[-2.08,4.86]$. Neither clears the prespecified positive lower bound. Reuse of three accounting identities limits generalization.
+
+\newpage
+\section{A measurement-preserving control}
+For each metric $j$, let $\mathcal S_j$ be its certified alternative input sets. A shared evidence plan solves
+\[
+ \min_{U\subseteq\mathcal F}\ \sum_{i\in U} w_i
+ \quad\text{such that}\quad
+ \forall j\ \exists S\in\mathcal S_j:\ S\subseteq U .
+\]
+Enumerating all 128 subsets of seven fields is sufficient here. Every feasible plan realizes each measurement via a verified route. Conversely, the union of any chosen routes is a feasible subset. Nonnegative fees therefore make the cheapest subset optimal within the supplied route family.
+
+\paragraph{How much is actually saved?}
+At unit fees, querying 18 compact formulas independently costs 42 field reads per statement. Caching repeated fields alone reduces this to seven. Accounting substitution reduces seven to six. Each of $p,f,m,s$ occurs in every available route for at least one requested quantity. Any plan must also cover two of the three totals. The six-field plan attains this bound.
+
+For eight issuers in Q2 of both 2024 and 2025, all 288 calculations agree. Eleven metrics also have archived first and rival forecasts. Both routes preserve all 176 nearest-forecast decisions, including 80 ties. This control verifies the implementation of a known identity. It supplies no additional forecast skill.
+
+\paragraph{Recognition diagnostic.}
+After observing the failures, we supplied both equivalent formulas in both orders. We compared the next-token logits for A and B. Each model chose A on all 72 true-price prompts, scoring 36/72. Neither switched correctly under both prices in any of the 36 ordered pairs. A position preference dominates this interface. These results leave open whether a different response format would reveal cost sensitivity.
+
+\section{What if the generator changes the claim?}
+We replay eight Q2 2025 issuers with previous Q1 and Q2 and current Q1 numbers only. Four isolated hosted sessions each receive four anonymous cases with balanced prompt conditions. Both prompts specify a two-field budget. One also asks the model to count fields and switch to an affordable driver if necessary. Each answer names a driver, its expected sign, a unit-profit direction and a falsifier.
+
+Unit profit is $YL+N-U-F$, with yield $Y=p/m$, load $L=m/s$, other revenue $N=(r-p)/s$, non-fuel cost $U=(c-f)/s$ and fuel $F=f/s$. The five additive contributions are $\Delta Y\bar L$, $\bar Y\Delta L$, $\Delta N$, $-\Delta U$, $-\Delta F$, where bars average both periods.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{budget.png}
+\end{center}
+\noindent\textbf{Figure 1.} Repricing the same eight predictions. The score is the mean absolute contribution share of the predicted driver, with zero credit for a wrong metric sign or excess field count. The hindsight limit selects the largest affordable term after observing outcomes.
+
+\paragraph{The gain depends on the budget.}
+The reminder changes three choices, all from non-fuel to fuel expense. Affordable checks rise from 5/8 to 8/8. The two-field score increases by 8.25 percentage points. At three fields the difference becomes $-2.24$ points. For ULCC, rising non-fuel expense explains 51.82\% of absolute movement. Falling fuel expense accounts for only 20.69\%. Both predicted signs were correct. Changing the question removes the larger term from the proposal.
+
+\paragraph{A stringent baseline.}
+The reminder matches the largest affordable Q1 driver, its year-over-year sign and the Q1 profit direction in all eight cases. Its 27.22\% score trails a fixed falling-fuel rule at 28.90\%. All eight unit profits fell. Both prompts predict only three declines correctly. Signed largest-driver hits fall from three to two. Two fields verify a chosen indicator, while ranking all drivers requires the fuller record.
+
+\paragraph{Scope.}
+These cases reuse previously inspected archives. The hosted sessions share a model family and do not expose exact token counts. The score tests the named prediction, leaving the free-text explanation unverified. The experiment supports separating a change of evidence route from a change of economic claim. It does not justify replacing the production default.
+\end{document}
