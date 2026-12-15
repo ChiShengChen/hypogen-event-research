@@ -572,6 +572,7 @@ function autoQuestionBlock(auto) {
       if (row.lead) {
         const lead = row.lead;
         if (row.priority) block.append(node("p", row.priority.reason, "small"));
+        if (row.path) block.append(fields([["原文線索", row.path.signal]]));
         block.append(node("p", "探索線索 · 尚不能據此改判", "small"), fields([
           ["比較基準", lead.baseline], ["反問", lead.counter_question],
           ["可能解釋", lead.mechanism], ["另一種可能", lead.rival],
@@ -583,7 +584,7 @@ function autoQuestionBlock(auto) {
         ["暫緩原因", row.reason], ["混淆因素", row.confounder], ["還需查核", row.needed],
       ]));
       if (row.lead) {
-        if (row.path && lead.evidence_ids?.length) block.append(evidenceLinks(lead.evidence_ids));
+        if (row.path && row.lead.evidence_ids?.length) block.append(evidenceLinks(row.lead.evidence_ids));
         const ask = node("button", "追查缺少的資料", "button quiet");
         ask.type = "button";
         ask.addEventListener("click", () => {

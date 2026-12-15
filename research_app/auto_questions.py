@@ -395,6 +395,9 @@ def lines(auto):
                 [
                     f"**{p['question']}**",
                     *(["- 選題依據　" + p["priority"]["reason"]] if "priority" in p else []),
+                    *(["- 原文線索　" + p["path"]["signal"],
+                       "- 引文　" + ("、".join(p["lead"]["evidence_ids"]) or "輸入待核")]
+                      if "path" in p else []),
                     *(discrimination.lead_lines(p["lead"]) if "lead" in p else []),
                     f"- 暫緩原因　{p['reason']}",
                     f"- 混淆因素　{p['confounder']}",

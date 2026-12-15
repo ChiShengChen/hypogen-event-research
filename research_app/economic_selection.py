@@ -96,8 +96,9 @@ def pool(selected, pending, paths, data, rejected):
 
 
 def _lever(q, kind=None):
-    text = q["question"] + " " + (q["source"] if kind else q["metric"])
-    # Use the declared type only for specific paths that mention the corresponding observable.
+    """Resolve the main question before considering terms in a secondary check."""
+    main = q["question"] + (" " + q["metric"] if not kind else "")
+    source = q["source"] if kind else ""
     preferred = {
         "transfer": "訂單歸屬",
         "substitute": "需求替代",
@@ -107,8 +108,26 @@ def _lever(q, kind=None):
         "bottleneck": "可交付量",
         "bargaining": "實收價格",
     }.get(kind)
-    found = [name for name, regex in LEVERS.items() if re.search(regex, text, re.I)]
-    return preferred if preferred in found else next(iter(found), "其他")
+
+    def matches(text):
+        words = {
+            "訂單歸屬": r"改配|改向|轉入|撤單|轉移採購|減單|reallocat",
+            "需求替代": r"改買|改由|改採|新舊|遷移|移轉|切換|轉用|switching",
+            "實收價格": r"續約價|折讓|讓利|讓價|牌價|費率|每件收入|月費|定價",
+            "單位成本": r"運算費|每件支出|單位費用|每台費用",
+        }
+        return [
+            name
+            for name, regex in LEVERS.items()
+            if re.search(regex, text, re.I) or (name in words and re.search(words[name], text, re.I))
+        ]
+
+    primary = matches(main)
+    secondary = matches(source)
+    # A path type cannot establish a relationship. It may only disambiguate matching observations.
+    if preferred in primary or preferred in secondary:
+        return preferred
+    return next(iter(primary or secondary), "其他")
 
 
 def _profile(item):
@@ -169,8 +188,11 @@ def allocate(selected, pending, paths, limit, data, rejected):
     # Keep the original gaps available, without presenting additional full question cards.
     kept = {p["question"] for p in chosen}
     gaps = [{k: v for k, v in p.items() if k != "lead"} for p in pending if p["question"] not in kept]
+    notice = NOTICE + f" 共有 {len(items)} 條可比較線索，在 {slots} 個空位展示 {len(chosen)} 題。"
+    if ties > 1:
+        notice += f" 共 {ties} 種組合同分，依題面固定次序選取一組。"
     audit = dict(
-        notice=NOTICE,
+        notice=notice,
         eligible=len(items),
         industry_eligible=sum("path" in p for p in items),
         slots=slots,
