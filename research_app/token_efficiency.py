@@ -7,15 +7,17 @@ import os
 
 
 V2 = "evidence-v2"
+V3 = "stance-v3"
+PACKED = (V2, V3)
 PROFILES = {"off": None, "false": None, "0": None,
-            "on": "compact-v1", "true": "compact-v1", "1": "compact-v1", "v2": V2}
+            "on": "compact-v1", "true": "compact-v1", "1": "compact-v1", "v2": V2, "v3": V3}
 
 
 def configure(identity):
     """Keep the historical cache key when the feature is disabled."""
     value = os.getenv("RESEARCH_TOKEN_EFFICIENCY", "off").strip().lower()
     if value not in PROFILES:
-        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on or v2")
+        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2 or v3")
     if PROFILES[value]:
         identity["token_efficiency"] = PROFILES[value]
 
@@ -52,7 +54,7 @@ def serialize(value, identity, *, schema=False):
     profile = identity.get("token_efficiency")
     if not profile:
         return json.dumps(value, ensure_ascii=schema)
-    if profile != V2 or schema or not isinstance(value, dict):
+    if profile not in PACKED or schema or not isinstance(value, dict):
         return compact(value)
     # Keep changing stance after all shared fields, even when the caller built it first.
     data = value.copy()
@@ -68,7 +70,7 @@ def serialize(value, identity, *, schema=False):
 
 def cache_options(identity, messages, data):
     """Route sibling stance calls together on the OpenAI endpoint."""
-    if (identity.get("token_efficiency") != V2
+    if (identity.get("token_efficiency") not in PACKED
             or identity.get("base_url") != "https://api.openai.com/v1"
             or not isinstance(data, dict) or "stance" not in data):
         return {}
@@ -78,7 +80,7 @@ def cache_options(identity, messages, data):
 
 
 def for_report(adapter):
-    if adapter.identity.get("token_efficiency") != V2:
+    if adapter.identity.get("token_efficiency") not in PACKED:
         return adapter
     scoped = copy(adapter)
     scoped.token_receipts = []
