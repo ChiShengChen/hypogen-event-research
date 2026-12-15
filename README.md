@@ -4,6 +4,8 @@
 
 [系統架構](#架構與研究流程) · [假說選擇](#首選假說怎麼來) · [聯合決策](#聯合假說決策) · [財務試算](#多少批才有利潤) · [公式與品質](#公式用在哪裡) · [ICL 與目標函數](#in-context-learning-與推論階段的目標函數) · [Think / Ask V2](#何時值得多想一步) · [本機執行](#本機執行) · [工作台與 API](#瀏覽器工作台與-api)
 
+**V16 查核成本實驗** · [八案機制預測、兩模型等 token 改寫與重算](research/adaptive_generation/cost/README.md) · [兩頁英文補充稿](research/adaptive_generation/cost/paper/main.pdf)。提醒模型先數查核欄位後，八案選擇與第一季趨勢規則完全一致。工作台維持原設定。
+
 **假說生成版本** · [V12 / V16 切換、四案盲評與原答](research/adaptive_generation/README.md) · 模型模式預設 V12，V16 可在同一個工作台試用。
 
 **Joint Hypothesis Set Optimization** · [動態機率、依賴網路與停止條件](#聯合假說決策) · [ASML 試用與公式](research/joint_sets/README.md)

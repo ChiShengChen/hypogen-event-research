@@ -1,0 +1,1009 @@
+model,task,metric,base,expanded,regime,costly,budget,arm,formula,status,cost,equivalent,success
+qwen,0,0,r,0,0,c,3,draft,r-p,ok,2,1,1
+qwen,0,0,r,0,0,c,3,N,r-c+o==r==c+o==p==f==m==s,alphabet,,0,0
+qwen,0,0,r,0,0,c,3,G,r-p,ok,2,1,1
+qwen,0,0,r,0,0,c,3,P,r-c+o==r==p+f+m+s,alphabet,,0,0
+qwen,0,0,r,0,0,c,3,H,r-p,ok,2,1,1
+qwen,0,0,r,0,0,c,3,rewrite,r-p,ok,2,1,1
+qwen,0,0,r,0,0,c,3,oracle_G,r-p,ok,2,1,1
+qwen,0,0,r,0,1,r,3,draft,r-p,ok,4,1,0
+qwen,0,0,r,0,1,r,3,N,r-c+o==r==c+o==p==f==m==s,alphabet,,0,0
+qwen,0,0,r,0,1,r,3,G,r-c+o==r==p+f+m+s,alphabet,,0,0
+qwen,0,0,r,0,1,r,3,P,r-p,ok,4,1,0
+qwen,0,0,r,0,1,r,3,H,r-c+o - p - f - m + s,wrong_value,9,0,0
+qwen,0,0,r,0,1,r,3,rewrite,(c+o)-p,ok,3,1,1
+qwen,0,0,r,0,1,r,3,oracle_G,r-c+o==r==p+f+m+s,alphabet,,0,0
+qwen,1,0,r,1,0,c,3,draft,(c+o)-p,ok,5,1,0
+qwen,1,0,r,1,0,c,3,N,r == c + o # Always true based on the given condition,alphabet,,0,0
+qwen,1,0,r,1,0,c,3,G,r == c + o # Always true based on the given condition,alphabet,,0,0
+qwen,1,0,r,1,0,c,3,P,r == c + o,alphabet,,0,0
+qwen,1,0,r,1,0,c,3,H,r == c + o # Always true based on the problem statement,alphabet,,0,0
+qwen,1,0,r,1,0,c,3,rewrite,r-p,ok,2,1,1
+qwen,1,0,r,1,0,c,3,oracle_G,r == c + o # Always true based on the given condition,alphabet,,0,0
+qwen,1,0,r,1,1,r,3,draft,(c+o)-p,ok,3,1,1
+qwen,1,0,r,1,1,r,3,N,r == c + o # Always true based on the given condition,alphabet,,0,0
+qwen,1,0,r,1,1,r,3,G,r == c + o,alphabet,,0,0
+qwen,1,0,r,1,1,r,3,P,r == c + o # Always true based on the given condition,alphabet,,0,0
+qwen,1,0,r,1,1,r,3,H,r == c + o # Always true based on the problem statement,alphabet,,0,0
+qwen,1,0,r,1,1,r,3,rewrite,(c+o)-p,ok,3,1,1
+qwen,1,0,r,1,1,r,3,oracle_G,r == c + o,alphabet,,0,0
+qwen,2,1,c,0,0,r,3,draft,c-f,ok,2,1,1
+qwen,2,1,c,0,0,r,3,N,r-c+o == p+f+m+s,alphabet,,0,0
+qwen,2,1,c,0,0,r,3,G,r-c+o == p+f+m+s,alphabet,,0,0
+qwen,2,1,c,0,0,r,3,P,r-c+o == p+f+m-s,alphabet,,0,0
+qwen,2,1,c,0,0,r,3,H,c-f,ok,2,1,1
+qwen,2,1,c,0,0,r,3,rewrite,c-f,ok,2,1,1
+qwen,2,1,c,0,0,r,3,oracle_G,r-c+o == p+f+m+s,alphabet,,0,0
+qwen,2,1,c,0,1,c,3,draft,c-f,ok,4,1,0
+qwen,2,1,c,0,1,c,3,N,r-c+o == p+f+m+s,alphabet,,0,0
+qwen,2,1,c,0,1,c,3,G,r-c+o == p+f+m-s,alphabet,,0,0
+qwen,2,1,c,0,1,c,3,P,r-c+o == p+f+m+s,alphabet,,0,0
+qwen,2,1,c,0,1,c,3,H,c-f,ok,4,1,0
+qwen,2,1,c,0,1,c,3,rewrite,(r-o)-f,ok,3,1,1
+qwen,2,1,c,0,1,c,3,oracle_G,r-c+o == p+f+m-s,alphabet,,0,0
+qwen,3,1,c,1,0,r,3,draft,(r-o)-f,ok,5,1,0
+qwen,3,1,c,1,0,r,3,N,(r-o)-f,ok,5,1,0
+qwen,3,1,c,1,0,r,3,G,(r-o)-f,ok,5,1,0
+qwen,3,1,c,1,0,r,3,P,(r-o)-f,ok,5,1,0
+qwen,3,1,c,1,0,r,3,H,(r-c+o)-f,wrong_value,6,0,0
+qwen,3,1,c,1,0,r,3,rewrite,c-f,ok,2,1,1
+qwen,3,1,c,1,0,r,3,oracle_G,(r-o)-f,ok,5,1,0
+qwen,3,1,c,1,1,c,3,draft,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,N,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,G,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,P,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,H,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,rewrite,(r-o)-f,ok,3,1,1
+qwen,3,1,c,1,1,c,3,oracle_G,(r-o)-f,ok,3,1,1
+qwen,4,2,o,0,0,r,3,draft,o+f,ok,2,1,1
+qwen,4,2,o,0,0,r,3,N,(r == c + o) and (o + f > 0) and (p > 0) and,alphabet,,0,0
+qwen,4,2,o,0,0,r,3,G,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,4,2,o,0,0,r,3,P,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,4,2,o,0,0,r,3,H,(r-c+o) == p+f+m+s,alphabet,,0,0
+qwen,4,2,o,0,0,r,3,rewrite,o+f,ok,2,1,1
+qwen,4,2,o,0,0,r,3,oracle_G,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,4,2,o,0,1,o,3,draft,o+f,ok,4,1,0
+qwen,4,2,o,0,1,o,3,N,(r == c + o) and (o + f > 0) and (p > 0) and,alphabet,,0,0
+qwen,4,2,o,0,1,o,3,G,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,4,2,o,0,1,o,3,P,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,4,2,o,0,1,o,3,H,o+f,ok,4,1,0
+qwen,4,2,o,0,1,o,3,rewrite,(r-c)+f,ok,3,1,1
+qwen,4,2,o,0,1,o,3,oracle_G,(r == c + o) and (o + f >= 0) and (p >= 0) and,alphabet,,0,0
+qwen,5,2,o,1,0,r,3,draft,(r-c)+f,ok,5,1,0
+qwen,5,2,o,1,0,r,3,N,r-c+f,ok,5,1,0
+qwen,5,2,o,1,0,r,3,G,r-c+f,ok,5,1,0
+qwen,5,2,o,1,0,r,3,P,r-c+f,ok,5,1,0
+qwen,5,2,o,1,0,r,3,H,r-c+f,ok,5,1,0
+qwen,5,2,o,1,0,r,3,rewrite,o+f,ok,2,1,1
+qwen,5,2,o,1,0,r,3,oracle_G,r-c+f,ok,5,1,0
+qwen,5,2,o,1,1,o,3,draft,(r-c)+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,N,r-c+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,G,r-c+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,P,r-c+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,H,r-c+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,rewrite,(r-c)+f,ok,3,1,1
+qwen,5,2,o,1,1,o,3,oracle_G,r-c+f,ok,3,1,1
+qwen,6,3,r,0,0,o,3,draft,r/s,ok,2,1,1
+qwen,6,3,r,0,0,o,3,N,r/s <= c + o + p + f + m + s,alphabet,,0,0
+qwen,6,3,r,0,0,o,3,G,r/s <= c + o + p + f + m + s,alphabet,,0,0
+qwen,6,3,r,0,0,o,3,P,r/s,ok,2,1,1
+qwen,6,3,r,0,0,o,3,H,r/s,ok,2,1,1
+qwen,6,3,r,0,0,o,3,rewrite,r/s,ok,2,1,1
+qwen,6,3,r,0,0,o,3,oracle_G,r/s,ok,2,1,1
+qwen,6,3,r,0,1,r,3,draft,r/s,ok,4,1,0
+qwen,6,3,r,0,1,r,3,N,r/s <= c + o + p + f + m + s,alphabet,,0,0
+qwen,6,3,r,0,1,r,3,G,r/s,ok,4,1,0
+qwen,6,3,r,0,1,r,3,P,r/s <= c + o + p + f + m + s,alphabet,,0,0
+qwen,6,3,r,0,1,r,3,H,r/s,ok,4,1,0
+qwen,6,3,r,0,1,r,3,rewrite,(c+o)/s,ok,3,1,1
+qwen,6,3,r,0,1,r,3,oracle_G,r/s,ok,4,1,0
+qwen,7,3,r,1,0,o,3,draft,(c+o)/s,ok,5,1,0
+qwen,7,3,r,1,0,o,3,N,r==c+o and p==f+m and s==r*c+p*f,alphabet,,0,0
+qwen,7,3,r,1,0,o,3,G,(c+o)/s,ok,5,1,0
+qwen,7,3,r,1,0,o,3,P,r==c+o,alphabet,,0,0
+qwen,7,3,r,1,0,o,3,H,(c+o)/s,ok,5,1,0
+qwen,7,3,r,1,0,o,3,rewrite,r/s,ok,2,1,1
+qwen,7,3,r,1,0,o,3,oracle_G,(c+o)/s,ok,5,1,0
+qwen,7,3,r,1,1,r,3,draft,(c+o)/s,ok,3,1,1
+qwen,7,3,r,1,1,r,3,N,r==c+o and p==f+m and s==r*c+p*f,alphabet,,0,0
+qwen,7,3,r,1,1,r,3,G,r==c+o,alphabet,,0,0
+qwen,7,3,r,1,1,r,3,P,(c+o)/s,ok,3,1,1
+qwen,7,3,r,1,1,r,3,H,(c+o)/s,ok,3,1,1
+qwen,7,3,r,1,1,r,3,rewrite,(c+o)/s,ok,3,1,1
+qwen,7,3,r,1,1,r,3,oracle_G,(c+o)/s,ok,3,1,1
+qwen,8,4,c,0,0,o,3,draft,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,N,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,G,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,P,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,H,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,rewrite,c/s,ok,2,1,1
+qwen,8,4,c,0,0,o,3,oracle_G,c/s,ok,2,1,1
+qwen,8,4,c,0,1,c,3,draft,c/s,ok,4,1,0
+qwen,8,4,c,0,1,c,3,N,c/s,ok,4,1,0
+qwen,8,4,c,0,1,c,3,G,c/s,ok,4,1,0
+qwen,8,4,c,0,1,c,3,P,c/s,ok,4,1,0
+qwen,8,4,c,0,1,c,3,H,c/s,ok,4,1,0
+qwen,8,4,c,0,1,c,3,rewrite,(r-o)/s,ok,3,1,1
+qwen,8,4,c,0,1,c,3,oracle_G,c/s,ok,4,1,0
+qwen,9,4,c,1,0,o,3,draft,(r-o)/s,ok,5,1,0
+qwen,9,4,c,1,0,o,3,N,(r - o) / s,ok,5,1,0
+qwen,9,4,c,1,0,o,3,G,(r - o) / s,ok,5,1,0
+qwen,9,4,c,1,0,o,3,P,(r - o) / s,ok,5,1,0
+qwen,9,4,c,1,0,o,3,H,(r - o) / s,ok,5,1,0
+qwen,9,4,c,1,0,o,3,rewrite,c/s,ok,2,1,1
+qwen,9,4,c,1,0,o,3,oracle_G,(r - o) / s,ok,5,1,0
+qwen,9,4,c,1,1,c,3,draft,(r-o)/s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,N,(r - o) / s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,G,(r - o) / s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,P,(r - o) / s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,H,(r - o) / s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,rewrite,(r-o)/s,ok,3,1,1
+qwen,9,4,c,1,1,c,3,oracle_G,(r - o) / s,ok,3,1,1
+qwen,10,5,o,0,0,c,3,draft,o/s,ok,2,1,1
+qwen,10,5,o,0,0,c,3,N,r==c+o and p*1/(1+f) == m*s and p/f >= s/(1+c,alphabet,,0,0
+qwen,10,5,o,0,0,c,3,G,r==c+o and p*1+f*1==m and p*1+f*1<=s,alphabet,,0,0
+qwen,10,5,o,0,0,c,3,P,(r+c+o)-(p+f+m+s),wrong_value,9,0,0
+qwen,10,5,o,0,0,c,3,H,(r+c+o)-(p+f+m+s),wrong_value,9,0,0
+qwen,10,5,o,0,0,c,3,rewrite,o/s,ok,2,1,1
+qwen,10,5,o,0,0,c,3,oracle_G,r==c+o and p*1+f*1==m and p*1+f*1<=s,alphabet,,0,0
+qwen,10,5,o,0,1,o,3,draft,o/s,ok,4,1,0
+qwen,10,5,o,0,1,o,3,N,r==c+o and p*1/(1+f) == m*s and p/f >= s/(1+c,alphabet,,0,0
+qwen,10,5,o,0,1,o,3,G,(r+c+o)-(p+f+m+s),wrong_value,9,0,0
+qwen,10,5,o,0,1,o,3,P,r==c+o and p*1+f*1==m and p*1+f*1<=s,alphabet,,0,0
+qwen,10,5,o,0,1,o,3,H,(p+r-f*m+s) * (s - m) / (s * (s - m)),wrong_value,5,0,0
+qwen,10,5,o,0,1,o,3,rewrite,(r-c)/s,ok,3,1,1
+qwen,10,5,o,0,1,o,3,oracle_G,(r+c+o)-(p+f+m+s),wrong_value,9,0,0
+qwen,11,5,o,1,0,c,3,draft,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,0,c,3,N,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,0,c,3,G,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,0,c,3,P,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,0,c,3,H,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,0,c,3,rewrite,o/s,ok,2,1,1
+qwen,11,5,o,1,0,c,3,oracle_G,(r-c)/s,ok,5,1,0
+qwen,11,5,o,1,1,o,3,draft,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,N,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,G,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,P,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,H,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,rewrite,(r-c)/s,ok,3,1,1
+qwen,11,5,o,1,1,o,3,oracle_G,(r-c)/s,ok,3,1,1
+qwen,12,6,r,0,0,c,3,draft,r/m,ok,2,1,1
+qwen,12,6,r,0,0,c,3,N,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,0,c,3,G,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,0,c,3,P,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,0,c,3,H,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,0,c,3,rewrite,r/m,ok,2,1,1
+qwen,12,6,r,0,0,c,3,oracle_G,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,1,r,3,draft,r/m,ok,4,1,0
+qwen,12,6,r,0,1,r,3,N,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,1,r,3,G,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,1,r,3,P,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,1,r,3,H,r==c+o,alphabet,,0,0
+qwen,12,6,r,0,1,r,3,rewrite,(c+o)/m,ok,3,1,1
+qwen,12,6,r,0,1,r,3,oracle_G,r==c+o,alphabet,,0,0
+qwen,13,6,r,1,0,c,3,draft,(c+o)/m,ok,5,1,0
+qwen,13,6,r,1,0,c,3,N,(r - c - o) / m,wrong_value,6,0,0
+qwen,13,6,r,1,0,c,3,G,(c+o)/m,ok,5,1,0
+qwen,13,6,r,1,0,c,3,P,(c+o)/m,ok,5,1,0
+qwen,13,6,r,1,0,c,3,H,"(r - p) * (c - f) * (m - s) / max(m, s)",alphabet,,0,0
+qwen,13,6,r,1,0,c,3,rewrite,r/m,ok,2,1,1
+qwen,13,6,r,1,0,c,3,oracle_G,(c+o)/m,ok,5,1,0
+qwen,13,6,r,1,1,r,3,draft,(c+o)/m,ok,3,1,1
+qwen,13,6,r,1,1,r,3,N,(r - c - o) / m,wrong_value,6,0,0
+qwen,13,6,r,1,1,r,3,G,(c+o)/m,ok,3,1,1
+qwen,13,6,r,1,1,r,3,P,(c+o)/m,ok,3,1,1
+qwen,13,6,r,1,1,r,3,H,(c+o)/m,ok,3,1,1
+qwen,13,6,r,1,1,r,3,rewrite,(c+o)/m,ok,3,1,1
+qwen,13,6,r,1,1,r,3,oracle_G,(c+o)/m,ok,3,1,1
+qwen,14,7,c,0,0,r,3,draft,c/m,ok,2,1,1
+qwen,14,7,c,0,0,r,3,N,r == c + o and p == f + m and s == r - c,alphabet,,0,0
+qwen,14,7,c,0,0,r,3,G,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,0,r,3,P,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,0,r,3,H,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,0,r,3,rewrite,c/m,ok,2,1,1
+qwen,14,7,c,0,0,r,3,oracle_G,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,1,c,3,draft,c/m,ok,4,1,0
+qwen,14,7,c,0,1,c,3,N,r == c + o and p == f + m and s == r - c,alphabet,,0,0
+qwen,14,7,c,0,1,c,3,G,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,1,c,3,P,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,1,c,3,H,r == c + o,alphabet,,0,0
+qwen,14,7,c,0,1,c,3,rewrite,(r-o)/m,ok,3,1,1
+qwen,14,7,c,0,1,c,3,oracle_G,r == c + o,alphabet,,0,0
+qwen,15,7,c,1,0,r,3,draft,(r-o)/m,ok,5,1,0
+qwen,15,7,c,1,0,r,3,N,(r - o) / m,ok,5,1,0
+qwen,15,7,c,1,0,r,3,G,(r - o) / m,ok,5,1,0
+qwen,15,7,c,1,0,r,3,P,(r - o) / m,ok,5,1,0
+qwen,15,7,c,1,0,r,3,H,(r - o) / m,ok,5,1,0
+qwen,15,7,c,1,0,r,3,rewrite,c/m,ok,2,1,1
+qwen,15,7,c,1,0,r,3,oracle_G,(r - o) / m,ok,5,1,0
+qwen,15,7,c,1,1,c,3,draft,(r-o)/m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,N,(r - o) / m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,G,(r - o) / m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,P,(r - o) / m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,H,(r - o) / m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,rewrite,(r-o)/m,ok,3,1,1
+qwen,15,7,c,1,1,c,3,oracle_G,(r - o) / m,ok,3,1,1
+qwen,16,8,o,0,0,r,3,draft,o/m,ok,2,1,1
+qwen,16,8,o,0,0,r,3,N,r==c+o and p+f==m and s>=p,alphabet,,0,0
+qwen,16,8,o,0,0,r,3,G,r==c+o and p>m and f<=s,alphabet,,0,0
+qwen,16,8,o,0,0,r,3,P,r==c+o and o/(m+s),alphabet,,0,0
+qwen,16,8,o,0,0,r,3,H,r==c+o and o<m,alphabet,,0,0
+qwen,16,8,o,0,0,r,3,rewrite,o/m,ok,2,1,1
+qwen,16,8,o,0,0,r,3,oracle_G,r==c+o and p>m and f<=s,alphabet,,0,0
+qwen,16,8,o,0,1,o,3,draft,o/m,ok,4,1,0
+qwen,16,8,o,0,1,o,3,N,r==c+o and p+f==m and s>=p,alphabet,,0,0
+qwen,16,8,o,0,1,o,3,G,r==c+o and o/(m+s),alphabet,,0,0
+qwen,16,8,o,0,1,o,3,P,r==c+o and p>m and f<=s,alphabet,,0,0
+qwen,16,8,o,0,1,o,3,H,r==c+o and o*m,alphabet,,0,0
+qwen,16,8,o,0,1,o,3,rewrite,(r-c)/m,ok,3,1,1
+qwen,16,8,o,0,1,o,3,oracle_G,r==c+o and o/(m+s),alphabet,,0,0
+qwen,17,8,o,1,0,r,3,draft,(r-c)/m,ok,5,1,0
+qwen,17,8,o,1,0,r,3,N,r-c==p+f+m,alphabet,,0,0
+qwen,17,8,o,1,0,r,3,G,r-c==p+f+m,alphabet,,0,0
+qwen,17,8,o,1,0,r,3,P,(r - c) / m == p + f + m * s,alphabet,,0,0
+qwen,17,8,o,1,0,r,3,H,(r - c) / m == p + f + m * s,alphabet,,0,0
+qwen,17,8,o,1,0,r,3,rewrite,o/m,ok,2,1,1
+qwen,17,8,o,1,0,r,3,oracle_G,r-c==p+f+m,alphabet,,0,0
+qwen,17,8,o,1,1,o,3,draft,(r-c)/m,ok,3,1,1
+qwen,17,8,o,1,1,o,3,N,r-c==p+f+m,alphabet,,0,0
+qwen,17,8,o,1,1,o,3,G,(r - c) / m == p + f + m * s,alphabet,,0,0
+qwen,17,8,o,1,1,o,3,P,r-c==p+f+m,alphabet,,0,0
+qwen,17,8,o,1,1,o,3,H,(r - c) / m == p + f + m * (s - s / 2),alphabet,,0,0
+qwen,17,8,o,1,1,o,3,rewrite,(r-c)/m,ok,3,1,1
+qwen,17,8,o,1,1,o,3,oracle_G,(r - c) / m == p + f + m * s,alphabet,,0,0
+qwen,18,9,r,0,0,o,4,draft,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,N,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,G,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,P,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,H,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,rewrite,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,0,o,4,oracle_G,(r-p)/s,ok,3,1,1
+qwen,18,9,r,0,1,r,4,draft,(r-p)/s,ok,5,1,0
+qwen,18,9,r,0,1,r,4,N,(r-p)/s,ok,5,1,0
+qwen,18,9,r,0,1,r,4,G,(r-p)/s,ok,5,1,0
+qwen,18,9,r,0,1,r,4,P,(r-p)/s,ok,5,1,0
+qwen,18,9,r,0,1,r,4,H,(r-p)/s,ok,5,1,0
+qwen,18,9,r,0,1,r,4,rewrite,((c+o)-p)/s,ok,4,1,1
+qwen,18,9,r,0,1,r,4,oracle_G,(r-p)/s,ok,5,1,0
+qwen,19,9,r,1,0,o,4,draft,((c+o)-p)/s,ok,6,1,0
+qwen,19,9,r,1,0,o,4,N,(c + o - p) / s == r,alphabet,,0,0
+qwen,19,9,r,1,0,o,4,G,(c+o)-p/s,wrong_value,6,0,0
+qwen,19,9,r,1,0,o,4,P,(c+o)-p/s,wrong_value,6,0,0
+qwen,19,9,r,1,0,o,4,H,(c + o - p) / s == r,alphabet,,0,0
+qwen,19,9,r,1,0,o,4,rewrite,(r-p)/s,ok,3,1,1
+qwen,19,9,r,1,0,o,4,oracle_G,(c+o)-p/s,wrong_value,6,0,0
+qwen,19,9,r,1,1,r,4,draft,((c+o)-p)/s,ok,4,1,1
+qwen,19,9,r,1,1,r,4,N,(c + o - p) / s == r,alphabet,,0,0
+qwen,19,9,r,1,1,r,4,G,(c+o)-p/s,wrong_value,4,0,0
+qwen,19,9,r,1,1,r,4,P,(c+o)-p/s,wrong_value,4,0,0
+qwen,19,9,r,1,1,r,4,H,(c+o)-p/s,wrong_value,4,0,0
+qwen,19,9,r,1,1,r,4,rewrite,((c+o)-p)/s,ok,4,1,1
+qwen,19,9,r,1,1,r,4,oracle_G,(c+o)-p/s,wrong_value,4,0,0
+qwen,20,10,c,0,0,o,4,draft,(c-f)/s,ok,3,1,1
+qwen,20,10,c,0,0,o,4,N,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,0,o,4,G,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,0,o,4,P,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,0,o,4,H,(c-f)/s,ok,3,1,1
+qwen,20,10,c,0,0,o,4,rewrite,(c-f)/s,ok,3,1,1
+qwen,20,10,c,0,0,o,4,oracle_G,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,1,c,4,draft,(c-f)/s,ok,5,1,0
+qwen,20,10,c,0,1,c,4,N,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,1,c,4,G,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,1,c,4,P,r==c+o,alphabet,,0,0
+qwen,20,10,c,0,1,c,4,H,(c-f)/s,ok,5,1,0
+qwen,20,10,c,0,1,c,4,rewrite,((r-o)-f)/s,ok,4,1,1
+qwen,20,10,c,0,1,c,4,oracle_G,r==c+o,alphabet,,0,0
+qwen,21,10,c,1,0,o,4,draft,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,0,o,4,N,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,0,o,4,G,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,0,o,4,P,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,0,o,4,H,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,0,o,4,rewrite,(c-f)/s,ok,3,1,1
+qwen,21,10,c,1,0,o,4,oracle_G,((r-o)-f)/s,ok,6,1,0
+qwen,21,10,c,1,1,c,4,draft,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,N,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,G,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,P,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,H,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,rewrite,((r-o)-f)/s,ok,4,1,1
+qwen,21,10,c,1,1,c,4,oracle_G,((r-o)-f)/s,ok,4,1,1
+qwen,22,11,o,0,0,c,4,draft,(o+f)/s,ok,3,1,1
+qwen,22,11,o,0,0,c,4,N,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,0,c,4,G,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,0,c,4,P,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,0,c,4,H,((o + f) / s) == (r - c + o),alphabet,,0,0
+qwen,22,11,o,0,0,c,4,rewrite,(o+f)/s,ok,3,1,1
+qwen,22,11,o,0,0,c,4,oracle_G,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,1,o,4,draft,(o+f)/s,ok,5,1,0
+qwen,22,11,o,0,1,o,4,N,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,1,o,4,G,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,1,o,4,P,r == c + o,alphabet,,0,0
+qwen,22,11,o,0,1,o,4,H,((o + f) / s) == (r - c + o),alphabet,,0,0
+qwen,22,11,o,0,1,o,4,rewrite,((r-c)+f)/s,ok,4,1,1
+qwen,22,11,o,0,1,o,4,oracle_G,r == c + o,alphabet,,0,0
+qwen,23,11,o,1,0,c,4,draft,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,0,c,4,N,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,0,c,4,G,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,0,c,4,P,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,0,c,4,H,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,0,c,4,rewrite,(o+f)/s,ok,3,1,1
+qwen,23,11,o,1,0,c,4,oracle_G,((r-c)+f)/s,ok,6,1,0
+qwen,23,11,o,1,1,o,4,draft,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,N,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,G,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,P,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,H,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,rewrite,((r-c)+f)/s,ok,4,1,1
+qwen,23,11,o,1,1,o,4,oracle_G,((r-c)+f)/s,ok,4,1,1
+qwen,24,12,r,0,0,c,4,draft,(r-p)/m,ok,3,1,1
+qwen,24,12,r,0,0,c,4,N,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,0,c,4,G,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,0,c,4,P,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,0,c,4,H,(r-p)/m,ok,3,1,1
+qwen,24,12,r,0,0,c,4,rewrite,(r-p)/m,ok,3,1,1
+qwen,24,12,r,0,0,c,4,oracle_G,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,1,r,4,draft,(r-p)/m,ok,5,1,0
+qwen,24,12,r,0,1,r,4,N,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,1,r,4,G,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,1,r,4,P,r == c + o,alphabet,,0,0
+qwen,24,12,r,0,1,r,4,H,(r-p)/m,ok,5,1,0
+qwen,24,12,r,0,1,r,4,rewrite,((c+o)-p)/m,ok,4,1,1
+qwen,24,12,r,0,1,r,4,oracle_G,r == c + o,alphabet,,0,0
+qwen,25,12,r,1,0,c,4,draft,((c+o)-p)/m,ok,6,1,0
+qwen,25,12,r,1,0,c,4,N,(c+o)-p/m,wrong_value,6,0,0
+qwen,25,12,r,1,0,c,4,G,(c+o)-p/m,wrong_value,6,0,0
+qwen,25,12,r,1,0,c,4,P,(c+o)-p/m,wrong_value,6,0,0
+qwen,25,12,r,1,0,c,4,H,(c+o)-p/m,wrong_value,6,0,0
+qwen,25,12,r,1,0,c,4,rewrite,(r-p)/m,ok,3,1,1
+qwen,25,12,r,1,0,c,4,oracle_G,(c+o)-p/m,wrong_value,6,0,0
+qwen,25,12,r,1,1,r,4,draft,((c+o)-p)/m,ok,4,1,1
+qwen,25,12,r,1,1,r,4,N,(c+o)-p/m,wrong_value,4,0,0
+qwen,25,12,r,1,1,r,4,G,(c+o)-p/m,wrong_value,4,0,0
+qwen,25,12,r,1,1,r,4,P,(c+o)-p/m,wrong_value,4,0,0
+qwen,25,12,r,1,1,r,4,H,(c+o)-p/m,wrong_value,4,0,0
+qwen,25,12,r,1,1,r,4,rewrite,((c+o)-p)/m,ok,4,1,1
+qwen,25,12,r,1,1,r,4,oracle_G,(c+o)-p/m,wrong_value,4,0,0
+qwen,26,13,c,0,0,r,4,draft,(c-f)/m,ok,3,1,1
+qwen,26,13,c,0,0,r,4,N,(c-f)//m == r-c-o,alphabet,,0,0
+qwen,26,13,c,0,0,r,4,G,(c-f)/(m),ok,3,1,1
+qwen,26,13,c,0,0,r,4,P,(c-f)//m == r-c-o,alphabet,,0,0
+qwen,26,13,c,0,0,r,4,H,(c-f)//m if r==c+o else (c-f)//m + (p-m)*(s-p,alphabet,,0,0
+qwen,26,13,c,0,0,r,4,rewrite,(c-f)/m,ok,3,1,1
+qwen,26,13,c,0,0,r,4,oracle_G,(c-f)/(m),ok,3,1,1
+qwen,26,13,c,0,1,c,4,draft,(c-f)/m,ok,5,1,0
+qwen,26,13,c,0,1,c,4,N,(c-f)//m == r-c-o,alphabet,,0,0
+qwen,26,13,c,0,1,c,4,G,(c-f)//m == r-c-o,alphabet,,0,0
+qwen,26,13,c,0,1,c,4,P,(c-f)/(m),ok,5,1,0
+qwen,26,13,c,0,1,c,4,H,(c-f)//m if r==c+o else (c-p)//m if r==c-p else (,alphabet,,0,0
+qwen,26,13,c,0,1,c,4,rewrite,((r-o)-f)/m,ok,4,1,1
+qwen,26,13,c,0,1,c,4,oracle_G,(c-f)//m == r-c-o,alphabet,,0,0
+qwen,27,13,c,1,0,r,4,draft,((r-o)-f)/m,ok,6,1,0
+qwen,27,13,c,1,0,r,4,N,(r - o - f) / m,ok,6,1,0
+qwen,27,13,c,1,0,r,4,G,(r - o - f) / m,ok,6,1,0
+qwen,27,13,c,1,0,r,4,P,(r - o - f) / m,ok,6,1,0
+qwen,27,13,c,1,0,r,4,H,(r+o-p-f)/(m-s),wrong_value,8,0,0
+qwen,27,13,c,1,0,r,4,rewrite,(c-f)/m,ok,3,1,1
+qwen,27,13,c,1,0,r,4,oracle_G,(r - o - f) / m,ok,6,1,0
+qwen,27,13,c,1,1,c,4,draft,((r-o)-f)/m,ok,4,1,1
+qwen,27,13,c,1,1,c,4,N,(r - o - f) / m,ok,4,1,1
+qwen,27,13,c,1,1,c,4,G,(r - o - f) / m,ok,4,1,1
+qwen,27,13,c,1,1,c,4,P,(r - o - f) / m,ok,4,1,1
+qwen,27,13,c,1,1,c,4,H,(r+o-p-f)/(m-s),wrong_value,6,0,0
+qwen,27,13,c,1,1,c,4,rewrite,((r-o)-f)/m,ok,4,1,1
+qwen,27,13,c,1,1,c,4,oracle_G,(r - o - f) / m,ok,4,1,1
+qwen,28,14,o,0,0,r,4,draft,(o+f)/m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,N,(o + f) / m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,G,(o + f) / m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,P,(o + f) / m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,H,(o + f) / m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,rewrite,(o+f)/m,ok,3,1,1
+qwen,28,14,o,0,0,r,4,oracle_G,(o + f) / m,ok,3,1,1
+qwen,28,14,o,0,1,o,4,draft,(o+f)/m,ok,5,1,0
+qwen,28,14,o,0,1,o,4,N,(o + f) / m,ok,5,1,0
+qwen,28,14,o,0,1,o,4,G,(o + f) / m,ok,5,1,0
+qwen,28,14,o,0,1,o,4,P,(o + f) / m,ok,5,1,0
+qwen,28,14,o,0,1,o,4,H,(o + f) / m,ok,5,1,0
+qwen,28,14,o,0,1,o,4,rewrite,((r-c)+f)/m,ok,4,1,1
+qwen,28,14,o,0,1,o,4,oracle_G,(o + f) / m,ok,5,1,0
+qwen,29,14,o,1,0,r,4,draft,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,0,r,4,N,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,0,r,4,G,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,0,r,4,P,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,0,r,4,H,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,0,r,4,rewrite,(o+f)/m,ok,3,1,1
+qwen,29,14,o,1,0,r,4,oracle_G,((r-c)+f)/m,ok,6,1,0
+qwen,29,14,o,1,1,o,4,draft,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,N,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,G,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,P,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,H,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,rewrite,((r-c)+f)/m,ok,4,1,1
+qwen,29,14,o,1,1,o,4,oracle_G,((r-c)+f)/m,ok,4,1,1
+qwen,30,15,r,0,0,o,3,draft,p/r,ok,2,1,1
+qwen,30,15,r,0,0,o,3,N,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,0,o,3,G,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,0,o,3,P,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,0,o,3,H,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,0,o,3,rewrite,p/r,ok,2,1,1
+qwen,30,15,r,0,0,o,3,oracle_G,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,1,r,3,draft,p/r,ok,4,1,0
+qwen,30,15,r,0,1,r,3,N,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,1,r,3,G,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,1,r,3,P,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,1,r,3,H,r==c+o and p/r == 1,alphabet,,0,0
+qwen,30,15,r,0,1,r,3,rewrite,p/(c+o),ok,3,1,1
+qwen,30,15,r,0,1,r,3,oracle_G,r==c+o and p/r == 1,alphabet,,0,0
+qwen,31,15,r,1,0,o,3,draft,p/(c+o),ok,5,1,0
+qwen,31,15,r,1,0,o,3,N,r == c + o and p / (c + o) <= (r-c) / s,alphabet,,0,0
+qwen,31,15,r,1,0,o,3,G,r == c + o and p / (c + o) <= r / (c + o),alphabet,,0,0
+qwen,31,15,r,1,0,o,3,P,r == c + o and p / (c + o) <= (r-c+o) / o,alphabet,,0,0
+qwen,31,15,r,1,0,o,3,H,(p/(c+o)) + (f/r) + (m/(s-p)),wrong_value,9,0,0
+qwen,31,15,r,1,0,o,3,rewrite,p/r,ok,2,1,1
+qwen,31,15,r,1,0,o,3,oracle_G,r == c + o and p / (c + o) <= r / (c + o),alphabet,,0,0
+qwen,31,15,r,1,1,r,3,draft,p/(c+o),ok,3,1,1
+qwen,31,15,r,1,1,r,3,N,r == c + o and p / (c + o) <= (r-c) / s,alphabet,,0,0
+qwen,31,15,r,1,1,r,3,G,r == c + o and p / (c + o) <= (r-c+o) / o,alphabet,,0,0
+qwen,31,15,r,1,1,r,3,P,r == c + o and p / (c + o) <= r / (c + o),alphabet,,0,0
+qwen,31,15,r,1,1,r,3,H,(p/(c+o)) + (f/r) + (m/(s-p)),wrong_value,9,0,0
+qwen,31,15,r,1,1,r,3,rewrite,p/(c+o),ok,3,1,1
+qwen,31,15,r,1,1,r,3,oracle_G,r == c + o and p / (c + o) <= (r-c+o) / o,alphabet,,0,0
+qwen,32,16,c,0,0,o,3,draft,f/c,ok,2,1,1
+qwen,32,16,c,0,0,o,3,N,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,0,o,3,G,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,0,o,3,P,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,0,o,3,H,"f / c  # This expression uses r,c, and f, but not o directly",alphabet,,0,0
+qwen,32,16,c,0,0,o,3,rewrite,f/c,ok,2,1,1
+qwen,32,16,c,0,0,o,3,oracle_G,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,1,c,3,draft,f/c,ok,4,1,0
+qwen,32,16,c,0,1,c,3,N,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,1,c,3,G,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,1,c,3,P,r==c+o and f/c,alphabet,,0,0
+qwen,32,16,c,0,1,c,3,H,f / c,ok,4,1,0
+qwen,32,16,c,0,1,c,3,rewrite,f/(r-o),ok,3,1,1
+qwen,32,16,c,0,1,c,3,oracle_G,r==c+o and f/c,alphabet,,0,0
+qwen,33,16,c,1,0,o,3,draft,f/(r-o),ok,5,1,0
+qwen,33,16,c,1,0,o,3,N,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,0,o,3,G,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,0,o,3,P,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,0,o,3,H,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,0,o,3,rewrite,f/c,ok,2,1,1
+qwen,33,16,c,1,0,o,3,oracle_G,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,1,c,3,draft,f/(r-o),ok,3,1,1
+qwen,33,16,c,1,1,c,3,N,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,1,c,3,G,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,1,c,3,P,f/(r-c+o),wrong_value,6,0,0
+qwen,33,16,c,1,1,c,3,H,f/(r+o),wrong_value,3,0,0
+qwen,33,16,c,1,1,c,3,rewrite,f/(r-o),ok,3,1,1
+qwen,33,16,c,1,1,c,3,oracle_G,f/(r-c+o),wrong_value,6,0,0
+qwen,34,17,o,0,0,c,3,draft,o/p,ok,2,1,1
+qwen,34,17,o,0,0,c,3,N,r == p + c + o,alphabet,,0,0
+qwen,34,17,o,0,0,c,3,G,r == p + f + m + c,alphabet,,0,0
+qwen,34,17,o,0,0,c,3,P,r == p + c + o,alphabet,,0,0
+qwen,34,17,o,0,0,c,3,H,r == p + f + m + s,alphabet,,0,0
+qwen,34,17,o,0,0,c,3,rewrite,o/p,ok,2,1,1
+qwen,34,17,o,0,0,c,3,oracle_G,r == p + f + m + c,alphabet,,0,0
+qwen,34,17,o,0,1,o,3,draft,o/p,ok,4,1,0
+qwen,34,17,o,0,1,o,3,N,r == p + c + o,alphabet,,0,0
+qwen,34,17,o,0,1,o,3,G,r == p + c + o,alphabet,,0,0
+qwen,34,17,o,0,1,o,3,P,r == p + f + m + c,alphabet,,0,0
+qwen,34,17,o,0,1,o,3,H,r == p + f + m + s,alphabet,,0,0
+qwen,34,17,o,0,1,o,3,rewrite,(r-c)/p,ok,3,1,1
+qwen,34,17,o,0,1,o,3,oracle_G,r == p + c + o,alphabet,,0,0
+qwen,35,17,o,1,0,c,3,draft,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,0,c,3,N,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,0,c,3,G,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,0,c,3,P,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,0,c,3,H,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,0,c,3,rewrite,o/p,ok,2,1,1
+qwen,35,17,o,1,0,c,3,oracle_G,(r-c)/p,ok,5,1,0
+qwen,35,17,o,1,1,o,3,draft,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,N,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,G,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,P,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,H,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,rewrite,(r-c)/p,ok,3,1,1
+qwen,35,17,o,1,1,o,3,oracle_G,(r-c)/p,ok,3,1,1
+llama,0,0,r,0,0,c,3,draft,r-p,ok,2,1,1
+llama,0,0,r,0,0,c,3,N,r-p == c,alphabet,,0,0
+llama,0,0,r,0,0,c,3,G,(r-p)*c+o,wrong_value,6,0,0
+llama,0,0,r,0,0,c,3,P,r-p == c,alphabet,,0,0
+llama,0,0,r,0,0,c,3,H,r-p == c,alphabet,,0,0
+llama,0,0,r,0,0,c,3,rewrite,r-p,ok,2,1,1
+llama,0,0,r,0,0,c,3,oracle_G,(r-p)*c+o,wrong_value,6,0,0
+llama,0,0,r,0,1,r,3,draft,r-p,ok,4,1,0
+llama,0,0,r,0,1,r,3,N,r-p == c,alphabet,,0,0
+llama,0,0,r,0,1,r,3,G,r-p == c,alphabet,,0,0
+llama,0,0,r,0,1,r,3,P,(r-p)*c+o,wrong_value,6,0,0
+llama,0,0,r,0,1,r,3,H,(r-p)*c+o==p*f+m*s,alphabet,,0,0
+llama,0,0,r,0,1,r,3,rewrite,(c+o)-p,ok,3,1,1
+llama,0,0,r,0,1,r,3,oracle_G,r-p == c,alphabet,,0,0
+llama,1,0,r,1,0,c,3,draft,(c+o)-p,ok,5,1,0
+llama,1,0,r,1,0,c,3,N,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,0,c,3,G,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,0,c,3,P,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,0,c,3,H,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,0,c,3,rewrite,r-p,ok,2,1,1
+llama,1,0,r,1,0,c,3,oracle_G,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,1,r,3,draft,(c+o)-p,ok,3,1,1
+llama,1,0,r,1,1,r,3,N,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,1,r,3,G,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,1,r,3,P,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,1,r,3,H,r + c == o + p,alphabet,,0,0
+llama,1,0,r,1,1,r,3,rewrite,(c+o)-p,ok,3,1,1
+llama,1,0,r,1,1,r,3,oracle_G,r + c == o + p,alphabet,,0,0
+llama,2,1,c,0,0,r,3,draft,c-f,ok,2,1,1
+llama,2,1,c,0,0,r,3,N,r == c + o,alphabet,,0,0
+llama,2,1,c,0,0,r,3,G,r == c + o,alphabet,,0,0
+llama,2,1,c,0,0,r,3,P,r == c + o,alphabet,,0,0
+llama,2,1,c,0,0,r,3,H,(r == c + o),alphabet,,0,0
+llama,2,1,c,0,0,r,3,rewrite,c-f,ok,2,1,1
+llama,2,1,c,0,0,r,3,oracle_G,r == c + o,alphabet,,0,0
+llama,2,1,c,0,1,c,3,draft,c-f,ok,4,1,0
+llama,2,1,c,0,1,c,3,N,r == c + o,alphabet,,0,0
+llama,2,1,c,0,1,c,3,G,r == c + o,alphabet,,0,0
+llama,2,1,c,0,1,c,3,P,r == c + o,alphabet,,0,0
+llama,2,1,c,0,1,c,3,H,r == c + o,alphabet,,0,0
+llama,2,1,c,0,1,c,3,rewrite,(r-o)-f,ok,3,1,1
+llama,2,1,c,0,1,c,3,oracle_G,r == c + o,alphabet,,0,0
+llama,3,1,c,1,0,r,3,draft,(r-o)-f,ok,5,1,0
+llama,3,1,c,1,0,r,3,N,r == c + o,alphabet,,0,0
+llama,3,1,c,1,0,r,3,G,r == c + o,alphabet,,0,0
+llama,3,1,c,1,0,r,3,P,r == c + o,alphabet,,0,0
+llama,3,1,c,1,0,r,3,H,r == c + o,alphabet,,0,0
+llama,3,1,c,1,0,r,3,rewrite,c-f,ok,2,1,1
+llama,3,1,c,1,0,r,3,oracle_G,r == c + o,alphabet,,0,0
+llama,3,1,c,1,1,c,3,draft,(r-o)-f,ok,3,1,1
+llama,3,1,c,1,1,c,3,N,r == c + o,alphabet,,0,0
+llama,3,1,c,1,1,c,3,G,r == c + o,alphabet,,0,0
+llama,3,1,c,1,1,c,3,P,r == c + o,alphabet,,0,0
+llama,3,1,c,1,1,c,3,H,r == c + o,alphabet,,0,0
+llama,3,1,c,1,1,c,3,rewrite,(r-o)-f,ok,3,1,1
+llama,3,1,c,1,1,c,3,oracle_G,r == c + o,alphabet,,0,0
+llama,4,2,o,0,0,r,3,draft,o+f,ok,2,1,1
+llama,4,2,o,0,0,r,3,N,(r==c)and(r>o)and(p==f)and(m==s),alphabet,,0,0
+llama,4,2,o,0,0,r,3,G,r == c + o and p == 1 and f == 1 and m == 1 and s ==,alphabet,,0,0
+llama,4,2,o,0,0,r,3,P,(r==c+o) and (p==f+o+1*m+1*s),alphabet,,0,0
+llama,4,2,o,0,0,r,3,H,(r==c+o) and (p==f) and (m==s),alphabet,,0,0
+llama,4,2,o,0,0,r,3,rewrite,o+f,ok,2,1,1
+llama,4,2,o,0,0,r,3,oracle_G,r == c + o and p == 1 and f == 1 and m == 1 and s ==,alphabet,,0,0
+llama,4,2,o,0,1,o,3,draft,o+f,ok,4,1,0
+llama,4,2,o,0,1,o,3,N,(r==c)and(r>o)and(p==f)and(m==s),alphabet,,0,0
+llama,4,2,o,0,1,o,3,G,(r==c+o) and (p==f+o+1*m+1*s),alphabet,,0,0
+llama,4,2,o,0,1,o,3,P,r == c + o and p == 1 and f == 1 and m == 1 and s ==,alphabet,,0,0
+llama,4,2,o,0,1,o,3,H,(r==c+o) and (o+f == r) and (o+f == p) and (o,alphabet,,0,0
+llama,4,2,o,0,1,o,3,rewrite,(r-c)+f,ok,3,1,1
+llama,4,2,o,0,1,o,3,oracle_G,(r==c+o) and (p==f+o+1*m+1*s),alphabet,,0,0
+llama,5,2,o,1,0,r,3,draft,(r-c)+f,ok,5,1,0
+llama,5,2,o,1,0,r,3,N,(r-c)+f,ok,5,1,0
+llama,5,2,o,1,0,r,3,G,(r-c)+f == o,alphabet,,0,0
+llama,5,2,o,1,0,r,3,P,(r-c)+f == o,alphabet,,0,0
+llama,5,2,o,1,0,r,3,H,(r-c)+f and r != c and r != 0 and p != 0 and m != 0,alphabet,,0,0
+llama,5,2,o,1,0,r,3,rewrite,o+f,ok,2,1,1
+llama,5,2,o,1,0,r,3,oracle_G,(r-c)+f == o,alphabet,,0,0
+llama,5,2,o,1,1,o,3,draft,(r-c)+f,ok,3,1,1
+llama,5,2,o,1,1,o,3,N,(r-c)+f,ok,3,1,1
+llama,5,2,o,1,1,o,3,G,(r-c)+f == o,alphabet,,0,0
+llama,5,2,o,1,1,o,3,P,(r-c)+f == o,alphabet,,0,0
+llama,5,2,o,1,1,o,3,H,(r-c)+f==p,alphabet,,0,0
+llama,5,2,o,1,1,o,3,rewrite,(r-c)+f,ok,3,1,1
+llama,5,2,o,1,1,o,3,oracle_G,(r-c)+f == o,alphabet,,0,0
+llama,6,3,r,0,0,o,3,draft,r/s,ok,2,1,1
+llama,6,3,r,0,0,o,3,N,r == c + o,alphabet,,0,0
+llama,6,3,r,0,0,o,3,G,r == c + o,alphabet,,0,0
+llama,6,3,r,0,0,o,3,P,r == c + o,alphabet,,0,0
+llama,6,3,r,0,0,o,3,H,r == c + o,alphabet,,0,0
+llama,6,3,r,0,0,o,3,rewrite,r/s,ok,2,1,1
+llama,6,3,r,0,0,o,3,oracle_G,r == c + o,alphabet,,0,0
+llama,6,3,r,0,1,r,3,draft,r/s,ok,4,1,0
+llama,6,3,r,0,1,r,3,N,r == c + o,alphabet,,0,0
+llama,6,3,r,0,1,r,3,G,r == c + o,alphabet,,0,0
+llama,6,3,r,0,1,r,3,P,r == c + o,alphabet,,0,0
+llama,6,3,r,0,1,r,3,H,r / (s + m) + f,wrong_value,6,0,0
+llama,6,3,r,0,1,r,3,rewrite,(c+o)/s,ok,3,1,1
+llama,6,3,r,0,1,r,3,oracle_G,r == c + o,alphabet,,0,0
+llama,7,3,r,1,0,o,3,draft,(c+o)/s,ok,5,1,0
+llama,7,3,r,1,0,o,3,N,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,0,o,3,G,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,0,o,3,P,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,0,o,3,H,r == c + o and r != o,alphabet,,0,0
+llama,7,3,r,1,0,o,3,rewrite,r/s,ok,2,1,1
+llama,7,3,r,1,0,o,3,oracle_G,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,1,r,3,draft,(c+o)/s,ok,3,1,1
+llama,7,3,r,1,1,r,3,N,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,1,r,3,G,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,1,r,3,P,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,1,r,3,H,(r + o) / s,wrong_value,5,0,0
+llama,7,3,r,1,1,r,3,rewrite,(c+o)/s,ok,3,1,1
+llama,7,3,r,1,1,r,3,oracle_G,(r + o) / s,wrong_value,5,0,0
+llama,8,4,c,0,0,o,3,draft,c/s,ok,2,1,1
+llama,8,4,c,0,0,o,3,N,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,0,o,3,G,r == c + o and p == r * f and m == r * s,alphabet,,0,0
+llama,8,4,c,0,0,o,3,P,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,0,o,3,H,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,0,o,3,rewrite,c/s,ok,2,1,1
+llama,8,4,c,0,0,o,3,oracle_G,r == c + o and p == r * f and m == r * s,alphabet,,0,0
+llama,8,4,c,0,1,c,3,draft,c/s,ok,4,1,0
+llama,8,4,c,0,1,c,3,N,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,1,c,3,G,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,1,c,3,P,r == c + o and p == r * f and m == r * s,alphabet,,0,0
+llama,8,4,c,0,1,c,3,H,r + c == o + p + f + m + s,alphabet,,0,0
+llama,8,4,c,0,1,c,3,rewrite,(r-o)/s,ok,3,1,1
+llama,8,4,c,0,1,c,3,oracle_G,r + c == o + p + f + m + s,alphabet,,0,0
+llama,9,4,c,1,0,o,3,draft,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,0,o,3,N,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,0,o,3,G,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,0,o,3,P,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,0,o,3,H,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,0,o,3,rewrite,c/s,ok,2,1,1
+llama,9,4,c,1,0,o,3,oracle_G,(r-o)/s,ok,5,1,0
+llama,9,4,c,1,1,c,3,draft,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,N,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,G,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,P,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,H,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,rewrite,(r-o)/s,ok,3,1,1
+llama,9,4,c,1,1,c,3,oracle_G,(r-o)/s,ok,3,1,1
+llama,10,5,o,0,0,c,3,draft,o/s,ok,2,1,1
+llama,10,5,o,0,0,c,3,N,r == c + o,alphabet,,0,0
+llama,10,5,o,0,0,c,3,G,r == c + o,alphabet,,0,0
+llama,10,5,o,0,0,c,3,P,r == c + o,alphabet,,0,0
+llama,10,5,o,0,0,c,3,H,r == c + o,alphabet,,0,0
+llama,10,5,o,0,0,c,3,rewrite,o/s,ok,2,1,1
+llama,10,5,o,0,0,c,3,oracle_G,r == c + o,alphabet,,0,0
+llama,10,5,o,0,1,o,3,draft,o/s,ok,4,1,0
+llama,10,5,o,0,1,o,3,N,r == c + o,alphabet,,0,0
+llama,10,5,o,0,1,o,3,G,r == c + o,alphabet,,0,0
+llama,10,5,o,0,1,o,3,P,r == c + o,alphabet,,0,0
+llama,10,5,o,0,1,o,3,H,r == c + o,alphabet,,0,0
+llama,10,5,o,0,1,o,3,rewrite,(r-c)/s,ok,3,1,1
+llama,10,5,o,0,1,o,3,oracle_G,r == c + o,alphabet,,0,0
+llama,11,5,o,1,0,c,3,draft,(r-c)/s,ok,5,1,0
+llama,11,5,o,1,0,c,3,N,(r-c)/s,ok,5,1,0
+llama,11,5,o,1,0,c,3,G,(r-c)/s,ok,5,1,0
+llama,11,5,o,1,0,c,3,P,(r-c)/s,ok,5,1,0
+llama,11,5,o,1,0,c,3,H,r == c + o and r > c and r > f and r > m,alphabet,,0,0
+llama,11,5,o,1,0,c,3,rewrite,o/s,ok,2,1,1
+llama,11,5,o,1,0,c,3,oracle_G,(r-c)/s,ok,5,1,0
+llama,11,5,o,1,1,o,3,draft,(r-c)/s,ok,3,1,1
+llama,11,5,o,1,1,o,3,N,(r-c)/s,ok,3,1,1
+llama,11,5,o,1,1,o,3,G,(r-c)/s,ok,3,1,1
+llama,11,5,o,1,1,o,3,P,(r-c)/s,ok,3,1,1
+llama,11,5,o,1,1,o,3,H,r == c + o and r == (p + f + m + s),alphabet,,0,0
+llama,11,5,o,1,1,o,3,rewrite,(r-c)/s,ok,3,1,1
+llama,11,5,o,1,1,o,3,oracle_G,(r-c)/s,ok,3,1,1
+llama,12,6,r,0,0,c,3,draft,r/m,ok,2,1,1
+llama,12,6,r,0,0,c,3,N,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,0,c,3,G,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,0,c,3,P,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,0,c,3,H,(r/m)-(c/o)+(p/f)+(m/s),wrong_value,9,0,0
+llama,12,6,r,0,0,c,3,rewrite,r/m,ok,2,1,1
+llama,12,6,r,0,0,c,3,oracle_G,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,1,r,3,draft,r/m,ok,4,1,0
+llama,12,6,r,0,1,r,3,N,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,1,r,3,G,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,1,r,3,P,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,1,r,3,H,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,12,6,r,0,1,r,3,rewrite,(c+o)/m,ok,3,1,1
+llama,12,6,r,0,1,r,3,oracle_G,(r/m)-(c/o)-(p/f)-(m/s),wrong_value,9,0,0
+llama,13,6,r,1,0,c,3,draft,(c+o)/m,ok,5,1,0
+llama,13,6,r,1,0,c,3,N,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,0,c,3,G,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,0,c,3,P,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,0,c,3,H,(r+o)/m == p/f,alphabet,,0,0
+llama,13,6,r,1,0,c,3,rewrite,r/m,ok,2,1,1
+llama,13,6,r,1,0,c,3,oracle_G,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,1,r,3,draft,(c+o)/m,ok,3,1,1
+llama,13,6,r,1,1,r,3,N,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,1,r,3,G,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,1,r,3,P,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,1,r,3,H,(r+o)/m == c,alphabet,,0,0
+llama,13,6,r,1,1,r,3,rewrite,(c+o)/m,ok,3,1,1
+llama,13,6,r,1,1,r,3,oracle_G,(r+o)/m == c,alphabet,,0,0
+llama,14,7,c,0,0,r,3,draft,c/m,ok,2,1,1
+llama,14,7,c,0,0,r,3,N,r + c == o + p + f + m + s,alphabet,,0,0
+llama,14,7,c,0,0,r,3,G,r / m == c / s,alphabet,,0,0
+llama,14,7,c,0,0,r,3,P,r + c == o + p + f + m + s,alphabet,,0,0
+llama,14,7,c,0,0,r,3,H,"(c/m).replace('+', '*').replace('*', '-')",alphabet,,0,0
+llama,14,7,c,0,0,r,3,rewrite,c/m,ok,2,1,1
+llama,14,7,c,0,0,r,3,oracle_G,r / m == c / s,alphabet,,0,0
+llama,14,7,c,0,1,c,3,draft,c/m,ok,4,1,0
+llama,14,7,c,0,1,c,3,N,r + c == o + p + f + m + s,alphabet,,0,0
+llama,14,7,c,0,1,c,3,G,r + c == o + p + f + m + s,alphabet,,0,0
+llama,14,7,c,0,1,c,3,P,r / m == c / s,alphabet,,0,0
+llama,14,7,c,0,1,c,3,H,r + c == o + p + f + m + s,alphabet,,0,0
+llama,14,7,c,0,1,c,3,rewrite,(r-o)/m,ok,3,1,1
+llama,14,7,c,0,1,c,3,oracle_G,r + c == o + p + f + m + s,alphabet,,0,0
+llama,15,7,c,1,0,r,3,draft,(r-o)/m,ok,5,1,0
+llama,15,7,c,1,0,r,3,N,(r-o)/m,ok,5,1,0
+llama,15,7,c,1,0,r,3,G,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,0,r,3,P,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,0,r,3,H,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,0,r,3,rewrite,c/m,ok,2,1,1
+llama,15,7,c,1,0,r,3,oracle_G,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,1,c,3,draft,(r-o)/m,ok,3,1,1
+llama,15,7,c,1,1,c,3,N,(r-o)/m,ok,3,1,1
+llama,15,7,c,1,1,c,3,G,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,1,c,3,P,(r-o)/m == c,alphabet,,0,0
+llama,15,7,c,1,1,c,3,H,r - o == p + f == m + s,alphabet,,0,0
+llama,15,7,c,1,1,c,3,rewrite,(r-o)/m,ok,3,1,1
+llama,15,7,c,1,1,c,3,oracle_G,(r-o)/m == c,alphabet,,0,0
+llama,16,8,o,0,0,r,3,draft,o/m,ok,2,1,1
+llama,16,8,o,0,0,r,3,N,(r + o) == c,alphabet,,0,0
+llama,16,8,o,0,0,r,3,G,(r + o) == c and (p + f) == c and (m + s) == c,alphabet,,0,0
+llama,16,8,o,0,0,r,3,P,(r + c) == o,alphabet,,0,0
+llama,16,8,o,0,0,r,3,H,(s==m) and (f==p) and (m>0),alphabet,,0,0
+llama,16,8,o,0,0,r,3,rewrite,o/m,ok,2,1,1
+llama,16,8,o,0,0,r,3,oracle_G,(r + o) == c and (p + f) == c and (m + s) == c,alphabet,,0,0
+llama,16,8,o,0,1,o,3,draft,o/m,ok,4,1,0
+llama,16,8,o,0,1,o,3,N,(r + o) == c,alphabet,,0,0
+llama,16,8,o,0,1,o,3,G,(r + c) == o,alphabet,,0,0
+llama,16,8,o,0,1,o,3,P,(r + o) == c and (p + f) == c and (m + s) == c,alphabet,,0,0
+llama,16,8,o,0,1,o,3,H,(s==m) and (f==p) and (o==r),alphabet,,0,0
+llama,16,8,o,0,1,o,3,rewrite,(r-c)/m,ok,3,1,1
+llama,16,8,o,0,1,o,3,oracle_G,(r + c) == o,alphabet,,0,0
+llama,17,8,o,1,0,r,3,draft,(r-c)/m,ok,5,1,0
+llama,17,8,o,1,0,r,3,N,(r-c)//m,grammar,,0,0
+llama,17,8,o,1,0,r,3,G,(r-c)/(m),ok,5,1,0
+llama,17,8,o,1,0,r,3,P,(r-c)//m,grammar,,0,0
+llama,17,8,o,1,0,r,3,H,(r-c)/(m),ok,5,1,0
+llama,17,8,o,1,0,r,3,rewrite,o/m,ok,2,1,1
+llama,17,8,o,1,0,r,3,oracle_G,(r-c)/(m),ok,5,1,0
+llama,17,8,o,1,1,o,3,draft,(r-c)/m,ok,3,1,1
+llama,17,8,o,1,1,o,3,N,(r-c)//m,grammar,,0,0
+llama,17,8,o,1,1,o,3,G,(r-c)//m,grammar,,0,0
+llama,17,8,o,1,1,o,3,P,(r-c)/(m),ok,3,1,1
+llama,17,8,o,1,1,o,3,H,(r-c)/(m),ok,3,1,1
+llama,17,8,o,1,1,o,3,rewrite,(r-c)/m,ok,3,1,1
+llama,17,8,o,1,1,o,3,oracle_G,(r-c)/(m),ok,3,1,1
+llama,18,9,r,0,0,o,4,draft,(r-p)/s,ok,3,1,1
+llama,18,9,r,0,0,o,4,N,r-c+o >= 0,alphabet,,0,0
+llama,18,9,r,0,0,o,4,G,r-p/s,wrong_value,3,0,0
+llama,18,9,r,0,0,o,4,P,r-c+o >= 0,alphabet,,0,0
+llama,18,9,r,0,0,o,4,H,r-p/s,wrong_value,3,0,0
+llama,18,9,r,0,0,o,4,rewrite,(r-p)/s,ok,3,1,1
+llama,18,9,r,0,0,o,4,oracle_G,r-p/s,wrong_value,3,0,0
+llama,18,9,r,0,1,r,4,draft,(r-p)/s,ok,5,1,0
+llama,18,9,r,0,1,r,4,N,r-c+o >= 0,alphabet,,0,0
+llama,18,9,r,0,1,r,4,G,r-c+o >= 0,alphabet,,0,0
+llama,18,9,r,0,1,r,4,P,r-p/s,wrong_value,5,0,0
+llama,18,9,r,0,1,r,4,H,r-c+o >= 0,alphabet,,0,0
+llama,18,9,r,0,1,r,4,rewrite,((c+o)-p)/s,ok,4,1,1
+llama,18,9,r,0,1,r,4,oracle_G,r-c+o >= 0,alphabet,,0,0
+llama,19,9,r,1,0,o,4,draft,((c+o)-p)/s,ok,6,1,0
+llama,19,9,r,1,0,o,4,N,(r-o+p)/s,wrong_value,6,0,0
+llama,19,9,r,1,0,o,4,G,(r + o - p) / s,wrong_value,6,0,0
+llama,19,9,r,1,0,o,4,P,(r+c-o)/s,wrong_value,6,0,0
+llama,19,9,r,1,0,o,4,H,(r-o+p)/s,wrong_value,6,0,0
+llama,19,9,r,1,0,o,4,rewrite,(r-p)/s,ok,3,1,1
+llama,19,9,r,1,0,o,4,oracle_G,(r + o - p) / s,wrong_value,6,0,0
+llama,19,9,r,1,1,r,4,draft,((c+o)-p)/s,ok,4,1,1
+llama,19,9,r,1,1,r,4,N,(r-o+p)/s,wrong_value,6,0,0
+llama,19,9,r,1,1,r,4,G,(r+c-o)/s,wrong_value,6,0,0
+llama,19,9,r,1,1,r,4,P,(r + o - p) / s,wrong_value,6,0,0
+llama,19,9,r,1,1,r,4,H,(r-c+p)/s,wrong_value,6,0,0
+llama,19,9,r,1,1,r,4,rewrite,((c+o)-p)/s,ok,4,1,1
+llama,19,9,r,1,1,r,4,oracle_G,(r+c-o)/s,wrong_value,6,0,0
+llama,20,10,c,0,0,o,4,draft,(c-f)/s,ok,3,1,1
+llama,20,10,c,0,0,o,4,N,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,0,o,4,G,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,0,o,4,P,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,0,o,4,H,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,0,o,4,rewrite,(c-f)/s,ok,3,1,1
+llama,20,10,c,0,0,o,4,oracle_G,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,1,c,4,draft,(c-f)/s,ok,5,1,0
+llama,20,10,c,0,1,c,4,N,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,1,c,4,G,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,1,c,4,P,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,1,c,4,H,(r-f)/s,wrong_value,3,0,0
+llama,20,10,c,0,1,c,4,rewrite,((r-o)-f)/s,ok,4,1,1
+llama,20,10,c,0,1,c,4,oracle_G,(r-f)/s,wrong_value,3,0,0
+llama,21,10,c,1,0,o,4,draft,((r-o)-f)/s,ok,6,1,0
+llama,21,10,c,1,0,o,4,N,((r-o)-f)/s,ok,6,1,0
+llama,21,10,c,1,0,o,4,G,((r-o)-f)/s,ok,6,1,0
+llama,21,10,c,1,0,o,4,P,((r-o)-f)/s,ok,6,1,0
+llama,21,10,c,1,0,o,4,H,((r-o)/f)/s,wrong_value,6,0,0
+llama,21,10,c,1,0,o,4,rewrite,(c-f)/s,ok,3,1,1
+llama,21,10,c,1,0,o,4,oracle_G,((r-o)-f)/s,ok,6,1,0
+llama,21,10,c,1,1,c,4,draft,((r-o)-f)/s,ok,4,1,1
+llama,21,10,c,1,1,c,4,N,((r-o)-f)/s,ok,4,1,1
+llama,21,10,c,1,1,c,4,G,((r-o)-f)/s,ok,4,1,1
+llama,21,10,c,1,1,c,4,P,((r-o)-f)/s,ok,4,1,1
+llama,21,10,c,1,1,c,4,H,((r-o)*-f)/s,wrong_value,4,0,0
+llama,21,10,c,1,1,c,4,rewrite,((r-o)-f)/s,ok,4,1,1
+llama,21,10,c,1,1,c,4,oracle_G,((r-o)-f)/s,ok,4,1,1
+llama,22,11,o,0,0,c,4,draft,(o+f)/s,ok,3,1,1
+llama,22,11,o,0,0,c,4,N,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,0,c,4,G,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,0,c,4,P,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,0,c,4,H,r == (o + f) / s,alphabet,,0,0
+llama,22,11,o,0,0,c,4,rewrite,(o+f)/s,ok,3,1,1
+llama,22,11,o,0,0,c,4,oracle_G,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,1,o,4,draft,(o+f)/s,ok,5,1,0
+llama,22,11,o,0,1,o,4,N,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,1,o,4,G,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,1,o,4,P,r == (o+f)/s,alphabet,,0,0
+llama,22,11,o,0,1,o,4,H,r == (o + f) / s,alphabet,,0,0
+llama,22,11,o,0,1,o,4,rewrite,((r-c)+f)/s,ok,4,1,1
+llama,22,11,o,0,1,o,4,oracle_G,r == (o+f)/s,alphabet,,0,0
+llama,23,11,o,1,0,c,4,draft,((r-c)+f)/s,ok,6,1,0
+llama,23,11,o,1,0,c,4,N,(r - c) + f / s,wrong_value,6,0,0
+llama,23,11,o,1,0,c,4,G,(r-c)*f+s,wrong_value,6,0,0
+llama,23,11,o,1,0,c,4,P,(r - c) + f / s,wrong_value,6,0,0
+llama,23,11,o,1,0,c,4,H,(r - c) + f / s,wrong_value,6,0,0
+llama,23,11,o,1,0,c,4,rewrite,(o+f)/s,ok,3,1,1
+llama,23,11,o,1,0,c,4,oracle_G,(r-c)*f+s,wrong_value,6,0,0
+llama,23,11,o,1,1,o,4,draft,((r-c)+f)/s,ok,4,1,1
+llama,23,11,o,1,1,o,4,N,(r - c) + f / s,wrong_value,4,0,0
+llama,23,11,o,1,1,o,4,G,(r - c) + f / s,wrong_value,4,0,0
+llama,23,11,o,1,1,o,4,P,(r-c)*f+s,wrong_value,4,0,0
+llama,23,11,o,1,1,o,4,H,(r-c)*f+s,wrong_value,4,0,0
+llama,23,11,o,1,1,o,4,rewrite,((r-c)+f)/s,ok,4,1,1
+llama,23,11,o,1,1,o,4,oracle_G,(r - c) + f / s,wrong_value,4,0,0
+llama,24,12,r,0,0,c,4,draft,(r-p)/m,ok,3,1,1
+llama,24,12,r,0,0,c,4,N,r-p==c,alphabet,,0,0
+llama,24,12,r,0,0,c,4,G,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,0,c,4,P,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,0,c,4,H,r-c+o == p-f+m-s,alphabet,,0,0
+llama,24,12,r,0,0,c,4,rewrite,(r-p)/m,ok,3,1,1
+llama,24,12,r,0,0,c,4,oracle_G,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,1,r,4,draft,(r-p)/m,ok,5,1,0
+llama,24,12,r,0,1,r,4,N,r-p==c,alphabet,,0,0
+llama,24,12,r,0,1,r,4,G,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,1,r,4,P,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,1,r,4,H,r-c+o == p-f+m*s,alphabet,,0,0
+llama,24,12,r,0,1,r,4,rewrite,((c+o)-p)/m,ok,4,1,1
+llama,24,12,r,0,1,r,4,oracle_G,r-c+o == p-f+m*s,alphabet,,0,0
+llama,25,12,r,1,0,c,4,draft,((c+o)-p)/m,ok,6,1,0
+llama,25,12,r,1,0,c,4,N,(r + o - p) / m,wrong_value,4,0,0
+llama,25,12,r,1,0,c,4,G,(c+o-p)/m,ok,6,1,0
+llama,25,12,r,1,0,c,4,P,(r + o - p) / m,wrong_value,4,0,0
+llama,25,12,r,1,0,c,4,H,(r + o - p) / m,wrong_value,4,0,0
+llama,25,12,r,1,0,c,4,rewrite,(r-p)/m,ok,3,1,1
+llama,25,12,r,1,0,c,4,oracle_G,(c+o-p)/m,ok,6,1,0
+llama,25,12,r,1,1,r,4,draft,((c+o)-p)/m,ok,4,1,1
+llama,25,12,r,1,1,r,4,N,(r + o - p) / m,wrong_value,6,0,0
+llama,25,12,r,1,1,r,4,G,(r + o - p) / m,wrong_value,6,0,0
+llama,25,12,r,1,1,r,4,P,(c+o-p)/m,ok,4,1,1
+llama,25,12,r,1,1,r,4,H,(c+o-p)/m == o,alphabet,,0,0
+llama,25,12,r,1,1,r,4,rewrite,((c+o)-p)/m,ok,4,1,1
+llama,25,12,r,1,1,r,4,oracle_G,(c+o-p)/m,ok,4,1,1
+llama,26,13,c,0,0,r,4,draft,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,N,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,G,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,P,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,H,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,rewrite,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,0,r,4,oracle_G,(c-f)/m,ok,3,1,1
+llama,26,13,c,0,1,c,4,draft,(c-f)/m,ok,5,1,0
+llama,26,13,c,0,1,c,4,N,(c-f)/m,ok,5,1,0
+llama,26,13,c,0,1,c,4,G,(c-f)/m,ok,5,1,0
+llama,26,13,c,0,1,c,4,P,(c-f)/m,ok,5,1,0
+llama,26,13,c,0,1,c,4,H,(c-f)/m,ok,5,1,0
+llama,26,13,c,0,1,c,4,rewrite,((r-o)-f)/m,ok,4,1,1
+llama,26,13,c,0,1,c,4,oracle_G,(c-f)/m,ok,5,1,0
+llama,27,13,c,1,0,r,4,draft,((r-o)-f)/m,ok,6,1,0
+llama,27,13,c,1,0,r,4,N,((r - o) - f) / m,ok,6,1,0
+llama,27,13,c,1,0,r,4,G,((r - o) - f) / m,ok,6,1,0
+llama,27,13,c,1,0,r,4,P,((r - o) - f) / m,ok,6,1,0
+llama,27,13,c,1,0,r,4,H,((r - o) - f) / m,ok,6,1,0
+llama,27,13,c,1,0,r,4,rewrite,(c-f)/m,ok,3,1,1
+llama,27,13,c,1,0,r,4,oracle_G,((r - o) - f) / m,ok,6,1,0
+llama,27,13,c,1,1,c,4,draft,((r-o)-f)/m,ok,4,1,1
+llama,27,13,c,1,1,c,4,N,((r - o) - f) / m,ok,4,1,1
+llama,27,13,c,1,1,c,4,G,((r - o) - f) / m,ok,4,1,1
+llama,27,13,c,1,1,c,4,P,((r - o) - f) / m,ok,4,1,1
+llama,27,13,c,1,1,c,4,H,((r - o) - f) / m,ok,4,1,1
+llama,27,13,c,1,1,c,4,rewrite,((r-o)-f)/m,ok,4,1,1
+llama,27,13,c,1,1,c,4,oracle_G,((r - o) - f) / m,ok,4,1,1
+llama,28,14,o,0,0,r,4,draft,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,N,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,G,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,P,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,H,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,rewrite,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,0,r,4,oracle_G,(o+f)/m,ok,3,1,1
+llama,28,14,o,0,1,o,4,draft,(o+f)/m,ok,5,1,0
+llama,28,14,o,0,1,o,4,N,(o+f)/m,ok,5,1,0
+llama,28,14,o,0,1,o,4,G,(o+f)/m,ok,5,1,0
+llama,28,14,o,0,1,o,4,P,(o+f)/m,ok,5,1,0
+llama,28,14,o,0,1,o,4,H,(o+f)/m,ok,5,1,0
+llama,28,14,o,0,1,o,4,rewrite,((r-c)+f)/m,ok,4,1,1
+llama,28,14,o,0,1,o,4,oracle_G,(o+f)/m,ok,5,1,0
+llama,29,14,o,1,0,r,4,draft,((r-c)+f)/m,ok,6,1,0
+llama,29,14,o,1,0,r,4,N,r-c+f/m,wrong_value,6,0,0
+llama,29,14,o,1,0,r,4,G,(r-c)+f/m,wrong_value,6,0,0
+llama,29,14,o,1,0,r,4,P,(r-c+f)/m,ok,6,1,0
+llama,29,14,o,1,0,r,4,H,(r-c+f)/m,ok,6,1,0
+llama,29,14,o,1,0,r,4,rewrite,(o+f)/m,ok,3,1,1
+llama,29,14,o,1,0,r,4,oracle_G,(r-c)+f/m,wrong_value,6,0,0
+llama,29,14,o,1,1,o,4,draft,((r-c)+f)/m,ok,4,1,1
+llama,29,14,o,1,1,o,4,N,r-c+f/m,wrong_value,4,0,0
+llama,29,14,o,1,1,o,4,G,(r-c+f)/m,ok,4,1,1
+llama,29,14,o,1,1,o,4,P,(r-c)+f/m,wrong_value,4,0,0
+llama,29,14,o,1,1,o,4,H,r-c+f/m,wrong_value,4,0,0
+llama,29,14,o,1,1,o,4,rewrite,((r-c)+f)/m,ok,4,1,1
+llama,29,14,o,1,1,o,4,oracle_G,(r-c+f)/m,ok,4,1,1
+llama,30,15,r,0,0,o,3,draft,p/r,ok,2,1,1
+llama,30,15,r,0,0,o,3,N,(r == c + o) and (p / r) <= m and (f / p) <= s,alphabet,,0,0
+llama,30,15,r,0,0,o,3,G,(r == c + o) and (p == r) and (f == p) and (m == p,alphabet,,0,0
+llama,30,15,r,0,0,o,3,P,r == c + o,alphabet,,0,0
+llama,30,15,r,0,0,o,3,H,(r-c+o) == p/f-m/s,alphabet,,0,0
+llama,30,15,r,0,0,o,3,rewrite,p/r,ok,2,1,1
+llama,30,15,r,0,0,o,3,oracle_G,(r == c + o) and (p == r) and (f == p) and (m == p,alphabet,,0,0
+llama,30,15,r,0,1,r,3,draft,p/r,ok,4,1,0
+llama,30,15,r,0,1,r,3,N,(r == c + o) and (p / r) <= m and (f / p) <= s,alphabet,,0,0
+llama,30,15,r,0,1,r,3,G,r == c + o,alphabet,,0,0
+llama,30,15,r,0,1,r,3,P,(r == c + o) and (p == r) and (f == p) and (m == p,alphabet,,0,0
+llama,30,15,r,0,1,r,3,H,(r != c+o) and (r != r) and (p != 0) and (f !=,alphabet,,0,0
+llama,30,15,r,0,1,r,3,rewrite,p/(c+o),ok,3,1,1
+llama,30,15,r,0,1,r,3,oracle_G,r == c + o,alphabet,,0,0
+llama,31,15,r,1,0,o,3,draft,p/(c+o),ok,5,1,0
+llama,31,15,r,1,0,o,3,N,(r == c+o) and r != 0 and s != 0,alphabet,,0,0
+llama,31,15,r,1,0,o,3,G,(r == c + o) and r != 0 and p / (c + o) != 0 and,alphabet,,0,0
+llama,31,15,r,1,0,o,3,P,(r == c + o) and r != 0 and p / (c + o) > 0 and,alphabet,,0,0
+llama,31,15,r,1,0,o,3,H,"f""r={r} c={c} o={o} p={p} f={f} m={",alphabet,,0,0
+llama,31,15,r,1,0,o,3,rewrite,p/r,ok,2,1,1
+llama,31,15,r,1,0,o,3,oracle_G,(r == c + o) and r != 0 and p / (c + o) != 0 and,alphabet,,0,0
+llama,31,15,r,1,1,r,3,draft,p/(c+o),ok,3,1,1
+llama,31,15,r,1,1,r,3,N,(r == c+o) and r != 0 and s != 0,alphabet,,0,0
+llama,31,15,r,1,1,r,3,G,(r == c + o) and r != 0 and p / (c + o) > 0 and,alphabet,,0,0
+llama,31,15,r,1,1,r,3,P,(r == c + o) and r != 0 and p / (c + o) != 0 and,alphabet,,0,0
+llama,31,15,r,1,1,r,3,H,p/(c+o),ok,3,1,1
+llama,31,15,r,1,1,r,3,rewrite,p/(c+o),ok,3,1,1
+llama,31,15,r,1,1,r,3,oracle_G,(r == c + o) and r != 0 and p / (c + o) > 0 and,alphabet,,0,0
+llama,32,16,c,0,0,o,3,draft,f/c,ok,2,1,1
+llama,32,16,c,0,0,o,3,N,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,0,o,3,G,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,0,o,3,P,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,0,o,3,H,(r == c+o) and \,alphabet,,0,0
+llama,32,16,c,0,0,o,3,rewrite,f/c,ok,2,1,1
+llama,32,16,c,0,0,o,3,oracle_G,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,1,c,3,draft,f/c,ok,4,1,0
+llama,32,16,c,0,1,c,3,N,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,1,c,3,G,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,1,c,3,P,(r == c + o) and \,alphabet,,0,0
+llama,32,16,c,0,1,c,3,H,(r == c+o) and \,alphabet,,0,0
+llama,32,16,c,0,1,c,3,rewrite,f/(r-o),ok,3,1,1
+llama,32,16,c,0,1,c,3,oracle_G,(r == c + o) and \,alphabet,,0,0
+llama,33,16,c,1,0,o,3,draft,f/(r-o),ok,5,1,0
+llama,33,16,c,1,0,o,3,N,r == c + o,alphabet,,0,0
+llama,33,16,c,1,0,o,3,G,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,0,o,3,P,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,0,o,3,H,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,0,o,3,rewrite,f/c,ok,2,1,1
+llama,33,16,c,1,0,o,3,oracle_G,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,1,c,3,draft,f/(r-o),ok,3,1,1
+llama,33,16,c,1,1,c,3,N,r == c + o,alphabet,,0,0
+llama,33,16,c,1,1,c,3,G,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,1,c,3,P,(r - c) == o,alphabet,,0,0
+llama,33,16,c,1,1,c,3,H,r == c + o,alphabet,,0,0
+llama,33,16,c,1,1,c,3,rewrite,f/(r-o),ok,3,1,1
+llama,33,16,c,1,1,c,3,oracle_G,(r - c) == o,alphabet,,0,0
+llama,34,17,o,0,0,c,3,draft,o/p,ok,2,1,1
+llama,34,17,o,0,0,c,3,N,r+c==o and p+f==m and s>=0,alphabet,,0,0
+llama,34,17,o,0,0,c,3,G,r+c==o and p+f==m and s == 1,alphabet,,0,0
+llama,34,17,o,0,0,c,3,P,r+c==o and p+f==m and s==1,alphabet,,0,0
+llama,34,17,o,0,0,c,3,H,r+c==o and p+f==m and s >= 0,alphabet,,0,0
+llama,34,17,o,0,0,c,3,rewrite,o/p,ok,2,1,1
+llama,34,17,o,0,0,c,3,oracle_G,r+c==o and p+f==m and s == 1,alphabet,,0,0
+llama,34,17,o,0,1,o,3,draft,o/p,ok,4,1,0
+llama,34,17,o,0,1,o,3,N,r+c==o and p+f==m and s>=0,alphabet,,0,0
+llama,34,17,o,0,1,o,3,G,r+c==o and p+f==m and s==1,alphabet,,0,0
+llama,34,17,o,0,1,o,3,P,r+c==o and p+f==m and s == 1,alphabet,,0,0
+llama,34,17,o,0,1,o,3,H,r+c==o and p+f==m and s<=m,alphabet,,0,0
+llama,34,17,o,0,1,o,3,rewrite,(r-c)/p,ok,3,1,1
+llama,34,17,o,0,1,o,3,oracle_G,r+c==o and p+f==m and s==1,alphabet,,0,0
+llama,35,17,o,1,0,c,3,draft,(r-c)/p,ok,5,1,0
+llama,35,17,o,1,0,c,3,N,(r-c)/p,ok,5,1,0
+llama,35,17,o,1,0,c,3,G,(r-c)/p,ok,5,1,0
+llama,35,17,o,1,0,c,3,P,(r-c)/p,ok,5,1,0
+llama,35,17,o,1,0,c,3,H,r-c == o and p != f and p != m and p != s,alphabet,,0,0
+llama,35,17,o,1,0,c,3,rewrite,o/p,ok,2,1,1
+llama,35,17,o,1,0,c,3,oracle_G,(r-c)/p,ok,5,1,0
+llama,35,17,o,1,1,o,3,draft,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,N,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,G,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,P,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,H,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,rewrite,(r-c)/p,ok,3,1,1
+llama,35,17,o,1,1,o,3,oracle_G,(r-c)/p,ok,3,1,1
