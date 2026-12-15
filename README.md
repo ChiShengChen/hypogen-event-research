@@ -727,6 +727,8 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
+[12 案品質與成本盲評](research/quality_cost_v1/README.md) · 以 gpt-6.2-astra 比較七種流程。V7 比關閉節省功能少用 5.50% token。六組 Hypogen 都沒有交付最終假說，報告附草稿盲評、數字引文診斷與離線重播。
+
 [端到端評測與失敗案例](research/token_efficiency/e2e/README.md) · ASML 單案本機 Qwen 1.5B 實測，原版、V2、V5、V6、V7 皆未保留假說。允許棄答時 V5 少用 23.17%，強制起草時 V6 少用 20.19%。尚無足夠證據判斷哪一版能兼顧假說品質和用量。
 
 [V7 學習式選證與停止評測](research/token_efficiency/v7/README.md) · `RESEARCH_TOKEN_EFFICIENCY=v7` 以歷史引文定位得失估計補回段落的價值。沿用 V6 額外輸入上限。預估收益不足以抵銷成本時提前停止。這是小樣本實驗，尚未驗證交易假說品質。
