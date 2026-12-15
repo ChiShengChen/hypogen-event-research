@@ -333,6 +333,12 @@ export async function renderTranslation(body, { report, request, node, fields, e
   download.href = path + ".xlsx";
   root.append(download);
   baselineBox();
+  if (report.v21) {
+    const items = report.v21.items;
+    root.append(node("h3", "V21 假說補強"), node("p", items.length
+      ? "採用 " + items.filter(x => x.accepted).length + " / " + items.length + "。保留原稿、順位和證據狀態，補充仍待查核。"
+      : "沒有可補強的題卡，未呼叫補強模型。", "notice"));
+  }
   if (!data.cards.length) {
     root.append(node("p", "這份報告尚無可轉譯的假說或季度情境。"));
     return;
@@ -344,8 +350,17 @@ export async function renderTranslation(body, { report, request, node, fields, e
   function show() {
     const c = data.cards.find(card => card.id === picker.value);
     view.replaceChildren(node("h3", c.question), fields([["研究範圍", c.scope], ["觀察期", c.period],
-      ["機制", c.mechanism], ["另一解釋", c.rival], ["算法", c.formula], ["查核", c.public_check],
+      ["原比較基準", c.baseline], ["機制", c.mechanism], ["另一解釋", c.rival], ["算法", c.formula], ["查核", c.public_check],
       ["改判條件", c.falsifier], ["待補", c.missing.join("、")], ["對照情境", c.scenario_ids?.join("、")]]));
+    const supplement = c.supplement;
+    if (supplement) {
+      view.append(node("h3", "V21 · 待查核補充"), fields([
+        ["無事件基準", supplement.baseline], ["增量損益", supplement.bridge], ["損益翻轉", supplement.flip],
+        ["競爭解釋", supplement.rival], ["公開區辨訊號", supplement.discriminator]]));
+    } else if (c.v21_id) {
+      const reason = report.v21?.items.find(x => x.id === c.v21_id)?.reason;
+      view.append(node("p", "V21 保留原稿 · " + (reason || "無補充"), "notice"));
+    }
     if (c.evidence_ids.length) view.append(evidenceLinks(c.evidence_ids));
     if (c.rows) {
       view.append(node("p", [c.period_end_label || c.period_end, c.currency, c.basis, c.assumption].filter(Boolean).join(" · "), "notice"));

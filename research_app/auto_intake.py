@@ -41,6 +41,7 @@ class AutoInput(Schema):
     baseline_event_at: AwareDatetime | None = None
     industry: bool = Field(default=False, strict=True)
     economic_selection: bool = Field(default=False, strict=True)
+    v21_enrichment: bool = Field(default=False, strict=True)
     text: str | None = Field(default=None, min_length=1, max_length=MAX_TEXT)
     url: str | None = Field(default=None, min_length=1, max_length=2048)
     pdf_base64: str | None = Field(default=None, min_length=1, max_length=MAX_BASE64)
@@ -234,6 +235,7 @@ def to_event(payload: AutoInput) -> Event:
         as_of=cutoff,
         industry=payload.industry,
         economic_selection=payload.economic_selection,
+        v21_enrichment=payload.v21_enrichment,
         perspective_count=payload.max_questions,
         search_mode="live" if payload.public_domains else "off",
         search_domains=payload.public_domains,

@@ -43,6 +43,7 @@ def workbook(report, forecasts):
             "引文",
             "原稿截止",
             "報告版本",
+            "原比較基準",
         ],
     )
     append(
@@ -168,6 +169,13 @@ def workbook(report, forecasts):
             )
 
     data = view(report)
+    if record := report.get("v21"):
+        from .enrichment import LABELS as supplement_labels
+        extra = book.create_sheet("V21 補強")
+        append(extra, ["編號", "原稿", "狀態", *supplement_labels.values(), "快照"])
+        for item in record["items"]:
+            append(extra, [item["card_id"], item["prediction"], item["reason"] or "採用",
+                           *[(item["supplement"] or {}).get(k) for k in supplement_labels], record["fingerprint"]])
     for c in data["cards"]:
         append(
             cases,
@@ -184,6 +192,7 @@ def workbook(report, forecasts):
                 "、".join(c["evidence_ids"]),
                 report["as_of"],
                 f"{report['report_id']} / {report['revision']}",
+                c.get("baseline"),
             ],
         )
         numbers(c, c)

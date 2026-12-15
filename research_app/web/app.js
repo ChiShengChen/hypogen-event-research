@@ -1657,6 +1657,7 @@ function showProfileNote() {
   $("#profile-note").hidden = mode !== "v17";
   $("#discrimination-note").hidden = mode !== "v19";
   $("#supply-note").hidden = mode !== "v20";
+  $("#v21-option").hidden = !state.config.generation;
   $("#economic-option").hidden = mode !== "v20";
   if (mode !== "v20") $("#economic-selection").checked = false;
   $("#auto-json-note").hidden = !autoQuestions || simple;
@@ -1708,6 +1709,7 @@ $("#event-form").addEventListener("submit", (event) => {
           as_of: $("#industry-day").value + "T23:59:59Z"};
         quick = false;
       }
+      if (!$("#v21-option").hidden && $("#v21-enrichment").checked) payload.v21_enrichment = true;
       if (quick && $("#baseline-time").value)
         payload.baseline_event_at = new Date($("#baseline-time").value).toISOString();
       await submitEvent(payload, exercise, generation, quick);

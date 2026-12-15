@@ -1,4 +1,5 @@
 """Rebuild the six event packets, reusing only the dated V17 proposals and cross-review."""
+
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def request(label):
         instruction=supply_research.PROMPT,
         format="限所列三案各自獨立回答。每案最多兩個 candidates、兩個 paths，可少給。回傳一個 JSON 物件，以案號為鍵，各值符合 response_schema。只用給定資料，勿搜尋。各欄精簡。",
         response_schema=supply_research.SupplyBatch.model_json_schema(),
-        data={k: supply_research.packet(prior(k), 2) for k in CASES[3*group:3*group+3]},
+        data={k: supply_research.packet(prior(k), 2) for k in CASES[3 * group : 3 * group + 3]},
     )
 
 

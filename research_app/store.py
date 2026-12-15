@@ -173,6 +173,9 @@ class Store:
             event = event.model_copy(update={"documents": event.documents + found})
             payload = event.model_dump(mode="json")
         report = build_report(event, adapter, discovery=discovery)
+        if report.get("v21", {}).get("failure") == "batch_failed":
+            # An unavailable supplement must not poison the normal request cache.
+            request_key = uuid4().hex
         if hasattr(adapter, "token_receipts"):
             report["token_receipts"] = adapter.token_receipts
         with self.connection() as db:
