@@ -1,0 +1,485 @@
+[
+  {
+    "case": "Spotify",
+    "limit": 2,
+    "before": [
+      {
+        "question": "換價後付費戶淨增會放慢嗎？",
+        "axis": "volume",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "舊戶到9月已須多付嗎？",
+        "axis": "timing",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "換價後付費戶淨增會放慢嗎？",
+        "axis": "volume",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「通路或合作方（相同方案的實收）」，漲價後由誰留住增收，通路或合作方是否拿走更多分潤？",
+        "axis": "price",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "role",
+        "relation": "allocation"
+      }
+    ],
+    "dropped": [
+      "舊戶到9月已須多付嗎？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "Spotify",
+          "不同解法的提供者"
+        ],
+        "relation": "niche",
+        "evidence_ids": [
+          "S:1"
+        ]
+      },
+      {
+        "id": "R2",
+        "basis": "role",
+        "path": [
+          "Spotify",
+          "通路或合作方"
+        ],
+        "relation": "allocation",
+        "evidence_ids": [
+          "S:1"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "Duolingo",
+    "limit": 2,
+    "before": [
+      {
+        "question": "升級溢價能拉高已認列均收嗎？",
+        "axis": "mix",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "AI對話與解題會推高單戶成本嗎？",
+        "axis": "unit_cost",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "升級溢價能拉高已認列均收嗎？",
+        "axis": "mix",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「原產品與替代方案（同用途的既有客群）」，新方案是否吃掉了原產品在同一批客戶中的用量？",
+        "axis": "substitution",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "role",
+        "relation": "substitute"
+      }
+    ],
+    "dropped": [
+      "AI對話與解題會推高單戶成本嗎？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "Duolingo",
+          "原產品與替代方案"
+        ],
+        "relation": "substitute",
+        "evidence_ids": [
+          "S:1"
+        ]
+      },
+      {
+        "id": "R2",
+        "basis": "role",
+        "path": [
+          "Duolingo",
+          "不同解法的提供者"
+        ],
+        "relation": "niche",
+        "evidence_ids": [
+          "S:1"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "Deere",
+    "limit": 2,
+    "before": [
+      {
+        "question": "去庫期間是否還有降價損失？",
+        "axis": "price",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "經銷商仍以庫存滿足零售嗎？",
+        "axis": "volume",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "去庫期間是否還有降價損失？",
+        "axis": "price",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「通路與原廠（零售、出貨與存貨）」，經銷商的終端銷售有多少會變成向原廠追加的訂單？",
+        "axis": "second_order",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "role",
+        "relation": "inventory"
+      }
+    ],
+    "dropped": [
+      "經銷商仍以庫存滿足零售嗎？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "Deere",
+          "通路與原廠"
+        ],
+        "relation": "inventory",
+        "evidence_ids": [
+          "S:1"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "FedEx",
+    "limit": 2,
+    "before": [
+      {
+        "question": "同類出口件能否增量分攤固定費？",
+        "axis": "fixed_cost",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "DRIVE能否抵過薪運漲幅？",
+        "axis": "unit_cost",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "同類出口件能否增量分攤固定費？",
+        "axis": "fixed_cost",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「原客戶 → 其他承包商（合約到期後的同範圍業務）」，合約到期後，原客戶有多少業務改交其他承包商？",
+        "axis": "second_order",
+        "evidence_ids": [
+          "S:1"
+        ],
+        "rank": 2,
+        "origin": "role",
+        "relation": "renewal"
+      }
+    ],
+    "dropped": [
+      "DRIVE能否抵過薪運漲幅？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "FedEx",
+          "原客戶",
+          "其他承包商"
+        ],
+        "relation": "renewal",
+        "evidence_ids": [
+          "S:1"
+        ]
+      }
+    ]
+  },
+  {
+    "case": "ASML",
+    "limit": 4,
+    "before": [
+      {
+        "question": "截至截點，官方是否已公布可重算的兩季數字，且第三季淨新增訂單確實較第二季減少？",
+        "axis": "volume",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若交付放緩而固定製造成本未同步降低，2025 全年每歐元營收留下的毛利是否低於原指引中點？",
+        "axis": "fixed_cost",
+        "evidence_ids": [],
+        "rank": 2,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若公司已發布所述指引，2025 年營收展望中點是否較事件前下移，顯示公司預計當年可認列的收入規模也會受影響？",
+        "axis": "timing",
+        "evidence_ids": [],
+        "rank": 3,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "截至截點，官方是否已公布可重算的兩季數字，且第三季淨新增訂單確實較第二季減少？",
+        "axis": "volume",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若交付放緩而固定製造成本未同步降低，2025 全年每歐元營收留下的毛利是否低於原指引中點？",
+        "axis": "fixed_cost",
+        "evidence_ids": [],
+        "rank": 2,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「上游零組件或設備商（實際採購與交付）」，相對原排程，上游實際交付會增加嗎？",
+        "axis": "second_order",
+        "evidence_ids": [],
+        "rank": 3,
+        "origin": "role",
+        "relation": "supply"
+      },
+      {
+        "question": "若事件屬實，針對「下游客戶或通路（客戶驗收與部署）」，下游客戶驗收是否落後原部署計畫？",
+        "axis": "timing",
+        "evidence_ids": [],
+        "rank": 3,
+        "origin": "role",
+        "relation": "demand"
+      }
+    ],
+    "dropped": [
+      "若公司已發布所述指引，2025 年營收展望中點是否較事件前下移，顯示公司預計當年可認列的收入規模也會受影響？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "事件標的",
+          "上游零組件或設備商"
+        ],
+        "relation": "supply",
+        "evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "basis": "role",
+        "path": [
+          "事件標的",
+          "下游客戶或通路"
+        ],
+        "relation": "demand",
+        "evidence_ids": []
+      },
+      {
+        "id": "R3",
+        "basis": "role",
+        "path": [
+          "事件標的",
+          "產能計畫",
+          "關鍵配套"
+        ],
+        "relation": "bottleneck",
+        "evidence_ids": []
+      }
+    ]
+  },
+  {
+    "case": "Costco",
+    "limit": 4,
+    "before": [
+      {
+        "question": "若新費率自到期續約時適用，首十二個月收取的年費增額有多少可在同期進入損益？",
+        "axis": "timing",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "截至截點，公司是否確已公告美加自 9 月 1 日起按所述條款調價，且約 5,200 萬個會籍適用、行政會員略逾半數？",
+        "axis": "price",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若調價成立，首輪續約率的相對降幅是否已耗盡全部年費漲幅？",
+        "axis": "volume",
+        "evidence_ids": [],
+        "rank": 3,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若費率與獎勵條款成立，續約戶是否仍願意支付較高的行政方案價差？",
+        "axis": "mix",
+        "evidence_ids": [],
+        "rank": 4,
+        "origin": "archived",
+        "relation": null
+      }
+    ],
+    "after": [
+      {
+        "question": "若新費率自到期續約時適用，首十二個月收取的年費增額有多少可在同期進入損益？",
+        "axis": "timing",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "截至截點，公司是否確已公告美加自 9 月 1 日起按所述條款調價，且約 5,200 萬個會籍適用、行政會員略逾半數？",
+        "axis": "price",
+        "evidence_ids": [],
+        "rank": 1,
+        "origin": "archived",
+        "relation": null
+      },
+      {
+        "question": "若事件屬實，針對「通路或合作方（相同方案的實收）」，漲價後由誰留住增收，通路或合作方是否拿走更多分潤？",
+        "axis": "price",
+        "evidence_ids": [],
+        "rank": 3,
+        "origin": "role",
+        "relation": "allocation"
+      },
+      {
+        "question": "若事件屬實，針對「不同解法的提供者（同一客戶的用途預算）」，不同產品是否在爭奪同一買方、同一用途的有限預算？",
+        "axis": "mix",
+        "evidence_ids": [],
+        "rank": 4,
+        "origin": "role",
+        "relation": "niche"
+      }
+    ],
+    "dropped": [
+      "若調價成立，首輪續約率的相對降幅是否已耗盡全部年費漲幅？",
+      "若費率與獎勵條款成立，續約戶是否仍願意支付較高的行政方案價差？"
+    ],
+    "routes": [
+      {
+        "id": "R1",
+        "basis": "role",
+        "path": [
+          "事件標的",
+          "不同解法的提供者"
+        ],
+        "relation": "niche",
+        "evidence_ids": []
+      },
+      {
+        "id": "R2",
+        "basis": "role",
+        "path": [
+          "事件標的",
+          "通路或合作方"
+        ],
+        "relation": "allocation",
+        "evidence_ids": []
+      }
+    ]
+  }
+]

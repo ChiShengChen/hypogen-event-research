@@ -153,6 +153,8 @@ def create_app(store=None, adapter=None):
             selected = with_generation(engine, generation)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if event.industry and getattr(selected, "prompt_version", None) not in (18, 19):
+            raise HTTPException(status_code=422, detail="產業關係探索須使用 V18 或 V19。")
         return db.create(event, selected)
 
     @app.get("/runs/{id}")

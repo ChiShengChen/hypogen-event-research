@@ -105,6 +105,8 @@ class Store:
 
     def create(self, event, adapter):
         payload = event.model_dump(mode="json")
+        if event.industry and getattr(adapter, "prompt_version", None) not in (18, 19):
+            raise AdapterError("請切換至 V18 或 V19 再開啟產業關係探索。")
         if not event.perspective_count:
             payload.pop("perspective_count")
         if payload.get("earnings_plan") is None:

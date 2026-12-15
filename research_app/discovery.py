@@ -110,6 +110,10 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=())
             name, task = tasks[0]
             tasks[0] = (name, task + " If the gap is about a linked business, find evidence for the precise "
                                      "transfer, affected operation, public metric, or competing explanation.")
+    if event.industry and question is None:
+        from .industry import SEARCH
+
+        tasks.append(("industry_checks", SEARCH))
     gaps = []
     supplemented = set()
     for stage, task in tasks:
@@ -120,14 +124,34 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=())
         if stage == "follow_up" and linkage:
             previous_summaries.extend([text[:650] for doc in intake.values()
                                        for text in doc.paragraphs.values()][:8])
-        if stage == "supply_chain" or (stage == "follow_up" and linkage):
+        if stage in {"supply_chain", "industry_checks"} or (stage == "follow_up" and linkage):
             previous_summaries.extend(doc.paragraphs["summary"] for doc in sources)
-        result, trace = adapter.search(SearchPass, instruction + task, {
+        if stage == "industry_checks":
+            # Only use sources already admitted by the domain and time gates.
+            from .industry import discover, probe
+            from .research import build_context
+
+            partial = event.model_copy(update={"documents": event.documents + sources})
+            graph = discover(build_context(partial))
+            context["industry_checks"] = [
+                dict(label=row["label"], path=row["path"], basis=row["basis"], product=row["product"],
+                     question=probe(row)["question"], cross_check=row["cross_check"])
+                for row in graph["routes"][:6]
+            ]
+        search_context = {
             **context, "prior_gaps": gaps, "accepted_urls": [doc.source for doc in sources],
             "previous_public_summaries": previous_summaries,
             **({"intake_disclosure_urls": [doc.source for key, doc in intake.items() if allowed(key)][:8]}
                if stage == "follow_up" and linkage else {}),
-        })
+        }
+        try:
+            result, trace = adapter.search(SearchPass, instruction + task, search_context)
+        except AdapterError:
+            if stage != "industry_checks":
+                raise
+            # This supplementary round must not discard earlier admitted sources.
+            log.append(dict(stage=stage, status="failed", web_actions=0, accepted=0, accepted_evidence_ids=[]))
+            continue
         retrieved_at = datetime.now(timezone.utc)
         observed = {
             key for item in trace for hit in item.get("results", [])

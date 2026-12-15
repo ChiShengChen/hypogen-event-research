@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
-from .competing import CrossReview, Proposal
+from .competing import CrossReview, IndustryReview, Proposal
 from .auto_questions import AutoBatch
 from .discrimination import TestedBatch
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
@@ -272,8 +272,18 @@ class ModelAdapter:
             # Carry the full observation contract into a follow-up, never promote it to evidence.
             selected = auto["selected"]
             exact = [row for row in selected if row["question"] == question.strip()]
+            matches = []
+            if graph := auto.get("industry"):
+                matches = [r["check"] for r in graph["routes"] if r["check"]["question"] == question.strip()]
+                if not auto.get("discrimination"):
+                    exact = exact or matches
+                payload["stored_research"]["industry"] = {
+                    "notice": graph["notice"],
+                    "paths": [r for r in graph["routes"]
+                              if not matches or any(q.get("route_id") == r["id"] for q in matches)],
+                }
             payload["stored_research"]["auto_questions"] = {
-                "selected": exact or selected, "finance": auto["finance"],
+                "selected": exact or ([] if matches else selected), "finance": auto["finance"],
                 "verified_sources": auto["verified_sources"], "market": auto["market"],
                 "gaps": auto["gaps"],
                 **({"pending": auto["pending"]} if auto.get("discrimination") else {}),
@@ -304,6 +314,11 @@ class ModelAdapter:
                 " For questions about stances, use the stored conditional cases, financial directions, "
                 " published evidence, activation conditions and falsifiers. Identify any evidence gap from the "
                 " selected case and distinguish the research scenario from realized results."
+            )
+        if context.get("auto_questions", {}).get("industry"):
+            instruction += (
+                " Treat industry paths and role probes as conditional leads only. Check the rival and the "
+                "additional observation. An industry probe is not an audited decision. Never infer order transfer from peer status or qualification."
             )
         if context.get("auto_questions"):
             instruction += (
@@ -388,7 +403,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch) else 30,
+                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, IndustryReview, AutoBatch, TestedBatch) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -434,7 +449,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, AutoBatch, TestedBatch):
+        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview, IndustryReview, AutoBatch, TestedBatch):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:

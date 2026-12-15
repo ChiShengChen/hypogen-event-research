@@ -32,6 +32,7 @@ HOSTS = frozenset("""
 
 
 class AutoInput(Schema):
+    industry: bool = Field(default=False, strict=True)
     text: str | None = Field(default=None, min_length=1, max_length=MAX_TEXT)
     url: str | None = Field(default=None, min_length=1, max_length=2048)
     pdf_base64: str | None = Field(default=None, min_length=1, max_length=MAX_BASE64)
@@ -220,6 +221,7 @@ def to_event(payload: AutoInput) -> Event:
     return Event(
         event_text=f"【{label}】\n{body.strip()}",
         as_of=cutoff,
+        industry=payload.industry,
         perspective_count=payload.max_questions,
         search_mode="off",
     )
