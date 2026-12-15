@@ -14,6 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
+from . import observations
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -119,7 +120,7 @@ def create_app(store=None, adapter=None):
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
             "generation": ("v" + str(engine.identity["prompt_version"])
-                           if engine.identity.get("prompt_version") in (12, 16) else None),
+                           if engine.identity.get("prompt_version") in (12, 16, 17) else None),
         }
 
     @app.get("/workbench/examples/{name}", include_in_schema=False)
@@ -129,7 +130,7 @@ def create_app(store=None, adapter=None):
         return FileResponse(PACKAGE / "examples" / f"{name}.json", media_type="application/json")
 
     @app.post("/events")
-    def create(event: Event, generation: Literal["v12", "v16"] | None = None,
+    def create(event: Event, generation: Literal["v12", "v16", "v17"] | None = None,
                db=Depends(storage), engine=Depends(generator)):
         try:
             event = apply_search_defaults(event)
@@ -153,6 +154,14 @@ def create_app(store=None, adapter=None):
     @app.get("/reports/{id}/revisions/{v}")
     def revision(id: str, v: int, db=Depends(storage)):
         return db.revision(id, v)
+
+    @app.get("/reports/{id}/revisions/{v}/observations")
+    def observation_status(id: str, v: int, db=Depends(storage)):
+        return observations.status(db, db.revision(id, v))
+
+    @app.post("/reports/{id}/revisions/{v}/observations")
+    def record_observation(id: str, v: int, body: observations.Observation, db=Depends(storage)):
+        return observations.record(db, db.revision(id, v), body)
 
     @app.post("/reports/{id}/revisions/{v}/hypothesis-review")
     def review_hypotheses(id: str, v: int, body: ReviewRequest, db=Depends(storage)):

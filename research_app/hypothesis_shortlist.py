@@ -9,6 +9,7 @@ from hashlib import sha256
 import json
 
 from .joint_cards import joint_selection
+from .competing import prioritize
 
 
 SHORTLIST_VERSION = 1
@@ -180,6 +181,8 @@ def build_shortlist(report):
     result = {"version": SHORTLIST_VERSION, "selection_method": SELECTION_METHOD,
               "candidates": candidates, "selected_ids": [card["id"] for card in candidates[:MAX_SELECTED]],
               "gaps": gaps, "excluded": excluded}
+    if "competition" in report:
+        return prioritize(result, report)
     if report.get("adapter", {}).get("prompt_version") == 16:
         result.update(version=2, selection_method="joint_prior", source_order_ids=result["selected_ids"],
                       selected_ids=joint_selection(candidates))

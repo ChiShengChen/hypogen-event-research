@@ -1,0 +1,252 @@
+{
+  "bull": {
+    "case": {
+      "title": "美加調費增收超過新增獎勵成本",
+      "driver": "普通及行政會員年費分別增加5及10美元",
+      "conditions": [
+        "美加續約量、新增及升級維持無調費趨勢",
+        "新增獎勵及其他增量成本低於當季調費增收"
+      ],
+      "mechanism": "新費率隨入會及續約逐步生效，遞延認列的增收扣除新增成本後提高營業利益",
+      "financial_metric": "合併營業利益相對無調費基準的增量",
+      "direction": "up",
+      "scale_basis_or_gap": "約5,200萬會籍受影響，行政會員略逾半，按一年平均認列",
+      "baseline": "若未調費，合併會費收入延續年增8%的趨勢",
+      "public_metric": "合併單季會費收入年增率",
+      "public_source": "Costco FY2025第三季公開財報",
+      "observation_period": "FY2025第三季對比FY2024第三季",
+      "review_by": "2025-07-10",
+      "prediction": "合併單季會費收入年增率高於8%",
+      "falsifier": "合併單季會費收入年增率等於或低於8%，推翻增收超越基準的預測",
+      "evidence_ids": [
+        "fee:terms",
+        "fee:mix",
+        "prior:income"
+      ]
+    },
+    "gap": null
+  },
+  "bear": {
+    "case": {
+      "title": "調費引發流失，獎勵上限提高加重獲利壓力",
+      "driver": "美加會員續約流失及行政會員獎勵成本增加",
+      "conditions": [
+        "調費使部分會員放棄續約",
+        "部分行政會員獎勵超過原上限",
+        "新增、升級及其他地區會費趨勢不變"
+      ],
+      "mechanism": "流失會費超過當季已認列的調費增收，新增獎勵進一步壓低營業利益",
+      "financial_metric": "調費對合併營業利益的增量貢獻",
+      "direction": "down",
+      "scale_basis_or_gap": "約5,200萬會籍受影響，行政會員略逾半，超額獎勵金額未知",
+      "baseline": "未調費時美加續約率維持93.0%，合併會費收入年增8%",
+      "public_metric": "美加續約率及合併會費收入年增率",
+      "public_source": "Costco季度財報及業績說明會",
+      "observation_period": "FY2025第三季，續約率採落後七至十八個月口徑",
+      "review_by": "2025-07-10",
+      "prediction": "美加續約率低於93.0%，合併會費收入年增低於8%",
+      "falsifier": "美加續約率達93.0%以上且合併會費收入年增達8%以上",
+      "evidence_ids": [
+        "fee:terms",
+        "fee:mix",
+        "prior:rate",
+        "prior:income"
+      ]
+    },
+    "gap": null
+  },
+  "base": {
+    "case": {
+      "title": "會費收入延續調費前增速",
+      "driver": "新增及升級持續支撐會費收入，調費效益逐步認列",
+      "conditions": [
+        "美加按期調費",
+        "新增及升級仍有貢獻，會費維持按年平均認列"
+      ],
+      "mechanism": "新費隨續約逐步攤入收入，獎勵上限提高可能抵銷部分獲利增量",
+      "financial_metric": "合併會費收入年增率",
+      "direction": "flat",
+      "scale_basis_or_gap": "約5,200萬會籍受影響，新增獎勵成本及當季調費認列額待核實",
+      "baseline": "若未調費，合併會費收入延續FY2024第三季年增8%的增速",
+      "public_metric": "合併會費收入較上年同季增幅，按整數百分比列示",
+      "public_source": "Costco FY2025第三季財報",
+      "observation_period": "FY2025第三季",
+      "review_by": "2025-07-10",
+      "prediction": "合併會費收入年增率按相同精度仍為8%",
+      "falsifier": "同口徑合併會費收入年增率高於或低於8%",
+      "evidence_ids": [
+        "fee:terms",
+        "fee:mix",
+        "prior:income"
+      ]
+    },
+    "gap": null
+  },
+  "wait": {
+    "case": {
+      "title": "觀望調費後的會費增收能否轉為獲利",
+      "driver": "新費率分期認列與續約流失、獎勵成本的淨效果",
+      "conditions": [
+        "美加按新費率收費",
+        "新增、升級及其他非調費因素延續原趨勢"
+      ],
+      "mechanism": "加價分期增加會費收入，流失購物毛利及新增獎勵成本可能抵銷增益",
+      "financial_metric": "調費對合併營業利益的增量",
+      "direction": "unknown",
+      "scale_basis_or_gap": "缺口為超額會費收入能否覆蓋流失購物毛利及新增獎勵成本",
+      "baseline": "未調費時合併會費收入年增率延續8%，其他營業損益維持原路徑",
+      "public_metric": "合併會費收入年增率及調費相關毛利與獎勵成本變動",
+      "public_source": "Costco季度財報及法說會公開資料",
+      "observation_period": "FY2025第三季對比FY2024第三季",
+      "review_by": "2025-07-10",
+      "prediction": "若超出年增8%基準的會費足以覆蓋相關損失及成本，改判獲利增加",
+      "falsifier": "若超額會費低於流失購物毛利及新增獎勵成本之和，改判獲利減少",
+      "evidence_ids": [
+        "fee:terms",
+        "fee:mix",
+        "prior:rate",
+        "prior:income"
+      ]
+    },
+    "gap": null
+  },
+  "review": {
+    "target": "Costco",
+    "items": [
+      {
+        "stance": "bull",
+        "keep": true,
+        "axis": "price",
+        "issues": [
+          "unsupported_number",
+          "no_rival",
+          "wrong_metric"
+        ],
+        "reason": "提價與認列方向可查。統一整數口徑後可與基準情境區分，會費成長只能代理營益影響。",
+        "patches": [
+          {
+            "field": "driver",
+            "value": "美加普通年費增加5至65，行政會員年費由120升至130。"
+          },
+          {
+            "field": "scale_basis_or_gap",
+            "value": "約5,200萬個會籍受影響，行政會員略逾半數。缺實際續約分布及增量獎勵成本，無法估算當季淨利得。"
+          },
+          {
+            "field": "baseline",
+            "value": "假設未調費時合併會費收入年增8%，沿用前一年同季增速。"
+          },
+          {
+            "field": "public_metric",
+            "value": "合併單季會費收入年增率，按整數百分比判讀。"
+          },
+          {
+            "field": "prediction",
+            "value": "FY2025第三季合併單季會費收入年增率按整數百分比高於8%。"
+          },
+          {
+            "field": "falsifier",
+            "value": "同季同口徑年增率低於或等於8%。"
+          }
+        ],
+        "rival": "新增會籍或升級加快也會推高會費收入。",
+        "discriminator": "查FY2025第三季公開會費年增率，判別是否超過基準。單憑此數無法分離提價與新增、升級的貢獻。",
+        "flip": "當季認列的調費增收低於流失會費、流失購物毛利及增量獎勵成本之和時，營益影響轉負。",
+        "check_now": "核對fee:terms、fee:mix及prior:income，確認費率、受影響會籍及遞延認列方式。",
+        "proxy": true,
+        "test": {
+          "op": "gt",
+          "threshold": "8",
+          "unit": "%"
+        }
+      },
+      {
+        "stance": "base",
+        "keep": true,
+        "axis": "timing",
+        "issues": [
+          "no_rival",
+          "unsupported_leap"
+        ],
+        "reason": "逐步續約及攤認是獨立的時間機制。整數增速持平可查，但遞延本身不能推出增速恰好持平。",
+        "patches": [
+          {
+            "field": "baseline",
+            "value": "未調費時年增8%是沿用FY2024第三季增速的假設。"
+          },
+          {
+            "field": "mechanism",
+            "value": "調費隨續約生效，會費再於一年內平均認列。當季提價貢獻可能尚小，增量獎勵成本也可能抵銷部分營益。"
+          },
+          {
+            "field": "public_metric",
+            "value": "合併單季會費收入年增率，按整數百分比判讀。"
+          },
+          {
+            "field": "prediction",
+            "value": "FY2025第三季合併單季會費收入年增率按整數百分比等於8%。"
+          },
+          {
+            "field": "falsifier",
+            "value": "同季同口徑年增率不等於8%。"
+          }
+        ],
+        "rival": "提價增收與會籍流失相抵也可能使增速持平。",
+        "discriminator": "查FY2025第三季公開會費年增率是否按整數百分比維持8%，可與加速情境區分，無法單憑持平確認遞延效果。",
+        "flip": "若當季已認列的調費增收超過增量獎勵成本及流失的會費與購物毛利，營益影響為正，低於則為負。",
+        "check_now": "核對fee:terms的生效日及prior:income的一年平均認列規則，確認入帳時間差。",
+        "proxy": true,
+        "test": {
+          "op": "eq",
+          "threshold": "8",
+          "unit": "%"
+        }
+      },
+      {
+        "stance": "bear",
+        "keep": false,
+        "axis": "volume",
+        "issues": [
+          "period_mismatch",
+          "wrong_metric",
+          "no_rival"
+        ],
+        "reason": "美加續約率落後七至十八個月，當季數據混入調費前會籍。合併會費增速無法補足美加流失資訊，兩項一升一降也未被原反證涵蓋。",
+        "patches": [
+          {
+            "field": "falsifier",
+            "value": "FY2025第三季美加續約率達93.0%以上，或合併單季會費收入年增率達8%以上，即否定兩項同時低於基準的預測。"
+          }
+        ],
+        "rival": "調費前續約走弱與新增或升級放緩也可能使兩項同降。",
+        "discriminator": "須查美加調費後到期會籍的同口徑續約率。所給公開資料無法在觀察季單獨辨識這批會籍。",
+        "flip": "若當季認列的調費增收超過流失會費、流失購物毛利及增量獎勵成本之和，營益影響轉正。",
+        "check_now": "核對prior:rate的續約觀察窗與fee:terms的生效日，確認調費前後資料重疊。",
+        "proxy": true,
+        "test": null
+      },
+      {
+        "stance": "wait",
+        "keep": false,
+        "axis": "other",
+        "issues": [
+          "check_not_today",
+          "wrong_metric",
+          "no_rival"
+        ],
+        "reason": "改判條件需要獨立拆出流失購物毛利與增量獎勵成本，所給資料未提供取得方式。超額會費也受新增及升級影響。",
+        "patches": [],
+        "rival": "即使合併會費超過基準，增量獎勵成本與購物流失仍可能使營益下降。",
+        "discriminator": "須有同季公開分拆的調費淨增會費、流失購物毛利及增量獎勵成本。現有資料無法完成這項比較。",
+        "flip": "相對未調費情境，已扣流失會費的調費淨增會費超過流失購物毛利與增量獎勵成本之和時轉正，低於則轉負。",
+        "check_now": "核對fee:terms可確認獎勵上限變動，無法由上限推算實付增量或流失購物毛利。",
+        "proxy": false,
+        "test": null
+      }
+    ],
+    "supply_chain": [],
+    "trade_opportunities": [],
+    "business_linkages": [],
+    "business_linkage_gap": "資料僅涵蓋Costco會員制度與合併會費，無可查核的供應商、交易或其他企業獲利連結。"
+  }
+}

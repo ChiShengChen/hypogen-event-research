@@ -11,6 +11,7 @@ from pydantic import ValidationError
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
+from .competing import CrossReview, Proposal
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
 from .scenario_research import ScenarioHypotheses, ScenarioResearchGeneration, scenario_fields
@@ -361,7 +362,7 @@ class Live(ModelAdapter):
                         {"role": "user", "content": json.dumps(data, ensure_ascii=False)},
                     ],
                 },
-                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch) else 30,
+                timeout=180 if schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview) else 30,
             )
             response.raise_for_status()
             return schema.model_validate_json(response.json()["choices"][0]["message"]["content"])
@@ -407,7 +408,7 @@ class Codex(ModelAdapter):
             + json.dumps(data, ensure_ascii=False)
         )
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch):
+        if self.call_timeout is None and schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch, Proposal, CrossReview):
             timeout = 180
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:
@@ -513,8 +514,8 @@ def with_generation(engine, generation=None):
     """Override one request without mutating a shared client or its cache identity."""
     if generation is None:
         return engine
-    if generation not in ("v12", "v16"):
-        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12 or v16")
+    if generation not in ("v12", "v16", "v17"):
+        raise ValueError("RESEARCH_HYPOTHESIS_VERSION must be v12, v16 or v17")
     if not isinstance(engine, ScenarioResearchGeneration):
         raise ValueError("切換假說版本需要 codex 或 live 模式")
     selected = copy(engine)

@@ -8,6 +8,7 @@ from pathlib import Path
 from uuid import uuid4
 
 from .adapters import AdapterError, EARNINGS_DRIVER_VERSION
+from . import competing
 from .scenario_research import scenario_fields
 from .business_linkage import LinkedAnswer, linkage_fields, linkage_refs, merged_linkages, validate_linkages
 from .consensus import parse_consensus
@@ -274,6 +275,7 @@ class Store:
 
     def save_child(self, report_id, parent_revision, report, *, check=None):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
+        competing.attach(data)
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
         data["markdown"] = render(data)
