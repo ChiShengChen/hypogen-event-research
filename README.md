@@ -719,7 +719,7 @@ V12、V16、V17 在工作台新增事件時，可設定「主動提問組數」�
 
 ### Token efficiency 開關
 
-在啟動 API、MCP 或示範程式的環境設定 `RESEARCH_TOKEN_EFFICIENCY=on`，預設為 `off`。例如使用 V20 搭配 Codex：
+在啟動 API、MCP 或示範程式的環境設定 `RESEARCH_TOKEN_EFFICIENCY=on`，預設為 `off`。以下用 V20 搭配 Codex 啟動服務。
 
 ```bash
 RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=on \
@@ -737,6 +737,8 @@ RESEARCH_MODE=codex RESEARCH_HYPOTHESIS_VERSION=v20 RESEARCH_TOKEN_EFFICIENCY=on
 | V18 | 29,610 → 25,595 | 13.56% | 16,620 → 16,055 | 3.40% |
 | V19 | 47,550 → 41,450 | 12.83% | 26,205 → 25,640 | 2.16% |
 | V20 | 62,798 → 54,887 | 12.60% | 35,003 → 34,292 | 2.03% |
+
+另用 V18 封存的 D04、D06、D10、D12 重播四立場草稿、交叉覆核和出題，每案六次呼叫。24 次可見輸入合計，Live 從 44,910 降至 37,939（−15.52%），Codex 從 23,298 降至 21,763（−6.59%）。重播沿用舊答案建立下一輪輸入，與上表的單步口徑分開計算。
 
 
 使用 Python 3.11 以上。若專案所在磁碟不支援符號連結，可把虛擬環境建在支援符號連結的位置。
