@@ -562,14 +562,16 @@ function autoQuestionBlock(auto) {
   } else {
     section.append(node("p", "目前沒有足夠證據選出可區分解釋的問題。", "notice"));
   }
+  if (auto.selection) section.append(node("p", auto.selection.notice, "small"));
   if (auto.pending?.length) {
     section.append(heading("待補資料", auto.pending.length + " 題尚無法區分解釋"));
     for (const row of auto.pending) {
       const block = node("details", null, "item auto-pending");
-      block.open = !!row.lead || !auto.selected.length;
+      block.open = !!row.lead || (!auto.selection && !auto.selected.length);
       block.append(node("summary", row.question));
       if (row.lead) {
         const lead = row.lead;
+        if (row.priority) block.append(node("p", row.priority.reason, "small"));
         block.append(node("p", "探索線索 · 尚不能據此改判", "small"), fields([
           ["比較基準", lead.baseline], ["反問", lead.counter_question],
           ["可能解釋", lead.mechanism], ["另一種可能", lead.rival],
@@ -581,6 +583,7 @@ function autoQuestionBlock(auto) {
         ["暫緩原因", row.reason], ["混淆因素", row.confounder], ["還需查核", row.needed],
       ]));
       if (row.lead) {
+        if (row.path && lead.evidence_ids?.length) block.append(evidenceLinks(lead.evidence_ids));
         const ask = node("button", "追查缺少的資料", "button quiet");
         ask.type = "button";
         ask.addEventListener("click", () => {
@@ -1631,6 +1634,8 @@ function showProfileNote() {
   $("#profile-note").hidden = mode !== "v17";
   $("#discrimination-note").hidden = mode !== "v19";
   $("#supply-note").hidden = mode !== "v20";
+  $("#economic-option").hidden = mode !== "v20";
+  if (mode !== "v20") $("#economic-selection").checked = false;
   $("#auto-json-note").hidden = !autoQuestions || simple;
   $("#auto-input").hidden = $("#auto-input").disabled = !automatic;
   updateSupplySearch();
@@ -1669,6 +1674,7 @@ $("#event-form").addEventListener("submit", (event) => {
       let payload = auto ? await automaticInput() : eventInput();
       const industry = !$("#industry-options").hidden && $("#industry-enabled").checked;
       if (industry) payload.industry = true;
+      if (!$("#economic-option").hidden && $("#economic-selection").checked) payload.economic_selection = true;
       let quick = auto;
       if (auto && industry && $("#industry-search").checked) {
         if (!payload.text || state.config.mode !== "codex") throw new Error("公開搜尋只接受可分享的純文字。");

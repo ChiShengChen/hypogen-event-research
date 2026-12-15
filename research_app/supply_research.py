@@ -117,7 +117,7 @@ def attach(report, data, batch, limit):
             notes.append(reason)
             continue
         tag = supply_signals.key(row["question"]).strip("？?")
-        if tag in seen or len(paths) >= limit:
+        if tag in seen:
             continue
         seen.add(tag)
         status = "引文可定位，傳導仍待核" if row["evidence_ids"] else "輸入與傳導均待核"
@@ -132,6 +132,8 @@ def attach(report, data, batch, limit):
         notes.append("尚無通過原文核對的產業線索。請補產品、交易對象或交付條件。")
     if chains:
         notes.append("路徑取自輸入關係。須確認同一料號、訂單與生效日，不能據此宣稱轉單。")
+    # The public supply panel keeps its original cap. Ranking can inspect all screened paths.
+    screened, paths = paths, paths[:limit]
     if any(r["actor"] == "待查" or r["affected"] == "待查" for r in paths):
         notes.append("未具名的交易對手先保留為待查，需用同一產品的客戶或供應商資料補證。")
     report["supply_research"] = {
@@ -142,6 +144,7 @@ def attach(report, data, batch, limit):
         "paths": paths,
         "gaps": list(dict.fromkeys(notes)),
     }
+    return screened
 
 
 def lines(block, cite):

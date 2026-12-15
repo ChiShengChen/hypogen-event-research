@@ -111,6 +111,8 @@ class Store:
         if live_now and (not supply_mode or event.search_mode != "live" or event.documents):
             raise ValueError("浮動截止時間僅用於 V20 公開文字補查")
         payload = event.model_dump(mode="json")
+        if event.economic_selection and not supply_mode:
+            raise AdapterError("損益選題須使用 V20。")
         if event.industry and getattr(adapter, "prompt_version", None) not in (18, 19):
             raise AdapterError("請切換至 V18 或 V19 再開啟產業關係探索。")
         if not event.perspective_count:

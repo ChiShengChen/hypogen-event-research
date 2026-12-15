@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
   <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-industry-v20">
-  <script type="module" src="/workbench-assets/app.js?v=20261215-industry-v20"></script>
+  <script type="module" src="/workbench-assets/app.js?v=20261215-selection"></script>
 </head>
 <body>
 <div class="shell">
@@ -151,6 +151,10 @@
       </div>
       <p class="form-note" id="profile-note" hidden>V17 假說階段最多呼叫五次。搜尋、財務推導與額外提問另計。請提供有日期的公開揭露或啟用搜尋。</p>
       <p class="form-note" id="discrimination-note" hidden>V19 先檢查同一結果能否支持不同解釋。必要時會加查第二項指標，仍無法區分的問題會列為待補資料。</p>
+      <label id="economic-option" class="checkbox" hidden>
+        <input type="checkbox" id="economic-selection" autocomplete="off">
+        依損益影響挑選探索題（實驗）。保留通過查核的題目，剩餘名額也考慮供應鏈線索。
+      </label>
       <p class="form-note" id="supply-note" hidden>V20 先分析供應鏈與交付限制。預設不額外搜尋，原文仍會交給模型分析。輸入網址時會讀取指定頁面。</p>
       <p class="form-note" id="auto-json-note" hidden>系統會依事件證據自動設計問題。請使用事件 JSON 指定歷史截止時間和公開原文。</p>
     </div>
