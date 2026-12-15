@@ -1,5 +1,7 @@
 # 把假說接到財報預估
 
+[V21 假說補強與盲評](../../adaptive_generation/v21/README.md) · 開啟後保留原稿，逐條核對補充與引用。量價、成本和股數不足時保留資料缺口。
+
 [六則產業假說原文與 EPS 試算](review/README.md) · [六張題卡與完整數字](review/results.json)
 
 [從 EPS 共識反推量、價與單位成本](reverse/README.md) · 維持原營業利益只要 200 萬件，為何要達到 EPS 共識卻需 250 萬件？

@@ -104,9 +104,24 @@ _NUMBER = re.compile(
 )
 
 
-def numbers(text):
+def literal_numbers(text):
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalize("NFKC", text).replace("−", "-"))
     return {re.sub(r"\s+", "", m.group()).lower() for m in _NUMBER.finditer(text)}
+
+
+def numbers(text):
+    # Keep fiscal-year identifiers separate from monetary amounts and durations.
+    years = set()
+
+    def year(match):
+        years.add("fy" + match[1])
+        return " "
+
+    text = re.sub(
+        r"(?<![a-z0-9])FY\s*(\d{4}|\d{2})(?![\d.,%])(?:\s*年度)?", year, normalize("NFKC", text), flags=re.I
+    )
+    percentages = set(re.findall(r"百分之[零〇一二三四五六七八九十百千萬億兆兩點\d.]+", text))
+    return years | percentages | literal_numbers(text)
 
 
 def reject_reason(item, card):
@@ -114,7 +129,7 @@ def reject_reason(item, card):
     keys = [re.sub(r"[\W_]", "", normalize("NFKC", field)).casefold() for field in fields]
     if not all(keys) or len(set(keys)) != len(keys):
         return "empty_or_duplicate"
-    if any(len(x) > 240 or "\n" in x or "\r" in x for x in fields):
+    if any(len(x) > 240 or any(ord(ch) < 32 for ch in x) for x in fields):
         return "invalid_length"
     if keys[0] == "同期間同一產品若沒有本次事件按原有安排比較":
         return "generic_baseline"
@@ -146,7 +161,7 @@ def audit(data, batch, failure=None):
             )
         )
     return dict(
-        version=1,
+        version=2,
         fingerprint=digest(data),
         items=rows,
         unknown_ids=sorted(set(index) - originals),
@@ -179,16 +194,32 @@ def attach(report, adapter):
 
 def financial_fields(card, supplement, preview=None):
     values = preview or card
+    key = values.get("key", {})
+    model = ((values.get("inputs") or {}).get("case") or {}).get("model") or {}
+    driver = card["driver"]
+    if model.get("before"):
+        from decimal import Decimal
+
+        changed = [
+            name
+            for k, name in (("recognized", "volume"), ("net_price", "price"), ("unit_cogs", "cost"))
+            if Decimal(model["before"][k]) != Decimal(model["after"][k])
+        ]
+        if changed:
+            driver = changed[0] if len(changed) == 1 else "multiple"
     return dict(
-        financial_driver=card["driver"],
+        financial_driver=driver,
         formula=values["formula"],
         financial_impact=values.get("rows"),
         consensus_gap=values.get("eps_gap"),
         break_even=values.get("break_even_recognized"),
         reverse_checks=values.get("reverse_checks", []),
         resolution=dict(
-            metric=values.get("key", {}).get("metric", card["metric"]),
-            period=values.get("key", {}).get("period_end", card.get("period")),
+            metric=key.get("metric", card["metric"]),
+            period=key.get("period_end", card.get("period")),
+            scope=key.get("scope", card.get("scope")),
+            issuer=key.get("issuer", card.get("issuer")),
+            source=values.get("baseline_source") or card.get("public_check"),
             check=(supplement or {}).get("discriminator") or card.get("public_check"),
             falsifier=values.get("falsifier"),
             missing=[] if preview else card["missing"],
@@ -203,11 +234,12 @@ def refresh(report):
     if not (record := report.get("v21")):
         return
     data = packet(report)
-    if record["fingerprint"] != digest(data):
+    if record["fingerprint"] != digest(data) or (
+        [r["id"] for r in record["items"]] != [r["id"] for r in data["cards"]]
+    ):
         report["v21"] = record = dict(audit(data, EnrichmentBatch(items=[]), "snapshot_changed"), calls=0)
     cards = report["forecast_translation"]["cards"]
     for item, original in zip(record["items"], data["cards"], strict=True):
-        assert item["id"] == original["id"]
         origin = original["origin"]
         row = next(
             (
@@ -217,13 +249,17 @@ def refresh(report):
                 and c["mechanism"] == original["mechanism"]
                 and c.get("stance") == original.get("stance")
                 and c["origin"] == (origin if origin in ("selected", "pending") else "hypothesis")
-                and c["evidence_ids"] == original["evidence_ids"]
+                and (
+                    set(original["evidence_ids"]) <= set(c["evidence_ids"])
+                    if origin in ("selected", "pending")
+                    else set(original["evidence_ids"]) == set(c["evidence_ids"])
+                )
             ),
             None,
         )
         if not row:
             row = question_card(
-                "hypothesis",
+                origin if origin in ("selected", "pending") else "hypothesis",
                 dict(
                     question=original["prediction"],
                     mechanism=original["mechanism"],
@@ -248,6 +284,7 @@ def refresh(report):
         if original.get("baseline"):
             row["baseline"] = original["baseline"]
         row["v21_id"] = item["id"]
+        row.pop("supplement", None)
         if item["accepted"]:
             row["supplement"] = item["supplement"]
 

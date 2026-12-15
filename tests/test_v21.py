@@ -175,3 +175,138 @@ def test_http_flag_cache_and_export(tmp_path):
         assert book["V21 補強"]["D2"].value == extra("x")["baseline"]
         child = db.save_child(enriched, 1, doc)
         assert db.revision(enriched, child)["v21"] == doc["v21"]
+
+
+def test_year_is_not_a_quantity():
+    assert v.numbers("增加百分之二十") == {"百分之二十"}
+    assert v.numbers("公司 FY25 年度業績") == v.numbers("公司 FY25") == {"fy25"}
+    assert v.numbers("FY25") != v.numbers("25年")
+    assert v.numbers("FY25") != v.numbers("25元")
+    assert v.numbers("FY25") != v.numbers("FY26")
+    assert v.numbers("淨收入增加5%") != v.numbers("淨收入增加5元")
+
+
+def test_consensus_and_break_even_are_computed_from_analyst_inputs(monkeypatch, tmp_path):
+    from research.industry.forecast.reverse import demo as reverse
+    from research_app.adapters import Fixture
+
+    monkeypatch.setenv("RESEARCH_BASELINE_FILE", str(reverse.HERE / "sample.json"))
+    event = dict(
+        reverse.EVENT,
+        documents=[
+            dict(
+                id="news",
+                kind="disclosure",
+                source="demo",
+                published_at=reverse.EVENT["as_of"],
+                obtained_at=reverse.EVENT["as_of"],
+                paragraphs={"a": reverse.EVENT["event_text"]},
+            )
+        ],
+    )
+    with TestClient(create_app(Store(tmp_path / "api.db"), Fixture())) as client:
+        rid = client.post("/events", json=event).json()["report_id"]
+        report = client.get(f"/reports/{rid}/revisions/1").json()
+    v.attach(report, Engine())
+    example = reverse.query(report)
+    preview = ft.preview(report, ft.Translation.model_validate(example))
+    assert preview["v21"]["financial_impact"] == preview["rows"]
+    assert preview["v21"]["break_even"] == "2000000"
+    assert preview["v21"]["financial_driver"] == "volume"
+    assert preview["v21"]["consensus_gap"] == preview["eps_gap"] and preview["eps_gap"]
+    assert preview["v21"]["reverse_checks"] == preview["reverse_checks"] and preview["reverse_checks"]
+    assert preview["v21"]["resolution"]["issuer"] == reverse.EVENT["research_target"]
+
+
+def test_untrusted_model_response_cannot_rewrite_snapshot():
+    class Tamper:
+        def _generate(self, schema, instruction, data):
+            data["cards"][0]["prediction"] = "偷偷換題"
+            return {"items": [extra(data["cards"][0]["id"], prediction="新預測")]}
+
+    r = make_report()
+    frozen = deepcopy(v.packet(r))
+    v.attach(r, Tamper())
+    assert r["v21"]["failure"] == "batch_failed"
+    assert frozen == v.packet(r)
+    assert all(not i["supplement"] for i in r["v21"]["items"])
+
+
+def test_v12_selection_and_id_expiry():
+    from research.adaptive_generation.v21.design import old, replay, read, RAW
+    from research_app.hypothesis_shortlist import build_shortlist
+
+    rows = read(RAW / "g0.json")["D02"]
+    r, _, _ = replay.earlier("D02", "v12", {s: old.response("D02", rows[s]) for s in old.SIDES})
+    r["hypothesis_shortlist"] = build_shortlist(r)
+    ft.attach(r)
+    selection = r["hypothesis_shortlist"]["selected_ids"][:2]
+    v.attach(r, Engine())
+    assert [i["id"] for i in r["v21"]["items"]] == selection
+    assert all(i["accepted"] for i in r["v21"]["items"])
+    r["v21"]["items"].reverse()
+    ft.attach(r)
+    assert r["v21"]["failure"] == "snapshot_changed"
+    assert not any(c.get("supplement") for c in r["forecast_translation"]["cards"])
+
+
+def test_v21_does_not_replace_or_rerank_open_questions():
+    """Replay both V20 selection policies. Only the optional final pass is mocked."""
+    from research.industry.selection.panels import GROUPS, RAW, Replay, read, request, sample
+    from research_app.adapters import with_generation
+    from research_app.auto_intake import to_event
+    from research_app.research import build_report
+
+    class WithSupplement(Replay):
+        def _generate(self, schema, instruction, data):
+            if schema is v.EnrichmentBatch:
+                self.calls += 1
+                return schema(items=[extra(c["id"]) for c in data["cards"]])
+            return super()._generate(schema, instruction, data)
+
+    counts = []
+    for economic in (False, True):
+        labels = []
+        for i, group in enumerate(GROUPS):
+            p = request(i)
+            raw = read(RAW / f"a{i+1}.json")
+            for key in group:
+                event = to_event(sample(key).model_copy(update={"economic_selection": economic}))
+                adapter = with_generation(WithSupplement(p, key, raw[key]), "v20")
+                before = build_report(event, adapter)
+                after = build_report(event.model_copy(update={"v21_enrichment": True}), adapter)
+                for field in (
+                    "auto_questions",
+                    "supply_research",
+                    "hypotheses",
+                    "perspective_questions",
+                    "hypothesis_shortlist",
+                    "competition",
+                ):
+                    assert before.get(field) == after.get(field), (field, key, economic)
+                assert not after["stance_cases"] and "competition" not in after
+                auto = before["auto_questions"]
+                cards = auto["selected"] + [r["lead"] for r in auto["pending"] if r.get("lead")]
+                labels.extend(c["stance"] for c in cards)
+                assert [x["prediction"] for x in after["v21"]["items"]] == [c["question"] for c in cards[:2]]
+                assert adapter.calls == 2 + int(bool(cards))
+        counts.append(len(labels))
+        assert len(set(labels)) > 4
+        if economic:
+            assert {"訂單歸屬", "新舊品互蝕", "議價與轉嫁"} <= set(labels)
+    assert counts == [22, 23]
+
+
+def test_more_than_two_questions_keep_their_order_and_free_labels():
+    report = make_report()
+    pending = report["auto_questions"]["pending"]
+    for stance in ("服務互蝕", "租約轉嫁", "付款遞延", "機房容量"):
+        extra_lead = deepcopy(pending[0])
+        extra_lead["lead"].update(stance=stance, question=f"{stance}如何影響當季現金流？")
+        pending.append(extra_lead)
+    ft.attach(report)
+    original = deepcopy(pending)
+    v.attach(report, Engine())
+    assert report["auto_questions"]["pending"] == original
+    assert len(report["v21"]["items"]) == 2
+    assert len([c for c in report["forecast_translation"]["cards"] if c["origin"] == "pending"]) == 6

@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V21 假說補強與四組盲評](research/adaptive_generation/v21/README.md)** · [逐案原稿與評分](research/adaptive_generation/v21/results.json) · [農機通路試算](research/adaptive_generation/v21/example.json)。選用一次額外呼叫，補前兩題的比較基準、增量損益、翻轉條件、競爭解釋與公開區辨訊號。六案 V20 由 72.80 升至 79.75 分，公開可查性與財報可驗證性略降。預設關閉。
+
 **[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四組十六案盲評](research/adaptive_generation/v20/trial/README.md) · [逐案盲投](research/adaptive_generation/v20/trial/Hypogen_V20_Blind.html?raw=1) · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
 **[V20 損益選題與十二案盲評](research/industry/selection/README.md)** · [互動比較](research/industry/selection/Hypogen_V20_Selection.html?raw=1)。選用「依損益影響挑選探索題」可在主問題區追查實際轉單與競品替代。修正版盲評的產業洞察從 1.11 升到 1.69／2，公開可查性下降，品質從 6.46 變為 6.38／8。維持原版選法為預設。

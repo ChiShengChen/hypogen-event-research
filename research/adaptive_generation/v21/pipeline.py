@@ -29,6 +29,7 @@ def allocation(packet, key, field):
     return ceil(tokens(shared) / len(packet[field])) + tokens({key: packet[field][key]})
 
 
+@lru_cache
 def legacy_cost(key):
     calls = [(old.generation(s), old.load(s)[key]) for s in old.SIDES]
     calls.append((old.review_input(), old.load("review")[key]))
@@ -52,6 +53,7 @@ def sources():
     return {tag: (request(tag), read(RAW / f"{tag}.json")) for tag in ("g0", "g1", "g2")}
 
 
+@lru_cache
 def base(key, version):
     i = CASES.index(key)
     code = "g0" if version == "v12" else ("g1" if i < 3 else "g2")

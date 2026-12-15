@@ -2,6 +2,7 @@
 
 from pathlib import Path
 from random import Random
+from unittest.mock import patch
 import sys
 
 from research_app import enrichment as plus
@@ -41,7 +42,15 @@ def display(data, record=None, financial=False):
     return cards
 
 
-def build():
+def build(*, frozen=True):
+    # The submitted blind packets predate the FY25 parser repair.
+    if frozen:
+        with patch.object(plus, "numbers", plus.literal_numbers):
+            return _build()
+    return _build()
+
+
+def _build():
     packets = [tasks(i) for i in range(2)]
     replies = [read(RAW / f"s{i}.json") for i in range(2)]
     outputs = {}
