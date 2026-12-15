@@ -506,6 +506,7 @@ MAX_PERSPECTIVES = 12
 class Event(Schema):
     industry: bool = Field(default=False, strict=True)
     economic_selection: bool = Field(default=False, strict=True)
+    v21_enrichment: bool = Field(default=False, strict=True)
     perspective_count: int = Field(default=0, ge=0, le=MAX_PERSPECTIVES, strict=True)
     event_text: Nonempty
     as_of: AwareDatetime
@@ -526,6 +527,8 @@ class Event(Schema):
         data = handler(self)
         if not self.industry:
             data.pop("industry", None)
+        if not self.v21_enrichment:
+            data.pop("v21_enrichment", None)
         if not self.economic_selection:
             data.pop("economic_selection", None)
         return data

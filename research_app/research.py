@@ -3,7 +3,7 @@ from datetime import timezone
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcontext
 
 from .adapters import AdapterError
-from . import competing, auto_questions, forecast_translation
+from . import competing, auto_questions, forecast_translation, enrichment
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
 from .hypothesis_tree import selected_context
@@ -373,6 +373,8 @@ def finish_report(event, adapter, report, discovery):
         question_context = selected_context(report, []) | {"perspective_count": event.perspective_count}
         report["perspective_questions"] = adapter.perspective_questions(question_context).model_dump()["groups"]
     forecast_translation.attach(report)
+    if event.v21_enrichment:
+        enrichment.attach(report, adapter)
     report["markdown"] = render(report)
     return report
 
@@ -528,6 +530,10 @@ def render(report):
     else:
         lines.extend(competing.summary_lines(report))
         lines.extend(shortlist_lines(report, cite))
+    if report.get("v22"):
+        from . import active_forecast
+        lines.extend(active_forecast.lines(report["v22"]))
+    lines.extend(enrichment.lines(report.get("v21")))
     lines.extend(forecast_translation.lines(report.get("forecast_translation")))
     if checks := assessment["public_checks"]:
         lines.extend(["", "## 公開查核點", ""])

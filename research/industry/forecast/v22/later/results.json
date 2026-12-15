@@ -1,0 +1,556 @@
+{
+  "n": 16,
+  "fingerprint": "3a8c7280e193c4dc82303ab4d7bdc21e7911638c7f13ecd7cb4cd2f0152f0537",
+  "summary": {
+    "none": {
+      "mae": 1.085855,
+      "queries": 0,
+      "active_gain": -0.079439,
+      "gain_ci95": [
+        -0.716459,
+        0.416725
+      ],
+      "active_wins": 6,
+      "ties": 4,
+      "active_losses": 6
+    },
+    "revenue": {
+      "mae": 1.046332,
+      "queries": 1,
+      "active_gain": -0.118962,
+      "gain_ci95": [
+        -0.381466,
+        0.140339
+      ],
+      "active_wins": 5,
+      "ties": 5,
+      "active_losses": 6
+    },
+    "gross_margin": {
+      "mae": 1.117353,
+      "queries": 1,
+      "active_gain": -0.047941,
+      "gain_ci95": [
+        -0.721033,
+        0.510054
+      ],
+      "active_wins": 5,
+      "ties": 5,
+      "active_losses": 6
+    },
+    "opex": {
+      "mae": 1.334908,
+      "queries": 1,
+      "active_gain": 0.169614,
+      "gain_ci95": [
+        -0.516986,
+        0.727699
+      ],
+      "active_wins": 11,
+      "ties": 2,
+      "active_losses": 3
+    },
+    "uniform": {
+      "mae": 1.166198,
+      "queries": 1,
+      "active_gain": 0.000904,
+      "gain_ci95": [
+        -0.44266,
+        0.383369
+      ],
+      "active_wins": 8,
+      "ties": 0,
+      "active_losses": 8
+    },
+    "active": {
+      "mae": 1.165294,
+      "queries": 0.75,
+      "active_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "active_wins": 0,
+      "ties": 16,
+      "active_losses": 0
+    },
+    "all": {
+      "mae": 0.907709,
+      "queries": 3,
+      "active_gain": -0.257585,
+      "gain_ci95": [
+        -0.589397,
+        0.050794
+      ],
+      "active_wins": 5,
+      "ties": 0,
+      "active_losses": 11
+    }
+  },
+  "cases": {
+    "AAPL": {
+      "selected": null,
+      "queries": 0,
+      "actual": "2.01",
+      "predictions": {
+        "none": "1.64584093",
+        "active": "1.64584093",
+        "revenue": "2.01432873",
+        "gross_margin": "1.70969298",
+        "opex": "1.4917881",
+        "all": "1.93412235"
+      },
+      "errors": {
+        "none": "0.36415907",
+        "active": "0.36415907",
+        "revenue": "0.00432873",
+        "gross_margin": "0.30030702",
+        "opex": "0.5182119",
+        "all": "0.07587765",
+        "uniform": "0.27428255"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-03-28",
+        "filed": "2026-05-01",
+        "source": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000013/0000320193-26-000013-index.htm"
+      },
+      "improvement": "0"
+    },
+    "AMZN": {
+      "selected": null,
+      "queries": 0,
+      "actual": "5.75",
+      "predictions": {
+        "none": "1.68091801",
+        "active": "1.68091801",
+        "revenue": "2.7358987",
+        "gross_margin": "1.83603604",
+        "opex": "0.9558375",
+        "all": "2.19169706"
+      },
+      "errors": {
+        "none": "4.06908199",
+        "active": "4.06908199",
+        "revenue": "3.0141013",
+        "gross_margin": "3.91396396",
+        "opex": "4.7941625",
+        "all": "3.55830294",
+        "uniform": "3.90740925"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-30",
+        "filed": "2026-07-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000026/0001018724-26-000026-index.htm"
+      },
+      "improvement": "0"
+    },
+    "META": {
+      "selected": "revenue",
+      "queries": 1,
+      "actual": "6.18",
+      "predictions": {
+        "none": "7.13501946",
+        "active": "11.10316653",
+        "revenue": "11.10316653",
+        "gross_margin": "7.09837735",
+        "opex": "5.28021012",
+        "all": "9.19959428"
+      },
+      "errors": {
+        "none": "0.95501946",
+        "active": "4.92316653",
+        "revenue": "4.92316653",
+        "gross_margin": "0.91837735",
+        "opex": "0.89978988",
+        "all": "3.01959428",
+        "uniform": "2.24711125"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-30",
+        "filed": "2026-07-30",
+        "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050705/0001628280-26-050705-index.htm"
+      },
+      "improvement": "-3.96814707"
+    },
+    "TXN": {
+      "selected": "revenue",
+      "queries": 1,
+      "actual": "2.14",
+      "predictions": {
+        "none": "1.41995614",
+        "active": "1.83437889",
+        "revenue": "1.83437889",
+        "gross_margin": "1.46487919",
+        "opex": "1.41822368",
+        "all": "1.88591596"
+      },
+      "errors": {
+        "none": "0.72004386",
+        "active": "0.30562111",
+        "revenue": "0.30562111",
+        "gross_margin": "0.67512081",
+        "opex": "0.72177632",
+        "all": "0.25408404",
+        "uniform": "0.56750608"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-30",
+        "filed": "2026-07-24",
+        "source": "https://www.sec.gov/Archives/edgar/data/97476/000009747626000152/0000097476-26-000152-index.htm"
+      },
+      "improvement": "0.41442275"
+    },
+    "AMD": {
+      "selected": "gross_margin",
+      "queries": 1,
+      "actual": "1.38",
+      "predictions": {
+        "none": "0.53496933",
+        "active": "0.63162381",
+        "revenue": "1.09607051",
+        "gross_margin": "0.63162381",
+        "opex": "0.04546012",
+        "all": "0.73979585"
+      },
+      "errors": {
+        "none": "0.84503067",
+        "active": "0.74837619",
+        "revenue": "0.28392949",
+        "gross_margin": "0.74837619",
+        "opex": "1.33453988",
+        "all": "0.64020415",
+        "uniform": "0.78894852"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-27",
+        "filed": "2026-08-05",
+        "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000123/0000002488-26-000123-index.htm"
+      },
+      "improvement": "0.09665448"
+    },
+    "INTC": {
+      "selected": null,
+      "queries": 0,
+      "actual": "-2.16",
+      "predictions": {
+        "none": "-0.66788739",
+        "active": "-0.66788739",
+        "revenue": "-0.62187644",
+        "gross_margin": "-0.60976917",
+        "opex": "-1.30256352",
+        "all": "-1.19425912"
+      },
+      "errors": {
+        "none": "1.49211261",
+        "active": "1.49211261",
+        "revenue": "1.53812356",
+        "gross_margin": "1.55023083",
+        "opex": "0.85743648",
+        "all": "0.96574088",
+        "uniform": "1.31526362"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-27",
+        "filed": "2026-07-24",
+        "source": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000157/0000050863-26-000157-index.htm"
+      },
+      "improvement": "0"
+    },
+    "KO": {
+      "selected": "opex",
+      "queries": 1,
+      "actual": "1.03",
+      "predictions": {
+        "none": "0.8829664",
+        "active": "0.84891309",
+        "revenue": "1.05576031",
+        "gross_margin": "0.89131535",
+        "opex": "0.84891309",
+        "all": "1.03106348"
+      },
+      "errors": {
+        "none": "0.1470336",
+        "active": "0.18108691",
+        "revenue": "0.02576031",
+        "gross_margin": "0.13868465",
+        "opex": "0.18108691",
+        "all": "0.00106348",
+        "uniform": "0.11517729"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-07-03",
+        "filed": "2026-07-29",
+        "source": "https://www.sec.gov/Archives/edgar/data/21344/000162828026050503/0001628280-26-050503-index.htm"
+      },
+      "improvement": "-0.03405331"
+    },
+    "PEP": {
+      "selected": "revenue",
+      "queries": 1,
+      "actual": "2.18",
+      "predictions": {
+        "none": "0.91988347",
+        "active": "1.52776546",
+        "revenue": "1.52776546",
+        "gross_margin": "0.84462754",
+        "opex": "0.85774217",
+        "all": "1.38396776"
+      },
+      "errors": {
+        "none": "1.26011653",
+        "active": "0.65223454",
+        "revenue": "0.65223454",
+        "gross_margin": "1.33537246",
+        "opex": "1.32225783",
+        "all": "0.79603224",
+        "uniform": "1.10328828"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-13",
+        "filed": "2026-07-09",
+        "source": "https://www.sec.gov/Archives/edgar/data/77476/000007747626000035/0000077476-26-000035-index.htm"
+      },
+      "improvement": "0.60788199"
+    },
+    "CL": {
+      "selected": "gross_margin",
+      "queries": 1,
+      "actual": "0.86",
+      "predictions": {
+        "none": "0.91356203",
+        "active": "0.9021902",
+        "revenue": "1.16426145",
+        "gross_margin": "0.9021902",
+        "opex": "0.57261773",
+        "all": "0.81098898"
+      },
+      "errors": {
+        "none": "0.05356203",
+        "active": "0.0421902",
+        "revenue": "0.30426145",
+        "gross_margin": "0.0421902",
+        "opex": "0.28738227",
+        "all": "0.04901102",
+        "uniform": "0.21127797"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-30",
+        "filed": "2026-07-31",
+        "source": "https://www.sec.gov/Archives/edgar/data/21665/000002166526000042/0000021665-26-000042-index.htm"
+      },
+      "improvement": "0.01137183"
+    },
+    "CAT": {
+      "selected": "revenue",
+      "queries": 1,
+      "actual": "7.77",
+      "predictions": {
+        "none": "4.621421",
+        "active": "6.76650929",
+        "revenue": "6.76650929",
+        "gross_margin": "4.06498519",
+        "opex": "4.08693531",
+        "all": "5.55195275"
+      },
+      "errors": {
+        "none": "3.148579",
+        "active": "1.00349071",
+        "revenue": "1.00349071",
+        "gross_margin": "3.70501481",
+        "opex": "3.68306469",
+        "all": "2.21804725",
+        "uniform": "2.79719007"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-06-30",
+        "filed": "2026-08-05",
+        "source": "https://www.sec.gov/Archives/edgar/data/18230/000001823026000046/0000018230-26-000046-index.htm"
+      },
+      "improvement": "2.14508829"
+    },
+    "HD": {
+      "selected": null,
+      "queries": 0,
+      "actual": "4.79",
+      "predictions": {
+        "none": "4.57847082",
+        "active": "4.57847082",
+        "revenue": "5.15423986",
+        "gross_margin": "4.30047416",
+        "opex": "4.2017505",
+        "all": "4.48620756"
+      },
+      "errors": {
+        "none": "0.21152918",
+        "active": "0.21152918",
+        "revenue": "0.36423986",
+        "gross_margin": "0.48952584",
+        "opex": "0.5882495",
+        "all": "0.30379244",
+        "uniform": "0.48067173"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-08-02",
+        "filed": "2026-08-25",
+        "source": "https://www.sec.gov/Archives/edgar/data/354950/000162828026058715/0001628280-26-058715-index.htm"
+      },
+      "improvement": "0"
+    },
+    "LOW": {
+      "selected": "gross_margin",
+      "queries": 1,
+      "actual": "4.27",
+      "predictions": {
+        "none": "4.28214286",
+        "active": "4.04787367",
+        "revenue": "5.45499359",
+        "gross_margin": "4.04787367",
+        "opex": "3.58101786",
+        "all": "4.49555688"
+      },
+      "errors": {
+        "none": "0.01214286",
+        "active": "0.22212633",
+        "revenue": "1.18499359",
+        "gross_margin": "0.22212633",
+        "opex": "0.68898214",
+        "all": "0.22555688",
+        "uniform": "0.69870069"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-07-31",
+        "filed": "2026-08-27",
+        "source": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000117/0000060667-26-000117-index.htm"
+      },
+      "improvement": "-0.20998347"
+    },
+    "WMT": {
+      "selected": "revenue",
+      "queries": 1,
+      "actual": "0.8",
+      "predictions": {
+        "none": "0.87649701",
+        "active": "1.17879089",
+        "revenue": "1.17879089",
+        "gross_margin": "0.88795902",
+        "opex": "0.62124501",
+        "all": "0.93581894"
+      },
+      "errors": {
+        "none": "0.07649701",
+        "active": "0.37879089",
+        "revenue": "0.37879089",
+        "gross_margin": "0.08795902",
+        "opex": "0.17875499",
+        "all": "0.13581894",
+        "uniform": "0.2151683"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-07-31",
+        "filed": "2026-08-28",
+        "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000154/0000104169-26-000154-index.htm"
+      },
+      "improvement": "-0.30229388"
+    },
+    "ADBE": {
+      "selected": "gross_margin",
+      "queries": 1,
+      "actual": "4.25",
+      "predictions": {
+        "none": "3.94264397",
+        "active": "3.99752179",
+        "revenue": "5.09690384",
+        "gross_margin": "3.99752179",
+        "opex": "3.22982047",
+        "all": "4.44552736"
+      },
+      "errors": {
+        "none": "0.30735603",
+        "active": "0.25247821",
+        "revenue": "0.84690384",
+        "gross_margin": "0.25247821",
+        "opex": "1.02017953",
+        "all": "0.19552736",
+        "uniform": "0.70652053"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-05-29",
+        "filed": "2026-06-15",
+        "source": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000112/0000796343-26-000112-index.htm"
+      },
+      "improvement": "0.05487782"
+    },
+    "CRM": {
+      "selected": "gross_margin",
+      "queries": 1,
+      "actual": "4.29",
+      "predictions": {
+        "none": "1.96153846",
+        "active": "1.95813659",
+        "revenue": "2.83247081",
+        "gross_margin": "1.95813659",
+        "opex": "1.4737422",
+        "all": "2.34082136"
+      },
+      "errors": {
+        "none": "2.32846154",
+        "active": "2.33186341",
+        "revenue": "1.45752919",
+        "gross_margin": "2.33186341",
+        "opex": "2.8162578",
+        "all": "1.94917864",
+        "uniform": "2.20188347"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-07-31",
+        "filed": "2026-08-27",
+        "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000190/0001108524-26-000190-index.htm"
+      },
+      "improvement": "-0.00340187"
+    },
+    "NVDA": {
+      "selected": "opex",
+      "queries": 1,
+      "actual": "2.46",
+      "predictions": {
+        "none": "1.07704223",
+        "active": "0.99360468",
+        "revenue": "2.00616206",
+        "gross_margin": "1.29394561",
+        "opex": "0.99360468",
+        "all": "2.32448951"
+      },
+      "errors": {
+        "none": "1.38295777",
+        "active": "1.46639532",
+        "revenue": "0.45383794",
+        "gross_margin": "1.16605439",
+        "opex": "1.46639532",
+        "all": "0.13551049",
+        "uniform": "1.02876255"
+      },
+      "source": {
+        "quarter": "Q2",
+        "period_end": "2026-07-26",
+        "filed": "2026-08-26",
+        "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/0001045810-26-000075-index.htm"
+      },
+      "improvement": "-0.08343755"
+    }
+  }
+}

@@ -104,7 +104,7 @@ class Store:
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
     def create(self, event, adapter, *, live_now=False, baseline_event_at=None):
-        from . import earnings_baseline, forecast_translation
+        from . import earnings_baseline, forecast_translation, active_forecast
 
         cutoff = event.earnings_plan.event_at if event.earnings_plan else baseline_event_at or event.as_of
         if cutoff > event.as_of:
@@ -113,6 +113,7 @@ class Store:
             earnings_baseline.configured(), event.event_text, event.research_target, cutoff,
         )
 
+        active = active_forecast.configured(event.research_target, event.as_of)
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
             from .supply_search import POLICY, enrich
@@ -145,6 +146,7 @@ class Store:
                 if reference["provider"] is None:
                     reference.pop("provider")
         request_key = hashlib.sha256(encode({
+            **({"v22": active} if active else {}),
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
             **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
                 "explicit_event": baseline_event_at is not None} if candidates or baseline_event_at else {}),
@@ -173,6 +175,12 @@ class Store:
             event = event.model_copy(update={"documents": event.documents + found})
             payload = event.model_dump(mode="json")
         report = build_report(event, adapter, discovery=discovery)
+        if active and (report["target"].casefold() == event.research_target.strip().casefold()):
+            report["v22"] = active
+            report["markdown"] = render(report)
+        if report.get("v21", {}).get("failure") == "batch_failed":
+            # An unavailable supplement must not poison the normal request cache.
+            request_key = uuid4().hex
         if hasattr(adapter, "token_receipts"):
             report["token_receipts"] = adapter.token_receipts
         with self.connection() as db:

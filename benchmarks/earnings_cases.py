@@ -1,75 +1,18 @@
 """Build vintage-safe semiconductor cases from SEC Company Facts 10-Q instances."""
 
 import json
-from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from pathlib import Path
 
 from research_app.research import build_context
 from research_app.schema import Event
+from research_app.sec_quarters import TAGS as TAGS
+from research_app.sec_quarters import disclosure, filing_index
 
 TICKERS = {
     "AMD": "0000002488", "INTC": "0000050863", "MU": "0000723125",
     "QCOM": "0000804328", "TXN": "0000097476",
 }
-TAGS = {
-    "revenue": (("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet"), "USD"),
-    "gross": (("GrossProfit",), "USD"),
-    "cogs": (("CostOfRevenue", "CostOfGoodsAndServicesSold"), "USD"),
-    "operating_income": (("OperatingIncomeLoss",), "USD"),
-    "net": (("NetIncomeLoss", "ProfitLoss"), "USD"),
-    "shares": (("WeightedAverageNumberOfDilutedSharesOutstanding",), "shares"),
-    "eps": (("EarningsPerShareDiluted",), "USD/shares"),
-}
-
-
-def filing_index(data):
-    filings = {}
-    for name, (tags, unit) in TAGS.items():
-        for tag in tags:
-            for row in data["facts"]["us-gaap"].get(tag, {}).get("units", {}).get(unit, []):
-                if row["form"] != "10-Q" or row.get("fp") not in {"Q1", "Q2", "Q3"} or "start" not in row:
-                    continue
-                end = date.fromisoformat(row["end"])
-                duration = end - date.fromisoformat(row["start"])
-                filed = date.fromisoformat(row["filed"])
-                if not 75 <= duration.days <= 110 or not 0 <= (filed - end).days <= 70:
-                    continue
-                key = (end, filed, row["accn"], row["fp"])
-                filings.setdefault(key, {}).setdefault(name, (Decimal(str(row["val"])), tag))
-    per_period = {}
-    for (end, filed, accn, fp), values in sorted(filings.items()):
-        if not {"revenue", "operating_income", "net", "shares", "eps"} <= values.keys():
-            continue
-        if "gross" not in values and "cogs" not in values:
-            continue
-        if not values["shares"][0] > 0 or not values["revenue"][0] > 0:
-            continue
-        if "gross" not in values:
-            values["gross"] = (values["revenue"][0] - values["cogs"][0],
-                               f"{values['revenue'][1]} − {values['cogs'][1]}")
-        if values["gross"][0] > values["revenue"][0] or values["operating_income"][0] > values["gross"][0]:
-            continue
-        with localcontext() as ctx:
-            ctx.prec = 40
-            eps_proxy = values["net"][0] / values["shares"][0]
-        if abs(eps_proxy - values["eps"][0]) > Decimal("0.03"):
-            continue
-        per_period.setdefault(end, {"end": end, "filed": filed, "accession": accn, "fp": fp, "values": values})
-    return per_period
-
-
-def disclosure(cik, identifier, filing):
-    available = filing["filed"].isoformat() + "T23:59:59Z"
-    details = "；".join(f"{name}={value}（{tag}）"
-                       for name, (value, tag) in filing["values"].items() if name != "cogs")
-    accession = filing["accession"]
-    return {
-        "id": identifier, "source": f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}/{accession}-index.htm",
-        "kind": "disclosure", "text_format": "summary", "availability_basis": "replay_day_end",
-        "published_at": available, "obtained_at": available,
-        "paragraphs": {"income": f"{filing['end']} 結束的單季，US GAAP。美元原值及稀釋股數。{details}。"},
-    }
 
 
 def baseline(previous, future, doc):

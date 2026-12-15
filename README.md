@@ -4,11 +4,19 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V22 · 主動查證與下一季 EPS 試算](research/industry/forecast/v22/README.md)** · [11 張研究題的財務缺口](research/industry/forecast/v22/questions.json) · [20 案回放](research/industry/forecast/v22/results.json) · [跨期 16 案](research/industry/forecast/v22/later/results.json)。保留自由提問，另查驅動數字、損益翻轉與下一季實績。兩期自選科目都未勝過同預算的營收對照。自動試算預設關閉。
+
+**[V21 假說補強與四組盲評](research/adaptive_generation/v21/README.md)** · [逐案原稿與評分](research/adaptive_generation/v21/results.json) · [農機通路試算](research/adaptive_generation/v21/example.json)。選用一次額外呼叫，補前兩題的比較基準、增量損益、翻轉條件、競爭解釋與公開區辨訊號。六案 V20 由 72.80 升至 79.75 分，公開可查性與財報可驗證性略降。預設關閉。
+
 **[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四組十六案盲評](research/adaptive_generation/v20/trial/README.md) · [逐案盲投](research/adaptive_generation/v20/trial/Hypogen_V20_Blind.html?raw=1) · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
 **[V20 損益選題與十二案盲評](research/industry/selection/README.md)** · [互動比較](research/industry/selection/Hypogen_V20_Selection.html?raw=1)。選用「依損益影響挑選探索題」可在主問題區追查實際轉單與競品替代。修正版盲評的產業洞察從 1.11 升到 1.69／2，公開可查性下降，品質從 6.46 變為 6.38／8。維持原版選法為預設。
 
+**[Tesla 四季共識與 EPS 對帳](research/industry/forecast/consensus/README.md)** · [原始結果](research/industry/forecast/consensus/results.json)。為何毛利超出預期 4.33 億美元，營業利益仍低於預期？用分析師平均值和中位數核對，並從前三季實績反推第四季的獲利門檻。
+
 **[自動財報基準與 EPS 預期差](research/industry/forecast/baselines/README.md)** · [三階段試算](research/industry/forecast/baselines/results.json)。相同的營收指引，毛利率要多少才能達到共識？可用同期財報及具名共識快照自動反推，並檢查指引下緣是否改變結論。沒有可比共識就保留缺口。
+
+**[六則產業假說原文與 EPS 試算](research/industry/forecast/review/README.md)** · 讀自研晶片、伺服器轉單、車用連接器、EUV 延期與農機庫存的研究問題及反證，試算第二供應商要多認列幾件才能達到假設的 EPS 目標。
 
 **[假說與財報預估](research/industry/forecast/README.md)** · [四案原始輸出與試算](research/industry/forecast/examples.json)。開啟工作台的「財報轉譯」，從認列量、淨售價與單位成本推算營收、毛利、營業利益和稀釋 EPS。可單獨移除一條已連結的假說，對照兩套數字，登記查核區間並匯出 Excel。資料不足會列出缺口。
 

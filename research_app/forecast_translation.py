@@ -8,7 +8,7 @@ from unicodedata import normalize
 
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
-from . import earnings_baseline
+from . import earnings_baseline, reverse_consensus
 from .earnings_baseline import fmt as number
 from .auto_finance import _MARGIN, _REVENUE, _num, _unit, _visible
 from .earnings import EarningsError, calculate_earnings, operating_numbers
@@ -23,7 +23,7 @@ from .schema import (
     Schema,
 )
 
-VERSION = 2
+VERSION = 4
 NOTICE = "先比同公司、同期間與同口徑的數字，再查機制。命中財報區間不能單獨證明因果。"
 LABELS = {
     "revenue": "營收",
@@ -134,6 +134,7 @@ def question_card(origin, item):
         origin=origin,
         question=item["question"],
         mechanism=item["mechanism"],
+        **({"baseline": item["baseline"]} if item.get("baseline") else {}),
         rival=item.get("rival"),
         stance=item.get("stance"),
         scope=item.get("scope") or item.get("affected"),
@@ -395,6 +396,9 @@ def build(report):
                 card.update(status="linked", missing=[])
         cards.append(card)
     baselines = earnings_baseline.build(report, anchors)
+    for baseline in baselines:
+        if checks := reverse_consensus.automatic(baseline):
+            baseline["reverse_checks"] = checks
     for card in cards:
         if card["status"] == "scenario":
             reference = earnings_baseline.scenario_gap(
@@ -412,6 +416,9 @@ def build(report):
 
 def attach(report):
     report["forecast_translation"] = build(report)
+    if "v21" in report:
+        from .enrichment import refresh
+        refresh(report)
 
 
 def display(key, value, delta=False):
@@ -438,6 +445,8 @@ def lines(data):
         if c["origin"] in ("pending", "supply"):
             tag = "待查線索"
         result.extend([f"### {c['id']} · {tag} · {c['question']}", "", c["formula"]])
+        if c.get("baseline"):
+            result.append("- 原比較基準　" + c["baseline"])
         if c.get("mechanism"):
             result.append("- 機制　" + c["mechanism"])
         if c.get("rival"):
@@ -651,8 +660,11 @@ def preview(report, request):
                 ctx.prec = 60
                 needed = old.recognized * (old.net_price - old.unit_cogs) + case.model.opex_delta
                 break_even = number(max(Decimal(0), needed / (new.net_price - new.unit_cogs)))
-    return dict(
-        eps_gap=earnings_baseline.scenario_gap(data.get("baselines", []), key, rows),
+    eps_gap = earnings_baseline.scenario_gap(data.get("baselines", []), key, rows)
+    reverse = reverse_consensus.manual(key, case.model, eps_gap["consensus"]) if case and eps_gap else []
+    result = dict(
+        **({"reverse_checks": reverse} if reverse else {}),
+        eps_gap=eps_gap,
         break_even_recognized=break_even,
         version=data["version"],
         target=report["target"],
@@ -676,6 +688,10 @@ def preview(report, request):
         overlap=abs(a - b) <= 2 * t,
         notice=NOTICE,
     )
+    if card.get("v21_id"):
+        from .enrichment import financial_fields
+        result["v21"] = dict(id=card["v21_id"], **financial_fields(card, card.get("supplement"), result))
+    return result
 
 
 def register(store, report_id, revision, request):

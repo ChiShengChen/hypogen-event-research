@@ -1,0 +1,448 @@
+{
+  "asml_separate_timing_scenario": {
+    "cards": [
+      {
+        "assumption": "只切換此假說。各假說可能交互影響，差額不可相加。",
+        "baseline_method": "同一中性情境移除 acceptance，其他輸入保持不變",
+        "basis": "US_GAAP",
+        "currency": "EUR",
+        "duration": "quarter",
+        "evidence_ids": [
+          "asml-q1-2024:history",
+          "asml-q3:guidance"
+        ],
+        "falsifier": "若原客戶按時驗收或該季已有其他客戶接手認列，撤回遞延假設。",
+        "formula": "毛利 = 營收 × 毛利率，營業利益 = 毛利 − 營業費用，稀釋 EPS = 淨利 ÷ 稀釋股數",
+        "id": "F2",
+        "link_id": "acceptance",
+        "mechanism": "歷史情境假設每台 1.5 億歐元，固定各季利潤率、費用、稅率及股數。",
+        "metric": "revenue",
+        "missing": [],
+        "origin": "link",
+        "period": "2024-12-31",
+        "period_end": "2024-12-31",
+        "public_check": "對照兩季系統收入、驗收與合併營收。",
+        "question": "一台系統延後一季認列",
+        "rows": {
+          "eps": {
+            "baseline": "6.55216467",
+            "delta": "-0.15829949",
+            "revised": "6.39386518"
+          },
+          "gross_margin": {
+            "baseline": "0.495",
+            "delta": "0",
+            "revised": "0.495"
+          },
+          "gross_profit": {
+            "baseline": "4455000000",
+            "delta": "-74250000",
+            "revised": "4380750000"
+          },
+          "net_income": {
+            "baseline": "2581552880",
+            "delta": "-62370000",
+            "revised": "2519182880"
+          },
+          "operating_income": {
+            "baseline": "3035000000",
+            "delta": "-74250000",
+            "revised": "2960750000"
+          },
+          "opex": {
+            "baseline": "1420000000",
+            "delta": "0",
+            "revised": "1420000000"
+          },
+          "revenue": {
+            "baseline": "9000000000",
+            "delta": "-150000000",
+            "revised": "8850000000"
+          }
+        },
+        "scenario": "base",
+        "scope": "consolidated",
+        "stance": "bear",
+        "status": "scenario"
+      },
+      {
+        "assumption": "只切換此假說。各假說可能交互影響，差額不可相加。",
+        "baseline_method": "同一中性情境移除 acceptance，其他輸入保持不變",
+        "basis": "US_GAAP",
+        "currency": "EUR",
+        "duration": "quarter",
+        "evidence_ids": [
+          "asml-q1-2024:history",
+          "asml-q3:guidance"
+        ],
+        "falsifier": "若原客戶按時驗收或該季已有其他客戶接手認列，撤回遞延假設。",
+        "formula": "毛利 = 營收 × 毛利率，營業利益 = 毛利 − 營業費用，稀釋 EPS = 淨利 ÷ 稀釋股數",
+        "id": "F6",
+        "link_id": "acceptance",
+        "mechanism": "歷史情境假設每台 1.5 億歐元，固定各季利潤率、費用、稅率及股數。",
+        "metric": "revenue",
+        "missing": [],
+        "origin": "link",
+        "period": "2025-03-31",
+        "period_end": "2025-03-31",
+        "public_check": "對照兩季系統收入、驗收與合併營收。",
+        "question": "一台系統延後一季認列",
+        "rows": {
+          "eps": {
+            "baseline": "3.66539086",
+            "delta": "0.16309645",
+            "revised": "3.82848731"
+          },
+          "gross_margin": {
+            "baseline": "0.51",
+            "delta": "0",
+            "revised": "0.51"
+          },
+          "gross_profit": {
+            "baseline": "3060000000",
+            "delta": "76500000",
+            "revised": "3136500000"
+          },
+          "net_income": {
+            "baseline": "1444164000",
+            "delta": "64260000",
+            "revised": "1508424000"
+          },
+          "operating_income": {
+            "baseline": "1655000000",
+            "delta": "76500000",
+            "revised": "1731500000"
+          },
+          "opex": {
+            "baseline": "1405000000",
+            "delta": "0",
+            "revised": "1405000000"
+          },
+          "revenue": {
+            "baseline": "6000000000",
+            "delta": "150000000",
+            "revised": "6150000000"
+          }
+        },
+        "scenario": "base",
+        "scope": "consolidated",
+        "stance": "bear",
+        "status": "scenario"
+      }
+    ],
+    "purpose": "historical_replay",
+    "revenue_comparison": {
+      "actual": "9263000000",
+      "baseline_error": "263000000",
+      "notice": "先比同公司、同期間與同口徑的數字，再查機制。命中財報區間不能單獨證明因果。",
+      "revised_error": "413000000",
+      "verdict": "baseline_only"
+    }
+  },
+  "cards": [
+    {
+      "archive": "a3.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "equipment",
+        "evidence_ids": [],
+        "falsifier": "若降價與對照品相同或新增承諾與客戶折讓耗盡價差，不計額外議價收益。",
+        "formula": "直線折舊下，當期折舊節省 = 資本化採購折讓 ÷ 耐用期數 × 當期使用比例",
+        "id": "F1",
+        "mechanism": "條件待核。若自研方案可替代外購，服務商續約時或能降低仍需外購部分的單價。相對原約，扣除新增保量義務及給客戶的折讓才是保留毛利。",
+        "metric": "operating_income",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "買方合約折讓、資本化金額、可使用日與折舊年限，不能把設備降價全算成當季獲利"
+        ],
+        "origin": "pending",
+        "period": "發表後兩季內若有續約，對照上期合約。",
+        "public_check": "若有公開採購合約或供需雙方公告，比對同規格同量級續約價、最低承諾及同期無替代選項的品項，再查客戶合約讓利。",
+        "question": "誰仍向誰購買可跑同類任務的外部運算設備？若自研方案已通過驗證且能交付，續約條款有無額外改善？",
+        "rival": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+        "scope": "某大型雲端服務商 → 待查（關係待查）",
+        "stance": "議價與轉嫁",
+        "status": "needs_inputs"
+      },
+      "case": "S1"
+    },
+    {
+      "archive": "a3.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "cost",
+        "evidence_ids": [],
+        "falsifier": "若原任務仍在舊方案且新任務總量同幅增加，該案例不扣舊服務貢獻。",
+        "formula": "營業利益變動 = 毛利變動 − 營業費用變動",
+        "id": "F2",
+        "mechanism": "條件待核。若既有客戶將同一任務搬到新方案，對未推出情境只增加新舊貢獻差，舊容量未再售仍須負擔承諾支出。",
+        "metric": "operating_income",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "成本歸屬、可轉嫁金額與當期費用"
+        ],
+        "origin": "pending",
+        "period": "核實後比較發表前一季與發表後首個完整季度。",
+        "public_check": "查公開遷移案例和客戶技術說明，按同任務核對原供應來源、新舊用量、切換日期及總完成量。再查業者舊容量利用情況，缺分項不推全體。",
+        "question": "哪一客戶為同一任務改向服務商購買新品算力？移轉軟體與驗證成本能否由合約期內的節省回收，舊容量能否再售？",
+        "rival": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+        "scope": "某大型雲端服務商 → 待查（關係待查）",
+        "stance": "新舊品互蝕",
+        "status": "needs_inputs"
+      },
+      "case": "S1"
+    },
+    {
+      "archive": "a3.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "timing",
+        "evidence_ids": [],
+        "falsifier": "若原批仍履約、新單來自擴充或只有交期後移，移除同客戶轉單損益。",
+        "formula": "當期營收變動 = (提前認列量 − 遞延認列量) × 淨價",
+        "id": "F1",
+        "mechanism": "條件待核。若同一客戶把原定向 Lenovo 採購的同用途批次改給 Dell Technologies，兩家系統毛利依改配量移轉。若每套 NVIDIA 用量不變，上游總量未必增加。",
+        "metric": "revenue",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "驗收條件、跨期數量、淨價與轉入期"
+        ],
+        "origin": "pending",
+        "period": "比對公告前原批次與公告當季至次季的變更。",
+        "public_check": "在公開採購結果、變更單與驗收紀錄中按案號配對原供應方、改配量、同用途總量、規格和時點，只有兩家同時列名不計轉單。",
+        "question": "是否有同一客戶為相同工作負載，取消 Lenovo 原定批次並改向 Dell Technologies 採購可按期驗收的伺服器？切換驗證費由誰負擔？",
+        "rival": "兩家可能供不同客群，或客戶擴充、延後採購，亦可能僅在同一家內更換舊機型。",
+        "scope": "Dell Technologies → Lenovo（關係待查）",
+        "stance": "訂單歸屬",
+        "status": "needs_inputs"
+      },
+      "case": "S3"
+    },
+    {
+      "archive": "a3.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "volume",
+        "evidence_ids": [],
+        "falsifier": "若第二來源到貨晚於原廠恢復，或原廠原單全數補交且增購只為補庫，撤回永久轉單估算。",
+        "formula": "營收變動 = 新認列量 × 新淨價 − 原認列量 × 原淨價",
+        "id": "F1",
+        "mechanism": "條件待核。若第二來源在原廠復供前能多交同料良品並取得替代訂單，原廠較原分單少賺被替換件數的貢獻，第二來源須扣加班與急運費。",
+        "metric": "revenue",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "當期已認列數量與淨價，扣除替代及取消量"
+        ],
+        "origin": "pending",
+        "period": "若停線成立，從停線起至當季末，次季核對補交。",
+        "public_check": "查車廠改配公告及兩廠公開供貨更新，配對同料原排程、第二來源可用良率與到貨、原廠取消量及車廠總需求。只有資格消息不判定。",
+        "question": "車廠是否把原廠的同料採購量改配給第二供應商？核准廠的閒置產能扣除既有訂單後能否在庫存耗盡與原廠復供前送達？",
+        "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+        "scope": "第二供應商 → 某車用連接器廠（關係待查）",
+        "stance": "訂單歸屬",
+        "status": "needs_inputs"
+      },
+      "case": "S2"
+    },
+    {
+      "archive": "a3.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "cost",
+        "evidence_ids": [],
+        "falsifier": "若零件可原價轉用或延期且無額外費用，或客戶全額補償，取消額外毛利扣減，只評估資金占用。",
+        "formula": "營業利益變動 = 毛利變動 − 營業費用變動",
+        "id": "F2",
+        "mechanism": "條件待核。若 ASML 為原排程向上游訂購的專用零件不能改期或轉用，較無遞延情境可能多出保管、取消或減值成本。能向客戶收回的部分抵減損失。",
+        "metric": "operating_income",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "成本歸屬、可轉嫁金額與當期費用"
+        ],
+        "origin": "pending",
+        "period": "以 2024 年 Q3 原排程為起點，追蹤至 2025 年度原定交付期。",
+        "public_check": "查 ASML 公開採購承諾、存貨減值及改期費附註，再查可核實對應供應方的交付變更。只見總存貨上升不歸因 EUV。",
+        "question": "ASML 為延後的 EUV 交付向誰購買哪些專用零件？能否延期、轉用，或依合約向要求改期者收費？",
+        "rival": "備料增加可能用於其他確定交付，僅占用資金，當期未必產生損益。",
+        "scope": "ASML → 待查（關係待查）",
+        "stance": "上游投入",
+        "status": "needs_inputs"
+      },
+      "case": "S4"
+    },
+    {
+      "archive": "a1.json",
+      "card": {
+        "baseline": "同期間、同一產品若沒有本次事件，按原有安排比較。",
+        "driver": "volume",
+        "evidence_ids": [],
+        "falsifier": "若庫存未下降且出貨跌幅可由零售下降解釋，撤銷補庫帶動出貨反彈的估算。",
+        "formula": "營收變動 = 新認列量 × 新淨價 − 原認列量 × 原淨價",
+        "id": "F1",
+        "mechanism": "相對庫存持平時出貨跟隨零售，若經銷商動用庫存履約，公司會少收批發收入及單台貢獻。庫存正常後才可能恢復採購。",
+        "metric": "revenue",
+        "missing": [
+          "同公司、同口徑的財報基準及期末日",
+          "當期已認列數量與淨價，扣除替代及取消量"
+        ],
+        "origin": "pending",
+        "period": "第一季及下一季，同季同比。",
+        "public_check": "核對公司公開季度資料及經銷商公開說明中同地區同機型的期初庫存、淨進貨、零售與期末庫存，排除跨區移轉。行業零售只能作景氣對照。",
+        "question": "若調整屬實，通路向公司採購的新設備是否比向終端客戶售出的同款台數更少，差額能否對上庫存下降？",
+        "rival": "終端需求轉弱也會壓低出貨。若零售同步下滑且庫存未降，通路消化並非主要原因。",
+        "scope": "公司 → 待查（關係待查）",
+        "stance": "庫存緩衝",
+        "status": "needs_inputs"
+      },
+      "case": "D10"
+    }
+  ],
+  "economic_selection": true,
+  "mode": "v20_archived_replay",
+  "supplier_S2_F1": {
+    "assumed_eps_target": "0.65",
+    "case": {
+      "assumption": "品項當季認列量增加 20%，整批淨價下降 2%，單位銷貨成本由 70 升到 72 元，另多 50 萬元費用。",
+      "baseline_source": "教學情境，所有量價、成本、費用與稅率均為假設，無實際財報基準。",
+      "disclosure": null,
+      "evidence_ids": [],
+      "falsifier": "若同料號沒有新配額，或沒有在當季完成驗收認列，撤回當季轉單貢獻。",
+      "key": {
+        "basis": "IFRS",
+        "currency": "TWD",
+        "duration": "quarter",
+        "issuer": "假設的第二供應商",
+        "metric": "eps",
+        "period_end": "2024-12-31",
+        "scope": "consolidated"
+      },
+      "model": {
+        "after": {
+          "net_price": "98",
+          "recognized": "1200000",
+          "unit_cogs": "72"
+        },
+        "before": {
+          "net_price": "100",
+          "recognized": "1000000",
+          "unit_cogs": "70"
+        },
+        "diluted_shares": "100000000",
+        "gross_margin": "0.3",
+        "margin_delta": null,
+        "opex": "220000000",
+        "opex_delta": "500000",
+        "other_after_tax": "0",
+        "revenue": "1000000000",
+        "revenue_delta": null,
+        "tax_rate": "0.2"
+      }
+    },
+    "falsifier": "若同料號沒有新配額，或沒有在當季完成驗收認列，撤回當季轉單貢獻。",
+    "forecast": {
+      "eps": {
+        "baseline": "0.64",
+        "delta": "0.0056",
+        "revised": "0.6456"
+      },
+      "gross_margin": {
+        "baseline": "0.3",
+        "delta": "-0.00400943",
+        "revised": "0.29599057"
+      },
+      "gross_profit": {
+        "baseline": "300000000",
+        "delta": "1200000",
+        "revised": "301200000"
+      },
+      "net_income": {
+        "baseline": "64000000",
+        "delta": "560000",
+        "revised": "64560000"
+      },
+      "operating_income": {
+        "baseline": "80000000",
+        "delta": "700000",
+        "revised": "80700000"
+      },
+      "opex": {
+        "baseline": "220000000",
+        "delta": "500000",
+        "revised": "220500000"
+      },
+      "revenue": {
+        "baseline": "1000000000",
+        "delta": "17600000",
+        "revised": "1017600000"
+      }
+    },
+    "illustrative_only": true,
+    "reverse": {
+      "anchor_eps": "0.6456",
+      "checks": [
+        {
+          "anchor": "1200000",
+          "direction": "at_least",
+          "driver": "recognized",
+          "falsifier": "同口徑認列量低於 1,221,153.84615385 單位，此單項路徑未達標。",
+          "label": "認列量",
+          "priority": false,
+          "public_check": "當期驗收並認列的數量，區分在手訂單與出貨",
+          "question": "若淨售價 98 TWD/單位、單位銷貨成本 72 TWD/單位，其餘假設固定，受影響產品的認列量能否達到 1,221,153.84615385 單位，使稀釋 EPS 達到 0.65 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "1221153.84615385"
+        },
+        {
+          "anchor": "98",
+          "direction": "at_least",
+          "driver": "net_price",
+          "falsifier": "同口徑淨售價低於 98.45833334 TWD/單位，此單項路徑未達標。",
+          "label": "淨售價",
+          "priority": false,
+          "public_check": "同品項扣除折讓後的營收除以認列量",
+          "question": "若認列量 1,200,000 單位、單位銷貨成本 72 TWD/單位，其餘假設固定，受影響產品的淨售價能否達到 98.45833334 TWD/單位，使稀釋 EPS 達到 0.65 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "98.45833334"
+        },
+        {
+          "anchor": "72",
+          "direction": "at_most",
+          "driver": "unit_cogs",
+          "falsifier": "同口徑單位銷貨成本高於 71.54166666 TWD/單位，此單項路徑未達標。",
+          "label": "單位銷貨成本",
+          "priority": false,
+          "public_check": "同品項銷貨成本除以認列量，核對良率與固定成本分攤",
+          "question": "若認列量 1,200,000 單位、淨售價 98 TWD/單位，其餘假設固定，受影響產品的單位銷貨成本能否不超過 71.54166666 TWD/單位，使稀釋 EPS 達到 0.65 TWD？",
+          "reason": "缺少同口徑的外部範圍，暫不排序。",
+          "status": "unrated",
+          "threshold": "71.54166666"
+        }
+      ],
+      "currency": "TWD",
+      "fixed": {
+        "diluted_shares": "100000000",
+        "opex": "220500000",
+        "other_after_tax": "0",
+        "tax_rate": "0.2"
+      },
+      "issuer": "假設的第二供應商",
+      "notice": "每次只改一項，其餘固定。先查全區間未達標者，再查跨越門檻者。同級並列，優先順序不代表出錯機率。",
+      "other_gross_profit": "270000000",
+      "period_end": "2024-12-31",
+      "product": "受影響產品",
+      "provider": "虛構 EPS 目標",
+      "required_operating_income": "81250000",
+      "source": "https://example.org/demo",
+      "target_eps": "0.65",
+      "unit": "單位"
+    },
+    "single_driver_thresholds_units_and_cents": {
+      "net_price": "98.46",
+      "recognized": "1221154",
+      "unit_cogs": "71.54"
+    },
+    "units_to_preserve_operating_income": "1173077"
+  }
+}
