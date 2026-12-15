@@ -11,7 +11,7 @@ from pydantic import ValidationError
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
-from .competing import CrossReview, Proposal
+from .competing import CrossReview, IndustryReview, Proposal
 from .auto_questions import AutoBatch
 from .hypothesis_questions import PERSPECTIVE_PROMPT, PerspectiveBatch, QuestionDraft, validate_perspectives
 from .hypothesis_tree import SUGGESTION_PROMPT, TREE_PROMPT, TreeDraft
@@ -273,8 +273,18 @@ class ModelAdapter:
             # Carry the full observation contract into a follow-up, never promote it to evidence.
             selected = auto["selected"]
             exact = [row for row in selected if row["question"] == question.strip()]
+            matches = []
+            if graph := auto.get("industry"):
+                matches = [r["check"] for r in graph["routes"] if r["check"]["question"] == question.strip()]
+                if not auto.get("discrimination"):
+                    exact = exact or matches
+                payload["stored_research"]["industry"] = {
+                    "notice": graph["notice"],
+                    "paths": [r for r in graph["routes"]
+                              if not matches or any(q.get("route_id") == r["id"] for q in matches)],
+                }
             payload["stored_research"]["auto_questions"] = {
-                "selected": exact or selected, "finance": auto["finance"],
+                "selected": exact or ([] if matches else selected), "finance": auto["finance"],
                 "verified_sources": auto["verified_sources"], "market": auto["market"],
                 "gaps": auto["gaps"],
                 **({"pending": auto["pending"]} if auto.get("discrimination") else {}),
@@ -305,6 +315,11 @@ class ModelAdapter:
                 " For questions about stances, use the stored conditional cases, financial directions, "
                 " published evidence, activation conditions and falsifiers. Identify any evidence gap from the "
                 " selected case and distinguish the research scenario from realized results."
+            )
+        if context.get("auto_questions", {}).get("industry"):
+            instruction += (
+                " Treat industry paths and role probes as conditional leads only. Check the rival and the "
+                "additional observation. An industry probe is not an audited decision. Never infer order transfer from peer status or qualification."
             )
         if context.get("auto_questions"):
             instruction += (
@@ -370,7 +385,7 @@ class ModelAdapter:
 
 def _long_generation(schema):
     return schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch,
-                      Proposal, CrossReview) or (isinstance(schema, type) and issubclass(schema, AutoBatch))
+                      Proposal, CrossReview, IndustryReview) or (isinstance(schema, type) and issubclass(schema, AutoBatch))
 
 
 class Live(ModelAdapter):

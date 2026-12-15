@@ -346,3 +346,29 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .auto-questions .details div { grid-template-columns: 1fr; gap: 2px; }
   .auto-card h3 { font-size: 1.04rem; }
 }
+
+#industry-options { padding: 8px 12px 12px; margin-top: 12px; border-radius: 9px; background: var(--soft); }
+#industry-options .checkbox { margin: 6px 0; }
+#industry-public { border-top: 1px solid var(--border); margin-top: 10px; padding-top: 4px; }
+.industry-map { border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.industry-map .small { margin: 7px 0; }
+.industry-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.industry-tabs button { background: white; color: var(--green); border: 1px solid var(--border); font-weight: 600; padding: 6px 10px; border-radius: 6px; font-size: .86rem; }
+.industry-tabs button[aria-pressed=true] { background: var(--dark); color: white; }
+.industry-path { border-top: 1px solid var(--border); padding: 10px 0; overflow-wrap: anywhere; }
+.industry-path:last-child { padding-bottom: 0; }
+.industry-path summary { cursor: pointer; display: grid; gap: 8px; grid-template-columns: 8.5em minmax(0,1fr) auto; align-items: center; font-size: .92rem; }
+.industry-path summary strong { color: var(--green); }
+.industry-path summary strong::before { content: "＋ "; }
+.industry-path[open] summary strong::before { content: "− "; }
+.industry-path summary small { color: var(--muted); font-size: .8rem; }
+.industry-trail { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.industry-trail span:not(.industry-arrow) { background: var(--soft); border-radius: 5px; padding: 3px 7px; min-width: 0; }
+.industry-arrow { color: var(--muted); }
+.industry-path h3 { font-size: 1.03rem; margin: 14px 0 8px; }
+.industry-path .button { margin-top: 8px; }
+@media (max-width: 800px) {
+  .industry-map { padding: 12px; }
+  .industry-path summary { grid-template-columns: minmax(0,1fr) auto; }
+  .industry-trail { grid-row: 2; grid-column: 1 / -1; }
+}

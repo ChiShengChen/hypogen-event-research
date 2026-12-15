@@ -477,6 +477,63 @@ function researchQuestion(row, tied) {
   return item;
 }
 
+function industryBlock(graph, selected) {
+  const box = node("section", null, "industry-map");
+  box.setAttribute("aria-label", "產業關係探索");
+  const routes = graph.routes;
+  const names = routes.filter(r => r.basis === "mention").length;
+  box.append(heading("產業關係探索", names + " 條具名線索 · " + (routes.length - names) + " 條角色假設"),
+    node("p", graph.notice, "small"));
+  for (const gap of graph.gaps) box.append(node("p", gap, "notice"));
+  if (!routes.length) return box;
+  const controls = node("div", null, "industry-tabs");
+  const list = node("div", null, "industry-paths");
+  const picks = new Set(selected.map(row => row.route_id));
+  for (const [kind, title] of [["all", "所有路徑"], ["mention", "具名線索"], ["role", "角色假設"]]) {
+    const button = node("button", title);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(kind === "all"));
+    if (kind !== "all" && !routes.some(r => r.basis === kind)) button.disabled = true;
+    button.addEventListener("click", () => {
+      for (const tab of controls.children) tab.setAttribute("aria-pressed", String(tab === button));
+      for (const row of list.children) row.hidden = kind !== "all" && row.dataset.basis !== kind;
+    });
+    controls.append(button);
+  }
+  for (const r of routes) {
+    const card = node("details", null, "industry-path");
+    card.dataset.basis = r.basis;
+    const title = node("summary");
+    const q = r.check;
+    const trail = node("span", null, "industry-trail");
+    for (const [index, name] of r.path.entries()) {
+      if (index) trail.append(node("span", "→", "industry-arrow"));
+      trail.append(node("span", name));
+    }
+    title.append(node("strong", r.label), trail,
+      node("small", (r.basis === "mention" ? "具名待核" : "角色假設") + (picks.has(r.id) ? " · 入選" : "")));
+    card.append(title, node("h3", q.question), fields([
+      ["競爭解釋", q.rival], ["查核", q.metric + " · " + q.period], ["公開來源", q.source],
+      ["交叉核對", r.cross_check],
+      ...(graph.priority_slots ? [["大於零", q.update], ["零或負值", q.alternative_update]] :
+        [["限制", "這條線索尚未通過反證查核，不能單憑指標正負改判。"]]),
+      ["損益翻轉", q.profit_flip],
+    ]));
+    if (r.evidence_ids.length) card.append(evidenceLinks(r.evidence_ids));
+    const ask = node("button", "帶入追問欄", "button quiet");
+    ask.type = "button";
+    ask.addEventListener("click", () => {
+      selectAction("question");
+      $("#question").value = q.question;
+      $("#question").focus();
+    });
+    card.append(ask);
+    list.append(card);
+  }
+  box.append(controls, list);
+  return box;
+}
+
 function autoQuestionBlock(auto) {
   const section = node("section", null, "auto-questions");
   section.id = "auto-questions";
@@ -486,6 +543,10 @@ function autoQuestionBlock(auto) {
       "輸入內容尚未核實。下列問題與試算均以輸入成立為前提。", "auto-basis"));
   if (auto.discrimination) {
     section.append(node("p", "只在列出的假設與兩種解釋下判讀。資料缺漏時暫不改判，觀察結果也無法單獨證明因果。", "small"));
+  }
+  if (auto.industry) {
+    section.append(industryBlock(auto.industry, auto.selected),
+      heading("優先查核", auto.discrimination ? "僅列通過反證查核的問題" : "產業問題預留 " + auto.industry.priority_slots + " 題，空缺可遞補"));
   }
   if (auto.selected.length) {
     section.append(node("p", "順位反映查核優先度，無法推估交易報酬。" +
@@ -1384,6 +1445,33 @@ function showDialog(payload, exercise = null) {
   $("#event-dialog").showModal();
 }
 
+function industryOptions() {
+  const mode = $("#generation").value || state.config.generation;
+  const visible = mode === "v18" || mode === "v19";
+  $("#industry-note").textContent = mode === "v19" ?
+    "全部路徑列為探索線索，只有另外通過反證查核的問題才能入選。" :
+    "優先保留約一半名額給產業問題，所有線索都可展開。";
+  $("#industry-options").hidden = !visible;
+  const publicText = visible && $("#industry-enabled").checked && !$("#simple-input").hidden &&
+    state.config.mode === "codex" && !$("#auto-pdf").files.length &&
+    !/^[a-z][a-z0-9+.-]*:\/\//i.test($("#intake").value.trim());
+  $("#industry-public").hidden = !publicText;
+  if (!publicText) $("#industry-search").checked = false;
+  const search = publicText && $("#industry-search").checked;
+  $("#industry-replay").hidden = !search;
+  for (const id of ["#industry-day", "#industry-domains"]) {
+    $(id).disabled = !search;
+    $(id).required = search;
+  }
+  const day = $("#industry-day");
+  day.max = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (!day.value) day.value = day.max;
+}
+
+for (const field of ["#industry-enabled", "#industry-search", "#intake"]) {
+  $(field).addEventListener("input", industryOptions);
+}
+
 async function automaticInput() {
   const max_questions = $("#auto-limit").valueAsNumber;
   const text = $("#intake").value.trim();
@@ -1534,6 +1622,7 @@ function updateSupplySearch() {
 }
 
 function showProfileNote() {
+  industryOptions();
   const mode = $("#generation").value || state.config.generation;
   const simple = !$("#simple-input").hidden;
   const autoQuestions = automaticProfiles.includes(mode);
@@ -1577,7 +1666,20 @@ $("#event-form").addEventListener("submit", (event) => {
     const auto = !$("#auto-input").hidden;
     $("#event-progress").hidden = false;
     try {
-      await submitEvent(auto ? await automaticInput() : eventInput(), exercise, generation, auto);
+      let payload = auto ? await automaticInput() : eventInput();
+      const industry = !$("#industry-options").hidden && $("#industry-enabled").checked;
+      if (industry) payload.industry = true;
+      let quick = auto;
+      if (auto && industry && $("#industry-search").checked) {
+        if (!payload.text || state.config.mode !== "codex") throw new Error("公開搜尋只接受可分享的純文字。");
+        const domains = $("#industry-domains").value.split(/[,，]/).map(x => x.trim()).filter(Boolean);
+        if (!domains.length || domains.length > 8) throw new Error("請填一至八個官方網域。");
+        payload = {event_text: payload.text, industry: true, perspective_count: payload.max_questions,
+          search_mode: "historical_replay", search_domains: domains,
+          as_of: $("#industry-day").value + "T23:59:59Z"};
+        quick = false;
+      }
+      await submitEvent(payload, exercise, generation, quick);
     } finally {
       $("#event-progress").hidden = true;
     }

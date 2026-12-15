@@ -296,3 +296,13 @@ def test_mcp_auto_once_and_compact_snapshot(tmp_path):
     assert result["report"]["supply_research"]["search"]["status"] == "searched"
     assert asyncio.run(call())["report_id"] == result["report_id"]
     assert len(engine.searches) == 1
+
+
+def test_disallow_mixed_search_policies(app):
+    """V18/19 historical industry research must never add a second search to V20."""
+    client, _, engine = app
+    assert client.post(API, json=PUBLIC | {"industry": True}).status_code == 422
+    assert client.post("/events/auto?generation=v19", json=PUBLIC | {"industry": True}).status_code == 422
+    structured = event(industry=True).model_dump(mode="json")
+    assert client.post("/events?generation=v20", json=structured).status_code == 422
+    assert not engine.searches and not engine.generations

@@ -288,6 +288,8 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
         claim for claim in report["claims"]
         if claim["id"] not in {"lots", "eps"} and claim.get("evidence_id", "") in visible | {""}
     ]
+    if event.industry:
+        context["industry"] = True
     if rejected:
         context["rejected_proposals"] = rejected
     reviewed = getattr(adapter, "prompt_version", None) in (17, 18, 19, 20)
@@ -360,7 +362,7 @@ def finish_report(event, adapter, report, discovery):
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
     if getattr(adapter, "prompt_version", None) in (18, 19, 20):
-        auto_questions.attach(report, adapter, event.perspective_count)
+        auto_questions.attach(report, adapter, event.perspective_count, industry_mode=event.industry)
     report["hypothesis_shortlist"] = build_shortlist(report)
     if "auto_questions" not in report and event.perspective_count and report.get("competition", {}).get("calls") != 0:
         if not hasattr(adapter, "perspective_questions"):
@@ -568,8 +570,11 @@ def render(report):
         accepted = sum(stage["accepted"] for stage in discovery["rounds"])
         if discovery["mode"] == "historical_replay":
             lines.extend(["搜尋為事後歷史回放。日期級來源以 UTC 日末作為可得時點代理。", ""])
+        completed = sum(s.get("status") != "failed" for s in discovery["rounds"])
+        if completed < len(discovery["rounds"]):
+            lines.append("產業關係補查未完成，僅保留先前取得的來源。")
         lines.extend([
-            f"完成 {len(discovery['rounds'])} 輪來源搜尋，記錄 {actions} 項工具操作，納入 {accepted} 份來源。",
+            f"完成 {completed} 輪來源搜尋，記錄 {actions} 項工具操作，納入 {accepted} 份來源。",
             "",
         ])
     limits = assessment["evidence_limits"]

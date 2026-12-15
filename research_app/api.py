@@ -137,6 +137,8 @@ def create_app(store=None, adapter=None):
         try:
             default = {19: "v19", 20: "v20"}.get(getattr(engine, "prompt_version", None), "v18")
             selected = with_generation(engine, generation or default)
+            if payload.industry and selected.prompt_version == 20:
+                raise ValueError("V20 已提供供應鏈探索。獨立的產業關係選項適用於 V18 和 V19。")
             if payload.public_domains and selected.prompt_version != 20:
                 raise ValueError("指定公開補查網域需要 V20。")
             event = to_event(payload)
@@ -157,6 +159,8 @@ def create_app(store=None, adapter=None):
             raise HTTPException(status_code=422, detail="搜尋預設值無效，請檢查模式與來源網域") from exc
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        if event.industry and getattr(selected, "prompt_version", None) not in (18, 19):
+            raise HTTPException(status_code=422, detail="產業關係探索須使用 V18 或 V19。")
         return db.create(event, selected)
 
     @app.get("/runs/{id}")

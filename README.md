@@ -4,6 +4,8 @@
 
 **[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
+**[產業關係探索](research/industry/README.md)** · [自研晶片十問](research/industry/CHIP.md) · [ASML 具名查核](research/industry/ASML.md)。在 V18 或 V19 勾選「探索產業關係」，可追查共用供應商、同客戶、產品替代、同一筆預算競爭和利潤分配。V19 將未通過反證檢查的路徑保留為線索。
+
 **[V19 · 什麼證據能區分兩種解釋？](research/adaptive_generation/v19/README.md)** · [八案互動比較](research/adaptive_generation/v19/Hypogen_V19.html?raw=1) · [反例試算](research/adaptive_generation/v19/counterexamples/README.md)。八案保留 9 題優先查核與 7 條探索線索。只看嚴格入選題並對缺題計零，V19 總分低於 V18。呈現兩層問題的探索性追試中，V19 為 7.17/8，V18 為 6.48/8，約 84% 的差距來自單一事件。
 
 **[V18 · 貼上事件或財報，自動提出研究問題](research/adaptive_generation/v18/README.md)** · [下載 Costco 與 ASML 互動範例](research/adaptive_generation/v18/Hypogen_V18.html?raw=1) · [四案盲評與原票](research/adaptive_generation/v18/README.md#四案盲評)。V18 在公開可查性上得分較高，但改判能力仍弱。只比較最後提問階段，V18 平均 5.85/8，直接提問 5.90/8。

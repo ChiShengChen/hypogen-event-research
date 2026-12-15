@@ -85,6 +85,28 @@ class CrossReview(Schema):
     business_linkage_gap: Nonempty | None
 
 
+class ExcerptLink(Schema):
+    relation: Literal["supply", "peer", "niche", "technology", "complement", "integration"]
+    source: Nonempty
+    destination: Nonempty
+    product: Nonempty
+    evidence_id: Nonempty
+    excerpt: Nonempty
+
+
+class IndustryReview(CrossReview):
+    links: list[ExcerptLink] = Field(max_length=16)
+
+
+EXTRACT_LINKS = (
+    " 同時以 links 擷取具名產品關係，可含上游的上游或同一買方、供應商的其他交易對象。每筆只取同一引文連續原句 excerpt，"
+    "其中必須逐字出現 source、destination 兩個不同公司名稱及 product 產品或用途。"
+    "supply 的起點為供應商、終點為買方，僅取明示供貨或採購關係。其他關係分別為同業、"
+    "同筆預算競爭、跨技術方案、互補、自製。不得把候選、否定、計畫或共同出現當作已供貨。"
+    "只列明示連結，禁止猜測或補公司名稱，可留空。無草稿時 items 為空。"
+)
+
+
 def key(value):
     return "".join(c for c in value.casefold() if c.isalnum())
 
@@ -204,8 +226,12 @@ def collect(engine, context):
         gaps = dict.fromkeys(STANCE_LABELS, "缺少截點前可核對的公開揭露，請增加來源或啟用搜尋。")
     raw = {s: c.model_dump(mode="json") for s, c in drafts.items()}
     review = None
-    if drafts:
-        review = engine._generate(CrossReview, REVIEW, {**packet, "drafts": raw, "flagged_numbers": flags})
+    extract = context.get("industry", False) and bool(evidence)
+    if drafts or extract:
+        review = engine._generate(
+            IndustryReview if extract else CrossReview, REVIEW + EXTRACT_LINKS if extract else REVIEW,
+            {**packet, "drafts": raw, "flagged_numbers": flags},
+        )
     counts = Counter(i.stance for i in review.items) if review else {}
     decisions = {i.stance: i for i in review.items if counts[i.stance] == 1} if review else {}
     valid = {}
@@ -230,7 +256,10 @@ def collect(engine, context):
         target = review.target
     audit = dict(drafts=raw, flags=flags, gaps=gaps, errors=errors,
                  review={s: i.model_dump(mode="json") for s, i in decisions.items()},
-                 calls=(4 if evidence else 0) + int(bool(drafts)), accepted=list(accepted))
+                 calls=(4 if evidence else 0) + int(review is not None), accepted=list(accepted))
+    if extract:
+        from .industry import screened_links
+        audit["industry_links"], audit["omitted_links"] = screened_links(review.links, sources)
     audit["target"] = target
     return assemble(packet, target, accepted, decisions, gaps, review), audit
 
