@@ -119,6 +119,7 @@ def create_app(store=None, adapter=None):
     def workbench_config(engine=Depends(generator)):
         return {
             "mode": engine.identity["mode"], "model": engine.identity.get("model"),
+            "token_efficiency": engine.identity.get("token_efficiency", "off"),
             "search_default": os.getenv("RESEARCH_SEARCH_MODE", "off"),
             "generation": ("v" + str(engine.identity["prompt_version"])
                            if engine.identity.get("prompt_version") in (12, 16, 17, 18, 19, 20) else None),
