@@ -3,7 +3,7 @@
 import json
 
 from research.adaptive_generation.v18.design import ARMS, CASES, HERE, mapping, task
-from research.adaptive_generation.v18.examples import replay
+from research.adaptive_generation.v18.examples import archived_section, replay
 from research.adaptive_generation.v18.score import score
 from research.adaptive_generation.v18.showcase import PAGE, render
 
@@ -28,6 +28,6 @@ def test_conditional_text_examples():
         assert auto["candidate_count"] == expected + 1
         assert all(not row["evidence_ids"] for row in auto["selected"])
         assert len(auto["rejected"]) == 1
-        section = report["markdown"].split("## 供應鏈公司分析")[0].rstrip() + "\n"
+        section = archived_section(report)
         assert section == (HERE / f"{name}.md").read_text(encoding="utf-8")
     assert PAGE.read_text(encoding="utf-8") == render()

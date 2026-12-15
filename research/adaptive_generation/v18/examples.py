@@ -47,6 +47,14 @@ def replay(name):
     return report
 
 
+def archived_section(report):
+    """Freeze the V18 report prefix before later forecast and supply sections."""
+    prefix = report["markdown"]
+    for heading in ("自動財報基準", "假說與財報預估", "供應鏈公司分析"):
+        prefix = prefix.partition(f"\n## {heading}\n")[0]
+    return prefix.rstrip() + "\n"
+
+
 if __name__ == "__main__":
     for name in ("costco", "asml"):
         if len(sys.argv) > 1:
@@ -54,6 +62,6 @@ if __name__ == "__main__":
         else:
             r = replay(name)
             (HERE / (name + ".md")).write_text(
-                r["markdown"].split("## 供應鏈公司分析")[0].rstrip() + "\n", encoding="utf-8"
+                archived_section(r), encoding="utf-8"
             )
             print(name, len(r["auto_questions"]["selected"]), r["auto_questions"]["rejected"])
