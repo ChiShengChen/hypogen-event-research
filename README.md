@@ -2,7 +2,7 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
-**[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
+**[V20 · 供應鏈與瓶頸](research/adaptive_generation/v20/README.md)** · [四組十六案盲評](research/adaptive_generation/v20/trial/README.md) · [逐案盲投](research/adaptive_generation/v20/trial/Hypogen_V20_Blind.html?raw=1) · [四案互動試算](research/adaptive_generation/v20/Hypogen_V20.html?raw=1) · [搜尋預算模擬](research/adaptive_generation/v20/budget.json)。修好測試站，可以多交幾件？安全庫存能撐到補貨嗎？四案保留八條待核產業問題。預設不搜尋，公開補查需另行開啟，單次建稿最多一輪。
 
 **[產業關係探索](research/industry/README.md)** · [自研晶片十問](research/industry/CHIP.md) · [ASML 具名查核](research/industry/ASML.md)。在 V18 或 V19 勾選「探索產業關係」，可追查共用供應商、同客戶、產品替代、同一筆預算競爭和利潤分配。V19 將未通過反證檢查的路徑保留為線索。
 
