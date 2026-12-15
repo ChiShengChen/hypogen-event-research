@@ -209,11 +209,11 @@ def collect(engine, context):
     sources = {r["id"]: r["quote"] for r in evidence}
     drafts, gaps, flags, errors = {}, {}, {}, []
     profile = engine.identity.get("token_efficiency")
-    selective = profile in (token_efficiency.V3, token_efficiency.V4)
+    selective = profile in (token_efficiency.V3, token_efficiency.V4, token_efficiency.V5)
     routing = None
     selections = {}
     if evidence:
-        if profile == token_efficiency.V4:
+        if profile in (token_efficiency.V4, token_efficiency.V5):
             panels, selections, routing = stance_evidence.route(packet, STANCE_LABELS, engine.identity)
         for side in STANCE_LABELS:
             visible = evidence

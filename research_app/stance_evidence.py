@@ -2,7 +2,7 @@
 
 import re
 
-from .token_efficiency import serialize, V3
+from .token_efficiency import serialize, V3, V5
 
 # Keep reported amounts and rates even when they contradict the requested stance.
 AMOUNT = re.compile(
@@ -106,8 +106,8 @@ def route(packet, sides, identity):
     }
     discount = identity.get("token_cache_discount", 0.0)
     risk = identity.get("token_omission_chars", 32)
-    metrics = {}
-    for name, panels in candidates.items():
+
+    def measure(panels):
         seen = set()
         size = reusable = omitted = 0
         for visible in panels.values():
@@ -118,16 +118,21 @@ def route(packet, sides, identity):
             if prefix in seen:
                 reusable += len(prefix)
             seen.add(prefix)
-        metrics[name] = dict(chars=size, reusable_chars=reusable, omitted=omitted,
-                             score=size - discount * reusable + risk * omitted)
+        return dict(chars=size, reusable_chars=reusable, omitted=omitted,
+                    score=size - discount * reusable + risk * omitted)
+
+    metrics = {name: measure(panels) for name, panels in candidates.items()}
     # Insertion order resolves exact ties in favour of the widest coverage.
     choice = min(metrics, key=lambda name: metrics[name]["score"])
     visible = candidates[choice]
+    routing = dict(choice=choice, candidates=metrics, cache_discount=discount, omission_chars=risk)
+    if identity.get("token_efficiency") == V5:
+        from .marginal_value import expand
+        visible, routing["marginal"] = expand(packet, visible, measure, identity.get("token_value_chars", 160))
     audits = {}
     for side, panel in visible.items():
         included = [r["id"] for r in panel]
         ids = set(included)
         audits[side] = dict(plans[side][1], included=included,
                             omitted=[r["id"] for r in rows if r["id"] not in ids])
-    return visible, audits, dict(choice=choice, candidates=metrics, cache_discount=discount,
-                                 omission_chars=risk)
+    return visible, audits, routing
