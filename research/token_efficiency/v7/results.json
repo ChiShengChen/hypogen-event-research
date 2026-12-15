@@ -1,0 +1,2906 @@
+{
+  "cases": {
+    "power": {
+      "128/forced": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 5,
+          "spent": {
+            "base": 41,
+            "bear": 41,
+            "bull": 41,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bear",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 123,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 7.877
+        }
+      },
+      "128/shortest": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 12,
+          "spent": {
+            "base": 41,
+            "bear": 0,
+            "bull": 75,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 116,
+          "llama": 9,
+          "qwen": 10,
+          "utility": 9.384
+        }
+      },
+      "128/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "128/v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 5,
+          "spent": {
+            "base": 41,
+            "bear": 41,
+            "bull": 41,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bull",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "base",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bear",
+              "tokens": 41,
+              "units": 2
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 123,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 7.877
+        }
+      },
+      "128/v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "power-2",
+            "net": -0.20483058807467777,
+            "predicted_hits": -0.16383058807467776,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "256/forced": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 24,
+          "spent": {
+            "base": 75,
+            "bear": 41,
+            "bull": 75,
+            "wait": 41
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "wait",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "bull",
+              "tokens": 34
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "base",
+              "tokens": 34
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 232,
+          "llama": 10,
+          "qwen": 12,
+          "utility": 10.768
+        }
+      },
+      "256/shortest": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 31,
+          "spent": {
+            "base": 75,
+            "bear": 75,
+            "bull": 75,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 34
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 225,
+          "llama": 11,
+          "qwen": 14,
+          "utility": 12.275
+        }
+      },
+      "256/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "256/v6": {
+        "allocation": {
+          "budget": 256,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 24,
+          "spent": {
+            "base": 75,
+            "bear": 41,
+            "bull": 75,
+            "wait": 41
+          },
+          "steps": [
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bull",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "base",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bear",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "wait",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "bull",
+              "tokens": 34,
+              "units": 1
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "base",
+              "tokens": 34,
+              "units": 1
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 232,
+          "llama": 10,
+          "qwen": 12,
+          "utility": 10.768
+        }
+      },
+      "256/v7": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "power-2",
+            "net": -0.20483058807467777,
+            "predicted_hits": -0.16383058807467776,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 256,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "512/forced": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 212,
+          "spent": {
+            "base": 75,
+            "bear": 75,
+            "bull": 75,
+            "wait": 75
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "wait",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "bull",
+              "tokens": 34
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "base",
+              "tokens": 34
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "bear",
+              "tokens": 34
+            },
+            {
+              "id": "power-3",
+              "net": -0.24827412170898136,
+              "predicted_hits": -0.21427412170898136,
+              "stance": "wait",
+              "tokens": 34
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 300,
+          "llama": 12,
+          "qwen": 16,
+          "utility": 13.7
+        }
+      },
+      "512/shortest": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 212,
+          "spent": {
+            "base": 75,
+            "bear": 75,
+            "bull": 75,
+            "wait": 75
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 34
+            },
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 41
+            },
+            {
+              "id": "power-3",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 34
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 300,
+          "llama": 12,
+          "qwen": 16,
+          "utility": 13.7
+        }
+      },
+      "512/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "512/v6": {
+        "allocation": {
+          "budget": 512,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 212,
+          "spent": {
+            "base": 75,
+            "bear": 75,
+            "bull": 75,
+            "wait": 75
+          },
+          "steps": [
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bull",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "base",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bear",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "wait",
+              "tokens": 41,
+              "units": 2
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "bull",
+              "tokens": 34,
+              "units": 1
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "base",
+              "tokens": 34,
+              "units": 1
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "bear",
+              "tokens": 34,
+              "units": 1
+            },
+            {
+              "added": [
+                "regulation"
+              ],
+              "id": "power-3",
+              "stance": "wait",
+              "tokens": 34,
+              "units": 1
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 300,
+          "llama": 12,
+          "qwen": 16,
+          "utility": 13.7
+        }
+      },
+      "512/v7": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "power-2",
+            "net": -0.20483058807467777,
+            "predicted_hits": -0.16383058807467776,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 512,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "64/forced": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 23,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 41,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": -0.20483058807467777,
+              "predicted_hits": -0.16383058807467776,
+              "stance": "bull",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 41,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 7.959
+        }
+      },
+      "64/shortest": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 23,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 41,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "power-2",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 41,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 7.959
+        }
+      },
+      "64/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      },
+      "64/v6": {
+        "allocation": {
+          "budget": 64,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 23,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 41,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "capacity"
+              ],
+              "id": "power-2",
+              "stance": "bull",
+              "tokens": 41,
+              "units": 2
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 41,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 7.959
+        }
+      },
+      "64/v7": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "power-2",
+            "net": -0.20483058807467777,
+            "predicted_hits": -0.16383058807467776,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 64,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 8,
+          "qwen": 8,
+          "utility": 8.0
+        }
+      }
+    },
+    "rail": {
+      "128/forced": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 18,
+          "spent": {
+            "base": 45,
+            "bear": 0,
+            "bull": 65,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "bull",
+              "tokens": 65
+            },
+            {
+              "id": "rail-1",
+              "net": -0.3756988441546226,
+              "predicted_hits": -0.33069884415462264,
+              "stance": "base",
+              "tokens": 45
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 2,
+          "extra": 110,
+          "llama": 4,
+          "qwen": 5,
+          "utility": 4.39
+        }
+      },
+      "128/shortest": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 38,
+          "spent": {
+            "base": 45,
+            "bear": 0,
+            "bull": 45,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 45
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 2,
+          "extra": 90,
+          "llama": 4,
+          "qwen": 6,
+          "utility": 4.91
+        }
+      },
+      "128/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "128/v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 38,
+          "spent": {
+            "base": 45,
+            "bear": 0,
+            "bull": 45,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bull",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "base",
+              "tokens": 45,
+              "units": 2
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 2,
+          "extra": 90,
+          "llama": 4,
+          "qwen": 6,
+          "utility": 4.91
+        }
+      },
+      "128/v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "rail-5",
+            "net": -0.21746673708761896,
+            "predicted_hits": -0.15246673708761896,
+            "stance": "bull",
+            "tokens": 65
+          },
+          "remaining": 128,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "256/forced": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 16,
+          "spent": {
+            "base": 65,
+            "bear": 65,
+            "bull": 65,
+            "wait": 45
+          },
+          "steps": [
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "bull",
+              "tokens": 65
+            },
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "base",
+              "tokens": 65
+            },
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "bear",
+              "tokens": 65
+            },
+            {
+              "id": "rail-1",
+              "net": -0.3756988441546226,
+              "predicted_hits": -0.33069884415462264,
+              "stance": "wait",
+              "tokens": 45
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 4,
+          "extra": 240,
+          "llama": 4,
+          "qwen": 5,
+          "utility": 4.26
+        }
+      },
+      "256/shortest": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 29,
+          "spent": {
+            "base": 45,
+            "bear": 45,
+            "bull": 92,
+            "wait": 45
+          },
+          "steps": [
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 45
+            },
+            {
+              "id": "rail-5",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 47
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 5,
+          "extra": 227,
+          "llama": 6,
+          "qwen": 8,
+          "utility": 6.773
+        }
+      },
+      "256/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "256/v6": {
+        "allocation": {
+          "budget": 256,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 76,
+          "spent": {
+            "base": 45,
+            "bear": 45,
+            "bull": 45,
+            "wait": 45
+          },
+          "steps": [
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bull",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "base",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bear",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "wait",
+              "tokens": 45,
+              "units": 2
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "added": 4,
+          "extra": 180,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 5.82
+        }
+      },
+      "256/v7": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "rail-5",
+            "net": -0.21746673708761896,
+            "predicted_hits": -0.15246673708761896,
+            "stance": "bull",
+            "tokens": 65
+          },
+          "remaining": 256,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "512/forced": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 144,
+          "spent": {
+            "base": 92,
+            "bear": 92,
+            "bull": 92,
+            "wait": 92
+          },
+          "steps": [
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "bull",
+              "tokens": 65
+            },
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "base",
+              "tokens": 65
+            },
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "bear",
+              "tokens": 65
+            },
+            {
+              "id": "rail-5",
+              "net": -0.21746673708761896,
+              "predicted_hits": -0.15246673708761896,
+              "stance": "wait",
+              "tokens": 65
+            },
+            {
+              "id": "rail-1",
+              "net": -0.2531550456149567,
+              "predicted_hits": -0.22615504561495672,
+              "stance": "bull",
+              "tokens": 27
+            },
+            {
+              "id": "rail-1",
+              "net": -0.2531550456149567,
+              "predicted_hits": -0.22615504561495672,
+              "stance": "base",
+              "tokens": 27
+            },
+            {
+              "id": "rail-1",
+              "net": -0.2531550456149567,
+              "predicted_hits": -0.22615504561495672,
+              "stance": "bear",
+              "tokens": 27
+            },
+            {
+              "id": "rail-1",
+              "net": -0.2531550456149567,
+              "predicted_hits": -0.22615504561495672,
+              "stance": "wait",
+              "tokens": 27
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 368,
+          "llama": 12,
+          "qwen": 8,
+          "utility": 9.632
+        }
+      },
+      "512/shortest": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 144,
+          "spent": {
+            "base": 92,
+            "bear": 92,
+            "bull": 92,
+            "wait": 92
+          },
+          "steps": [
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 45
+            },
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 45
+            },
+            {
+              "id": "rail-5",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 47
+            },
+            {
+              "id": "rail-5",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 47
+            },
+            {
+              "id": "rail-5",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 47
+            },
+            {
+              "id": "rail-5",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 47
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 368,
+          "llama": 12,
+          "qwen": 8,
+          "utility": 9.632
+        }
+      },
+      "512/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "512/v6": {
+        "allocation": {
+          "budget": 512,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 332,
+          "spent": {
+            "base": 45,
+            "bear": 45,
+            "bull": 45,
+            "wait": 45
+          },
+          "steps": [
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bull",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "base",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bear",
+              "tokens": 45,
+              "units": 2
+            },
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "wait",
+              "tokens": 45,
+              "units": 2
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "added": 4,
+          "extra": 180,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 5.82
+        }
+      },
+      "512/v7": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "rail-5",
+            "net": -0.21746673708761896,
+            "predicted_hits": -0.15246673708761896,
+            "stance": "bull",
+            "tokens": 65
+          },
+          "remaining": 512,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "64/forced": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 19,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 45,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "rail-1",
+              "net": -0.3756988441546226,
+              "predicted_hits": -0.33069884415462264,
+              "stance": "bull",
+              "tokens": 45
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 45,
+          "llama": 4,
+          "qwen": 5,
+          "utility": 4.455
+        }
+      },
+      "64/shortest": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 19,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 45,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "rail-1",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 45
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 45,
+          "llama": 4,
+          "qwen": 5,
+          "utility": 4.455
+        }
+      },
+      "64/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      },
+      "64/v6": {
+        "allocation": {
+          "budget": 64,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 19,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 45,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "recognition"
+              ],
+              "id": "rail-1",
+              "stance": "bull",
+              "tokens": 45,
+              "units": 2
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 45,
+          "llama": 4,
+          "qwen": 5,
+          "utility": 4.455
+        }
+      },
+      "64/v7": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "rail-1",
+            "net": -0.3756988441546226,
+            "predicted_hits": -0.33069884415462264,
+            "stance": "bull",
+            "tokens": 45
+          },
+          "remaining": 64,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 4,
+          "utility": 4.0
+        }
+      }
+    },
+    "retail": {
+      "128/forced": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 1,
+          "spent": {
+            "base": 43,
+            "bear": 0,
+            "bull": 84,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "bull",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 127,
+          "llama": 6,
+          "qwen": 10,
+          "utility": 7.873
+        }
+      },
+      "128/shortest": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 1,
+          "spent": {
+            "base": 43,
+            "bear": 0,
+            "bull": 84,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 43
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 127,
+          "llama": 6,
+          "qwen": 10,
+          "utility": 7.873
+        }
+      },
+      "128/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 6.0
+        }
+      },
+      "128/v6": {
+        "allocation": {
+          "budget": 128,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 1,
+          "spent": {
+            "base": 43,
+            "bear": 0,
+            "bull": 84,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bull",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "bull",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "base",
+              "tokens": 43,
+              "units": 1
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 3,
+          "extra": 127,
+          "llama": 6,
+          "qwen": 10,
+          "utility": 7.873
+        }
+      },
+      "128/v7": {
+        "allocation": {
+          "budget": 128,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "retail-0",
+            "net": -0.7334807725945219,
+            "predicted_hits": -0.6924807725945219,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 42,
+          "spent": {
+            "base": 43,
+            "bear": 0,
+            "bull": 43,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            }
+          ],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 2,
+          "extra": 86,
+          "llama": 6,
+          "qwen": 10,
+          "utility": 7.914
+        }
+      },
+      "256/forced": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 2,
+          "spent": {
+            "base": 84,
+            "bear": 43,
+            "bull": 84,
+            "wait": 43
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "wait",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "base",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 254,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.746
+        }
+      },
+      "256/shortest": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 4,
+          "spent": {
+            "base": 84,
+            "bear": 84,
+            "bull": 84,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 41
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 252,
+          "llama": 7,
+          "qwen": 11,
+          "utility": 8.748
+        }
+      },
+      "256/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 6.0
+        }
+      },
+      "256/v6": {
+        "allocation": {
+          "budget": 256,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 4,
+          "spent": {
+            "base": 84,
+            "bear": 84,
+            "bull": 84,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bull",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "bull",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "base",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "base",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bear",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "bear",
+              "tokens": 25,
+              "units": 1
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 6,
+          "extra": 252,
+          "llama": 7,
+          "qwen": 11,
+          "utility": 8.748
+        }
+      },
+      "256/v7": {
+        "allocation": {
+          "budget": 256,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "retail-0",
+            "net": -0.7334807725945219,
+            "predicted_hits": -0.6924807725945219,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 84,
+          "spent": {
+            "base": 43,
+            "bear": 43,
+            "bull": 43,
+            "wait": 43
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "wait",
+              "tokens": 43
+            }
+          ],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 4,
+          "extra": 172,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.828
+        }
+      },
+      "512/forced": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 176,
+          "spent": {
+            "base": 84,
+            "bear": 84,
+            "bull": 84,
+            "wait": 84
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "wait",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "retail-0",
+              "net": -0.7334807725945219,
+              "predicted_hits": -0.6924807725945219,
+              "stance": "wait",
+              "tokens": 41
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 336,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.664
+        }
+      },
+      "512/shortest": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 176,
+          "spent": {
+            "base": 84,
+            "bear": 84,
+            "bull": 84,
+            "wait": 84
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "base",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bear",
+              "tokens": 41
+            },
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 43
+            },
+            {
+              "id": "retail-0",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "wait",
+              "tokens": 41
+            }
+          ],
+          "stop": "full"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 336,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.664
+        }
+      },
+      "512/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 6.0
+        }
+      },
+      "512/v6": {
+        "allocation": {
+          "budget": 512,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 176,
+          "spent": {
+            "base": 84,
+            "bear": 84,
+            "bull": 84,
+            "wait": 84
+          },
+          "steps": [
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bull",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "bull",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "base",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "base",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bear",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "bear",
+              "tokens": 25,
+              "units": 1
+            },
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "wait",
+              "tokens": 59,
+              "units": 2
+            },
+            {
+              "added": [
+                "competition"
+              ],
+              "id": "retail-4",
+              "stance": "wait",
+              "tokens": 25,
+              "units": 1
+            }
+          ],
+          "stop": "no_new_channel"
+        },
+        "metrics": {
+          "added": 8,
+          "extra": 336,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.664
+        }
+      },
+      "512/v7": {
+        "allocation": {
+          "budget": 512,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "rejected": {
+            "id": "retail-0",
+            "net": -0.7334807725945219,
+            "predicted_hits": -0.6924807725945219,
+            "stance": "bull",
+            "tokens": 41
+          },
+          "remaining": 340,
+          "spent": {
+            "base": 43,
+            "bear": 43,
+            "bull": 43,
+            "wait": 43
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "base",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bear",
+              "tokens": 43
+            },
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "wait",
+              "tokens": 43
+            }
+          ],
+          "stop": "nonpositive_gain"
+        },
+        "metrics": {
+          "added": 4,
+          "extra": 172,
+          "llama": 8,
+          "qwen": 12,
+          "utility": 9.828
+        }
+      },
+      "64/forced": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 21,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 43,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 43,
+          "llama": 5,
+          "qwen": 9,
+          "utility": 6.957
+        }
+      },
+      "64/shortest": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 21,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 43,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 1.0,
+              "predicted_hits": 1.0,
+              "stance": "bull",
+              "tokens": 43
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 43,
+          "llama": 5,
+          "qwen": 9,
+          "utility": 6.957
+        }
+      },
+      "64/stop": {
+        "allocation": {
+          "budget": 0,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "remaining": 0,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 0,
+            "wait": 0
+          },
+          "steps": [],
+          "stop": "zero_budget"
+        },
+        "metrics": {
+          "added": 0,
+          "extra": 0,
+          "llama": 4,
+          "qwen": 8,
+          "utility": 6.0
+        }
+      },
+      "64/v6": {
+        "allocation": {
+          "budget": 64,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 5,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 59,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "added": [
+                "price"
+              ],
+              "id": "retail-0",
+              "stance": "bull",
+              "tokens": 59,
+              "units": 2
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 59,
+          "llama": 4,
+          "qwen": 9,
+          "utility": 6.441
+        }
+      },
+      "64/v7": {
+        "allocation": {
+          "budget": 64,
+          "cost_per_100": 0.1,
+          "encoding": "o200k_base",
+          "format": "live",
+          "remaining": 21,
+          "spent": {
+            "base": 0,
+            "bear": 0,
+            "bull": 43,
+            "wait": 0
+          },
+          "steps": [
+            {
+              "id": "retail-4",
+              "net": 0.016793734874016877,
+              "predicted_hits": 0.059793734874016874,
+              "stance": "bull",
+              "tokens": 43
+            }
+          ],
+          "stop": "budget"
+        },
+        "metrics": {
+          "added": 1,
+          "extra": 43,
+          "llama": 5,
+          "qwen": 9,
+          "utility": 6.957
+        }
+      }
+    }
+  },
+  "totals": {
+    "128/forced": {
+      "added": 8,
+      "extra": 360,
+      "llama": 18,
+      "qwen": 23,
+      "utility": 20.14
+    },
+    "128/shortest": {
+      "added": 8,
+      "extra": 333,
+      "llama": 19,
+      "qwen": 26,
+      "utility": 22.167
+    },
+    "128/stop": {
+      "added": 0,
+      "extra": 0,
+      "llama": 16,
+      "qwen": 20,
+      "utility": 18.0
+    },
+    "128/v6": {
+      "added": 8,
+      "extra": 340,
+      "llama": 18,
+      "qwen": 24,
+      "utility": 20.66
+    },
+    "128/v7": {
+      "added": 2,
+      "extra": 86,
+      "llama": 18,
+      "qwen": 22,
+      "utility": 19.914
+    },
+    "256/forced": {
+      "added": 16,
+      "extra": 726,
+      "llama": 22,
+      "qwen": 29,
+      "utility": 24.774
+    },
+    "256/shortest": {
+      "added": 17,
+      "extra": 704,
+      "llama": 24,
+      "qwen": 33,
+      "utility": 27.796
+    },
+    "256/stop": {
+      "added": 0,
+      "extra": 0,
+      "llama": 16,
+      "qwen": 20,
+      "utility": 18.0
+    },
+    "256/v6": {
+      "added": 16,
+      "extra": 664,
+      "llama": 21,
+      "qwen": 31,
+      "utility": 25.336
+    },
+    "256/v7": {
+      "added": 4,
+      "extra": 172,
+      "llama": 20,
+      "qwen": 24,
+      "utility": 21.828
+    },
+    "512/forced": {
+      "added": 24,
+      "extra": 1004,
+      "llama": 32,
+      "qwen": 36,
+      "utility": 32.995999999999995
+    },
+    "512/shortest": {
+      "added": 24,
+      "extra": 1004,
+      "llama": 32,
+      "qwen": 36,
+      "utility": 32.995999999999995
+    },
+    "512/stop": {
+      "added": 0,
+      "extra": 0,
+      "llama": 16,
+      "qwen": 20,
+      "utility": 18.0
+    },
+    "512/v6": {
+      "added": 20,
+      "extra": 816,
+      "llama": 24,
+      "qwen": 36,
+      "utility": 29.183999999999997
+    },
+    "512/v7": {
+      "added": 4,
+      "extra": 172,
+      "llama": 20,
+      "qwen": 24,
+      "utility": 21.828
+    },
+    "64/forced": {
+      "added": 3,
+      "extra": 129,
+      "llama": 17,
+      "qwen": 22,
+      "utility": 19.371
+    },
+    "64/shortest": {
+      "added": 3,
+      "extra": 129,
+      "llama": 17,
+      "qwen": 22,
+      "utility": 19.371
+    },
+    "64/stop": {
+      "added": 0,
+      "extra": 0,
+      "llama": 16,
+      "qwen": 20,
+      "utility": 18.0
+    },
+    "64/v6": {
+      "added": 3,
+      "extra": 145,
+      "llama": 16,
+      "qwen": 22,
+      "utility": 18.855
+    },
+    "64/v7": {
+      "added": 1,
+      "extra": 43,
+      "llama": 17,
+      "qwen": 21,
+      "utility": 18.957
+    }
+  }
+}

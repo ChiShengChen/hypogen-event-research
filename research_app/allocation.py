@@ -1,6 +1,7 @@
 """Allocate an incremental evidence budget across stance drafts after V4."""
 from .marginal_value import channels
-from .token_efficiency import serialize
+from .token_efficiency import serialize, V7
+from .learned_value import predict
 
 
 def token_count():
@@ -15,13 +16,16 @@ def token_count():
     return lambda text: len(encoding.encode_ordinary(text))
 
 
-def allocate(packet, initial, identity, *, engine=None, equal=False):
-    """Greedy weighted new channels per extra token. Equal quotas are an offline control."""
+def allocate(packet, initial, identity, *, engine=None, equal=False, force_spend=False):
+    """Rank marginal value per token. Equal quotas and forced spending are offline controls."""
     rows = packet["evidence"]
     panels = initial.copy()
     budget = identity.get("token_extra_budget", 128)
     spent = dict.fromkeys(panels, 0)
     log = dict(budget=budget, spent=spent, remaining=budget, steps=[], encoding="o200k_base")
+    learned = identity.get("token_efficiency") == V7
+    if learned:
+        log["cost_per_100"] = identity.get("token_cost_per_100", 0.1)
     if not budget or len(rows) > 64 or all(len(p) == len(rows) for p in panels.values()):
         log["stop"] = "zero_budget" if not budget else "large_packet" if len(rows) > 64 else "full"
         return panels, log
@@ -35,8 +39,8 @@ def allocate(packet, initial, identity, *, engine=None, equal=False):
     from .competing import DRAFT, Proposal
 
     log["format"] = "live" if isinstance(engine, Live) else "codex" if isinstance(engine, Codex) else "generic"
-    focus = channels(packet["event_text"])
-    tags = {r["id"]: channels(r["quote"]) for r in rows}
+    focus = set() if learned else channels(packet["event_text"])
+    tags = {r["id"]: set() if learned else channels(r["quote"]) for r in rows}
 
     def size(side, panel):
         data = dict(packet, evidence=panel, stance=side)
@@ -54,13 +58,21 @@ def allocate(packet, initial, identity, *, engine=None, equal=False):
     def options(side):
         ids = {r["id"] for r in panels[side]}
         covered = set().union(*(tags[i] for i in ids))
-        for ref, signals in tags.items():
+        for row in rows:
+            ref = row["id"]
+            signals = tags[ref]
             extra = signals - covered
-            if ref in ids or not extra:
+            if ref in ids or (not learned and not extra):
                 continue
             trial = [r for r in rows if r["id"] in ids or r["id"] == ref]
             total = max(0, size(side, trial) - baseline[side])
             delta = total - spent[side]
+            if learned:
+                gain = predict(rows, panels[side], row)
+                net = gain - log["cost_per_100"] * max(0, delta) / 100
+                step = dict(stance=side, id=ref, predicted_hits=gain, net=net, tokens=delta)
+                yield (net / max(1, delta), net, -delta), step, trial
+                continue
             units = len(extra) + len(extra & focus)
             step = dict(stance=side, id=ref, added=sorted(extra), units=units, tokens=delta)
             yield (units / max(1, delta), units, -delta), step, trial
@@ -71,10 +83,13 @@ def allocate(packet, initial, identity, *, engine=None, equal=False):
                     if item[1]["tokens"] <= (quota[s] - spent[s] if equal else log["remaining"]))
         best = max(feasible, key=lambda item: item[0], default=None)
         if best is None:
-            log["stop"] = "budget" if any(choices.values()) else "no_new_channel"
+            log["stop"] = "budget" if any(choices.values()) else ("full" if learned else "no_new_channel")
             return panels, log
         _, step, trial = best
         side = step["stance"]
+        if learned and not force_spend and step["net"] <= 0:
+            log.update(stop="nonpositive_gain", rejected=step)
+            return panels, log
         panels[side] = trial
         spent[side] += step["tokens"]
         log["remaining"] = budget - sum(spent.values())

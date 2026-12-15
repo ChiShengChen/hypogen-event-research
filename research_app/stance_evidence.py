@@ -2,7 +2,7 @@
 
 import re
 
-from .token_efficiency import serialize, V3, V5, V6
+from .token_efficiency import serialize, V3, V5, V6, V7
 
 # Keep reported amounts and rates even when they contradict the requested stance.
 AMOUNT = re.compile(
@@ -129,7 +129,7 @@ def route(packet, sides, identity, *, engine=None):
     if identity.get("token_efficiency") == V5:
         from .marginal_value import expand
         visible, routing["marginal"] = expand(packet, visible, measure, identity.get("token_value_chars", 160))
-    if identity.get("token_efficiency") == V6:
+    if identity.get("token_efficiency") in (V6, V7):
         from .allocation import allocate
         visible, routing["allocation"] = allocate(packet, visible, identity, engine=engine)
     audits = {}
