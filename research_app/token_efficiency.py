@@ -10,23 +10,29 @@ V2 = "evidence-v2"
 V3 = "stance-v3"
 V4 = "adaptive-v4"
 V5 = "marginal-v5"
-PACKED = (V2, V3, V4, V5)
+V6 = "allocation-v6"
+PACKED = (V2, V3, V4, V5, V6)
 PROFILES = {"off": None, "false": None, "0": None,
             "on": "compact-v1", "true": "compact-v1", "1": "compact-v1",
-            "v2": V2, "v3": V3, "v4": V4, "v5": V5}
+            "v2": V2, "v3": V3, "v4": V4, "v5": V5, "v6": V6}
 
 
 def configure(identity):
     """Keep the historical cache key when the feature is disabled."""
     value = os.getenv("RESEARCH_TOKEN_EFFICIENCY", "off").strip().lower()
     if value not in PROFILES:
-        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2, v3, v4 or v5")
+        raise ValueError("RESEARCH_TOKEN_EFFICIENCY must be off, on, v2, v3, v4, v5 or v6")
     if value == "v5":
         price = int(os.getenv("RESEARCH_TOKEN_VALUE_CHARS", "160"))
         if not 0 <= price <= 1000000:
             raise ValueError("RESEARCH_TOKEN_VALUE_CHARS must be between 0 and 1000000")
         identity["token_value_chars"] = price
-    if value in ("v4", "v5"):
+    if value == "v6":
+        budget = int(os.getenv("RESEARCH_TOKEN_EXTRA_BUDGET", "128"))
+        if budget < 0:
+            raise ValueError("RESEARCH_TOKEN_EXTRA_BUDGET must be nonnegative")
+        identity["token_extra_budget"] = budget
+    if value in ("v4", "v5", "v6"):
         discount = float(os.getenv("RESEARCH_TOKEN_CACHE_DISCOUNT", "0"))
         risk = int(os.getenv("RESEARCH_TOKEN_OMISSION_CHARS", "32"))
         if not 0 <= discount <= 1:

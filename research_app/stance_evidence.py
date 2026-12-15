@@ -2,7 +2,7 @@
 
 import re
 
-from .token_efficiency import serialize, V3, V5
+from .token_efficiency import serialize, V3, V5, V6
 
 # Keep reported amounts and rates even when they contradict the requested stance.
 AMOUNT = re.compile(
@@ -93,7 +93,7 @@ def select(packet, stance):
     return selected, audit
 
 
-def route(packet, sides, identity):
+def route(packet, sides, identity, *, engine=None):
     """Compare whole four-call plans. Reuse only identical evidence payloads."""
     rows = packet["evidence"]
     plans = {side: select(packet, side) for side in sides}
@@ -129,6 +129,9 @@ def route(packet, sides, identity):
     if identity.get("token_efficiency") == V5:
         from .marginal_value import expand
         visible, routing["marginal"] = expand(packet, visible, measure, identity.get("token_value_chars", 160))
+    if identity.get("token_efficiency") == V6:
+        from .allocation import allocate
+        visible, routing["allocation"] = allocate(packet, visible, identity, engine=engine)
     audits = {}
     for side, panel in visible.items():
         included = [r["id"] for r in panel]
