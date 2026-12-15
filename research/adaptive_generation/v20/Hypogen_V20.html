@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Hypogen V20 ｜ 供應鏈的瓶頸在哪裡？</title>
+<style>
+:root{--ink:#13372f;--deep:#0b4137;--green:#0a6550;--lime:#d5f58b;--line:#d5e2dc;--muted:#50665e;--mint:#e9f4ed;--ochre:#854312}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f3f6f1;font:16px/1.65 system-ui,"PingFang TC","Noto Sans CJK TC",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main,header,footer{width:min(1140px,93%);margin:auto}
+h1,h2,h3,p,dd,dl{margin:0}
+h1{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.03em;line-height:1.35}
+h2{font-size:1.18rem}h3{font-size:1.07rem;line-height:1.6}
+button,summary,input{font:inherit;cursor:pointer;color:inherit}
+button{padding:7px 13px;border-radius:9px;border:1px solid transparent;background:transparent;font-weight:650}
+button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #cf8416;outline-offset:3px}
+.row,header,nav,.brand{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.row,header{justify-content:space-between}
+header{padding:18px 0}
+.brand{font-size:1.32rem;letter-spacing:-.04em}
+.brand:before{content:"H";background:var(--lime);width:34px;height:34px;display:grid;place-items:center;border-radius:10px}
+small,footer,.note,dd,li{font-size:.9rem;color:var(--muted)}
+small{font-weight:550;letter-spacing:0}
+nav{gap:4px;font-size:.95rem}
+.hero,.grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero,article{padding:clamp(17px,2.1vw,26px);border-radius:16px}
+.hero{background:var(--deep);color:white;align-items:center;grid-template-columns:1fr 1.35fr;gap:25px}
+.hero small{color:var(--lime);display:block;margin-bottom:6px}
+.hero p{color:#f0f7ee;border-left:1px solid #ffffff50;padding-left:25px}
+article{border:1px solid var(--line);background:white}
+#evidence{grid-template-columns:1.2fr 1fr;margin:16px 0}
+ul{padding:0;margin:10px 0 0;list-style:none}
+li+li{margin-top:9px}
+.tag{display:inline-block;color:var(--green);font-weight:700;font-size:.83rem;padding:2px 8px;background:var(--mint);border-radius:6px;margin-right:.6em}
+#gap li{padding-left:12px;border-left:3px solid #d6a354;color:var(--ochre)}
+#gap p{margin-top:8px}
+#lab{margin:16px 0}
+#lab button{font-size:.86rem;color:var(--green);border:1px solid var(--line)}
+#lab .grid{gap:4%;align-items:center;margin:12px 0}
+label{display:grid;grid-template-columns:3em 1fr 3em;align-items:center;min-height:42px;font-weight:600}
+input{width:100%;margin:0;height:30px;accent-color:var(--green)}
+label.active{color:var(--ochre)}
+label.active input{accent-color:#b26322}
+output{text-align:right}
+#result{background:var(--mint);border-radius:12px;padding:14px 18px}
+#formula{color:var(--green);font-weight:700;margin-bottom:5px;font-size:1.1rem}
+#binding{font-weight:700}
+#walk{margin:21px 0 12px}
+.path{border-top:4px solid var(--green)}
+.path h3{margin:12px 0}
+.path .row{justify-content:flex-start;gap:0}
+dl{display:grid;grid-template-columns:5em 1fr;gap:9px 8px;font-size:.93rem}
+dt{font-weight:650}
+dd{min-width:0}
+details{border-top:1px solid var(--line);margin-top:13px;padding-top:10px}
+summary{color:var(--green);font-weight:650}
+details dl{margin-top:12px}
+footer{padding:24px 0}
+@media(max-width:780px){
+header{display:grid;gap:12px}nav{display:grid;grid-template-columns:1fr 1fr}nav button{padding:7px;border-color:var(--line)}
+.grid,.hero,#evidence{grid-template-columns:1fr;gap:12px}
+.hero p{border:0;padding:0}
+#lab .grid{gap:10px}
+dl{display:block}dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<header><b class="brand">Hypogen <small>V20　供應鏈研究</small></b><nav aria-label="切換事件"></nav></header>
+<main>
+<section class="hero" aria-live="polite"><div><small id="stamp"></small><h1>瓶頸在哪裡？<br>誰會受到影響？</h1></div><p id="source"></p></section>
+<section id="evidence" class="grid">
+<article><h2>從原文找線索</h2><ul id="signals"></ul></article>
+<article id="gap"><div class="row"><h2>哪些證據還缺？</h2><span class="tag" id="count"></span></div><p class="note" id="reason"></p><ul id="gaps"></ul></article>
+</section>
+<article id="lab" hidden>
+<div class="row"><h2>試算本月可交付上限 <small>／ 件</small></h2><button id="reset">還原輸入</button></div>
+<div class="grid"><div id="sliders"></div>
+<div id="result" aria-live="polite" aria-atomic="true"><p id="formula"></p><p id="binding"></p><p id="shift"></p></div></div>
+<p class="note" id="assumptions"></p>
+</article>
+<div class="row" id="walk"><h2>比較傳導路徑</h2><small>以原始輸入生成，每條假說都待驗證</small></div>
+<section id="paths" class="grid" aria-label="條件式研究問題"></section>
+</main>
+<footer>離線重播既有模型回答。切換案例與試算均不會連網或重新生成。歷史摘要按當時資料截點展示，未驗證後續結果。</footer>
+<script type="application/json" id="data">{"flow":{"title":"控制器交期","synthetic":true,"date":"2026-12-01","source":"虛構案例。星澄科技供應澄河車業車用控制器，測試工站維修造成交期延長。本月訂單需求 120 件，組裝產能 100 件，測試產能 80 件。澄河車業表示可先動用安全庫存，另有備援廠但尚未完成認證。","search":{"status":"off","calls":0,"web_actions":0,"accepted":0,"focus":"","reason":"未啟用公開補查。僅分析本次輸入與截止前可見資料。"},"signals":[{"code":"constraint","label":"交付或認證瓶頸","signal":"星澄科技供應澄河車業車用控制器，測試工站維修造成交期延長","evidence_id":null},{"code":"channel","label":"庫存與需求","signal":"澄河車業表示可先動用安全庫存，另有備援廠但尚未完成認證","evidence_id":null},{"code":"expansion","label":"擴產與投產","signal":"本月訂單需求 120 件，組裝產能 100 件，測試產能 80 件","evidence_id":null}],"capacity":[{"period":"本月","unit":"件","stages":[{"name":"需求","value":120},{"name":"組裝","value":100},{"name":"測試","value":80}],"binding":["測試"],"next_binding":["組裝"],"throughput":80,"unmet":40,"unlock":20,"formula":"可交付量上限 = min(需求 120、組裝 100、測試 80) = 80 件。只放寬測試，最多增加 100 − 80 = 20 件，接著受組裝限制。","assumption":"輸入待核。假設同期間、同一產品串行生產，各站以成品等值計，沒有庫存、外包或其他限制。上限不代表實際交付或獲利。","evidence_ids":[]}],"chains":[],"paths":[{"kind":"bottleneck","signal":"星澄科技供應澄河車業車用控制器，測試工站維修造成交期延長。本月訂單需求 120 件，組裝產能 100 件，測試產能 80 件","actor":"星澄科技","affected":"澄河車業","product":"車用控制器","mechanism":"輸入待核。若同月同型號依序組裝再測試、以合格件計，無期初庫存、外包或其他限制，當月新增可交付量上限為 min(120,100,80)=80 件，距需求 40 件。若無維修的有效測試量為 T₀，無事件上限為 min(120,100,T₀)。僅恢復測試至至少 100 件最多多出 20 件，之後受組裝限制，仍差 20 件。每多交且認列一件的增量貢獻為實收價減原變動成本及每件額外測試成本。","rival":"若實際釋單不足、組裝合格量未達 80 件或合格品已出站但尚待客戶驗收，當月交付或認列偏低也會出現，恢復測試未必有用。","question":"待核澄河車業是否向星澄科技購買這批控制器供當月裝車。若訂單仍有效，組裝後有多少合格件在等測試？只修復測試能趕在收貨截止前多交多少，下一站是否受組裝量限制？","check":"若星澄科技有公開復工說明，對照維修前正常測試量、復工前後待測積壓與合格出站量，再核澄河車業若公開的同批到貨、驗收及要貨調整。待測堆積隨復工消退且收貨增加才支持測試限制交付。僅有總營收無法區分。","when":"2026 年 12 月維修前後，追至 2027 年 1 月底的補交與驗收","flip":"若正常測試能力也只有 80 件、無有效待測需求，或修復後新增合格件無法趕上收貨截止，撤回當月可追回 20 件的情境。即使可補量，新增貢獻不及額外搶修費亦不增利。","evidence_ids":[],"kind_label":"瓶頸轉移","status_label":"輸入與傳導均待核"},{"kind":"inventory","signal":"星澄科技供應澄河車業車用控制器，測試工站維修造成交期延長。本月訂單需求 120 件，組裝產能 100 件，測試產能 80 件。澄河車業表示可先動用安全庫存","actor":"澄河車業","affected":"星澄科技","product":"車用控制器","mechanism":"輸入待核。相對如期到貨，若澄河車業可用庫存及確定在途量足以覆蓋復工、重測、運輸至可用到貨前的累計耗用，原裝車需求可延續。若其後按原庫存目標向星澄科技補貨，供應方少交的貢獻可能跨月追回。若先缺料且裝車計畫取消，原訂單的可追回量將下降。","rival":"澄河車業也可能因終端需求偏弱而先下修裝車計畫或主動降低安全庫存目標，使存貨足用且未停工，但後續不需等量補庫。","question":"待核該控制器的用途與原定逐日用量。按原排程，澄河車業哪一天首次會耗盡可用料？星澄科技復工後第一批合格品可用到貨日能否趕在此前，之後是否按原目標補庫？","check":"若澄河車業公開缺料或排產說明，核對同料號期初可用件數、逐日原定與實際耗用、確定到貨及補庫安排，並與星澄科技若公開的復工後首批到貨日期比較。對照原排程與實際排程，排除先行減產造成的庫存天數延長。","when":"自事件月首次延遲至恢復供貨後首個補庫週期，最遲查至 2027 年 1 月底","flip":"若原排程下在首批補貨可用前已有累計缺料，推翻庫存足以銜接的假設。若靠下修耗用才撐過且未恢復原補庫目標，撤回等量追回貢獻的估算。","evidence_ids":[],"kind_label":"庫存緩衝","status_label":"輸入與傳導均待核"}],"gaps":[]},"switch":{"title":"掃碼結帳","synthetic":true,"date":"2026-12-01","source":"虛構案例。雲藍商店正在評估以手機掃碼方案替代北岸設備的自助結帳機。試點只覆蓋小額交易，原有終端維護合約仍有效。新方案按交易收費，舊設備按台銷售。","search":{"status":"off","calls":0,"web_actions":0,"accepted":0,"focus":"","reason":"未啟用公開補查。僅分析本次輸入與截止前可見資料。"},"signals":[{"code":"switch","label":"替代與轉單","signal":"雲藍商店正在評估以手機掃碼方案替代北岸設備的自助結帳機","evidence_id":null}],"capacity":[],"chains":[],"paths":[{"kind":"substitute","signal":"雲藍商店正在評估以手機掃碼方案替代北岸設備的自助結帳機","actor":"雲藍商店","affected":"北岸設備","product":"手機掃碼方案","mechanism":"條件待核。若雲藍原向北岸買機台處理小額結帳，改由另一供應商逐筆承接同一任務，且因此取消原本必要的增購，北岸才會少收機台貢獻。若北岸也收取掃碼費，須抵入其新增逐筆貢獻。","rival":"掃碼可能分流其他結帳通道，或由北岸自行提供。終端採購減少也可能來自整體客流回落、同類機台改向別家採購或單純延後換機。","question":"若試點屬實，雲藍向誰購買掃碼服務？新增掃碼筆數中，有多少原由北岸機台處理，且讓雲藍能取消同用途機台採購？","check":"找雲藍具名試點報告與同店採購結果，核對服務收款方、各通道小額筆數、總交易量、終端供應商與後續交期。以同期未試點的相近門市檢查共同需求變化。若僅有總筆數，轉單方向待查。","when":"先核實試點起日，再比同店上線前後等長營業期及截點後一年內首輪換機決議。","flip":"若原機台小額交易未被分流，或全數續買且只改交期，推翻該批由掃碼替代機台的判斷。若北岸收取新費用，改估兩項業務合計貢獻。","evidence_ids":[],"kind_label":"同需求替代","status_label":"輸入與傳導均待核"},{"kind":"bottleneck","signal":"試點只覆蓋小額交易","actor":"待查","affected":"待查","product":"待查","mechanism":"條件待核。若小額資格限制使尖峰仍須保留原機台，日均掃碼增加也未必壓低換機量。若放寬資格，下一個限制可能是例外交易的人工處理能力。只有尖峰可完成筆數足以少用整台設備，才會減少原本需要的機台貢獻，人工成本亦會削弱採用誘因。","rival":"尖峰排隊縮短可能來自客流下降。即使需要的機台減少，門市也可能先消化備機，或因新設備尚未交付而暫時少裝機。","question":"若試點確有限額，放寬後在相同尖峰客流與等候時間要求下，扣除需人工處理或回到機台的交易，能否少用至少一台機器，且節省額超過新增服務與人工成本？","check":"若有公開試點成效報告，對照同店限額調整前後相近尖峰時段的到店筆數、獨立完成筆數、人工例外工時、等候時間及必要開機台數。另查部署說明中的備機調撥與待交機台，避免以裝機數代表需求。","when":"截點後一年內若有資格調整，取調整前後相同星期與時段，並追至下一次設備配置決議。","flip":"若放寬後人工例外排隊增加，或同等服務下仍需原台數，推翻放寬即可減購的推論。若原限額下已能減機，限額不是首要瓶頸。","evidence_ids":[],"kind_label":"瓶頸轉移","status_label":"輸入與傳導均待核"}],"gaps":["未具名的交易對手先保留為待查，需用同一產品的客戶或供應商資料補證。"]},"roku":{"title":"Roku 新機","synthetic":false,"date":"2024-01-03","source":"Roku 發表自有品牌 Pro Series 電視，尺寸 55、65、75 吋，採用 Mini-LED，計畫春季上市，零售價格低於 1,500 美元。既有系列包括 Select 和 Plus。","search":{"status":"off","calls":0,"web_actions":0,"accepted":0,"focus":"","reason":"未啟用公開補查。僅分析本次輸入與截止前可見資料。"},"signals":[{"code":"launch","label":"新品與舊品替代","signal":"Roku 發表自有品牌 Pro Series 電視，尺寸 55、65、75 吋，採用 Mini-LED，計畫春季上市，零售價格低於 1,500 美元","evidence_id":null}],"capacity":[],"chains":[],"paths":[{"kind":"bottleneck","signal":"Roku 發表自有品牌 Pro Series 電視，尺寸 55、65、75 吋，採用 Mini-LED","actor":"Roku","affected":"Pro Series 電視","product":"Mini-LED","mechanism":"條件待核。若無新品便無本系列增量採購。若訂單充足而合格模組不足，放寬該限制後，增量交付仍以整機驗收與配送可用量中較小者為限。每多交付一台可留存的貢獻須扣掉加急、返工或換料成本。","rival":"分尺寸到貨不齊也可能源自通路壓低首批訂貨、消化舊庫存、整機驗收較慢或區域配送排程，未必缺少合格模組。","question":"若技術與尺寸核實，誰向誰採購各尺寸的 Mini-LED 相關模組以完成整機交付？若增加合格模組，已接單但未交付的機台能否通過整機驗收並按期送到通路？","check":"先從官方分型號規格及公開拆機標示核對模組與整機對應，再查可確認供應方的公開交付說明及通路分尺寸預購、到貨和延遲通知。要確認瓶頸須見同批訂單、模組合格交量、整機驗收量與通路收貨先後。若只有到貨日，保留原因未明。","when":"若發表成立，自春季首批預購至首輪補貨，按相同尺寸和批次追蹤。","flip":"若合格模組足以覆蓋未交訂單，或模組增加後仍因整機驗收、配送或未接單而無法增加交付，撤回模組限制推論。若加急成本已耗盡每台貢獻，也不增列利潤。","evidence_ids":[],"kind_label":"瓶頸轉移","status_label":"輸入與傳導均待核"},{"kind":"cannibalization","signal":"Roku 發表自有品牌 Pro Series 電視，尺寸 55、65、75 吋，採用 Mini-LED，計畫春季上市，零售價格低於 1,500 美元。既有系列包括 Select 和 Plus。","actor":"Roku","affected":"Plus","product":"Pro Series 電視","mechanism":"條件待核。若原本會向同一通路購買 Plus 的家庭改買新品，Roku 只增加兩款每台貢獻之差。若原本會買其他品牌，則可增加新品整台貢獻。若僅提前換機，應扣回後期少賣的貢獻。","rival":"新品上架後 Plus 銷量下滑也可能是原定退市、缺貨或整個尺寸級距轉弱。新品首批進貨增加亦可能只是在建立通路庫存。","question":"若兩款均有同尺寸機型，家庭向通路購買新品完成同一換機需求時，放棄的是 Plus、其他品牌同用途電視，還是稍後才會進行的採購？","check":"以官方規格及零售商商品頁確認同用途、成交條件與可交期。若有公開分款零售追蹤或買家次選調查，比較有無引入新品的相近通路在上市前後的 Plus、品牌合計及同尺寸全市場終端台數，核對庫存與後期回落。只有銷售排行或評論數不能判別來源。","when":"若開賣，從上市前可比週追蹤至上市後首個完整季度，將首批鋪貨與後續零售分開。","flip":"若控制缺貨與市場變動後，Plus 維持原有銷量、品牌合計增加且買家次選集中他牌，削弱自家互蝕假設。若增量在後期被等量回落抵銷，改按採購提前估算。","evidence_ids":[],"kind_label":"新舊品互蝕","status_label":"輸入與傳導均待核"}],"gaps":[]},"toyota":{"title":"Toyota 擴廠","synthetic":false,"date":"2023-10-31","source":"Toyota 宣布將再向北卡電池製造廠投資近 80 億美元，計畫新增約 3,000 個職位。這是投資與人力規劃。","search":{"status":"off","calls":0,"web_actions":0,"accepted":0,"focus":"","reason":"未啟用公開補查。僅分析本次輸入與截止前可見資料。"},"signals":[{"code":"expansion","label":"擴產與投產","signal":"Toyota 宣布將再向北卡電池製造廠投資近 80 億美元，計畫新增約 3,000 個職位","evidence_id":null}],"capacity":[],"chains":[],"paths":[{"kind":"upstream","signal":"Toyota 宣布將再向北卡電池製造廠投資近 80 億美元","actor":"北卡電池製造廠","affected":"待查","product":"待查","mechanism":"條件待核。若原案外新增設備須向外部採購，只有淨新增合約中依約完成交付或驗收的部分才可能增加供應方當期收入，扣除安裝、試車與履約成本後才是增量毛利。","rival":"同一筆追加投資也可能流向土建、原合約成本調整或自行施工。供應方整體接單上升也可能是其他客戶共同擴產。","question":"若追加案屬實，誰替北卡廠向哪家供應方採購何種設備、要完成哪道工序？有多少屬原合約之外且需現場驗收的新增訂單？","check":"先查 Toyota 同廠公告與當地公開工程文件中的採購主體、工項及期別，再查具名供應方公開合約或公告的廠址、原約變更額與驗收條款。只有能對上同一工項的淨額才納入，無法配對則留白。","when":"先核對截至 2023-10-31 的舊案及本次公告。若有新增合約，後續按合約載明的交付與驗收期追蹤，日期待核。","flip":"若可核對的追加款全屬既有工程調價且無新增設備訂單，撤銷供應方增量設備銷量假設。若僅驗收延後，改列認列期間。","evidence_ids":[],"kind_label":"上游投入","status_label":"輸入與傳導均待核"},{"kind":"bottleneck","signal":"北卡電池製造廠投資近 80 億美元，計畫新增約 3,000 個職位","actor":"北卡電池製造廠","affected":"待查","product":"電池","mechanism":"條件待核。若已驗收設備因缺熟練人員而少開班，補足人員可增加有效工時。增量交付仍受合格率與買方驗收上限約束，新增合格量的貢獻須超過增聘及訓練成本才能提高利潤。","rival":"買方去庫存、延後拉貨或設備尚未通過驗收，均可同時造成招募放慢與出貨偏低。職位目標也可能含不直接操作設備的人員。","question":"若增聘計畫屬實，哪一批職位負責電池生產的哪道工序？在設備可用且買方有待交訂單時，補足合格人員後每班合格交付量是否增加，下一道限制是測試能力還是買方驗收？","check":"比對同廠公開徵才與培訓資料、Toyota 投產更新及可取得的買方交付說明。按同一批產線對齊到任與合格人數、實開班次、合格產出、待驗存量及買方拉貨。僅有職缺數無法辨識瓶頸。","when":"若計畫核實，自各批設備可用起，比較補員前後相同長度的營運期，並追至首批買方驗收。節點及細項公開性待核。","flip":"若補員前排班已足、合格品持續積存且買方縮減拉貨，應撤銷補員可增交付的假設。若補員後只增加待驗量，須改估驗收時程及單位人力成本。","evidence_ids":[],"kind_label":"瓶頸轉移","status_label":"輸入與傳導均待核"}],"gaps":["未具名的交易對手先保留為待查，需用同一產品的客戶或供應商資料補證。"]}}</script>
+<script>
+const cases=JSON.parse(document.getElementById('data').textContent);
+const get=id=>document.getElementById(id);
+function add(parent,tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  parent.append(node);
+  return node;
+}
+function lab(capacity){
+  const {stages,assumption}=capacity;
+  get('assumptions').textContent=assumption+' 滑桿僅影響試算。';
+  get('sliders').replaceChildren();
+  const controls=stages.map(({name,value})=>{
+    const label=add(get('sliders'),'label',name);
+    const input=add(label,'input');
+    Object.assign(input,{type:'range',min:0,max:200,step:1,value});
+    input.setAttribute('aria-label',name+'（件）');
+    input.oninput=update;
+    return {name,label,input,value,output:add(label,'output')};
+  });
+  function update(){
+    const values=controls.map(c=>Number(c.input.value));
+    const limit=Math.min(...values);
+    const ranked=[...values].sort((a,b)=>a-b);
+    controls.forEach((c,i)=>{
+      c.label.classList.toggle('active',values[i]===limit);
+      c.output.textContent=values[i];
+    });
+    const names=n=>controls.filter((_,i)=>values[i]===n).map(c=>c.name).join('、');
+    get('formula').textContent='min('+values.join(', ')+') = '+limit+' 件　缺口 '+(values[0]-limit)+' 件';
+    const tie=ranked[1]===limit;
+    get('binding').textContent=(tie?'共同限制為':'目前限制為')+names(limit)+'。';
+    const next=ranked.find(n=>n>limit);
+    const joint=tie?'單獨提高一項，上限增加 0 件。':'';
+    get('shift').textContent=joint+(next===undefined?'三項都提高，上限才會增加。':
+        (tie?'同步提高':'只提高')+names(limit)+'，最多可多交 '+(next-limit)+' 件。超過 '+next+' 件後改由'+names(next)+'限制。');
+  }
+  get('reset').onclick=()=>{controls.forEach(c=>c.input.value=c.value);update()};
+  update();
+}
+function show(key){
+  const record=cases[key];
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.value===key));
+  get('stamp').textContent=(record.synthetic?'虛構情境':'歷史事件摘要')+'　／　資料截點 '+record.date;
+  get('source').textContent=record.source;
+  get('count').textContent='外部搜尋 '+record.search.calls+' 次';
+  get('reason').textContent=record.search.reason;
+  for(const id of ['signals','gaps','paths'])get(id).replaceChildren();
+  for(const s of record.signals){
+    const li=add(get('signals'),'li');
+    add(li,'span',s.label,'tag');
+    li.append(s.signal);
+  }
+  if(!record.signals.length)add(get('signals'),'li','未辨識到明確的供應鏈訊號。');
+  for(const gap of record.gaps)add(get('gaps'),'li',gap);
+  if(!record.gaps.length)add(get('gaps'),'li','目前僅有輸入敘述。各路徑需要的驗證資料列於下方。');
+  get('lab').hidden=key!=='flow';
+  if(key==='flow')lab(record.capacity[0]);
+  for(const p of record.paths){
+    const card=add(get('paths'),'article',undefined,'path');
+    const head=add(card,'div',undefined,'row');
+    add(head,'span',p.kind_label,'tag');
+    add(head,'small',p.status_label);
+    add(card,'h3',p.question);
+    const fields=(parent,items)=>{
+      const list=add(parent,'dl');
+      for(const [title,value] of items){add(list,'dt',title);add(list,'dd',value)}
+    };
+    fields(card,[['其他解釋',p.rival],['如何區分',p.check]]);
+    const more=add(card,'details');
+    add(more,'summary','查看傳導假設、觀察期與推翻條件');
+    fields(more,[['原文線索',p.signal],['事件主體',p.actor],['影響對象',p.affected],
+      ['產品',p.product],['傳導假設',p.mechanism],['觀察期',p.when],['何時改判',p.flip]]);
+  }
+  if(!record.paths.length)add(get('paths'),'p','沒有通過檢核的傳導路徑。');
+}
+for(const [key,c] of Object.entries(cases)){
+  const b=add(document.querySelector('nav'),'button',c.title);
+  b.value=key;
+  b.onclick=()=>show(key);
+}
+show('flow');
+</script>
+</body>
+</html>

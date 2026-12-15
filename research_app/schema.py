@@ -496,6 +496,7 @@ MAX_PERSPECTIVES = 12
 
 
 class Event(Schema):
+    industry: bool = Field(default=False, strict=True)
     perspective_count: int = Field(default=0, ge=0, le=MAX_PERSPECTIVES, strict=True)
     event_text: Nonempty
     as_of: AwareDatetime
@@ -510,6 +511,13 @@ class Event(Schema):
     financial_inputs: FinancialInputs | None = None
     reported_calculations: list[ReportedCalculation] = Field(default_factory=list, max_length=12)
     earnings_plan: EarningsPlan | None = None
+
+    @model_serializer(mode="wrap")
+    def preserve_published_events(self, handler):
+        data = handler(self)
+        if not self.industry:
+            data.pop("industry", None)
+        return data
 
     @model_validator(mode="after")
     def check_documents(self):

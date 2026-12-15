@@ -103,8 +103,16 @@ class Store:
     def result(row):
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
-    def create(self, event, adapter):
+    def create(self, event, adapter, *, live_now=False):
+        supply_mode = adapter.identity.get("prompt_version") == 20
+        if supply_mode:
+            from .supply_search import POLICY, enrich
+
+        if live_now and (not supply_mode or event.search_mode != "live" or event.documents):
+            raise ValueError("浮動截止時間僅用於 V20 公開文字補查")
         payload = event.model_dump(mode="json")
+        if event.industry and getattr(adapter, "prompt_version", None) not in (18, 19):
+            raise AdapterError("請切換至 V18 或 V19 再開啟產業關係探索。")
         if not event.perspective_count:
             payload.pop("perspective_count")
         if payload.get("earnings_plan") is None:
@@ -126,6 +134,7 @@ class Store:
                 if reference["provider"] is None:
                     reference.pop("provider")
         request_key = hashlib.sha256(encode({
+            **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
             "event": payload, "adapter": adapter.identity, "formula_version": FORMULA_VERSION,
             "report_version": REPORT_VERSION,
             "discovery_version": DISCOVERY_VERSION if event.search_mode != "off" else None,
@@ -138,7 +147,14 @@ class Store:
         if existing:
             return self.result(existing)
         discovery = None
-        if event.search_mode != "off":
+        if supply_mode:
+            event, search = enrich(self, event, adapter, live_now=live_now)
+            discovery = {"mode": event.search_mode, "rounds": [], "search": search}
+            payload = event.model_dump(mode="json")
+            if search["status"] in ("in_flight", "failed", "unavailable"):
+                # Publish a conditional report, but never make a transient outage permanent.
+                request_key = uuid4().hex
+        elif event.search_mode != "off":
             found, discovery = collect(event, adapter)
             event = event.model_copy(update={"documents": event.documents + found})
             payload = event.model_dump(mode="json")
@@ -592,6 +608,8 @@ class Store:
                 result.update(shortlist_fields(self.revision(report_id, result["child_revision"])))
             return result
 
+        if "supply_research" in parent:
+            return finish_initial()
         if question.evidence_search == "off" or not initial["gaps"]:
             return finish_initial()
         event = self.event(report_id)

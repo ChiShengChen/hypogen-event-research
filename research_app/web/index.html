@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
-  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-v19">
-  <script type="module" src="/workbench-assets/app.js?v=20261215-v19"></script>
+  <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-industry-v20">
+  <script type="module" src="/workbench-assets/app.js?v=20261215-industry-v20"></script>
 </head>
 <body>
 <div class="shell">
@@ -131,9 +131,27 @@
         <option value="v17">V17 · 四立場獨立生成與交叉覆核（實驗）</option>
         <option value="v18">V18 · 從新聞與財報自動提問（實驗）</option>
         <option value="v19">V19 · 自動提問與競爭解釋檢驗（實驗）</option>
+        <option value="v20">V20 · 供應鏈、替代機會與產能瓶頸（實驗）</option>
       </select>
+      <div id="industry-options" hidden>
+        <label class="checkbox"><input type="checkbox" id="industry-enabled">
+          <span>探索產業關係</span></label>
+        <p class="form-note" id="industry-note"></p>
+        <div id="industry-public" hidden>
+          <label class="checkbox"><input type="checkbox" id="industry-search">
+            <span>另外搜尋公開來源（僅限可公開的純文字）</span></label>
+          <div id="industry-replay" hidden>
+            <p class="form-note">文字會用於外部搜尋。歷史回放以公告日的 UTC 日末為準，請核對後續修訂。檔案與網址不會啟用補搜。</p>
+            <label for="industry-day">查核至哪一天（UTC）</label>
+            <input id="industry-day" type="date">
+            <label for="industry-domains">官方來源網域（最多八個，以逗號分隔）</label>
+            <input id="industry-domains" value="sec.gov" placeholder="例如 sec.gov, asml.com">
+          </div>
+        </div>
+      </div>
       <p class="form-note" id="profile-note" hidden>V17 假說階段最多呼叫五次。搜尋、財務推導與額外提問另計。請提供有日期的公開揭露或啟用搜尋。</p>
       <p class="form-note" id="discrimination-note" hidden>V19 先檢查同一結果能否支持不同解釋。必要時會加查第二項指標，仍無法區分的問題會列為待補資料。</p>
+      <p class="form-note" id="supply-note" hidden>V20 先分析供應鏈與交付限制。預設不額外搜尋，原文仍會交給模型分析。輸入網址時會讀取指定頁面。</p>
       <p class="form-note" id="auto-json-note" hidden>系統會依事件證據自動設計問題。請使用事件 JSON 指定歷史截止時間和公開原文。</p>
     </div>
     <div id="simple-input">
@@ -146,6 +164,17 @@
           <input id="auto-pdf" type="file" accept=".pdf,application/pdf" aria-describedby="auto-note">
         </div>
         <p id="auto-note" class="form-note">上限為 60,000 字元或 5 MiB 的 PDF。網址限允許的公開來源。以取得時間為截止點，內容會交給目前模型分析，仍需核對原文。</p>
+        <fieldset id="v20-opt-in" hidden disabled>
+          <label class="checkbox">
+            <input type="checkbox" id="v20-search" aria-describedby="v20-search-note" autocomplete="off">
+            只在公開事件有關鍵缺口時補查
+          </label>
+          <p class="small" id="v20-search-note">勾選後，公開事件文字可交給搜尋模型補查，限用指定來源網域。請勿提交非公開資料。</p>
+          <div id="v20-domain-row" hidden>
+            <label for="v20-domains">允許來源網域（以逗號分隔）</label>
+            <input id="v20-domains" value="sec.gov" placeholder="sec.gov, example.com" disabled required>
+          </div>
+        </fieldset>
         <div class="auto-limit-row">
           <label for="auto-limit">最多幾題？<small>依可查核的機制決定實際題數。</small></label>
           <input id="auto-limit" type="number" min="1" max="6" step="1" value="6" required>

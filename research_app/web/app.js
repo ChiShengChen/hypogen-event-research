@@ -19,8 +19,8 @@ const state = { report: null, tab: "overview", action: "question", busy: false, 
 let pendingExercise = null;
 let previewSelection = null;
 const modes = { fixture: "公開資料預覽", codex: "Codex CLI", live: "模型 API" };
-const profiles = [12, 16, 17, 18, 19];
-const automaticProfiles = ["v18", "v19"];
+const profiles = [12, 16, 17, 18, 19, 20];
+const automaticProfiles = ["v18", "v19", "v20"];
 const directions = { long_if: "條件式偏多", short_if: "條件式偏空", watch: "觀察" };
 const stances = { bull: "多方", bear: "空方", wait: "觀望" };
 const roles = { upstream: "上游", downstream: "下游", alternative: "替代與同業" };
@@ -477,6 +477,63 @@ function researchQuestion(row, tied) {
   return item;
 }
 
+function industryBlock(graph, selected) {
+  const box = node("section", null, "industry-map");
+  box.setAttribute("aria-label", "產業關係探索");
+  const routes = graph.routes;
+  const names = routes.filter(r => r.basis === "mention").length;
+  box.append(heading("產業關係探索", names + " 條具名線索 · " + (routes.length - names) + " 條角色假設"),
+    node("p", graph.notice, "small"));
+  for (const gap of graph.gaps) box.append(node("p", gap, "notice"));
+  if (!routes.length) return box;
+  const controls = node("div", null, "industry-tabs");
+  const list = node("div", null, "industry-paths");
+  const picks = new Set(selected.map(row => row.route_id));
+  for (const [kind, title] of [["all", "所有路徑"], ["mention", "具名線索"], ["role", "角色假設"]]) {
+    const button = node("button", title);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(kind === "all"));
+    if (kind !== "all" && !routes.some(r => r.basis === kind)) button.disabled = true;
+    button.addEventListener("click", () => {
+      for (const tab of controls.children) tab.setAttribute("aria-pressed", String(tab === button));
+      for (const row of list.children) row.hidden = kind !== "all" && row.dataset.basis !== kind;
+    });
+    controls.append(button);
+  }
+  for (const r of routes) {
+    const card = node("details", null, "industry-path");
+    card.dataset.basis = r.basis;
+    const title = node("summary");
+    const q = r.check;
+    const trail = node("span", null, "industry-trail");
+    for (const [index, name] of r.path.entries()) {
+      if (index) trail.append(node("span", "→", "industry-arrow"));
+      trail.append(node("span", name));
+    }
+    title.append(node("strong", r.label), trail,
+      node("small", (r.basis === "mention" ? "具名待核" : "角色假設") + (picks.has(r.id) ? " · 入選" : "")));
+    card.append(title, node("h3", q.question), fields([
+      ["競爭解釋", q.rival], ["查核", q.metric + " · " + q.period], ["公開來源", q.source],
+      ["交叉核對", r.cross_check],
+      ...(graph.priority_slots ? [["大於零", q.update], ["零或負值", q.alternative_update]] :
+        [["限制", "這條線索尚未通過反證查核，不能單憑指標正負改判。"]]),
+      ["損益翻轉", q.profit_flip],
+    ]));
+    if (r.evidence_ids.length) card.append(evidenceLinks(r.evidence_ids));
+    const ask = node("button", "帶入追問欄", "button quiet");
+    ask.type = "button";
+    ask.addEventListener("click", () => {
+      selectAction("question");
+      $("#question").value = q.question;
+      $("#question").focus();
+    });
+    card.append(ask);
+    list.append(card);
+  }
+  box.append(controls, list);
+  return box;
+}
+
 function autoQuestionBlock(auto) {
   const section = node("section", null, "auto-questions");
   section.id = "auto-questions";
@@ -486,6 +543,10 @@ function autoQuestionBlock(auto) {
       "輸入內容尚未核實。下列問題與試算均以輸入成立為前提。", "auto-basis"));
   if (auto.discrimination) {
     section.append(node("p", "只在列出的假設與兩種解釋下判讀。資料缺漏時暫不改判，觀察結果也無法單獨證明因果。", "small"));
+  }
+  if (auto.industry) {
+    section.append(industryBlock(auto.industry, auto.selected),
+      heading("優先查核", auto.discrimination ? "僅列通過反證查核的問題" : "產業問題預留 " + auto.industry.priority_slots + " 題，空缺可遞補"));
   }
   if (auto.selected.length) {
     section.append(node("p", "順位反映查核優先度，無法推估交易報酬。" +
@@ -564,7 +625,121 @@ function autoQuestionBlock(auto) {
   return section;
 }
 
+function supplyFollowUp(question) {
+  const fill = node("button", "帶入追問欄", "button quiet");
+  fill.type = "button";
+  fill.addEventListener("click", () => {
+    selectAction("question");
+    $("#question").value = question;
+    $("#question").focus();
+  });
+  return fill;
+}
+
+function capacityBlock(row) {
+  const block = node("article", null, "auto-card capacity-summary");
+  const gate = row.binding.join("、");
+  block.append(node("h3", row.period + " · " + gate + "限制交付上限"));
+  const maximum = Math.max(1, ...row.stages.map(stage => stage.value));
+  for (const stage of row.stages) {
+    const line = node("div", null, "capacity-line");
+    const bar = node("span", null, "capacity-track");
+    const value = node("span");
+    value.style.width = (100 * stage.value / maximum) + "%";
+    bar.append(value);
+    line.classList.toggle("binding", row.binding.includes(stage.name));
+    line.append(node("span", stage.name), bar, node("span", numberText(stage.value) + " " + row.unit));
+    block.append(line);
+  }
+  const totals = node("div", null, "capacity-totals");
+  for (const [label, value] of [["可交付上限", row.throughput], ["需求缺口", row.unmet], ["放寬單站最多可增", row.unlock]]) {
+    const cell = node("div");
+    cell.append(node("span", label), node("strong", numberText(value) + " " + row.unit));
+    totals.append(cell);
+  }
+  block.append(totals);
+  if (row.next_binding?.length) block.append(node("p", "下一個限制　" + row.next_binding.join("、")));
+  block.append(node("p", row.assumption, "small"));
+  const details = node("details");
+  details.append(node("summary", "查看試算依據"), node("p", row.formula));
+  if (row.evidence_ids.length) details.append(evidenceLinks(row.evidence_ids));
+  else details.append(node("p", "根據待核輸入試算。", "small"));
+  block.append(details, supplyFollowUp(`${row.period}的交付量受${gate}限制。若只調整一個環節，還缺哪些條件才能增加實際交付與毛利？`));
+  return block;
+}
+
+function supplyResearchBlock(supply) {
+  const { search, paths, capacity, chains = [], gaps } = supply;
+  const section = node("section", null, "auto-questions supply-research");
+  section.id = "supply-research";
+  section.append(heading("供應鏈與瓶頸", `${paths.length} 條影響路徑`));
+  const audit = node("div", null, "auto-basis");
+  const states = {
+    history: "歷史回放", local: "可依輸入試算", covered: "已有查核線索",
+    quiet: "暫無補查需求", unavailable: "無法補查",
+    hit: "沿用快取來源", negative_hit: "前次未找到資料，暫不重查", searched: "已補查",
+    empty: "補查無結果", failed: "補查未完成", in_flight: "同一事件補查中",
+    past_cutoff: "已過查核時點", off: "未開啟補查",
+  };
+  audit.append(node("strong", states[search.status] || (search.calls ? "補查紀錄" : "未補查")),
+    node("p", search.reason));
+  if (search.focus) audit.append(node("p", "查核重點　" + search.focus));
+  audit.append(node("p", `建稿時 · 補查 ${search.calls} 輪 · 網頁操作 ${search.web_actions} 次 · 採用 ${search.accepted} 份來源`, "small"));
+  if (search.domains?.length) audit.append(node("p", "限定網域　" + search.domains.join("、"), "small"));
+  if (search.source_ids?.length) audit.append(evidenceLinks(search.source_ids));
+  if (search.expires_at) audit.append(node("p", "補查快取到期時間　" + new Date(search.expires_at).toLocaleString("zh-TW"), "small"));
+  if (supply.signals?.length) {
+    const hints = node("details");
+    hints.append(node("summary", "查看觸發線索的字句"));
+    hints.append(node("p", "系統從輸入與可見資料比對用語。請查核它是否指向本次事件、同一產品和期間。", "small"));
+    const shown = new Set();
+    for (const signal of supply.signals) {
+      const key = JSON.stringify([signal.evidence_id, signal.signal]);
+      if (shown.has(key)) continue;
+      shown.add(key);
+      const labels = supply.signals.filter(s => s.evidence_id === signal.evidence_id && s.signal === signal.signal);
+      hints.append(node("strong", labels.map(s => s.label).join("、")), node("p", signal.signal));
+      hints.append(signal.evidence_id ? evidenceLinks([signal.evidence_id]) : node("p", "輸入待核", "small"));
+    }
+    audit.append(hints);
+  }
+  section.append(audit);
+  for (const row of capacity) section.append(capacityBlock(row));
+  for (const path of paths) {
+    const card = node("article", null, "auto-card supply-path");
+    const head = node("div", null, "auto-head");
+    head.append(node("span", path.kind_label, "auto-rank"), node("span", path.product, "auto-stance"),
+      node("span", path.status_label, "badge"));
+    card.append(head, node("h3", path.question), node("p", [path.actor, path.affected].join(" → "), "supply-flow"),
+      fields([["事件線索", path.signal], ["如何查核", path.check], ["查核期間", path.when]]));
+    const details = node("details");
+    details.append(node("summary", "比較解釋與損益條件"),
+      fields([["影響機制", path.mechanism], ["競爭解釋", path.rival], ["損益翻轉", path.flip]]));
+    if (path.evidence_ids.length) card.append(evidenceLinks(path.evidence_ids));
+    else details.append(node("p", "尚無原文引證，需核對關係與事件曝險。", "small"));
+    card.append(details, supplyFollowUp(path.question));
+    section.append(card);
+  }
+  if (chains.length) section.append(heading("跨環節追查"));
+  for (const chain of chains) {
+    const item = node("article", null, "auto-card");
+    item.append(node("p", chain.route, "supply-flow"), node("h3", chain.question));
+    if (chain.evidence_ids.length) item.append(evidenceLinks(chain.evidence_ids));
+    item.append(supplyFollowUp(chain.question));
+    section.append(item);
+  }
+  if (gaps.length) {
+    const missing = node("details", null, "item auto-audit");
+    missing.open = !paths.length;
+    missing.append(node("summary", `供應鏈資料缺口 · ${gaps.length} 項`));
+    for (const gap of gaps) missing.append(node("p", gap, "form-note"));
+    section.append(missing);
+  }
+  return section;
+}
+
 function renderOverview(body, report) {
+  if (report.supply_research) body.append(supplyResearchBlock(report.supply_research));
   const auto = report.auto_questions;
   if (auto) {
     body.append(autoQuestionBlock(auto));
@@ -609,9 +784,11 @@ function renderOverview(body, report) {
 }
 
 function renderSupply(body, report) {
-  body.append(opportunityBlock(report));
+  if (report.supply_research) body.append(supplyResearchBlock(report.supply_research));
+  if (!report.supply_research || report.assessment?.trade_opportunities?.length) body.append(opportunityBlock(report));
   body.append(businessLinkageBlock(report, "counterparty"));
   const companies = report.assessment?.supply_chain || [];
+  if (report.supply_research && !companies.length) return;
   body.append(heading("供應鏈公司", `${companies.length} 家`));
   if (!companies.length) body.append(node("p", "本版本沒有可列名的公司關係。", "notice"));
   const items = node("div", null, "cards");
@@ -1150,8 +1327,10 @@ function renderReport(report) {
   scenario.disabled = !inputs;
   scenario.title = inputs ? "" : "此報告未提供財務情境參數";
   $("#scenario-note").textContent = inputs ? `目前為 ${numberText(inputs.lots)} 批。重算將另存子版。` : "";
-  const searchable = state.config.mode === "codex" && Boolean(report.discovery);
+  const searchable = state.config.mode === "codex" && Boolean(report.discovery) &&
+    promptVersion !== 20 && !report.supply_research;
   $("#auto-search").disabled = !searchable;
+  $("#auto-search").hidden = !searchable;
   $("#search-label").textContent = searchable ? "必要時補搜證據" : "此版本使用既有證據";
   if (!inputs) selectAction("question");
   $("#answer").replaceChildren();
@@ -1266,6 +1445,33 @@ function showDialog(payload, exercise = null) {
   $("#event-dialog").showModal();
 }
 
+function industryOptions() {
+  const mode = $("#generation").value || state.config.generation;
+  const visible = mode === "v18" || mode === "v19";
+  $("#industry-note").textContent = mode === "v19" ?
+    "全部路徑列為探索線索，只有另外通過反證查核的問題才能入選。" :
+    "優先保留約一半名額給產業問題，所有線索都可展開。";
+  $("#industry-options").hidden = !visible;
+  const publicText = visible && $("#industry-enabled").checked && !$("#simple-input").hidden &&
+    state.config.mode === "codex" && !$("#auto-pdf").files.length &&
+    !/^[a-z][a-z0-9+.-]*:\/\//i.test($("#intake").value.trim());
+  $("#industry-public").hidden = !publicText;
+  if (!publicText) $("#industry-search").checked = false;
+  const search = publicText && $("#industry-search").checked;
+  $("#industry-replay").hidden = !search;
+  for (const id of ["#industry-day", "#industry-domains"]) {
+    $(id).disabled = !search;
+    $(id).required = search;
+  }
+  const day = $("#industry-day");
+  day.max = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  if (!day.value) day.value = day.max;
+}
+
+for (const field of ["#industry-enabled", "#industry-search", "#intake"]) {
+  $(field).addEventListener("input", industryOptions);
+}
+
 async function automaticInput() {
   const max_questions = $("#auto-limit").valueAsNumber;
   const text = $("#intake").value.trim();
@@ -1289,6 +1495,13 @@ async function automaticInput() {
     return { url: text, max_questions };
   }
   if ([...text].length > 60000) throw new Error("請貼上不超過 60,000 字元的內容。");
+  if (canSearchSupply() && $("#v20-search").checked) {
+    const domains = $("#v20-domains").value.split(/[,，]/).map(domain => domain.trim().toLowerCase());
+    if (domains.length > 8 || domains.some(domain => !/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(domain))) {
+      throw new Error("請填寫 1 至 8 個有效來源網域，例如 sec.gov，不含網址路徑。");
+    }
+    return { text, max_questions, public_domains: [...new Set(domains)] };
+  }
   return { text, max_questions };
 }
 
@@ -1395,7 +1608,21 @@ $("#search-mode").addEventListener("change", (event) => {
     : "以公告日期的 UTC 日末作為歷史可得時點代理。";
 });
 const originalPlaceholder = $("#intake").placeholder;
+function canSearchSupply() {
+  const mode = $("#generation").value || state.config.generation;
+  return mode === "v20" && state.config.mode === "codex" && !$("#simple-input").hidden &&
+    !$("#auto-pdf").files.length && !/^[a-z][a-z\d+.-]*:\/\//i.test($("#intake").value.trim());
+}
+
+function updateSupplySearch() {
+  const enabled = canSearchSupply();
+  $("#v20-opt-in").hidden = $("#v20-opt-in").disabled = !enabled;
+  if (!enabled) $("#v20-search").checked = false;
+  $("#v20-domain-row").hidden = $("#v20-domains").disabled = !enabled || !$("#v20-search").checked;
+}
+
 function showProfileNote() {
+  industryOptions();
   const mode = $("#generation").value || state.config.generation;
   const simple = !$("#simple-input").hidden;
   const autoQuestions = automaticProfiles.includes(mode);
@@ -1403,8 +1630,10 @@ function showProfileNote() {
   const classic = simple && !automatic;
   $("#profile-note").hidden = mode !== "v17";
   $("#discrimination-note").hidden = mode !== "v19";
+  $("#supply-note").hidden = mode !== "v20";
   $("#auto-json-note").hidden = !autoQuestions || simple;
   $("#auto-input").hidden = $("#auto-input").disabled = !automatic;
+  updateSupplySearch();
   $("#classic-input").hidden = $("#classic-input").disabled = !classic;
   $("#intake-label").textContent = automatic ? "新聞、財報文字或一個 HTTPS 網址" : "事件敘述";
   $("#intake").placeholder = automatic ? "直接貼上原文或網址，系統會辨識標的、拆解損益並提出問題。" : originalPlaceholder;
@@ -1420,6 +1649,8 @@ function showProfileNote() {
   });
 }
 $("#generation").addEventListener("change", showProfileNote);
+$("#intake").addEventListener("input", updateSupplySearch);
+$("#v20-search").addEventListener("change", updateSupplySearch);
 $("#auto-pdf").addEventListener("change", showProfileNote);
 $("#auto-remove").addEventListener("click", () => {
   $("#auto-pdf").value = "";
@@ -1435,7 +1666,20 @@ $("#event-form").addEventListener("submit", (event) => {
     const auto = !$("#auto-input").hidden;
     $("#event-progress").hidden = false;
     try {
-      await submitEvent(auto ? await automaticInput() : eventInput(), exercise, generation, auto);
+      let payload = auto ? await automaticInput() : eventInput();
+      const industry = !$("#industry-options").hidden && $("#industry-enabled").checked;
+      if (industry) payload.industry = true;
+      let quick = auto;
+      if (auto && industry && $("#industry-search").checked) {
+        if (!payload.text || state.config.mode !== "codex") throw new Error("公開搜尋只接受可分享的純文字。");
+        const domains = $("#industry-domains").value.split(/[,，]/).map(x => x.trim()).filter(Boolean);
+        if (!domains.length || domains.length > 8) throw new Error("請填一至八個官方網域。");
+        payload = {event_text: payload.text, industry: true, perspective_count: payload.max_questions,
+          search_mode: "historical_replay", search_domains: domains,
+          as_of: $("#industry-day").value + "T23:59:59Z"};
+        quick = false;
+      }
+      await submitEvent(payload, exercise, generation, quick);
     } finally {
       $("#event-progress").hidden = true;
     }
@@ -1447,7 +1691,7 @@ $("#question-form").addEventListener("submit", (event) => {
   event.preventDefault();
   perform(() => ask({
     question: $("#question").value.trim(),
-    evidence_search: $("#auto-search").checked ? "auto" : "off",
+    evidence_search: !$("#auto-search").disabled && $("#auto-search").checked ? "auto" : "off",
   }), "正在查閱證據與回答…");
 });
 $("#scenario-form").addEventListener("submit", (event) => {

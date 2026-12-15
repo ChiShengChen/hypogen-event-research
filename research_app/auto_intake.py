@@ -1,4 +1,4 @@
-"""Bounded, unverified inputs for V18. Intake never creates a disclosure or runs search."""
+"""Bounded, unverified inputs. Only V20 public text can opt in to a downstream lookup."""
 
 import base64
 import binascii
@@ -13,6 +13,7 @@ import socket
 import ssl
 import subprocess
 import sys
+from typing import Annotated
 from urllib.parse import quote, urlsplit
 
 from pydantic import AwareDatetime, Field, model_validator
@@ -31,18 +32,27 @@ HOSTS = frozenset("""
 """.split())
 
 
+PublicDomain = Annotated[
+    str, Field(pattern=r"^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$", max_length=253)
+]
+
+
 class AutoInput(Schema):
+    industry: bool = Field(default=False, strict=True)
     text: str | None = Field(default=None, min_length=1, max_length=MAX_TEXT)
     url: str | None = Field(default=None, min_length=1, max_length=2048)
     pdf_base64: str | None = Field(default=None, min_length=1, max_length=MAX_BASE64)
     filename: str | None = Field(default=None, min_length=1, max_length=255)
     as_of: AwareDatetime | None = None
     max_questions: int = Field(default=6, ge=1, le=6, strict=True)
+    public_domains: list[PublicDomain] = Field(default_factory=list, max_length=8)
 
     @model_validator(mode="after")
     def check_input(self):
         if sum(v is not None for v in (self.text, self.url, self.pdf_base64)) != 1:
             raise ValueError("請選擇一種來源，貼上文字、公告網址或上傳 PDF。")
+        if self.public_domains and (not self.text or self.as_of is not None):
+            raise ValueError("公開補查只適用於未指定歷史日期的公開事件文字。")
         if self.filename and not self.pdf_base64:
             raise ValueError("檔名只適用於 PDF。")
         if self.url and self.as_of is not None:
@@ -220,8 +230,10 @@ def to_event(payload: AutoInput) -> Event:
     return Event(
         event_text=f"【{label}】\n{body.strip()}",
         as_of=cutoff,
+        industry=payload.industry,
         perspective_count=payload.max_questions,
-        search_mode="off",
+        search_mode="live" if payload.public_domains else "off",
+        search_domains=payload.public_domains,
     )
 
 

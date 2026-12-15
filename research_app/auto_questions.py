@@ -223,7 +223,31 @@ def compile_batch(batch, data, limit):
                 continue
             row["audit"] = audit
         good.append(row)
-    result = select(good, limit)
+    graph = data.get("industry")
+    if graph:
+        from .industry import probe, select_mixed
+
+        # V19 may use these leads to generate a test, never to bypass its audit.
+        slots = 0 if tested else (limit + 1) // 2
+        routes = []
+        for route in graph["routes"]:
+            check = probe(route)
+            if tested:
+                # Display and pass along the proposed check without a decision or a sign rule.
+                check = {k: check[k] for k in ("route_id", "stance", "question", "rival", "metric",
+                                               "period", "source", "profit_flip", "evidence_ids")}
+            routes.append(dict(route, check=check))
+            if not tested:
+                reason = rejection(check, data)
+                if reason:
+                    rejected.append(dict(question=check["question"], reason=reason))
+                else:
+                    good.append(check)
+        result = select(good, limit) if tested else select_mixed(good, limit, slots)
+        result["industry"] = dict(graph, priority_slots=slots, routes=routes)
+        result["model_candidate_count"] = len(batch.candidates)
+    else:
+        result = select(good, limit)
     if tested:
         pending = discrimination.leads(provisional, result, limit)
         result.update(discrimination=True, pending=pending)
@@ -246,26 +270,40 @@ def compile_batch(batch, data, limit):
         finance=data["finance"],
         market=data["market"],
         gaps=gaps,
-        candidate_count=len(batch.candidates),
+        candidate_count=len(batch.candidates) + (len(graph["routes"]) if graph and not tested else 0),
         reviewed_count=len(data["reviewed"]),
         limit=limit,
         action="stop" if not result["selected"] else "research",
     )
 
 
-def attach(report, adapter, requested):
+def attach(report, adapter, requested, *, industry_mode=False):
     from .adapters import AdapterError
 
     limit = min(requested or 6, 6)
-    data = context(report, limit)
-    if getattr(adapter, "prompt_version", None) == 19:
-        from . import discrimination
+    version = getattr(adapter, "prompt_version", None)
+    if version == 20:
+        from . import supply_research
 
-        batch = adapter._generate(discrimination.TestedBatch, discrimination.PROMPT, data)
+        data = supply_research.packet(report, limit)
+        batch = adapter._generate(supply_research.SupplyBatch, supply_research.PROMPT, data)
     else:
-        batch = adapter._generate(AutoBatch, PROMPT, data)
+        data = context(report, limit)
+        schema, instruction = AutoBatch, PROMPT
+        if version == 19:
+            from . import discrimination
+
+            schema, instruction = discrimination.TestedBatch, discrimination.PROMPT
+        if industry_mode:
+            from . import industry
+
+            data["industry"] = industry.discover(report)
+            instruction += industry.PROMPT
+        batch = adapter._generate(schema, instruction, data)
     if len(batch.candidates) > data["candidate_limit"]:
         raise AdapterError("候選問題超過指定上限，請檢查生成結果。")
+    if version == 20:
+        supply_research.attach(report, data, batch, limit)
     auto = compile_batch(batch, data, limit)
     report["auto_questions"] = auto
     report["perspective_questions"] = [project(row) for row in auto["selected"]]
@@ -351,4 +389,8 @@ def lines(auto):
                     "",
                 ]
             )
+    if auto.get("industry"):
+        from .industry import lines as industry_lines
+
+        out.extend(industry_lines(auto["industry"]))
     return out
