@@ -1,0 +1,3702 @@
+{
+  "fingerprint": "7715fb66185908acbda99821f52f78f8a7be526c725f932085352f6051b549c4",
+  "cases": {
+    "AAPL": {
+      "cutoff": "2025-05-02T23:59:59+00:00",
+      "snapshot": "7163f23ebe1ae3948d740341b3cb7914fc53c363d0ef669e43c0f05c1b329c44",
+      "trace": "fb8915134534de03530896de3ca537b550d6298276fe3ae6ed9c9d2f40ca0c4e",
+      "target": "1.39742999",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 99,
+          "mean": "0.57325052",
+          "sd": "0.10104446"
+        },
+        "industry": {
+          "n": 6,
+          "mean": "0.56299354",
+          "sd": "0.31265102"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.43796258",
+          "sd": "0.3142334"
+        }
+      },
+      "beta": "0.43796258",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.39742999",
+          "after": "1.48469266",
+          "applied": true,
+          "expected_gain": "-0.06270562",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "1.35074496",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "1.35259532",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "1.50108327",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.45439824",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.48237093",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.48469266",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.23311787",
+            "high": "1.73626745",
+            "nominal": "0.8",
+            "support": 111,
+            "levels": {
+              "other": 99,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "1.49868505",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "tax_rate"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.24927969",
+            "high": "1.74809041",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "1.48469266",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.23311787",
+            "high": "1.73626745",
+            "nominal": "0.8",
+            "support": 111,
+            "levels": {
+              "other": 99,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "1.48469266",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.23311787",
+            "high": "1.73626745",
+            "nominal": "0.8",
+            "support": 111,
+            "levels": {
+              "other": 99,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "1.48469266",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.23311787",
+            "high": "1.73626745",
+            "nominal": "0.8",
+            "support": 111,
+            "levels": {
+              "other": 99,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "1.48469266",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.23311787",
+            "high": "1.73626745",
+            "nominal": "0.8",
+            "support": 111,
+            "levels": {
+              "other": 99,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "MSFT": {
+      "cutoff": "2025-01-29T23:59:59+00:00",
+      "snapshot": "36a88d9ace9cf7e926e23d073f79bdba5e9f2cf128ae0edd74a35b2e3fd122ff",
+      "trace": "242b2ecd201ae4b703d34423bd56cd832ceb75dc0480040832e65b4b1d9e39dc",
+      "target": "2.93616167",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 85,
+          "mean": "0.5390358",
+          "sd": "0.10390637"
+        },
+        "industry": {
+          "n": 10,
+          "mean": "0.6650585",
+          "sd": "0.24654856"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.65224511",
+          "sd": "0.33776652"
+        }
+      },
+      "beta": "0.65224511",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "2.93616167",
+          "after": "3.36523957",
+          "applied": true,
+          "expected_gain": "0.20062337",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "3.36523957",
+          "after": "3.41256309",
+          "applied": true,
+          "expected_gain": "0.04607579",
+          "verdict": "above"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "3.49873145",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "3.49873145",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "3.49873145",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "3.41256309",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "3.39639885",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "3.41256309",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "2.96069424",
+            "high": "3.86443194",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 85,
+              "industry": 10,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "3.38539114",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "2.94810984",
+            "high": "3.82267244",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "stable"
+        },
+        "one": {
+          "eps": "3.36523957",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.700289",
+            "high": "4.03019014",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 85,
+              "industry": 10,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "3.41256309",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "2.96069424",
+            "high": "3.86443194",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 85,
+              "industry": 10,
+              "issuer": 6
+            }
+          },
+          "stop": "stable"
+        },
+        "cost01": {
+          "eps": "3.41256309",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "2.96069424",
+            "high": "3.86443194",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 85,
+              "industry": 10,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "3.36523957",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.700289",
+            "high": "4.03019014",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 85,
+              "industry": 10,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "AMZN": {
+      "cutoff": "2025-08-01T23:59:59+00:00",
+      "snapshot": "abded4ad830f0fd81242d991ba854a8ec2ff4a86fd2e6ef74382abcf39555e34",
+      "trace": "bfe302ae081310f723286cdbe797c999049a48cd9e2f5eb94e8c32d59658c333",
+      "target": "1.42785282",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 104,
+          "mean": "0.51103197",
+          "sd": "0.09666199"
+        },
+        "industry": {
+          "n": 6,
+          "mean": "0.61033643",
+          "sd": "0.23978393"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.75133795",
+          "sd": "0.29336191"
+        }
+      },
+      "beta": "0.75133795",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.42785282",
+          "after": "1.74619454",
+          "applied": true,
+          "expected_gain": "0.03970919",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "1.74619454",
+          "after": "1.58842071",
+          "applied": true,
+          "expected_gain": "0.18765859",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "1.42785282",
+          "queries": 0
+        },
+        "v23": {
+          "eps": "1.42785282",
+          "queries": 0
+        },
+        "fixed1": {
+          "eps": "2.19201456",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.58842071",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.89533048",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.58842071",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.82223755",
+            "high": "2.35460387",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "1.58842071",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.82223755",
+            "high": "2.35460387",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "1.74619454",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.81695231",
+            "high": "2.67543677",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "1.81055237",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.9724691",
+            "high": "2.64863564",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "1.58842071",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.82223755",
+            "high": "2.35460387",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "1.58842071",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.82223755",
+            "high": "2.35460387",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "META": {
+      "cutoff": "2025-07-31T23:59:59+00:00",
+      "snapshot": "b89fb184611555bdf97b8478157e6d6c791710dbcbc0b429d6995aa4db83b295",
+      "trace": "4af200d35d39d0060819d42b4ac4e37b4665b1c2377f5e2f5b6f47bba1593a52",
+      "target": "6.03384615",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 104,
+          "mean": "0.51103197",
+          "sd": "0.09666199"
+        },
+        "industry": {
+          "n": 6,
+          "mean": "0.65319063",
+          "sd": "0.25901272"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.70326599",
+          "sd": "0.27024846"
+        }
+      },
+      "beta": "0.70326599",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "6.03384615",
+          "after": "7.48246109",
+          "applied": true,
+          "expected_gain": "0.21546708",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "7.48246109",
+          "after": "7.70835414",
+          "applied": true,
+          "expected_gain": "0.13378839",
+          "verdict": "above"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "8.21516952",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "7.70835414",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "8.21516952",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "7.70835414",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "7.69423687",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "7.70835414",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "6.45191306",
+            "high": "8.96479522",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "7.70835414",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.99993826",
+            "high": "11.41677002",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "7.48246109",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "5.47143733",
+            "high": "9.49348485",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "7.70835414",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "6.45191306",
+            "high": "8.96479522",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "stable"
+        },
+        "cost01": {
+          "eps": "7.70835414",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "6.45191306",
+            "high": "8.96479522",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "7.70835414",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "6.45191306",
+            "high": "8.96479522",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 104,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "CSCO": {
+      "cutoff": "2025-02-18T23:59:59+00:00",
+      "snapshot": "aa2ce57259d1f61f5774fe49c4674466585cfe2b08210762352f13bf09d313c5",
+      "trace": "309452ea5be25a626494d7d138e75dac2e8365f9964dbb6e8136cbd3d2707efe",
+      "target": "0.46453202",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 89,
+          "mean": "0.57516975",
+          "sd": "0.10193809"
+        },
+        "industry": {
+          "n": 6,
+          "mean": "0.48543409",
+          "sd": "0.26027073"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.47285819",
+          "sd": "0.38952767"
+        }
+      },
+      "beta": "0.47285819",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.46453202",
+          "after": "0.56305474",
+          "applied": true,
+          "expected_gain": "0.01472344",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.61555423",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "0.63934327",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "0.61555423",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.44490645",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "0.56004129",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "0.56305474",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.42222348",
+            "high": "0.703886",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 89,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "0.56377022",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.45105356",
+            "high": "0.67648688",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "one": {
+          "eps": "0.56305474",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.42222348",
+            "high": "0.703886",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 89,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "0.56305474",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.42222348",
+            "high": "0.703886",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 89,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "0.56305474",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.42222348",
+            "high": "0.703886",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 89,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "0.56305474",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.42222348",
+            "high": "0.703886",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 89,
+              "industry": 6,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "TXN": {
+      "cutoff": "2025-07-29T23:59:59+00:00",
+      "snapshot": "e828c90f750b99328ae5519550f71216dd753ce3ce1c33ca20280e83812d353b",
+      "trace": "2432d026f525be5287c91bdd001048b5053a080940482b7d849f81de5a885bf8",
+      "target": "1.48043478",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 92,
+          "mean": "0.66231124",
+          "sd": "0.15117374"
+        },
+        "industry": {
+          "n": 18,
+          "mean": "0.51459811",
+          "sd": "0.11163311"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.389087",
+          "sd": "0.2690789"
+        }
+      },
+      "beta": "0.389087",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.48043478",
+          "after": "1.77804428",
+          "applied": true,
+          "expected_gain": "0.14462022",
+          "verdict": "defer"
+        },
+        {
+          "driver": "gross_margin",
+          "before": "1.77804428",
+          "after": "1.77978213",
+          "applied": true,
+          "expected_gain": "0.03642175",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "1.8283894",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "1.8283894",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "1.8283894",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.78631332",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.76369291",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.77978213",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.4899504",
+            "high": "2.06961386",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "1.79766449",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "1.62974295",
+            "high": "1.96558603",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "stable"
+        },
+        "one": {
+          "eps": "1.77804428",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.2084293",
+            "high": "2.34765926",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "1.7554918",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "gross_margin",
+            "tax_rate"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.47156399",
+            "high": "2.03941961",
+            "nominal": "0.8",
+            "support": 62,
+            "levels": {
+              "other": 54,
+              "industry": 4,
+              "issuer": 4
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "1.77978213",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.4899504",
+            "high": "2.06961386",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "1.77804428",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.2084293",
+            "high": "2.34765926",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "AMD": {
+      "cutoff": "2025-08-06T23:59:59+00:00",
+      "snapshot": "a01bd1172109984e546fb2ab7a5febd59676b37bd13f41051702d46288ad8a85",
+      "trace": "1ddf0bfc530c79d79372d26e4aa58f3bba43b7ba23903f85ad390fb3ccec510b",
+      "target": "0.47127139",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 92,
+          "mean": "0.66231124",
+          "sd": "0.15117374"
+        },
+        "industry": {
+          "n": 18,
+          "mean": "0.37799845",
+          "sd": "0.13058526"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.65750571",
+          "sd": "0.1690433"
+        }
+      },
+      "beta": "0.65750571",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.47127139",
+          "after": "0.72343017",
+          "applied": true,
+          "expected_gain": "0.03603363",
+          "verdict": "defer"
+        },
+        {
+          "driver": "gross_margin",
+          "before": "0.72343017",
+          "after": "0.32105042",
+          "applied": true,
+          "expected_gain": "0.05006868",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.16575599",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "-0.12300929",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "0.99471965",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.70595437",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "0.78841766",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "0.32105042",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.01157243",
+            "high": "0.65367327",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "0.2879491",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-1.30438767",
+            "high": "1.88028587",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "0.72343017",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.13147004",
+            "high": "1.3153903",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "0.32105042",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.01157243",
+            "high": "0.65367327",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "0.32105042",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.01157243",
+            "high": "0.65367327",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "0.32105042",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.01157243",
+            "high": "0.65367327",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "INTC": {
+      "cutoff": "2025-07-24T23:59:59+00:00",
+      "snapshot": "d45c2ad4cea477ee80f9399dc034380b75c2b05b9898aa536da2ec71ed317c72",
+      "trace": "456f47616770f9e4ad1c7cf78fb3dc228b093f62c8dea03616c6ed92eb399f7d",
+      "target": "-3.87674744",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 92,
+          "mean": "0.66231124",
+          "sd": "0.15117374"
+        },
+        "industry": {
+          "n": 18,
+          "mean": "0.51355233",
+          "sd": "0.11008445"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.3713532",
+          "sd": "0.29398184"
+        }
+      },
+      "beta": "0.3713532",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "-3.87674744",
+          "after": "-3.87753352",
+          "applied": true,
+          "expected_gain": "0.03121862",
+          "verdict": "defer"
+        },
+        {
+          "driver": "gross_margin",
+          "before": "-3.87753352",
+          "after": "-4.07077349",
+          "applied": true,
+          "expected_gain": "0.05464679",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "-4.06959668",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "-4.06959668",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "-3.87600272",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "-3.91410384",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "-3.87806384",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "-4.07077349",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-4.31776604",
+            "high": "-3.82378094",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "-4.06967524",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-7.70424782",
+            "high": "-0.43510266",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "-3.87753352",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-4.58477842",
+            "high": "-3.17028862",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "-4.07077349",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "gross_margin",
+            "tax_rate"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-4.31776604",
+            "high": "-3.82378094",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "-4.07077349",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-4.31776604",
+            "high": "-3.82378094",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "-4.07077349",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-4.31776604",
+            "high": "-3.82378094",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "KO": {
+      "cutoff": "2025-07-24T23:59:59+00:00",
+      "snapshot": "34076005fcbd9805f71b4c23a3494e0681b447482f7c2f4e68a491c098f6b0a6",
+      "trace": "63a82392fb450cbdba1c2d6ca569dce24f1493c27680e3c2130dbb982a0a27fd",
+      "target": "0.65880176",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 94,
+          "mean": "0.54888659",
+          "sd": "0.09391574"
+        },
+        "industry": {
+          "n": 17,
+          "mean": "0.56416535",
+          "sd": "0.29402453"
+        },
+        "issuer": {
+          "n": 5,
+          "mean": "0.47355211",
+          "sd": "0.31567916"
+        }
+      },
+      "beta": "0.47355211",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.65880176",
+          "after": "0.67144716",
+          "applied": true,
+          "expected_gain": "0.05328876",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.67708172",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "0.92890222",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "0.67708172",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.92890222",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "0.67113247",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "0.67144716",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58833686",
+            "high": "0.75455746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 17,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "0.67225075",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58724647",
+            "high": "0.75725503",
+            "nominal": "0.8",
+            "support": 5,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "one": {
+          "eps": "0.67144716",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58833686",
+            "high": "0.75455746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 17,
+              "issuer": 5
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "0.67144716",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58833686",
+            "high": "0.75455746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 17,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "0.67144716",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58833686",
+            "high": "0.75455746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 17,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "0.67144716",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.58833686",
+            "high": "0.75455746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 17,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "PEP": {
+      "cutoff": "2025-07-17T23:59:59+00:00",
+      "snapshot": "af5a7ee64f84d77dc9a69470b079e98fc4a822c35362068eeb9c828f1b160bb1",
+      "trace": "1cc3512a063d1f6ebe93856aaeb378c262c5231947c435cb2ed65b9b148dc73e",
+      "target": "2.12626996",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 94,
+          "mean": "0.54888659",
+          "sd": "0.09391574"
+        },
+        "industry": {
+          "n": 16,
+          "mean": "0.50360245",
+          "sd": "0.25801828"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.51124198",
+          "sd": "0.37010217"
+        }
+      },
+      "beta": "0.51124198",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "2.12626996",
+          "after": "2.17382693",
+          "applied": true,
+          "expected_gain": "0.0021313",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "2.12626996",
+          "queries": 0
+        },
+        "v23": {
+          "eps": "2.12626996",
+          "queries": 0
+        },
+        "fixed1": {
+          "eps": "2.20035353",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.9970081",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "2.17441023",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "2.17382693",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68180266",
+            "high": "2.6658512",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "2.17346416",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68046906",
+            "high": "2.66645926",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "one": {
+          "eps": "2.17382693",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68180266",
+            "high": "2.6658512",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "2.17382693",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68180266",
+            "high": "2.6658512",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "2.17382693",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68180266",
+            "high": "2.6658512",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "2.17382693",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.68180266",
+            "high": "2.6658512",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "PG": {
+      "cutoff": "2025-01-22T23:59:59+00:00",
+      "snapshot": "1e086929b5dac956f2d9f394de5d83b8ee3924b396647de04c2864b7bbdf3e8f",
+      "trace": "002c3944e16367bf920969ebb41c05942221136936e2cd5e217121e32374568b",
+      "target": "1.51860841",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 82,
+          "mean": "0.57007631",
+          "sd": "0.10231451"
+        },
+        "industry": {
+          "n": 14,
+          "mean": "0.51295529",
+          "sd": "0.25406591"
+        },
+        "issuer": {
+          "n": 5,
+          "mean": "0.51045913",
+          "sd": "0.38659905"
+        }
+      },
+      "beta": "0.51045913",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.51860841",
+          "after": "1.56684533",
+          "applied": true,
+          "expected_gain": "0.06418824",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "1.58657457",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "1.58657457",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "1.58657457",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.95121454",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.56724957",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.56684533",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.39821935",
+            "high": "1.73547131",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 82,
+              "industry": 14,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "1.56745977",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.49302241",
+            "high": "1.64189713",
+            "nominal": "0.8",
+            "support": 5,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "one": {
+          "eps": "1.56684533",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.39821935",
+            "high": "1.73547131",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 82,
+              "industry": 14,
+              "issuer": 5
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "1.56684533",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.39821935",
+            "high": "1.73547131",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 82,
+              "industry": 14,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "1.56684533",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.39821935",
+            "high": "1.73547131",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 82,
+              "industry": 14,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "1.56684533",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.39821935",
+            "high": "1.73547131",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 82,
+              "industry": 14,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "CL": {
+      "cutoff": "2025-08-01T23:59:59+00:00",
+      "snapshot": "5ba8b165810b1ff85c2a7ae8b7e669ab6ef4922e037256153f747ffa1936c5f7",
+      "trace": "1d4ea8ac4a2665be0e0a33440d722555e4fca3dc604092f2b81dc69aed9cf437",
+      "target": "0.89604863",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 94,
+          "mean": "0.54888659",
+          "sd": "0.09391574"
+        },
+        "industry": {
+          "n": 16,
+          "mean": "0.49429468",
+          "sd": "0.25301426"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.52427896",
+          "sd": "0.38329715"
+        }
+      },
+      "beta": "0.52427896",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.89604863",
+          "after": "0.91600229",
+          "applied": true,
+          "expected_gain": "0.00754397",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.89604863",
+          "queries": 0
+        },
+        "v23": {
+          "eps": "0.89604863",
+          "queries": 0
+        },
+        "fixed1": {
+          "eps": "0.92640289",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.91199559",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "0.91648394",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "0.91600229",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.73808554",
+            "high": "1.09391904",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "0.887705",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.70150748",
+            "high": "1.07390252",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "0.91600229",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.73808554",
+            "high": "1.09391904",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "0.91600229",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.73808554",
+            "high": "1.09391904",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "0.91600229",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.73808554",
+            "high": "1.09391904",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "0.91600229",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.73808554",
+            "high": "1.09391904",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 94,
+              "industry": 16,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "CAT": {
+      "cutoff": "2025-08-06T23:59:59+00:00",
+      "snapshot": "a0923efd2caf1f68220fd31dee2a4a15fa958e9b2df5752bef41825cb50edb8f",
+      "trace": "4e4d38bf8e6329e3f979048beb91e66406bc4ccef528250cc5f10098fbb153d1",
+      "target": "5.06061229",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 111,
+          "mean": "0.54784826",
+          "sd": "0.09308878"
+        },
+        "industry": {
+          "n": 0,
+          "mean": "0.54784826",
+          "sd": "0.31411068"
+        },
+        "issuer": {
+          "n": 5,
+          "mean": "0.48823198",
+          "sd": "0.33163384"
+        }
+      },
+      "beta": "0.48823198",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "5.06061229",
+          "after": "5.00660314",
+          "applied": true,
+          "expected_gain": "0.81263086",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "4.99011805",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "4.99011805",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "4.99011805",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "5.24171041",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "5.00700049",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "5.00660314",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.78208315",
+            "high": "6.23112313",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 111,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "5.00501017",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.82504251",
+            "high": "6.18497783",
+            "nominal": "0.8",
+            "support": 5,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "one": {
+          "eps": "5.00660314",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.78208315",
+            "high": "6.23112313",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 111,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "5.00660314",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.78208315",
+            "high": "6.23112313",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 111,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "5.00660314",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.78208315",
+            "high": "6.23112313",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 111,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "5.00660314",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.78208315",
+            "high": "6.23112313",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 111,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "HD": {
+      "cutoff": "2025-08-26T23:59:59+00:00",
+      "snapshot": "9eb7935e30cd36b93abf807272631c277c63bf2731f70b94a37bd3b5a90e841f",
+      "trace": "534ff4d7348230688de4958d88ddd62e36a362f6ea220850b473ccf57c8b4006",
+      "target": "3.67371601",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 93,
+          "mean": "0.525449",
+          "sd": "0.0931676"
+        },
+        "industry": {
+          "n": 17,
+          "mean": "0.66317916",
+          "sd": "0.27666368"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.68907707",
+          "sd": "0.37633137"
+        }
+      },
+      "beta": "0.68907707",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "3.67371601",
+          "after": "3.97999747",
+          "applied": true,
+          "expected_gain": "0.16741687",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "3.97999747",
+          "after": "3.64635157",
+          "applied": true,
+          "expected_gain": "0.08002594",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "4.19370303",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "3.64635157",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "4.19370303",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "3.64635157",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "4.03863651",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "3.64635157",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.94978903",
+            "high": "4.34291411",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "3.64635157",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.52031704",
+            "high": "3.7723861",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "3.97999747",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.31682851",
+            "high": "4.64316643",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "3.64635157",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.94978903",
+            "high": "4.34291411",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "3.64635157",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.94978903",
+            "high": "4.34291411",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "3.64635157",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "2.94978903",
+            "high": "4.34291411",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "LOW": {
+      "cutoff": "2025-08-28T23:59:59+00:00",
+      "snapshot": "87038b5f3d256a57ed45bb4a6fe024222b29163abd9f10a1717ef100fa088649",
+      "trace": "859cb292f2f7521784bebe56ca19ed067bb31ba32e9ebb039eaaacd29528016e",
+      "target": "2.99469965",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 93,
+          "mean": "0.525449",
+          "sd": "0.0931676"
+        },
+        "industry": {
+          "n": 17,
+          "mean": "0.62465718",
+          "sd": "0.28295138"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.72142823",
+          "sd": "0.36488488"
+        }
+      },
+      "beta": "0.72142823",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "2.99469965",
+          "after": "3.07687188",
+          "applied": true,
+          "expected_gain": "-0.10890235",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "3.07687188",
+          "after": "2.88788929",
+          "applied": true,
+          "expected_gain": "0.08795007",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "2.73787986",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "2.83322718",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "3.14470908",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "2.88788929",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "3.09769317",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "2.88788929",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.02883899",
+            "high": "4.74693959",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "2.88788929",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.00271396",
+            "high": "5.77849254",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "3.07687188",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.9357563",
+            "high": "5.21798746",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "2.88567286",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "tax_rate"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.78121265",
+            "high": "4.99013307",
+            "nominal": "0.8",
+            "support": 62,
+            "levels": {
+              "other": 48,
+              "industry": 8,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "2.88788929",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.02883899",
+            "high": "4.74693959",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "2.88788929",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.02883899",
+            "high": "4.74693959",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "WMT": {
+      "cutoff": "2025-08-29T23:59:59+00:00",
+      "snapshot": "f0650ddbf8e2b569328905fd765d5c0985996ce3b733181726e0535642399152",
+      "trace": "a50c8c6b3c01559c9e8a5a6de5fd56958935c8b974f4382d887fede7a0a3b7f3",
+      "target": "0.56632022",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 93,
+          "mean": "0.525449",
+          "sd": "0.0931676"
+        },
+        "industry": {
+          "n": 17,
+          "mean": "0.66780333",
+          "sd": "0.26860888"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.68609205",
+          "sd": "0.39441555"
+        }
+      },
+      "beta": "0.68609205",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.56632022",
+          "after": "0.64709694",
+          "applied": true,
+          "expected_gain": "0.01922176",
+          "verdict": "defer"
+        },
+        {
+          "driver": "gross_margin",
+          "before": "0.64709694",
+          "after": "0.65425318",
+          "applied": true,
+          "expected_gain": "0.02099236",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.5731514",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "0.76260943",
+          "queries": 2
+        },
+        "fixed1": {
+          "eps": "0.75545319",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "0.49387932",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "0.67648693",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "0.65425318",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.00175704",
+            "high": "1.3102634",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "0.67378985",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.24695114",
+            "high": "1.10062856",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "0.64709694",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.01704933",
+            "high": "1.27714455",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "0.65425318",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.00175704",
+            "high": "1.3102634",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "0.65425318",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.00175704",
+            "high": "1.3102634",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "0.64709694",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.01704933",
+            "high": "1.27714455",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 93,
+              "industry": 17,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "COST": {
+      "cutoff": "2025-03-13T23:59:59+00:00",
+      "snapshot": "578d878bfbafbf4c672c839b900d4b061c209fdfcfd931ce41c6194cf8ce321b",
+      "trace": "ae57e19298daad9bf0154950126800beffbf1ab08da9f3dc5caca881efcc8885",
+      "target": "3.77898873",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 81,
+          "mean": "0.54058289",
+          "sd": "0.10133512"
+        },
+        "industry": {
+          "n": 15,
+          "mean": "0.64439744",
+          "sd": "0.27909836"
+        },
+        "issuer": {
+          "n": 5,
+          "mean": "0.73480976",
+          "sd": "0.37809498"
+        }
+      },
+      "beta": "0.73480976",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "3.77898873",
+          "after": "4.3505296",
+          "applied": true,
+          "expected_gain": "0.07728798",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "3.77898873",
+          "queries": 0
+        },
+        "v23": {
+          "eps": "3.77898873",
+          "queries": 0
+        },
+        "fixed1": {
+          "eps": "4.95724688",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "4.2060127",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "4.54440718",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "4.3505296",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.91225397",
+            "high": "7.78880523",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 81,
+              "industry": 15,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "company": {
+          "eps": "4.3523865",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "tax_rate"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.33574292",
+            "high": "5.36903008",
+            "nominal": "0.8",
+            "support": 5,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 5
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "4.3505296",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.91225397",
+            "high": "7.78880523",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 81,
+              "industry": 15,
+              "issuer": 5
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "4.3505296",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.91225397",
+            "high": "7.78880523",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 81,
+              "industry": 15,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "4.3505296",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.91225397",
+            "high": "7.78880523",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 81,
+              "industry": 15,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "4.3505296",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.91225397",
+            "high": "7.78880523",
+            "nominal": "0.8",
+            "support": 101,
+            "levels": {
+              "other": 81,
+              "industry": 15,
+              "issuer": 5
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    },
+    "ADBE": {
+      "cutoff": "2025-06-25T23:59:59+00:00",
+      "snapshot": "f2cf2415ecf92a91c72c6fc7fbd5b7a41170e3665f7b6bcd3d1e1fa941a2e309",
+      "trace": "3d011ab7c1180bf3ed747583e85330565429e0cdac2e8430e85b48db2c5c8211",
+      "target": "3.76228776",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 98,
+          "mean": "0.52245784",
+          "sd": "0.09523893"
+        },
+        "industry": {
+          "n": 12,
+          "mean": "0.61222632",
+          "sd": "0.2480277"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.694861",
+          "sd": "0.32647471"
+        }
+      },
+      "beta": "0.694861",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "3.76228776",
+          "after": "4.29953559",
+          "applied": true,
+          "expected_gain": "0.2344202",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "4.29953559",
+          "after": "4.14292658",
+          "applied": true,
+          "expected_gain": "0.10511712",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "4.6724172",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "4.10833476",
+          "queries": 3
+        },
+        "fixed1": {
+          "eps": "4.6724172",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "4.14292658",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "4.40410339",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "4.14292658",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.5073414",
+            "high": "4.77851176",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "4.14292658",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.5073414",
+            "high": "4.77851176",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "4.29953559",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.43312021",
+            "high": "5.16595097",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "4.14292658",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.5073414",
+            "high": "4.77851176",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "4.14292658",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.5073414",
+            "high": "4.77851176",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "4.14292658",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "3.5073414",
+            "high": "4.77851176",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "CRM": {
+      "cutoff": "2025-09-04T23:59:59+00:00",
+      "snapshot": "38713782fc3e1d5f9c7a9551ddf791f3988c1e16193f873b783771c55d44d197",
+      "trace": "afeede8541c82856d5bad148ed5b7e6f367e12e4b3e4c2c42bbf0ab6977433f8",
+      "target": "1.58238342",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 98,
+          "mean": "0.52245784",
+          "sd": "0.09523893"
+        },
+        "industry": {
+          "n": 12,
+          "mean": "0.60353709",
+          "sd": "0.25811758"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.69387767",
+          "sd": "0.30989405"
+        }
+      },
+      "beta": "0.69387767",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "1.58238342",
+          "after": "1.86711567",
+          "applied": true,
+          "expected_gain": "0.00911608",
+          "verdict": "defer"
+        },
+        {
+          "driver": "opex",
+          "before": "1.86711567",
+          "after": "1.94093616",
+          "applied": true,
+          "expected_gain": "0.21634392",
+          "verdict": "defer"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "1.67900435",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "1.67900435",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "2.16934031",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.94093616",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.95156083",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.94093616",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.42611567",
+            "high": "2.45575665",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "1.94093616",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.50595477",
+            "high": "3.37591755",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "1.86711567",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.63160881",
+            "high": "3.10262253",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "2.04699641",
+          "queries": 3,
+          "order": [
+            "revenue",
+            "opex",
+            "gross_margin"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.56168526",
+            "high": "2.53230756",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost01": {
+          "eps": "1.94093616",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.42611567",
+            "high": "2.45575665",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "cost05": {
+          "eps": "1.94093616",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "1.42611567",
+            "high": "2.45575665",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 98,
+              "industry": 12,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        }
+      }
+    },
+    "NVDA": {
+      "cutoff": "2025-08-27T23:59:59+00:00",
+      "snapshot": "bfcd7540f4edd9e13cb8340ff2d71bfa55fe7a084b9cb8613c2fa3c4a5fe483e",
+      "trace": "52aae0c89aeb8b52025c5e5fd39867911296f8a63171c0e65091d2bb8b31e142",
+      "target": "0.77940583",
+      "band": "0.01",
+      "levels": {
+        "other": {
+          "n": 92,
+          "mean": "0.66231124",
+          "sd": "0.15117374"
+        },
+        "industry": {
+          "n": 18,
+          "mean": "0.61883092",
+          "sd": "0.15743718"
+        },
+        "issuer": {
+          "n": 6,
+          "mean": "0.41907289",
+          "sd": "0.13779902"
+        }
+      },
+      "beta": "0.41907289",
+      "steps": [
+        {
+          "driver": "revenue",
+          "before": "0.77940583",
+          "after": "1.21131529",
+          "applied": true,
+          "expected_gain": "0.01627369",
+          "verdict": "defer"
+        },
+        {
+          "driver": "gross_margin",
+          "before": "1.21131529",
+          "after": "1.16391875",
+          "applied": true,
+          "expected_gain": "0.00307912",
+          "verdict": "above"
+        }
+      ],
+      "models": {
+        "v22": {
+          "eps": "0.74894583",
+          "queries": 1
+        },
+        "v23": {
+          "eps": "0.74894583",
+          "queries": 1
+        },
+        "fixed1": {
+          "eps": "1.24316962",
+          "queries": 1
+        },
+        "fixed2": {
+          "eps": "1.19594309",
+          "queries": 2
+        },
+        "elastic50": {
+          "eps": "1.2051639",
+          "queries": 1
+        },
+        "v24": {
+          "eps": "1.16391875",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "1.03605049",
+            "high": "1.29178701",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "company": {
+          "eps": "1.19594309",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "opex"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "-0.29361325",
+            "high": "2.68549943",
+            "nominal": "0.8",
+            "support": 6,
+            "levels": {
+              "other": 0,
+              "industry": 0,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "one": {
+          "eps": "1.21131529",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.70842551",
+            "high": "1.71420507",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "budget"
+        },
+        "four": {
+          "eps": "1.16391875",
+          "queries": 2,
+          "order": [
+            "revenue",
+            "gross_margin"
+          ],
+          "verdict": "above",
+          "interval": {
+            "low": "1.03605049",
+            "high": "1.29178701",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "stable"
+        },
+        "cost01": {
+          "eps": "1.21131529",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.70842551",
+            "high": "1.71420507",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        },
+        "cost05": {
+          "eps": "1.21131529",
+          "queries": 1,
+          "order": [
+            "revenue"
+          ],
+          "verdict": "defer",
+          "interval": {
+            "low": "0.70842551",
+            "high": "1.71420507",
+            "nominal": "0.8",
+            "support": 116,
+            "levels": {
+              "other": 92,
+              "industry": 18,
+              "issuer": 6
+            }
+          },
+          "stop": "cost"
+        }
+      }
+    }
+  }
+}

@@ -114,7 +114,7 @@ class Store:
         )
 
         active = active_forecast.configured(event.research_target, event.as_of)
-        active_key = "v23" if active and active.get("version") == 23 else "v22"
+        active_key = f"v{active.get('version', 22)}" if active else "v22"
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
             from .supply_search import POLICY, enrich
