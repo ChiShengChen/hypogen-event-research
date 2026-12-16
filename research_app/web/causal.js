@@ -1,4 +1,5 @@
 // Local drafts stay separate from open question selection and from frozen analyst plans.
+import { historicalDirect, estimates } from "./historical.js?v=1";
 const states = { supported: "各步有直接支持", competing: "另有解釋也獲支持", refuted: "機制被反證",
   unverified: "機制尚待查證", conflicting: "證據衝突", unknown: "待查", support: "支持", contradict: "反證" };
 const pct = p => (100 * p).toLocaleString("zh-TW", { maximumFractionDigits: 2 }) + "%";
@@ -152,7 +153,9 @@ export function causalForecast(root, tools) {
       const reliability = num(advanced, n.id + "-reliability", "有結論時正確率（%）", "80");
       const availability = num(advanced, n.id + "-availability", "可取得率（%）", "90");
       const cost = num(advanced, n.id + "-cost", "查證成本（換算每股）", "0");
-      return { toggle(isProduct) {
+      const checkSettings = () => ({ test: test.value, threshold: threshold.value || null, cost_eps: check(cost, "查證成本"),
+        reliability: Number(check(reliability, "正確率")) / 100, availability: Number(check(availability, "可取得率")) / 100 });
+      return { settings: () => [n.id, checkSettings()], toggle(isProduct) {
         for (const [k, el] of Object.entries(effects))
           el.parentElement.hidden = k !== "opex" && productKeys.includes(k) !== isProduct;
       }, read() {
@@ -163,9 +166,7 @@ export function causalForecast(root, tools) {
           throw Error("請填入 " + n.id + " 的財務增減。");
         }
         return [n.id, { prior: Number(check(prior, n.id + " 條件機率")) / 100,
-          rationale: check(rationale, n.id + " 估計依據"), effects: changes, test: test.value,
-          threshold: threshold.value || null, cost_eps: check(cost, "查證成本"),
-          reliability: Number(check(reliability, "正確率")) / 100, availability: Number(check(availability, "可取得率")) / 100 }];
+          rationale: check(rationale, n.id + " 估計依據"), effects: changes, ...checkSettings() }];
       } };
     });
     mode.onchange = () => {
@@ -173,6 +174,16 @@ export function causalForecast(root, tools) {
       steps.forEach(s => s.toggle(!productBox.hidden));
     };
     mode.onchange();
+    function baseline() {
+      for (const el of [...Object.values(key), ...Object.values(base), tolerance,
+        ...(productBox.hidden ? [] : Object.values(product))]) check(el, el.parentElement.firstChild.textContent);
+      return { card_id: d.card_id, original_sha256: d.original_sha256, graph: d.graph,
+        active_id: linked.value || null, tolerance: tolerance.value, purpose: purpose.value,
+        baseline: { key: { ...valueMap(key), scope: "consolidated", metric: "eps", duration: "quarter" },
+          ...valueMap(base), product: productBox.hidden ? null : valueMap(product) } };
+    }
+    historicalDirect(form, tools, d, () => ({ ...baseline(), checks: Object.fromEntries(steps.map(s => s.settings())) }),
+      summary, save);
     const preview = node("div");
     let epoch = 0;
     form.oninput = () => { epoch++; preview.replaceChildren(); };
@@ -180,13 +191,7 @@ export function causalForecast(root, tools) {
       const now = ++epoch;
       preview.replaceChildren();
       try {
-        for (const el of [...Object.values(key), ...Object.values(base), tolerance,
-          ...(productBox.hidden ? [] : Object.values(product))]) check(el, el.parentElement.firstChild.textContent);
-        const payload = { card_id: d.card_id, original_sha256: d.original_sha256, graph: d.graph,
-          active_id: linked.value || null, tolerance: tolerance.value, purpose: purpose.value,
-          baseline: { key: { ...valueMap(key), scope: "consolidated", metric: "eps", duration: "quarter" },
-            ...valueMap(base), product: productBox.hidden ? null : valueMap(product) },
-          assumptions: Object.fromEntries(steps.map(s => s.read())) };
+        const payload = { ...baseline(), assumptions: Object.fromEntries(steps.map(s => s.read())) };
         const result = await request(url + "/preview", payload);
         if (epoch !== now) return;
         summary(preview, payload, result);
@@ -261,6 +266,13 @@ export function causalForecast(root, tools) {
           fields([["實績 EPS", score.actual], ["容差", plan.tolerance], ["基準", outcome(score.baseline)],
             ["原情境", outcome(score.thesis)], ["原期望", outcome(score.expected)], ["原中位數", outcome(score.median)],
             ["登記實績當時", states[r.score_at_resolution.mechanism]]]));
+      }
+      if (r.history) {
+        const audit = fold(box, "V26 · 歷史資料與增量依據");
+        audit.append(tip(r.history.inputs.comparability));
+        estimates(audit, { ...r.history.estimate, plan }, tools, null, true);
+        for (const row of r.history.inputs.cases)
+          audit.append(node("p", row.case_id + " · " + row.quote), tip(row.source + " · " + row.obtained_at));
       }
       summary(box, plan, current);
       if (r.events.length) {

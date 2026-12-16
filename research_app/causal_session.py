@@ -146,6 +146,13 @@ def update(store, rid, rev, key, body):
         raise Stale("已加入其他查證，請先重新載入")
     plan = model.Plan.model_validate(entry["plan"])
     observation = body.actual or body.finding
+    if entry.get("history"):
+        history = entry["history"]
+        quote = "".join(observation.quote.casefold().split())
+        if any("".join(c["quote"].casefold().split()) == quote for c in history["inputs"]["cases"]):
+            raise EarningsError("估計使用過的歷史引文不能再次當作本案查證")
+        if observation.published_at <= datetime.fromisoformat(history["estimate"]["as_of"]):
+            raise EarningsError("V26 本案查證只接受原稿截點後公開的資料")
     if plan.purpose == "live" and observation.published_at <= datetime.fromisoformat(entry["recorded_at"]):
         raise EarningsError("正式查證只接受登記後公開的新資料")
     if body.actual and entry["actual"]:

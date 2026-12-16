@@ -15,7 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast
-from . import causal_graph, causal_model, causal_session
+from . import causal_graph, causal_model, causal_session, historical_session
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -291,6 +291,28 @@ def create_app(store=None, adapter=None):
     def causal_lookup(id: str, v: int, key: str, body: causal_session.Lookup, db=Depends(storage), engine=Depends(generator)):
         return causal_session.lookup(db, id, v, key, body, engine)
 
+    history_path = causal_path + "/history"
+
+    @app.get(history_path)
+    def historical_records(id: str, v: int, db=Depends(storage)):
+        return {"records": list(historical_session.records(db, id, v).values())}
+
+    @app.post(history_path + "/preview")
+    def historical_preview(id: str, v: int, body: historical_session.Inputs, db=Depends(storage)):
+        return historical_session.preview(db, id, v, body)
+
+    @app.post(history_path + "/register")
+    def historical_register(id: str, v: int, body: historical_session.Freeze, db=Depends(storage)):
+        return historical_session.register(db, id, v, body)
+
+    @app.get(history_path + "/{key}/verify")
+    def historical_verify(id: str, v: int, key: str, db=Depends(storage)):
+        return historical_session.verify(db, id, v, key)
+
+    @app.post(history_path + "/{key}/resolve")
+    def historical_resolve(id: str, v: int, key: str, body: active_forecast.Snapshot, db=Depends(storage)):
+        return historical_session.settle(db, id, v, key, body)
+
     active_path = "/reports/{id}/revisions/{v}/forecast-translation/active"
 
     @app.get(active_path)
@@ -328,7 +350,8 @@ def create_app(store=None, adapter=None):
         from .forecast_export import workbook as forecast_book
         content = forecast_book(db.revision(id, v), db.earnings_status(id, v)["forecasts"],
                                 list(active_forecast.records(db, id, v).values()),
-                                list(causal_session.records(db, id, v).values()))
+                                list(causal_session.records(db, id, v).values()),
+                                list(historical_session.records(db, id, v).values()))
         return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Content-Disposition": f'attachment; filename="hypogen-forecasts-v{v}.xlsx"'})
 
