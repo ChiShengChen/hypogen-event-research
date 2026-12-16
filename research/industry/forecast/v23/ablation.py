@@ -1,7 +1,8 @@
 """Post-hoc checks on all V23 filings. Do not modify the original forecasts or their score."""
 
 import argparse
-from decimal import Decimal as D, localcontext
+from decimal import Decimal as D
+from decimal import localcontext
 from statistics import mean, median
 
 from .study import HERE, ORDER, PANELS, digest, fixed, fmt, paired, read, save, seq, v
