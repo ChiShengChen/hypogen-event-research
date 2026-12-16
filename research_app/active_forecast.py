@@ -290,13 +290,18 @@ def preview(report, request):
         if len(matches) > 1:
             raise EarningsError("多份同口徑的共識未能唯一比對，請先確認")
     result = predict(request, datetime.fromisoformat(report["as_of"]), reference=reference)
+    if request.strategy == "v24":
+        from .economic_forecast import review
+        review(result, book)
     result["countercheck"] = countercheck(result)
     result.update(report_id=report.get("report_id"), revision=report.get("revision"))
     if card:
         result["original"] = {k: card.get(k) for k in ("id", "question", "scope", "status", "falsifier")}
         result["mechanism_check"] = gaps(card)
     result["eps_gap"] = None
-    if result["period_end"]:
+    if result["period_end"] and not result.get("share_basis", {}).get("review") and (
+        request.strategy != "v24" or result["queries"]
+    ):
         result["eps_gap"] = scenario_gap(data.get("baselines", []), result, result["rows"])
     result["fingerprint"] = digest(result)
     return result
@@ -707,6 +712,9 @@ def configured(target, as_of):
         else:
             return {"stop": "RESEARCH_FORECAST_STRATEGY 僅支援 v22、v23 或 v24。"}
         result = predict(spec, as_of)
+        if strategy == "v24":
+            from .economic_forecast import review
+            review(result, book)
         result["countercheck"] = countercheck(result)
         return result
     except EarningsError as e:

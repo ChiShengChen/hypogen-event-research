@@ -424,3 +424,41 @@ def outcome(forecast, target, residuals):
     info["inside_interval"] = D(bounds["low"]) <= target.eps <= D(bounds["high"]) if bounds else None
     info["vs_target"] = fmt(target.eps - D(forecast["target_eps"]))
     return info
+
+
+def share_review(quarter_shares, anchor_shares, net_income):
+    """Post-score comparability check. A changed share count does not identify its cause."""
+    ratio = quarter_shares / anchor_shares
+    flag = not D(".8") <= ratio <= D("1.25")
+    return dict(
+        review=flag,
+        ratio=fmt(ratio),
+        event_shares=fmt(quarter_shares),
+        base_shares=fmt(anchor_shares),
+        at_event_shares=fmt(net_income / quarter_shares) if flag else None,
+    )
+
+
+def review(result, book):
+    """Presentation gate added after scoring. Leave the sealed V24 model and its costs unchanged."""
+    if result.get("version") != 24 or not result.get("rows"):
+        return
+    event = next(q for q in book.quarters if q.end.isoformat() == result["sources"]["event"]["period_end"])
+    check = share_review(
+        event.shares, D(result["inputs"]["diluted_shares"]), D(result["rows"]["net_income"]["revised"])
+    )
+    result["share_basis"] = check
+    if not check["review"]:
+        return
+    warning = (
+        "當季與基期稀釋股數相差過大，請核對拆併股、增減資及股數口徑。保留原始試算，暫不判方向或換算估值。"
+    )
+    result.update(
+        verdict="defer",
+        deferred_reason=warning,
+        thresholds={},
+        sensitivity={"status": "share_review", "notice": warning},
+        question="以同一股數口徑重算後，每股獲利的變化是否仍然成立？",
+        falsifier="比較當季與基期的稀釋加權平均股數，再核對每股換算。",
+    )
+    result.pop("flip", None)
