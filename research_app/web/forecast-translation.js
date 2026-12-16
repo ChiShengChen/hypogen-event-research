@@ -1,3 +1,4 @@
+import { causalForecast } from "./causal.js?v=1";
 import { activeForecast } from "./active-forecast.js?v=3";
 const labels = { revenue: "營收", gross_margin: "毛利率", gross_profit: "毛利", operating_income: "營業利益",
   eps: "稀釋 EPS" };
@@ -333,6 +334,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
   const download = node("a", "下載 Excel · 假說、預估、實績與來源", "button quiet");
   download.href = path + ".xlsx";
   root.append(download);
+  causalForecast(root, { path, request, node, fields, input, fold, button, table, error, report, documentFields });
   const active = node("section");
   root.append(active);
   activeForecast(active, { path, request, node, fields, input, fold, button, table, gapBox, keyTitle, error, report })

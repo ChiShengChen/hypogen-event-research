@@ -15,6 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast
+from . import causal_graph, causal_model, causal_session
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -259,6 +260,37 @@ def create_app(store=None, adapter=None):
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
 
+    causal_path = "/reports/{id}/revisions/{v}/forecast-translation/causal"
+
+    @app.get(causal_path)
+    def causal_view(id: str, v: int, db=Depends(storage)):
+        return causal_session.view(db, id, v)
+
+    @app.post(causal_path + "/generate")
+    def causal_generate(id: str, v: int, body: causal_graph.Generate, db=Depends(storage), engine=Depends(generator)):
+        report = db.revision(id, v)
+        return causal_graph.generate(report, causal_graph.original(report, body.card_id), engine)
+
+    @app.post(causal_path + "/preview")
+    def causal_preview(id: str, v: int, body: causal_model.Plan, db=Depends(storage)):
+        causal_session.checked(db, id, v, body)
+        return causal_model.evaluate(body)
+
+    @app.post(causal_path + "/register")
+    def causal_register(id: str, v: int, body: causal_model.Plan, db=Depends(storage)):
+        return causal_session.register(db, id, v, body)
+
+    @app.post(causal_path + "/{key}/update")
+    def causal_update(id: str, v: int, key: str, body: causal_session.Update, db=Depends(storage)):
+        try:
+            return causal_session.update(db, id, v, key, body)
+        except causal_session.Stale as exc:
+            raise HTTPException(409, str(exc)) from exc
+
+    @app.post(causal_path + "/{key}/lookup")
+    def causal_lookup(id: str, v: int, key: str, body: causal_session.Lookup, db=Depends(storage), engine=Depends(generator)):
+        return causal_session.lookup(db, id, v, key, body, engine)
+
     active_path = "/reports/{id}/revisions/{v}/forecast-translation/active"
 
     @app.get(active_path)
@@ -295,7 +327,8 @@ def create_app(store=None, adapter=None):
     def translation_export(id: str, v: int, db=Depends(storage)):
         from .forecast_export import workbook as forecast_book
         content = forecast_book(db.revision(id, v), db.earnings_status(id, v)["forecasts"],
-                                list(active_forecast.records(db, id, v).values()))
+                                list(active_forecast.records(db, id, v).values()),
+                                list(causal_session.records(db, id, v).values()))
         return Response(content, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Content-Disposition": f'attachment; filename="hypogen-forecasts-v{v}.xlsx"'})
 

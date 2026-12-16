@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V25 · 逐步查證 EPS 背後的原因](research/industry/forecast/v25/README.md)** · [六題拆解與兩則模擬](research/industry/forecast/v25/results.json) · [21 家舊預估的每股貢獻](research/industry/forecast/v25/audit.json)。在「財報轉譯」選一則原題，查看各步反證、損益影響與最值得先查的問題。原情境數字命中時，中間機制仍可被推翻。預設隨選使用，原始提問和立場不變。
+
 **[V24 · 費用彈性、同業查證、暫不判方向與估值敏感度](research/industry/forecast/v24/README.md)** · [21 家新公司回放](research/industry/forecast/v24/transfer/results.json) · [V23 費用消融](research/industry/forecast/v23/ablation.json)。V24 的 EPS 平均絕對誤差為 0.8779，固定彈性模型為 0.9402，配對區間跨零。維持選用，未更改自動提問。
 
 **[V23 · 每查一項就重算 EPS](research/industry/forecast/v23/README.md)** · 兩批第二季推第三季的歷史回放各 20 家，V23 平均查 1.30、1.20 項，誤差均高於相同次數固定順序。維持選用，保留開放式研究提問。[2025 逐案結果](research/industry/forecast/v23/2025-Q2/results.json) · [2026 逐案結果](research/industry/forecast/v23/2026-Q2/results.json)

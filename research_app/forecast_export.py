@@ -13,7 +13,7 @@ from .forecast_translation import LABELS, view
 from .memo_export import finish, text_cells
 
 
-def workbook(report, forecasts, active_records=()):
+def workbook(report, forecasts, active_records=(), causal_records=()):
     book = Workbook()
     cases = book.active
     cases.title = "原始假說"
@@ -532,6 +532,56 @@ def workbook(report, forecasts, active_records=()):
                         if row[5 if sheet is estimates else 3].value == "毛利率"
                         else "#,##0.00######"
                     )
+    if causal_records:
+        _causal_sheets(book, causal_records, append)
     stream = BytesIO()
     book.save(stream)
     return stream.getvalue()
+
+
+def _causal_sheets(book, records, append):
+    plans = book.create_sheet("因果假說")
+    nodes = book.create_sheet("中間查核")
+    events = book.create_sheet("查證紀錄")
+    append(plans, ["登記號碼", "原題", "登記時間", "用途", "公司", "季末", "幣別", "準則", "基準來源",
+                   "基準 EPS", "原情境 EPS", "原期望 EPS", "更新期望 EPS", "容差", "實績", "原情境命中",
+                   "實績當時機制", "目前機制", "最弱前提", "建議查證", "全鏈機率", "原始基準"])
+    append(nodes, ["登記號碼", "節點", "必要前提", "角色", "主張", "機制", "指標", "單位", "查法", "反證",
+                   "其他解釋", "引文索引", "條件先驗", "可靠度", "可取得率", "查核成本 EPS", "門檻", "增量假設",
+                   "估算依據", "直接證據", "後驗機率", "成立時 EPS", "不成立時 EPS", "淨查證價值"])
+    append(events, ["登記號碼", "加入時間", "節點", "判讀", "數值", "單位", "來源", "原文", "公開時間",
+                    "取得時間", "判讀理由", "更新前 EPS", "更新後 EPS"])
+    for r in records:
+        p, cur, frozen = r["plan"], r["current"], r["frozen"]
+        key = p["baseline"]["key"]
+        eps = frozen["scenarios"]["thesis"]["eps"]
+        score = r["score"]
+        append(plans, [r["id"], r["question"], r["recorded_at"], p["purpose"], key["issuer"], key["period_end"],
+                       key["currency"], key["basis"], p["baseline"]["source"], Decimal(eps["baseline"]),
+                       Decimal(eps["revised"]), Decimal(frozen["expected_eps"]), Decimal(cur["expected_eps"]),
+                       Decimal(p["tolerance"]), Decimal(score["actual"]) if score else None,
+                       score["thesis"]["hit"] if score else None, (r["score_at_resolution"] or {}).get("mechanism"),
+                       cur["mechanism"], cur["weakest"], cur["next_check"] or cur["stop"], cur["chain_probability"],
+                       json.dumps(p["baseline"], ensure_ascii=False)])
+        by_id = {n["id"]: n for n in cur["nodes"]}
+        for n in p["graph"]["nodes"]:
+            a, stat = p["assumptions"][n["id"]], by_id[n["id"]]
+            threshold = a["test"] + " " + a["threshold"] if a["threshold"] is not None else None
+            append(nodes, [r["id"], n["id"], ", ".join(n["parents"]), n["role"], n["claim"], n["mechanism"],
+                           n["metric"], n["unit"], n["check"], n["falsifier"], n["rival"], ", ".join(n["evidence_ids"]),
+                           a["prior"], a["reliability"], a["availability"], Decimal(a["cost_eps"]), threshold,
+                           json.dumps(a["effects"]), a["rationale"], stat["status"], stat["probability"],
+                           Decimal(stat["eps_if_true"]), Decimal(stat["eps_if_false"]), Decimal(stat["net_eps"])])
+        steps = iter(cur["steps"])
+        for event in r["events"]:
+            item = event.get("finding") or event["actual"]
+            step = next(steps) if "finding" in event else {}
+            append(events, [r["id"], event["recorded_at"], item.get("node_id", "EPS"), step.get("judgment"),
+                            item.get("value", item.get("eps")), item.get("unit"), item["source"], item["quote"],
+                            item["published_at"], item["obtained_at"], item.get("note"), step.get("before"), step.get("after")])
+    for sheet, wide in [(plans, [2, 9, 22]), (nodes, [5, 6, 9, 10, 11, 18, 19]), (events, [7, 8, 11])]:
+        finish(sheet, [44 if i in wide else 22 for i in range(1, sheet.max_column + 1)])
+        sheet.auto_filter.ref = sheet.dimensions
+        for row in sheet.iter_rows(min_row=2):
+            for cell in row:
+                cell.alignment = Alignment(vertical="top", wrap_text=True)

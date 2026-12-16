@@ -3,7 +3,7 @@ from datetime import timezone
 from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, localcontext
 
 from .adapters import AdapterError
-from . import competing, auto_questions, forecast_translation, enrichment
+from . import competing, auto_questions, forecast_translation, enrichment, causal_graph
 from .business_linkage import LinkedHypotheses, validate_linkages
 from .earnings import complete_plan, render_earnings, validate_plan
 from .hypothesis_tree import selected_context
@@ -375,6 +375,8 @@ def finish_report(event, adapter, report, discovery):
     forecast_translation.attach(report)
     if event.v21_enrichment:
         enrichment.attach(report, adapter)
+    if (mode := causal_graph.configured()) != "off":
+        causal_graph.attach(report, adapter, mode)
     report["markdown"] = render(report)
     return report
 
@@ -535,6 +537,7 @@ def render(report):
         lines.extend(active_forecast.lines(active))
     lines.extend(enrichment.lines(report.get("v21")))
     lines.extend(forecast_translation.lines(report.get("forecast_translation")))
+    lines.extend(causal_graph.lines(report))
     if checks := assessment["public_checks"]:
         lines.extend(["", "## 公開查核點", ""])
         for check in checks:
