@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 from openpyxl import load_workbook
 from pydantic import ValidationError
 
-from research.industry.forecast.v26 import example, study
+from research.industry.forecast.v26 import diagnostic, example, study
 from research_app import causal_graph, causal_session
 from research_app import historical_estimates as history
 from research_app import historical_sec as sec
@@ -343,6 +343,8 @@ def test_api_fingerprint_archive_replay_excel_and_revision(tmp_path, kind):
             assert book["歷史樣本"]["C2"].value == "=2+2" and book["歷史樣本"]["C2"].data_type == "s"
         else:
             assert book["歷史估計"]["X2"].value == 2.68
+            assert book["配對敏感度"].max_row == 15
+            assert book["配對敏感度"]["G2"].value is not None
         assert db.revision(rid, 1) == original
         child = db.save_child(rid, 1, original)
         assert not session.records(db, rid, child) and not causal_session.records(db, rid, child)
@@ -410,3 +412,27 @@ def test_verify_detects_modified_saved_output(tmp_path):
             (json.dumps({k: saved[k] for k in ("estimate", "inputs")}), key),
         )
     assert not session.verify(db, rid, 1, key)["matches"]
+
+
+def test_post_hoc_sensitivity_never_changes_lock():
+    result = diagnostic.run()
+    assert result == study.old.read(study.HERE / "diagnostic.json")
+    assert result["n"] == 94 and result["attempts"] == 1193 and not result["skipped"]
+    assert result["worst_stability"] == "transfer/MMM"
+    assert sum(D(x) for x in result["average_attribution"].values()) == D(result["mean_delta"])
+    for item in result["cases"].values():
+        assert abs(sum(D(x) for x in item["attribution"].values()) - D(item["delta"])) <= D(".00000002")
+
+
+def test_sensitivity_is_a_complete_reestimate():
+    raw, _ = files()
+    req = sec.FilingInput(kind="sec", snapshot=raw)
+    result = sec.estimate(req, req.snapshot.quarters[-1].published, stress=True)
+    trials = result["sensitivity"]["trials"]
+    assert len(trials) == result["n_cases"] == 14
+    assert all(t["median_eps"] is not None for t in trials)
+    rows = [(str(i), dict.fromkeys(sec.PARENTS, True), {k: {k: D(1)} for k in sec.PARENTS}) for i in range(3)]
+    diagnostic_data = sec.sensitivity(rows, {}, {"median_eps": "1.2"})
+    assert diagnostic_data["n"] == 0 and diagnostic_data["unavailable"] == 3
+    assert all(t["median_eps"] is None and t["gaps"] for t in diagnostic_data["trials"])
+    assert diagnostic_data["max_move"] is None

@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V26 · 用歷史資料估計中間假說](research/industry/forecast/v26/README.md)** · [97 案回放](research/industry/forecast/v26/results.json) · [1,193 次配對敏感度檢查](research/industry/forecast/v26/diagnostic.json)。工作台可分別匯入直接觀測與 SEC 季報，查看前提成立筆數、條件機率、損益增量和單筆配對的影響。94 案 EPS 平均絕對誤差為 0.6967 美元，V24 為 0.5806。保留隨選使用，未更動預設提問及預估策略。
+
 **[V25 · 逐步查證 EPS 背後的原因](research/industry/forecast/v25/README.md)** · [六題拆解與兩則模擬](research/industry/forecast/v25/results.json) · [21 家舊預估的每股貢獻](research/industry/forecast/v25/audit.json)。在「財報轉譯」選一則原題，查看各步反證、損益影響與最值得先查的問題。原情境數字命中時，中間機制仍可被推翻。預設隨選使用，原始提問和立場不變。
 
 **[V24 · 費用彈性、同業查證、暫不判方向與估值敏感度](research/industry/forecast/v24/README.md)** · [21 家新公司回放](research/industry/forecast/v24/transfer/results.json) · [V23 費用消融](research/industry/forecast/v23/ablation.json)。V24 的 EPS 平均絕對誤差為 0.8779，固定彈性模型為 0.9402，配對區間跨零。維持選用，未更改自動提問。

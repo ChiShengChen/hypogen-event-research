@@ -83,13 +83,47 @@ def scenarios(inputs, prior, amounts):
     )
 
 
-def estimate(req, cutoff):
+def project(inputs, nodes):
+    prior = {k: n["prior"] for k, n in nodes.items()}
+    amounts = {k: D(n["effects"][k]["p50"]) for k, n in nodes.items()}
+    return scenarios(inputs, prior, amounts)
+
+
+def sensitivity(rows, inputs, forecast):
+    """Drop a completed comparison, not a filing shared with other comparisons."""
+    trials = []
+    center = D(forecast["median_eps"])
+    for index, (key, _, _) in enumerate(rows):
+        nodes, gaps = summarize(PARENTS, {k: [k] for k in PARENTS}, rows[:index] + rows[index + 1 :])
+        row = {"omitted": key, "gaps": gaps, "median_eps": None, "change": None}
+        if not gaps:
+            try:
+                point = project(inputs, nodes)["median_eps"]
+                row.update(median_eps=point, change=fmt(D(point) - center))
+            except EarningsError as exc:
+                gaps.append(str(exc))
+        trials.append(row)
+    valid = [r for r in trials if r["median_eps"] is not None]
+    values = [D(r["median_eps"]) for r in valid]
+    worst = max(valid, key=lambda r: abs(D(r["change"])), default=None)
+    return {
+        "n": len(valid),
+        "unavailable": len(rows) - len(valid),
+        "low": fmt(min(values)) if valid else None,
+        "high": fmt(max(values)) if valid else None,
+        "max_move": fmt(abs(D(worst["change"]))) if worst else None,
+        "most_influential": worst["omitted"] if worst else None,
+        "trials": trials,
+    }
+
+
+def estimate(req, cutoff, *, stress=False):
     with localcontext() as ctx:
         ctx.prec = 60
-        return _estimate(req, cutoff)
+        return _estimate(req, cutoff, stress)
 
 
-def _estimate(req, cutoff):
+def _estimate(req, cutoff, stress):
     book = req.snapshot
     visible = active.visible(req, cutoff)
     event, old, base, history = active.context(visible, cutoff, req.period_end)
@@ -148,12 +182,12 @@ def _estimate(req, cutoff):
         forecast=None,
     )
     if not gaps:
-        prior = {k: n["prior"] for k, n in nodes.items()}
-        amounts = {k: D(n["effects"][k]["p50"]) for k, n in nodes.items()}
         try:
-            result["forecast"] = scenarios(inputs, prior, amounts)
+            result["forecast"] = project(inputs, nodes)
         except EarningsError as exc:
             gaps.append(str(exc))
+    if stress and result["forecast"]:
+        result["sensitivity"] = sensitivity(rows, inputs, result["forecast"])
     return result
 
 
@@ -163,7 +197,7 @@ def preview(report, req):
         req.snapshot.entity.casefold(),
     }:
         raise EarningsError("須以相同的 SEC 代號或公司全名為研究標的")
-    return estimate(req, datetime.fromisoformat(report["as_of"]))
+    return estimate(req, datetime.fromisoformat(report["as_of"]), stress=True)
 
 
 def matches(result, target):

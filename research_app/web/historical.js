@@ -3,7 +3,7 @@ const labels = { revenue: "營收", gross_margin: "毛利率", opex: "營業費�
   recognized: "認列量", net_price: "每件淨價", unit_cogs: "單位銷貨成本" };
 const pct = p => (p * 100).toLocaleString("zh-TW", { maximumFractionDigits: 2 }) + "%";
 const amount = (key, x) => (Number(x) * (key === "gross_margin" ? 100 : 1))
-  .toLocaleString("zh-TW", { maximumFractionDigits: 5 }) + (key === "gross_margin" ? " 個百分點" : "");
+  .toLocaleString("zh-TW", { maximumFractionDigits: ["revenue", "opex"].includes(key) ? 2 : 5 }) + (key === "gross_margin" ? " 個百分點" : "");
 const url = tools => tools.path + "/causal/history";
 
 async function load(file) {
@@ -44,6 +44,20 @@ export function estimates(box, result, tools, actual, sealed = false) {
       const change = band.p50 == null ? "待補" : ["p10", "p50", "p90"].map(q => amount(driver, band[q])).join(" ／ ");
       item.append(node("p", labels[driver] + "增量 · " + band.n + " 筆 · P10 ／ 中位數 ／ P90"),
         node("p", change));
+    }
+  }
+  if (sec && result.sensitivity) {
+    const stress = result.sensitivity;
+    const title = stress.n ? "少一組配對，中位 EPS 最多變動 " + amount("eps", stress.max_move) + " 美元" :
+      "移除任一組配對後資料不足";
+    const detail = fold(box, title);
+    detail.append(node("p", "每次去掉一組歷史配對，重估機率及金額。範圍只描述對樣本的敏感度，不能當作預測區間。", "small"),
+      fields([["可重估組數", stress.n + " / " + result.n_cases],
+        ["中位 EPS 範圍", stress.n && stress.low + " ～ " + stress.high],
+        ["變動最大的一組", stress.most_influential]]));
+    for (const trial of stress.trials) {
+      detail.append(node("p", "省略 " + trial.omitted + " · " + (trial.gaps.length ? trial.gaps.join("。") :
+        "中位 EPS " + trial.median_eps + "（" + (Number(trial.change) > 0 ? "+" : "") + trial.change + "）")));
     }
   }
   if (sec && f) {
@@ -183,7 +197,7 @@ export function historicalDirect(form, tools, draft, base, summary, save) {
       const selected = file.files[0];
       const raw = await load(file);
       if (file.files[0] !== selected) return;
-      const { comparability, drivers, cases } = raw;
+      const { comparability, drivers, cases } = raw.inputs?.kind === "direct" ? raw.inputs : raw;
       if (!Array.isArray(cases) || !drivers || !comparability) throw Error("案例檔需包含 comparability、drivers 及 cases。");
       data.value = JSON.stringify({ comparability, drivers, cases }, null, 2);
       data.dispatchEvent(new Event("input", { bubbles: true }));

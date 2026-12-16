@@ -599,8 +599,24 @@ def _history_sheets(book, records, append):
                        "實績 EPS", "方向延續", "Brier", "輸入指紋", "可比性及限制"])
     append(cases, ["封存指紋", "案例", "出處", "原文或歷史對應季", "發布", "取得", "逐項觀測", "成立增量",
                    "前提未齊", "缺觀測", "可判讀", "成立"])
+    stress = None
     for entry in records:
         result = entry["estimate"]
+        if check := result.get("sensitivity"):
+            if stress is None:
+                stress = book.create_sheet("配對敏感度")
+                append(stress, ["封存指紋", "公司", "期間", "省略的事件季", "對應下季", "原中位 EPS",
+                                "重算中位 EPS", "變動", "資料缺口", "原事件申報", "對應下季申報"])
+            periods = {pair["case_id"]: pair["outcome"] for pair in result["training"]}
+            for trial in check["trials"]:
+                event = trial["omitted"]
+                outcome = periods[event]
+                append(stress, [entry["id"], result["issuer"], result["period_end"] or result["quarter"],
+                                event, outcome, Decimal(result["forecast"]["median_eps"]),
+                                Decimal(trial["median_eps"]) if trial["median_eps"] is not None else None,
+                                Decimal(trial["change"]) if trial["change"] is not None else None,
+                                "、".join(trial["gaps"]), result["sources"][event]["source"],
+                                result["sources"][outcome]["source"]])
         direct = result["kind"] == "direct"
         data = entry["inputs"]
         forecast = entry["forecast"] if direct else result["forecast"]
@@ -633,7 +649,10 @@ def _history_sheets(book, records, append):
                      for attr in ("blocked", "missing", "eligible", "positives")]
             append(cases, [entry["id"], item["case_id"], *source, json.dumps(item["states"]),
                            json.dumps(item["effects"]), *audit])
-    for sheet, wide in [(estimates, {1, 5, 27, 28}), (cases, {1, 3, 4, 7, 8})]:
+    sheets = [(estimates, {1, 5, 27, 28}), (cases, {1, 3, 4, 7, 8})]
+    if stress is not None:
+        sheets.append((stress, {1, 9, 10, 11}))
+    for sheet, wide in sheets:
         finish(sheet, [46 if i in wide else 18 for i in range(1, sheet.max_column + 1)])
         sheet.auto_filter.ref = sheet.dimensions
         for row in sheet.iter_rows(min_row=2):
