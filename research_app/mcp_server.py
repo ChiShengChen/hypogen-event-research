@@ -17,7 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
-from . import causal_graph, causal_model, causal_session
+from . import causal_graph, causal_model, causal_session, historical_session
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
@@ -291,6 +291,35 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         except ValidationError as exc:
             raise ToolError("共識的來源、截點或 CSV 不符合匯入格式。") from exc
         return await post("consensus_import", request_id, f"/reports/{report_id}/earnings/consensus", serial(data))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_history(report_id: ReportID, revision: Revision,
+                               inputs: historical_session.Inputs | None = None) -> dict[str, Any]:
+        """V26. List SEC estimates or preview direct mechanism observations or a quarterly snapshot."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal/history"
+        if inputs is None:
+            return await request("GET", path)
+        return await request("POST", path + "/preview", body=serial(inputs))
+
+    @mcp.tool()
+    async def forecast_history_register(report_id: ReportID, revision: Revision, inputs: historical_session.Freeze,
+                                        request_id: str) -> dict[str, Any]:
+        """Recompute and freeze a matching V26 preview. Direct estimates enter the V25 causal ledger."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal/history/register"
+        return await post("forecast_history_register", request_id, path, serial(inputs))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_history_verify(report_id: ReportID, revision: Revision, key: MemoID) -> dict[str, Any]:
+        """Rebuild a saved direct or SEC estimate from its original inputs and compare the sealed output."""
+        path = revision_path(report_id, revision) + f"/forecast-translation/causal/history/{key}/verify"
+        return await request("GET", path)
+
+    @mcp.tool()
+    async def forecast_history_resolve(report_id: ReportID, revision: Revision, key: MemoID,
+                                       snapshot: Snapshot, request_id: str) -> dict[str, Any]:
+        """Score one frozen V26 SEC estimate from a later snapshot. Never resolves a product claim."""
+        path = revision_path(report_id, revision) + f"/forecast-translation/causal/history/{key}/resolve"
+        return await post("forecast_history_resolve", request_id, path, serial(snapshot))
 
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_causal(report_id: ReportID, revision: Revision,

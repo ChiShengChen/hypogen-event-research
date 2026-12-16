@@ -1,0 +1,1108 @@
+{
+  "inputs": {
+    "kind": "direct",
+    "card_id": "G1",
+    "original_sha256": "9e4ec061c2f7641b64c22c087512ee66d18b3c05c2cd4474aed34729f25332da",
+    "graph": {
+      "nodes": [
+        {
+          "id": "fit",
+          "parents": [],
+          "role": "main",
+          "claim": "替代方案可執行相同工作負載",
+          "mechanism": "功能與延遲達標才有切換空間",
+          "metric": "合格任務占比",
+          "unit": "%",
+          "check": "比對同任務的延遲、精度及可用產能",
+          "falsifier": "同品質下無法通過客戶驗收",
+          "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "evidence_ids": []
+        },
+        {
+          "id": "cost",
+          "parents": [
+            "fit"
+          ],
+          "role": "main",
+          "claim": "節省可回收遷移支出",
+          "mechanism": "軟體移植與雙軌維運會吃掉運算節省",
+          "metric": "回收期",
+          "unit": "月",
+          "check": "同規格比較運算、移植及維運總成本與合約期限",
+          "falsifier": "回收期長於剩餘合約",
+          "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "evidence_ids": []
+        },
+        {
+          "id": "migration",
+          "parents": [
+            "cost"
+          ],
+          "role": "main",
+          "claim": "既有任務確實遷移",
+          "mechanism": "遷移原任務才可能減少外購需求",
+          "metric": "原任務遷移率",
+          "unit": "%",
+          "check": "配對同客戶同任務的新舊用量及原採購取消量",
+          "falsifier": "新方案承接的是新增任務",
+          "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "evidence_ids": []
+        },
+        {
+          "id": "net",
+          "parents": [
+            "migration"
+          ],
+          "role": "main",
+          "claim": "舊需求淨減少",
+          "mechanism": "騰出的算力若能轉售，替代衝擊會縮小",
+          "metric": "未能轉售的舊用量",
+          "unit": "運算小時",
+          "check": "追查原容量再售、保量採購和未消化承諾",
+          "falsifier": "原容量全部由其他客戶承接",
+          "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "evidence_ids": []
+        },
+        {
+          "id": "price",
+          "parents": [
+            "cost"
+          ],
+          "role": "main",
+          "claim": "未遷移的用量取得淨價折讓",
+          "mechanism": "即使只遷移部分，買方也可能重談剩餘採購",
+          "metric": "同規格淨價折讓",
+          "unit": "%",
+          "check": "比對保量條款、產品組合和同規格成交價",
+          "falsifier": "折讓來自規格調整或原階梯價",
+          "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "evidence_ids": []
+        },
+        {
+          "id": "rival",
+          "parents": [],
+          "role": "alternative",
+          "claim": "整體需求降溫，即使沒有新晶片也會減少採購。",
+          "mechanism": "其他機制也可能產生相同的財報表象",
+          "metric": "對照組同方向變動",
+          "unit": "%",
+          "check": "對照未受事件影響的客戶、產品與同一期間",
+          "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+          "rival": "未遷移的用量取得淨價折讓",
+          "evidence_ids": []
+        }
+      ]
+    },
+    "baseline": {
+      "key": {
+        "metric": "eps",
+        "period_end": "2024-12-31",
+        "duration": "quarter",
+        "scope": "consolidated",
+        "basis": "US_GAAP",
+        "currency": "USD",
+        "issuer": "假設 GPU 供應商"
+      },
+      "source": "模擬案例，沒有使用真實公司數據",
+      "revenue": "10000",
+      "gross_margin": "0.4",
+      "opex": "2000",
+      "diluted_shares": "1000",
+      "tax_rate": "0.2",
+      "other_after_tax": "0",
+      "product": {
+        "recognized": "100",
+        "net_price": "100",
+        "unit_cogs": "60"
+      }
+    },
+    "tolerance": "0.01",
+    "purpose": "historical_replay",
+    "active_id": null,
+    "comparability": "教學用模擬案例。每批起始 100 件、淨價 100 美元，所有判讀沿用相同門檻。增量分開歸因。",
+    "drivers": {
+      "net": [
+        "recognized"
+      ],
+      "price": [
+        "net_price"
+      ],
+      "rival": [
+        "recognized"
+      ]
+    },
+    "checks": {
+      "fit": {
+        "threshold": "80",
+        "test": "ge",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      },
+      "cost": {
+        "threshold": "12",
+        "test": "le",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      },
+      "migration": {
+        "threshold": "10",
+        "test": "ge",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      },
+      "net": {
+        "threshold": "1000",
+        "test": "ge",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      },
+      "price": {
+        "threshold": "5",
+        "test": "ge",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      },
+      "rival": {
+        "threshold": "5",
+        "test": "ge",
+        "reliability": 0.8,
+        "availability": 0.9,
+        "cost_eps": "0"
+      }
+    },
+    "cases": [
+      {
+        "source": "模擬紀錄 1",
+        "quote": "模擬批次 1。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫未成立。增量 net -5、price -2。",
+        "published_at": "2023-01-20T00:00:00Z",
+        "obtained_at": "2023-01-21T00:00:00Z",
+        "case_id": "sim-1",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": false
+        },
+        "effects": {
+          "net": {
+            "recognized": "-5"
+          },
+          "price": {
+            "net_price": "-2"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 2",
+        "quote": "模擬批次 2。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫成立。增量 net -7、price -3、rival -5。",
+        "published_at": "2023-02-20T00:00:00Z",
+        "obtained_at": "2023-02-21T00:00:00Z",
+        "case_id": "sim-2",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": true
+        },
+        "effects": {
+          "net": {
+            "recognized": "-7"
+          },
+          "price": {
+            "net_price": "-3"
+          },
+          "rival": {
+            "recognized": "-5"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 3",
+        "quote": "模擬批次 3。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫未成立。增量 net -9、price -4。",
+        "published_at": "2023-03-20T00:00:00Z",
+        "obtained_at": "2023-03-21T00:00:00Z",
+        "case_id": "sim-3",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": false
+        },
+        "effects": {
+          "net": {
+            "recognized": "-9"
+          },
+          "price": {
+            "net_price": "-4"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 4",
+        "quote": "模擬批次 4。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫未成立。增量 net -11、price -5。",
+        "published_at": "2023-04-20T00:00:00Z",
+        "obtained_at": "2023-04-21T00:00:00Z",
+        "case_id": "sim-4",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": false
+        },
+        "effects": {
+          "net": {
+            "recognized": "-11"
+          },
+          "price": {
+            "net_price": "-5"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 5",
+        "quote": "模擬批次 5。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫未成立。增量 net -13、price -6。",
+        "published_at": "2023-05-20T00:00:00Z",
+        "obtained_at": "2023-05-21T00:00:00Z",
+        "case_id": "sim-5",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": false
+        },
+        "effects": {
+          "net": {
+            "recognized": "-13"
+          },
+          "price": {
+            "net_price": "-6"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 6",
+        "quote": "模擬批次 6。相容成立、回本成立、移轉成立、容量未再售成立、折讓成立、需求降溫成立。增量 net -15、price -7、rival -5。",
+        "published_at": "2023-06-20T00:00:00Z",
+        "obtained_at": "2023-06-21T00:00:00Z",
+        "case_id": "sim-6",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": true,
+          "price": true,
+          "rival": true
+        },
+        "effects": {
+          "net": {
+            "recognized": "-15"
+          },
+          "price": {
+            "net_price": "-7"
+          },
+          "rival": {
+            "recognized": "-5"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 7",
+        "quote": "模擬批次 7。相容成立、回本成立、移轉成立、容量未再售未成立、折讓成立、需求降溫未成立。增量 price -8。",
+        "published_at": "2023-07-20T00:00:00Z",
+        "obtained_at": "2023-07-21T00:00:00Z",
+        "case_id": "sim-7",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": false,
+          "price": true,
+          "rival": false
+        },
+        "effects": {
+          "price": {
+            "net_price": "-8"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 8",
+        "quote": "模擬批次 8。相容成立、回本成立、移轉成立、容量未再售未知、折讓未成立、需求降溫未成立。增量 無。",
+        "published_at": "2023-08-20T00:00:00Z",
+        "obtained_at": "2023-08-21T00:00:00Z",
+        "case_id": "sim-8",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": true,
+          "net": null,
+          "price": false,
+          "rival": false
+        },
+        "effects": {}
+      },
+      {
+        "source": "模擬紀錄 9",
+        "quote": "模擬批次 9。相容成立、回本成立、移轉未成立、容量未再售未成立、折讓未成立、需求降溫未成立。增量 無。",
+        "published_at": "2023-09-20T00:00:00Z",
+        "obtained_at": "2023-09-21T00:00:00Z",
+        "case_id": "sim-9",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": false,
+          "net": false,
+          "price": false,
+          "rival": false
+        },
+        "effects": {}
+      },
+      {
+        "source": "模擬紀錄 10",
+        "quote": "模擬批次 10。相容成立、回本成立、移轉未成立、容量未再售未成立、折讓未成立、需求降溫成立。增量 rival -5。",
+        "published_at": "2023-10-20T00:00:00Z",
+        "obtained_at": "2023-10-21T00:00:00Z",
+        "case_id": "sim-10",
+        "states": {
+          "fit": true,
+          "cost": true,
+          "migration": false,
+          "net": false,
+          "price": false,
+          "rival": true
+        },
+        "effects": {
+          "rival": {
+            "recognized": "-5"
+          }
+        }
+      },
+      {
+        "source": "模擬紀錄 11",
+        "quote": "模擬批次 11。相容成立、回本未成立、移轉未成立、容量未再售未成立、折讓未成立、需求降溫未成立。增量 無。",
+        "published_at": "2023-11-20T00:00:00Z",
+        "obtained_at": "2023-11-21T00:00:00Z",
+        "case_id": "sim-11",
+        "states": {
+          "fit": true,
+          "cost": false,
+          "migration": false,
+          "net": false,
+          "price": false,
+          "rival": false
+        },
+        "effects": {}
+      },
+      {
+        "source": "模擬紀錄 12",
+        "quote": "模擬批次 12。相容未成立、回本未成立、移轉未成立、容量未再售未成立、折讓未成立、需求降溫未成立。增量 無。",
+        "published_at": "2023-12-20T00:00:00Z",
+        "obtained_at": "2023-12-21T00:00:00Z",
+        "case_id": "sim-12",
+        "states": {
+          "fit": false,
+          "cost": false,
+          "migration": false,
+          "net": false,
+          "price": false,
+          "rival": false
+        },
+        "effects": {}
+      }
+    ]
+  },
+  "result": {
+    "kind": "direct",
+    "notice": "只計所有前提成立且可判讀的歷史案例。機率採加一平滑，區間描述歷史頻率，增量分位數只看成立案例。估計未校準，不能替本案提供直接證據。",
+    "question": "雲端商自研 ASIC 會讓既有 GPU 供應商當季出貨和淨價一起下滑嗎？",
+    "n_cases": 12,
+    "nodes": {
+      "fit": {
+        "parents": [],
+        "n": 12,
+        "k": 11,
+        "prior": 0.8571428571,
+        "wilson95": [
+          0.64612009,
+          0.98513491
+        ],
+        "effects": {},
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10",
+          "sim-11",
+          "sim-12"
+        ],
+        "positives": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10",
+          "sim-11"
+        ],
+        "blocked": [],
+        "missing": []
+      },
+      "rival": {
+        "parents": [],
+        "n": 12,
+        "k": 3,
+        "prior": 0.2857142857,
+        "wilson95": [
+          0.08894167,
+          0.53230533
+        ],
+        "effects": {
+          "recognized": {
+            "n": 3,
+            "p10": "-5",
+            "p50": "-5",
+            "p90": "-5"
+          }
+        },
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10",
+          "sim-11",
+          "sim-12"
+        ],
+        "positives": [
+          "sim-2",
+          "sim-6",
+          "sim-10"
+        ],
+        "blocked": [],
+        "missing": []
+      },
+      "cost": {
+        "parents": [
+          "fit"
+        ],
+        "n": 11,
+        "k": 10,
+        "prior": 0.8461538462,
+        "wilson95": [
+          0.62264156,
+          0.98376783
+        ],
+        "effects": {},
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10",
+          "sim-11"
+        ],
+        "positives": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10"
+        ],
+        "blocked": [
+          "sim-12"
+        ],
+        "missing": []
+      },
+      "migration": {
+        "parents": [
+          "cost"
+        ],
+        "n": 10,
+        "k": 8,
+        "prior": 0.75,
+        "wilson95": [
+          0.49016247,
+          0.94331785
+        ],
+        "effects": {},
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10"
+        ],
+        "positives": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8"
+        ],
+        "blocked": [
+          "sim-11",
+          "sim-12"
+        ],
+        "missing": []
+      },
+      "price": {
+        "parents": [
+          "cost"
+        ],
+        "n": 10,
+        "k": 7,
+        "prior": 0.6666666667,
+        "wilson95": [
+          0.39677815,
+          0.89220873
+        ],
+        "effects": {
+          "net_price": {
+            "n": 7,
+            "p10": "-7.4",
+            "p50": "-5",
+            "p90": "-2.6"
+          }
+        },
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7",
+          "sim-8",
+          "sim-9",
+          "sim-10"
+        ],
+        "positives": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7"
+        ],
+        "blocked": [
+          "sim-11",
+          "sim-12"
+        ],
+        "missing": []
+      },
+      "net": {
+        "parents": [
+          "migration"
+        ],
+        "n": 7,
+        "k": 6,
+        "prior": 0.7777777778,
+        "wilson95": [
+          0.48687217,
+          0.97432038
+        ],
+        "effects": {
+          "recognized": {
+            "n": 6,
+            "p10": "-14",
+            "p50": "-10",
+            "p90": "-6"
+          }
+        },
+        "eligible": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6",
+          "sim-7"
+        ],
+        "positives": [
+          "sim-1",
+          "sim-2",
+          "sim-3",
+          "sim-4",
+          "sim-5",
+          "sim-6"
+        ],
+        "blocked": [
+          "sim-9",
+          "sim-10",
+          "sim-11",
+          "sim-12"
+        ],
+        "missing": [
+          "sim-8"
+        ]
+      }
+    },
+    "gaps": [],
+    "plan": {
+      "card_id": "G1",
+      "original_sha256": "9e4ec061c2f7641b64c22c087512ee66d18b3c05c2cd4474aed34729f25332da",
+      "graph": {
+        "nodes": [
+          {
+            "id": "fit",
+            "parents": [],
+            "role": "main",
+            "claim": "替代方案可執行相同工作負載",
+            "mechanism": "功能與延遲達標才有切換空間",
+            "metric": "合格任務占比",
+            "unit": "%",
+            "check": "比對同任務的延遲、精度及可用產能",
+            "falsifier": "同品質下無法通過客戶驗收",
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": []
+          },
+          {
+            "id": "cost",
+            "parents": [
+              "fit"
+            ],
+            "role": "main",
+            "claim": "節省可回收遷移支出",
+            "mechanism": "軟體移植與雙軌維運會吃掉運算節省",
+            "metric": "回收期",
+            "unit": "月",
+            "check": "同規格比較運算、移植及維運總成本與合約期限",
+            "falsifier": "回收期長於剩餘合約",
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": []
+          },
+          {
+            "id": "migration",
+            "parents": [
+              "cost"
+            ],
+            "role": "main",
+            "claim": "既有任務確實遷移",
+            "mechanism": "遷移原任務才可能減少外購需求",
+            "metric": "原任務遷移率",
+            "unit": "%",
+            "check": "配對同客戶同任務的新舊用量及原採購取消量",
+            "falsifier": "新方案承接的是新增任務",
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": []
+          },
+          {
+            "id": "net",
+            "parents": [
+              "migration"
+            ],
+            "role": "main",
+            "claim": "舊需求淨減少",
+            "mechanism": "騰出的算力若能轉售，替代衝擊會縮小",
+            "metric": "未能轉售的舊用量",
+            "unit": "運算小時",
+            "check": "追查原容量再售、保量採購和未消化承諾",
+            "falsifier": "原容量全部由其他客戶承接",
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": []
+          },
+          {
+            "id": "price",
+            "parents": [
+              "cost"
+            ],
+            "role": "main",
+            "claim": "未遷移的用量取得淨價折讓",
+            "mechanism": "即使只遷移部分，買方也可能重談剩餘採購",
+            "metric": "同規格淨價折讓",
+            "unit": "%",
+            "check": "比對保量條款、產品組合和同規格成交價",
+            "falsifier": "折讓來自規格調整或原階梯價",
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": []
+          },
+          {
+            "id": "rival",
+            "parents": [],
+            "role": "alternative",
+            "claim": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "unit": "%",
+            "check": "對照未受事件影響的客戶、產品與同一期間",
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "rival": "未遷移的用量取得淨價折讓",
+            "evidence_ids": []
+          }
+        ]
+      },
+      "assumptions": {
+        "fit": {
+          "prior": 0.8571428571,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "80",
+          "test": "ge",
+          "effects": {},
+          "rationale": "V26 歷史案例 11/12 成立，機率採加一平滑，增量採中位數。"
+        },
+        "rival": {
+          "prior": 0.2857142857,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "5",
+          "test": "ge",
+          "effects": {
+            "recognized": "-5"
+          },
+          "rationale": "V26 歷史案例 3/12 成立，機率採加一平滑，增量採中位數。"
+        },
+        "cost": {
+          "prior": 0.8461538462,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "12",
+          "test": "le",
+          "effects": {},
+          "rationale": "V26 歷史案例 10/11 成立，機率採加一平滑，增量採中位數。"
+        },
+        "migration": {
+          "prior": 0.75,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "10",
+          "test": "ge",
+          "effects": {},
+          "rationale": "V26 歷史案例 8/10 成立，機率採加一平滑，增量採中位數。"
+        },
+        "price": {
+          "prior": 0.6666666667,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "5",
+          "test": "ge",
+          "effects": {
+            "net_price": "-5"
+          },
+          "rationale": "V26 歷史案例 7/10 成立，機率採加一平滑，增量採中位數。"
+        },
+        "net": {
+          "prior": 0.7777777778,
+          "reliability": 0.8,
+          "availability": 0.9,
+          "cost_eps": "0",
+          "threshold": "1000",
+          "test": "ge",
+          "effects": {
+            "recognized": "-10"
+          },
+          "rationale": "V26 歷史案例 6/7 成立，機率採加一平滑，增量採中位數。"
+        }
+      },
+      "baseline": {
+        "key": {
+          "metric": "eps",
+          "period_end": "2024-12-31",
+          "duration": "quarter",
+          "scope": "consolidated",
+          "basis": "US_GAAP",
+          "currency": "USD",
+          "issuer": "假設 GPU 供應商"
+        },
+        "source": "模擬案例，沒有使用真實公司數據",
+        "revenue": "10000",
+        "gross_margin": "0.4",
+        "opex": "2000",
+        "diluted_shares": "1000",
+        "tax_rate": "0.2",
+        "other_after_tax": "0",
+        "product": {
+          "recognized": "100",
+          "net_price": "100",
+          "unit_cogs": "60"
+        }
+      },
+      "tolerance": "0.01",
+      "purpose": "historical_replay",
+      "active_id": null
+    },
+    "forecast": {
+      "attribution": {
+        "parts": {
+          "volume": "-0.32",
+          "price": "-0.36",
+          "unit_cost": "0",
+          "expense": "0",
+          "other": "0"
+        },
+        "delta": "-0.68"
+      },
+      "nodes": [
+        {
+          "id": "fit",
+          "status": "unknown",
+          "probability": 0.8571428571,
+          "conditional": 0.8571428571,
+          "eps_if_true": "1.18708181",
+          "eps_if_false": "1.55428571",
+          "spread": "-0.36720391",
+          "after_check": {
+            "support": "1.20176996",
+            "contradict": "1.33396337"
+          },
+          "gain_eps": "0.01065495",
+          "net_eps": "0.01065495"
+        },
+        {
+          "id": "rival",
+          "status": "unknown",
+          "probability": 0.2857142857,
+          "conditional": 0.2857142857,
+          "eps_if_true": "1.13216117",
+          "eps_if_false": "1.28249084",
+          "spread": "-0.15032967",
+          "after_check": {
+            "support": "1.18998028",
+            "contradict": "1.26882451"
+          },
+          "gain_eps": "0.00033155",
+          "net_eps": "0.00033155"
+        },
+        {
+          "id": "cost",
+          "status": "unknown",
+          "probability": 0.7252747253,
+          "conditional": 0.8461538462,
+          "eps_if_true": "1.12031746",
+          "eps_if_false": "1.55428571",
+          "spread": "-0.43396825",
+          "after_check": {
+            "support": "1.15785797",
+            "contradict": "1.38174412"
+          },
+          "gain_eps": "0.02774505",
+          "net_eps": "0.02774505"
+        },
+        {
+          "id": "migration",
+          "status": "unknown",
+          "probability": 0.543956044,
+          "conditional": 0.75,
+          "eps_if_true": "1.06328042",
+          "eps_if_false": "1.44977625",
+          "spread": "-0.38649582",
+          "after_check": {
+            "support": "1.13025152",
+            "contradict": "1.36099878"
+          },
+          "gain_eps": "0.02279435",
+          "net_eps": "0.02279435"
+        },
+        {
+          "id": "price",
+          "status": "unknown",
+          "probability": 0.4835164835,
+          "conditional": 0.6666666667,
+          "eps_if_true": "0.99666667",
+          "eps_if_false": "1.46690983",
+          "spread": "-0.47024316",
+          "after_check": {
+            "support": "1.09577621",
+            "contradict": "1.37772578"
+          },
+          "gain_eps": "0.0390989",
+          "net_eps": "0.0390989"
+        },
+        {
+          "id": "net",
+          "status": "unknown",
+          "probability": 0.4230769231,
+          "conditional": 0.7777777778,
+          "eps_if_true": "0.99809524",
+          "eps_if_false": "1.41659864",
+          "spread": "-0.4185034",
+          "after_check": {
+            "support": "1.10449441",
+            "contradict": "1.35176008"
+          },
+          "gain_eps": "0.02190989",
+          "net_eps": "0.02190989"
+        }
+      ],
+      "mechanism": "unverified",
+      "alternative_supported": false,
+      "alternative_quantified": true,
+      "steps": [],
+      "expected_eps": "1.23953951",
+      "median_eps": "1.2",
+      "risk_eps": "0.24261643",
+      "chain_probability": 0.2820512821,
+      "weakest": "price",
+      "next_check": "price",
+      "next_question": "比對保量條款、產品組合和同規格成交價",
+      "stop": null,
+      "scenarios": {
+        "thesis": {
+          "revenue": {
+            "baseline": "10000",
+            "revised": "8550",
+            "delta": "-1450"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "revised": "0.36842105",
+            "delta": "-0.03157895"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "revised": "3150",
+            "delta": "-850"
+          },
+          "opex": {
+            "baseline": "2000",
+            "revised": "2000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "revised": "1150",
+            "delta": "-850"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "revised": "920",
+            "delta": "-680"
+          },
+          "eps": {
+            "baseline": "1.6",
+            "revised": "0.92",
+            "delta": "-0.68"
+          }
+        },
+        "alternative": {
+          "revenue": {
+            "baseline": "10000",
+            "revised": "9500",
+            "delta": "-500"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "revised": "0.4",
+            "delta": "0"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "revised": "3800",
+            "delta": "-200"
+          },
+          "opex": {
+            "baseline": "2000",
+            "revised": "2000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "revised": "1800",
+            "delta": "-200"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "revised": "1440",
+            "delta": "-160"
+          },
+          "eps": {
+            "baseline": "1.6",
+            "revised": "1.44",
+            "delta": "-0.16"
+          }
+        },
+        "combined": {
+          "revenue": {
+            "baseline": "10000",
+            "revised": "8075",
+            "delta": "-1925"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "revised": "0.36842105",
+            "delta": "-0.03157895"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "revised": "2975",
+            "delta": "-1025"
+          },
+          "opex": {
+            "baseline": "2000",
+            "revised": "2000",
+            "delta": "0"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "revised": "975",
+            "delta": "-1025"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "revised": "780",
+            "delta": "-820"
+          },
+          "eps": {
+            "baseline": "1.6",
+            "revised": "0.78",
+            "delta": "-0.82"
+          }
+        }
+      }
+    }
+  }
+}

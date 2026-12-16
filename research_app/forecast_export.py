@@ -13,7 +13,7 @@ from .forecast_translation import LABELS, view
 from .memo_export import finish, text_cells
 
 
-def workbook(report, forecasts, active_records=(), causal_records=()):
+def workbook(report, forecasts, active_records=(), causal_records=(), historical_records=()):
     book = Workbook()
     cases = book.active
     cases.title = "原始假說"
@@ -534,6 +534,9 @@ def workbook(report, forecasts, active_records=(), causal_records=()):
                     )
     if causal_records:
         _causal_sheets(book, causal_records, append)
+    histories = [r["history"] | {"id": r["id"], "forecast": r["frozen"]} for r in causal_records if r.get("history")]
+    if historical_records or histories:
+        _history_sheets(book, [*historical_records, *histories], append)
     stream = BytesIO()
     book.save(stream)
     return stream.getvalue()
@@ -581,6 +584,76 @@ def _causal_sheets(book, records, append):
                             item["published_at"], item["obtained_at"], item.get("note"), step.get("before"), step.get("after")])
     for sheet, wide in [(plans, [2, 9, 22]), (nodes, [5, 6, 9, 10, 11, 18, 19]), (events, [7, 8, 11])]:
         finish(sheet, [44 if i in wide else 22 for i in range(1, sheet.max_column + 1)])
+        sheet.auto_filter.ref = sheet.dimensions
+        for row in sheet.iter_rows(min_row=2):
+            for cell in row:
+                cell.alignment = Alignment(vertical="top", wrap_text=True)
+
+
+def _history_sheets(book, records, append):
+    estimates = book.create_sheet("歷史估計")
+    cases = book.create_sheet("歷史樣本")
+    append(estimates, ["封存指紋", "公司", "期間", "資料類型", "截點", "用途", "節點", "必要前提", "總案例",
+                       "前提不全", "缺觀測", "可判讀", "成立", "平滑機率", "Wilson 下界", "Wilson 上界",
+                       "增減欄位", "增量筆數", "P10", "中位數", "P90", "期望 EPS", "中位 EPS",
+                       "實績 EPS", "方向延續", "Brier", "輸入指紋", "可比性及限制"])
+    append(cases, ["封存指紋", "案例", "出處", "原文或歷史對應季", "發布", "取得", "逐項觀測", "成立增量",
+                   "前提未齊", "缺觀測", "可判讀", "成立"])
+    stress = None
+    for entry in records:
+        result = entry["estimate"]
+        if check := result.get("sensitivity"):
+            if stress is None:
+                stress = book.create_sheet("配對敏感度")
+                append(stress, ["封存指紋", "公司", "期間", "省略的事件季", "對應下季", "原中位 EPS",
+                                "重算中位 EPS", "變動", "資料缺口", "原事件申報", "對應下季申報"])
+            periods = {pair["case_id"]: pair["outcome"] for pair in result["training"]}
+            for trial in check["trials"]:
+                event = trial["omitted"]
+                outcome = periods[event]
+                append(stress, [entry["id"], result["issuer"], result["period_end"] or result["quarter"],
+                                event, outcome, Decimal(result["forecast"]["median_eps"]),
+                                Decimal(trial["median_eps"]) if trial["median_eps"] is not None else None,
+                                Decimal(trial["change"]) if trial["change"] is not None else None,
+                                "、".join(trial["gaps"]), result["sources"][event]["source"],
+                                result["sources"][outcome]["source"]])
+        direct = result["kind"] == "direct"
+        data = entry["inputs"]
+        forecast = entry["forecast"] if direct else result["forecast"]
+        actual = entry.get("actual", {})
+        identity = data["baseline"]["key"] if direct else result
+        for k, n in result["nodes"].items():
+            scored = actual.get("nodes", {}).get(k, {})
+            for driver, band in (n["effects"] or {"": {}}).items():
+                append(estimates, [
+                    entry["id"], identity["issuer"], identity["period_end"] or result.get("quarter"),
+                    "直接觀測" if direct else "合併季報", result["as_of"], result["purpose"], k,
+                    ", ".join(n["parents"]), result["n_cases"], len(n["blocked"]), len(n["missing"]),
+                    n["n"], n["k"], n["prior"], *n["wilson95"], driver, band.get("n"),
+                    *(Decimal(band[q]) if q in band else None for q in ("p10", "p50", "p90")),
+                    Decimal(forecast["expected_eps"]), Decimal(forecast["median_eps"]),
+                    Decimal(actual["eps"]) if "eps" in actual else None,
+                    scored.get("continued") if scored.get("eligible") else None,
+                    Decimal(scored["brier"]) if scored.get("brier") is not None else None,
+                    result["input_sha256"], data.get("comparability", "") + " " + result["notice"],
+                ])
+        for item in data["cases"] if direct else result["training"]:
+            if direct:
+                source = [item[x] for x in ("source", "quote", "published_at", "obtained_at")]
+            else:
+                end = item["outcome"]
+                ref = result["sources"][end]
+                source = [ref["source"], " ／ ".join([item["previous"], item["baseline"], end]),
+                          ref["filed"], result["captured_at"]]
+            audit = [", ".join(k for k, n in result["nodes"].items() if item["case_id"] in n[attr])
+                     for attr in ("blocked", "missing", "eligible", "positives")]
+            append(cases, [entry["id"], item["case_id"], *source, json.dumps(item["states"]),
+                           json.dumps(item["effects"]), *audit])
+    sheets = [(estimates, {1, 5, 27, 28}), (cases, {1, 3, 4, 7, 8})]
+    if stress is not None:
+        sheets.append((stress, {1, 9, 10, 11}))
+    for sheet, wide in sheets:
+        finish(sheet, [46 if i in wide else 18 for i in range(1, sheet.max_column + 1)])
         sheet.auto_filter.ref = sheet.dimensions
         for row in sheet.iter_rows(min_row=2):
             for cell in row:
