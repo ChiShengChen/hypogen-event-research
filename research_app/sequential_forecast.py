@@ -225,7 +225,6 @@ def acquire(base, old_revenue, samples, first, read, *, budget, cost, target, ba
 
 
 def run(request, as_of, event, previous, base, history, ranking, trace, reference):
-    book = request.snapshot
     baseline = v.baseline(base)
     target = D(reference["mid"]) if reference else eps(baseline)
     inputs, audit = acquire(
@@ -239,9 +238,32 @@ def run(request, as_of, event, previous, base, history, ranking, trace, referenc
         target=target,
         band=request.material_eps,
     )
+    audit["ranking"] = ranking
+    return package(
+        request,
+        as_of,
+        event,
+        previous,
+        base,
+        history,
+        trace,
+        reference,
+        inputs,
+        audit,
+        version=23,
+        notice=NOTICE,
+    )
+
+
+def package(
+    request, as_of, event, previous, base, history, trace, reference, inputs, audit, *, version, notice
+):
+    book = request.snapshot
+    baseline = v.baseline(base)
+    target = D(audit["target_eps"])
     rows = bridge(statement(baseline), statement(inputs))
     result = dict(
-        version=23,
+        version=version,
         issuer=book.issuer,
         entity=book.entity,
         cik=book.cik,
@@ -254,10 +276,9 @@ def run(request, as_of, event, previous, base, history, ranking, trace, referenc
         duration="quarter",
         currency="USD",
         selected=next(iter(audit["applied"]), None),
-        ranking=ranking,
         history=trace,
         target_kind="consensus" if reference else "prior_year",
-        notice=NOTICE,
+        notice=notice,
         rows=rows,
         inputs={k: fmt(x) for k, x in baseline.items()},
         revised_inputs={k: fmt(x) for k, x in inputs.items()},

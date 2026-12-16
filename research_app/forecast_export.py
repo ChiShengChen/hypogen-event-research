@@ -410,8 +410,8 @@ def workbook(report, forecasts, active_records=()):
     if active_records:
         versions = {entry["forecast"]["version"] for entry in active_records}
         active = book.create_sheet(f"V{min(versions)} 查證" if len(versions) == 1 else "財報查證")
-        if 23 in versions:
-            steps = book.create_sheet("V23 步驟")
+        for version in sorted(versions & {23, 24}):
+            steps = book.create_sheet(f"V{version} 步驟")
             append(steps, [
                 "標的", "財季", "登記號碼", "順序", "指標", "觀察年變化", "查前 EPS", "查後 EPS",
                 "淨改善估計", "每項成本", "比較基準", "目標 EPS", "判斷幅度", "本步判斷", "未採用原因",
@@ -419,7 +419,7 @@ def workbook(report, forecasts, active_records=()):
             ])
             for entry in active_records:
                 f, actual = entry["forecast"], entry.get("actual", {})
-                if f["version"] != 23:
+                if f["version"] != version:
                     continue
                 for step in f["steps"] or [{}]:
                     value = step.get("value", {})
@@ -442,6 +442,55 @@ def workbook(report, forecasts, active_records=()):
             for row in steps.iter_rows(min_row=2):
                 for cell in row:
                     cell.alignment = Alignment(vertical="top", wrap_text=True)
+        if 24 in versions:
+            economic = book.create_sheet("V24 費用與區間")
+            append(economic, [
+                "標的", "登記號碼", "費用彈性", "費用來源", "其他樣本", "同業樣本", "自身樣本", "EPS 下緣",
+                "EPS 上緣", "方向", "暫不判斷原因", "實績在區間", "股數相對基期", "同淨利換用當季股數",
+                "EPS 減共識中點", "達標費用", "估值狀態", "說明",
+            ])
+            prices = book.create_sheet("V24 估值敏感度")
+            append(prices, [
+                "標的", "登記號碼", "年度期末", "年度基準 EPS", "年稀釋股數", "情境", "單季 EPS",
+                "年度 EPS 差", "修正年度 EPS", "假設本益比", "情境價值", "價值變動", "狀態", "假設依據",
+            ])
+            def number(value):
+                return Decimal(value) if value is not None else None
+            for entry in active_records:
+                f = entry["forecast"]
+                if f["version"] != 24:
+                    continue
+                fit, bounds = f["elasticity"], f["interval"] or {}
+                share, val = f.get("share_basis", {}), f["sensitivity"]
+                append(economic, [
+                    f["issuer"], entry["id"], number(fit["beta"]), fit["expense_source"],
+                    *(fit["levels"][tier]["n"] for tier in ("other", "industry", "issuer")),
+                    number(bounds.get("low")), number(bounds.get("high")), f["verdict"], f["deferred_reason"],
+                    entry.get("actual", {}).get("inside_interval"), number(share.get("ratio")),
+                    number(share.get("at_event_shares")), number((f.get("eps_gap") or {}).get("vs_mid")),
+                    number(f.get("flip", {}).get("opex")), val["status"], val["notice"],
+                ])
+                if val["status"] != "conditional":
+                    continue
+                assumptions = val["inputs"]
+                for scenario, item in val["scenarios"].items():
+                    for price in item["values"] or [{}]:
+                        append(prices, [
+                            f["issuer"], entry["id"], assumptions["fiscal_year_end"],
+                            number(assumptions["annual_eps"]), number(assumptions["annual_shares"]), scenario,
+                            number(item["quarter_eps"]), number(item["annual_change"]), number(item["annual_eps"]),
+                            number(price.get("pe")), number(price.get("value")), number(price.get("delta")),
+                            item["status"], assumptions["assumption"],
+                        ])
+            for sheet, widths in [
+                (economic, [14, 36, 16, 18, 14, 14, 14, 16, 16, 14, 40, 18, 18, 24, 20, 20, 24, 48]),
+                (prices, [14, 36, 16, 18, 22, 14, 16, 18, 18, 16, 18, 18, 22, 46]),
+            ]:
+                finish(sheet, widths)
+                sheet.auto_filter.ref = sheet.dimensions
+                for row in sheet.iter_rows(min_row=2):
+                    for cell in row:
+                        cell.alignment = Alignment(vertical="top", wrap_text=True)
         append(active, ["標的", "財季", "用途", "原題", "優先查證", "損益翻轉", "科目", "基準", "試算",
                         "實績", "實績減試算", "來源", "實績來源", "登記號碼", "登記時間"])
         for entry in active_records:

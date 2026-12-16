@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
 
+from .economic_inputs import PeerPool, Sensitivity
 from .earnings import EarningsError
 from .earnings_baseline import KEY, fmt, scenario_gap, statement
 from .enrichment import digest
@@ -29,9 +30,11 @@ class Request(Schema):
     purpose: Literal["historical_replay", "live"] = "historical_replay"
     card_id: Nonempty | None = None
     period_end: date | None = None
-    strategy: Literal["v22", "v23"] = "v22"
+    strategy: Literal["v22", "v23", "v24"] = "v22"
+    pool: PeerPool | None = None
+    sensitivity: Sensitivity | None = None
     budget: Annotated[int, Field(strict=True, ge=0, le=4)] = Field(
-        default_factory=lambda data: 4 if data.get("strategy") == "v23" else 1
+        default_factory=lambda data: {"v23": 4, "v24": 2}.get(data.get("strategy"), 1)
     )
     material_eps: Annotated[Amount, Field(ge=0)] = D("0.01")
     cost_eps: Annotated[Amount, Field(ge=0)] = D(0)
@@ -39,7 +42,14 @@ class Request(Schema):
     @model_validator(mode="after")
     def validate_budget(self):
         if self.strategy == "v22" and (self.budget > 1 or self.material_eps != D(".01")):
-            raise ValueError("多步預算與 EPS 判斷幅度只適用於 V23")
+            raise ValueError("多步預算與 EPS 判斷幅度只適用於 V23 或 V24")
+        if self.strategy != "v24" and (self.pool or self.sensitivity):
+            raise ValueError("產業樣本與年度估值敏感度只適用於 V24")
+        if self.pool and any(p.snapshot.cik == self.snapshot.cik or p.snapshot.issuer == self.snapshot.issuer
+                             for p in self.pool.peers):
+            raise ValueError("參考樣本不可包含研究公司")
+        if self.sensitivity and not self.period_end:
+            raise ValueError("估值試算須指定預測季度期末")
         return self
 
 
@@ -178,6 +188,9 @@ def predict(request, as_of, *, reference=None):
         ctx.prec = 60
         book = request.snapshot
         event, previous, base, history = context(visible(request, as_of), as_of, request.period_end)
+        if request.strategy == "v24":
+            from .economic_forecast import run
+            return run(request, as_of, event, previous, base, history, reference)
         ranking, trace = policy(history, event.fp, request.cost_eps)
         if request.strategy == "v23":
             from .sequential_forecast import run
@@ -267,7 +280,7 @@ def preview(report, request):
         if not card:
             raise EarningsError("找不到原題")
     reference = None
-    if request.strategy == "v23" and request.period_end:
+    if request.strategy in ("v23", "v24") and request.period_end:
         key = dict(issuer=book.issuer, period_end=request.period_end.isoformat(), duration="quarter",
                    basis="US_GAAP", scope="consolidated", currency="USD")
         matches = [b["references"]["consensus"]["eps"] for b in data.get("baselines", [])
@@ -277,13 +290,18 @@ def preview(report, request):
         if len(matches) > 1:
             raise EarningsError("多份同口徑的共識未能唯一比對，請先確認")
     result = predict(request, datetime.fromisoformat(report["as_of"]), reference=reference)
+    if request.strategy == "v24":
+        from .economic_forecast import review
+        review(result, book)
     result["countercheck"] = countercheck(result)
     result.update(report_id=report.get("report_id"), revision=report.get("revision"))
     if card:
         result["original"] = {k: card.get(k) for k in ("id", "question", "scope", "status", "falsifier")}
         result["mechanism_check"] = gaps(card)
     result["eps_gap"] = None
-    if result["period_end"]:
+    if result["period_end"] and not result.get("share_basis", {}).get("review") and (
+        request.strategy != "v24" or result["queries"]
+    ):
         result["eps_gap"] = scenario_gap(data.get("baselines", []), result, result["rows"])
     result["fingerprint"] = digest(result)
     return result
@@ -512,13 +530,16 @@ def resolve(forecast, snapshot, *, registered_at=None):
         key: residuals[key]["vs_baseline"] for key in ("gross_profit", "opex", "operating_income")
     }
     direction = None
-    if forecast.get("version") == 23:
-        from .sequential_forecast import outcome
+    if forecast.get("version") in (23, 24):
+        if forecast["version"] == 24:
+            from .economic_forecast import outcome
+        else:
+            from .sequential_forecast import outcome
         extra = outcome(forecast, target, residuals)
         direction = extra["driver_directions"].get(forecast["selected"])
     else:
         extra = {}
-    if forecast.get("version") != 23 and forecast["selected"] and not forecast["stop"]:
+    if forecast.get("version") not in (23, 24) and forecast["selected"] and not forecast["stop"]:
         driver = forecast["selected"]
         expected, observed = D(forecast["rows"][driver]["delta"]), D(residuals[driver]["vs_baseline"])
         direction = (
@@ -652,7 +673,7 @@ def configured(target, as_of):
     from pathlib import Path
 
     strategy = os.getenv("RESEARCH_FORECAST_STRATEGY", "v22").strip()
-    version = {"version": 23} if strategy == "v23" else {}
+    version = {"version": int(strategy[1:])} if strategy in ("v23", "v24") else {}
     root = os.getenv("RESEARCH_V22_SEC_DIR", "").strip()
     ticker = (target or "").strip().upper()
     if not root or not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,11}", ticker):
@@ -666,7 +687,19 @@ def configured(target, as_of):
         book = Snapshot.model_validate_json(path.read_bytes())
         if ticker != book.issuer:
             raise ValueError
-        if strategy == "v23":
+        if strategy == "v24":
+            pool = None
+            root_pool = os.getenv("RESEARCH_V24_POOL_DIR", "").strip()
+            if root_pool:
+                peer_file = Path(root_pool) / f"{ticker}.json"
+                if peer_file.stat().st_size > 8_000_000:
+                    raise ValueError
+                pool = PeerPool.model_validate_json(peer_file.read_bytes())
+            spec = Request(snapshot=book, purpose="live", strategy=strategy, pool=pool,
+                           budget=int(os.getenv("RESEARCH_V24_BUDGET", "2")),
+                           cost_eps=os.getenv("RESEARCH_V24_COST_EPS", "0"),
+                           material_eps=os.getenv("RESEARCH_V24_MATERIAL_EPS", "0.01"))
+        elif strategy == "v23":
             try:
                 spec = Request(snapshot=book, purpose="live", strategy=strategy,
                                budget=int(os.getenv("RESEARCH_V23_BUDGET", "4")),
@@ -677,13 +710,18 @@ def configured(target, as_of):
         elif strategy == "v22":
             spec = Request(snapshot=book, purpose="live")
         else:
-            return {"stop": "RESEARCH_FORECAST_STRATEGY 僅支援 v22 或 v23。"}
+            return {"stop": "RESEARCH_FORECAST_STRATEGY 僅支援 v22、v23 或 v24。"}
         result = predict(spec, as_of)
+        if strategy == "v24":
+            from .economic_forecast import review
+            review(result, book)
         result["countercheck"] = countercheck(result)
         return result
     except EarningsError as e:
         return {**version, "stop": str(e)}
     except (ValueError, OSError):
+        if strategy == "v24":
+            return {**version, "stop": "請檢查 V24 設定、公司與參考樣本快照。"}
         return {**version, "stop": "SEC 快照格式或代號不符，已保留原稿。"}
 
 
@@ -693,7 +731,14 @@ def lines(result):
     out = ["", f"## V{result.get('version', 22)} 財報查證", "", result.get("question") or result["stop"]]
     if result.get("rows"):
         out.append(result["notice"])
-        if result.get("version") == 23:
+        if result.get("version") == 24:
+            fit = result["elasticity"]
+            out.append(f"費用彈性估計 {fit['beta']}，試算營業費用年差 {fit['expense_delta']} 美元。")
+            if bounds := result["interval"]:
+                out.append(f"歷史誤差範圍 {bounds['low']} 至 {bounds['high']} 美元。")
+            decision = {"above":"高於目標","below":"低於目標","within":"在目標範圍內","defer":"暫不判方向"}
+            out.append(decision[result["verdict"]] + "。" + (result["deferred_reason"] or ""))
+        if result.get("version") in (23, 24):
             out.append(f"比較目標 {result['target_eps']} 美元，判斷幅度 ±{result['band_eps']} 美元。")
             for step in result["steps"]:
                 msg = step["value"].get("failure") or step["question"]

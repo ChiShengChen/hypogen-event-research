@@ -5,14 +5,42 @@ export async function activeForecast(area, { path, request, node, fields, input,
   const data = await request(url);
   const title = node("h2", "財報查證 · 下一個值得查的數字");
   area.append(title, node("p", "實驗功能。兩批第二季回放中，V23 的誤差均高於同次數的固定順序。試算不會自動登記。", "small"));
-  const verdicts = {above: "高於目標", below: "低於目標", within: "在容許範圍內"};
+  const verdicts = {above: "高於目標", below: "低於目標", within: "在容許範圍內", defer: "暫不判方向"};
   const directions = {same: "方向一致", opposite: "方向相反", unchanged: "至少一邊無變化", unavailable: "實績不足"};
+  function economicSummary(box, p, actual) {
+    const fit = p.elasticity;
+    const count = Object.values(fit.levels).map(item => item.n).join(" / ");
+    const mode = {observed_yoy: "已用查到的年差替代", elasticity: "依營收成長與彈性估算", prior_year: "沿用去年同期"};
+    const sensitivity = p.sensitivity;
+    const range = p.interval;
+    box.append(fields([["暫不判斷的原因", p.deferred_reason],
+      ["EPS 歷史誤差範圍", range ? range.low + " ～ " + range.high + " 美元" : "未提供"],
+      ["稀釋股數相對基期", p.share_basis ? p.share_basis.ratio + " 倍" : null],
+      ["僅替換當季股數的 EPS 敏感度", p.share_basis?.at_event_shares],
+      ["費用彈性", fit.beta], ["其他公司／同業／本公司歷史配對", count],
+      ["費用推估", mode[fit.expense_source] + "，年差 " + fit.expense_delta + " 美元"],
+      ["達到比較目標的費用", p.flip?.opex], ["EPS 與共識中點之差", p.eps_gap?.vs_mid],
+      ["實績落在歷史範圍", actual?.inside_interval == null ? null : actual.inside_interval ? "是" : "否"]]));
+    if (sensitivity.status === "conditional") {
+      const prices = fold(box, "年度 EPS 與本益比敏感度");
+      prices.append(node("p", sensitivity.inputs.assumption), node("p", sensitivity.notice, "small"));
+      for (const key of ["low", "point", "high"]) {
+        const item = sensitivity.scenarios[key];
+        if (!item) continue;
+        const label = {low: "區間下緣", point: "中心試算", high: "區間上緣"}[key];
+        prices.append(node("h4", label + " · 年度 EPS " + item.annual_eps));
+        if (item.status !== "scenario") prices.append(node("p", "年度獲利非正，略過本益比換算。"));
+        else prices.append(fields(item.values.map(v => [v.pe + " 倍", v.value + " 美元（變動 " + v.delta + "）"])));
+      }
+    } else box.append(node("p", sensitivity.notice, "small"));
+  }
   function timeline(box, p, actual) {
-    if (p.version !== 23 || !p.rows) return;
+    if (p.version < 23 || !p.rows) return;
     const target = p.target_kind === "consensus" ? "共識中點" : "去年同期模型";
-    box.append(node("h3", "V23 · " + p.queries + " / " + p.budget + " 項查證"),
+    box.append(node("h3", "V" + p.version + " · " + p.queries + " / " + p.budget + " 項查證"),
       fields([[target + " EPS", p.target_eps + " ± " + p.band_eps + " 美元"],
         ["試算判斷", verdicts[p.verdict]], ["累計成本假設", p.total_cost_eps + " 美元／股"]]));
+    if (p.version === 24) economicSummary(box, p, actual);
     for (const step of p.steps) {
       const choice = step.ranking[0];
       const value = step.value;
@@ -23,6 +51,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
       record.append(node("p", step.question), fields([["查到的年變化", change],
         ["歷史樣本", String(choice.support ?? p.history.length) + " 組"],
         ["淨改善估計", choice.net_eps + " 美元／股"], ["本步判斷", verdicts[step.verdict]]]));
+      if (step.interval) record.append(node("p", "本步歷史範圍 " + step.interval.low + " ～ " + step.interval.high + " 美元。"));
       if (actual && step.applied) record.append(node("p", "下季核對　" + directions[actual.driver_directions[step.driver]]));
     }
     if (p.remaining_stress?.scenarios) {
@@ -30,9 +59,9 @@ export async function activeForecast(area, { path, request, node, fields, input,
         " ～ " + p.remaining_stress.high + " 美元。這是壓力測試，並非預測區間。", "small"));
     }
     if (p.question) box.append(node("p", p.stop, "notice"));
-    if (actual) box.append(node("p", "實績" + verdicts[actual.actual_verdict] + (actual.verdict_hit ? "，判斷命中。" : "，判斷未命中。")));
+    if (actual) box.append(node("p", "實績" + verdicts[actual.actual_verdict] + (actual.verdict_hit == null ? "，原試算未判方向。" : actual.verdict_hit ? "，判斷命中。" : "，判斷未命中。")));
   }
-  const auto = report.v23 || report.v22;
+  const auto = report.v24 || report.v23 || report.v22;
   if (auto) {
     area.append(node("p", auto.question || auto.stop));
     if (auto.rows) {
@@ -40,7 +69,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
         fields(Object.values(auto.sources).map(s => [s.period_end, s.source])));
       if (auto.countercheck) area.append(node("p", auto.countercheck.question, "notice"));
       timeline(area, auto);
-      if (auto.version !== 23 && auto.stop && auto.question) area.append(node("p", auto.stop, "notice"));
+      if (auto.version < 23 && auto.stop && auto.question) area.append(node("p", auto.stop, "notice"));
     }
   }
   for (const group of data.priorities) {
@@ -80,13 +109,24 @@ export async function activeForecast(area, { path, request, node, fields, input,
   box.append(node("p", "載入與標的 " + report.target +
     " 相符的 SEC 季報快照。系統以歷史 EPS 誤差改善排序，可提早停止。"));
   const strategy = input(box, "strategy", "查證方式", "v22", "",
-    {v22: "V22 · 最多一項", v23: "V23 · 依已查數字繼續追問"});
+    {v22: "V22 · 最多一項", v23: "V23 · 依已查數字繼續追問", v24: "V24 · 營收、費用彈性與估值"});
   const limits = node("div");
   box.append(limits);
   const budget = input(limits, "budget", "最多查幾項", "4", "", {0:"0", 1:"1", 2:"2", 3:"3", 4:"4"});
   const band = input(limits, "material_eps", "EPS 判斷幅度（± 美元）", "0.01", "number");
   band.min = 0;
-  limits.append(node("p", "第一項沿用 V22。後續可追查營收、毛利率、費用或有效稅率，缺數字也計一次。", "small"));
+  const policy = node("p", "", "small");
+  const extra = node("div");
+  limits.append(policy, extra);
+  const peers = input(extra, "peer_pool", "參考公司 JSON（選填，留空只用本公司）", "", "file");
+  peers.accept = "application/json,.json";
+  const assumptions = fold(extra, "年度估值假設（選填）");
+  assumptions.append(node("p", "需有本季同口徑共識。年度 EPS 須已包含該季共識，其他季度固定。", "small"));
+  const year = input(assumptions, "fiscal_year_end", "年度期末", "", "date");
+  const annual = input(assumptions, "annual_eps", "年度基準 EPS（美元）", "", "number");
+  const shares = input(assumptions, "annual_shares", "年度稀釋股數（股）", "", "number");
+  const pe = input(assumptions, "multiples", "本益比倍數（用逗號分隔）");
+  const note = input(assumptions, "assumption", "假設及依據");
   limits.hidden = true;
   const file = input(box, "sec", "季報快照 JSON", "", "file");
   file.accept = "application/json,.json";
@@ -140,7 +180,11 @@ export async function activeForecast(area, { path, request, node, fields, input,
   function configure() {
     invalidate();
     run.replaceChildren();
-    limits.hidden = strategy.value !== "v23";
+    limits.hidden = strategy.value === "v22";
+    extra.hidden = strategy.value !== "v24";
+    budget.value = extra.hidden ? "4" : "2";
+    policy.textContent = extra.hidden ? "第一項沿用 V22，缺資料也計一次。" :
+      "有預算就先查一次營收，成本門檻用於後續查證。歷史誤差範圍跨越門檻時暫不判方向。";
     button(run, limits.hidden ? "選一項查證並試算" : "逐步查證並試算", simulate);
   }
   strategy.onchange = configure;
@@ -152,18 +196,28 @@ export async function activeForecast(area, { path, request, node, fields, input,
       const payload = { period_end: end.value || null, purpose: purpose.value,
         card_id: picker ? picker.value : null, cost_eps: cost.value, snapshot: await load(file) };
       if (current !== epoch) return;
-      if (strategy.value === "v23") Object.assign(payload,
-        {strategy: "v23", budget: Number(budget.value), material_eps: band.value});
+      if (strategy.value !== "v22") Object.assign(payload,
+        {strategy: strategy.value, budget: Number(budget.value), material_eps: band.value});
+      if (strategy.value === "v24") {
+        if (peers.files.length) payload.pool = await load(peers);
+        if (current !== epoch) return;
+        const inputs = [year, annual, shares, pe, note];
+        if (inputs.some(el => el.value.trim())) {
+          if (!end.value || inputs.some(el => !el.value.trim())) throw Error("請填齊下季期末及年度估值假設。");
+          payload.sensitivity = {fiscal_year_end: year.value, annual_eps: annual.value, annual_shares: shares.value,
+            multiples: pe.value.split(/[,，]/).map(m => m.trim()), assumption: note.value};
+        }
+      }
       const p = await request(url + "/preview", payload);
       if (current !== epoch) return;
       view.append(node("h3", p.issuer + " · " + p.quarter + " · " + (p.period_end || "期末待確認")),
         node("p", p.question || p.stop), table(p.rows));
       timeline(view, p);
       view.append(node("p", p.notice, "small"));
-      if (p.version !== 23 && p.question && p.stop) view.append(node("p", p.stop, "notice"));
+      if (p.version < 23 && p.question && p.stop) view.append(node("p", p.stop, "notice"));
       if (p.eps_gap) view.append(gapBox(p.eps_gap));
-      else view.append(node("p", "未比對同口徑市場共識。", "small"));
-      if (p.ranking.length) view.append(node("p", "過去 " + p.history.length + " 組的平均誤差改善扣除成本（美元／股）"),
+      else if (!p.share_basis?.review) view.append(node("p", "未比對同口徑市場共識。", "small"));
+      if (p.version < 24 && p.ranking.length) view.append(node("p", "過去 " + p.history.length + " 組的平均誤差改善扣除成本（美元／股）"),
         fields(p.ranking.map(d => [d.label, d.net_eps])));
       if (p.countercheck) view.append(node("p", p.countercheck.question, "notice"));
       if (p.falsifier) view.append(node("p", p.falsifier));
