@@ -1,0 +1,4363 @@
+{
+  "lock": "b3a01d125e5fed30164dc45a378b22ccad5250f1598eb7b101094431f3b4e770",
+  "outcomes": {
+    "2025-Q1": "05447d6c35d29fc6dc2f37bf68cc88634155912265948656cb832a37f7d6c6b1",
+    "2026-Q1": "85957bf06f1e029deefb9d78ea5fba095d522d12527454e0e8b20ac8accad1e3",
+    "2025-Q2": "fdf9ded7ddb9351e7e3a41db7737c11a537debc4a2af4323a8cf6f7bb49eb8c2",
+    "2026-Q2": "3d2bfe36af8c5c4c569b455c0e12e48b7f54d0783f1019fa31c7bd4694f3afff",
+    "transfer": "b59d4dfcfd9235a25b064621558703269f244898432f0176725177007339cd7e"
+  },
+  "overall": {
+    "n": 97,
+    "issuers": 41,
+    "complete": 94,
+    "nodes": {
+      "revenue": {
+        "n": 97,
+        "k": 89,
+        "brier": "0.0863384",
+        "always": "0.08247423",
+        "half": "0.25",
+        "peers": "0.07868165",
+        "vs_peers": {
+          "n": 97,
+          "issuers": 41,
+          "delta": "0.00765675",
+          "ci95": [
+            -0.00088376,
+            0.01784278
+          ]
+        }
+      },
+      "gross_margin": {
+        "n": 89,
+        "k": 69,
+        "brier": "0.20773956",
+        "always": "0.2247191",
+        "half": "0.25",
+        "peers": "0.17337725",
+        "vs_peers": {
+          "n": 89,
+          "issuers": 40,
+          "delta": "0.03436231",
+          "ci95": [
+            0.00292669,
+            0.06781194
+          ]
+        }
+      },
+      "opex": {
+        "n": 97,
+        "k": 79,
+        "brier": "0.12457201",
+        "always": "0.18556701",
+        "half": "0.25",
+        "peers": "0.15319812",
+        "vs_peers": {
+          "n": 97,
+          "issuers": 41,
+          "delta": "-0.02862612",
+          "ci95": [
+            -0.07168038,
+            0.00511428
+          ]
+        }
+      }
+    },
+    "mae": {
+      "baseline": "0.72706564",
+      "full_carry": "0.65322605",
+      "probability_only": "0.64470469",
+      "magnitude_only": "0.70753837",
+      "v26_median": "0.69669725",
+      "v26_mean": "0.64065833",
+      "v24": "0.58062445"
+    },
+    "v24_queries": 147,
+    "v26_queries": 282,
+    "vs": {
+      "v24": {
+        "n": 94,
+        "issuers": 38,
+        "delta": "0.1160728",
+        "ci95": [
+          0.01893998,
+          0.24644568
+        ]
+      },
+      "full_carry": {
+        "n": 94,
+        "issuers": 38,
+        "delta": "0.04347119",
+        "ci95": [
+          -0.0108517,
+          0.12494493
+        ]
+      },
+      "probability_only": {
+        "n": 94,
+        "issuers": 38,
+        "delta": "0.05199256",
+        "ci95": [
+          0.00326453,
+          0.13352256
+        ]
+      },
+      "magnitude_only": {
+        "n": 94,
+        "issuers": 38,
+        "delta": "-0.01084112",
+        "ci95": [
+          -0.02746427,
+          0.00362705
+        ]
+      }
+    }
+  },
+  "panels": {
+    "2025-Q1": {
+      "n": 20,
+      "issuers": 20,
+      "complete": 20,
+      "nodes": {
+        "revenue": {
+          "n": 20,
+          "k": 15,
+          "brier": "0.17275934",
+          "always": "0.25",
+          "half": "0.25",
+          "peers": "0.20498728"
+        },
+        "gross_margin": {
+          "n": 15,
+          "k": 12,
+          "brier": "0.21550027",
+          "always": "0.2",
+          "half": "0.25",
+          "peers": "0.16004787"
+        },
+        "opex": {
+          "n": 20,
+          "k": 15,
+          "brier": "0.1824507",
+          "always": "0.25",
+          "half": "0.25",
+          "peers": "0.19361353"
+        }
+      },
+      "mae": {
+        "baseline": "0.52368011",
+        "full_carry": "0.39871712",
+        "probability_only": "0.40465447",
+        "magnitude_only": "0.40743373",
+        "v26_median": "0.40806456",
+        "v26_mean": "0.40417491",
+        "v24": "0.35122411"
+      },
+      "v24_queries": 31,
+      "v26_queries": 60
+    },
+    "2026-Q1": {
+      "n": 16,
+      "issuers": 16,
+      "complete": 16,
+      "nodes": {
+        "revenue": {
+          "n": 16,
+          "k": 16,
+          "brier": "0.03780704",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01722953"
+        },
+        "gross_margin": {
+          "n": 16,
+          "k": 13,
+          "brier": "0.17746084",
+          "always": "0.1875",
+          "half": "0.25",
+          "peers": "0.15436555"
+        },
+        "opex": {
+          "n": 16,
+          "k": 14,
+          "brier": "0.08188515",
+          "always": "0.125",
+          "half": "0.25",
+          "peers": "0.11621698"
+        }
+      },
+      "mae": {
+        "baseline": "1.0858552",
+        "full_carry": "0.89868001",
+        "probability_only": "0.90172769",
+        "magnitude_only": "0.97930152",
+        "v26_median": "0.98280611",
+        "v26_mean": "1.01699131",
+        "v24": "1.07480969"
+      },
+      "v24_queries": 25,
+      "v26_queries": 48
+    },
+    "2025-Q2": {
+      "n": 20,
+      "issuers": 20,
+      "complete": 20,
+      "nodes": {
+        "revenue": {
+          "n": 20,
+          "k": 18,
+          "brier": "0.1036992",
+          "always": "0.1",
+          "half": "0.25",
+          "peers": "0.09172909"
+        },
+        "gross_margin": {
+          "n": 18,
+          "k": 13,
+          "brier": "0.26643162",
+          "always": "0.27777778",
+          "half": "0.25",
+          "peers": "0.2009575"
+        },
+        "opex": {
+          "n": 20,
+          "k": 16,
+          "brier": "0.14086322",
+          "always": "0.2",
+          "half": "0.25",
+          "peers": "0.1627162"
+        }
+      },
+      "mae": {
+        "baseline": "0.72381168",
+        "full_carry": "0.81223988",
+        "probability_only": "0.78786531",
+        "magnitude_only": "0.83278826",
+        "v26_median": "0.8110925",
+        "v26_mean": "0.76367539",
+        "v24": "0.70868472"
+      },
+      "v24_queries": 32,
+      "v26_queries": 60
+    },
+    "2026-Q2": {
+      "n": 20,
+      "issuers": 20,
+      "complete": 20,
+      "nodes": {
+        "revenue": {
+          "n": 20,
+          "k": 20,
+          "brier": "0.04265606",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01651054"
+        },
+        "gross_margin": {
+          "n": 20,
+          "k": 16,
+          "brier": "0.19648697",
+          "always": "0.2",
+          "half": "0.25",
+          "peers": "0.15963808"
+        },
+        "opex": {
+          "n": 20,
+          "k": 17,
+          "brier": "0.09583692",
+          "always": "0.15",
+          "half": "0.25",
+          "peers": "0.13201347"
+        }
+      },
+      "mae": {
+        "baseline": "0.61717194",
+        "full_carry": "0.47378135",
+        "probability_only": "0.42515924",
+        "magnitude_only": "0.43697214",
+        "v26_median": "0.38791618",
+        "v26_mean": "0.35324205",
+        "v24": "0.35511911"
+      },
+      "v24_queries": 30,
+      "v26_queries": 60
+    },
+    "transfer": {
+      "n": 21,
+      "issuers": 21,
+      "complete": 18,
+      "nodes": {
+        "revenue": {
+          "n": 21,
+          "k": 20,
+          "brier": "0.06607716",
+          "always": "0.04761905",
+          "half": "0.25",
+          "peers": "0.0519957"
+        },
+        "gross_margin": {
+          "n": 20,
+          "k": 15,
+          "brier": "0.18457173",
+          "always": "0.25",
+          "half": "0.25",
+          "peers": "0.18750059"
+        },
+        "opex": {
+          "n": 21,
+          "k": 17,
+          "brier": "0.11382407",
+          "always": "0.19047619",
+          "half": "0.25",
+          "peers": "0.15399439"
+        }
+      },
+      "mae": {
+        "baseline": "0.75984515",
+        "full_carry": "0.74053343",
+        "probability_only": "0.76783428",
+        "magnitude_only": "0.9608833",
+        "v26_median": "0.97906548",
+        "v26_mean": "0.7515653",
+        "v24": "0.50451023"
+      },
+      "v24_queries": 29,
+      "v26_queries": 54
+    }
+  },
+  "cases": {
+    "2025-Q1/AAPL": {
+      "panel": "2025-Q1",
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "actual": "1.65",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01279663"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.07438017",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05452344"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03644628"
+        }
+      },
+      "errors": {
+        "baseline": "0.12161689",
+        "full_carry": "0.02499123",
+        "probability_only": "0.02499123",
+        "magnitude_only": "0.02950565",
+        "v26_median": "0.02950565",
+        "v26_mean": "0.08138986",
+        "v24": "0.0542701"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/MSFT": {
+      "panel": "2025-Q1",
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "actual": "5.16",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.020079"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.16",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0529216"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03650274"
+        }
+      },
+      "errors": {
+        "baseline": "1.93182646",
+        "full_carry": "1.10866916",
+        "probability_only": "1.10866916",
+        "magnitude_only": "1.0485052",
+        "v26_median": "1.0485052",
+        "v26_mean": "1.10274059",
+        "v24": "1.23786343"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/AMZN": {
+      "panel": "2025-Q1",
+      "issuer": "AMZN",
+      "cik": "0001018724",
+      "actual": "1.68",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01777778"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05997501"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03515625"
+        }
+      },
+      "errors": {
+        "baseline": "0.42066119",
+        "full_carry": "0.17695633",
+        "probability_only": "0.17695633",
+        "magnitude_only": "0.16595328",
+        "v26_median": "0.16595328",
+        "v26_mean": "0.2004228",
+        "v24": "0.31128237"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/META": {
+      "panel": "2025-Q1",
+      "issuer": "META",
+      "cik": "0001326801",
+      "actual": "7.14",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01661235"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.37869822",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04545337"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03188776"
+        }
+      },
+      "errors": {
+        "baseline": "1.98099617",
+        "full_carry": "0.77802115",
+        "probability_only": "0.82187129",
+        "magnitude_only": "0.61453827",
+        "v26_median": "0.66334533",
+        "v26_mean": "0.81233797",
+        "v24": "0.79602405"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/CSCO": {
+      "panel": "2025-Q1",
+      "issuer": "CSCO",
+      "cik": "0000858877",
+      "actual": "0.8",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.11111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01599775"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.1322314",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05699619"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.28444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.68127992"
+        }
+      },
+      "errors": {
+        "baseline": "0.1937578",
+        "full_carry": "0.00501393",
+        "probability_only": "0.0709541",
+        "magnitude_only": "0.07658288",
+        "v26_median": "0.04039245",
+        "v26_mean": "0.02668135",
+        "v24": "0.10741789"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/TXN": {
+      "panel": "2025-Q1",
+      "issuer": "TXN",
+      "cik": "0000097476",
+      "actual": "1.41",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01576545"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.85207101",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.57017909"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.14792899",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02903738"
+        }
+      },
+      "errors": {
+        "baseline": "0.18366703",
+        "full_carry": "0.14727792",
+        "probability_only": "0.14727792",
+        "magnitude_only": "0.09384757",
+        "v26_median": "0.09384757",
+        "v26_mean": "0.07729028",
+        "v24": "0.12658346"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/AMD": {
+      "panel": "2025-Q1",
+      "issuer": "AMD",
+      "cik": "0000002488",
+      "actual": "0.54",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01534967"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.69444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.57576829"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03160494"
+        }
+      },
+      "errors": {
+        "baseline": "0.37811851",
+        "full_carry": "0.04138876",
+        "probability_only": "0.04138876",
+        "magnitude_only": "0.02832102",
+        "v26_median": "0.02832102",
+        "v26_mean": "0.11713087",
+        "v24": "0.07781379"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/INTC": {
+      "panel": "2025-Q1",
+      "issuer": "INTC",
+      "cik": "0000050863",
+      "actual": "-0.67",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.41326531",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.78132972"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": true,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.32653061",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.69569064"
+        }
+      },
+      "errors": {
+        "baseline": "0.29268573",
+        "full_carry": "0.43668542",
+        "probability_only": "0.43668542",
+        "magnitude_only": "0.49823248",
+        "v26_median": "0.49823248",
+        "v26_mean": "0.41609284",
+        "v24": "0.29136139"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/KO": {
+      "panel": "2025-Q1",
+      "issuer": "KO",
+      "cik": "0000021344",
+      "actual": "0.88",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.66942149",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.76179209"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": true,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03262241"
+        }
+      },
+      "errors": {
+        "baseline": "0.32176893",
+        "full_carry": "0.01749321",
+        "probability_only": "0.01749321",
+        "magnitude_only": "0.07295035",
+        "v26_median": "0.07295035",
+        "v26_mean": "0.11848693",
+        "v24": "0.33200218"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/PEP": {
+      "panel": "2025-Q1",
+      "issuer": "PEP",
+      "cik": "0000077476",
+      "actual": "0.92",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.51020408",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.78040982"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": false,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.18367347",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02777778"
+        }
+      },
+      "errors": {
+        "baseline": "1.31567803",
+        "full_carry": "1.2184313",
+        "probability_only": "1.22738797",
+        "magnitude_only": "1.24907734",
+        "v26_median": "1.24907734",
+        "v26_mean": "1.26311359",
+        "v24": "1.37104989"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/PG": {
+      "panel": "2025-Q1",
+      "issuer": "PG",
+      "cik": "0000080424",
+      "actual": "1.78",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.015625"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.01",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.06135847"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03319182"
+        }
+      },
+      "errors": {
+        "baseline": "0.10356861",
+        "full_carry": "0.12335272",
+        "probability_only": "0.12335272",
+        "magnitude_only": "0.09088102",
+        "v26_median": "0.09088102",
+        "v26_mean": "0.09109069",
+        "v24": "0.17303981"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/CL": {
+      "panel": "2025-Q1",
+      "issuer": "CL",
+      "cik": "0000021665",
+      "actual": "0.91",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.73469388",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.75783243"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": false,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.67342999"
+        }
+      },
+      "errors": {
+        "baseline": "0.02254097",
+        "full_carry": "0.00432429",
+        "probability_only": "0.00432429",
+        "magnitude_only": "0.0365071",
+        "v26_median": "0.0365071",
+        "v26_mean": "0.01033043",
+        "v24": "0.03167992"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/CAT": {
+      "panel": "2025-Q1",
+      "issuer": "CAT",
+      "cik": "0000018230",
+      "actual": "4.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01731302"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02777778",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05818035"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.69444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.67138893"
+        }
+      },
+      "errors": {
+        "baseline": "0.85701736",
+        "full_carry": "0.75441301",
+        "probability_only": "0.75441301",
+        "magnitude_only": "0.96657423",
+        "v26_median": "0.96657423",
+        "v26_mean": "0.74129169",
+        "v24": "0.33019783"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/HD": {
+      "panel": "2025-Q1",
+      "issuer": "HD",
+      "cik": "0000354950",
+      "actual": "4.58",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01632091"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.47928994",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59112144"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03453677"
+        }
+      },
+      "errors": {
+        "baseline": "0.01778226",
+        "full_carry": "0.04442048",
+        "probability_only": "0.04442048",
+        "magnitude_only": "0.29783713",
+        "v26_median": "0.29783713",
+        "v26_mean": "0.29295864",
+        "v24": "0.79784244"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/LOW": {
+      "panel": "2025-Q1",
+      "issuer": "LOW",
+      "cik": "0000060667",
+      "actual": "4.27",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.7685187"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": true,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02977915"
+        }
+      },
+      "errors": {
+        "baseline": "0.08929825",
+        "full_carry": "0.33448963",
+        "probability_only": "0.33448963",
+        "magnitude_only": "0.40291858",
+        "v26_median": "0.40291858",
+        "v26_mean": "0.33702869",
+        "v24": "0.2454487"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/WMT": {
+      "panel": "2025-Q1",
+      "issuer": "WMT",
+      "cik": "0000104169",
+      "actual": "0.88",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01731302"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05343299"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02951736"
+        }
+      },
+      "errors": {
+        "baseline": "0.32301448",
+        "full_carry": "0.29146968",
+        "probability_only": "0.29146968",
+        "magnitude_only": "0.30299713",
+        "v26_median": "0.30299713",
+        "v26_mean": "0.28092194",
+        "v24": "0.26827625"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/COST": {
+      "panel": "2025-Q1",
+      "issuer": "COST",
+      "cik": "0000909832",
+      "actual": "4.58",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01931993"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05811543"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03755784"
+        }
+      },
+      "errors": {
+        "baseline": "0.56099288",
+        "full_carry": "0.11412505",
+        "probability_only": "0.11412505",
+        "magnitude_only": "0.01762912",
+        "v26_median": "0.01762912",
+        "v26_mean": "0.12181676",
+        "v24": "0.1152395"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q1/ADBE": {
+      "panel": "2025-Q1",
+      "issuer": "ADBE",
+      "cik": "0000796343",
+      "actual": "3.94",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01691166"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05809336"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.8622449",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.65741417"
+        }
+      },
+      "errors": {
+        "baseline": "0.45528578",
+        "full_carry": "1.79788575",
+        "probability_only": "1.79788575",
+        "magnitude_only": "1.66717423",
+        "v26_median": "1.66717423",
+        "v26_mean": "1.50963365",
+        "v24": "0.07323129"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/CRM": {
+      "panel": "2025-Q1",
+      "issuer": "CRM",
+      "cik": "0001108524",
+      "actual": "1.96",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01746589"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05397408"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03291174"
+        }
+      },
+      "errors": {
+        "baseline": "0.49134635",
+        "full_carry": "0.2951937",
+        "probability_only": "0.2951937",
+        "magnitude_only": "0.27369911",
+        "v26_median": "0.27369911",
+        "v26_mean": "0.26481994",
+        "v24": "0.23972351"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q1/NVDA": {
+      "panel": "2025-Q1",
+      "issuer": "NVDA",
+      "cik": "0001045810",
+      "actual": "1.08",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01521473"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.17361111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.050625"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03453677"
+        }
+      },
+      "errors": {
+        "baseline": "0.41197843",
+        "full_carry": "0.25973974",
+        "probability_only": "0.25973974",
+        "magnitude_only": "0.21494287",
+        "v26_median": "0.21494287",
+        "v26_mean": "0.21791871",
+        "v24": "0.04413449"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/AAPL": {
+      "panel": "2026-Q1",
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "actual": "2.01",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01623411"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.05325444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05658949"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03755784"
+        }
+      },
+      "errors": {
+        "baseline": "0.36415907",
+        "full_carry": "0.04000926",
+        "probability_only": "0.04000926",
+        "magnitude_only": "0.13943588",
+        "v26_median": "0.13943588",
+        "v26_mean": "0.23928507",
+        "v24": "0.06983805"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/AMZN": {
+      "panel": "2026-Q1",
+      "issuer": "AMZN",
+      "cik": "0001018724",
+      "actual": "5.75",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01902497"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05922547"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03847633"
+        }
+      },
+      "errors": {
+        "baseline": "4.06908199",
+        "full_carry": "3.61436071",
+        "probability_only": "3.61436071",
+        "magnitude_only": "3.58138766",
+        "v26_median": "3.58138766",
+        "v26_mean": "3.6313018",
+        "v24": "3.73918181"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/META": {
+      "panel": "2026-Q1",
+      "issuer": "META",
+      "cik": "0001326801",
+      "actual": "6.18",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01798271"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.28444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04659512"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03551775"
+        }
+      },
+      "errors": {
+        "baseline": "0.95501946",
+        "full_carry": "2.79156763",
+        "probability_only": "2.84033058",
+        "magnitude_only": "3.6129144",
+        "v26_median": "3.66898784",
+        "v26_mean": "3.42721698",
+        "v24": "3.06835719"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/TXN": {
+      "panel": "2026-Q1",
+      "issuer": "TXN",
+      "cik": "0000097476",
+      "actual": "2.14",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01798271"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05658949"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.11111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03242759"
+        }
+      },
+      "errors": {
+        "baseline": "0.72004386",
+        "full_carry": "0.25424541",
+        "probability_only": "0.25424541",
+        "magnitude_only": "0.25048897",
+        "v26_median": "0.25048897",
+        "v26_mean": "0.31622101",
+        "v24": "0.38037054"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/AMD": {
+      "panel": "2026-Q1",
+      "issuer": "AMD",
+      "cik": "0000002488",
+      "actual": "1.38",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01684051"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05356496"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524611"
+        }
+      },
+      "errors": {
+        "baseline": "0.84503067",
+        "full_carry": "0.65645969",
+        "probability_only": "0.65645969",
+        "magnitude_only": "0.80654142",
+        "v26_median": "0.80654142",
+        "v26_mean": "0.83852286",
+        "v24": "0.77343869"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/INTC": {
+      "panel": "2026-Q1",
+      "issuer": "INTC",
+      "cik": "0000050863",
+      "actual": "-2.16",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01410725"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.1322314",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05264144"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.25",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.69017751"
+        }
+      },
+      "errors": {
+        "baseline": "1.49211261",
+        "full_carry": "0.95612079",
+        "probability_only": "0.95612079",
+        "magnitude_only": "0.88386021",
+        "v26_median": "0.88386021",
+        "v26_mean": "1.18993513",
+        "v24": "1.49854738"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/KO": {
+      "panel": "2026-Q1",
+      "issuer": "KO",
+      "cik": "0000021344",
+      "actual": "1.03",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.05325444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01658632"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05668934"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02366864",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03614336"
+        }
+      },
+      "errors": {
+        "baseline": "0.1470336",
+        "full_carry": "0.0032387",
+        "probability_only": "0.0032387",
+        "magnitude_only": "0.02551362",
+        "v26_median": "0.02551362",
+        "v26_mean": "0.01775262",
+        "v24": "0.03568701"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/PEP": {
+      "panel": "2026-Q1",
+      "issuer": "PEP",
+      "cik": "0000077476",
+      "actual": "2.18",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01503208"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02777778",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05718336"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.390625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.67745562"
+        }
+      },
+      "errors": {
+        "baseline": "1.26011653",
+        "full_carry": "0.81270244",
+        "probability_only": "0.81270244",
+        "magnitude_only": "0.85524199",
+        "v26_median": "0.85524199",
+        "v26_mean": "0.9663719",
+        "v24": "1.10636889"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/CL": {
+      "panel": "2026-Q1",
+      "issuer": "CL",
+      "cik": "0000021665",
+      "actual": "0.86",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0169698"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.51020408",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58912358"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03267751"
+        }
+      },
+      "errors": {
+        "baseline": "0.05356203",
+        "full_carry": "0.0628265",
+        "probability_only": "0.0628265",
+        "magnitude_only": "0.14394",
+        "v26_median": "0.14394",
+        "v26_mean": "0.05404187",
+        "v24": "0.17535087"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/CAT": {
+      "panel": "2026-Q1",
+      "issuer": "CAT",
+      "cik": "0000018230",
+      "actual": "7.77",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01757633"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.71597633",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.5789225"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03330972"
+        }
+      },
+      "errors": {
+        "baseline": "3.148579",
+        "full_carry": "2.30507132",
+        "probability_only": "2.30507132",
+        "magnitude_only": "2.15484981",
+        "v26_median": "2.15484981",
+        "v26_mean": "2.09361626",
+        "v24": "2.29533055"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/HD": {
+      "panel": "2026-Q1",
+      "issuer": "HD",
+      "cik": "0000354950",
+      "actual": "4.79",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0178457"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.44444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59587565"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0366994"
+        }
+      },
+      "errors": {
+        "baseline": "0.21152918",
+        "full_carry": "0.35503176",
+        "probability_only": "0.35503176",
+        "magnitude_only": "0.36275887",
+        "v26_median": "0.36275887",
+        "v26_mean": "0.25529737",
+        "v24": "0.14909151"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/LOW": {
+      "panel": "2026-Q1",
+      "issuer": "LOW",
+      "cik": "0000060667",
+      "actual": "4.27",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01586446"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.21301775",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04916824"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03242759"
+        }
+      },
+      "errors": {
+        "baseline": "0.01214286",
+        "full_carry": "0.12408986",
+        "probability_only": "0.12408986",
+        "magnitude_only": "0.01672899",
+        "v26_median": "0.01672899",
+        "v26_mean": "0.16750944",
+        "v24": "0.829255"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/WMT": {
+      "panel": "2026-Q1",
+      "issuer": "WMT",
+      "cik": "0000104169",
+      "actual": "0.8",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01888002"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05451299"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03242759"
+        }
+      },
+      "errors": {
+        "baseline": "0.07649701",
+        "full_carry": "0.1174993",
+        "probability_only": "0.1174993",
+        "magnitude_only": "0.12427077",
+        "v26_median": "0.12427077",
+        "v26_mean": "0.19336869",
+        "v24": "0.23421534"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q1/ADBE": {
+      "panel": "2026-Q1",
+      "issuer": "ADBE",
+      "cik": "0000796343",
+      "actual": "4.25",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01902497"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05709139"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03698225"
+        }
+      },
+      "errors": {
+        "baseline": "0.30735603",
+        "full_carry": "0.17569205",
+        "probability_only": "0.17569205",
+        "magnitude_only": "0.19797349",
+        "v26_median": "0.19797349",
+        "v26_mean": "0.20043784",
+        "v24": "0.40840744"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/CRM": {
+      "panel": "2026-Q1",
+      "issuer": "CRM",
+      "cik": "0001108524",
+      "actual": "4.29",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01888002"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05451299"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524611"
+        }
+      },
+      "errors": {
+        "baseline": "2.32846154",
+        "full_carry": "1.96937733",
+        "probability_only": "1.96937733",
+        "magnitude_only": "1.93885165",
+        "v26_median": "1.93885165",
+        "v26_mean": "1.90581636",
+        "v24": "1.90856682"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q1/NVDA": {
+      "panel": "2026-Q1",
+      "issuer": "NVDA",
+      "cik": "0001045810",
+      "actual": "2.46",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01684051"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05156271"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0366994"
+        }
+      },
+      "errors": {
+        "baseline": "1.38295777",
+        "full_carry": "0.14058734",
+        "probability_only": "0.14058734",
+        "magnitude_only": "0.57406666",
+        "v26_median": "0.57406666",
+        "v26_mean": "0.7751657",
+        "v24": "0.52494802"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/AAPL": {
+      "panel": "2025-Q2",
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "actual": "1.57",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0144"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.07438017",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05578142"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03515625"
+        }
+      },
+      "errors": {
+        "baseline": "0.17257001",
+        "full_carry": "0.09111976",
+        "probability_only": "0.09111976",
+        "magnitude_only": "0.12073685",
+        "v26_median": "0.12073685",
+        "v26_mean": "0.15432724",
+        "v24": "0.08530734"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/MSFT": {
+      "panel": "2025-Q2",
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "actual": "3.46",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00591716",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01605209"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.47928994",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59783186"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00591716",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03644628"
+        }
+      },
+      "errors": {
+        "baseline": "0.52383833",
+        "full_carry": "0.02270258",
+        "probability_only": "0.02270258",
+        "magnitude_only": "0.01541212",
+        "v26_median": "0.01541212",
+        "v26_mean": "0.05773672",
+        "v24": "0.04743691"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/AMZN": {
+      "panel": "2025-Q2",
+      "issuer": "AMZN",
+      "cik": "0001018724",
+      "actual": "1.95",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01988823"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05884227"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03730037"
+        }
+      },
+      "errors": {
+        "baseline": "0.52214718",
+        "full_carry": "0.18390847",
+        "probability_only": "0.18390847",
+        "magnitude_only": "0.16559153",
+        "v26_median": "0.16559153",
+        "v26_mean": "0.21591877",
+        "v24": "0.36157929"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/META": {
+      "panel": "2025-Q2",
+      "issuer": "META",
+      "cik": "0001326801",
+      "actual": "1.05",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01886202"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.37869822",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04531418"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03435271"
+        }
+      },
+      "errors": {
+        "baseline": "4.98384615",
+        "full_carry": "6.76384654",
+        "probability_only": "6.63866317",
+        "magnitude_only": "6.99916814",
+        "v26_median": "6.85949464",
+        "v26_mean": "6.66916866",
+        "v24": "6.65835414"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/CSCO": {
+      "panel": "2025-Q2",
+      "issuer": "CSCO",
+      "cik": "0000858877",
+      "actual": "0.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09467456",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0126816"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.16",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05165289"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.28994083",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.6931881"
+        }
+      },
+      "errors": {
+        "baseline": "0.15546798",
+        "full_carry": "0.15011714",
+        "probability_only": "0.15011714",
+        "magnitude_only": "0.25037303",
+        "v26_median": "0.25037303",
+        "v26_mean": "0.18507428",
+        "v24": "0.05694526"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/TXN": {
+      "panel": "2025-Q2",
+      "issuer": "TXN",
+      "cik": "0000097476",
+      "actual": "1.48",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01902497"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.85207101",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.57186703"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.14792899",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03123142"
+        }
+      },
+      "errors": {
+        "baseline": "0.00043478",
+        "full_carry": "0.30442921",
+        "probability_only": "0.30442921",
+        "magnitude_only": "0.32850817",
+        "v26_median": "0.32850817",
+        "v26_mean": "0.28966114",
+        "v24": "0.29978213"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/AMD": {
+      "panel": "2025-Q2",
+      "issuer": "AMD",
+      "cik": "0000002488",
+      "actual": "0.75",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0182307"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.69444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58085116"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03476013"
+        }
+      },
+      "errors": {
+        "baseline": "0.27872861",
+        "full_carry": "0.49512206",
+        "probability_only": "0.49512206",
+        "magnitude_only": "0.49269778",
+        "v26_median": "0.49269778",
+        "v26_mean": "0.40469826",
+        "v24": "0.42894958"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/INTC": {
+      "panel": "2025-Q2",
+      "issuer": "INTC",
+      "cik": "0000050863",
+      "actual": "0.9",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01378072"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.49",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59229623"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.32653061",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.68839267"
+        }
+      },
+      "errors": {
+        "baseline": "4.77674744",
+        "full_carry": "5.00868282",
+        "probability_only": "4.81618757",
+        "magnitude_only": "4.91889289",
+        "v26_median": "4.81853956",
+        "v26_mean": "4.84566218",
+        "v24": "4.97077349"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/KO": {
+      "panel": "2025-Q2",
+      "issuer": "KO",
+      "cik": "0000021344",
+      "actual": "0.86",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01657794"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05536332"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03435271"
+        }
+      },
+      "errors": {
+        "baseline": "0.20119824",
+        "full_carry": "0.08743638",
+        "probability_only": "0.08743638",
+        "magnitude_only": "0.04977293",
+        "v26_median": "0.04977293",
+        "v26_mean": "0.00127461",
+        "v24": "0.18855284"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/PEP": {
+      "panel": "2025-Q2",
+      "issuer": "PEP",
+      "cik": "0000077476",
+      "actual": "1.9",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01390134"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05591012"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.18367347",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.029259"
+        }
+      },
+      "errors": {
+        "baseline": "0.22626996",
+        "full_carry": "1.11655094",
+        "probability_only": "0.94673825",
+        "magnitude_only": "1.13244009",
+        "v26_median": "0.94528933",
+        "v26_mean": "0.54335407",
+        "v24": "0.27382693"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/PG": {
+      "panel": "2025-Q2",
+      "issuer": "PG",
+      "cik": "0000080424",
+      "actual": "1.54",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.5625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.78655228"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": true,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03305785"
+        }
+      },
+      "errors": {
+        "baseline": "0.02139159",
+        "full_carry": "0.3703511",
+        "probability_only": "0.3703511",
+        "magnitude_only": "0.469742",
+        "v26_median": "0.469742",
+        "v26_mean": "0.34845731",
+        "v24": "0.02684533"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/CL": {
+      "panel": "2025-Q2",
+      "issuer": "CL",
+      "cik": "0000021665",
+      "actual": "0.91",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01870115"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09467456",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0536048"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.66495975"
+        }
+      },
+      "errors": {
+        "baseline": "0.01395137",
+        "full_carry": "0.02519159",
+        "probability_only": "0.02519159",
+        "magnitude_only": "0.03653703",
+        "v26_median": "0.02979935",
+        "v26_mean": "0.02406619",
+        "v24": "0.00600229"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/CAT": {
+      "panel": "2025-Q2",
+      "issuer": "CAT",
+      "cik": "0000018230",
+      "actual": "4.88",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.84027778",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.73571891"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": true,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.69444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.65759833"
+        }
+      },
+      "errors": {
+        "baseline": "0.18061229",
+        "full_carry": "0.79057657",
+        "probability_only": "0.79057657",
+        "magnitude_only": "0.66939072",
+        "v26_median": "0.66939072",
+        "v26_mean": "0.46191786",
+        "v24": "0.12660314"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/HD": {
+      "panel": "2025-Q2",
+      "issuer": "HD",
+      "cik": "0000354950",
+      "actual": "3.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01906479"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09467456",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05377022"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03735612"
+        }
+      },
+      "errors": {
+        "baseline": "0.05371601",
+        "full_carry": "0.06914934",
+        "probability_only": "0.06914934",
+        "magnitude_only": "0.18845183",
+        "v26_median": "0.18845183",
+        "v26_mean": "0.16788079",
+        "v24": "0.02635157"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/LOW": {
+      "panel": "2025-Q2",
+      "issuer": "LOW",
+      "cik": "0000060667",
+      "actual": "2.88",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01763055"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.25",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0500907"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03210069"
+        }
+      },
+      "errors": {
+        "baseline": "0.11469965",
+        "full_carry": "0.14194016",
+        "probability_only": "0.14194016",
+        "magnitude_only": "0.04907533",
+        "v26_median": "0.04907533",
+        "v26_mean": "0.0779583",
+        "v24": "0.00788929"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/WMT": {
+      "panel": "2025-Q2",
+      "issuer": "WMT",
+      "cik": "0000104169",
+      "actual": "0.77",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02091729"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05549649"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03183485"
+        }
+      },
+      "errors": {
+        "baseline": "0.20367978",
+        "full_carry": "0.26933237",
+        "probability_only": "0.26933237",
+        "magnitude_only": "0.292491",
+        "v26_median": "0.292491",
+        "v26_mean": "0.20666512",
+        "v24": "0.11574682"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/COST": {
+      "panel": "2025-Q2",
+      "issuer": "COST",
+      "cik": "0000909832",
+      "actual": "4.28",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.016761"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05508122"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03547226"
+        }
+      },
+      "errors": {
+        "baseline": "0.50101127",
+        "full_carry": "0.0443962",
+        "probability_only": "0.0443962",
+        "magnitude_only": "0.08309793",
+        "v26_median": "0.08309793",
+        "v26_mean": "0.13229231",
+        "v24": "0.0705296"
+      },
+      "v24_queries": 1
+    },
+    "2025-Q2/ADBE": {
+      "panel": "2025-Q2",
+      "issuer": "ADBE",
+      "cik": "0000796343",
+      "actual": "4.18",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01731302"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.73469388",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.57576829"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03588271"
+        }
+      },
+      "errors": {
+        "baseline": "0.41771224",
+        "full_carry": "0.00464595",
+        "probability_only": "0.00464595",
+        "magnitude_only": "0.01474046",
+        "v26_median": "0.01474046",
+        "v26_mean": "0.02105057",
+        "v24": "0.03707342"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/CRM": {
+      "panel": "2025-Q2",
+      "issuer": "CRM",
+      "cik": "0001108524",
+      "actual": "2.19",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02074548"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05496669"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03457756"
+        }
+      },
+      "errors": {
+        "baseline": "0.60761658",
+        "full_carry": "0.14591833",
+        "probability_only": "0.14591833",
+        "magnitude_only": "0.13955223",
+        "v26_median": "0.13955223",
+        "v26_mean": "0.17081769",
+        "v24": "0.24906384"
+      },
+      "v24_queries": 2
+    },
+    "2025-Q2/NVDA": {
+      "panel": "2025-Q2",
+      "issuer": "NVDA",
+      "cik": "0001045810",
+      "actual": "1.3",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01777778"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.17361111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05274605"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03704417"
+        }
+      },
+      "errors": {
+        "baseline": "0.52059417",
+        "full_carry": "0.15938008",
+        "probability_only": "0.15938008",
+        "magnitude_only": "0.23909313",
+        "v26_median": "0.23909313",
+        "v26_mean": "0.29552577",
+        "v24": "0.13608125"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/AAPL": {
+      "panel": "2026-Q2",
+      "issuer": "AAPL",
+      "cik": "0000320193",
+      "actual": "2.02",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01598626"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.05325444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05560535"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03847633"
+        }
+      },
+      "errors": {
+        "baseline": "0.45231741",
+        "full_carry": "0.12881276",
+        "probability_only": "0.12881276",
+        "magnitude_only": "0.23716514",
+        "v26_median": "0.23716514",
+        "v26_mean": "0.36289193",
+        "v24": "0.12857391"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/MSFT": {
+      "panel": "2026-Q2",
+      "issuer": "MSFT",
+      "cik": "0000789019",
+      "actual": "4.27",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01931993"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.16",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05183753"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03755784"
+        }
+      },
+      "errors": {
+        "baseline": "0.80880177",
+        "full_carry": "0.1029873",
+        "probability_only": "0.1029873",
+        "magnitude_only": "0.03325907",
+        "v26_median": "0.03325907",
+        "v26_mean": "0.07511835",
+        "v24": "0.0454674"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/AMZN": {
+      "panel": "2026-Q2",
+      "issuer": "AMZN",
+      "cik": "0001018724",
+      "actual": "1.89",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01804411"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05572031"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03940299"
+        }
+      },
+      "errors": {
+        "baseline": "0.06361918",
+        "full_carry": "0.68590061",
+        "probability_only": "0.68590061",
+        "magnitude_only": "0.7625071",
+        "v26_median": "0.7625071",
+        "v26_mean": "0.7113562",
+        "v24": "0.66878155"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/META": {
+      "panel": "2026-Q2",
+      "issuer": "META",
+      "cik": "0001326801",
+      "actual": "3.83",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01718358"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.28444444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04422627"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03676013"
+        }
+      },
+      "errors": {
+        "baseline": "2.77673406",
+        "full_carry": "3.33280216",
+        "probability_only": "3.17877533",
+        "magnitude_only": "2.44170453",
+        "v26_median": "2.26545086",
+        "v26_mean": "2.16947034",
+        "v24": "2.88704944"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/CSCO": {
+      "panel": "2026-Q2",
+      "issuer": "CSCO",
+      "cik": "0000858877",
+      "actual": "0.85",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.11111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01514793"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.1322314",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05356496"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.21777778",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.02886063"
+        }
+      },
+      "errors": {
+        "baseline": "0.22756122",
+        "full_carry": "0.09297966",
+        "probability_only": "0.09297966",
+        "magnitude_only": "0.07589894",
+        "v26_median": "0.07589894",
+        "v26_mean": "0.11762739",
+        "v24": "0.10257569"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/TXN": {
+      "panel": "2026-Q2",
+      "issuer": "TXN",
+      "cik": "0000097476",
+      "actual": "2.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01757633"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05512287"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.44444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.66942149"
+        }
+      },
+      "errors": {
+        "baseline": "1.12765864",
+        "full_carry": "0.44370477",
+        "probability_only": "0.44370477",
+        "magnitude_only": "0.45457382",
+        "v26_median": "0.45457382",
+        "v26_mean": "0.55851285",
+        "v24": "0.67807529"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/AMD": {
+      "panel": "2026-Q2",
+      "issuer": "AMD",
+      "cik": "0000002488",
+      "actual": "1.46",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01585734"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05191476"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03594478"
+        }
+      },
+      "errors": {
+        "baseline": "0.70253504",
+        "full_carry": "0.79296379",
+        "probability_only": "0.79296379",
+        "magnitude_only": "0.47841231",
+        "v26_median": "0.47841231",
+        "v26_mean": "0.08323938",
+        "v24": "0.12238589"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/INTC": {
+      "panel": "2026-Q2",
+      "issuer": "INTC",
+      "cik": "0000050863",
+      "actual": "0.6",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01378845"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.1322314",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05130031"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.25",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.6870708"
+        }
+      },
+      "errors": {
+        "baseline": "0.29671154",
+        "full_carry": "1.28172276",
+        "probability_only": "0.89916123",
+        "magnitude_only": "1.09810718",
+        "v26_median": "0.70480681",
+        "v26_mean": "0.70375061",
+        "v24": "0.83264629"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/KO": {
+      "panel": "2026-Q2",
+      "issuer": "KO",
+      "cik": "0000021344",
+      "actual": "0.93",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.05325444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01597546"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0543127"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02366864",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03764758"
+        }
+      },
+      "errors": {
+        "baseline": "0.07305588",
+        "full_carry": "0.00310892",
+        "probability_only": "0.00310892",
+        "magnitude_only": "0.01550064",
+        "v26_median": "0.01550064",
+        "v26_mean": "0.0086328",
+        "v24": "0.00019843"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/PEP": {
+      "panel": "2026-Q2",
+      "issuer": "PEP",
+      "cik": "0000077476",
+      "actual": "2.23",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01480432"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.69444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58206376"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.390625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.67968067"
+        }
+      },
+      "errors": {
+        "baseline": "0.33276968",
+        "full_carry": "1.0125344",
+        "probability_only": "0.60424885",
+        "magnitude_only": "0.97041649",
+        "v26_median": "0.59594869",
+        "v26_mean": "0.51343314",
+        "v24": "0.03739863"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/PG": {
+      "panel": "2026-Q2",
+      "issuer": "PG",
+      "cik": "0000080424",
+      "actual": "1.63",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01526513"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.01",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.06032625"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0346133"
+        }
+      },
+      "errors": {
+        "baseline": "0.09150706",
+        "full_carry": "0.20213551",
+        "probability_only": "0.17456722",
+        "magnitude_only": "0.23857949",
+        "v26_median": "0.20148207",
+        "v26_mean": "0.19679675",
+        "v24": "0.05639507"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/CL": {
+      "panel": "2026-Q2",
+      "issuer": "CL",
+      "cik": "0000021665",
+      "actual": "0.94",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0160949"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05086464"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03367981"
+        }
+      },
+      "errors": {
+        "baseline": "0.03281659",
+        "full_carry": "0.09703932",
+        "probability_only": "0.09703932",
+        "magnitude_only": "0.12394118",
+        "v26_median": "0.12394118",
+        "v26_mean": "0.09088347",
+        "v24": "0.0624212"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/CAT": {
+      "panel": "2026-Q2",
+      "issuer": "CAT",
+      "cik": "0000018230",
+      "actual": "7.13",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01655763"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02366864",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05536332"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03404093"
+        }
+      },
+      "errors": {
+        "baseline": "2.24682243",
+        "full_carry": "0.2485385",
+        "probability_only": "0.2485385",
+        "magnitude_only": "0.54034574",
+        "v26_median": "0.54034574",
+        "v26_mean": "0.15277334",
+        "v24": "0.43240051"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/HD": {
+      "panel": "2026-Q2",
+      "issuer": "HD",
+      "cik": "0000354950",
+      "actual": "3.72",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01655763"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.44444444",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.5976979"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03681867"
+        }
+      },
+      "errors": {
+        "baseline": "0.10090452",
+        "full_carry": "0.1050886",
+        "probability_only": "0.1050886",
+        "magnitude_only": "0.11500028",
+        "v26_median": "0.11500028",
+        "v26_mean": "0.06006181",
+        "v24": "0.03545382"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/LOW": {
+      "panel": "2026-Q2",
+      "issuer": "LOW",
+      "cik": "0000060667",
+      "actual": "2.98",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0145053"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.21301775",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.04979168"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03221565"
+        }
+      },
+      "errors": {
+        "baseline": "0.09428571",
+        "full_carry": "0.013009",
+        "probability_only": "0.013009",
+        "magnitude_only": "0.00442865",
+        "v26_median": "0.00442865",
+        "v26_mean": "0.08993184",
+        "v24": "0.18379958"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/WMT": {
+      "panel": "2026-Q2",
+      "issuer": "WMT",
+      "cik": "0000104169",
+      "actual": "0.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01701323"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05399356"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03174876"
+        }
+      },
+      "errors": {
+        "baseline": "0.14682062",
+        "full_carry": "0.35361106",
+        "probability_only": "0.35361106",
+        "magnitude_only": "0.3047482",
+        "v26_median": "0.3047482",
+        "v26_mean": "0.32667856",
+        "v24": "0.42489367"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/COST": {
+      "panel": "2026-Q2",
+      "issuer": "COST",
+      "cik": "0000909832",
+      "actual": "4.93",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01888002"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58081857"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03818206"
+        }
+      },
+      "errors": {
+        "baseline": "0.65130713",
+        "full_carry": "0.09210934",
+        "probability_only": "0.09210934",
+        "magnitude_only": "0.12827877",
+        "v26_median": "0.12827877",
+        "v26_mean": "0.04510287",
+        "v24": "0.0148227"
+      },
+      "v24_queries": 1
+    },
+    "2026-Q2/ADBE": {
+      "panel": "2026-Q2",
+      "issuer": "ADBE",
+      "cik": "0000796343",
+      "actual": "4.62",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01888002"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.66015625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58081857"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0366994"
+        }
+      },
+      "errors": {
+        "baseline": "0.44174016",
+        "full_carry": "0.19473101",
+        "probability_only": "0.19473101",
+        "magnitude_only": "0.1481672",
+        "v26_median": "0.1481672",
+        "v26_mean": "0.10732872",
+        "v24": "0.18253753"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/CRM": {
+      "panel": "2026-Q2",
+      "issuer": "CRM",
+      "cik": "0001108524",
+      "actual": "2.47",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01726251"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.054901"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03489917"
+        }
+      },
+      "errors": {
+        "baseline": "0.27882353",
+        "full_carry": "0.28037109",
+        "probability_only": "0.28037109",
+        "magnitude_only": "0.23064565",
+        "v26_median": "0.23064565",
+        "v26_mean": "0.13814399",
+        "v24": "0.14258322"
+      },
+      "v24_queries": 2
+    },
+    "2026-Q2/NVDA": {
+      "panel": "2026-Q2",
+      "issuer": "NVDA",
+      "cik": "0001045810",
+      "actual": "2.7",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01551074"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05251736"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03654844"
+        }
+      },
+      "errors": {
+        "baseline": "1.39664665",
+        "full_carry": "0.0114765",
+        "probability_only": "0.0114765",
+        "magnitude_only": "0.33776246",
+        "v26_median": "0.33776246",
+        "v26_mean": "0.55310659",
+        "v24": "0.06392233"
+      },
+      "v24_queries": 2
+    },
+    "transfer/ADSK": {
+      "panel": "transfer",
+      "issuer": "ADSK",
+      "cik": "0000769397",
+      "actual": "2.68",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01541023"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.47265625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59078816"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03363226"
+        }
+      },
+      "errors": {
+        "baseline": "1.08465116",
+        "full_carry": "0.48479329",
+        "probability_only": "0.48479329",
+        "magnitude_only": "0.48129969",
+        "v26_median": "0.48129969",
+        "v26_mean": "0.52728277",
+        "v24": "0.55963167"
+      },
+      "v24_queries": 1
+    },
+    "transfer/AMAT": {
+      "panel": "transfer",
+      "issuer": "AMAT",
+      "cik": "0000006951",
+      "actual": "3.17",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01701323"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02366864",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05399356"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.01777778",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03439339"
+        }
+      },
+      "errors": {
+        "baseline": "0.95179551",
+        "full_carry": "0.59566067",
+        "probability_only": "0.59566067",
+        "magnitude_only": "0.57952559",
+        "v26_median": "0.57952559",
+        "v26_mean": "0.66984339",
+        "v24": "0.55694346"
+      },
+      "v24_queries": 2
+    },
+    "transfer/ANET": {
+      "panel": "transfer",
+      "issuer": "ANET",
+      "cik": "0001596532",
+      "actual": "1.22",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01606824"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05240238"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04591837",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03507348"
+        }
+      },
+      "errors": {
+        "baseline": "0.55181889",
+        "full_carry": "0.30169468",
+        "probability_only": "0.30169468",
+        "magnitude_only": "0.30662987",
+        "v26_median": "0.30662987",
+        "v26_mean": "0.30528493",
+        "v24": "0.31437641"
+      },
+      "v24_queries": 2
+    },
+    "transfer/CHD": {
+      "panel": "transfer",
+      "issuer": "CHD",
+      "cik": "0000313927",
+      "actual": "0.89",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03305785",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01629697"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05140225"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.29752066",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.65835032"
+        }
+      },
+      "errors": {
+        "baseline": "0.14082237",
+        "full_carry": "0.08885379",
+        "probability_only": "0.08885379",
+        "magnitude_only": "0.19080203",
+        "v26_median": "0.19080203",
+        "v26_mean": "0.08866505",
+        "v24": "0.11829153"
+      },
+      "v24_queries": 1
+    },
+    "transfer/DG": {
+      "panel": "transfer",
+      "issuer": "DG",
+      "cik": "0000029534",
+      "actual": "1.49",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.015625"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.16",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05438298"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03410264"
+        }
+      },
+      "errors": {
+        "baseline": "0.21074857",
+        "full_carry": "0.37723808",
+        "probability_only": "0.37723808",
+        "magnitude_only": "0.28329989",
+        "v26_median": "0.28329989",
+        "v26_mean": "0.02666082",
+        "v24": "0.52676771"
+      },
+      "v24_queries": 2
+    },
+    "transfer/DLTR": {
+      "panel": "transfer",
+      "issuer": "DLTR",
+      "cik": "0000935703",
+      "actual": "1.24",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.015625"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58797982"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.02040816",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03410264"
+        }
+      },
+      "errors": {
+        "baseline": "0.03980373",
+        "full_carry": "1.82841657",
+        "probability_only": "1.82841657",
+        "magnitude_only": "1.86338233",
+        "v26_median": "1.86338233",
+        "v26_mean": "1.40753865",
+        "v24": "0.14067065"
+      },
+      "v24_queries": 1
+    },
+    "transfer/DOV": {
+      "panel": "transfer",
+      "issuer": "DOV",
+      "cik": "0000029905",
+      "actual": "2.47",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01676932"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.25",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05310844"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524091"
+        }
+      },
+      "errors": {
+        "baseline": "0.28208297",
+        "full_carry": "0.06470489",
+        "probability_only": "0.10114521",
+        "magnitude_only": "0.05511384",
+        "v26_median": "0.08233751",
+        "v26_mean": "0.14073419",
+        "v24": "0.0294124"
+      },
+      "v24_queries": 1
+    },
+    "transfer/EBAY": {
+      "panel": "transfer",
+      "issuer": "EBAY",
+      "cik": "0001065088",
+      "actual": "1.1",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0158443"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.11111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05339598"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03458295"
+        }
+      },
+      "errors": {
+        "baseline": "0.25331906",
+        "full_carry": "0.58396221",
+        "probability_only": "0.58396221",
+        "magnitude_only": "0.52054547",
+        "v26_median": "0.52054547",
+        "v26_mean": "0.4032315",
+        "v24": "0.60056125"
+      },
+      "v24_queries": 2
+    },
+    "transfer/FTNT": {
+      "panel": "transfer",
+      "issuer": "FTNT",
+      "cik": "0001262039",
+      "actual": "0.86",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01641317"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05182101"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03582908"
+        }
+      },
+      "errors": {
+        "baseline": "0.23743037",
+        "full_carry": "0.01700494",
+        "probability_only": "0.01700494",
+        "magnitude_only": "0.03458919",
+        "v26_median": "0.03458919",
+        "v26_mean": "0.02056038",
+        "v24": "0.03281058"
+      },
+      "v24_queries": 2
+    },
+    "transfer/HON": {
+      "panel": "transfer",
+      "issuer": "HON",
+      "cik": "0000773840",
+      "actual": "2.08",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01676932"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.390625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59220309"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524091"
+        }
+      },
+      "errors": {
+        "v24": "0.55099119"
+      },
+      "v24_queries": 1
+    },
+    "transfer/HPQ": {
+      "panel": "transfer",
+      "issuer": "HPQ",
+      "cik": "0000047217",
+      "actual": "0.71",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01701323"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.61734694",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.58926327"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.47265625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.6634843"
+        }
+      },
+      "errors": {
+        "baseline": "0.08979036",
+        "full_carry": "0.05049434",
+        "probability_only": "0.05049434",
+        "magnitude_only": "0.33145665",
+        "v26_median": "0.33145665",
+        "v26_mean": "0.18847592",
+        "v24": "0.23249778"
+      },
+      "v24_queries": 1
+    },
+    "transfer/KMB": {
+      "panel": "transfer",
+      "issuer": "KMB",
+      "cik": "0000055785",
+      "actual": "5.37",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.66015625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.76254711"
+        },
+        "gross_margin": {
+          "eligible": false,
+          "continued": false,
+          "brier": null
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.19140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03507348"
+        }
+      },
+      "errors": {
+        "baseline": "4.03106274",
+        "full_carry": "3.9335129",
+        "probability_only": "3.9335129",
+        "magnitude_only": "4.39300513",
+        "v26_median": "4.39300513",
+        "v26_mean": "4.20333882",
+        "v24": "4.0136261"
+      },
+      "v24_queries": 1
+    },
+    "transfer/LRCX": {
+      "panel": "transfer",
+      "issuer": "LRCX",
+      "cik": "0000707549",
+      "actual": "1.45",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.04",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0173892"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.14792899",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05536332"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.11111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03379109"
+        }
+      },
+      "errors": {
+        "baseline": "0.41695365",
+        "full_carry": "0.09130369",
+        "probability_only": "0.10282397",
+        "magnitude_only": "0.06590674",
+        "v26_median": "0.12873432",
+        "v26_mean": "0.164616",
+        "v24": "0.06460618"
+      },
+      "v24_queries": 2
+    },
+    "transfer/MDLZ": {
+      "panel": "transfer",
+      "issuer": "MDLZ",
+      "cik": "0001103982",
+      "actual": "1.02",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01653061"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.07438017",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.0522449"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03608638"
+        }
+      },
+      "errors": {
+        "baseline": "0.44669753",
+        "full_carry": "0.05058502",
+        "probability_only": "0.38094698",
+        "magnitude_only": "0.26216428",
+        "v26_median": "0.38497742",
+        "v26_mean": "0.13841353",
+        "v24": "0.20774313"
+      },
+      "v24_queries": 2
+    },
+    "transfer/MMM": {
+      "panel": "transfer",
+      "issuer": "MMM",
+      "cik": "0000066740",
+      "actual": "2.63",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.08163265",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01676932"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.29752066",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.59220309"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.25",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.65978965"
+        }
+      },
+      "errors": {
+        "baseline": "1.08010221",
+        "full_carry": "1.31705721",
+        "probability_only": "1.19437672",
+        "magnitude_only": "4.13122088",
+        "v26_median": "4.05032543",
+        "v26_mean": "2.57614824",
+        "v24": "0.79552799"
+      },
+      "v24_queries": 2
+    },
+    "transfer/MPWR": {
+      "panel": "transfer",
+      "issuer": "MPWR",
+      "cik": "0001280452",
+      "actual": "5.51",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01606824"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.01777778",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05240238"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03507348"
+        }
+      },
+      "errors": {
+        "baseline": "1.79920528",
+        "full_carry": "0.74045747",
+        "probability_only": "0.74045747",
+        "magnitude_only": "0.58311882",
+        "v26_median": "0.58311882",
+        "v26_mean": "0.2828354",
+        "v24": "0.40541823"
+      },
+      "v24_queries": 1
+    },
+    "transfer/NFLX": {
+      "panel": "transfer",
+      "issuer": "NFLX",
+      "cik": "0001065280",
+      "actual": "0.87",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00390625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01676932"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05310844"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.09765625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524091"
+        }
+      },
+      "errors": {
+        "v24": "5.65922349"
+      },
+      "v24_queries": 2
+    },
+    "transfer/NOW": {
+      "panel": "transfer",
+      "issuer": "NOW",
+      "cik": "0001373715",
+      "actual": "0.27",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01676932"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05310844"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00694444",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03524091"
+        }
+      },
+      "errors": {
+        "v24": "3.1435984"
+      },
+      "v24_queries": 1
+    },
+    "transfer/ON": {
+      "panel": "transfer",
+      "issuer": "ON",
+      "cik": "0001097864",
+      "actual": "0.79",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01606824"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.00510204",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05240238"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": false,
+          "brier": "0.19140625",
+          "always": "1",
+          "half": "0.25",
+          "peers": "0.66051518"
+        }
+      },
+      "errors": {
+        "baseline": "0.165",
+        "full_carry": "0.03090526",
+        "probability_only": "0.03254098",
+        "magnitude_only": "0.03603087",
+        "v26_median": "0.03976276",
+        "v26_mean": "0.06313372",
+        "v24": "0.05909682"
+      },
+      "v24_queries": 2
+    },
+    "transfer/QCOM": {
+      "panel": "transfer",
+      "issuer": "QCOM",
+      "cik": "0000804328",
+      "actual": "1.87",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.03515625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01713719"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.12755102",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05444444"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.19140625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03464489"
+        }
+      },
+      "errors": {
+        "baseline": "0.55584167",
+        "full_carry": "0.00410323",
+        "probability_only": "0.23824074",
+        "magnitude_only": "0.0610062",
+        "v26_median": "0.25258472",
+        "v26_mean": "0.24490421",
+        "v24": "0.07614289"
+      },
+      "v24_queries": 2
+    },
+    "transfer/SNPS": {
+      "panel": "transfer",
+      "issuer": "SNPS",
+      "cik": "0000883241",
+      "actual": "2.84",
+      "nodes": {
+        "revenue": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.015625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.01701323"
+        },
+        "gross_margin": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.07111111",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.05399356"
+        },
+        "opex": {
+          "eligible": true,
+          "continued": true,
+          "brier": "0.0625",
+          "always": "0",
+          "half": "0.25",
+          "peers": "0.03439339"
+        }
+      },
+      "errors": {
+        "baseline": "1.34008659",
+        "full_carry": "2.7688535",
+        "probability_only": "2.7688535",
+        "magnitude_only": "3.1168019",
+        "v26_median": "3.1168019",
+        "v26_mean": "2.07650793",
+        "v24": "0.34705929"
+      },
+      "v24_queries": 2
+    }
+  }
+}
