@@ -1,0 +1,1633 @@
+{
+  "panel": "2025-Q2",
+  "n": 20,
+  "lock": "7715fb66185908acbda99821f52f78f8a7be526c725f932085352f6051b549c4",
+  "outcomes": "fdf9ded7ddb9351e7e3a41db7737c11a537debc4a2af4323a8cf6f7bb49eb8c2",
+  "stops": {
+    "cost": 8,
+    "budget": 12
+  },
+  "actions": {
+    "revenue": 20,
+    "opex": 7,
+    "gross_margin": 5
+  },
+  "failed": 0,
+  "models": {
+    "v22": {
+      "mae": "0.86999807",
+      "median_error": "0.28732968",
+      "queries": 16,
+      "point_hits": 8,
+      "decided": 20,
+      "hits": 8,
+      "fixed50_on_decided": 14,
+      "intervals": 0,
+      "covered": 0
+    },
+    "v23": {
+      "mae": "0.79140168",
+      "median_error": "0.16376137",
+      "queries": 26,
+      "point_hits": 10,
+      "decided": 20,
+      "hits": 10,
+      "fixed50_on_decided": 14,
+      "intervals": 0,
+      "covered": 0
+    },
+    "fixed1": {
+      "mae": "0.78224351",
+      "median_error": "0.21246642",
+      "queries": 20,
+      "point_hits": 14,
+      "decided": 20,
+      "hits": 14,
+      "fixed50_on_decided": 14,
+      "intervals": 0,
+      "covered": 0
+    },
+    "fixed2": {
+      "mae": "0.75219431",
+      "median_error": "0.14534766",
+      "queries": 40,
+      "point_hits": 14,
+      "decided": 20,
+      "hits": 14,
+      "fixed50_on_decided": 14,
+      "intervals": 0,
+      "covered": 0
+    },
+    "elastic50": {
+      "mae": "0.7092955",
+      "median_error": "0.15793401",
+      "queries": 20,
+      "point_hits": 14,
+      "decided": 20,
+      "hits": 14,
+      "fixed50_on_decided": 14,
+      "intervals": 0,
+      "covered": 0
+    },
+    "v24": {
+      "mae": "0.70868472",
+      "median_error": "0.12117498",
+      "queries": 32,
+      "point_hits": 15,
+      "decided": 3,
+      "hits": 2,
+      "fixed50_on_decided": 2,
+      "intervals": 20,
+      "covered": 14
+    },
+    "company": {
+      "mae": "0.71002438",
+      "median_error": "0.10013353",
+      "queries": 33,
+      "point_hits": 14,
+      "decided": 2,
+      "hits": 1,
+      "fixed50_on_decided": 1,
+      "intervals": 20,
+      "covered": 16
+    },
+    "one": {
+      "mae": "0.69393322",
+      "median_error": "0.1247531",
+      "queries": 20,
+      "point_hits": 14,
+      "decided": 0,
+      "hits": 0,
+      "fixed50_on_decided": 0,
+      "intervals": 20,
+      "covered": 17
+    },
+    "four": {
+      "mae": "0.69094979",
+      "median_error": "0.12117498",
+      "queries": 37,
+      "point_hits": 15,
+      "decided": 3,
+      "hits": 2,
+      "fixed50_on_decided": 2,
+      "intervals": 20,
+      "covered": 15
+    },
+    "cost01": {
+      "mae": "0.7063149",
+      "median_error": "0.10221577",
+      "queries": 31,
+      "point_hits": 15,
+      "decided": 2,
+      "hits": 1,
+      "fixed50_on_decided": 1,
+      "intervals": 20,
+      "covered": 15
+    },
+    "cost05": {
+      "mae": "0.70895199",
+      "median_error": "0.10883175",
+      "queries": 28,
+      "point_hits": 15,
+      "decided": 1,
+      "hits": 0,
+      "fixed50_on_decided": 0,
+      "intervals": 20,
+      "covered": 16
+    }
+  },
+  "vs": {
+    "elastic50": {
+      "improvement": "0.00061078",
+      "ci95": [
+        -0.07242238,
+        0.07207742
+      ],
+      "better": 12,
+      "same": 0,
+      "worse": 8
+    },
+    "v23": {
+      "improvement": "0.08271695",
+      "ci95": [
+        0.01255928,
+        0.15925748
+      ],
+      "better": 11,
+      "same": 2,
+      "worse": 7
+    },
+    "company": {
+      "improvement": "0.00133966",
+      "ci95": [
+        -0.00491569,
+        0.00754027
+      ],
+      "better": 6,
+      "same": 6,
+      "worse": 8
+    },
+    "one": {
+      "improvement": "-0.0147515",
+      "ci95": [
+        -0.08001222,
+        0.04947764
+      ],
+      "better": 6,
+      "same": 8,
+      "worse": 6
+    },
+    "fixed2": {
+      "improvement": "0.04350958",
+      "ci95": [
+        -0.03878173,
+        0.13361834
+      ],
+      "better": 8,
+      "same": 7,
+      "worse": 5
+    }
+  },
+  "cases": {
+    "AAPL": {
+      "actual": "1.57",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.21925504",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.21740468",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.06891673",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.11560176",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.08762907",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.08530734",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.07131495",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.08530734",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.08530734",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.08530734",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.08530734",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "MSFT": {
+      "actual": "3.46",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.03873145",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.03873145",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.03873145",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.04743691",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.06360115",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.04743691",
+          "point_hit": true,
+          "hit": true,
+          "covered": true
+        },
+        "company": {
+          "error": "0.07460886",
+          "point_hit": true,
+          "hit": true,
+          "covered": true
+        },
+        "one": {
+          "error": "0.09476043",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.04743691",
+          "point_hit": true,
+          "hit": true,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.04743691",
+          "point_hit": true,
+          "hit": true,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.09476043",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "AMZN": {
+      "actual": "1.95",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.52214718",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.52214718",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.24201456",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.36157929",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.05466952",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.36157929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.36157929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.20380546",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.13944763",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.36157929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.36157929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "META": {
+      "actual": "1.05",
+      "decision": "below",
+      "models": {
+        "v22": {
+          "error": "7.16516952",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "7.16516952",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "6.64423687",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": false
+        },
+        "company": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "one": {
+          "error": "6.43246109",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "four": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": false
+        },
+        "cost01": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": false
+        },
+        "cost05": {
+          "error": "6.65835414",
+          "point_hit": false,
+          "hit": false,
+          "covered": false
+        }
+      }
+    },
+    "CSCO": {
+      "actual": "0.62",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.00444577",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.01934327",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.00444577",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.17509355",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.05995871",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.05694526",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.05622978",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.05694526",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.05694526",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.05694526",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.05694526",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "TXN": {
+      "actual": "1.48",
+      "decision": "within",
+      "models": {
+        "v22": {
+          "error": "0.3483894",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.3483894",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.3483894",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.30631332",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.28369291",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.29978213",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "company": {
+          "error": "0.31766449",
+          "point_hit": false,
+          "hit": false,
+          "covered": false
+        },
+        "one": {
+          "error": "0.29804428",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.2754918",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.29978213",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "cost05": {
+          "error": "0.29804428",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "AMD": {
+      "actual": "0.75",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.58424401",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.87300929",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.24471965",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.04404563",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.03841766",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.42894958",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "company": {
+          "error": "0.4620509",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.02656983",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.42894958",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "cost01": {
+          "error": "0.42894958",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "cost05": {
+          "error": "0.42894958",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        }
+      }
+    },
+    "INTC": {
+      "actual": "0.9",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "4.96959668",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "4.96959668",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "4.77600272",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "4.81410384",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "4.77806384",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "4.97077349",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "company": {
+          "error": "4.96967524",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "one": {
+          "error": "4.77753352",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "four": {
+          "error": "4.97077349",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "cost01": {
+          "error": "4.97077349",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        },
+        "cost05": {
+          "error": "4.97077349",
+          "point_hit": false,
+          "hit": null,
+          "covered": false
+        }
+      }
+    },
+    "KO": {
+      "actual": "0.86",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.18291828",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.06890222",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.18291828",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.06890222",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.18886753",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.18855284",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        },
+        "company": {
+          "error": "0.18774925",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        },
+        "one": {
+          "error": "0.18855284",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        },
+        "four": {
+          "error": "0.18855284",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        },
+        "cost01": {
+          "error": "0.18855284",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        },
+        "cost05": {
+          "error": "0.18855284",
+          "point_hit": true,
+          "hit": null,
+          "covered": false
+        }
+      }
+    },
+    "PEP": {
+      "actual": "1.9",
+      "decision": "below",
+      "models": {
+        "v22": {
+          "error": "0.22626996",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.22626996",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.30035353",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.9029919",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.27441023",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.27382693",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.27346416",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.27382693",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.27382693",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.27382693",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.27382693",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "PG": {
+      "actual": "1.54",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.04657457",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.04657457",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.04657457",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.41121454",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.02724957",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.02684533",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.02745977",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.02684533",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.02684533",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.02684533",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.02684533",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "CL": {
+      "actual": "0.91",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.01395137",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.01395137",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.01640289",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.00199559",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.00648394",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.00600229",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.022295",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.00600229",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.00600229",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.00600229",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.00600229",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "CAT": {
+      "actual": "4.88",
+      "decision": "below",
+      "models": {
+        "v22": {
+          "error": "0.11011805",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.11011805",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.11011805",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.36171041",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.12700049",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.12660314",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.12501017",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.12660314",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.12660314",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.12660314",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.12660314",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "HD": {
+      "actual": "3.62",
+      "decision": "below",
+      "models": {
+        "v22": {
+          "error": "0.57370303",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.57370303",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.41863651",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.35999747",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.02635157",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "LOW": {
+      "actual": "2.88",
+      "decision": "below",
+      "models": {
+        "v22": {
+          "error": "0.14212014",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.04677282",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.26470908",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.00788929",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.21769317",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.00788929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.00788929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.19687188",
+          "point_hit": false,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.00567286",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.00788929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.00788929",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "WMT": {
+      "actual": "0.77",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.1968486",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.00739057",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.01454681",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.27612068",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.09351307",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.11574682",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.09621015",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.12290306",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.11574682",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.11574682",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.12290306",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "COST": {
+      "actual": "4.28",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.50101127",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.50101127",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.67724688",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.0739873",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.26440718",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.0705296",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.0723865",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.0705296",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.0705296",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.0705296",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.0705296",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "ADBE": {
+      "actual": "4.18",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.4924172",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.07166524",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.4924172",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.22410339",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.11953559",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.03707342",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "CRM": {
+      "actual": "2.19",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.51099565",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.51099565",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.02065969",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.24906384",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.23843917",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.24906384",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "company": {
+          "error": "0.24906384",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.32288433",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.14300359",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost01": {
+          "error": "0.24906384",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.24906384",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    },
+    "NVDA": {
+      "actual": "1.3",
+      "decision": "above",
+      "models": {
+        "v22": {
+          "error": "0.55105417",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "v23": {
+          "error": "0.55105417",
+          "point_hit": false,
+          "hit": false,
+          "covered": null
+        },
+        "fixed1": {
+          "error": "0.05683038",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "fixed2": {
+          "error": "0.10405691",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "elastic50": {
+          "error": "0.0948361",
+          "point_hit": true,
+          "hit": true,
+          "covered": null
+        },
+        "v24": {
+          "error": "0.13608125",
+          "point_hit": true,
+          "hit": true,
+          "covered": false
+        },
+        "company": {
+          "error": "0.10405691",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "one": {
+          "error": "0.08868471",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "four": {
+          "error": "0.13608125",
+          "point_hit": true,
+          "hit": true,
+          "covered": false
+        },
+        "cost01": {
+          "error": "0.08868471",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        },
+        "cost05": {
+          "error": "0.08868471",
+          "point_hit": true,
+          "hit": null,
+          "covered": true
+        }
+      }
+    }
+  }
+}
