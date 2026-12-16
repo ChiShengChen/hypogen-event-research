@@ -1,0 +1,1591 @@
+{
+  "archives": [
+    {
+      "calls": 0,
+      "card_id": "F1",
+      "case": "S1",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "比對同任務的延遲、精度及可用產能",
+            "claim": "替代方案可執行相同工作負載",
+            "evidence_ids": [],
+            "falsifier": "同品質下無法通過客戶驗收",
+            "id": "fit",
+            "mechanism": "功能與延遲達標才有切換空間",
+            "metric": "合格任務占比",
+            "parents": [],
+            "rival": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "同規格比較運算、移植及維運總成本與合約期限",
+            "claim": "節省可回收遷移支出",
+            "evidence_ids": [],
+            "falsifier": "回收期長於剩餘合約",
+            "id": "cost",
+            "mechanism": "軟體移植與雙軌維運會吃掉運算節省",
+            "metric": "回收期",
+            "parents": [
+              "fit"
+            ],
+            "rival": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+            "role": "main",
+            "unit": "月"
+          },
+          {
+            "check": "比對同量級合約、保量義務與未受影響設備報價",
+            "claim": "得到額外採購折讓",
+            "evidence_ids": [],
+            "falsifier": "對照品也降價或新增承諾耗盡折扣",
+            "id": "price",
+            "mechanism": "可按期交付的替代選項提高買方議價力",
+            "metric": "同規格額外折讓",
+            "parents": [
+              "cost"
+            ],
+            "rival": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "依投入使用日、資本化成本與耐用年限重算",
+            "claim": "當季折舊實際下降",
+            "evidence_ids": [],
+            "falsifier": "季度內未啟用或其他讓利抵銷折舊節省",
+            "id": "expense",
+            "mechanism": "採購折讓依啟用時間與年限攤入當季",
+            "metric": "本季折舊節省",
+            "parents": [
+              "price"
+            ],
+            "rival": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+            "role": "main",
+            "unit": "金額"
+          },
+          {
+            "check": "若有公開採購合約或供需雙方公告，比對同規格同量級續約價、最低承諾及同期無替代選項的品項，再查客戶合約讓利。",
+            "claim": "普遍降價或擴大採購量也會降低報價，未必源自替代選項。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "當季折舊實際下降",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "條件待核。若自研方案可替代外購，服務商續約時或能降低仍需外購部分的單價。相對原約，扣除新增保量義務及給客戶的折讓才是保留毛利。",
+      "method": "local",
+      "original_sha256": "b554e38783c2f88bfc5e8a985eada054556982449bf02e1a341a621f0166df04",
+      "period": "發表後兩季內若有續約，對照上期合約。",
+      "question": "誰仍向誰購買可跑同類任務的外部運算設備？若自研方案已通過驗證且能交付，續約條款有無額外改善？"
+    },
+    {
+      "calls": 0,
+      "card_id": "F2",
+      "case": "S1",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "比對同任務的延遲、精度及可用產能",
+            "claim": "替代方案可執行相同工作負載",
+            "evidence_ids": [],
+            "falsifier": "同品質下無法通過客戶驗收",
+            "id": "fit",
+            "mechanism": "功能與延遲達標才有切換空間",
+            "metric": "合格任務占比",
+            "parents": [],
+            "rival": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "同規格比較運算、移植及維運總成本與合約期限",
+            "claim": "節省可回收遷移支出",
+            "evidence_ids": [],
+            "falsifier": "回收期長於剩餘合約",
+            "id": "cost",
+            "mechanism": "軟體移植與雙軌維運會吃掉運算節省",
+            "metric": "回收期",
+            "parents": [
+              "fit"
+            ],
+            "rival": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+            "role": "main",
+            "unit": "月"
+          },
+          {
+            "check": "配對同客戶同任務的新舊用量及原採購取消量",
+            "claim": "既有任務確實遷移",
+            "evidence_ids": [],
+            "falsifier": "新方案承接的是新增任務",
+            "id": "migration",
+            "mechanism": "遷移原任務才可能減少外購需求",
+            "metric": "原任務遷移率",
+            "parents": [
+              "cost"
+            ],
+            "rival": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "追查原容量再售、保量採購和未消化承諾",
+            "claim": "舊需求淨減少",
+            "evidence_ids": [],
+            "falsifier": "原容量全部由其他客戶承接",
+            "id": "net",
+            "mechanism": "騰出的算力若能轉售，替代衝擊會縮小",
+            "metric": "未能轉售的舊用量",
+            "parents": [
+              "migration"
+            ],
+            "rival": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+            "role": "main",
+            "unit": "運算小時"
+          },
+          {
+            "check": "查公開遷移案例和客戶技術說明，按同任務核對原供應來源、新舊用量、切換日期及總完成量。再查業者舊容量利用情況，缺分項不推全體。",
+            "claim": "客戶可能新增任務、轉自其他業者或延後原採購，均可伴隨新品用量上升。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "舊需求淨減少",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "條件待核。若既有客戶將同一任務搬到新方案，對未推出情境只增加新舊貢獻差，舊容量未再售仍須負擔承諾支出。",
+      "method": "local",
+      "original_sha256": "015400308d43852cb227fb33348fd3918f41512aecfd425cea341fcd166733b5",
+      "period": "核實後比較發表前一季與發表後首個完整季度。",
+      "question": "哪一客戶為同一任務改向服務商購買新品算力？移轉軟體與驗證成本能否由合約期內的節省回收，舊容量能否再售？"
+    },
+    {
+      "calls": 0,
+      "card_id": "F1",
+      "case": "S3",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "查同料號資格、良率及既有產能承諾",
+            "claim": "第二來源能交同規格良品",
+            "evidence_ids": [],
+            "falsifier": "未通過認證或交貨晚於原廠復供",
+            "id": "qualified",
+            "mechanism": "認證、良率與剩餘產能共同限制供貨",
+            "metric": "合格可交量",
+            "parents": [],
+            "rival": "兩家可能供不同客群，或客戶擴充、延後採購，亦可能僅在同一家內更換舊機型。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "按採購案號核對原廠取消及新廠追加",
+            "claim": "客戶減少原配額並轉單",
+            "evidence_ids": [],
+            "falsifier": "原批仍履約或追加只供補庫",
+            "id": "allocation",
+            "mechanism": "總需求不變時同批取消量才可歸於移轉",
+            "metric": "實際改配量",
+            "parents": [
+              "qualified"
+            ],
+            "rival": "兩家可能供不同客群，或客戶擴充、延後採購，亦可能僅在同一家內更換舊機型。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "核對入帳日、同批淨價、單位成本與急運費",
+            "claim": "替代訂單在當季驗收",
+            "evidence_ids": [],
+            "falsifier": "未在研究期內驗收或只有資格公告",
+            "id": "recognition",
+            "mechanism": "到貨與驗收決定入帳量，加班和急運影響增量毛利",
+            "metric": "當季驗收量",
+            "parents": [
+              "allocation"
+            ],
+            "rival": "兩家可能供不同客群，或客戶擴充、延後採購，亦可能僅在同一家內更換舊機型。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "在公開採購結果、變更單與驗收紀錄中按案號配對原供應方、改配量、同用途總量、規格和時點，只有兩家同時列名不計轉單。",
+            "claim": "兩家可能供不同客群，或客戶擴充、延後採購，亦可能僅在同一家內更換舊機型。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "替代訂單在當季驗收",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "條件待核。若同一客戶把原定向 Lenovo 採購的同用途批次改給 Dell Technologies，兩家系統毛利依改配量移轉。若每套 NVIDIA 用量不變，上游總量未必增加。",
+      "method": "local",
+      "original_sha256": "6f97cf847f825d92a86fe4dbfa286ad199ea73c76bc31a2c2782db3463e94571",
+      "period": "比對公告前原批次與公告當季至次季的變更。",
+      "question": "是否有同一客戶為相同工作負載，取消 Lenovo 原定批次並改向 Dell Technologies 採購可按期驗收的伺服器？切換驗證費由誰負擔？"
+    },
+    {
+      "calls": 0,
+      "card_id": "F1",
+      "case": "S2",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "查同料號資格、良率及既有產能承諾",
+            "claim": "第二來源能交同規格良品",
+            "evidence_ids": [],
+            "falsifier": "未通過認證或交貨晚於原廠復供",
+            "id": "qualified",
+            "mechanism": "認證、良率與剩餘產能共同限制供貨",
+            "metric": "合格可交量",
+            "parents": [],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "按採購案號核對原廠取消及新廠追加",
+            "claim": "客戶減少原配額並轉單",
+            "evidence_ids": [],
+            "falsifier": "原批仍履約或追加只供補庫",
+            "id": "allocation",
+            "mechanism": "總需求不變時同批取消量才可歸於移轉",
+            "metric": "實際改配量",
+            "parents": [
+              "qualified"
+            ],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "核對入帳日、同批淨價、單位成本與急運費",
+            "claim": "替代訂單在當季驗收",
+            "evidence_ids": [],
+            "falsifier": "未在研究期內驗收或只有資格公告",
+            "id": "recognition",
+            "mechanism": "到貨與驗收決定入帳量，加班和急運影響增量毛利",
+            "metric": "當季驗收量",
+            "parents": [
+              "allocation"
+            ],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "查車廠改配公告及兩廠公開供貨更新，配對同料原排程、第二來源可用良率與到貨、原廠取消量及車廠總需求。只有資格消息不判定。",
+            "claim": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "替代訂單在當季驗收",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "條件待核。若第二來源在原廠復供前能多交同料良品並取得替代訂單，原廠較原分單少賺被替換件數的貢獻，第二來源須扣加班與急運費。",
+      "method": "local",
+      "original_sha256": "8b18af6420b252d11ed3ba1732e4d1e77517726fd4d41c189bb473d4bd60209d",
+      "period": "若停線成立，從停線起至當季末，次季核對補交。",
+      "question": "車廠是否把原廠的同料採購量改配給第二供應商？核准廠的閒置產能扣除既有訂單後能否在庫存耗盡與原廠復供前送達？"
+    },
+    {
+      "calls": 0,
+      "card_id": "F2",
+      "case": "S4",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "配對上下游合約與原排程",
+            "claim": "受影響批次存在不可取消的承諾",
+            "evidence_ids": [],
+            "falsifier": "合約允許無成本同步改期",
+            "id": "exposure",
+            "mechanism": "採購與交付時點改變造成承諾缺口",
+            "metric": "受約束批量",
+            "parents": [],
+            "rival": "備料增加可能用於其他確定交付，僅占用資金，當期未必產生損益。",
+            "role": "main",
+            "unit": "批"
+          },
+          {
+            "check": "查替代客戶、庫存與期末補交",
+            "claim": "轉用或補交無法消化全部缺口",
+            "evidence_ids": [],
+            "falsifier": "全數轉用或季內補回",
+            "id": "recovery",
+            "mechanism": "庫存及轉售資格限制可回收數量",
+            "metric": "未回收批量",
+            "parents": [
+              "exposure"
+            ],
+            "rival": "備料增加可能用於其他確定交付，僅占用資金，當期未必產生損益。",
+            "role": "main",
+            "unit": "批"
+          },
+          {
+            "check": "查費用認列與客戶索賠條款",
+            "claim": "公司要自行吸收當期損失",
+            "evidence_ids": [],
+            "falsifier": "補償或合約回收已足額抵銷",
+            "id": "retained",
+            "mechanism": "客戶補償及保險降低淨負擔",
+            "metric": "未轉嫁淨額",
+            "parents": [
+              "recovery"
+            ],
+            "rival": "備料增加可能用於其他確定交付，僅占用資金，當期未必產生損益。",
+            "role": "main",
+            "unit": "金額"
+          },
+          {
+            "check": "查 ASML 公開採購承諾、存貨減值及改期費附註，再查可核實對應供應方的交付變更。只見總存貨上升不歸因 EUV。",
+            "claim": "備料增加可能用於其他確定交付，僅占用資金，當期未必產生損益。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "公司要自行吸收當期損失",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "條件待核。若 ASML 為原排程向上游訂購的專用零件不能改期或轉用，較無遞延情境可能多出保管、取消或減值成本。能向客戶收回的部分抵減損失。",
+      "method": "local",
+      "original_sha256": "30eb89aa58a408e30b241203a6a4a56efd16394a8812fe9594c733f3203c0b6f",
+      "period": "以 2024 年 Q3 原排程為起點，追蹤至 2025 年度原定交付期。",
+      "question": "ASML 為延後的 EUV 交付向誰購買哪些專用零件？能否延期、轉用，或依合約向要求改期者收費？"
+    },
+    {
+      "calls": 0,
+      "card_id": "F1",
+      "case": "D10",
+      "context_ids": [],
+      "fallback": null,
+      "graph": {
+        "nodes": [
+          {
+            "check": "按同款和同地區比對出貨及終端登記",
+            "claim": "終端需求與通路進貨分離",
+            "evidence_ids": [],
+            "falsifier": "兩者同幅放緩且差額不變",
+            "id": "sell",
+            "mechanism": "零售去化可能快於補貨",
+            "metric": "終端銷售減進貨",
+            "parents": [],
+            "rival": "終端需求轉弱也會壓低出貨。若零售同步下滑且庫存未降，通路消化並非主要原因。",
+            "role": "main",
+            "unit": "台"
+          },
+          {
+            "check": "核對期初庫存、進貨、零售與期末庫存",
+            "claim": "庫存消化導致少下單",
+            "evidence_ids": [],
+            "falsifier": "庫存未降或變化來自口徑調整",
+            "id": "stock",
+            "mechanism": "通路先交付現貨再向原廠補庫",
+            "metric": "通路庫存降幅",
+            "parents": [
+              "sell"
+            ],
+            "rival": "終端需求轉弱也會壓低出貨。若零售同步下滑且庫存未降，通路消化並非主要原因。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "核對廠商訂單、折讓和驗收紀錄",
+            "claim": "去庫存壓低當期認列量",
+            "evidence_ids": [],
+            "falsifier": "減單在期末前已補回",
+            "id": "orders",
+            "mechanism": "出貨與驗收減少才影響當季營收",
+            "metric": "少認列量",
+            "parents": [
+              "stock"
+            ],
+            "rival": "終端需求轉弱也會壓低出貨。若零售同步下滑且庫存未降，通路消化並非主要原因。",
+            "role": "main",
+            "unit": "台"
+          },
+          {
+            "check": "核對公司公開季度資料及經銷商公開說明中同地區同機型的期初庫存、淨進貨、零售與期末庫存，排除跨區移轉。行業零售只能作景氣對照。",
+            "claim": "終端需求轉弱也會壓低出貨。若零售同步下滑且庫存未降，通路消化並非主要原因。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "去庫存壓低當期認列量",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "mechanism": "相對庫存持平時出貨跟隨零售，若經銷商動用庫存履約，公司會少收批發收入及單台貢獻。庫存正常後才可能恢復採購。",
+      "method": "local",
+      "original_sha256": "bfcb191d4093b7c0e29f7c9257a9bcf7ddce7532bf90d896ef6bb34eb337c1a1",
+      "period": "第一季及下一季，同季同比。",
+      "question": "若調整屬實，通路向公司採購的新設備是否比向終端客戶售出的同款台數更少，差額能否對上庫存下降？"
+    }
+  ],
+  "gpu": {
+    "actual": {
+      "eps": "0.92",
+      "key": {
+        "basis": "US_GAAP",
+        "currency": "USD",
+        "duration": "quarter",
+        "issuer": "假設 GPU 供應商",
+        "metric": "eps",
+        "period_end": "2024-12-31",
+        "scope": "consolidated"
+      },
+      "obtained_at": "2025-01-21T00:00:00Z",
+      "published_at": "2025-01-20T00:00:00Z",
+      "quote": "假設稀釋 EPS 0.92",
+      "source": "模擬損益表"
+    },
+    "card": {
+      "driver": "volume",
+      "evidence_ids": [],
+      "id": "G1",
+      "mechanism": "替代方案能交付且總成本較低，原任務遷移後釋出的容量未能轉售，剩餘訂單也可能被要求降價。",
+      "period": "假設 2024 年第四季",
+      "question": "雲端商自研 ASIC 會讓既有 GPU 供應商當季出貨和淨價一起下滑嗎？",
+      "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+      "status": "needs_inputs"
+    },
+    "current": {
+      "alternative_quantified": true,
+      "alternative_supported": false,
+      "attribution": {
+        "delta": "-0.68",
+        "parts": {
+          "expense": "0",
+          "other": "0",
+          "price": "-0.36",
+          "unit_cost": "0",
+          "volume": "-0.32"
+        }
+      },
+      "chain_probability": 0.1559071981,
+      "expected_eps": "1.2595693",
+      "mechanism": "refuted",
+      "median_eps": "1.2",
+      "next_check": "price",
+      "next_question": "比對保量條款、產品組合和同規格成交價",
+      "nodes": [
+        {
+          "after_check": {
+            "contradict": "1.2727426",
+            "support": "1.25609024"
+          },
+          "conditional": 0.9851279001,
+          "eps_if_false": "1.568",
+          "eps_if_true": "1.25491304",
+          "gain_eps": "0",
+          "id": "fit",
+          "net_eps": "0",
+          "probability": 0.9851279001,
+          "spread": "-0.31308696",
+          "status": "support"
+        },
+        {
+          "after_check": {
+            "contradict": "1.2804221",
+            "support": "1.21525711"
+          },
+          "conditional": 0.2,
+          "eps_if_false": "1.28911077",
+          "eps_if_true": "1.14140345",
+          "gain_eps": "0",
+          "id": "rival",
+          "net_eps": "0",
+          "probability": 0.2,
+          "spread": "-0.14770732",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.34218467",
+            "support": "1.22851923"
+          },
+          "conditional": 0.8913043478,
+          "eps_if_false": "1.568",
+          "eps_if_true": "1.21673171",
+          "gain_eps": "0.00166694",
+          "id": "cost",
+          "net_eps": "0.00166694",
+          "probability": 0.8780487805,
+          "spread": "-0.35126829",
+          "status": "support"
+        },
+        {
+          "after_check": {
+            "contradict": "1.31297654",
+            "support": "1.16746995"
+          },
+          "conditional": 0.3170731707,
+          "eps_if_false": "1.33764749",
+          "eps_if_true": "1.0572",
+          "gain_eps": "0",
+          "id": "migration",
+          "net_eps": "0",
+          "probability": 0.2784057109,
+          "spread": "-0.28044749",
+          "status": "contradict"
+        },
+        {
+          "after_check": {
+            "contradict": "1.39519921",
+            "support": "1.15674183"
+          },
+          "conditional": 0.7,
+          "eps_if_false": "1.51251621",
+          "eps_if_true": "1.10097561",
+          "gain_eps": "0.02310483",
+          "id": "price",
+          "net_eps": "0.02310483",
+          "probability": 0.6146341463,
+          "spread": "-0.4115406",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.31186471",
+            "support": "1.15512023"
+          },
+          "conditional": 0.8,
+          "eps_if_false": "1.3342915",
+          "eps_if_true": "0.9988",
+          "gain_eps": "0",
+          "id": "net",
+          "net_eps": "0",
+          "probability": 0.2227245687,
+          "spread": "-0.3354915",
+          "status": "unknown"
+        }
+      ],
+      "risk_eps": "0.183435",
+      "scenarios": {
+        "alternative": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.16",
+            "revised": "1.44"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "0",
+            "revised": "0.4"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-200",
+            "revised": "3800"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-160",
+            "revised": "1440"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-200",
+            "revised": "1800"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-500",
+            "revised": "9500"
+          }
+        },
+        "combined": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.82",
+            "revised": "0.78"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "-0.03157895",
+            "revised": "0.36842105"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-1025",
+            "revised": "2975"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-820",
+            "revised": "780"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-1025",
+            "revised": "975"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-1925",
+            "revised": "8075"
+          }
+        },
+        "thesis": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.68",
+            "revised": "0.92"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "-0.03157895",
+            "revised": "0.36842105"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-850",
+            "revised": "3150"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-680",
+            "revised": "920"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-850",
+            "revised": "1150"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-1450",
+            "revised": "8550"
+          }
+        }
+      },
+      "steps": [
+        {
+          "after": "1.23404454",
+          "before": "1.2590912",
+          "judgment": "support",
+          "node_id": "fit"
+        },
+        {
+          "after": "1.16746995",
+          "before": "1.23404454",
+          "judgment": "support",
+          "node_id": "cost"
+        },
+        {
+          "after": "1.2595693",
+          "before": "1.16746995",
+          "judgment": "contradict",
+          "node_id": "migration"
+        }
+      ],
+      "stop": null,
+      "weakest": "migration"
+    },
+    "findings": [
+      {
+        "judgment": null,
+        "node_id": "fit",
+        "note": "按事先指定門檻比對",
+        "obtained_at": "2025-01-21T00:00:00Z",
+        "published_at": "2025-01-20T00:00:00Z",
+        "quote": "模擬觀測 合格任務占比 90 %",
+        "source": "模擬紀錄 fit",
+        "unit": "%",
+        "value": "90"
+      },
+      {
+        "judgment": null,
+        "node_id": "cost",
+        "note": "按事先指定門檻比對",
+        "obtained_at": "2025-01-21T00:00:00Z",
+        "published_at": "2025-01-20T00:00:00Z",
+        "quote": "模擬觀測 回收期 9 月",
+        "source": "模擬紀錄 cost",
+        "unit": "月",
+        "value": "9"
+      },
+      {
+        "judgment": null,
+        "node_id": "migration",
+        "note": "按事先指定門檻比對",
+        "obtained_at": "2025-01-21T00:00:00Z",
+        "published_at": "2025-01-20T00:00:00Z",
+        "quote": "模擬觀測 原任務遷移率 2 %",
+        "source": "模擬紀錄 migration",
+        "unit": "%",
+        "value": "2"
+      }
+    ],
+    "frozen": {
+      "alternative_quantified": true,
+      "alternative_supported": false,
+      "attribution": {
+        "delta": "-0.68",
+        "parts": {
+          "expense": "0",
+          "other": "0",
+          "price": "-0.36",
+          "unit_cost": "0",
+          "volume": "-0.32"
+        }
+      },
+      "chain_probability": 0.26208,
+      "expected_eps": "1.2590912",
+      "mechanism": "unverified",
+      "median_eps": "1.2",
+      "next_check": "price",
+      "next_question": "比對保量條款、產品組合和同規格成交價",
+      "nodes": [
+        {
+          "after_check": {
+            "contradict": "1.33037785",
+            "support": "1.23404454"
+          },
+          "conditional": 0.9,
+          "eps_if_false": "1.568",
+          "eps_if_true": "1.224768",
+          "gain_eps": "0.0054978",
+          "id": "fit",
+          "net_eps": "0.0054978",
+          "probability": 0.9,
+          "spread": "-0.343232",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.28025638",
+            "support": "1.2141152"
+          },
+          "conditional": 0.2,
+          "eps_if_false": "1.2890752",
+          "eps_if_true": "1.1391552",
+          "gain_eps": "0",
+          "id": "rival",
+          "net_eps": "0",
+          "probability": 0.2,
+          "spread": "-0.14992",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.40011478",
+            "support": "1.1769762"
+          },
+          "conditional": 0.8,
+          "eps_if_false": "1.568",
+          "eps_if_true": "1.13896",
+          "gain_eps": "0.03222098",
+          "id": "cost",
+          "net_eps": "0.03222098",
+          "probability": 0.72,
+          "spread": "-0.42904",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.36828043",
+            "support": "1.14118136"
+          },
+          "conditional": 0.65,
+          "eps_if_false": "1.43669474",
+          "eps_if_true": "1.0572",
+          "gain_eps": "0.01644964",
+          "id": "migration",
+          "net_eps": "0.01644964",
+          "probability": 0.468,
+          "spread": "-0.37949474",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.40050161",
+            "support": "1.11903185"
+          },
+          "conditional": 0.7,
+          "eps_if_false": "1.49553548",
+          "eps_if_true": "1.0264",
+          "gain_eps": "0.03570924",
+          "id": "price",
+          "net_eps": "0.03570924",
+          "probability": 0.504,
+          "spread": "-0.46913548",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "1.36071769",
+            "support": "1.12139382"
+          },
+          "conditional": 0.8,
+          "eps_if_false": "1.4148665",
+          "eps_if_true": "0.9988",
+          "gain_eps": "0.015267",
+          "id": "net",
+          "net_eps": "0.015267",
+          "probability": 0.3744,
+          "spread": "-0.4160665",
+          "status": "unknown"
+        }
+      ],
+      "risk_eps": "0.23767424",
+      "scenarios": {
+        "alternative": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.16",
+            "revised": "1.44"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "0",
+            "revised": "0.4"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-200",
+            "revised": "3800"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-160",
+            "revised": "1440"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-200",
+            "revised": "1800"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-500",
+            "revised": "9500"
+          }
+        },
+        "combined": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.82",
+            "revised": "0.78"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "-0.03157895",
+            "revised": "0.36842105"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-1025",
+            "revised": "2975"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-820",
+            "revised": "780"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-1025",
+            "revised": "975"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-1925",
+            "revised": "8075"
+          }
+        },
+        "thesis": {
+          "eps": {
+            "baseline": "1.6",
+            "delta": "-0.68",
+            "revised": "0.92"
+          },
+          "gross_margin": {
+            "baseline": "0.4",
+            "delta": "-0.03157895",
+            "revised": "0.36842105"
+          },
+          "gross_profit": {
+            "baseline": "4000",
+            "delta": "-850",
+            "revised": "3150"
+          },
+          "net_income": {
+            "baseline": "1600",
+            "delta": "-680",
+            "revised": "920"
+          },
+          "operating_income": {
+            "baseline": "2000",
+            "delta": "-850",
+            "revised": "1150"
+          },
+          "opex": {
+            "baseline": "2000",
+            "delta": "0",
+            "revised": "2000"
+          },
+          "revenue": {
+            "baseline": "10000",
+            "delta": "-1450",
+            "revised": "8550"
+          }
+        }
+      },
+      "steps": [],
+      "stop": null,
+      "weakest": "migration"
+    },
+    "plan": {
+      "active_id": null,
+      "assumptions": {
+        "cost": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.8,
+          "rationale": "假設剩餘合約長度為十二個月",
+          "reliability": 0.8,
+          "test": "le",
+          "threshold": "12"
+        },
+        "fit": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.9,
+          "rationale": "假設至少八成任務符合規格",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "80"
+        },
+        "migration": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.65,
+          "rationale": "假設需遷移至少一成的原任務",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "10"
+        },
+        "net": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {
+            "recognized": "-10"
+          },
+          "prior": 0.8,
+          "rationale": "每百個未再售小時少認列一件，假設缺口一千小時",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "1000"
+        },
+        "price": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {
+            "net_price": "-5"
+          },
+          "prior": 0.7,
+          "rationale": "假設剩餘採購每件少收五元",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "5"
+        },
+        "rival": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {
+            "recognized": "-5"
+          },
+          "prior": 0.2,
+          "rationale": "景氣降溫可獨立減少五件，假設與移轉訂單不重疊",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "5"
+        }
+      },
+      "baseline": {
+        "diluted_shares": "1000",
+        "gross_margin": "0.4",
+        "key": {
+          "basis": "US_GAAP",
+          "currency": "USD",
+          "duration": "quarter",
+          "issuer": "假設 GPU 供應商",
+          "metric": "eps",
+          "period_end": "2024-12-31",
+          "scope": "consolidated"
+        },
+        "opex": "2000",
+        "other_after_tax": "0",
+        "product": {
+          "net_price": "100",
+          "recognized": "100",
+          "unit_cogs": "60"
+        },
+        "revenue": "10000",
+        "source": "模擬案例，沒有使用真實公司數據",
+        "tax_rate": "0.2"
+      },
+      "card_id": "G1",
+      "graph": {
+        "nodes": [
+          {
+            "check": "比對同任務的延遲、精度及可用產能",
+            "claim": "替代方案可執行相同工作負載",
+            "evidence_ids": [],
+            "falsifier": "同品質下無法通過客戶驗收",
+            "id": "fit",
+            "mechanism": "功能與延遲達標才有切換空間",
+            "metric": "合格任務占比",
+            "parents": [],
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "同規格比較運算、移植及維運總成本與合約期限",
+            "claim": "節省可回收遷移支出",
+            "evidence_ids": [],
+            "falsifier": "回收期長於剩餘合約",
+            "id": "cost",
+            "mechanism": "軟體移植與雙軌維運會吃掉運算節省",
+            "metric": "回收期",
+            "parents": [
+              "fit"
+            ],
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "role": "main",
+            "unit": "月"
+          },
+          {
+            "check": "配對同客戶同任務的新舊用量及原採購取消量",
+            "claim": "既有任務確實遷移",
+            "evidence_ids": [],
+            "falsifier": "新方案承接的是新增任務",
+            "id": "migration",
+            "mechanism": "遷移原任務才可能減少外購需求",
+            "metric": "原任務遷移率",
+            "parents": [
+              "cost"
+            ],
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "追查原容量再售、保量採購和未消化承諾",
+            "claim": "舊需求淨減少",
+            "evidence_ids": [],
+            "falsifier": "原容量全部由其他客戶承接",
+            "id": "net",
+            "mechanism": "騰出的算力若能轉售，替代衝擊會縮小",
+            "metric": "未能轉售的舊用量",
+            "parents": [
+              "migration"
+            ],
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "role": "main",
+            "unit": "運算小時"
+          },
+          {
+            "check": "比對保量條款、產品組合和同規格成交價",
+            "claim": "未遷移的用量取得淨價折讓",
+            "evidence_ids": [],
+            "falsifier": "折讓來自規格調整或原階梯價",
+            "id": "price",
+            "mechanism": "即使只遷移部分，買方也可能重談剩餘採購",
+            "metric": "同規格淨價折讓",
+            "parents": [
+              "cost"
+            ],
+            "rival": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "role": "main",
+            "unit": "%"
+          },
+          {
+            "check": "對照未受事件影響的客戶、產品與同一期間",
+            "claim": "整體需求降溫，即使沒有新晶片也會減少採購。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "未遷移的用量取得淨價折讓",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "original_sha256": "9e4ec061c2f7641b64c22c087512ee66d18b3c05c2cd4474aed34729f25332da",
+      "purpose": "historical_replay",
+      "tolerance": "0.01"
+    },
+    "score": {
+      "actual": "0.92",
+      "baseline": {
+        "error": "0.68",
+        "hit": false,
+        "predicted": "1.6"
+      },
+      "expected": {
+        "error": "0.3390912",
+        "hit": false,
+        "predicted": "1.2590912"
+      },
+      "mechanism": "refuted",
+      "median": {
+        "error": "0.28",
+        "hit": false,
+        "predicted": "1.2"
+      },
+      "thesis": {
+        "error": "0",
+        "hit": true,
+        "predicted": "0.92"
+      }
+    },
+    "trace": [
+      {
+        "after": null,
+        "chain_probability": 0.26208,
+        "expected_eps": "1.2590912",
+        "mechanism": "unverified",
+        "next_check": "price",
+        "weakest": "migration"
+      },
+      {
+        "after": "fit",
+        "chain_probability": 0.2833297297,
+        "expected_eps": "1.23404454",
+        "mechanism": "unverified",
+        "next_check": "price",
+        "weakest": "migration"
+      },
+      {
+        "after": "cost",
+        "chain_probability": 0.3398119935,
+        "expected_eps": "1.16746995",
+        "mechanism": "unverified",
+        "next_check": "net",
+        "weakest": "migration"
+      },
+      {
+        "after": "migration",
+        "chain_probability": 0.1559071981,
+        "expected_eps": "1.2595693",
+        "mechanism": "refuted",
+        "next_check": "price",
+        "weakest": "migration"
+      }
+    ]
+  },
+  "mode": "offline_illustrative_only",
+  "supplier": {
+    "plan": {
+      "active_id": null,
+      "assumptions": {
+        "allocation": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.7,
+          "rationale": "假設同一車廠改配二十萬件",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "200000"
+        },
+        "qualified": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.85,
+          "rationale": "假設有足夠合格產能",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "200000"
+        },
+        "recognition": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {
+            "net_price": "-2",
+            "opex": "500000",
+            "recognized": "200000",
+            "unit_cogs": "2"
+          },
+          "prior": 0.9,
+          "rationale": "品項當季認列量增加 20%，整批淨價下降 2%，單位銷貨成本由 70 升到 72 元，另多 50 萬元費用。",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": "200000"
+        },
+        "rival": {
+          "availability": 0.9,
+          "cost_eps": "0",
+          "effects": {},
+          "prior": 0.25,
+          "rationale": "補庫是另一解釋，未另計金額以免重複計入",
+          "reliability": 0.8,
+          "test": "ge",
+          "threshold": null
+        }
+      },
+      "baseline": {
+        "diluted_shares": "100000000",
+        "gross_margin": "0.3",
+        "key": {
+          "basis": "IFRS",
+          "currency": "TWD",
+          "duration": "quarter",
+          "issuer": "假設的第二供應商",
+          "metric": "eps",
+          "period_end": "2024-12-31",
+          "scope": "consolidated"
+        },
+        "opex": "220000000",
+        "other_after_tax": "0",
+        "product": {
+          "net_price": "100",
+          "recognized": "1000000",
+          "unit_cogs": "70"
+        },
+        "revenue": "1000000000",
+        "source": "教學情境，所有量價、成本、費用與稅率均為假設，無實際財報基準。",
+        "tax_rate": "0.2"
+      },
+      "card_id": "F1",
+      "graph": {
+        "nodes": [
+          {
+            "check": "查同料號資格、良率及既有產能承諾",
+            "claim": "第二來源能交同規格良品",
+            "evidence_ids": [],
+            "falsifier": "未通過認證或交貨晚於原廠復供",
+            "id": "qualified",
+            "mechanism": "認證、良率與剩餘產能共同限制供貨",
+            "metric": "合格可交量",
+            "parents": [],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "按採購案號核對原廠取消及新廠追加",
+            "claim": "客戶減少原配額並轉單",
+            "evidence_ids": [],
+            "falsifier": "原批仍履約或追加只供補庫",
+            "id": "allocation",
+            "mechanism": "總需求不變時同批取消量才可歸於移轉",
+            "metric": "實際改配量",
+            "parents": [
+              "qualified"
+            ],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "核對入帳日、同批淨價、單位成本與急運費",
+            "claim": "替代訂單在當季驗收",
+            "evidence_ids": [],
+            "falsifier": "未在研究期內驗收或只有資格公告",
+            "id": "recognition",
+            "mechanism": "到貨與驗收決定入帳量，加班和急運影響增量毛利",
+            "metric": "當季驗收量",
+            "parents": [
+              "allocation"
+            ],
+            "rival": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "role": "main",
+            "unit": "件"
+          },
+          {
+            "check": "查車廠改配公告及兩廠公開供貨更新，配對同料原排程、第二來源可用良率與到貨、原廠取消量及車廠總需求。只有資格消息不判定。",
+            "claim": "第二來源增量也可能用於安全庫存或整體需求增加，原廠僅延交。",
+            "evidence_ids": [],
+            "falsifier": "可比對照組沒有相同變化，且能逐筆連結事件與增量",
+            "id": "rival",
+            "mechanism": "其他機制也可能產生相同的財報表象",
+            "metric": "對照組同方向變動",
+            "parents": [],
+            "rival": "替代訂單在當季驗收",
+            "role": "alternative",
+            "unit": "%"
+          }
+        ]
+      },
+      "original_sha256": "8b18af6420b252d11ed3ba1732e4d1e77517726fd4d41c189bb473d4bd60209d",
+      "purpose": "historical_replay",
+      "tolerance": "0.01"
+    },
+    "result": {
+      "alternative_quantified": false,
+      "alternative_supported": false,
+      "attribution": {
+        "delta": "0.0056",
+        "parts": {
+          "expense": "-0.004",
+          "other": "0",
+          "price": "-0.0192",
+          "unit_cost": "-0.0192",
+          "volume": "0.048"
+        }
+      },
+      "chain_probability": 0.5355,
+      "expected_eps": "0.6429988",
+      "mechanism": "unverified",
+      "median_eps": "0.6456",
+      "next_check": "recognition",
+      "next_question": "核對入帳日、同批淨價、單位成本與急運費",
+      "nodes": [
+        {
+          "after_check": {
+            "contradict": "0.64206814",
+            "support": "0.64337893"
+          },
+          "conditional": 0.85,
+          "eps_if_false": "0.64",
+          "eps_if_true": "0.643528",
+          "gain_eps": "0.00038203",
+          "id": "qualified",
+          "net_eps": "0.00038203",
+          "probability": 0.85,
+          "spread": "0.003528",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "0.6429988",
+            "support": "0.6429988"
+          },
+          "conditional": 0.25,
+          "eps_if_false": "0.6429988",
+          "eps_if_true": "0.6429988",
+          "gain_eps": "0",
+          "id": "rival",
+          "net_eps": "0",
+          "probability": 0.25,
+          "spread": "0",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "0.64135386",
+            "support": "0.64430707"
+          },
+          "conditional": 0.7,
+          "eps_if_false": "0.64",
+          "eps_if_true": "0.64504",
+          "gain_eps": "0.00115315",
+          "id": "allocation",
+          "net_eps": "0.00115315",
+          "probability": 0.595,
+          "spread": "0.00504",
+          "status": "unknown"
+        },
+        {
+          "after_check": {
+            "contradict": "0.64125289",
+            "support": "0.64460203"
+          },
+          "conditional": 0.9,
+          "eps_if_false": "0.64",
+          "eps_if_true": "0.6456",
+          "gain_eps": "0.00133308",
+          "id": "recognition",
+          "net_eps": "0.00133308",
+          "probability": 0.5355,
+          "spread": "0.0056",
+          "status": "unknown"
+        }
+      ],
+      "risk_eps": "0.0026012",
+      "scenarios": {
+        "alternative": {
+          "eps": {
+            "baseline": "0.64",
+            "delta": "0",
+            "revised": "0.64"
+          },
+          "gross_margin": {
+            "baseline": "0.3",
+            "delta": "0",
+            "revised": "0.3"
+          },
+          "gross_profit": {
+            "baseline": "300000000",
+            "delta": "0",
+            "revised": "300000000"
+          },
+          "net_income": {
+            "baseline": "64000000",
+            "delta": "0",
+            "revised": "64000000"
+          },
+          "operating_income": {
+            "baseline": "80000000",
+            "delta": "0",
+            "revised": "80000000"
+          },
+          "opex": {
+            "baseline": "220000000",
+            "delta": "0",
+            "revised": "220000000"
+          },
+          "revenue": {
+            "baseline": "1000000000",
+            "delta": "0",
+            "revised": "1000000000"
+          }
+        },
+        "combined": {
+          "eps": {
+            "baseline": "0.64",
+            "delta": "0.0056",
+            "revised": "0.6456"
+          },
+          "gross_margin": {
+            "baseline": "0.3",
+            "delta": "-0.00400943",
+            "revised": "0.29599057"
+          },
+          "gross_profit": {
+            "baseline": "300000000",
+            "delta": "1200000",
+            "revised": "301200000"
+          },
+          "net_income": {
+            "baseline": "64000000",
+            "delta": "560000",
+            "revised": "64560000"
+          },
+          "operating_income": {
+            "baseline": "80000000",
+            "delta": "700000",
+            "revised": "80700000"
+          },
+          "opex": {
+            "baseline": "220000000",
+            "delta": "500000",
+            "revised": "220500000"
+          },
+          "revenue": {
+            "baseline": "1000000000",
+            "delta": "17600000",
+            "revised": "1017600000"
+          }
+        },
+        "thesis": {
+          "eps": {
+            "baseline": "0.64",
+            "delta": "0.0056",
+            "revised": "0.6456"
+          },
+          "gross_margin": {
+            "baseline": "0.3",
+            "delta": "-0.00400943",
+            "revised": "0.29599057"
+          },
+          "gross_profit": {
+            "baseline": "300000000",
+            "delta": "1200000",
+            "revised": "301200000"
+          },
+          "net_income": {
+            "baseline": "64000000",
+            "delta": "560000",
+            "revised": "64560000"
+          },
+          "operating_income": {
+            "baseline": "80000000",
+            "delta": "700000",
+            "revised": "80700000"
+          },
+          "opex": {
+            "baseline": "220000000",
+            "delta": "500000",
+            "revised": "220500000"
+          },
+          "revenue": {
+            "baseline": "1000000000",
+            "delta": "17600000",
+            "revised": "1017600000"
+          }
+        }
+      },
+      "steps": [],
+      "stop": null,
+      "weakest": "allocation"
+    }
+  }
+}

@@ -613,15 +613,21 @@ class Lookup(Schema):
 
 def lookup(store, report_id, revision, request, adapter):
     """A separate, explicit current lookup. Never inject newer data into the original forecast."""
-    from .discovery import collect
-    from .schema import Event
-    from .supply_cache import fetch
-
     report = store.revision(report_id, revision)
     checks = plan(report)["checks"]
     check = next((c for c in checks if not request.card_id or request.card_id == c["card_id"]), None)
     if not check or not request.budget:
         return dict(status="no_gap" if not check else "budget", calls=0, sources=[])
+    focus = check["question"] + " 查核 " + check["inputs"]
+    return public_lookup(store, report_id, adapter, focus, check["card_id"], 22)
+
+
+def public_lookup(store, report_id, adapter, focus, card_id, version):
+    """Only use server-controlled public lookup instructions."""
+    from .discovery import collect
+    from .schema import Event
+    from .supply_cache import fetch
+
     event = store.event(report_id)
     if event.search_mode != "live" or not event.search_domains:
         return dict(status="disabled", calls=0, sources=[])
@@ -629,7 +635,6 @@ def lookup(store, report_id, revision, request, adapter):
         return dict(status="unavailable", calls=0, sources=[])
     # Only public original event text and fixed, driver-specific research instructions.
     # No private baselines, consensus, revision evidence, analyst text or prior predictions.
-    focus = check["question"] + " 查核 " + check["inputs"]
     domains = sorted(set(event.search_domains))
     now = datetime.now(timezone.utc)
     query = Event(
@@ -642,7 +647,7 @@ def lookup(store, report_id, revision, request, adapter):
     )
     key = digest(
         [
-            22,
+            version,
             adapter.identity,
             event.event_text,
             event.research_target,
@@ -659,7 +664,7 @@ def lookup(store, report_id, revision, request, adapter):
     docs, meta = fetch(store, key, now, load, live_now=True)
     return dict(
         **meta,
-        card_id=check["card_id"],
+        card_id=card_id,
         focus=focus,
         domains=domains,
         sources=[d.model_dump(mode="json") for d in docs],

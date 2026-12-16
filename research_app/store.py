@@ -104,7 +104,7 @@ class Store:
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
     def create(self, event, adapter, *, live_now=False, baseline_event_at=None):
-        from . import earnings_baseline, forecast_translation, active_forecast
+        from . import earnings_baseline, forecast_translation, active_forecast, causal_graph
 
         cutoff = event.earnings_plan.event_at if event.earnings_plan else baseline_event_at or event.as_of
         if cutoff > event.as_of:
@@ -146,7 +146,9 @@ class Store:
             for reference in references:
                 if reference["provider"] is None:
                     reference.pop("provider")
+        v25 = causal_graph.configured()
         request_key = hashlib.sha256(encode({
+            **({"v25_mode": v25} if v25 != "off" else {}),
             **({active_key: active} if active else {}),
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
             **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
@@ -179,7 +181,9 @@ class Store:
         if active and (report["target"].casefold() == event.research_target.strip().casefold()):
             report[active_key] = active
             report["markdown"] = render(report)
-        if report.get("v21", {}).get("failure") == "batch_failed":
+        if report.get("v21", {}).get("failure") == "batch_failed" or any(
+            d["fallback"] for d in report.get("v25", {}).get("items", [])
+        ):
             # An unavailable supplement must not poison the normal request cache.
             request_key = uuid4().hex
         if hasattr(adapter, "token_receipts"):
@@ -334,8 +338,12 @@ class Store:
         competing.attach(data)
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
-        from . import forecast_translation
+        from . import forecast_translation, causal_graph
         forecast_translation.attach(data)
+        if data.get("v25"):
+            # A revision may replace quoted text without changing a card's identifier.
+            # Never carry over a model-produced claim or make a new external call here.
+            causal_graph.attach(data, None, "local")
         data["markdown"] = render(data)
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")

@@ -17,6 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
+from . import causal_graph, causal_model, causal_session
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
@@ -290,6 +291,43 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         except ValidationError as exc:
             raise ToolError("共識的來源、截點或 CSV 不符合匯入格式。") from exc
         return await post("consensus_import", request_id, f"/reports/{report_id}/earnings/consensus", serial(data))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_causal(report_id: ReportID, revision: Revision,
+                              inputs: causal_model.Plan | None = None) -> dict[str, Any]:
+        """List V25 cause graphs, baseline choices and frozen records, or preview a plan offline."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal"
+        if inputs is None:
+            return await request("GET", path)
+        return await request("POST", path + "/preview", body=serial(inputs))
+
+    @mcp.tool()
+    async def forecast_causal_generate(report_id: ReportID, revision: Revision, inputs: causal_graph.Generate,
+                                       request_id: str) -> dict[str, Any]:
+        """Try one model decomposition of a single original question. Returns local checks on failure."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal/generate"
+        return await post("forecast_causal_generate", request_id, path, serial(inputs))
+
+    @mcp.tool()
+    async def forecast_causal_register(report_id: ReportID, revision: Revision, inputs: causal_model.Plan,
+                                       request_id: str) -> dict[str, Any]:
+        """Freeze a graph and analyst assumptions. Replay unless explicitly live."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal/register"
+        return await post("forecast_causal_register", request_id, path, serial(inputs))
+
+    @mcp.tool()
+    async def forecast_causal_update(report_id: ReportID, revision: Revision, key: MemoID,
+                                     inputs: causal_session.Update, request_id: str) -> dict[str, Any]:
+        """Append one sourced finding or distinct EPS outcome using the last record version."""
+        path = revision_path(report_id, revision) + f"/forecast-translation/causal/{key}/update"
+        return await post("forecast_causal_update", request_id, path, serial(inputs))
+
+    @mcp.tool()
+    async def forecast_causal_lookup(report_id: ReportID, revision: Revision, key: MemoID,
+                                     inputs: causal_session.Lookup, request_id: str) -> dict[str, Any]:
+        """Search public sources once for a node on permitted domains. Never applies evidence automatically."""
+        path = revision_path(report_id, revision) + f"/forecast-translation/causal/{key}/lookup"
+        return await post("forecast_causal_lookup", request_id, path, serial(inputs))
 
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_active(report_id: ReportID, revision: Revision,
