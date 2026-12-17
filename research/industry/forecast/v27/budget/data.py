@@ -50,9 +50,9 @@ def temporal(cache):
     return {"cases": records}, {"cases": inputs}
 
 
-def load(panel):
-    folder = HERE / panel
-    manifest = slate(panel)
+def load(panel, *, root=HERE, universe=slate):
+    folder = root / panel
+    manifest = universe(panel)
     names = manifest["cases"]
     screened = old.read(folder / "screen.json")["cases"]
     if (
@@ -62,7 +62,8 @@ def load(panel):
     ):
         raise ValueError("Inconsistent slate")
     if panel == "fresh" and (
-        names.keys() & slate("temporal")["cases"].keys() or manifest["sha256"] != slate("temporal")["sha256"]
+        names.keys() & universe("temporal")["cases"].keys()
+        or manifest["sha256"] != universe("temporal")["sha256"]
     ):
         raise ValueError("Different index or overlapping issuers")
     selected = {}

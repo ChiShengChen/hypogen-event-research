@@ -19,10 +19,10 @@ def matches(q, book, panel):
     return target_ok(q, event, base) and cutoff(panel) < q.published <= book.captured_at
 
 
-def recover(panel, cache, forecast):
-    screening = old.read(HERE / panel / "screen.json")["cases"]
+def recover(panel, cache, forecast, *, root=HERE, read_inputs=load):
+    screening = old.read(root / panel / "screen.json")["cases"]
     labels = {}
-    for k, raw in load(panel).items():
+    for k, raw in read_inputs(panel).items():
         book = Snapshot.model_validate(raw)
         origin = screening[book.cik]
         content = (cache / (book.cik + ".json")).read_bytes()
@@ -44,8 +44,8 @@ def recover(panel, cache, forecast):
     return dict(forecast=digest(forecast), fingerprint=digest(labels), cases=labels)
 
 
-def validate(panel, forecast, labels):
-    inputs = load(panel)
+def validate(panel, forecast, labels, *, root=HERE, read_inputs=load):
+    inputs = read_inputs(panel)
     rows = checked(labels)
     if (
         labels["forecast"] != digest(forecast)
@@ -53,7 +53,7 @@ def validate(panel, forecast, labels):
         or rows.keys() != checked(forecast).keys()
     ):
         raise ValueError("Outcome cohort mismatch")
-    screening = old.read(HERE / panel / "screen.json")["cases"]
+    screening = old.read(root / panel / "screen.json")["cases"]
     actual = {}
     for k, row in rows.items():
         book = Snapshot.model_validate(inputs[k])
