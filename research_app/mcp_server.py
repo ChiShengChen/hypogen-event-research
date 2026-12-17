@@ -384,7 +384,11 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         V29 baseline_mode="adaptive" keeps the fraction of the unusual margin supported by
         subsequent pre-event net and operating margins. Read baseline.persistence for the
         source filings, retained share, rationale, and next question when outside the band.
-        Set compare_reuse=true in V28 or V29 for a no_extra estimate from the initial
+        V30 baseline_mode="seasonal" checks up to five prior years of the same fiscal
+        quarter. Optional base_filings can raise the magnitude of the correction once.
+        See baseline.seasonality for the dated comparisons, operating bridge, component
+        and next question. season_only_eps and tag_floor_eps isolate the two steps.
+        Set compare_reuse=true in V28, V29 or V30 for a no_extra estimate from the initial
         fallback with the same correction. Its effect_eps is final minus no_extra EPS.
         An optional historical cutoff must be at or before the report timestamp.
         """

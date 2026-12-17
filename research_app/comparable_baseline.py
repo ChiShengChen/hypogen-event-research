@@ -5,7 +5,7 @@ from decimal import localcontext
 from statistics import median
 
 from . import base_filing as filing
-from . import margin_persistence
+from . import margin_persistence, seasonal_baseline
 from .earnings_baseline import fmt
 from .enrichment import digest
 
@@ -67,7 +67,7 @@ def match(move, record, impacts):
     return "matched", tag, min(move, -impacts[tag], key=abs)
 
 
-def check(book, event, base, record, *, adaptive=False):
+def check(book, event, base, record, *, adaptive=False, seasonal=False):
     """Exclude the event, the base itself and every filing unavailable before the event."""
     if record:
         record.validate_source(book, base)
@@ -113,9 +113,19 @@ def check(book, event, base, record, *, adaptive=False):
         statistical_delta=fmt(move or D(0)),
         tagged_delta=fmt(capped),
     )
-    if adaptive:
-        state, delta = margin_persistence.assess(book, event, base, history, bounds, move)
+    if adaptive or seasonal:
+        state, delta, retained = margin_persistence.evaluate(book, event, base, history, bounds, move)
         audit.update(persistence=state, adaptive_delta=delta)
+        if seasonal:
+            detail, season_only, tag_floor, combined = seasonal_baseline.assess(
+                book, event, base, history, bounds, move, retained, capped, audit
+            )
+            audit.update(
+                seasonality=detail,
+                season_only_delta=season_only,
+                tag_floor_delta=tag_floor,
+                seasonal_delta=combined,
+            )
     return audit
 
 
@@ -136,15 +146,27 @@ def no_extra(result, row, shift):
 def apply(result, batch, readers):
     """Keep the original final action intact. A separate sensitivity changes the level only once."""
     mode = batch.baseline_mode
-    adaptive = mode == "adaptive"
-    scenarios = ("statistical", "tagged", "adaptive") if adaptive else ("statistical", "tagged")
+    seasonal = mode == "seasonal"
+    adaptive = mode in ("adaptive", "seasonal")
+    scenarios = ["statistical", "tagged"]
+    if adaptive:
+        scenarios.append("adaptive")
+    if seasonal:
+        scenarios.extend(["season_only", "tag_floor", "seasonal"])
     with localcontext() as ctx:
         ctx.prec = 60
         for book in batch.snapshots:
             key = book.issuer
             reader = readers[key]
             row = result["cases"][key]
-            audit = check(book, reader.event, reader.base, batch.base_filings.get(key), adaptive=adaptive)
+            audit = check(
+                book,
+                reader.event,
+                reader.base,
+                batch.base_filings.get(key),
+                adaptive=adaptive,
+                seasonal=seasonal,
+            )
             audit["original_eps"] = row["eps"]
             for name in scenarios:
                 audit[name + "_eps"] = fmt(D(row["eps"]) + D(audit[name + "_delta"]))
@@ -153,12 +175,14 @@ def apply(result, batch, readers):
                 row["no_extra"] = no_extra(result, row, audit[mode + "_delta"])
     audits = {k: v["baseline"] for k, v in result["cases"].items()}
     result.update(
-        version="29" if adaptive else "28",
+        version="30" if seasonal else "29" if adaptive else "28",
         baseline_mode=mode,
         baseline_fingerprint=digest(dict(mode=mode, cases=audits)),
         outliers=sum(a["statistical_delta"] != "0" for a in audits.values()),
         adjusted=sum(a[mode + "_delta"] != "0" for a in audits.values()),
         supplied=len(batch.base_filings),
-        notice=result["notice"] + NOTICE + (margin_persistence.NOTICE if adaptive else ""),
+        notice=result["notice"]
+        + NOTICE
+        + (seasonal_baseline.NOTICE if seasonal else margin_persistence.NOTICE if adaptive else ""),
     )
     return result

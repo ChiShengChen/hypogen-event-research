@@ -43,7 +43,7 @@ def off_calendar(end, fp):
     return not date(end.year, m, 15) <= end <= date(end.year, m + 1, 15)
 
 
-def candidates(raw):
+def candidates(raw, *, eligible=off_calendar):
     """Only dates, accession and form metadata. Do not inspect values or demand any subsequent filing."""
     if raw.strip() == b"{}":
         return []
@@ -55,7 +55,7 @@ def candidates(raw):
             continue
         fp = row.get("fp")
         end = date.fromisoformat(row["end"])
-        if not off_calendar(end, fp):
+        if not eligible(end, fp):
             continue
         filed = date.fromisoformat(row["filed"])
         if (
