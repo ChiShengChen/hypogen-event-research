@@ -394,6 +394,10 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         harm before a read and re-ranks fields. Use "veto" to test only the original winner,
         or "off" (default) for prior behavior. Requires think_or_ask and works independently
         of baseline_mode. See guard_checks, candidates[].downside and steps[].next_candidates.
+        V32 acquisition_guard="calibrated" estimates one more read against the current
+        stop/rethink alternative using completed, strictly earlier filings of other issuers.
+        No V31 penalty is stacked. candidates[].calibration shows value_eps before read
+        cost, raw_eps, evidence count, band and latest_filed. Below 12 issuers use zero.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"

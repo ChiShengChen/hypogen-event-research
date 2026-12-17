@@ -15,7 +15,7 @@ DEV = ("dev1", "dev2")
 INDEX = prior.archive.prev.slate("fresh")["sha256"]
 
 
-def slates(raw):
+def slates(raw, *, offset=0, size=600):
     if sha256(raw).hexdigest() != INDEX:
         raise ValueError("Supply the frozen SEC ticker index")
     rows = list(json.loads(raw).values())
@@ -27,9 +27,9 @@ def slates(raw):
         if cik not in excluded and re.fullmatch("[A-Z]{1,5}", ticker):
             names.setdefault(cik, ticker)
     order = sorted(names, key=lambda k: sha256(("hypogen-v276/" + k).encode()).digest())
-    if len(order) < 1200:
+    if offset < 0 or size < 1 or len(order) < offset + 2 * size:
         raise ValueError("Insufficient issuers")
-    return {p: {k: names[k] for k in order[i : i + 600]} for p, i in zip(BLOCKS, (0, 600))}
+    return {p: {k: names[k] for k in order[i : i + size]} for p, i in zip(BLOCKS, (offset, offset + size))}
 
 
 def roster():
