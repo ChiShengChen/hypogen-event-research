@@ -164,3 +164,80 @@ def test_mask_all_taxonomies_and_unusable_statements():
     masked = json.loads(prepare.mask(raw))
     assert masked["facts"]["custom"]["Value"]["units"]["USD"] == [{"filed": "2026-05-31", "val": 5}]
     assert prepare.screen(raw, "XYZ", "0000000001", ASOF) == ("no_usable_statements", None)
+
+
+def test_subjective_credit_saved_and_exported(tmp_path):
+    from io import BytesIO
+
+    from fastapi.testclient import TestClient
+    from openpyxl import load_workbook
+
+    from research_app import causal_graph
+    from research_app.adapters import Fixture
+    from research_app.api import create_app
+    from research_app.schema import Event
+    from research_app.store import Store
+
+    db = Store(tmp_path / "test.sqlite")
+    event = Event(event_text="自研 ASIC 與 GPU 淨價", research_target="GPU", as_of="2024-09-30T12:00:00Z")
+    rid = db.create(event, Fixture())["report_id"]
+    draft = causal_graph.drafts(db.revision(rid, 1))[0]
+    payload = example.gpu().model_dump(mode="json") | {k: draft[k] for k in ("card_id", "original_sha256")}
+    root = f"/reports/{rid}/revisions/1/forecast-translation"
+    with TestClient(create_app(db, Fixture())) as api:
+        row = api.post(root + "/causal/register", json=payload).json()
+        url = root + "/causal/" + row["id"] + "/update"
+        finding = example.observation(example.gpu(), "fit", 80).model_dump(mode="json") | {"credibility": 0.5}
+        result = api.post(url, json={"version": 0, "finding": finding}).json()
+        assert result["events"][0]["finding"]["credibility"] == 0.5
+        assert result["frozen"] == row["frozen"]
+        assert result["current"]["steps"][0]["effective_reliability"] == pytest.approx(0.65)
+        assert result["current"]["mechanism"] == "unverified"
+        assert api.post(url, json={"version": 1, "finding": finding}).status_code == 422
+        events = load_workbook(BytesIO(api.get(root + ".xlsx").content))["查證紀錄"]
+        assert events["N2"].value == 0.5 and events["O2"].value == pytest.approx(0.65)
+        assert events["P2"].value < events["Q2"].value
+
+
+def test_holdout_is_disjoint_ordered_and_masked(tmp_path, monkeypatch):
+    from research.industry.forecast.v27.holdout import experiment as holdout
+
+    rows = holdout.load_inputs()
+    assert len(rows) == 80 and not rows.keys() & lock.old.GROUPS.keys()
+    assert all(
+        q["filed"] < "2026-01-01"
+        for p in holdout.pool().peers
+        for q in p.snapshot.model_dump(mode="json")["quarters"]
+    )
+    ticker = next(iter(rows))
+    rows[ticker]["quarters"][0]["filed"] = "2026-06-01"
+    lock.save(tmp_path / "00.json", dict(cases=rows))
+    monkeypatch.setattr(holdout, "INPUTS", tmp_path)
+    with pytest.raises(ValueError, match="Future data"):
+        holdout.load_inputs()
+    lock.save(tmp_path / "01.json", dict(cases={ticker: rows[ticker]}))
+    with pytest.raises(ValueError, match="Duplicate input"):
+        holdout.load_inputs()
+
+
+def test_frozen_labels_must_match_screen_and_quarter():
+    from research.industry.forecast.v27.holdout import experiment as holdout
+    from research.industry.forecast.v27.holdout import unseal
+
+    forecasts = lock.old.read(holdout.LOCK)
+    inputs = holdout.load_inputs()
+    labels = lock.old.read(unseal.OUTCOMES)
+    row = next(r for r in labels["cases"].values() if r["status"] == "matched")
+    row["quarter"]["eps"] = "123"
+    with pytest.raises(ValueError, match="fingerprint"):
+        unseal.score(forecasts, inputs, labels)
+    row["raw_sha256"] = "0" * 64
+    labels["fingerprint"] = lock.digest(labels["cases"])
+    with pytest.raises(ValueError, match="provenance"):
+        unseal.score(forecasts, inputs, labels)
+    labels = lock.old.read(unseal.OUTCOMES)
+    row = next(r for r in labels["cases"].values() if r["status"] == "matched")
+    row["quarter"]["fp"] = "Q3"
+    labels["fingerprint"] = lock.digest(labels["cases"])
+    with pytest.raises(ValueError, match="Ineligible target"):
+        unseal.score(forecasts, inputs, labels)
