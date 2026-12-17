@@ -350,9 +350,18 @@ def valuation(spec, period_end, inputs, point, bounds, reference):
 def run(request, as_of, event, previous, base, history, reference):
     samples, fit, beta = training_set(request, as_of, event, history)
     target = D(reference["mid"]) if reference else seq.eps(v.baseline(base))
-    inputs, audit = acquire(
-        request, base, previous.revenue, samples, fit, beta, lambda k: seq.signal(event, previous, k), target
-    )
+    def read(k):
+        return seq.signal(event, previous, k)
+
+    adaptive = request.strategy == "v27"
+    if adaptive:
+        from . import adaptive_forecast
+        from .adaptive_routing import Replay
+
+        replay = Replay(samples, request.snapshot.issuer, fit["industry"], event.filed)
+        inputs, audit = adaptive_forecast.acquire(request, base, previous.revenue, replay, beta, read, target)
+    else:
+        inputs, audit = acquire(request, base, previous.revenue, samples, fit, beta, read, target)
     trace = [
         dict(
             issuer=s.issuer,
@@ -374,14 +383,16 @@ def run(request, as_of, event, previous, base, history, reference):
         reference,
         inputs,
         audit,
-        version=24,
-        notice=NOTICE,
+        version=27 if adaptive else 24,
+        notice=adaptive_forecast.NOTICE if adaptive else NOTICE,
     )
     point = seq.eps(inputs)
     applied = audit["applied"]
     fit["expense_source"] = (
         "observed_yoy" if "opex" in applied else "elasticity" if "revenue" in applied else "prior_year"
     )
+    if adaptive and applied:
+        fit["expense_source"] = "routed"
     fit["expense_delta"] = result["rows"]["opex"]["delta"]
     result["elasticity"] = fit
     result["sensitivity"] = (
@@ -418,6 +429,9 @@ def run(request, as_of, event, previous, base, history, reference):
 
 def outcome(forecast, target, residuals):
     info = seq.outcome(forecast, target, residuals)
+    if forecast["version"] == 27:
+        from .adaptive_forecast import resolve_nodes
+        info["continuation"] = resolve_nodes(forecast, residuals)
     bounds = forecast["interval"]
     if forecast["verdict"] == "defer":
         info["verdict_hit"] = None
@@ -441,7 +455,7 @@ def share_review(quarter_shares, anchor_shares, net_income):
 
 def review(result, book):
     """Presentation gate added after scoring. Leave the sealed V24 model and its costs unchanged."""
-    if result.get("version") != 24 or not result.get("rows"):
+    if result.get("version") not in (24, 27) or not result.get("rows"):
         return
     event = next(q for q in book.quarters if q.end.isoformat() == result["sources"]["event"]["period_end"])
     check = share_review(
