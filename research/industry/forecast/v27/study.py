@@ -5,7 +5,18 @@ from collections import Counter
 from decimal import Decimal as D
 from statistics import mean, median
 
-from .lock import HERE, LOCK, checked, digest, fmt, old, previous, save, sec, seq, verify
+from .lock import (
+    HERE,
+    LOCK,
+    checked,
+    fmt,
+    old,
+    previous,
+    save,
+    sec,
+    seq,
+    verify,
+)
 
 RESULTS = HERE / "results.json"
 
@@ -14,14 +25,14 @@ def metric(rows, key):
     errors = [D(r["errors"][key]) for r in rows]
     queries = sum(r["queries"][key] for r in rows)
     decisions = [r["hits"][key] for r in rows if r["hits"].get(key) is not None]
-    stats = dict(
-        mae=fmt(mean(errors)),
-        median=fmt(median(errors)),
-        worst=fmt(max(errors)),
-        queries=queries,
-        per_case=fmt(D(queries) / len(rows)),
-    )
-    if key in ("v24", "v27"):
+    stats = {
+        "mae": fmt(mean(errors)),
+        "median": fmt(median(errors)),
+        "worst": fmt(max(errors)),
+        "queries": queries,
+        "per_case": fmt(D(queries) / len(rows)),
+    }
+    if key in ("v24", "v27", "stable"):
         stats.update(decided=len(decisions), hits=sum(decisions))
     return stats
 
@@ -35,15 +46,15 @@ def compare(rows, a, b):
 
 def summary(rows, detailed=False):
     use = [r for r in rows if not r["review"]]
-    result = dict(
-        n=len(rows),
-        complete=len(use),
-        issuers=len({r["cik"] for r in use}),
-        models={k: metric(use, k) for k in use[0]["errors"]},
-        changed_order=sum(r["changed_order"] for r in use),
-        flagged=sum(bool(r["flags"]) for r in use),
-        stops=dict(Counter(r["stop"] for r in use)),
-    )
+    result = {
+        "n": len(rows),
+        "complete": len(use),
+        "issuers": len({r["cik"] for r in use}),
+        "models": {k: metric(use, k) for k in use[0]["errors"]},
+        "changed_order": sum(r["changed_order"] for r in use),
+        "flagged": sum(bool(r["flags"]) for r in use),
+        "stops": dict(Counter(r["stop"] for r in use)),
+    }
     if not detailed:
         return result
     result["comparisons"] = {
@@ -102,33 +113,33 @@ def score(lock):
         for k, record in ref["nodes"].items():
             y = record["continued"]
             value = fmt((D(r["probabilities"][k]) - int(y)) ** 2) if record["eligible"] else None
-            nodes[k] = dict(
-                eligible=record["eligible"],
-                continued=y,
-                peers=record.get("peers"),
-                v26=record["brier"],
-                v27=value,
-            )
-        rows[key] = dict(
-            cik=r["cik"],
-            actual=ref["actual"],
-            review=r["review"],
-            errors=errors,
-            queries={k: len(v) for k, v in r["order"].items()},
-            hits=hits,
-            flags=r["flags"],
-            changed_order=r["order"]["v24"] != r["order"]["v27"],
-            stop=r["stop"],
-            nodes=nodes,
-        )
-    return dict(
-        lock=lock["fingerprint"],
-        reference=v26["fingerprint"],
-        outcomes=comparison["outcomes"],
-        overall=summary(list(rows.values()), True),
-        panels={p: summary([r for k, r in rows.items() if k.startswith(p + "/")]) for p in old.PANELS24},
-        cases=rows,
-    )
+            nodes[k] = {
+                "eligible": record["eligible"],
+                "continued": y,
+                "peers": record.get("peers"),
+                "v26": record["brier"],
+                "v27": value,
+            }
+        rows[key] = {
+            "cik": r["cik"],
+            "actual": ref["actual"],
+            "review": r["review"],
+            "errors": errors,
+            "queries": {k: len(v) for k, v in r["order"].items()},
+            "hits": hits,
+            "flags": r["flags"],
+            "changed_order": r["order"]["v24"] != r["order"]["v27"],
+            "stop": r["stop"],
+            "nodes": nodes,
+        }
+    return {
+        "lock": lock["fingerprint"],
+        "reference": v26["fingerprint"],
+        "outcomes": comparison["outcomes"],
+        "overall": summary(list(rows.values()), True),
+        "panels": {p: summary([r for k, r in rows.items() if k.startswith(p + "/")]) for p in old.PANELS24},
+        "cases": rows,
+    }
 
 
 if __name__ == "__main__":

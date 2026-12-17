@@ -359,7 +359,10 @@ def run(request, as_of, event, previous, base, history, reference):
         from .adaptive_routing import Replay
 
         replay = Replay(samples, request.snapshot.issuer, fit["industry"], event.filed)
-        inputs, audit = adaptive_forecast.acquire(request, base, previous.revenue, replay, beta, read, target)
+        inputs, audit = adaptive_forecast.acquire(
+            request, base, previous.revenue, replay, beta, read, target,
+            tax_anchor=seq.tax_rate(previous) is not None and seq.tax_rate(base) is not None,
+        )
     else:
         inputs, audit = acquire(request, base, previous.revenue, samples, fit, beta, read, target)
     trace = [

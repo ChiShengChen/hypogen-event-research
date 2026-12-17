@@ -15,7 +15,33 @@ NOTICE = (
 )
 
 
-def rank(replay, signals, actions, base, cost):
+def lower_gain(stats, contributions, available, scale, full):
+    """Stress the *gain table*, holding the walk-forward fits and similarity weights fixed."""
+    issuers = {r[0] for r in contributions}
+    by_company = len(issuers) > 1
+    groups = {}
+    for idx, (issuer, tier, weight, delta, usable) in enumerate(contributions):
+        key = issuer if by_company else idx
+        totals = groups.setdefault(key, [tier, D(0), D(0), 0, 0])
+        totals[1] += weight
+        totals[2] += delta
+        totals[3] += 1
+        totals[4] += usable
+    low = full
+    for tier, weight, delta, count, hits in groups.values():
+        if available - hits < 3:
+            return None
+        x, y, n = stats[tier]
+        mu, _ = econ.posterior(stats | {tier: [x - weight, y - delta, n - count]})
+        low = min(low, mu * scale)
+    return low, {
+        "unit": "company" if by_company else "pair",
+        "deletions": len(groups),
+        "full_gain_eps": fmt(full),
+    }
+
+
+def rank(replay, signals, actions, base, cost, *, stable=False):
     """Paired changes in forecast error. Unavailable follow-ups have zero benefit and still cost one."""
     levels = econ.LEVELS
     _, before = replay.simulate(signals)
@@ -23,6 +49,7 @@ def rank(replay, signals, actions, base, cost):
     stats = {k: {level: [D(0), D(0), 0] for level in levels} for k in actions}
     errors = {level: [] for level in levels}
     available = dict.fromkeys(actions, 0)
+    contributions = {k: [] for k in actions}
     index = {id(s): i for i, s in enumerate(replay.rows)}
     for s, weight in seq.weights(replay.rows, signals):
         i = index[id(s)]
@@ -37,7 +64,10 @@ def rank(replay, signals, actions, base, cost):
                 gain = before[i] - after[k][i]
             bucket = stats[k][tier]
             bucket[0] += weight
-            bucket[1] += weight * max(D("-.05"), min(D(".05"), gain))
+            delta = weight * max(D("-.05"), min(D(".05"), gain))
+            if stable:
+                contributions[k].append((s.issuer, tier, weight, delta, after[k][i] is not None))
+            bucket[1] += delta
             bucket[2] += 1
     ranking = []
     for k in actions:
@@ -45,6 +75,12 @@ def rank(replay, signals, actions, base, cost):
             continue
         gain, audit = econ.posterior(stats[k])
         gain *= econ.scale(base)
+        extra = {}
+        if stable:
+            stress = lower_gain(stats[k], contributions[k], available[k], econ.scale(base), gain)
+            if stress is None:
+                continue
+            gain, extra = stress
         ranking.append(
             {
                 "driver": k,
@@ -56,15 +92,17 @@ def rank(replay, signals, actions, base, cost):
                 "cost_eps": fmt(cost),
                 "net_eps": fmt(gain - cost),
                 "levels": audit,
+                **extra,
             }
         )
     ranking.sort(key=lambda x: D(x["net_eps"]), reverse=True)
     return ranking, errors
 
 
-def acquire(req, base, prior_revenue, replay, beta, read, target):
+def acquire(req, base, prior_revenue, replay, beta, read, target, *, tax_anchor=True):
     """Only read() can see current-quarter values. Never infer an unpurchased driver from its answer."""
     cost, band = req.cost_eps, req.material_eps
+    stable = req.followup == "stable"
     changes, observed, steps = {}, {}, []
     inputs = active.baseline(base)
     first, _ = rank(replay, {}, ["revenue"], base, cost)
@@ -103,7 +141,11 @@ def acquire(req, base, prior_revenue, replay, beta, read, target):
         after = seq.eps(inputs)
         selected = ranking
         remaining = [a for a in seq.DRIVERS if a not in observed]
-        ranking, errors = rank(replay, seq.scaled(changes, prior_revenue), remaining, base, cost)
+        if stable and not tax_anchor and "tax_rate" in remaining:
+            remaining.remove("tax_rate")
+        ranking, errors = rank(
+            replay, seq.scaled(changes, prior_revenue), remaining, base, cost, stable=stable
+        )
         bounds = econ.interval(errors, base, after) if changes else None
         decision = econ.verdict(bounds, target, band)
         steps.append(
@@ -148,6 +190,7 @@ def acquire(req, base, prior_revenue, replay, beta, read, target):
         if not bounds
         else "誤差範圍跨越判斷門檻",
         "routing": routing,
+        **({"followup": "stable", "tax_anchor": tax_anchor} if stable else {}),
     }
 
 

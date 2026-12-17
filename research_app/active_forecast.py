@@ -31,6 +31,7 @@ class Request(Schema):
     card_id: Nonempty | None = None
     period_end: date | None = None
     strategy: Literal["v22", "v23", "v24", "v27"] = "v22"
+    followup: Literal["expected", "stable"] = "expected"
     pool: PeerPool | None = None
     sensitivity: Sensitivity | None = None
     budget: Annotated[int, Field(strict=True, ge=0, le=4)] = Field(
@@ -41,6 +42,8 @@ class Request(Schema):
 
     @model_validator(mode="after")
     def validate_budget(self):
+        if self.strategy != "v27" and self.followup != "expected":
+            raise ValueError("穩健追加查證只適用於 V27")
         if self.strategy == "v22" and (self.budget > 1 or self.material_eps != D(".01")):
             raise ValueError("多步預算與 EPS 判斷幅度只適用於 V23、V24 或 V27")
         if self.strategy not in ("v24", "v27") and (self.pool or self.sensitivity):
@@ -702,6 +705,7 @@ def configured(target, as_of):
                     raise ValueError
                 pool = PeerPool.model_validate_json(peer_file.read_bytes())
             spec = Request(snapshot=book, purpose="live", strategy=strategy, pool=pool,
+                           followup=os.getenv(prefix + "FOLLOWUP", "expected") if strategy == "v27" else "expected",
                            budget=int(os.getenv(prefix + "BUDGET", "2")),
                            cost_eps=os.getenv(prefix + "COST_EPS", "0"),
                            material_eps=os.getenv(prefix + "MATERIAL_EPS", "0.01"))
@@ -740,6 +744,8 @@ def lines(result):
         if result.get("version") in (24, 27):
             fit = result["elasticity"]
             out.append(f"費用彈性估計 {fit['beta']}，試算營業費用年差 {fit['expense_delta']} 美元。")
+            if result.get("followup") == "stable":
+                out.append("穩健追加查證。逐一移除公司或配對後，按最低淨改善選擇下一項。")
             if route := result.get("routing"):
                 weights = route["weights"]
                 out.append(f"模型權重　費用彈性 {weights['elasticity']}、直接延續 {weights['carry']}、歷史 {weights['history']}。")

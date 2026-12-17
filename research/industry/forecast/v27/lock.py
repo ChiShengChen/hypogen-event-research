@@ -1,7 +1,6 @@
 """Freeze product predictions and identical-input counterfactuals before the scorer reads any labels."""
 
 import json
-from decimal import Decimal as D
 from decimal import localcontext
 from pathlib import Path
 
@@ -116,26 +115,26 @@ def case(raw, prior, archive):
     stats = same_inputs(full, True)["nodes"]
     probs = {k: fmt(stats[k]["probability"]) for k in full}
     flags = {k: n["flags"] for k, n in adaptive["routing"]["nodes"].items() if n["flags"]}
-    return dict(
-        cik=req.snapshot.cik,
-        as_of=cutoff.isoformat(),
-        input=digest(raw),
-        trace=digest(adaptive),
-        review=review,
-        eps=predictions,
-        order=orders,
-        flags=flags,
-        failed={
+    return {
+        "cik": req.snapshot.cik,
+        "as_of": cutoff.isoformat(),
+        "input": digest(raw),
+        "trace": digest(adaptive),
+        "review": review,
+        "eps": predictions,
+        "order": orders,
+        "flags": flags,
+        "failed": {
             k: [s["driver"] for s in r["steps"] if not s["applied"]]
             for k, r in (("v24", baseline), ("v27", adaptive))
         },
-        probabilities=probs,
-        weights=adaptive["routing"]["weights"],
-        stop=adaptive["stop_code"],
-        target=adaptive["target_eps"],
-        verdict={k: r["verdict"] for k, r in [("v24", baseline), ("v27", adaptive)]},
-        next_gain=adaptive["steps"][1]["ranking"][0]["net_eps"] if len(order) > 1 else None,
-    )
+        "probabilities": probs,
+        "weights": adaptive["routing"]["weights"],
+        "stop": adaptive["stop_code"],
+        "target": adaptive["target_eps"],
+        "verdict": {k: r["verdict"] for k, r in [("v24", baseline), ("v27", adaptive)]},
+        "next_gain": adaptive["steps"][1]["ranking"][0]["net_eps"] if len(order) > 1 else None,
+    }
 
 
 def checked(lock):
@@ -162,7 +161,7 @@ def build():
             print(panel, len(rows), flush=True)
     if rows.keys() != v26.keys() or len(rows) != 97 or sum(r["review"] for r in rows.values()) != 3:
         raise ValueError("Changed cohort or share flags")
-    return dict(fingerprint=digest(rows), cases=rows)
+    return {"fingerprint": digest(rows), "cases": rows}
 
 
 def verify():
