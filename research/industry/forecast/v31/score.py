@@ -21,6 +21,10 @@ CONTROLS = ("v30", "veto", "higher", "free")
 def records(panel):
     lock = frozen(panel)
     targets, source = actual(panel, lock)
+    return unpack(lock, targets, source)
+
+
+def unpack(lock, targets, source):
     result = []
     for key, row in checked(lock).items():
         arms = dict(row["arms"], free=dict(eps=row["free"], asks=[], rethink=None))
@@ -64,9 +68,9 @@ def arm_stats(rows, valid, arm):
     )
 
 
-def intervals(groups):
+def intervals(groups, *, seed=31):
     """A draw can contain firms without any outcomes. Include their costs and no denominator."""
-    rng = Random(31)
+    rng = Random(seed)
     clusters = [(float(err), reads, count) for err, reads, count in groups]
     raw, cost = [], []
     for _ in range(10000):
@@ -84,16 +88,16 @@ def intervals(groups):
     return dict(draws=len(cost), mae=bounds(raw), objective=bounds(cost))
 
 
-def compare(rows, control):
+def compare(rows, control, *, treatment="v31", seed=31):
     groups = defaultdict(lambda: [D(0), 0, 0])
     names, differences = {}, []
     for r in rows:
         k = r["cik"]
         names[k] = r["key"].split("@")[0]
         group = groups[k]
-        group[1] += r["asks"]["v31"] - r["asks"][control]
+        group[1] += r["asks"][treatment] - r["asks"][control]
         if "loss" in r:
-            d = r["loss"]["v31"] - r["loss"][control]
+            d = r["loss"][treatment] - r["loss"][control]
             differences.append(d)
             group[0] += d
             group[2] += 1
@@ -113,7 +117,7 @@ def compare(rows, control):
         reads=reads,
         mae=fmt(errors / n),
         objective=fmt(total / n),
-        ci95=intervals(groups.values()),
+        ci95=intervals(groups.values(), seed=seed),
         influence=dict(
             issuer=names[key],
             cik=key,
@@ -125,11 +129,11 @@ def compare(rows, control):
     )
 
 
-def equal_cost(rows, control):
+def equal_cost(rows, control, *, treatment="v31"):
     """Randomize complete paths. Match attempts in expectation without selecting on loss."""
-    counts = {a: sum(r["asks"][a] for r in rows) for a in ("v31", control)}
+    counts = {a: sum(r["asks"][a] for r in rows) for a in (treatment, control)}
     high = max(counts, key=counts.get)
-    low = control if high == "v31" else "v31"
+    low = control if high == treatment else treatment
     fraction = D(counts[low]) / counts[high] if counts[high] else D(1)
     losses = [r["loss"] for r in rows if "loss" in r]
     mix = mean(fraction * s[high] + (1 - fraction) * s["free"] for s in losses)
@@ -140,7 +144,7 @@ def equal_cost(rows, control):
         attempts=counts[low],
         mixed_mae=fmt(mix),
         other_mae=fmt(pure),
-        v31_minus_control=fmt(mix - pure if high == "v31" else pure - mix),
+        **{treatment + "_minus_control": fmt(mix - pure if high == treatment else pure - mix)},
     )
 
 
