@@ -255,3 +255,49 @@ def test_prediction_link_and_mismatched_labels_fail_closed():
     next(iter(altered["cases"].values()))["eps"]["original"] = "999"
     with pytest.raises(ValueError, match="fingerprint"):
         freeze.checked(altered)
+
+
+@pytest.mark.parametrize("panel", data.PANELS)
+def test_matched_cases_predictions_and_costs(panel):
+    from statistics import mean
+
+    root = data.HERE / panel
+    lock = freeze.frozen(panel)
+    labels = data.old.read(root / "outcomes.json")
+    actual = outcomes.validate(panel, lock, labels)
+    results = data.old.read(root / "results.json")
+    summary = data.old.read(data.HERE / "summary.json")["cases"][panel]
+    assert results["forecast"] == rb.digest(lock)
+    assert results["outcomes"] == rb.digest(labels)
+    assert results["summary"] == summary
+    assert sorted(lock["cases"].keys() - actual.keys()) == results["missing"]
+    assert len(actual) == summary["matched"]
+    assert len(lock["path"]["asks"]) == summary["extra_reads"] <= summary["eligible"]
+    assert sum(k not in actual for k, *_ in lock["path"]["asks"]) == summary["unmatched_reads"]
+    for arm in score.ARMS:
+        errors = [abs(D(lock["cases"][k]["eps"][arm]) - y) for k, y in actual.items()]
+        assert rb.fmt(mean(errors)) == summary["mae"][arm]
+    for first, second in score.PAIRS:
+        diff = summary["comparisons"][first + "_minus_" + second]
+        assert diff["better"] + diff["worse"] + diff["same"] == len(actual)
+        assert diff["changed"] == sum(
+            lock["cases"][k]["eps"][first] != lock["cases"][k]["eps"][second] for k in actual
+        )
+    if panel not in data.DEV:
+        other = data.old.read(root / "controls.json")
+        assert other["forecast"] == rb.digest(lock)
+        for k, controls in freeze.checked(other).items():
+            row = lock["cases"][k]
+            assert D(controls["revenue_clip"]) == D(row["eps"]["revenue"]) + D(row["statistical_delta"])
+
+
+def test_annual_groups_cluster_repeated_issuers_and_keep_missing_targets_out():
+    report = data.old.read(data.HERE / "summary.json")
+    for group, panels in (("scheduled_2025", data.STRESS), ("extension", data.EARLIER)):
+        records = [v for p in panels for v in data.old.read(data.HERE / p / "results.json")["cases"].values()]
+        assert score.summarize(records) == report[group]
+        assert report[group]["issuers"] < report[group]["matched"] < report[group]["eligible"]
+    rows = data.old.read(data.HERE / "primary" / "results.json")["cases"]
+    matched = next(item for item in rows.values() if "loss" in item)
+    with pytest.raises(ValueError, match="Repeated"):
+        score.summarize([matched, matched])
