@@ -253,3 +253,37 @@ def test_figure_matches_both_holdouts_and_followup():
     from research.industry.forecast.v27.think import chart
 
     assert chart.render() == (data.HERE / "comparison.svg").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("panel", data.PANELS)
+def test_largest_contributor_audit_preserves_original_target(panel):
+    from research.industry.forecast.v27.lock import checked, old
+
+    report = old.read(data.HERE / "audit.json")
+    assert report["status"] == "post_hoc"
+    entry = checked(report)[panel]
+    scorecard = old.read(data.folder(panel) / "results.json")
+    comp = scorecard["trials"][freeze.PRIMARY]["comparisons"]["joint_minus_v278"]
+    assert entry["source_score"] == rb.digest(scorecard)
+    assert entry["issuer"] == comp["influence"]["issuer"]
+    target = entry["target"]
+    assert target["eps"] == scorecard["cases"][entry["issuer"]]["actual"]
+    assert target["facts"]["EarningsPerShareDiluted"]["value"] == target["eps"]
+    assert (
+        target["source"] == old.read(data.folder(panel) / "outcomes.json")["cases"][entry["issuer"]]["source"]
+    )
+
+
+def test_audit_rejects_annual_ambiguous_and_wrong_filing_observations():
+    from datetime import date
+    from types import SimpleNamespace
+
+    from research.industry.forecast.v27.think import audit
+
+    q = SimpleNamespace(accession="x", end=date(2026, 9, 30), filed=date(2026, 11, 1))
+    item = dict(accn="x", start="2026-07-01", end="2026-09-30", filed="2026-11-01", val="1.50")
+    rows = [item, item | dict(start="2026-01-01", val="9.9"), item | dict(accn="y", val="99")]
+    report = dict(facts={"us-gaap": {"EarningsPerShareDiluted": dict(units={"USD/shares": rows})}})
+    assert audit.extract(report, q)["EarningsPerShareDiluted"]["value"] == "1.5"
+    rows.append(item | dict(val="2"))
+    assert audit.extract(report, q) == {}
