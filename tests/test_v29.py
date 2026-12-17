@@ -256,3 +256,16 @@ def test_changed_cases_cover_all_arms_and_explain_concentration():
         assert pair["ci95"][0] < 0 < pair["ci95"][1]
         assert D(pair["influence"]["omit_delta"]) * D(pair["delta"]) < 0
     assert totals == {"calendar": 18, "transfer": 5, "development": 26}
+
+
+def test_diagnostics_and_figure_reproduce_all_issuer_deletions():
+    from research.industry.forecast.v29 import chart, diagnostics
+
+    report = diagnostics.report()
+    assert report == data.old.read(data.HERE / "diagnostics.json")
+    for panel, counterexample in [("calendar", "0000825542"), ("transfer", "0001370946")]:
+        result = report["cases"][panel]
+        assert sum(result["joint"].values()) == result["changes"]
+        assert result["sign_flips"] == [counterexample]
+        assert result["v28_minus_original"]["ci95"][1] < 0
+    assert chart.render() == (data.HERE / "comparison.svg").read_text(encoding="utf-8")
