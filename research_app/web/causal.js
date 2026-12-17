@@ -284,6 +284,9 @@ export function causalForecast(root, tools) {
           history.append(node("h4", step ? step.node_id + " · " + states[step.judgment] : "實績 EPS " + item.eps),
             node("p", item.quote), tip(item.source + " · 公開 " + item.published_at + " · 取得 " + item.obtained_at));
           if (step) history.append(tip(item.note + " · 期望 EPS " + step.before + " → " + step.after));
+          if (step?.credibility != null) history.append(tip("採信 " + pct(step.credibility) +
+            " · 有效可靠度 " + pct(step.effective_reliability) + " · 節點機率 " +
+            pct(step.probability_before) + " → " + pct(step.probability_after)));
         }
       }
       const add = fold(box, "加入查證或財報實績");
@@ -331,8 +334,13 @@ export function causalForecast(root, tools) {
       const value = measured && num(detail, "value", n.metric + "（" + n.unit + "），支持門檻 " +
         (a.test === "ge" ? "≥ " : "≤ ") + a.threshold);
       if (value) judgment.onchange = () => { value.disabled = judgment.value !== "value"; };
+      const credit = num(detail, "credibility", "本筆證據採信比例（%）", "100");
+      credit.min = 0;
+      credit.max = 100;
+      detail.append(tip("此比例由你判斷。0% 只留紀錄，低於 100% 仍可另查，單靠這筆無法確認或否定機制。"));
       const note = input(detail, "cause-note", "判讀理由");
-      read = source => ({ finding: { ...source, node_id: n.id, note: check(note, "判讀理由"),
+      read = source => ({ finding: { ...source, node_id: n.id,
+        credibility: Number(check(credit, "採信比例")) / 100, note: check(note, "判讀理由"),
         ...(judgment.value === "value" ? { value: check(value, "觀測值"), unit: n.unit } : { judgment: judgment.value }) } });
     };
     target.onchange();

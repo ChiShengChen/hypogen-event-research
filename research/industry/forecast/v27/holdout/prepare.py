@@ -13,12 +13,19 @@ from threading import Lock
 
 from pydantic import ValidationError
 
-from research.industry.forecast.v27.lock import active, econ, old, previous, save, checked
+from research.industry.forecast.v27.lock import (
+    active,
+    checked,
+    econ,
+    old,
+    previous,
+    save,
+)
 from research_app.sec_quarters import extract
 
 HERE = Path(__file__).resolve().parent
 SLATE = HERE / "slate.json"
-INPUTS = HERE / "inputs.json"
+INPUTS = HERE / "inputs"
 SCREEN = HERE / "screen.json"
 INDEX = "https://www.sec.gov/files/company_tickers.json"
 FACTS = "https://data.sec.gov/api/xbrl/companyfacts/CIK{}.json"
@@ -48,6 +55,7 @@ def make_slate(raw):
 def mask(raw):
     # Parse dates before the extractor sees a single XBRL value. Keep numeric text lossless.
     data = json.loads(raw, parse_float=str)
+    data["facts"].setdefault("us-gaap", {})
     for taxonomy in data["facts"].values():
         for concept in taxonomy.values():
             for unit, records in concept["units"].items():
@@ -59,7 +67,7 @@ def screen(raw, ticker, cik, captured):
     try:
         snapshot = extract(mask(raw), ticker, cik, captured)
     except ValidationError as exc:
-        if exc.errors()[0]["type"] == "too_short":
+        if any(err["type"] == "too_short" and err["loc"] == ("quarters",) for err in exc.errors()):
             return "no_usable_statements", None
         raise
     quarters = sorted(snapshot.quarters, key=lambda q: q.end)
@@ -139,6 +147,13 @@ def persist(path, data):
     save(path, data)
 
 
+def save_inputs(data):
+    INPUTS.mkdir(exist_ok=True)
+    items = list(data["cases"].items())
+    for i in range(0, len(items), 10):
+        persist(INPUTS / f"{i // 10:02d}.json", {"cases": dict(items[i : i + 10])})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["slate", "collect"])
@@ -152,4 +167,4 @@ if __name__ == "__main__":
             parser.error("Supply an identifying project contact in --user-agent")
         screening, inputs = acquire(args.cache, old.read(SLATE), args.user_agent)
         persist(SCREEN, screening)
-        persist(INPUTS, inputs)
+        save_inputs(inputs)

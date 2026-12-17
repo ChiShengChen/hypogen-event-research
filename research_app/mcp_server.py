@@ -361,7 +361,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_active(report_id: ReportID, revision: Revision,
                               inputs: ActiveRequest | None = None) -> dict[str, Any]:
-        """List gaps and checks or simulate a quarterly forecast offline. Choose v22 (one signal), v23, v24 or v27. V24 and V27 start with revenue and accept peers and valuation assumptions. V27 weights three estimates and flags shifts using paid fields."""
+        """List gaps and checks or simulate a quarterly forecast offline. Choose v22 (one signal), v23, v24 or v27. V24 and V27 start with revenue and accept peers and valuation assumptions. V27 weights three estimates and flags shifts using paid fields. Set adoption to adaptive or half for incremental EPS updates and conditional continuation probabilities. Full adoption is the default."""
         path = revision_path(report_id, revision) + "/forecast-translation/active"
         if inputs is None:
             return await request("GET", path)

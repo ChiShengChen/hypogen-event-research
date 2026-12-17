@@ -104,6 +104,7 @@ def acquire(req, base, prior_revenue, replay, beta, read, target, *, tax_anchor=
     cost, band = req.cost_eps, req.material_eps
     stable = req.followup == "stable"
     changes, observed, steps = {}, {}, []
+    proposals = []
     inputs = active.baseline(base)
     first, _ = rank(replay, {}, ["revenue"], base, cost)
     ranking = first
@@ -137,6 +138,7 @@ def acquire(req, base, prior_revenue, replay, beta, read, target, *, tax_anchor=
             routing = route.audit(result)
         else:
             value = dict(value, failure="無可比數字" if delta is None else "外推超出可用範圍")
+        proposals.append(inputs)
         observed[k] = value
         after = seq.eps(inputs)
         selected = ranking
@@ -165,7 +167,7 @@ def acquire(req, base, prior_revenue, replay, beta, read, target, *, tax_anchor=
                 "verdict": decision,
             }
         )
-    return inputs, {
+    audit = {
         "steps": steps,
         "queries": len(steps),
         "observed": observed,
@@ -192,6 +194,11 @@ def acquire(req, base, prior_revenue, replay, beta, read, target, *, tax_anchor=
         "routing": routing,
         **({"followup": "stable", "tax_anchor": tax_anchor} if stable else {}),
     }
+    if req.adoption != "full":
+        from .evidence_update import apply
+
+        return apply(req.adoption, replay, base, prior_revenue, changes, proposals, audit)
+    return inputs, audit
 
 
 def resolve_nodes(forecast, residuals):

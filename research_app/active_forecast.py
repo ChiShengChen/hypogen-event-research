@@ -31,6 +31,7 @@ class Request(Schema):
     card_id: Nonempty | None = None
     period_end: date | None = None
     strategy: Literal["v22", "v23", "v24", "v27"] = "v22"
+    adoption: Literal["full", "half", "adaptive"] = "full"
     followup: Literal["expected", "stable"] = "expected"
     pool: PeerPool | None = None
     sensitivity: Sensitivity | None = None
@@ -42,6 +43,8 @@ class Request(Schema):
 
     @model_validator(mode="after")
     def validate_budget(self):
+        if self.strategy != "v27" and self.adoption != "full":
+            raise ValueError("證據採信模式只適用於 V27")
         if self.strategy != "v27" and self.followup != "expected":
             raise ValueError("穩健追加查證只適用於 V27")
         if self.strategy == "v22" and (self.budget > 1 or self.material_eps != D(".01")):
@@ -705,6 +708,7 @@ def configured(target, as_of):
                     raise ValueError
                 pool = PeerPool.model_validate_json(peer_file.read_bytes())
             spec = Request(snapshot=book, purpose="live", strategy=strategy, pool=pool,
+                           adoption=os.getenv(prefix + "ADOPTION", "full") if strategy == "v27" else "full",
                            followup=os.getenv(prefix + "FOLLOWUP", "expected") if strategy == "v27" else "expected",
                            budget=int(os.getenv(prefix + "BUDGET", "2")),
                            cost_eps=os.getenv(prefix + "COST_EPS", "0"),
@@ -746,6 +750,9 @@ def lines(result):
             out.append(f"費用彈性估計 {fit['beta']}，試算營業費用年差 {fit['expense_delta']} 美元。")
             if result.get("followup") == "stable":
                 out.append("穩健追加查證。逐一移除公司或配對後，按最低淨改善選擇下一項。")
+            if result.get("adoption"):
+                mode = "依歷史表現" if result["adoption"] == "adaptive" else "固定一半"
+                out.append(f"V27.5 追加採信方式為{mode}。")
             if route := result.get("routing"):
                 weights = route["weights"]
                 out.append(f"模型權重　費用彈性 {weights['elasticity']}、直接延續 {weights['carry']}、歷史 {weights['history']}。")
@@ -759,6 +766,12 @@ def lines(result):
             for step in result["steps"]:
                 msg = step["value"].get("failure") or step["question"]
                 out.append(f"- 第 {step['number']} 步　{step['label']}，EPS {step['before']} → {step['after']}。{msg}")
+                if update := step.get("update"):
+                    out.append(f"  全額 EPS {update['full_eps']}，採信比例 {update['alpha']}，每股調整 {step['delta']} 美元。")
+                    for driver, node in (step.get("routing") or {}).get("nodes", {}).items():
+                        if node.get("static_probability") is not None:
+                            label = DRIVERS[driver][0] + ("（營收延續時）" if driver == "gross_margin" else "")
+                            out.append(f"  {label}延續機率從 {node['static_probability']} 重估為 {node['probability']}。")
         for k, label in [
             ("revenue", "營收"),
             ("gross_profit", "毛利"),

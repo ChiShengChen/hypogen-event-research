@@ -498,6 +498,8 @@ def workbook(report, forecasts, active_records=(), causal_records=(), historical
                 "標的", "登記號碼", "步驟", "指標", "配對數", "費用彈性權重", "直接延續權重", "歷史幅度權重",
                 "彈性 EPS", "延續 EPS", "歷史 EPS", "合併 EPS", "延續機率", "同向樣本數", "幅度倍率",
                 "異常訊號", "待查原因", "延續核對", "Brier", "追加查證條件",
+                "採信方式", "全額 EPS", "採信比例", "有效歷史配對", "調整上限（美元／股）",
+                "原始延續機率", "本步延續機率", "採信依據",
             ])
             for entry in active_records:
                 f = entry["forecast"]
@@ -509,23 +511,28 @@ def workbook(report, forecasts, active_records=(), causal_records=(), historical
                         continue
                     driver = step["driver"]
                     node = route["nodes"][driver]
+                    final = f["routing"]["nodes"][driver]
+                    update = step.get("update", {})
                     actual = entry.get("actual", {}).get("continuation", {}).get(driver, {})
                     names = ("elasticity", "carry", "history")
                     append(routes, [
                         f["issuer"], entry["id"], step["number"], step["label"], route["support"],
                         *(number(route["weights"][k]) for k in names),
                         *(number(route["eps"][k]) for k in names), number(step["after"]),
-                        number(node.get("probability")), node.get("k"), number(node.get("multiplier")),
+                        number(final.get("probability")), node.get("k"), number(node.get("multiplier")),
                         "、".join(node["flags"]), node["check"],
                         actual.get("continued") if actual.get("eligible") else None, number(actual.get("brier")),
                         "穩健" if f.get("followup") == "stable" else "預期淨改善",
+                        f.get("adoption", "full"), number(update.get("full_eps", step["after"])),
+                        number(update.get("alpha", "1")), update.get("n"), number(update.get("cap_eps")),
+                        number(node.get("static_probability")), number(node.get("probability")), update.get("reason"),
                     ])
-            finish(routes, [14, 36, 10, 18, 14, 16, 16, 16, 16, 16, 16, 16, 16, 14, 14, 28, 48, 16, 16, 18])
+            finish(routes, [14, 36, 10, 18, 14, 16, 16, 16, 16, 16, 16, 16, 16, 14, 14, 28, 48, 16, 16, 18, 14, 16, 14, 16, 20, 18, 18, 16])
             routes.auto_filter.ref = routes.dimensions
             for row in routes.iter_rows(min_row=2):
                 for cell in row:
                     cell.alignment = Alignment(vertical="top", wrap_text=True)
-                    if cell.column in (6, 7, 8, 13):
+                    if cell.column in (6, 7, 8, 13, 23, 26, 27):
                         cell.number_format = "0.00%"
         append(active, ["標的", "財季", "用途", "原題", "優先查證", "損益翻轉", "科目", "基準", "試算",
                         "實績", "實績減試算", "來源", "實績來源", "登記號碼", "登記時間"])
@@ -589,7 +596,8 @@ def _causal_sheets(book, records, append):
                    "其他解釋", "引文索引", "條件先驗", "可靠度", "可取得率", "查核成本 EPS", "門檻", "增量假設",
                    "估算依據", "直接證據", "後驗機率", "成立時 EPS", "不成立時 EPS", "淨查證價值"])
     append(events, ["登記號碼", "加入時間", "節點", "判讀", "數值", "單位", "來源", "原文", "公開時間",
-                    "取得時間", "判讀理由", "更新前 EPS", "更新後 EPS"])
+                    "取得時間", "判讀理由", "更新前 EPS", "更新後 EPS", "採信比例", "有效可靠度",
+                    "更新前機率", "更新後機率"])
     for r in records:
         p, cur, frozen = r["plan"], r["current"], r["frozen"]
         key = p["baseline"]["key"]
@@ -617,7 +625,9 @@ def _causal_sheets(book, records, append):
             step = next(steps) if "finding" in event else {}
             append(events, [r["id"], event["recorded_at"], item.get("node_id", "EPS"), step.get("judgment"),
                             item.get("value", item.get("eps")), item.get("unit"), item["source"], item["quote"],
-                            item["published_at"], item["obtained_at"], item.get("note"), step.get("before"), step.get("after")])
+                            item["published_at"], item["obtained_at"], item.get("note"), step.get("before"), step.get("after"),
+                            step.get("credibility"), step.get("effective_reliability"),
+                            step.get("probability_before"), step.get("probability_after")])
     for sheet, wide in [(plans, [2, 9, 22]), (nodes, [5, 6, 9, 10, 11, 18, 19]), (events, [7, 8, 11])]:
         finish(sheet, [44 if i in wide else 22 for i in range(1, sheet.max_column + 1)])
         sheet.auto_filter.ref = sheet.dimensions
