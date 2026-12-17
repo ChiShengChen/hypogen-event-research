@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V31 · 查下一個欄位會改得太多嗎？](research/industry/forecast/v31/README.md)** · [成本與誤差圖](research/industry/forecast/v31/comparison.svg) · [98 筆決策差異](research/industry/forecast/v31/changes.md)。新公司 520 筆試算中，風險控制讓追加查證由 152 次降到 42 次。494 筆可核對的 EPS 平均絕對誤差從 0.36371 降至 0.36191 美元／股，差值區間跨零。不追加、保留免費重估的誤差為 0.36002。工作台可在查證前比較風險扣減與重估選擇，預設不變。
+
 **[V30 · 去年同期的異常是季節性嗎？](research/industry/forecast/v30/README.md)** · [誤差比較圖](research/industry/forecast/v30/comparison.svg) · [13 筆改估與查證問題](research/industry/forecast/v30/changes.md) · [追加查證對照](research/industry/forecast/v30/acquisition.json)。兩批新公司有 906 筆可核對。V28、V29、V30 的下一季 EPS 平均絕對誤差分別為每股 0.56808、0.56763、0.56800 美元。V30 對前兩版的差值區間都跨零。工作台可選擇比較歷年同財季、拆解淨利率變化並核對特殊損益，原預設不變。
 
 **[V29 · 異常獲利會延續嗎？](research/industry/forecast/v29/README.md)** · [分步比較圖](research/industry/forecast/v29/comparison.svg) · [逐筆差異](research/industry/forecast/v29/changed.json)。主測試 754 筆歷史預測中，V28 固定修正將每股盈餘平均絕對誤差從 0.6107 降至 0.5430 美元。V29 依後續申報保留部分異常後為 0.5454 美元，轉移測試則略有改善。兩組差異都受單一公司影響。新版可查看保留依據與下一季查證問題，預設不變。

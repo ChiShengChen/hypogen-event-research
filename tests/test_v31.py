@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
+from research.industry.forecast.v27.lock import digest
 from research.industry.forecast.v31 import data, examples, freeze, score
 from research_app import acquisition_guard as guard
 from research_app import risk_budget as rb
@@ -274,3 +275,72 @@ def test_forecast_path_tampering(item):
         row["arms"]["veto"]["asks"] = []
     with pytest.raises(ValueError):
         freeze.validate(row)
+
+
+def test_slates_are_disjoint_and_source_digest_checked():
+    panels = data.roster()
+    new = {cik for p in panels.values() for cik in p}
+    dev = {cik for p in data.prior.BLOCKS for cik in data.prior.screen_log(p)}
+    assert len(new) == 1200 and not dev & new
+    with pytest.raises(ValueError, match="frozen"):
+        data.slates(b"{}")
+
+
+@pytest.mark.parametrize("panel", data.BLOCKS)
+def test_recovered_labels_bound_to_one_masked_forecast(panel):
+    from research.industry.forecast.v31 import outcomes
+
+    lock = freeze.frozen(panel)
+    labels = data.old.read(data.HERE / panel / "outcomes.json")
+    books = data.inputs(panel)
+    with pytest.raises(ValueError, match="Changed predictions"):
+        outcomes.previous.validate_rows(books, lock, labels | dict(forecast="changed"))
+    for key in ["source", "cik", "raw_sha256", "quarter"]:
+        altered = deepcopy(labels)
+        target = next(x for x in altered["cases"].values() if x["status"] == "matched")
+        if key == "quarter":
+            target["quarter"]["fp"] = "Q1"
+        else:
+            target[key] = "changed"
+        altered["fingerprint"] = digest(altered["cases"])
+        with pytest.raises(ValueError):
+            outcomes.previous.validate_rows(books, lock, altered)
+
+
+def test_frozen_numbers_reconcile_with_attribution():
+    from research.industry.forecast.v31 import diagnostics
+
+    summary = data.old.read(data.HERE / "summary.json")
+    diagnostic = data.old.read(data.HERE / "diagnostics.json")
+    assert diagnostic["study"] == digest(summary)
+    for name, blocks in (("primary", data.BLOCKS), ("development", data.DEV)):
+        totals = data.checked(summary)[name]
+        parts = data.checked(diagnostic)[name]
+        for k in ("eligible", "matched", "firms", "issuers", "blocked", "substituted"):
+            assert totals[k] == sum(summary["cases"][p][k] for p in blocks)
+        actions = parts["by_path"].values()
+        assert sum(v["matched"] for v in actions) == totals["matched"]
+        pair = totals["v31_minus"]["v30"]
+        assert sum(v["better"] for v in actions) == pair["better"]
+        assert sum(v["worse"] for v in actions) == pair["worse"]
+        n = totals["matched"]
+        delta = sum(D(v["missed"]) - D(v["avoided"]) for v in actions)
+        assert rb.fmt(delta / n) == pair["mae"]
+        assert rb.fmt((delta + score.PRICE * pair["reads"]) / n) == pair["objective"]
+        for arm, s in totals["arms"].items():
+            assert s["attempts"] == s["paid_cases"] + s["second"] == sum(s["fields"].values())
+            assert s["attempts"] == sum(summary["cases"][p]["arms"][arm]["attempts"] for p in blocks)
+            if arm != "free":
+                t = parts["vs_free"][arm]
+                added = D(t["added"]) - D(t["saved"])
+                assert abs(added / n - (D(s["mae"]) - D(totals["arms"]["free"]["mae"]))) < D(".000000011")
+    assert diagnostics.report() == diagnostic
+
+
+def test_artifacts_rebuild_offline():
+    from research.industry.forecast.v31 import cases, chart
+
+    for name, row in examples.examples().items():
+        assert row == data.old.read(data.HERE / (name + ".json"))
+    assert cases.render() == (data.HERE / "changes.md").read_text()
+    assert chart.render() == (data.HERE / "comparison.svg").read_text()

@@ -229,6 +229,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         ["改查其他欄位的次數", String(r.substituted)]
       ]));
       const stops = {alternative: "追加查證扣除成本後，未優於停手或重估", budget: "已達上限", cost: "最佳候選未超過門檻", exhausted: "沒有仍可查證的候選"};
+      if (r.acquisition_guard) stops.alternative = "扣除風險與成本後，追加查證未優於停手或重估";
       const next = r.next_action;
       view.append(fields([["停止原因", stops[r.stopped]], ["查證門檻", money(r.cost_eps)],
         ["下一順位（未查）", next ? next.issuer + " · " + next.label + " · 預期改善 " + money(next.gain_eps) : "無"]]));
@@ -273,7 +274,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         (next || paid || rethink || changed ? " → " + money(item.eps) : ""));
       detail.append(fields([["事件季", item.period], ["營收年增", money(100 * Number(item.revenue_growth)) + "%"],
         ["歷史風險（美元／股）", money(item.risk_eps)], ["歷史配對數", String(item.history)],
-        ["初始首選", best?.label], ["預期誤差改善（美元／股）", best && money(best.gain_eps)],
+        [r.acquisition_guard ? "風險評估後首選" : "初始首選", best?.label], ["預期誤差改善（美元／股）", best && money(best.gain_eps)],
         ["查證依據", best?.check], ...(next ? [["全額更新 EPS", money(next.full_eps)]] : []),
         ["本次 EPS", money(item.eps)]]));
       if (d) {
