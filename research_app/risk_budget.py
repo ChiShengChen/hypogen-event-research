@@ -1,4 +1,4 @@
-"""V27.7. A fixed number of extra observations shared across a historical issuer batch."""
+"""Shared issuer budgets with fixed allocations (V27.7) or optional sequential stopping (V27.8)."""
 
 from dataclasses import dataclass
 from decimal import Decimal as D
@@ -28,18 +28,29 @@ NOTICE = (
 )
 
 
+STOP_NOTICE = (
+    "歷史批次試算，美元／股。每家先查營收，只有預期降低的 EPS 絕對誤差高於門檻才追加。"
+    "每次採信調整的一半。未查到有效數字仍計一次，並停止查該公司。"
+    "門檻代表查證成本的等值誤差，並非實際收費。沒有自動登記或外部搜尋。"
+)
+
+
 class Batch(Schema):
     snapshots: list[Snapshot] = Field(min_length=1, max_length=100)
     pool: PeerPool | None = None
-    additional_budget: int = Field(strict=True, ge=0, le=100)
+    additional_budget: int = Field(strict=True, ge=0, le=200)
     cutoff: AwareDatetime | None = None
-    policy: Policy = "reserve"
+    policy: Policy | Literal["stop", "adaptive"] = "reserve"
+    cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
 
     @model_validator(mode="after")
     def disjoint(self):
-        if self.additional_budget > len(self.snapshots):
-            raise ValueError("每家公司最多追加一項")
+        limit = 2 if self.policy == "adaptive" else 1
+        if self.additional_budget > limit * len(self.snapshots):
+            raise ValueError(f"每家公司最多追加 {limit} 項")
+        if self.cost_eps is not None and self.policy not in ("stop", "adaptive"):
+            raise ValueError("只有可提早停止的策略能設定查證門檻")
         for field in ("cik", "issuer"):
             keys = {getattr(b, field) for b in self.snapshots}
             if len(keys) != len(self.snapshots):
@@ -65,10 +76,17 @@ def tail_mean(losses):
     return total / mass
 
 
-def history(replay, signal, base):
-    """Only the paid revenue change and older quarters enter the ranking."""
+def history(replay, signal, base, *, paid=None):
+    """Replay the paid prefix, with up to one additional scaled signal after revenue."""
+    observed = {"revenue": signal}
     before = replay.predictions(["revenue"])
-    weights = {id(r): w for r, w in seq.weights(replay.rows, {"revenue": signal})}
+    if paid:
+        if len(paid) != 1 or "revenue" in paid or not paid.keys() <= seq.DRIVERS.keys():
+            raise ValueError("Invalid additional signal")
+        observed.update(paid)
+        full = replay.predictions(observed)
+        before = [(a + b) / 2 if a is not None and b is not None else None for a, b in zip(before, full)]
+    weights = {id(r): w for r, w in seq.weights(replay.rows, observed)}
     rows = [
         (i, s, weights[id(s)])
         for i, s in enumerate(replay.rows)
@@ -88,9 +106,9 @@ def history(replay, signal, base):
     total = sum(w for _, _, _, w in samples)
     candidates = []
     for key in seq.DRIVERS:
-        if key == "revenue":
+        if key in observed:
             continue
-        after = replay.predictions(["revenue", key])
+        after = replay.predictions([*observed, key])
         gain = D(0)
         support = 0
         for i, err, unit, w in samples:
@@ -181,26 +199,134 @@ def allocate(cards, additional_budget, policy: Policy, seed=27):
     return selected
 
 
-def extra(reader, driver):
-    """Charge one attempted check. Never try another driver after failure."""
+@dataclass
+class Update:
+    answer: dict
+    inputs: dict
+    paid: dict
+
+
+def attempt(reader, driver, prior=None):
+    """Read exactly one event field and move halfway from the current to the full proposal."""
+    if driver == "revenue" or driver not in seq.DRIVERS:
+        raise ValueError("Invalid follow-up")
+    if prior is not None and (not prior.answer["applied"] or len(prior.paid) != 1 or driver in prior.paid):
+        raise ValueError("Invalid or repeated follow-up")
+    paid = prior.paid.copy() if prior else {}
     with localcontext() as ctx:
         ctx.prec = 60
         delta, value = seq.signal(reader.event, reader.previous, driver)
         proposal = None
         if delta is not None:
+            paid[driver] = delta
             proposal = reader.replay.predict(
-                reader.base, reader.previous.revenue, {"revenue": reader.growth, driver: delta}, reader.beta
+                reader.base, reader.previous.revenue, {"revenue": reader.growth, **paid}, reader.beta
             )
-        a = reader.inputs
+        a = prior.inputs if prior else reader.inputs
         b = proposal["inputs"] if proposal else a
-        return dict(
+        updated = combine(a, b, D(".5"))
+        answer = dict(
             driver=driver,
             applied=bool(proposal),
             observed=value,
             full_eps=fmt(seq.eps(b)),
-            eps=fmt(seq.eps(combine(a, b, D(".5")))),
+            eps=fmt(seq.eps(updated)),
             failure=None if proposal else "缺可比數字" if delta is None else "外推超出可用範圍",
         )
+
+        return Update(answer, updated, paid)
+
+
+def extra(reader, driver):
+    return attempt(reader, driver).answer
+
+
+def rerank(reader, update):
+    """Condition the next ranking only on the paid observation and pre-event history."""
+    if not update.answer["applied"] or len(update.paid) != 1:
+        return []
+    with localcontext() as ctx:
+        ctx.prec = 60
+        scaled = seq.scaled(update.paid, reader.previous.revenue)
+        return history(reader.replay, reader.growth, reader.base, paid=scaled)[1]
+
+
+def best_action(cards, menus):
+    """Only visible bids, with stable issuer and field tie breaks. No event readers."""
+    eligible = (k for k, menu in menus.items() if menu)
+    issuer = min(eligible, key=lambda k: (-D(menus[k][0]["gain_eps"]), cards[k]["cik"]), default=None)
+    return None if issuer is None else {"issuer": issuer, **menus[issuer][0]}
+
+
+def schedule(cards, readers, budget, *, revisit, cost):
+    """None disables stopping for the forced research control. The product always supplies a price."""
+    if type(budget) is not int or not 0 <= budget <= len(cards) * (2 if revisit else 1):
+        raise ValueError("Invalid additional budget")
+    if cost is not None and (not cost.is_finite() or cost < 0):
+        raise ValueError("Invalid price")
+    menus = {k: v["candidates"] for k, v in cards.items()}
+    states = {}
+    steps = []
+    while True:
+        best = best_action(cards, menus)
+        if len(steps) >= budget:
+            reason = "budget"
+            break
+        if not best:
+            reason = "exhausted"
+            break
+        if cost is not None and D(best["gain_eps"]) <= cost:
+            reason = "cost"
+            break
+        issuer = best["issuer"]
+        prior = states.get(issuer)
+        reader = readers[issuer]
+        update = attempt(reader, best["driver"], prior)
+        states[issuer] = update
+        menus[issuer] = rerank(reader, update) if revisit and prior is None else []
+        steps.append(
+            dict(
+                step=len(steps) + 1,
+                **best,
+                before_eps=prior.answer["eps"] if prior else cards[issuer]["anchor_eps"],
+                answer=update.answer,
+                next_candidates=menus[issuer],
+            )
+        )
+    return dict(steps=steps, stopped=reason, next_action=best)
+
+
+def sequential(batch, as_of, cards, readers):
+    cost = D(".01") if batch.cost_eps is None else batch.cost_eps
+    revisit = batch.policy == "adaptive"
+    path = schedule(cards, readers, batch.additional_budget, revisit=revisit, cost=cost)
+    steps = path["steps"]
+    selected = {}
+    result = {k: dict(**v, reason=None, followups=[], eps=v["anchor_eps"]) for k, v in cards.items()}
+    for step in steps:
+        issuer = step["issuer"]
+        selected.setdefault(issuer, []).append(step["step"])
+        item = result[issuer]
+        item["reason"] = batch.policy
+        item["followups"].append(step["step"])
+        item["eps"] = step["answer"]["eps"]
+    return dict(
+        version="27.8",
+        as_of=as_of.isoformat(),
+        purpose="historical_replay",
+        policy=batch.policy,
+        cost_eps=fmt(cost),
+        requested=batch.additional_budget,
+        allocated=len(steps),
+        unused=batch.additional_budget - len(steps),
+        queries=len(cards) + len(steps),
+        failed=sum(not s["answer"]["applied"] for s in steps),
+        fingerprint=digest(cards),
+        selection=selected,
+        cases=result,
+        **path,
+        notice=STOP_NOTICE,
+    )
 
 
 def run(batch, as_of):
@@ -209,6 +335,8 @@ def run(batch, as_of):
             raise EarningsError("批次截止時間不得晚於報告截點")
         as_of = batch.cutoff
     cards, readers = prepare(batch, as_of)
+    if batch.policy in ("stop", "adaptive"):
+        return sequential(batch, as_of, cards, readers)
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}
     for ticker, card in cards.items():
