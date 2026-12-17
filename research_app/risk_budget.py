@@ -1,4 +1,4 @@
-"""Shared issuer budgets with fixed allocations (V27.7) or optional sequential stopping (V27.8)."""
+"""Shared issuer budgets with fixed allocation, sequential stopping and optional evidence reweighting."""
 
 from dataclasses import dataclass
 from decimal import Decimal as D
@@ -40,17 +40,20 @@ class Batch(Schema):
     pool: PeerPool | None = None
     additional_budget: int = Field(strict=True, ge=0, le=200)
     cutoff: AwareDatetime | None = None
-    policy: Policy | Literal["stop", "adaptive"] = "reserve"
+    policy: Policy | Literal["stop", "adaptive", "think_or_ask"] = "reserve"
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
+    rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
 
     @model_validator(mode="after")
     def disjoint(self):
-        limit = 2 if self.policy == "adaptive" else 1
+        limit = 2 if self.policy in ("adaptive", "think_or_ask") else 1
         if self.additional_budget > limit * len(self.snapshots):
             raise ValueError(f"每家公司最多追加 {limit} 項")
-        if self.cost_eps is not None and self.policy not in ("stop", "adaptive"):
+        if self.cost_eps is not None and self.policy not in ("stop", "adaptive", "think_or_ask"):
             raise ValueError("只有可提早停止的策略能設定查證門檻")
+        if self.rethink_cost_eps is not None and self.policy != "think_or_ask":
+            raise ValueError("只有重估策略能設定重估成本")
         for field in ("cik", "issuer"):
             keys = {getattr(b, field) for b in self.snapshots}
             if len(keys) != len(self.snapshots):
@@ -76,7 +79,7 @@ def tail_mean(losses):
     return total / mass
 
 
-def history(replay, signal, base, *, paid=None):
+def prefix_samples(replay, signal, *, paid=None):
     """Replay the paid prefix, with up to one additional scaled signal after revenue."""
     observed = {"revenue": signal}
     before = replay.predictions(["revenue"])
@@ -93,38 +96,49 @@ def history(replay, signal, base, *, paid=None):
         if before[i] is not None and id(s) in weights
     ]
     peers = sum(w for _, s, w in rows if s.issuer != replay.issuer)
-    scale = econ.scale(base)
     samples = []
     for i, s, w in rows:
         if s.issuer != replay.issuer:
             w = 4 * w / peers
         residual = s.season.target.eps - before[i]
         samples.append((i, residual, econ.scale(s.season.base), w))
+    return observed, before, samples
+
+
+def expected_gain(before, samples, proposal, fraction, scale):
+    """Unavailable proposals retain their sample weight and contribute zero improvement."""
+    gain = D(0)
+    support = 0
+    total = sum(w for _, _, _, w in samples)
+    for i, err, unit, w in samples:
+        if proposal[i] is None:
+            continue
+        support += 1
+        revised = err - fraction * (proposal[i] - before[i])
+        change = (abs(err) - abs(revised)) / unit
+        gain += w * max(D("-.05"), min(D(".05"), change))
+    return (gain * scale / total if total else D(0)), support
+
+
+def history(replay, signal, base, *, paid=None):
+    observed, before, samples = prefix_samples(replay, signal, paid=paid)
     if len(samples) < 3:
         return None, [], len(samples)
+    scale = econ.scale(base)
     risk = tail_mean([(abs(err) / unit, w) for _, err, unit, w in samples]) * scale
-    total = sum(w for _, _, _, w in samples)
     candidates = []
     for key in seq.DRIVERS:
         if key in observed:
             continue
         after = replay.predictions([*observed, key])
-        gain = D(0)
-        support = 0
-        for i, err, unit, w in samples:
-            if after[i] is None:
-                continue
-            support += 1
-            revised = err - (after[i] - before[i]) / 2
-            change = (abs(err) - abs(revised)) / unit
-            gain += w * max(D("-.05"), min(D(".05"), change))
+        gain, support = expected_gain(before, samples, after, D(".5"), scale)
         if support >= 3:
             candidates.append(
                 dict(
                     driver=key,
                     label=seq.DRIVERS[key][0],
                     check=seq.DRIVERS[key][2],
-                    gain_eps=fmt(gain * scale / total),
+                    gain_eps=fmt(gain),
                     support=support,
                 )
             )
@@ -204,6 +218,7 @@ class Update:
     answer: dict
     inputs: dict
     paid: dict
+    proposal: dict
 
 
 def attempt(reader, driver, prior=None):
@@ -234,7 +249,7 @@ def attempt(reader, driver, prior=None):
             failure=None if proposal else "缺可比數字" if delta is None else "外推超出可用範圍",
         )
 
-        return Update(answer, updated, paid)
+        return Update(answer, updated, paid, b)
 
 
 def extra(reader, driver):
@@ -251,32 +266,46 @@ def rerank(reader, update):
         return history(reader.replay, reader.growth, reader.base, paid=scaled)[1]
 
 
-def best_action(cards, menus):
-    """Only visible bids, with stable issuer and field tie breaks. No event readers."""
+def best_action(cards, menus, fallbacks=None):
+    """Only visible bids and the cost of forgoing each fallback. No event readers."""
     eligible = (k for k, menu in menus.items() if menu)
-    issuer = min(eligible, key=lambda k: (-D(menus[k][0]["gain_eps"]), cards[k]["cik"]), default=None)
-    return None if issuer is None else {"issuer": issuer, **menus[issuer][0]}
+
+    def priority(k):
+        outside = D(fallbacks[k]["opportunity_eps"]) if fallbacks else D(0)
+        return outside - D(menus[k][0]["gain_eps"]), cards[k]["cik"]
+
+    issuer = min(eligible, key=priority, default=None)
+    if issuer is None:
+        return None
+    return {"issuer": issuer, **menus[issuer][0]}
 
 
-def schedule(cards, readers, budget, *, revisit, cost):
+def schedule(cards, readers, budget, *, revisit, cost, fallback=None):
     """None disables stopping for the forced research control. The product always supplies a price."""
     if type(budget) is not int or not 0 <= budget <= len(cards) * (2 if revisit else 1):
         raise ValueError("Invalid additional budget")
     if cost is not None and (not cost.is_finite() or cost < 0):
         raise ValueError("Invalid price")
     menus = {k: v["candidates"] for k, v in cards.items()}
+    if fallback and cost is None:
+        raise ValueError("Rethinking requires an explicit ask price")
+    fallbacks = {k: fallback(k, None) for k in cards} if fallback else {}
     states = {}
     steps = []
     while True:
-        best = best_action(cards, menus)
+        best = best_action(cards, menus, fallbacks)
+        if best and fallback:
+            alternative = fallbacks[best["issuer"]]
+            surplus = D(best["gain_eps"]) - cost - D(alternative["opportunity_eps"])
+            best.update(fallback=alternative, surplus_eps=fmt(surplus))
         if len(steps) >= budget:
             reason = "budget"
             break
         if not best:
             reason = "exhausted"
             break
-        if cost is not None and D(best["gain_eps"]) <= cost:
-            reason = "cost"
+        if cost is not None and (D(best["surplus_eps"]) <= 0 if fallback else D(best["gain_eps"]) <= cost):
+            reason = "alternative" if fallback else "cost"
             break
         issuer = best["issuer"]
         prior = states.get(issuer)
@@ -284,6 +313,8 @@ def schedule(cards, readers, budget, *, revisit, cost):
         update = attempt(reader, best["driver"], prior)
         states[issuer] = update
         menus[issuer] = rerank(reader, update) if revisit and prior is None else []
+        if fallback:
+            fallbacks[issuer] = fallback(issuer, update)
         steps.append(
             dict(
                 step=len(steps) + 1,
@@ -293,13 +324,26 @@ def schedule(cards, readers, budget, *, revisit, cost):
                 next_candidates=menus[issuer],
             )
         )
-    return dict(steps=steps, stopped=reason, next_action=best)
+    path = dict(steps=steps, stopped=reason, next_action=best)
+    if fallback:
+        path["terminal"] = fallbacks
+    return path
 
 
 def sequential(batch, as_of, cards, readers):
     cost = D(".01") if batch.cost_eps is None else batch.cost_eps
-    revisit = batch.policy == "adaptive"
-    path = schedule(cards, readers, batch.additional_budget, revisit=revisit, cost=cost)
+    revisit = batch.policy != "stop"
+    options = {}
+    fallback = None
+    notice = STOP_NOTICE
+    if batch.policy == "think_or_ask":
+        from . import think_or_ask
+
+        rethink_cost = batch.rethink_cost_eps or D(0)
+        fallback = think_or_ask.choices(cards, readers, rethink_cost)
+        notice = think_or_ask.NOTICE
+        options["rethink_cost_eps"] = fmt(rethink_cost)
+    path = schedule(cards, readers, batch.additional_budget, revisit=revisit, cost=cost, fallback=fallback)
     steps = path["steps"]
     selected = {}
     result = {k: dict(**v, reason=None, followups=[], eps=v["anchor_eps"]) for k, v in cards.items()}
@@ -310,8 +354,13 @@ def sequential(batch, as_of, cards, readers):
         item["reason"] = batch.policy
         item["followups"].append(step["step"])
         item["eps"] = step["answer"]["eps"]
+    if fallback:
+        for k, choice in path.pop("terminal").items():
+            result[k].update(decision=choice, eps=choice["eps"])
+        options["rethought"] = sum(r["decision"]["action"] == "rethink" for r in result.values())
     return dict(
-        version="27.8",
+        version="27.9" if fallback else "27.8",
+        **options,
         as_of=as_of.isoformat(),
         purpose="historical_replay",
         policy=batch.policy,
@@ -325,7 +374,7 @@ def sequential(batch, as_of, cards, readers):
         selection=selected,
         cases=result,
         **path,
-        notice=STOP_NOTICE,
+        notice=notice,
     )
 
 
@@ -335,7 +384,7 @@ def run(batch, as_of):
             raise EarningsError("批次截止時間不得晚於報告截點")
         as_of = batch.cutoff
     cards, readers = prepare(batch, as_of)
-    if batch.policy in ("stop", "adaptive"):
+    if batch.policy in ("stop", "adaptive", "think_or_ask"):
         return sequential(batch, as_of, cards, readers)
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}
