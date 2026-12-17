@@ -11,8 +11,8 @@ from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from research.industry.forecast.v27.budget import data as dev
-from research.industry.forecast.v27.lock import digest, fmt
-from research.industry.forecast.v27.stopping import data, freeze, score
+from research.industry.forecast.v27.lock import digest, fmt, old
+from research.industry.forecast.v27.stopping import chart, data, freeze, outcomes, score
 from research_app import risk_budget as rb
 from research_app.adapters import Fixture
 from research_app.api import create_app
@@ -194,3 +194,71 @@ def test_mcp_rest_and_cutoff(tmp_path):
 def test_all_four_slates_disjoint():
     data.check_universes()
     assert set(data.OFFSETS.values()) == {960, 1440}
+
+
+@pytest.mark.parametrize("panel", ["fresh", "temporal"])
+def test_scored_panels_have_identical_cohorts_and_charged_paths(panel):
+    where = data.HERE / panel
+    locked = old.read(where / "allocation.json")
+    forecasts = old.read(where / "forecasts.json")
+    labels = old.read(where / "outcomes.json")
+    results = old.read(where / "results.json")
+    actual = outcomes.validate(panel, forecasts, labels)
+    assert score.score(locked, forecasts, actual) == results
+    inputs = data.load(panel)
+    assert len(inputs) == results["n"] and len(actual) == results["matched"]
+    assert results["missing"] == sorted(inputs.keys() - actual.keys())
+    assert digest(inputs) == locked["snapshot"]
+    fixed = score.ordered(forecasts["cases"], "gain")
+    sequential = score.ordered(forecasts["cases"], "adaptive")
+    for pct, menu in results["budgets"].items():
+        for price, result in menu.items():
+            methods = result["methods"]
+            for mode, steps in [("stop", fixed), ("adaptive", sequential)]:
+                item = methods[mode]
+                cap = len(inputs) * int(pct) // 100
+                path = steps[: item["extra"]]
+                assert item["total"] == len(inputs) + len(path) and len(path) <= cap
+                assert all(D(s["gain_eps"]) > D(price) for s in path)
+                if len(path) < cap and len(path) < len(steps):
+                    assert D(steps[len(path)]["gain_eps"]) <= D(price)
+                values = {k: row["anchor_eps"] for k, row in locked["cases"].items()}
+                for step in path:
+                    values[step["issuer"]] = step["answer"]["eps"]
+                mae = mean(abs(D(values[k]) - y) for k, y in actual.items())
+                assert item["mae"] == fmt(mae)
+                assert item["adjusted"] == fmt(mae + D(price) * len(path) / len(inputs))
+            if "equal_gain" in methods:
+                assert methods["adaptive"]["extra"] == methods["equal_gain"]["extra"]
+    labels["forecast"] = "0" * 64
+    with pytest.raises(ValueError, match="cohort"):
+        outcomes.validate(panel, forecasts, labels)
+
+
+def test_interval_figure_uses_frozen_results():
+    assert chart.render() == (data.HERE / "stopping.svg").read_text(encoding="utf-8")
+
+
+def test_replay_conditions_on_successful_prefix_and_prices_missing_proposals_at_zero():
+    from types import SimpleNamespace as Object
+
+    base = Object(revenue=D(100), shares=D(1))
+    season = Object(base=base, target=Object(eps=D(4)))
+    paid = dict(revenue=D(".1"), opex=D(".01"))
+    rows = [Object(issuer="A", scales=paid, season=season) for _ in range(5)]
+
+    def predictions(keys):
+        return {
+            ("revenue",): [D(1)] * 5,
+            ("revenue", "opex"): [D(3)] * 4 + [None],
+            ("revenue", "opex", "gross_margin"): [D(4)] * 3 + [None, D(4)],
+            ("revenue", "opex", "tax_rate"): [D(4)] * 2 + [None, None, D(4)],
+        }[tuple(keys)]
+
+    replay = Object(rows=rows, issuer="A", predictions=predictions)
+    risk, options, n = rb.history(replay, D(".1"), base, paid={"opex": D(".01")})
+    # A half step from 1 to 3 gives 2. A second half step to 4 gives 3.
+    # Three histories improve by one, one is missing. The fifth lacks a valid prefix.
+    assert n == 4 and risk == "2" and len(options) == 1
+    assert options[0]["driver"] == "gross_margin" and options[0]["support"] == 3
+    assert options[0]["gain_eps"] == "0.75"
