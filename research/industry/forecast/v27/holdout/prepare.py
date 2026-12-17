@@ -147,11 +147,11 @@ def persist(path, data):
     save(path, data)
 
 
-def save_inputs(data):
-    INPUTS.mkdir(exist_ok=True)
+def save_inputs(data, directory=INPUTS):
+    directory.mkdir(exist_ok=True)
     items = list(data["cases"].items())
     for i in range(0, len(items), 10):
-        persist(INPUTS / f"{i // 10:02d}.json", {"cases": dict(items[i : i + 10])})
+        persist(directory / f"{i // 10:02d}.json", {"cases": dict(items[i : i + 10])})
 
 
 if __name__ == "__main__":

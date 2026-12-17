@@ -1,3 +1,4 @@
+import { riskBudget } from "./risk-budget.js?v=1";
 import { causalForecast } from "./causal.js?v=3";
 import { historicalSEC } from "./historical.js?v=1";
 import { activeForecast } from "./active-forecast.js?v=5";
@@ -341,6 +342,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
   root.append(active);
   activeForecast(active, { path, request, node, fields, input, fold, button, table, gapBox, keyTitle, error, report })
     .catch(e => error(active, e));
+  riskBudget(root, { path, request, node, fields, input, fold, button, error, report });
   baselineBox();
   if (report.v21) {
     const items = report.v21.items;
