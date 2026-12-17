@@ -1,4 +1,4 @@
-"""Generate the two primary comparisons and leave-one-issuer sensitivity from frozen data."""
+"""Show paired absolute-error differences on separate scales for new and development panels."""
 
 from html import escape
 from math import ceil, floor, log10
@@ -24,11 +24,11 @@ def signed(value):
     return f"{100 * float(value):+.3f}".replace("-", "−")
 
 
-def extent(scores):
+def extent(scores, rows):
     largest = max(
         (
             100 * abs(v)
-            for key, _ in ROWS
+            for key, _ in rows
             for comp in ("adaptive", "statistical")
             for v in scores[key]["seasonal_minus"][comp]["ci95"] or [0]
         ),
@@ -41,12 +41,12 @@ def extent(scores):
 
 def render():
     src = checked(old.read(HERE / "summary.json"))
-    limit = extent(src)
+    limits = (extent(src, ROWS[:3]), extent(src, ROWS[3:]))
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img">',
         "<title>同財季與特殊損益調整對 EPS 預測誤差的影響</title>",
         "<desc>比較 V30 與固定修正及原有延續判斷，各列顯示配對的平均誤差差值和按公司重抽的區間。舊公司只作回查。</desc>",
-        '<rect width="1200" height="760" fill="white" rx="14"/>',
+        '<rect width="1200" height="800" fill="white" rx="14"/>',
         '<g font-family="Noto Sans CJK TC, PingFang TC, Microsoft JhengHei, sans-serif">',
     ]
 
@@ -71,10 +71,12 @@ def render():
     label(35, 142, "歷史回放", 17, INK, 600)
     label(260, 142, "筆數", 16, GRAY, 500, "end")
     for i, (key, name) in enumerate(ROWS):
-        y = 201 + 67 * i + (36 if i >= 3 else 0)
+        y = 201 + 67 * i + (76 if i >= 3 else 0)
         if i == 0:
             parts.append('<rect x="20" y="167" width="1160" height="75" rx="10" fill="#ebf5f6"/>')
         if i == 3:
+            label(35, 394, "新公司刻度（美分／股）", 14, GRAY)
+            label(35, 680, "舊資料刻度（美分／股）", 14, GRAY)
             line(32, y - 55, 1167, y - 55, "#bfced5")
         label(35, y + 6, name, 17, INK, 700 if i == 0 else 500)
         label(260, y + 6, f"{src[key]['matched']:,}", 17, GRAY, 500, "end")
@@ -83,36 +85,38 @@ def render():
     ):
         start = 305 + 445 * j
 
-        def at(cents):
+        def at(cents, limit):
             return round(start + 145 + 145 * cents / limit, 2)
 
         label(start, 142, text, 19, color, 700)
         label(start + 398, 142, "差值", 16, GRAY, 500, "end")
-        for unit in [-1, -0.5, 0, 0.5, 1]:
-            x = at(unit * limit)
-            line(x, 164, x, 611, "#8da3aa" if unit == 0 else "#dbe6e9", 2 if unit == 0 else 1)
-            label(x, 640, f"{unit * limit:g}".replace("-", "−"), 14, GRAY, 400, "middle")
+        for (top, bottom), limit in zip(((164, 365), (446, 651)), limits):
+            for unit in [-1, -0.5, 0, 0.5, 1]:
+                x = at(unit * limit, limit)
+                line(x, top, x, bottom, "#8da3aa" if unit == 0 else "#dbe6e9", 2 if unit == 0 else 1)
+                label(x, bottom + 29, f"{unit * limit:g}".replace("-", "−"), 14, GRAY, 400, "middle")
         for i, (key, _) in enumerate(ROWS):
-            y = 201 + 67 * i + (36 if i >= 3 else 0)
+            limit = limits[int(i >= 3)]
+            y = 201 + 67 * i + (76 if i >= 3 else 0)
             pair = src[key]["seasonal_minus"][control]
             if pair["ci95"] is None:
-                label(at(0), y + 5, "無差異", 15, GRAY, 400, "middle")
+                label(at(0, limit), y + 5, "無差異", 15, GRAY, 400, "middle")
                 continue
-            left, right = [at(100 * v) for v in pair["ci95"]]
+            left, right = [at(100 * v, limit) for v in pair["ci95"]]
             line(left, y, right, y, color, 3)
             for x in (left, right):
                 line(x, y - 6, x, y + 6, color, 2)
             parts.append(
-                f'<circle cx="{at(100 * float(pair["delta"]))}" cy="{y}" r="7" stroke="white" stroke-width="1.7" fill="{color}"/>'
+                f'<circle cx="{at(100 * float(pair["delta"]), limit)}" cy="{y}" r="7" stroke="white" stroke-width="1.7" fill="{color}"/>'
             )
             label(start + 398, y + 6, signed(pair["delta"]), 18, color, 700, "end")
-    line(32, 667, 1167, 667, "#bfced5")
+    line(32, 707, 1167, 707, "#bfced5")
     primary = src["primary"]
     v28 = primary["seasonal_minus"]["statistical"]
     v29 = primary["seasonal_minus"]["adaptive"]
     label(
         33,
-        704,
+        744,
         f"新公司的 {primary['matched']} 筆實績中，V30 與 V28 的預測有 {v28['changed']} 筆不同，與 V29 有 {v29['changed']} 筆不同。",
         17,
         INK,
@@ -120,8 +124,8 @@ def render():
     )
     label(
         33,
-        735,
-        "兩欄使用相同刻度。新公司合計涵蓋下方兩批，舊資料只作開發回查。各版查證順序與次數相同。",
+        775,
+        "上、下兩組刻度不同，左右兩欄刻度相同。新公司合計涵蓋兩批，舊資料只作開發回查。各版查證路徑相同。",
         16,
         GRAY,
     )
