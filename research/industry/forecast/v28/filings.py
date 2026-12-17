@@ -43,6 +43,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache278", type=Path)
     parser.add_argument("cache279", type=Path)
+    parser.add_argument("--panels", nargs="+", default=list(PANELS), choices=PANELS)
     args = parser.parse_args()
-    for name, (index, _, _) in PANELS.items():
+    for name in args.panels:
+        index = PANELS[name][0]
         collect(name, args.cache278 if index < 2 else args.cache279)

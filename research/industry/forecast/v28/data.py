@@ -17,7 +17,8 @@ ARCHIVES = ("stopping/fresh", "stopping/temporal", "think/fresh", "think/tempora
 ROTATED = {"primary": (2, 2026, 2), "rotation1": (1, 2026, 1), "rotation2": (3, 2026, 1)}
 STRESS = {f"history{i + 1}q{q}": (i, 2025, q) for i in range(4) for q in (1, 2)}
 DEV = {"dev_fresh": (2, 2026, 1), "dev_temporal": (3, 2026, 2), "dev_followup": (0, 2026, 2)}
-PANELS = ROTATED | STRESS | DEV
+EARLIER = {f"y{y}s{i + 1}q{q}": (i, y, q) for y in (2022, 2023, 2024) for i in range(4) for q in (1, 2)}
+PANELS = ROTATED | STRESS | DEV | EARLIER
 
 
 def spec(panel):
@@ -60,10 +61,10 @@ def screen_cik(args):
     return {p: prepare.screen(raw, r["ticker"], cik, at, **spec(p)) for p in panels}
 
 
-def collect(i, cache, workers):
+def collect(i, cache, workers, study):
     prev.validate_slates()
     records = archive(i)
-    panels = [p for p, (idx, _, _) in (ROTATED | STRESS).items() if idx == i]
+    panels = [p for p, (idx, _, _) in study.items() if idx == i]
     selected = {p: {} for p in panels}
     status = {p: {} for p in panels}
     args = [(cache, cik, r, panels) for cik, r in records.items()]
@@ -136,6 +137,12 @@ if __name__ == "__main__":
     parser.add_argument("cache279", type=Path)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--slates", type=int, nargs="+", choices=range(4), default=[2, 1, 3, 0])
+    parser.add_argument("--earlier", action="store_true", help="Only prepare the 2022–24 extension")
     args = parser.parse_args()
     for i in args.slates:
-        collect(i, args.cache278 if i < 2 else args.cache279, args.workers)
+        collect(
+            i,
+            args.cache278 if i < 2 else args.cache279,
+            args.workers,
+            EARLIER if args.earlier else ROTATED | STRESS,
+        )
