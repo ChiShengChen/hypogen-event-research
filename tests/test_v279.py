@@ -191,3 +191,65 @@ def test_read_only_mcp_rest_and_cutoff(tmp_path):
 
     assert asyncio.run(invoke()) == result.json() == rb.run(request, AT)
     assert before == db.revision(rid, 1)
+
+
+@pytest.mark.parametrize("panel", data.PANELS)
+def test_all_frozen_arms_recalculate_and_match_same_companies(panel):
+    from statistics import mean
+
+    from research.industry.forecast.v27.lock import fmt, old
+    from research.industry.forecast.v27.think import outcomes
+
+    root = data.folder(panel)
+    allocation = old.read(root / "allocation.json")
+    forecast = old.read(root / "forecasts.json")
+    labels = old.read(root / "outcomes.json")
+    summary = old.read(root / "results.json")
+    assert allocation["snapshot"] == rb.digest(data.load(panel))
+    actual = outcomes.validate(panel, forecast, labels)
+    assert score.score(allocation, forecast, actual) == summary
+    assert sorted(allocation["cases"].keys() - actual.keys()) == summary["missing"]
+    assert len(forecast["trials"]) == 8
+    for key, trial in forecast["trials"].items():
+        pct, ask_price, think_price = key.split("/")
+        n = len(allocation["cases"])
+        assert trial["cap"] == n * int(pct) // 100
+        methods = summary["trials"][key]["methods"]
+        for arm, code in trial["methods"].items():
+            info = methods[arm]
+            path = forecast["paths"][code]
+            paid = path["asks"]
+            rethought = path["rethink"]
+            assert len(paid) == info["extra"] <= trial["cap"]
+            assert len(rethought) == info["rethink"]
+            assert len(set((k, d) for k, d, _ in paid)) == len(paid)
+            assert len(paid) + n == info["total"]
+            mae = mean(abs(D(forecast["cases"][k]["eps"][code]) - y) for k, y in actual.items())
+            cost = (D(ask_price) * len(paid) + D(think_price) * len(rethought)) / n
+            assert fmt(mae) == info["mae"] and fmt(mae + cost) == info["adjusted"]
+        assert methods["v278"]["extra"] == methods["terminal"]["extra"]
+        assert methods["v278"]["rethink"] == 0 and methods["rethink_only"]["extra"] == 0
+        if "equal" in methods:
+            assert methods["equal"]["extra"] == methods["joint"]["extra"]
+    labels["forecast"] = "0" * 64
+    with pytest.raises(ValueError, match="cohort"):
+        outcomes.validate(panel, forecast, labels)
+
+
+def test_followup_uses_same_raw_archive_and_different_period():
+    from research.industry.forecast.v27.lock import old
+    from research.industry.forecast.v27.stopping import data as earlier
+
+    original = old.read(earlier.HERE / "fresh" / "screen.json")["cases"]
+    current = old.read(data.folder("followup") / "screen.json")["cases"]
+    assert list(current) == list(original)[: len(current)]
+    for cik, row in current.items():
+        assert row.get("raw_sha256") == original[cik].get("raw_sha256")
+        assert row.get("captured_at") == original[cik].get("captured_at")
+    assert all(x["quarters"][-1]["fp"] == "Q2" for x in data.load("followup").values())
+
+
+def test_figure_matches_both_holdouts_and_followup():
+    from research.industry.forecast.v27.think import chart
+
+    assert chart.render() == (data.HERE / "comparison.svg").read_text(encoding="utf-8")
