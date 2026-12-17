@@ -361,7 +361,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_active(report_id: ReportID, revision: Revision,
                               inputs: ActiveRequest | None = None) -> dict[str, Any]:
-        """List gaps and checks or simulate a quarterly forecast offline. Choose v22 (one signal), v23 or v24. V24 starts with revenue and supports a peer pool and optional annual valuation assumptions."""
+        """List gaps and checks or simulate a quarterly forecast offline. Choose v22 (one signal), v23, v24 or v27. V24 and V27 start with revenue and accept peers and valuation assumptions. V27 weights three estimates and flags shifts using paid fields."""
         path = revision_path(report_id, revision) + "/forecast-translation/active"
         if inputs is None:
             return await request("GET", path)
@@ -377,14 +377,14 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool()
     async def forecast_active_register(report_id: ReportID, revision: Revision, inputs: ActiveRequest,
                                        request_id: str) -> dict[str, Any]:
-        """Recompute and freeze a V22, V23 or V24 forecast. Defaults to historical replay."""
+        """Recompute and freeze a V22, V23, V24 or V27 forecast. Defaults to historical replay."""
         path = revision_path(report_id, revision) + "/forecast-translation/active/register"
         return await post("forecast_active_register", request_id, path, serial(inputs))
 
     @mcp.tool()
     async def forecast_active_resolve(report_id: ReportID, revision: Revision, key: MemoID, snapshot: Snapshot,
                                       request_id: str) -> dict[str, Any]:
-        """Resolve a V22, V23 or V24 forecast with a new, matching SEC quarter snapshot."""
+        """Resolve a V22, V23, V24 or V27 forecast with a new, matching SEC quarter snapshot."""
         path = revision_path(report_id, revision) + f"/forecast-translation/active/{key}/resolve"
         return await post("forecast_active_resolve", request_id, path, serial(snapshot))
 

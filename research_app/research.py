@@ -532,7 +532,7 @@ def render(report):
     else:
         lines.extend(competing.summary_lines(report))
         lines.extend(shortlist_lines(report, cite))
-    if active := report.get("v24") or report.get("v23") or report.get("v22"):
+    if active := report.get("v27") or report.get("v24") or report.get("v23") or report.get("v22"):
         from . import active_forecast
         lines.extend(active_forecast.lines(active))
     lines.extend(enrichment.lines(report.get("v21")))
