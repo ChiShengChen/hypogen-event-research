@@ -90,7 +90,7 @@ def screen(
     )
 
 
-def acquire(cache, slate, agent):
+def acquire(cache, slate, agent, *, window=None):
     cache.mkdir(exist_ok=True, parents=True)
     gate = Lock()
 
@@ -126,7 +126,7 @@ def acquire(cache, slate, agent):
                 else:
                     content = path.read_bytes()
                     captured = datetime.fromtimestamp(path.stat().st_mtime, UTC)
-                    status, book = screen(content, ticker, cik, captured)
+                    status, book = screen(content, ticker, cik, captured, **(window or {}))
                     record.update(raw_sha256=sha256(content).hexdigest(), captured_at=captured.isoformat())
                     if book is not None:
                         if ticker in inputs:
