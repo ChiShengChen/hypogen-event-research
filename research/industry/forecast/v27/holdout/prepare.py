@@ -33,7 +33,7 @@ CUTOFF = "2026-05-31"
 N = 100
 
 
-def make_slate(raw):
+def make_slate(raw, *, offset=0):
     index = json.loads(raw)
     banned = set(old.GROUPS) | {"ASML"}
     ciks = {r["cik"] for r in checked(old.read(previous.LOCK)).values()}
@@ -48,34 +48,34 @@ def make_slate(raw):
         "source": INDEX,
         "sha256": sha256(raw).hexdigest(),
         "excluded_ciks": sorted(ciks),
-        "cases": {c: candidates[c] for c in ranked[:480]},
+        "cases": {c: candidates[c] for c in ranked[offset : offset + 480]},
     }
 
 
-def mask(raw):
+def mask(raw, *, cutoff=CUTOFF):
     # Parse dates before the extractor sees a single XBRL value. Keep numeric text lossless.
     data = json.loads(raw, parse_float=str)
     data["facts"].setdefault("us-gaap", {})
     for taxonomy in data["facts"].values():
         for concept in taxonomy.values():
             for unit, records in concept["units"].items():
-                concept["units"][unit] = [r for r in records if r.get("filed") and r["filed"] <= CUTOFF]
+                concept["units"][unit] = [r for r in records if r.get("filed") and r["filed"] <= cutoff]
     return json.dumps(data, separators=(",", ":")).encode()
 
 
-def screen(raw, ticker, cik, captured):
+def screen(
+    raw, ticker, cik, captured, *, fp="Q1", start=date(2026, 3, 15), end=date(2026, 4, 15), cutoff=CUTOFF
+):
     try:
-        snapshot = extract(mask(raw), ticker, cik, captured)
+        snapshot = extract(mask(raw, cutoff=cutoff), ticker, cik, captured)
     except ValidationError as exc:
         if any(err["type"] == "too_short" and err["loc"] == ("quarters",) for err in exc.errors()):
             return "no_usable_statements", None
         raise
     quarters = sorted(snapshot.quarters, key=lambda q: q.end)
-    event = active.unique(
-        q for q in quarters if q.fp == "Q1" and date(2026, 3, 15) <= q.end <= date(2026, 4, 15)
-    )
+    event = active.unique(q for q in quarters if q.fp == fp and start <= q.end <= end)
     if event is None:
-        return "no_matching_q1", None
+        return "no_matching_" + fp.lower(), None
     quarters = [q for q in quarters if q.filed <= event.filed and q.end <= event.end]
     try:
         current, _, base, past = active.context(quarters, event.published, None)
