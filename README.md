@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V27.5–27.6 · 查完資料後，EPS 該改多少？](research/industry/forecast/v27/holdout/README.md)** · [設定與採信方式](research/industry/forecast/v27/updates/README.md) · [封存預測](research/industry/forecast/v27/holdout/locked.json) · [逐案誤差來源](research/industry/forecast/v27/holdout/bridge.json)。80 家新公司歷史回放，78 家能核對。相同 136 次查證的 EPS 平均絕對誤差，全額 0.9021、歷史採信 0.8860、固定一半 0.8842 美元。主比較的 95% 區間跨零，保留原預設。因果假說可逐筆調整證據採信比例。
+
 **[V27 · 哪些財報數字值得再查？](research/industry/forecast/v27/README.md)** · [同欄位對照](research/industry/forecast/v27/results.json) · [保守追加查證](research/industry/forecast/v27/followup.json) · [配對敏感度](research/industry/forecast/v27/stability.json)。94 案歷史回放中，V27 主策略 EPS 平均絕對誤差 0.5704 美元，V24 為 0.5806。兩版只查營收時分別為 0.5426 和 0.5467，尚未確認穩定優勢。工作台可檢視模型權重、異常訊號和每步核對，預設策略不變。
 
 **[V26 · 用歷史資料估計中間假說](research/industry/forecast/v26/README.md)** · [97 案回放](research/industry/forecast/v26/results.json) · [1,193 次配對敏感度檢查](research/industry/forecast/v26/diagnostic.json)。工作台可分別匯入直接觀測與 SEC 季報，查看前提成立筆數、條件機率、損益增量和單筆配對的影響。94 案 EPS 平均絕對誤差為 0.6967 美元，V24 為 0.5806。保留隨選使用，未更動預設提問及預估策略。
