@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V27 · 哪些財報數字值得再查？](research/industry/forecast/v27/README.md)** · [同欄位對照](research/industry/forecast/v27/results.json) · [保守追加查證](research/industry/forecast/v27/followup.json) · [配對敏感度](research/industry/forecast/v27/stability.json)。94 案歷史回放中，V27 主策略 EPS 平均絕對誤差 0.5704 美元，V24 為 0.5806。兩版只查營收時分別為 0.5426 和 0.5467，尚未確認穩定優勢。工作台可檢視模型權重、異常訊號和每步核對，預設策略不變。
+
 **[V26 · 用歷史資料估計中間假說](research/industry/forecast/v26/README.md)** · [97 案回放](research/industry/forecast/v26/results.json) · [1,193 次配對敏感度檢查](research/industry/forecast/v26/diagnostic.json)。工作台可分別匯入直接觀測與 SEC 季報，查看前提成立筆數、條件機率、損益增量和單筆配對的影響。94 案 EPS 平均絕對誤差為 0.6967 美元，V24 為 0.5806。保留隨選使用，未更動預設提問及預估策略。
 
 **[V25 · 逐步查證 EPS 背後的原因](research/industry/forecast/v25/README.md)** · [六題拆解與兩則模擬](research/industry/forecast/v25/results.json) · [21 家舊預估的每股貢獻](research/industry/forecast/v25/audit.json)。在「財報轉譯」選一則原題，查看各步反證、損益影響與最值得先查的問題。原情境數字命中時，中間機制仍可被推翻。預設隨選使用，原始提問和立場不變。
