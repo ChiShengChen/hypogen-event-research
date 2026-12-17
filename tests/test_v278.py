@@ -262,3 +262,23 @@ def test_replay_conditions_on_successful_prefix_and_prices_missing_proposals_at_
     assert n == 4 and risk == "2" and len(options) == 1
     assert options[0]["driver"] == "gross_margin" and options[0]["support"] == 3
     assert options[0]["gain_eps"] == "0.75"
+
+
+@pytest.mark.parametrize("panel", ["fresh", "temporal"])
+def test_exploratory_second_step_control_uses_only_first_answer(panel):
+    from research.industry.forecast.v27.stopping import diagnostics
+
+    root = data.HERE / panel
+    reuse = diagnostics.describe(panel)
+    assert reuse == old.read(root / "reuse.json")
+    primary = old.read(root / "results.json")["budgets"]["100"]["0.01"]["methods"]
+    assert reuse["status"] == "post_hoc_fixed_slots"
+    assert reuse["methods"]["paid"]["mae"] == primary["adaptive"]["mae"]
+    assert reuse["methods"]["once"]["mae"] == primary["stop"]["mae"]
+    assert reuse["methods"]["reuse"]["extra"] == primary["adaptive"]["distinct"]
+    forecasts = old.read(root / "forecasts.json")["cases"]
+    for issuer, item in reuse["cases"].items():
+        case = forecasts[issuer]
+        anchor = D(case["anchor_eps"])
+        full = D(case["adaptive"][0]["answer"]["full_eps"])
+        assert abs(D(item["reuse"]) - (anchor + 3 * full) / 4) <= D(".00000001")
