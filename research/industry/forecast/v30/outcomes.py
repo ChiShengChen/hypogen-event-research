@@ -47,7 +47,10 @@ def recover(job):
 
 
 def validate(panel, lock, labels):
-    inputs = load(panel)
+    return validate_rows(load(panel), lock, labels)
+
+
+def validate_rows(inputs, lock, labels):
     rows = checked(labels)
     if (
         labels["forecast"] != digest(lock)

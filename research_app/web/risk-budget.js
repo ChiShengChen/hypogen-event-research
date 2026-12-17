@@ -1,6 +1,6 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
 export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
-  const panel = fold(root, "V30 · 分配追加查證預算與檢查去年同期基準");
+  const panel = fold(root, "V31 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
   files.multiple = true;
@@ -29,6 +29,12 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     price.max = "99999999.99999999";
     price.step = "0.00000001";
   }
+  const guards = {
+    off: "維持原本查證方式", downside: "先評估風險，再重排欄位（V31）", veto: "只檢查原首選，不改查其他欄位"
+  };
+  const guard = input(controls, "batch-guard", "追加查證風險控制", "off", "", guards);
+  const guardHelp = node("p", "先模擬在類似的歷史季度，追加欄位相對停手或重估會多錯多少。取最差兩成對平均誤差的貢獻，從預期改善扣除。扣除風險與成本後，優於原選擇才追加。", "small");
+  panel.append(guardHelp);
   const modes = {
     unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算",
     adaptive: "依異常延續幅度調整（V29）", seasonal: "比較同財季與特殊損益（V30）"
@@ -41,9 +47,10 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
   const canStop = () => ["stop", "adaptive", "think_or_ask"].includes(policy.value);
   const help = node("p", "比較查新欄位與重估已讀數字各能減少多少誤差，再扣除各自成本。若都不划算就停手。重估不占查證名額，執行後不再追問該公司。", "small");
   panel.append(help);
-  policy.onchange = baseline.onchange = () => {
+  policy.onchange = baseline.onchange = guard.onchange = () => {
     const enabled = policy.value === "think_or_ask";
-    baseline.parentElement.hidden = !enabled;
+    guard.parentElement.hidden = baseline.parentElement.hidden = !enabled;
+    guardHelp.hidden = !enabled || guard.value === "off";
     info.hidden = source.parentElement.hidden = !enabled || baseline.value === "unchanged";
     info.textContent = baseline.value === "tagged"
       ? "只採用去年同期同份申報的減損、處分或停業損益。缺附件的公司保留原估，仍顯示淨利率試算。"
@@ -69,6 +76,29 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       Math.round(100 * Number(d.candidate.weight)) + "%";
     return ({failed: "查證失敗，保留原估", limit: "已查兩項", no_anchor: "無可用營收試算",
       unsupported: "無可用重估", keep: "停手，保留目前估計"})[d.reason] || "停手";
+  }
+  function showGuard(box, options, check, stage) {
+    if (!check || !options?.length) return;
+    const old = options.find(row => row.original_rank === 1);
+    const best = options[0];
+    const heading = stage ? "第一次追加後" : "讀取營收後";
+    const why = check.blocked ? "扣除風險後不再值得追加"
+      : Number(check.surplus_eps) <= 0 ? "原本就未超過門檻"
+      : check.changed ? "改由其他欄位競爭名額" : "原首選仍可競爭名額";
+    box.append(node("h4", heading + " · " + why),
+      fields([["原首選", old.label], ["評估後首選", best.label],
+        ["原首選淨改善", money(check.raw_surplus_eps)], ["評估後最佳淨改善", money(check.surplus_eps)]]));
+    const details = fold(box, "查證前的風險試算（美元／股）");
+    for (const row of options) {
+      const d = row.downside;
+      details.append(node("h4", row.label + " · 原第 " + row.original_rank + " 順位"), fields([
+        ["預期改善", money(row.gain_eps)], ["最差兩成平均新增誤差", money(d.tail_eps)],
+        ["風險扣減", money(d.penalty_eps)], ["扣減後預期改善", money(row.adjusted_gain_eps)],
+        ["與停手或重估相比的淨改善", money(row.surplus_eps)], ["歷史變差筆數", d.worse + " / " + d.history],
+        ["無法套用的歷史提案", String(d.missing)]
+      ]));
+    }
+    details.append(node("p", "淨改善已扣除風險、查證成本及放棄停手或重估的代價。歷史筆數未加權，風險扣減按相似度加權。", "small"));
   }
   const itemNames = {
     GoodwillImpairmentLoss: "商譽減損", AssetImpairmentCharges: "資產減損",
@@ -194,10 +224,16 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       if (r.rethought != null) {
         view.append(fields([["重估公司", String(r.rethought)], ["重估成本（美元／股）", money(r.rethink_cost_eps)]]));
       }
+      if (r.acquisition_guard) view.append(fields([
+        ["查證風險控制", guards[r.acquisition_guard]], ["因風險未過門檻的提案", String(r.blocked_bids)],
+        ["改查其他欄位的次數", String(r.substituted)]
+      ]));
       const stops = {alternative: "追加查證扣除成本後，未優於停手或重估", budget: "已達上限", cost: "最佳候選未超過門檻", exhausted: "沒有仍可查證的候選"};
       const next = r.next_action;
       view.append(fields([["停止原因", stops[r.stopped]], ["查證門檻", money(r.cost_eps)],
         ["下一順位（未查）", next ? next.issuer + " · " + next.label + " · 預期改善 " + money(next.gain_eps) : "無"]]));
+      if (next?.downside) view.append(fields([
+        ["風險扣減", money(next.downside.penalty_eps)], ["扣減後預期改善", money(next.adjusted_gain_eps)]]));
       if (next?.fallback) view.append(fields([
         ["不再追加時", alternative(next.fallback)], ["追加的相對淨改善", money(next.surplus_eps)]]));
       if (r.steps.length) {
@@ -208,6 +244,8 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
             money(step.before_eps) + " → " + money(a.eps));
           line.append(fields([["查證依據", step.check], ["預期改善", money(step.gain_eps)],
             ["歷史支持筆數", String(step.support)], ["全額試算 EPS", a.applied ? money(a.full_eps) : "無法套用"]]));
+          if (step.downside) line.append(fields([
+            ["風險扣減", money(step.downside.penalty_eps)], ["扣減後預期改善", money(step.adjusted_gain_eps)]]));
           if (step.fallback) line.append(fields([["不查新欄位時", alternative(step.fallback)],
             ["不查新欄位的淨改善", money(step.fallback.net_eps)], ["追加的相對淨改善", money(step.surplus_eps)]]));
           if (a.failure) line.append(node("p", a.failure + "，已計一次並保留查前值。", "notice"));
@@ -244,6 +282,12 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         if (d.candidate) detail.append(fields([["重估依據", d.candidate.label + " · 歷史支持 " +
           d.candidate.support + " 筆"], ["重估預期改善", money(d.candidate.gain_eps)]]));
       }
+      if (item.guard_checks?.length) {
+        showGuard(detail, item.candidates, item.guard_checks[0], 0);
+        if (item.guard_checks.length > 1) {
+          showGuard(detail, r.steps[item.followups[0] - 1].next_candidates, item.guard_checks[1], 1);
+        }
+      }
       if (item.no_extra?.extra_attempts) {
         const alt = item.no_extra;
         detail.append(node("h4", "追加查證改變了多少？"), fields([
@@ -276,6 +320,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       if (body.policy === "think_or_ask") {
         if (!rethinkCost.value || !rethinkCost.checkValidity()) throw Error("重估成本請填非負數，最多八位小數。");
         body.rethink_cost_eps = rethinkCost.value;
+        if (guard.value !== "off") body.acquisition_guard = guard.value;
         if (baseline.value !== "unchanged") {
           body.baseline_mode = baseline.value;
           body.compare_reuse = true;

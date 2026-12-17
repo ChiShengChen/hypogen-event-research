@@ -77,7 +77,12 @@ def screen_one(job):
 def collect(panel, cache, workers, *, screen=screen_one):
     source = (cache / "tickers.json").read_bytes()
     names = slates(source)[panel]
-    root = HERE / panel
+    screen_slate(HERE / panel, panel, cache, source, names, workers, screen)
+    load(panel)
+
+
+def screen_slate(root, panel, cache, source, names, workers, screen=screen_one):
+    """Persist the same filing-date mask for a caller-supplied, frozen issuer list."""
     root.mkdir(exist_ok=True)
     manifest = root / "screen.json"
     prior = checked(old.read(manifest)) if manifest.exists() else {}
@@ -97,7 +102,7 @@ def collect(panel, cache, workers, *, screen=screen_one):
         manifest, dict(index=sha256(source).hexdigest(), panel=panel, fingerprint=digest(logs), cases=logs)
     )
     save_inputs(dict(cases=inputs), root / "inputs")
-    if load(panel) != inputs:
+    if read_inputs(root, logs) != inputs:
         raise ValueError("Masked records changed")
 
 
@@ -137,7 +142,10 @@ def validate_input(key, item, info, cik, spec):
 
 
 def load(panel):
-    names = screen_log(panel)
+    return read_inputs(HERE / panel, screen_log(panel))
+
+
+def read_inputs(root, names):
     expected = {}
     for cik, info in names.items():
         if info["status"] not in ("screened", "unavailable") or (
@@ -150,7 +158,7 @@ def load(panel):
                     raise ValueError("Repeated selected event")
                 expected[e["key"]] = cik, e
     cases = {}
-    for path in sorted((HERE / panel / "inputs").glob("*.json"), key=lambda p: int(p.stem)):
+    for path in sorted((root / "inputs").glob("*.json"), key=lambda p: int(p.stem)):
         rows = old.read(path)["cases"]
         if cases.keys() & rows.keys():
             raise ValueError("Duplicate event")
