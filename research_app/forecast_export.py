@@ -408,9 +408,12 @@ def workbook(report, forecasts, active_records=(), causal_records=(), historical
                         ],
                     )
     if active_records:
+        def number(value):
+            return Decimal(value) if value is not None else None
+
         versions = {entry["forecast"]["version"] for entry in active_records}
         active = book.create_sheet(f"V{min(versions)} 查證" if len(versions) == 1 else "財報查證")
-        for version in sorted(versions & {23, 24}):
+        for version in sorted(versions & {23, 24, 27}):
             steps = book.create_sheet(f"V{version} 步驟")
             append(steps, [
                 "標的", "財季", "登記號碼", "順序", "指標", "觀察年變化", "查前 EPS", "查後 EPS",
@@ -442,23 +445,21 @@ def workbook(report, forecasts, active_records=(), causal_records=(), historical
             for row in steps.iter_rows(min_row=2):
                 for cell in row:
                     cell.alignment = Alignment(vertical="top", wrap_text=True)
-        if 24 in versions:
-            economic = book.create_sheet("V24 費用與區間")
+        for version in sorted(versions & {24, 27}):
+            economic = book.create_sheet(f"V{version} 費用與區間")
             append(economic, [
                 "標的", "登記號碼", "費用彈性", "費用來源", "其他樣本", "同業樣本", "自身樣本", "EPS 下緣",
                 "EPS 上緣", "方向", "暫不判斷原因", "實績在區間", "股數相對基期", "同淨利換用當季股數",
                 "EPS 減共識中點", "達標費用", "估值狀態", "說明",
             ])
-            prices = book.create_sheet("V24 估值敏感度")
+            prices = book.create_sheet(f"V{version} 估值敏感度")
             append(prices, [
                 "標的", "登記號碼", "年度期末", "年度基準 EPS", "年稀釋股數", "情境", "單季 EPS",
                 "年度 EPS 差", "修正年度 EPS", "假設本益比", "情境價值", "價值變動", "狀態", "假設依據",
             ])
-            def number(value):
-                return Decimal(value) if value is not None else None
             for entry in active_records:
                 f = entry["forecast"]
-                if f["version"] != 24:
+                if f["version"] != version:
                     continue
                 fit, bounds = f["elasticity"], f["interval"] or {}
                 share, val = f.get("share_basis", {}), f["sensitivity"]
@@ -491,6 +492,41 @@ def workbook(report, forecasts, active_records=(), causal_records=(), historical
                 for row in sheet.iter_rows(min_row=2):
                     for cell in row:
                         cell.alignment = Alignment(vertical="top", wrap_text=True)
+        if 27 in versions:
+            routes = book.create_sheet("V27 模型權重")
+            append(routes, [
+                "標的", "登記號碼", "步驟", "指標", "配對數", "費用彈性權重", "直接延續權重", "歷史幅度權重",
+                "彈性 EPS", "延續 EPS", "歷史 EPS", "合併 EPS", "延續機率", "同向樣本數", "幅度倍率",
+                "異常訊號", "待查原因", "延續核對", "Brier", "追加查證條件",
+            ])
+            for entry in active_records:
+                f = entry["forecast"]
+                if f["version"] != 27:
+                    continue
+                for step in f["steps"]:
+                    route = step["routing"]
+                    if not step["applied"] or not route:
+                        continue
+                    driver = step["driver"]
+                    node = route["nodes"][driver]
+                    actual = entry.get("actual", {}).get("continuation", {}).get(driver, {})
+                    names = ("elasticity", "carry", "history")
+                    append(routes, [
+                        f["issuer"], entry["id"], step["number"], step["label"], route["support"],
+                        *(number(route["weights"][k]) for k in names),
+                        *(number(route["eps"][k]) for k in names), number(step["after"]),
+                        number(node.get("probability")), node.get("k"), number(node.get("multiplier")),
+                        "、".join(node["flags"]), node["check"],
+                        actual.get("continued") if actual.get("eligible") else None, number(actual.get("brier")),
+                        "穩健" if f.get("followup") == "stable" else "預期淨改善",
+                    ])
+            finish(routes, [14, 36, 10, 18, 14, 16, 16, 16, 16, 16, 16, 16, 16, 14, 14, 28, 48, 16, 16, 18])
+            routes.auto_filter.ref = routes.dimensions
+            for row in routes.iter_rows(min_row=2):
+                for cell in row:
+                    cell.alignment = Alignment(vertical="top", wrap_text=True)
+                    if cell.column in (6, 7, 8, 13):
+                        cell.number_format = "0.00%"
         append(active, ["標的", "財季", "用途", "原題", "優先查證", "損益翻轉", "科目", "基準", "試算",
                         "實績", "實績減試算", "來源", "實績來源", "登記號碼", "登記時間"])
         for entry in active_records:

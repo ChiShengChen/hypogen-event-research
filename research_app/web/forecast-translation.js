@@ -1,6 +1,6 @@
 import { causalForecast } from "./causal.js?v=2";
 import { historicalSEC } from "./historical.js?v=1";
-import { activeForecast } from "./active-forecast.js?v=3";
+import { activeForecast } from "./active-forecast.js?v=4";
 const labels = { revenue: "營收", gross_margin: "毛利率", gross_profit: "毛利", operating_income: "營業利益",
   eps: "稀釋 EPS" };
 const allLabels = { ...labels, net_income: "淨利", opex: "營業費用" };

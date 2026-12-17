@@ -10,7 +10,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
   function economicSummary(box, p, actual) {
     const fit = p.elasticity;
     const count = Object.values(fit.levels).map(item => item.n).join(" / ");
-    const mode = {observed_yoy: "已用查到的年差替代", elasticity: "依營收成長與彈性估算", prior_year: "沿用去年同期"};
+    const mode = {routed: "由有效模型加權推估", observed_yoy: "已用查到的年差替代", elasticity: "依營收成長與彈性估算", prior_year: "沿用去年同期"};
     const sensitivity = p.sensitivity;
     const range = p.interval;
     box.append(fields([["暫不判斷的原因", p.deferred_reason],
@@ -34,13 +34,54 @@ export async function activeForecast(area, { path, request, node, fields, input,
       }
     } else box.append(node("p", sensitivity.notice, "small"));
   }
+  const pct = n => (Number(n) * 100).toLocaleString("zh-TW", {maximumFractionDigits: 2}) + "%";
+  function showRoute(box, routing, actual) {
+    if (!routing) return;
+    const names = {elasticity: "費用彈性", carry: "直接延續", history: "歷史幅度"};
+    const topics = {revenue: "營收", gross_margin: "毛利率", opex: "營業費用", tax_rate: "有效稅率"};
+    const flags = {issuer_shift: "公司近期改變", industry_shift: "同業變化", event_outlier: "本季偏離歷史"};
+    box.append(node("h4", "模型權重與各自的 EPS"),
+      fields(Object.entries(names).map(([key, label]) => [label,
+        routing.eps[key] == null ? "無有效試算" : pct(routing.weights[key]) + " · " + routing.eps[key] + " 美元"])),
+      node("p", "採用本公司 " + routing.support + " 組較早配對估計權重。先加權各項增量，再重算損益表。", "small"));
+    for (const [key, item] of Object.entries(routing.nodes)) {
+      const labels = item.flags.map(f => flags[f]);
+      const summary = topics[key] + (labels.length ? " · " + labels.join("、") : "");
+      if (item.check) box.append(node("p", summary + "。" + item.check, "notice"));
+      const detail = fold(box, summary + " · 估計依據");
+      const score = actual?.continuation?.[key];
+      const unit = key === "opex" ? "年差占去年同季營收" : key === "revenue" ? "年增率" : "年差（百分點）";
+      const signal = x => key === "revenue" || key === "opex" ? pct(x) : (Number(x) * 100).toFixed(3);
+      detail.append(fields([[unit, signal(item.signal)], ["調整後", signal(item.adjusted)],
+        ["公司歷史中位數", item.center == null ? null : signal(item.center)],
+        ["可比同業家數", String(item.industry_pairs)],
+        ["公司同向／可判讀", item.n == null ? null : item.k + " / " + item.n],
+        ["其他公司同向／可判讀", item.peer_n == null ? null : item.peer_k + " / " + item.peer_n],
+        [key === "gross_margin" ? "營收延續時的延續機率" : "方向延續機率",
+          item.probability == null ? null : pct(item.probability)],
+        ["幅度樣本／收縮後倍率", item.ratios == null ? null : item.ratios + " 筆 · " + item.multiplier + " 倍"],
+        ["延續機率核對", !score ? null : score.brier == null ? "前提或資料不足，略過" :
+          (score.continued ? "延續" : "未延續") + " · Brier " + score.brier]]));
+    }
+  }
   function timeline(box, p, actual) {
     if (p.version < 23 || !p.rows) return;
     const target = p.target_kind === "consensus" ? "共識中點" : "去年同期模型";
     box.append(node("h3", "V" + p.version + " · " + p.queries + " / " + p.budget + " 項查證"),
       fields([[target + " EPS", p.target_eps + " ± " + p.band_eps + " 美元"],
         ["試算判斷", verdicts[p.verdict]], ["累計成本假設", p.total_cost_eps + " 美元／股"]]));
-    if (p.version === 24) economicSummary(box, p, actual);
+    if (p.version === 27) {
+      if (p.followup === "stable") box.append(node("p",
+        "穩健追加查證。逐一移除公司或單筆紀錄後，取最低預期淨改善。" +
+        (p.tax_anchor ? "" : "基準季稅率不足，已排除稅率。"), "small"));
+      showRoute(box, p.routing, actual);
+      if (p.remaining_ranking.length) {
+        const next = fold(box, "其餘查證的預期淨改善");
+        next.append(node("p", "依目前已查項目回放。每股誤差改善扣掉成本後，仍受預算和方向判斷限制。", "small"),
+          fields(p.remaining_ranking.map(r => [r.label, r.net_eps + " 美元／股"])));
+      }
+    }
+    if (p.version === 24 || p.version === 27) economicSummary(box, p, actual);
     for (const step of p.steps) {
       const choice = step.ranking[0];
       const value = step.value;
@@ -51,6 +92,9 @@ export async function activeForecast(area, { path, request, node, fields, input,
       record.append(node("p", step.question), fields([["查到的年變化", change],
         ["歷史樣本", String(choice.support ?? p.history.length) + " 組"],
         ["淨改善估計", choice.net_eps + " 美元／股"], ["本步判斷", verdicts[step.verdict]]]));
+      if (choice.deletions) record.append(fields([
+        ["完整樣本改善", choice.full_gain_eps + " 美元／股"],
+        ["逐次移除", choice.deletions + (choice.unit === "company" ? " 家公司" : " 筆配對")]]));
       if (step.interval) record.append(node("p", "本步歷史範圍 " + step.interval.low + " ～ " + step.interval.high + " 美元。"));
       if (actual && step.applied) record.append(node("p", "下季核對　" + directions[actual.driver_directions[step.driver]]));
     }
@@ -61,7 +105,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
     if (p.question) box.append(node("p", p.stop, "notice"));
     if (actual) box.append(node("p", "實績" + verdicts[actual.actual_verdict] + (actual.verdict_hit == null ? "，原試算未判方向。" : actual.verdict_hit ? "，判斷命中。" : "，判斷未命中。")));
   }
-  const auto = report.v24 || report.v23 || report.v22;
+  const auto = report.v27 || report.v24 || report.v23 || report.v22;
   if (auto) {
     area.append(node("p", auto.question || auto.stop));
     if (auto.rows) {
@@ -109,7 +153,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
   box.append(node("p", "載入與標的 " + report.target +
     " 相符的 SEC 季報快照。系統以歷史 EPS 誤差改善排序，可提早停止。"));
   const strategy = input(box, "strategy", "查證方式", "v22", "",
-    {v22: "V22 · 最多一項", v23: "V23 · 依已查數字繼續追問", v24: "V24 · 營收、費用彈性與估值"});
+    {v22: "V22 · 最多一項", v23: "V23 · 依已查數字繼續追問", v24: "V24 · 營收、費用彈性與估值",
+      v27: "V27 · 歷史權重、變化偵測與追加查證"});
   const limits = node("div");
   box.append(limits);
   const budget = input(limits, "budget", "最多查幾項", "4", "", {0:"0", 1:"1", 2:"2", 3:"3", 4:"4"});
@@ -118,6 +163,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
   const policy = node("p", "", "small");
   const extra = node("div");
   limits.append(policy, extra);
+  const followup = input(extra, "v27-followup", "追加查證條件", "expected", "",
+    {expected: "預期淨改善為正", stable: "逐一刪除公司後，淨改善仍為正（探索）"});
   const peers = input(extra, "peer_pool", "參考公司 JSON（選填，留空只用本公司）", "", "file");
   peers.accept = "application/json,.json";
   const assumptions = fold(extra, "年度估值假設（選填）");
@@ -181,10 +228,13 @@ export async function activeForecast(area, { path, request, node, fields, input,
     invalidate();
     run.replaceChildren();
     limits.hidden = strategy.value === "v22";
-    extra.hidden = strategy.value !== "v24";
+    extra.hidden = !["v24", "v27"].includes(strategy.value);
+    followup.parentElement.hidden = strategy.value !== "v27";
     budget.value = extra.hidden ? "4" : "2";
     policy.textContent = extra.hidden ? "第一項沿用 V22，缺資料也計一次。" :
       "有預算就先查一次營收，成本門檻用於後續查證。歷史誤差範圍跨越門檻時暫不判方向。";
+    if (strategy.value === "v27") policy.textContent =
+      "先查營收，再估計追加查證能減少多少誤差。預設上限兩項，無可比數字也計費。只讀取快照，異常原因需另查。";
     button(run, limits.hidden ? "選一項查證並試算" : "逐步查證並試算", simulate);
   }
   strategy.onchange = configure;
@@ -198,7 +248,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
       if (current !== epoch) return;
       if (strategy.value !== "v22") Object.assign(payload,
         {strategy: strategy.value, budget: Number(budget.value), material_eps: band.value});
-      if (strategy.value === "v24") {
+      if (["v24", "v27"].includes(strategy.value)) {
+        if (strategy.value === "v27") payload.followup = followup.value;
         if (peers.files.length) payload.pool = await load(peers);
         if (current !== epoch) return;
         const inputs = [year, annual, shares, pe, note];
