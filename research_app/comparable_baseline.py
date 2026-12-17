@@ -114,6 +114,20 @@ def check(book, event, base, record):
     )
 
 
+def no_extra(result, row, shift):
+    """Replay the initial fallback stored *before* any follow-up. No reader or new observation."""
+    paid = row["followups"]
+    action = result["steps"][paid[0] - 1]["fallback"] if paid else row["decision"]
+    alternative = D(action["eps"]) + D(shift)
+    return {
+        "action": action["action"],
+        "before_baseline": action["eps"],
+        "eps": fmt(alternative),
+        "extra_attempts": len(paid),
+        "effect_eps": fmt(D(row["eps"]) - alternative),
+    }
+
+
 def apply(result, batch, readers):
     """Keep the original final action intact. A separate sensitivity changes the level only once."""
     mode = batch.baseline_mode
@@ -128,6 +142,8 @@ def apply(result, batch, readers):
             for name in ("statistical", "tagged"):
                 audit[name + "_eps"] = fmt(D(row["eps"]) + D(audit[name + "_delta"]))
             row.update(baseline=audit, eps=audit[mode + "_eps"])
+            if batch.compare_reuse:
+                row["no_extra"] = no_extra(result, row, audit[mode + "_delta"])
     audits = {k: v["baseline"] for k, v in result["cases"].items()}
     result.update(
         version="28",

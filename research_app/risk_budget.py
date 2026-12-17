@@ -6,7 +6,7 @@ from decimal import localcontext
 from random import Random
 from typing import Literal
 
-from pydantic import AwareDatetime, Field, model_validator
+from pydantic import AwareDatetime, Field, StrictBool, model_validator
 
 from . import active_forecast as active
 from . import adaptive_routing as route
@@ -45,6 +45,7 @@ class Batch(Schema):
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     baseline_mode: Literal["unchanged", "statistical", "tagged"] = "unchanged"
+    compare_reuse: StrictBool = False
     base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
 
@@ -59,7 +60,7 @@ class Batch(Schema):
             raise ValueError("只有重估策略能設定重估成本")
         if self.baseline_mode != "unchanged" and self.policy != "think_or_ask":
             raise ValueError("基準檢查限停手、重估或查新欄位策略使用")
-        if self.base_filings and self.baseline_mode == "unchanged":
+        if (self.base_filings or self.compare_reuse) and self.baseline_mode == "unchanged":
             raise ValueError("請先啟用基準檢查")
         if not self.base_filings.keys() <= {book.issuer for book in self.snapshots}:
             raise ValueError("基準科目含未選取的公司")

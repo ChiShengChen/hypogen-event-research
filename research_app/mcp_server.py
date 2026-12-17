@@ -381,6 +381,8 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         prior-year net margin after the decision. Tagged mode (tagged) also requires a
         matching item in base_filings keyed by issuer. Missing records leave that estimate
         unchanged. Original and scenario EPS are retained in each case's baseline.
+        Set compare_reuse=true in either V28 mode for a no_extra estimate from the initial
+        fallback with the same correction. Its effect_eps is final minus no_extra EPS.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"

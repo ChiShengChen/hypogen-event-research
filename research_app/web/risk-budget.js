@@ -169,6 +169,14 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         if (d.candidate) detail.append(fields([["重估依據", d.candidate.label + " · 歷史支持 " +
           d.candidate.support + " 筆"], ["重估預期改善", money(d.candidate.gain_eps)]]));
       }
+      if (item.no_extra?.extra_attempts) {
+        const alt = item.no_extra;
+        detail.append(node("h4", "追加查證改變了多少？"), fields([
+          ["若不追加", alt.action === "rethink" ? "重估已讀營收" : "保留營收試算"],
+          ["不追加 EPS", money(alt.eps)], ["追加後 EPS", money(item.eps)],
+          ["兩者差額", money(alt.effect_eps)]
+        ]), node("p", "兩者使用相同的基準修正。差額表示預測改變多少，仍須等實績才能核對準確度。", "small"));
+      }
       if (audit) showBaseline(detail, audit, r.baseline_mode);
       if (!item.anchor_applied) detail.append(node("p", "營收試算未能套用，沿用基準。", "notice"));
       if (next?.failure) detail.append(node("p", next.failure + "，名額已計入，保留原估。", "notice"));
@@ -195,6 +203,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         body.rethink_cost_eps = rethinkCost.value;
         if (baseline.value !== "unchanged") {
           body.baseline_mode = baseline.value;
+          body.compare_reuse = true;
           if (source.files.length) body.base_filings = JSON.parse(await source.files[0].text());
         }
       }

@@ -210,7 +210,7 @@ def test_read_only_mcp_rest_and_source_validation(tmp_path):
     db = Store(tmp_path / "v28.sqlite")
     rid = db.create(Event(event_text="檢查基準", research_target="CNC", as_of=AT), Fixture())["report_id"]
     before = db.revision(rid, 1)
-    payload = batch().model_dump(mode="json")
+    payload = batch(compare_reuse=True).model_dump(mode="json")
     endpoint = f"/reports/{rid}/revisions/1/forecast-translation/active/allocate"
     with TestClient(create_app(db, Fixture())) as api:
         response = api.post(endpoint, json=payload)
@@ -226,7 +226,7 @@ def test_read_only_mcp_rest_and_source_validation(tmp_path):
         )
         return result
 
-    assert asyncio.run(invoke()) == response.json() == rb.run(batch(), AT)
+    assert asyncio.run(invoke()) == response.json() == rb.run(batch(compare_reuse=True), AT)
     assert before == db.revision(rid, 1)
 
 
@@ -301,3 +301,61 @@ def test_annual_groups_cluster_repeated_issuers_and_keep_missing_targets_out():
     matched = next(item for item in rows.values() if "loss" in item)
     with pytest.raises(ValueError, match="Repeated"):
         score.summarize([matched, matched])
+
+
+@pytest.mark.parametrize("mode", ["statistical", "tagged"])
+@pytest.mark.parametrize("cap,price", [(0, "0"), (1, "0"), (12, "0"), (12, "0.003")])
+def test_no_extra_counterfactual_matches_an_independent_zero_budget_replay(mode, cap, price, monkeypatch):
+    options = dict(baseline_mode=mode, cost_eps="0", rethink_cost_eps=price)
+    control = rb.run(batch(additional_budget=0, **options), AT)
+    base = rb.run(batch(additional_budget=cap, **options), AT)
+    calls = []
+    original = rb.seq.signal
+
+    def spy(event, prior, driver):
+        if any(event.accession == b["quarters"][-1]["accession"] for b in BOOKS):
+            calls.append((event.accession, driver))
+        return original(event, prior, driver)
+
+    monkeypatch.setattr(rb.seq, "signal", spy)
+    result = rb.run(batch(compare_reuse=True, additional_budget=cap, **options), AT)
+    assert result["queries"] == len(calls) == len(set(calls)) == base["queries"]
+    assert result["steps"] == base["steps"]
+    if cap:
+        assert result["allocated"] > 0
+    for key, item in result["cases"].items():
+        alt = item["no_extra"]
+        assert alt["eps"] == control["cases"][key]["eps"]
+        assert alt["action"] == control["cases"][key]["decision"]["action"]
+        assert alt["extra_attempts"] == len(item["followups"])
+        assert D(alt["effect_eps"]) == D(item["eps"]) - D(alt["eps"])
+        assert "no_extra" not in base["cases"][key]
+
+
+def test_compare_reuse_is_explicit_and_specific_to_v28():
+    with pytest.raises(ValidationError):
+        batch(compare_reuse="false")
+    with pytest.raises(ValidationError):
+        batch(baseline_mode="unchanged", base_filings={}, compare_reuse=True)
+
+
+def test_control_costs_include_failed_or_unmatched_and_chart_matches():
+    from research.industry.forecast.v28 import chart, controls
+
+    report = data.old.read(data.HERE / "controls.json")
+    assert report["status"] == "post_hoc"
+    for p in data.ROTATED:
+        assert controls.evaluate([controls.rows(p)]) == report["cases"][p]
+    for group, panels in (("scheduled_2025", data.STRESS), ("extension", data.EARLIER)):
+        summary = data.old.read(data.HERE / "summary.json")[group]
+        assert summary["unmatched_reads"] > 0
+        assert report["cases"][group]["extra_cost_per_eligible"] == rb.fmt(
+            D(".01") * summary["extra_reads"] / summary["eligible"]
+        )
+    assert chart.render() == (data.HERE / "comparison.svg").read_text(encoding="utf-8")
+
+
+def test_workbench_reference_pool_matches_the_frozen_study():
+    peers = data.old.read(data.HERE / "peers.json")
+    assert peers == freeze.pool().model_dump(mode="json")
+    assert rb.digest(peers) == freeze.frozen("rotation1")["config"]["peers"]
