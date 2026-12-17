@@ -12,6 +12,7 @@ from . import active_forecast as active
 from . import adaptive_routing as route
 from . import economic_forecast as econ
 from . import sequential_forecast as seq
+from .base_filing import BaseFiling
 from .earnings import EarningsError
 from .earnings_baseline import fmt
 from .economic_inputs import PeerPool
@@ -43,6 +44,8 @@ class Batch(Schema):
     policy: Policy | Literal["stop", "adaptive", "think_or_ask"] = "reserve"
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
+    baseline_mode: Literal["unchanged", "statistical", "tagged"] = "unchanged"
+    base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
 
     @model_validator(mode="after")
@@ -54,6 +57,12 @@ class Batch(Schema):
             raise ValueError("只有可提早停止的策略能設定查證門檻")
         if self.rethink_cost_eps is not None and self.policy != "think_or_ask":
             raise ValueError("只有重估策略能設定重估成本")
+        if self.baseline_mode != "unchanged" and self.policy != "think_or_ask":
+            raise ValueError("基準檢查限停手、重估或查新欄位策略使用")
+        if self.base_filings and self.baseline_mode == "unchanged":
+            raise ValueError("請先啟用基準檢查")
+        if not self.base_filings.keys() <= {book.issuer for book in self.snapshots}:
+            raise ValueError("基準科目含未選取的公司")
         for field in ("cik", "issuer"):
             keys = {getattr(b, field) for b in self.snapshots}
             if len(keys) != len(self.snapshots):
@@ -385,7 +394,12 @@ def run(batch, as_of):
         as_of = batch.cutoff
     cards, readers = prepare(batch, as_of)
     if batch.policy in ("stop", "adaptive", "think_or_ask"):
-        return sequential(batch, as_of, cards, readers)
+        result = sequential(batch, as_of, cards, readers)
+        if batch.baseline_mode != "unchanged":
+            from . import comparable_baseline
+
+            return comparable_baseline.apply(result, batch, readers)
+        return result
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}
     for ticker, card in cards.items():

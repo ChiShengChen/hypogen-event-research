@@ -377,6 +377,10 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         gain <= cost_eps (default 0.01 EPS units). V27.9 think_or_ask compares each extra with
         stopping or reweighting the last paid evidence. Set rethink_cost_eps (default 0) for
         the latter. Reweighting uses no extra read and ends that issuer. No report change or network access.
+        With think_or_ask, baseline_mode defaults to unchanged. V28 statistical bounds the
+        prior-year net margin after the decision. Tagged mode (tagged) also requires a
+        matching item in base_filings keyed by issuer. Missing records leave that estimate
+        unchanged. Original and scenario EPS are retained in each case's baseline.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"
