@@ -49,6 +49,17 @@ def screen_one(job):
     if not path.exists():
         return cik, info, inputs
     raw = path.read_bytes()
+    # An SEC response may contain facts and an entity name but no issuer identifier.
+    # Keep it outside the eligible cohort even when its date metadata looks usable.
+    try:
+        source = json.loads(raw, parse_float=str)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return cik, info, inputs
+    if not isinstance(source, dict) or (
+        source and (str(source.get("cik", "")).zfill(10) != cik or not isinstance(source.get("facts"), dict))
+    ):
+        return cik, info, inputs
+    del source
     at = stamp or datetime.fromtimestamp(path.stat().st_mtime, UTC).isoformat()
     info.update(status="screened", captured_at=at, raw_sha256=sha256(raw).hexdigest())
     for end, filed, accn, fp in candidates(raw, eligible=eligible):
