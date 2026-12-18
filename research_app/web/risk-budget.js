@@ -1,6 +1,6 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
 export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
-  const panel = fold(root, "V31 · 分配追加查證預算與檢查去年同期基準");
+  const panel = fold(root, "V32 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
   files.multiple = true;
@@ -30,10 +30,12 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     price.step = "0.00000001";
   }
   const guards = {
-    off: "維持原本查證方式", downside: "先評估風險，再重排欄位（V31）", veto: "只檢查原首選，不改查其他欄位"
+    off: "維持原本查證方式", calibrated: "依其他公司實績校準查證效益（V32）",
+    downside: "先評估風險，再重排欄位（V31）", veto: "只檢查原首選，不改查其他欄位"
   };
-  const guard = input(controls, "batch-guard", "追加查證風險控制", "off", "", guards);
+  const guard = input(controls, "batch-guard", "追加查證評估", "off", "", guards);
   const guardHelp = node("p", "先模擬在類似的歷史季度，追加欄位相對停手或重估會多錯多少。取最差兩成對平均誤差的貢獻，從預期改善扣除。扣除風險與成本後，優於原選擇才追加。", "small");
+  const riskText = guardHelp.textContent;
   panel.append(guardHelp);
   const modes = {
     unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算",
@@ -50,6 +52,9 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
   policy.onchange = baseline.onchange = guard.onchange = () => {
     const enabled = policy.value === "think_or_ask";
     guard.parentElement.hidden = baseline.parentElement.hidden = !enabled;
+    guardHelp.textContent = guard.value === "calibrated"
+      ? "比較多查一項與立即停手或重估的誤差。只用事件申報日前已公布實績的其他公司，按查證次序、欄位和原估改善分組。少於 12 家時以零計。"
+      : riskText;
     guardHelp.hidden = !enabled || guard.value === "off";
     info.hidden = source.parentElement.hidden = !enabled || baseline.value === "unchanged";
     info.textContent = baseline.value === "tagged"
@@ -77,11 +82,38 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     return ({failed: "查證失敗，保留原估", limit: "已查兩項", no_anchor: "無可用營收試算",
       unsupported: "無可用重估", keep: "停手，保留目前估計"})[d.reason] || "停手";
   }
+  const benefit = x => x.calibration
+    ? "校準後相對改善 " + money(x.calibration.value_eps) : "預期改善 " + money(x.gain_eps);
+  function showCalibration(box, options, check, heading, old, best) {
+    const why = !options.some(x => x.calibration.supported) ? "各組公司數都不足"
+      : check.blocked ? "校準後未超過成本"
+      : Number(check.surplus_eps) <= 0 ? "停手或重估較划算或相同"
+      : Number(check.raw_surplus_eps) <= 0 ? "校準後可競爭名額"
+      : check.changed ? "改由其他欄位競爭名額" : "原首選仍可競爭名額";
+    box.append(node("h4", heading + " · " + why),
+      fields([["原首選", old.label], ["校準後首選", best.label],
+        ["原首選淨改善", money(check.raw_surplus_eps)], ["校準後最佳淨改善", money(check.surplus_eps)]]));
+    const details = fold(box, "查證前的效益校準（美元／股）");
+    const bands = {nonpositive: "零或負值", small: "正值至 0.1%（含）", large: "超過 0.1%"};
+    for (const row of options) {
+      const c = row.calibration;
+      details.append(node("h4", row.label + " · 原第 " + row.original_rank + " 順位"), fields([
+        ["第幾次追加", String(c.stage)], ["原估相對改善", money(c.raw_eps)],
+        ["占基準每股營收", bands[c.band]], ["同組公司數", String(c.issuers)], ["歷史查證次數", String(c.paths)],
+        ["最晚實績申報日", c.latest_filed || "無"], ["事件申報日（不含）", c.cutoff],
+        ["各公司等權平均", money(c.empirical_eps)],
+        ["校準後相對改善", c.supported ? money(c.value_eps) : "不足 12 家，以零計"],
+        ["扣除成本後", money(row.surplus_eps)]
+      ]));
+    }
+    details.append(node("p", "相對改善已計入放棄停手或重估的影響。各公司等權平均再乘以公司數 ÷（公司數＋20），最後扣一次查證成本。淨改善須大於零才有機會分到名額。", "small"));
+  }
   function showGuard(box, options, check, stage) {
     if (!check || !options?.length) return;
     const old = options.find(row => row.original_rank === 1);
     const best = options[0];
     const heading = stage ? "第一次追加後" : "讀取營收後";
+    if (best.calibration) return showCalibration(box, options, check, heading, old, best);
     const why = check.blocked ? "扣除風險後不再值得追加"
       : Number(check.surplus_eps) <= 0 ? "原本就未超過門檻"
       : check.changed ? "改由其他欄位競爭名額" : "原首選仍可競爭名額";
@@ -224,15 +256,20 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       if (r.rethought != null) {
         view.append(fields([["重估公司", String(r.rethought)], ["重估成本（美元／股）", money(r.rethink_cost_eps)]]));
       }
-      if (r.acquisition_guard) view.append(fields([
+      const calibrated = r.acquisition_guard === "calibrated";
+      if (calibrated) view.append(fields([
+        ["查證評估", guards.calibrated], ["校準後未再過門檻", String(r.blocked_bids)],
+        ["校準後新過門檻", String(r.promoted_bids)], ["實際改查其他欄位", String(r.substituted)]
+      ]));
+      else if (r.acquisition_guard) view.append(fields([
         ["查證風險控制", guards[r.acquisition_guard]], ["因風險未過門檻的提案", String(r.blocked_bids)],
         ["改查其他欄位的次數", String(r.substituted)]
       ]));
       const stops = {alternative: "追加查證扣除成本後，未優於停手或重估", budget: "已達上限", cost: "最佳候選未超過門檻", exhausted: "沒有仍可查證的候選"};
-      if (r.acquisition_guard) stops.alternative = "扣除風險與成本後，追加查證未優於停手或重估";
+      if (r.acquisition_guard && !calibrated) stops.alternative = "扣除風險與成本後，追加查證未優於停手或重估";
       const next = r.next_action;
       view.append(fields([["停止原因", stops[r.stopped]], ["查證門檻", money(r.cost_eps)],
-        ["下一順位（未查）", next ? next.issuer + " · " + next.label + " · 預期改善 " + money(next.gain_eps) : "無"]]));
+        ["下一順位（未查）", next ? next.issuer + " · " + next.label + " · " + benefit(next) : "無"]]));
       if (next?.downside) view.append(fields([
         ["風險扣減", money(next.downside.penalty_eps)], ["扣減後預期改善", money(next.adjusted_gain_eps)]]));
       if (next?.fallback) view.append(fields([
@@ -243,7 +280,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
           const a = step.answer;
           const line = fold(trace, "#" + step.step + " " + step.issuer + " · " + step.label + " · EPS " +
             money(step.before_eps) + " → " + money(a.eps));
-          line.append(fields([["查證依據", step.check], ["預期改善", money(step.gain_eps)],
+          line.append(fields([["查證依據", step.check], step.calibration ? ["校準後相對改善", money(step.calibration.value_eps)] : ["預期改善", money(step.gain_eps)],
             ["歷史支持筆數", String(step.support)], ["全額試算 EPS", a.applied ? money(a.full_eps) : "無法套用"]]));
           if (step.downside) line.append(fields([
             ["風險扣減", money(step.downside.penalty_eps)], ["扣減後預期改善", money(step.adjusted_gain_eps)]]));
@@ -253,7 +290,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
           if (a.applied) line.append(node("p", "去年同期 → 本季　" + a.observed.previous + " → " +
             a.observed.current + (a.driver === "opex" ? " 美元" : "（小數）"), "small"));
           if (step.next_candidates.length) line.append(fields(
-            step.next_candidates.map(x => ["重排後 · " + x.label, "預期改善 " + money(x.gain_eps)])));
+            step.next_candidates.map(x => ["重排後 · " + x.label, benefit(x)])));
         }
       }
     }
@@ -274,7 +311,9 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         (next || paid || rethink || changed ? " → " + money(item.eps) : ""));
       detail.append(fields([["事件季", item.period], ["營收年增", money(100 * Number(item.revenue_growth)) + "%"],
         ["歷史風險（美元／股）", money(item.risk_eps)], ["歷史配對數", String(item.history)],
-        [r.acquisition_guard ? "風險評估後首選" : "初始首選", best?.label], ["預期誤差改善（美元／股）", best && money(best.gain_eps)],
+        [best?.calibration ? "校準後首選" : r.acquisition_guard ? "風險評估後首選" : "初始首選", best?.label],
+        best?.calibration ? ["校準後相對改善（美元／股）", money(best.calibration.value_eps)]
+          : ["預期誤差改善（美元／股）", best && money(best.gain_eps)],
         ["查證依據", best?.check], ...(next ? [["全額更新 EPS", money(next.full_eps)]] : []),
         ["本次 EPS", money(item.eps)]]));
       if (d) {
@@ -304,7 +343,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         next.observed.current + " 與 " + next.observed.previous +
         (next.driver === "opex" ? " 美元。" : "（小數）。"), "small"));
       if (item.candidates.length > 1) detail.append(fields(
-        item.candidates.slice(1).map(a => [a.label + "預期改善", money(a.gain_eps) + " 美元／股"])));
+        item.candidates.slice(1).map(a => [a.label, benefit(a) + " 美元／股"])));
     }
   }
   button(panel, "分配並試算", async () => {

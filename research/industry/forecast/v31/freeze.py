@@ -38,9 +38,9 @@ def config(panel, books):
     )
 
 
-def product(item, arm, *, cap=2):
+def product(item, arm, *, cap=2, settings=SETTINGS):
     snapshot = rb.Snapshot.model_validate(item["snapshot"])
-    guard, price = SETTINGS[arm]
+    guard, price = settings[arm]
     batch = rb.Batch(
         snapshots=[snapshot],
         pool=peers(),

@@ -22,12 +22,16 @@ def actual(panel, lock):
 
 
 def recover_all(cache, workers):
-    locks = {p: frozen(p) for p in BLOCKS}
-    screens = {p: screen_log(p) for p in BLOCKS}
-    if screens[BLOCKS[0]].keys() & screens[BLOCKS[1]].keys():
+    recover_blocks(cache, workers, BLOCKS, HERE, frozen, screen_log, inputs)
+
+
+def recover_blocks(cache, workers, panels, directory, load_lock, load_screen, load_inputs):
+    locks = {p: load_lock(p) for p in panels}
+    screens = {p: load_screen(p) for p in panels}
+    if screens[panels[0]].keys() & screens[panels[1]].keys():
         raise ValueError("Issuer overlap")
     for panel, lock in locks.items():
-        books = inputs(panel)
+        books = load_inputs(panel)
         groups = defaultdict(dict)
         for k, item in books.items():
             groups[item["snapshot"]["cik"]][k] = item
@@ -36,7 +40,7 @@ def recover_all(cache, workers):
             rows = {k: v for group in pool.map(previous.recover, jobs) for k, v in group.items()}
         labels = dict(forecast=digest(lock), fingerprint=digest(rows), cases=rows)
         matched = previous.validate_rows(books, lock, labels)
-        persist(HERE / panel / "outcomes.json", labels)
+        persist(directory / panel / "outcomes.json", labels)
         print(panel, len(matched), "of", len(rows), flush=True)
 
 
