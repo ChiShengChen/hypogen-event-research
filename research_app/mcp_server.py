@@ -371,8 +371,10 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_active_allocate(report_id: ReportID, revision: Revision,
                                        inputs: RiskBatch) -> dict[str, Any]:
-        """Offline V27.7 batch replay. Read revenue per issuer and share additional_budget follow-ups.
-        Choose reserve, gain, risk, or seeded random. No report change or network access.
+        """Offline batch replay. Read revenue per issuer and share additional_budget follow-ups.
+        V27.7 uses reserve (default), gain, risk or seeded random. V27.8 stop allows one extra
+        per issuer and adaptive re-ranks after a successful extra for up to two. Both stop when
+        gain <= cost_eps (default 0.01 EPS units). No report change or network access.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"
