@@ -7,7 +7,7 @@ from decimal import localcontext
 from math import fsum
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, Field, ValidationError, model_validator
+from pydantic import AwareDatetime, Field, ValidationError, model_serializer, model_validator
 
 from . import joint
 from .causal_bridge import explain
@@ -105,6 +105,15 @@ class Finding(Citation):
     value: Amount | None = None
     unit: Nonempty | None = None
     note: Text
+    credibility: float | None = Field(default=None, strict=True, ge=0, le=1)
+
+    @model_serializer(mode="wrap")
+    def historic_form(self, handler):
+        # Omit the optional field in older, fingerprinted V25 observations.
+        data = handler(self)
+        if self.credibility is None:
+            data.pop("credibility", None)
+        return data
 
     @model_validator(mode="after")
     def measured(self):
@@ -224,17 +233,30 @@ def _evaluate(plan, findings):
         if (item.node_id, source) in citations or quote in citations:
             raise EarningsError("同一來源在同一節點或相同引文不得重複加權")
         citations.update([(item.node_id, source), quote])
-        judgments[item.node_id].add(verdict)
+        credit = item.credibility if item.credibility is not None else 1.0
+        if credit == 1:
+            judgments[item.node_id].add(verdict)
         i = ids.index(item.node_id)
         before = average(weights)
-        if verdict != "unknown":
-            weights = joint.posterior(weights, i, instruments[i], verdict)
+        channel = instruments[i]
+        extra = {}
+        if item.credibility is not None:
+            # Mix the planned test with an uninformative coin. Leave the next test unchanged.
+            reliability = 0.5 + credit * (channel.reliability - 0.5)
+            channel = channel.model_copy(update={"reliability": reliability})
+            extra = dict(credibility=credit, effective_reliability=reliability,
+                         probability_before=round(joint.moments(weights)[1 << i], 10))
+        if verdict != "unknown" and credit:
+            weights = joint.posterior(weights, i, channel, verdict)
+        if extra:
+            extra["probability_after"] = round(joint.moments(weights)[1 << i], 10)
         trace.append(
             {
                 "node_id": item.node_id,
                 "judgment": verdict,
                 "before": number(before),
                 "after": number(average(weights)),
+                **extra,
             }
         )
     order = sorted(range(len(eps)), key=eps.__getitem__)

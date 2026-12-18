@@ -389,6 +389,9 @@ def run(request, as_of, event, previous, base, history, reference):
         version=27 if adaptive else 24,
         notice=adaptive_forecast.NOTICE if adaptive else NOTICE,
     )
+    if audit.get("adoption"):
+        from .evidence_update import NOTICE as update_notice
+        result["notice"] += update_notice
     point = seq.eps(inputs)
     applied = audit["applied"]
     fit["expense_source"] = (

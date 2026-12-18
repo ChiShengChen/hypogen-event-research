@@ -57,6 +57,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
         ["可比同業家數", String(item.industry_pairs)],
         ["公司同向／可判讀", item.n == null ? null : item.k + " / " + item.n],
         ["其他公司同向／可判讀", item.peer_n == null ? null : item.peer_k + " / " + item.peer_n],
+        ["原始延續機率", item.static_probability == null ? null : pct(item.static_probability)],
+        ["依已查數字重估的可比配對", item.comparable == null ? null : String(item.comparable)],
         [key === "gross_margin" ? "營收延續時的延續機率" : "方向延續機率",
           item.probability == null ? null : pct(item.probability)],
         ["幅度樣本／收縮後倍率", item.ratios == null ? null : item.ratios + " 筆 · " + item.multiplier + " 倍"],
@@ -74,6 +76,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
       if (p.followup === "stable") box.append(node("p",
         "穩健追加查證。逐一移除公司或單筆紀錄後，取最低預期淨改善。" +
         (p.tax_anchor ? "" : "基準季稅率不足，已排除稅率。"), "small"));
+      if (p.adoption) box.append(node("p", (p.adoption === "adaptive" ? "依歷史表現採信" : "固定採信一半") +
+        "。營收先全額採信，後續查證順序由全額試算決定。以下模型權重用於全額試算。", "small"));
       showRoute(box, p.routing, actual);
       if (p.remaining_ranking.length) {
         const next = fold(box, "其餘查證的預期淨改善");
@@ -92,6 +96,20 @@ export async function activeForecast(area, { path, request, node, fields, input,
       record.append(node("p", step.question), fields([["查到的年變化", change],
         ["歷史樣本", String(choice.support ?? p.history.length) + " 組"],
         ["淨改善估計", choice.net_eps + " 美元／股"], ["本步判斷", verdicts[step.verdict]]]));
+      if (step.update) {
+        const u = step.update;
+        const reasons = {anchor: "第一項有效數字", unavailable: "查證無可用數字", history: "歷史不足三組",
+          no_change: "原估與全額更新相同", half: "固定一半", limited: "已達歷史調整上限", weighted: "依歷史表現加權"};
+        record.append(fields([["全額試算 EPS", u.full_eps], ["本步採信比例", pct(u.alpha)],
+          ["依據", reasons[u.reason]], ["有效歷史配對", u.n == null ? null : String(u.n)],
+          ["本步調整上限（美元／股）", u.cap_eps], ["採信後 EPS", step.after]]));
+        for (const [key, n] of Object.entries(step.routing?.nodes || {})) {
+          if (n.static_probability == null) continue;
+          const label = {revenue: "營收", gross_margin: "毛利率（營收延續時）", opex: "費用"}[key];
+          record.append(node("p", label + "延續機率，原始 " + pct(n.static_probability) +
+            "，截至這一步 " + pct(n.probability) + "。", "small"));
+        }
+      }
       if (choice.deletions) record.append(fields([
         ["完整樣本改善", choice.full_gain_eps + " 美元／股"],
         ["逐次移除", choice.deletions + (choice.unit === "company" ? " 家公司" : " 筆配對")]]));
@@ -165,6 +183,8 @@ export async function activeForecast(area, { path, request, node, fields, input,
   limits.append(policy, extra);
   const followup = input(extra, "v27-followup", "追加查證條件", "expected", "",
     {expected: "預期淨改善為正", stable: "逐一刪除公司後，淨改善仍為正（探索）"});
+  const adoption = input(extra, "v27-adoption", "追加數字如何調整 EPS", "full", "",
+    {full: "全額更新（V27）", adaptive: "依歷史表現採信（V27.5 實驗）", half: "固定採信一半（對照）"});
   const peers = input(extra, "peer_pool", "參考公司 JSON（選填，留空只用本公司）", "", "file");
   peers.accept = "application/json,.json";
   const assumptions = fold(extra, "年度估值假設（選填）");
@@ -229,7 +249,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
     run.replaceChildren();
     limits.hidden = strategy.value === "v22";
     extra.hidden = !["v24", "v27"].includes(strategy.value);
-    followup.parentElement.hidden = strategy.value !== "v27";
+    followup.parentElement.hidden = adoption.parentElement.hidden = strategy.value !== "v27";
     budget.value = extra.hidden ? "4" : "2";
     policy.textContent = extra.hidden ? "第一項沿用 V22，缺資料也計一次。" :
       "有預算就先查一次營收，成本門檻用於後續查證。歷史誤差範圍跨越門檻時暫不判方向。";
@@ -249,7 +269,7 @@ export async function activeForecast(area, { path, request, node, fields, input,
       if (strategy.value !== "v22") Object.assign(payload,
         {strategy: strategy.value, budget: Number(budget.value), material_eps: band.value});
       if (["v24", "v27"].includes(strategy.value)) {
-        if (strategy.value === "v27") payload.followup = followup.value;
+        if (strategy.value === "v27") Object.assign(payload, {followup: followup.value, adoption: adoption.value});
         if (peers.files.length) payload.pool = await load(peers);
         if (current !== epoch) return;
         const inputs = [year, annual, shares, pe, note];

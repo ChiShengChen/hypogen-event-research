@@ -234,6 +234,8 @@ class Replay:
         self.rows = sorted(samples, key=lambda s: (s.event.filed, s.issuer, s.event.end))
         self.issuer, self.industry = issuer, industry
         observed = [Observation.from_sample(s) for s in self.rows]
+        self.observations = {id(r.sample): r for r in observed}
+        self.points = {}
         self.current = Profile(observed, issuer, industry, cutoff)
         self.profiles = [Profile(observed, s.issuer, s.industry, s.event.filed) for s in self.rows]
         self.cache = {}
@@ -243,7 +245,7 @@ class Replay:
         key = (tuple(k for k in seq.DRIVERS if k in keys), detect)
         if key in self.cache:
             return self.cache[key]
-        losses, errors = [], []
+        losses, errors, points = [], [], []
         for s, profile in zip(self.rows, self.profiles):
             result = None
             if all(k in s.scales for k in key[0]):
@@ -259,12 +261,14 @@ class Replay:
             if result is None:
                 losses.append(None)
                 errors.append(None)
+                points.append(None)
                 continue
             scale, actual = econ.scale(s.season.base), s.season.target.eps
 
             def error(inputs, actual=actual, scale=scale):
                 return abs(eps(inputs) - actual) / scale
 
+            points.append(D(fmt(eps(result["inputs"]))))
             errors.append(error(result["inputs"]))
             losses.append(
                 {
@@ -272,8 +276,13 @@ class Replay:
                     for k, inputs in result["candidates"].items()
                 }
             )
+        self.points[key] = points
         self.cache[key] = losses, errors
         return losses, errors
+
+    def predictions(self, keys):
+        self.simulate(keys)
+        return self.points[tuple(k for k in seq.DRIVERS if k in keys), True]
 
     def predict(self, base, prev_sales, changes, beta, *, detect=True):
         losses, _ = self.simulate(changes, detect)
