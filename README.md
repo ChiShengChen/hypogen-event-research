@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V28 · 去年同期基準與追加查證](research/industry/forecast/v28/README.md)** · [誤差與成本圖](research/industry/forecast/v28/comparison.svg) · [逐批結果](research/industry/forecast/v28/summary.json) · [不追加對照](research/industry/forecast/v28/controls.json)。2026 主批次的科目支持版未觸發。只按歷史淨利率修正，2025 年 365 筆可比預測的 EPS 平均絕對誤差降低 15.61%，2023 年則上升 2.70%。工作台可查看原估、修正幅度和不追加查證時的 EPS，預設不變。
+
 **[V27.9 · 停手、重估或查新欄位](research/industry/forecast/v27/think/README.md)** · [成本與誤差](research/industry/forecast/v27/think/comparison.svg) · [原始申報查核](research/industry/forecast/v27/think/audit.json)。三組共 150 家可核對。相較 V27.8，兩組新公司分別少查 4 和 17 次，EPS 平均絕對誤差降低 0.17% 和 15.66%。補充組少查 23 次，誤差上升 2.63%。三組的成本調整差值區間都含零，工作台保留原預設。
 
 **[V27.8 · 何時值得再查一個欄位？](research/industry/forecast/v27/stopping/README.md)** · [成本與誤差圖](research/industry/forecast/v27/stopping/stopping.svg) · [主批次](research/industry/forecast/v27/stopping/fresh/results.json) · [跨季](research/industry/forecast/v27/stopping/temporal/results.json)。每次查證後可重排公司與問題，預期改善未過門檻就停。143 家新公司有 141 家可核對。相較 V27.7 固定依預期改善分配，兩批分別少查 12、17 個欄位，EPS 平均絕對誤差下降 6.79%、2.02%。跨季區間仍含零，維持原預設。

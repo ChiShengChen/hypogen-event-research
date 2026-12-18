@@ -1,6 +1,6 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
 export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
-  const panel = fold(root, "V27.9 · 分配多家公司的追加查證預算");
+  const panel = fold(root, "V28 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
   files.multiple = true;
@@ -29,10 +29,23 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     price.max = "99999999.99999999";
     price.step = "0.00000001";
   }
+  const baseline = input(controls, "batch-baseline", "去年同期基準", "unchanged", "", {
+    unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算"
+  });
+  const source = input(panel, "batch-base-file", "去年同期特殊損益 JSON（按公司代號索引）", "", "file");
+  source.accept = "application/json,.json";
+  const info = node("p", "", "small");
+  panel.append(info);
   const canStop = () => ["stop", "adaptive", "think_or_ask"].includes(policy.value);
   const help = node("p", "比較查新欄位與重估已讀數字各能減少多少誤差，再扣除各自成本。若都不划算就停手。重估不占查證名額，執行後不再追問該公司。", "small");
   panel.append(help);
-  policy.onchange = () => {
+  policy.onchange = baseline.onchange = () => {
+    const enabled = policy.value === "think_or_ask";
+    baseline.parentElement.hidden = !enabled;
+    info.hidden = source.parentElement.hidden = !enabled || baseline.value === "unchanged";
+    info.textContent = baseline.value === "tagged"
+      ? "只採用去年同期同份申報的減損、處分或停業損益。缺附件的公司保留原估，仍顯示淨利率試算。"
+      : "將偏離歷史範圍的淨利率移回最近邊界。特殊損益附件選填，可同時對照有科目支持的試算。";
     seed.parentElement.hidden = policy.value !== "random";
     cost.parentElement.hidden = !canStop();
     help.hidden = rethinkCost.parentElement.hidden = policy.value !== "think_or_ask";
@@ -51,6 +64,39 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     return ({failed: "查證失敗，保留原估", limit: "已查兩項", no_anchor: "無可用營收試算",
       unsupported: "無可用重估", keep: "停手，保留目前估計"})[d.reason] || "停手";
   }
+  const itemNames = {
+    GoodwillImpairmentLoss: "商譽減損", AssetImpairmentCharges: "資產減損",
+    ImpairmentOfLongLivedAssetsHeldForUse: "持有使用的長期資產減損",
+    ImpairmentOfIntangibleAssetsExcludingGoodwill: "其他無形資產減損",
+    GainLossOnSaleOfBusiness: "出售業務損益", GainLossOnDispositionOfAssets: "處分資產損益",
+    GainLossOnDispositionOfAssets1: "處分資產損益",
+    DiscontinuedOperationIncomeLossFromDiscontinuedOperationNetOfTaxPerDilutedShare: "停業部門稅後每股損益"
+  };
+  function showBaseline(box, a, mode) {
+    const pct = x => (100 * Number(x)).toFixed(2) + "%";
+    const b = a.base;
+    box.append(node("h4", "去年同期可比性"), fields([
+      ["基準季末", b.period_end], ["申報 EPS", money(b.eps)], ["基準淨利率", pct(a.margin)],
+      ["歷史範圍（" + a.references.length + " 季）", a.band ? pct(a.band.low) + " 至 " + pct(a.band.high) : "資料不足"],
+      ["V27.9 原估", money(a.original_eps)], ["只按淨利率", money(a.statistical_eps)],
+      ["要求科目支持", money(a.tagged_eps)], ["本次 EPS 調整", money(a[mode + "_delta"])],
+      ["申報科目判斷", a.reason]
+    ]));
+    const audit = fold(box, "核對原始申報和歷史淨利率");
+    const link = node("a", b.filed + " · SEC 10-Q · " + b.accession);
+    link.href = b.source;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    audit.append(link, fields([["重大科目門檻（美元／股）", money(a.material_floor_eps)]]));
+    for (const [tag, item] of Object.entries(a.items)) {
+      const label = itemNames[tag] + (tag === a.selected ? "（調整上限）" : item.material ? "" : "（未達門檻）");
+      audit.append(fields([[label, money(item.value) + (item.unit === "USD" ? " 美元" : " 美元／股")],
+        ["估計對基準 EPS 的影響", money(item.effect_eps)]]));
+    }
+    if (!a.raw_sha256) audit.append(node("p", "未提供基準科目附件。", "small"));
+    if (a.rejected.length) audit.append(node("p", "排除無法核對的科目　" + a.rejected.map(x => itemNames[x]).join("、"), "small"));
+    audit.append(fields(a.references.map(q => [q.end + " 淨利率", pct(q.margin)])));
+  }
   function display(r) {
     view.replaceChildren(node("h4", Object.keys(r.cases).length + " 家公司 · 共查 " + r.queries + " 個欄位"));
     view.append(fields([["已分配／可追加", r.allocated + " / " + r.requested],
@@ -63,6 +109,13 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     });
+    if (r.baseline_mode) {
+      view.append(fields([["基準試算", r.baseline_mode === "tagged" ? "要求同向申報科目" : "只按歷史淨利率"],
+        ["提供科目附件", String(r.supplied)], ["淨利率異常", String(r.outliers)], ["調整公司", String(r.adjusted)]]));
+      if (r.baseline_mode === "tagged" && r.supplied < Object.keys(r.cases).length) {
+        view.append(node("p", "未提供基準科目的公司保留原估。", "notice"));
+      }
+    }
     if (r.steps) {
       if (r.rethought != null) {
         view.append(fields([["重估公司", String(r.rethought)], ["重估成本（美元／股）", money(r.rethink_cost_eps)]]));
@@ -100,8 +153,11 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       const d = item.decision;
       const rethink = d?.action === "rethink";
       const action = rethink ? (paid ? paid + " → " : "") + alternative(d) : paid || (next ? reason[item.reason] + " · 查" + best.label : best ? "只查營收" : "無可用候選");
-      const detail = fold(view, ticker + " · " + action + " · EPS " + money(item.anchor_eps) +
-        (next || paid || rethink ? " → " + money(item.eps) : ""));
+      const audit = item.baseline;
+      const changed = audit && audit.original_eps !== item.eps;
+      const note = changed ? " · 基準調整" : audit && audit.statistical_delta !== "0" ? " · 基準待核" : "";
+      const detail = fold(view, ticker + " · " + action + note + " · EPS " + money(item.anchor_eps) +
+        (next || paid || rethink || changed ? " → " + money(item.eps) : ""));
       detail.append(fields([["事件季", item.period], ["營收年增", money(100 * Number(item.revenue_growth)) + "%"],
         ["歷史風險（美元／股）", money(item.risk_eps)], ["歷史配對數", String(item.history)],
         ["初始首選", best?.label], ["預期誤差改善（美元／股）", best && money(best.gain_eps)],
@@ -113,6 +169,15 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
         if (d.candidate) detail.append(fields([["重估依據", d.candidate.label + " · 歷史支持 " +
           d.candidate.support + " 筆"], ["重估預期改善", money(d.candidate.gain_eps)]]));
       }
+      if (item.no_extra?.extra_attempts) {
+        const alt = item.no_extra;
+        detail.append(node("h4", "追加查證改變了多少？"), fields([
+          ["若不追加", alt.action === "rethink" ? "重估已讀營收" : "保留營收試算"],
+          ["不追加 EPS", money(alt.eps)], ["追加後 EPS", money(item.eps)],
+          ["兩者差額", money(alt.effect_eps)]
+        ]), node("p", "兩者使用相同的基準修正。差額表示預測改變多少，仍須等實績才能核對準確度。", "small"));
+      }
+      if (audit) showBaseline(detail, audit, r.baseline_mode);
       if (!item.anchor_applied) detail.append(node("p", "營收試算未能套用，沿用基準。", "notice"));
       if (next?.failure) detail.append(node("p", next.failure + "，名額已計入，保留原估。", "notice"));
       if (next?.applied) detail.append(node("p", "當季與去年同季的" + best.label + "原值分別為 " +
@@ -136,6 +201,11 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       if (body.policy === "think_or_ask") {
         if (!rethinkCost.value || !rethinkCost.checkValidity()) throw Error("重估成本請填非負數，最多八位小數。");
         body.rethink_cost_eps = rethinkCost.value;
+        if (baseline.value !== "unchanged") {
+          body.baseline_mode = baseline.value;
+          body.compare_reuse = true;
+          if (source.files.length) body.base_filings = JSON.parse(await source.files[0].text());
+        }
       }
       if (date.value) body.cutoff = date.value + "T23:59:59Z";
       if (body.policy === "random") {
