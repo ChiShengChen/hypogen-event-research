@@ -1,0 +1,622 @@
+{
+  "summary": {
+    "n": 24,
+    "both": 4,
+    "direct_only": 0,
+    "switch_only": 5,
+    "neither": 15,
+    "oracle": 9,
+    "v20": 6,
+    "v20_tied": 6,
+    "v20_abstain": 1,
+    "v20_selection_misses": [
+      "04b",
+      "05a",
+      "12b"
+    ],
+    "oracle_pairs": 2,
+    "v20_pairs": 2,
+    "expected_uniform": 6.5
+  },
+  "rows": {
+    "01a": {
+      "scores": {
+        "switch": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 2,
+          "features": {
+            "具體變數": 2
+          },
+          "lever": "需求替代"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "01b": {
+      "scores": {
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "02a": {
+      "scores": {
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 2,
+      "passing": [
+        "direct",
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "02b": {
+      "scores": {
+        "switch": {
+          "base": 3,
+          "features": {
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 3,
+          "features": {
+            "具體變數": 2,
+            "翻轉條件": 1
+          },
+          "lever": "實收價格"
+        }
+      },
+      "choice": "switch",
+      "ties": 2,
+      "passing": [
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "03a": {
+      "scores": {
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "03b": {
+      "scores": {
+        "direct": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "04a": {
+      "scores": {
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "04b": {
+      "scores": {
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 2,
+      "passing": [
+        "switch"
+      ],
+      "covered": true,
+      "hit": false
+    },
+    "05a": {
+      "scores": {
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 2,
+      "passing": [
+        "switch"
+      ],
+      "covered": true,
+      "hit": false
+    },
+    "05b": {
+      "scores": {
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 5,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "06a": {
+      "scores": {
+        "direct": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 2,
+      "passing": [
+        "direct",
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "06b": {
+      "scores": {
+        "direct": {
+          "base": 5,
+          "features": {
+            "具體變數": 2,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "實收價格"
+        },
+        "switch": {
+          "base": 3,
+          "features": {
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [
+        "direct",
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "07a": {
+      "scores": {
+        "direct": {
+          "base": 4,
+          "features": {
+            "具體變數": 2,
+            "同口徑": 2
+          },
+          "lever": "當期認列"
+        },
+        "switch": {
+          "base": 3,
+          "features": {
+            "具體變數": 2,
+            "翻轉條件": 1
+          },
+          "lever": "當期認列"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "07b": {
+      "scores": {
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [
+        "direct",
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "08a": {
+      "scores": {
+        "switch": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [
+        "switch"
+      ],
+      "covered": true,
+      "hit": true
+    },
+    "08b": {
+      "scores": {
+        "switch": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        }
+      },
+      "choice": null,
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "09a": {
+      "scores": {
+        "direct": {
+          "base": 0,
+          "features": {},
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 3,
+          "features": {
+            "具體變數": 2,
+            "翻轉條件": 1
+          },
+          "lever": "銷售量"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "09b": {
+      "scores": {
+        "direct": {
+          "base": 3,
+          "features": {
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 4,
+          "features": {
+            "具體變數": 2,
+            "同口徑": 2
+          },
+          "lever": "銷售量"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "10a": {
+      "scores": {
+        "direct": {
+          "base": 8,
+          "features": {
+            "傳導至損益": 3,
+            "具體變數": 2,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "實收價格"
+        },
+        "switch": {
+          "base": 3,
+          "features": {
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "10b": {
+      "scores": {
+        "switch": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "具體變數": 2,
+            "翻轉條件": 1
+          },
+          "lever": "實收價格"
+        },
+        "direct": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "11a": {
+      "scores": {
+        "direct": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 3,
+          "features": {
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "11b": {
+      "scores": {
+        "direct": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 2,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "12a": {
+      "scores": {
+        "direct": {
+          "base": 1,
+          "features": {
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "switch": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "switch",
+      "ties": 1,
+      "passing": [],
+      "covered": false,
+      "hit": false
+    },
+    "12b": {
+      "scores": {
+        "switch": {
+          "base": 4,
+          "features": {
+            "傳導至損益": 3,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        },
+        "direct": {
+          "base": 6,
+          "features": {
+            "傳導至損益": 3,
+            "同口徑": 2,
+            "翻轉條件": 1
+          },
+          "lever": "其他"
+        }
+      },
+      "choice": "direct",
+      "ties": 1,
+      "passing": [
+        "switch"
+      ],
+      "covered": true,
+      "hit": false
+    }
+  }
+}

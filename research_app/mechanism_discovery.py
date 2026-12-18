@@ -35,7 +35,7 @@ class Answer(Schema):
 
 def context(report):
     return {
-        "event": report.get("event_text") or "",
+        "event": contrast.event_body(report),
         "issuer": report.get("target") or "",
         "period": report.get("horizon") or "",
     }

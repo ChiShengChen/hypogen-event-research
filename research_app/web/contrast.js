@@ -57,9 +57,9 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
       note("替代指標只說明何時要換個問題。本次登記只查共同指標一次。"));
   }
 
-  function discovery(parent) {
+  function discovery(parent, eventBody) {
     const area = fold(parent, "P4 · 從事件找出要查的指標");
-    const event = node("blockquote", report.event_text, "discovery-event");
+    const event = node("blockquote", eventBody, "discovery-event");
     event.tabIndex = 0;
     area.append(fields([["研究標的", report.target], ["觀察期間", report.horizon]]), event);
     const action = box(area), feedback = status(area);
@@ -92,7 +92,7 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
       ledger.replaceChildren(node("h3", "已登記的區辨問題"));
       for (const record of data.records) showRecord(record);
       ledger.hidden = !data.records.length;
-      if (hasEvent) discovery(work);
+      if (hasEvent && data.event_body) discovery(work, data.event_body);
       if (!data.drafts.length) work.append(note("這版報告沒有可供 P3 比較的研究題。"));
       else {
         const drafts = new Map(data.drafts.map(d => [d.card_id, d]));
@@ -146,7 +146,9 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
     }
     const form = box(area, null, "fieldset");
     const edits = fold(form, "指標、假設與查證方式");
-    edits.open = draft.method === "manual";
+    edits.open = draft.method === "manual" || (p.discovery &&
+      ["由事件與可見證據識別", "依事件與可見證據識別", "事件標的", "原題指定期間", ""].some(x => x === p.period || x === p.scope));
+    if (p.discovery) edits.append(note("請保留原事件的公司與期間，若原本未指定則請補齊。公司後可加「 · 」和產品名稱。"));
     edits.append(note("請使用可核對的公司、期間及明確單位。若得先計算差額，請寫明同口徑算法。"));
     const controls = {};
     const add = (parent, key, title, type = "text") => {

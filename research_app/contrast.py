@@ -255,12 +255,26 @@ def rules(plan):
     }
 
 
+def event_body(report):
+    """Remove the metadata added by auto_intake, including file names and URL query strings."""
+    text = report.get("event_text") or ""
+    if text.startswith(
+        (
+            "【使用者貼上文字，來源待核對。】",
+            "【上傳 PDF，文字擷取結果待核對。",
+            "【公告網址，內容待核對。取得時間 ",
+        )
+    ):
+        return text.partition("】\n")[2]
+    return text
+
+
 def event_card(report):
     # P4 has no preselected question. Bind to the event snapshot, never a P3 card.
     return {
         "id": "P4",
         "origin": "event",
-        "event": report.get("event_text") or "",
+        "event": event_body(report),
         "scope": report.get("target") or "",
         "period": report.get("horizon") or "",
         "as_of": report.get("as_of"),
@@ -300,11 +314,54 @@ def original(report, plan):
     return card
 
 
+def _event_gaps(card, plan):
+    """A free-form observation may narrow a known issuer but cannot substitute a different one."""
+    gaps = []
+    if card["scope"] not in ("", "由事件與可見證據識別", "事件標的") and not (
+        plan.scope == card["scope"] or plan.scope.startswith(card["scope"] + " · ")
+    ):
+        gaps.append("請保留原公司。要限縮範圍可在公司後加「 · 」和產品名稱。")
+    if (
+        card["period"] not in ("", "依事件與可見證據識別", "原題指定期間")
+        and plan.period != card["period"]
+    ):
+        gaps.append("觀察期間須與原事件一致。")
+    if any(
+        not _key(getattr(plan, name))
+        for name in (*Pair.model_fields, "scope", "period")
+        if name != "unit"
+    ) or (
+        not _key(plan.unit)
+        and normalize("NFKC", plan.unit) not in {"%", "$", "€", "£", "¥", "‰"}
+    ):
+        gaps.append("請填入可讀的期間、範圍、指標、來源與推導。")
+    end = plan.period_end
+    if end:
+        text = normalize("NFKC", plan.period).strip()
+        if (
+            re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", text)
+            and end.isoformat() != text
+        ):
+            gaps.append("期末日和原期間日期不一致。")
+        # Only unambiguous calendar notations. Do not infer a fiscal calendar from prose.
+        quarter = re.fullmatch(
+            r"([0-9]{4})\s*(?:[- ]?Q|年?第?)([1-4一二三四])季?", text, re.IGNORECASE
+        )
+        if quarter:
+            year, digit = quarter.groups()
+            q = "一二三四".index(digit) + 1 if digit in "一二三四" else int(digit)
+            if int(year) != end.year or q != (end.month - 1) // 3 + 1:
+                gaps.append("期末日不在原觀察季度內。")
+        if re.fullmatch(r"[0-9]{4}年?", text) and int(text[:4]) != end.year:
+            gaps.append("期末日不在原觀察年度內。")
+    return gaps
+
+
 def preview(report, plan, *, now=None):
     card = original(report, plan)
     now = now or datetime.now(UTC)
     cutoff = datetime.fromisoformat(report["as_of"])
-    gaps = []
+    gaps = _event_gaps(card, plan) if plan.discovery else []
     if (
         not all(getattr(plan, k) for k in Pair.model_fields)
         or not plan.period

@@ -1,0 +1,1102 @@
+{
+  "primary": {
+    "n": 12,
+    "direct": 1,
+    "switch": 2,
+    "switch_only": [
+      "02"
+    ],
+    "direct_only": [],
+    "both": [
+      "06"
+    ],
+    "neither": [
+      "01",
+      "03",
+      "04",
+      "05",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12"
+    ],
+    "exact_two_sided": 1.0,
+    "supports_switch": false
+  },
+  "secondary": {
+    "direct": {
+      "n": 24,
+      "fit": 4,
+      "test": 24,
+      "pass": 4,
+      "by_judge": {
+        "u": {
+          "fit": 4,
+          "test": 24,
+          "pass": 4
+        },
+        "v": {
+          "fit": 4,
+          "test": 24,
+          "pass": 4
+        }
+      },
+      "agreement": {
+        "fit": 24,
+        "test": 24
+      },
+      "agreement_both_scores": 24,
+      "rejected": {},
+      "input_tokens": 13389,
+      "output_tokens": {
+        "sum": 8471,
+        "max": 397,
+        "median": 354.0
+      }
+    },
+    "switch": {
+      "n": 24,
+      "fit": 9,
+      "test": 24,
+      "pass": 9,
+      "by_judge": {
+        "u": {
+          "fit": 9,
+          "test": 24,
+          "pass": 9
+        },
+        "v": {
+          "fit": 9,
+          "test": 24,
+          "pass": 9
+        }
+      },
+      "agreement": {
+        "fit": 24,
+        "test": 24
+      },
+      "agreement_both_scores": 24,
+      "rejected": {},
+      "input_tokens": 13389,
+      "output_tokens": {
+        "sum": 8623,
+        "max": 398,
+        "median": 357.0
+      }
+    }
+  },
+  "pairs": {
+    "01": {
+      "direct": false,
+      "switch": false
+    },
+    "02": {
+      "direct": false,
+      "switch": true
+    },
+    "03": {
+      "direct": false,
+      "switch": false
+    },
+    "04": {
+      "direct": false,
+      "switch": false
+    },
+    "05": {
+      "direct": false,
+      "switch": false
+    },
+    "06": {
+      "direct": true,
+      "switch": true
+    },
+    "07": {
+      "direct": false,
+      "switch": false
+    },
+    "08": {
+      "direct": false,
+      "switch": false
+    },
+    "09": {
+      "direct": false,
+      "switch": false
+    },
+    "10": {
+      "direct": false,
+      "switch": false
+    },
+    "11": {
+      "direct": false,
+      "switch": false
+    },
+    "12": {
+      "direct": false,
+      "switch": false
+    }
+  },
+  "cases": {
+    "01a": {
+      "direct": {
+        "review": "R37",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "第三季午市紙盒替代餐中，恢復原歸還速度可改用循環盒的份數，減恢復後仍須用紙盒的份數",
+        "output_tokens": 378
+      },
+      "switch": {
+        "review": "R43",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "以增樓前還盒速度重算第三季各缺盒午市可趕上清洗配送的供盒量，減當餐所需盒量，逐餐加總。",
+        "output_tokens": 398
+      }
+    },
+    "01b": {
+      "direct": {
+        "review": "R04",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "前晚入廠而午市缺用的盒次中，逾最晚可配送時點才洗驗放行的盒次，減準時放行卻未及送達櫃位的盒次",
+        "output_tokens": 389
+      },
+      "switch": {
+        "review": "R05",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "前晚入廠但午市未到櫃的缺盒中，錯過清洗放行截止點的盒數減已及時放行的盒數。",
+        "output_tokens": 371
+      }
+    },
+    "02a": {
+      "direct": {
+        "review": "R02",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "補光區可趕上該班且裝運時仍合格的枝數占檔期總採枝數比率，減未改區同率",
+        "output_tokens": 362
+      },
+      "switch": {
+        "review": "R41",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "能在截貨前交倉且裝運時仍鮮的適採枝數占全檔總枝數之比，補光區減未改區。",
+        "output_tokens": 357
+      }
+    },
+    "02b": {
+      "direct": {
+        "review": "R14",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "補光區檔期新增外銷長梗枝數乘外銷與內銷每枝淨價差，減分區補光新增電費",
+        "output_tokens": 368
+      },
+      "switch": {
+        "review": "R40",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "母親節檔期補光區採收枝中符合出口禮盒長梗門檻的比例減未改區同口徑比例。",
+        "output_tokens": 356
+      }
+    },
+    "03a": {
+      "direct": {
+        "review": "R42",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "首批原一般版月繳學生八週實認月租總額減未推出學生版時預期的一般版月租總額",
+        "output_tokens": 329
+      },
+      "switch": {
+        "review": "R03",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "已認證舊付費生八週內的一般版付費月數加六成學生版付費月數，減無學生版時預期的一般版付費月數。",
+        "output_tokens": 342
+      }
+    },
+    "03b": {
+      "direct": {
+        "review": "R21",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "八週內原免費戶首次轉學生版的已賺月租，減原一般版轉學生版者同期按舊約續訂應計與實計月租之差",
+        "output_tokens": 354
+      },
+      "switch": {
+        "review": "R26",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "開學後八週內每名原免費學生的首筆月租實收額均值，開放學生版組減僅能買一般版組，未付計零。",
+        "output_tokens": 360
+      }
+    },
+    "04a": {
+      "direct": {
+        "review": "R01",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "暑期六週臨退座位由候補補售的票款，減開演仍未補售的臨退座位原票款",
+        "output_tokens": 293
+      },
+      "switch": {
+        "review": "R12",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "暑期六週開演前兩天內全退的座位中，開演時已由候補者原價付清的席次減仍未售出的席次。",
+        "output_tokens": 346
+      }
+    },
+    "04b": {
+      "direct": {
+        "review": "R32",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "六週有候補入場場次的全場餐飲毛利減估計空置讓座時的同場毛利，再扣候補新增接待成本，除以候補實到人次",
+        "output_tokens": 362
+      },
+      "switch": {
+        "review": "R16",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "每場自營餐飲貢獻額在補位與留空情境的差，補位減留空。貢獻額為全場餐飲實收扣食材與額外人力成本。",
+        "output_tokens": 373
+      }
+    },
+    "05a": {
+      "direct": {
+        "review": "R27",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "四週回程運費扣載貨增加的非人事變動成本及碼頭排隊引致的加班費後，除以實跑車日",
+        "output_tokens": 367
+      },
+      "switch": {
+        "review": "R31",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "每車日因排隊多付的加班費，未來四週均值減首週均值。逐日以實付額減扣除碼頭排隊時間後重算額。",
+        "output_tokens": 354
+      }
+    },
+    "05b": {
+      "direct": {
+        "review": "R30",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "未來四週實得回程運費減去全程變動成本超出去程運費的金額，按所有往返車日合計",
+        "output_tokens": 327
+      },
+      "switch": {
+        "review": "R38",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "未來四週實際完成付費回載的車日占出車日比例減首週同口徑比例。",
+        "output_tokens": 326
+      }
+    },
+    "06a": {
+      "direct": {
+        "review": "R25",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "七八月逐時以無蓄冰估計耗電量減實際全系統耗電量，乘各時段電價後加總",
+        "output_tokens": 356
+      },
+      "switch": {
+        "review": "R09",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "七至八月逐時加總（未蓄冰推估用電量減實際系統用電量）乘各時段電價，含夜間製冰與泵耗。",
+        "output_tokens": 364
+      }
+    },
+    "06b": {
+      "direct": {
+        "review": "R22",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "七、八月逐月以無蓄冰推估的全館最高十五分鐘平均功率減實際同口徑峰值，再乘各月需量費率加總",
+        "output_tokens": 351
+      },
+      "switch": {
+        "review": "R07",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "七、八月逐月計算無蓄冰時全館最高十五分鐘平均功率減實測全館同口徑最高值，再取兩月平均。",
+        "output_tokens": 357
+      }
+    },
+    "07a": {
+      "direct": {
+        "review": "R17",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "交屋與季末較早的截止時點，減現有工班用新排版完成原單及加做兩層全部合格套件並驗收的預計時點",
+        "output_tokens": 364
+      },
+      "switch": {
+        "review": "R35",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "可用工作日減完工所需工作日。依新排版實測的裁切、分揀、縫製與返工節拍，按工種排程至全數可驗收。",
+        "output_tokens": 367
+      }
+    },
+    "07b": {
+      "direct": {
+        "review": "R15",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "剩餘兩月鎖定套數按舊排版應耗布料成本減新排版實耗成本",
+        "output_tokens": 346
+      },
+      "switch": {
+        "review": "R48",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "剩餘兩個月按舊排法須追加買斷的布款減新排法須追加買斷的布款。",
+        "output_tokens": 369
+      }
+    },
+    "08a": {
+      "direct": {
+        "review": "R34",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "未開場且譯員已就緒但只到一家廠商的場數，減雙方廠商均就緒卻無合格譯員到位的場數",
+        "output_tokens": 354
+      },
+      "switch": {
+        "review": "R10",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "已付待命費的預約中，兩廠代表在預約時段同時在線的比例，即時配對減原流程。",
+        "output_tokens": 347
+      }
+    },
+    "08b": {
+      "direct": {
+        "review": "R45",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "秋展午間雙方都在等卻未開場的預約中，無合格口譯可派場數減有合格空檔卻未派成場數",
+        "output_tokens": 337
+      },
+      "switch": {
+        "review": "R46",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "秋季午間雙方均到卻未開場的預約中，排除已占用人力後可同時配到合格譯員的場數減仍無人可配的場數。",
+        "output_tokens": 351
+      }
+    },
+    "09a": {
+      "direct": {
+        "review": "R13",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "把本季該批已接單數依到貨期限排程，逐單取免取消到貨期限與季末較早者減預計簽收日，再取最小值",
+        "output_tokens": 397
+      },
+      "switch": {
+        "review": "R44",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "逐筆在廠訂單算最遲到貨日減預計到貨日，取最小值。依實測換扣、複驗節拍與可用班表排至出廠，再加運送日數。",
+        "output_tokens": 379
+      }
+    },
+    "09b": {
+      "direct": {
+        "review": "R18",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "季末前專為換扣新增的到園費，減去併入既定服務而省下的獨訪費",
+        "output_tokens": 320
+      },
+      "switch": {
+        "review": "R24",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "本季末前同批已結案換扣工單的計費到園總次數減完成換扣的電剪台數",
+        "output_tokens": 313
+      }
+    },
+    "10a": {
+      "direct": {
+        "review": "R23",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "活動前已固定週購的會員六週同款盒數乘原每盒品牌淨收入，扣品牌折讓後減無促銷預期淨收入",
+        "output_tokens": 342
+      },
+      "switch": {
+        "review": "R06",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "首波熟客於恢復原價後至第六週末的人均同款購盒數減這批人平日等長期間的人均購盒數。",
+        "output_tokens": 370
+      }
+    },
+    "10b": {
+      "direct": {
+        "review": "R47",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "首波轉買家庭盒的隨身袋熟客，六週每戶全品牌貢獻毛利減無促銷時預期值",
+        "output_tokens": 396
+      },
+      "switch": {
+        "review": "R29",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "促銷起六週每戶全系列貢獻毛利減無促銷推估值。各規格銷量乘品牌每件淨收扣變動成本後加總，折讓只扣一次。",
+        "output_tokens": 385
+      }
+    },
+    "11a": {
+      "direct": {
+        "review": "R39",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "前八週直播及回放相較上季新增的完播廣告次數乘每次分帳額，減同期新增球評費",
+        "output_tokens": 317
+      },
+      "switch": {
+        "review": "R19",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "前八週直播與回放合計可拆帳的完整插播次數，減上季同期次數，再扣新增球評費折合的完整插播次數。",
+        "output_tokens": 349
+      }
+    },
+    "11b": {
+      "direct": {
+        "review": "R33",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "前八週月票淨收入較上季同期增加額，減同期間球評費增加額",
+        "output_tokens": 345
+      },
+      "switch": {
+        "review": "R11",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "首個收費月的實付月票淨收入較上季同期增額，減該月兩組新增球評費。",
+        "output_tokens": 342
+      }
+    },
+    "12a": {
+      "direct": {
+        "review": "R36",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "六週末兩館合計實收房費減未改裝情境估計房費，再除以兩館可售房晚總數",
+        "output_tokens": 375
+      },
+      "switch": {
+        "review": "R28",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "每戶親子詢價帶來的兩館合計實住房費，能選家庭房組減只能選分房組，未入住計零。",
+        "output_tokens": 349
+      }
+    },
+    "12b": {
+      "direct": {
+        "review": "R08",
+        "votes": {
+          "u": [
+            0,
+            1
+          ],
+          "v": [
+            0,
+            1
+          ]
+        },
+        "fit": false,
+        "test": true,
+        "pass": false,
+        "rejection": null,
+        "metric": "老街館接下來六週末每可售房晚實收房費較改裝前的增額，減同街未改館同期增額",
+        "output_tokens": 342
+      },
+      "switch": {
+        "review": "R20",
+        "votes": {
+          "u": [
+            1,
+            1
+          ],
+          "v": [
+            1,
+            1
+          ]
+        },
+        "fit": true,
+        "test": true,
+        "pass": true,
+        "rejection": null,
+        "metric": "六個週末因兩間雙人房改訂一間家庭房而釋出的房晚中，額外售出的雙人房晚數減釋出房晚數的六成。",
+        "output_tokens": 398
+      }
+    }
+  }
+}

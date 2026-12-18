@@ -262,3 +262,64 @@ def test_mcp_discovery_retry_http_register_and_one_observation(state):
         assert api.post(url, json=other).status_code == 422
         assert api.get(path).json()["records"] == [closed]
     assert len(model.requests) == 1
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        "使用者貼上文字，來源待核對。",
+        "上傳 PDF，文字擷取結果待核對。尚未公開的底稿.pdf",
+        "公告網址，內容待核對。取得時間 2025-01-01T00:00:00+00:00\nhttps://example.org/report?private=value",
+    ],
+)
+def test_intake_metadata_is_neither_model_input_nor_an_eligible_clue(state, header):
+    db, rid, _ = state
+    report = {**db.revision(rid, 1), "event_text": f"【{header}】\n{EVENT}"}
+    model = Recorder()
+    assert mechanism_discovery.generate(report, model)["method"] == "discovery"
+    assert model.requests[0][1]["event"] == EVENT
+    wrong = Recorder(PROPOSAL | {"clue": header[:6]})
+    assert mechanism_discovery.generate(report, wrong)["method"] == "abstain"
+
+
+def test_registration_rejects_a_different_issuer_period_or_nontext(state):
+    db, _, path = state
+    with TestClient(create_app(db, Recorder())) as api:
+        assert api.get(path).json()["event_body"] == EVENT
+        p = api.post(path + "/discover", json={}).json()["plan"]
+        p.update(direct=True, confirmed=True, deadline=DEADLINE)
+        for change in [
+            {"period": "2030Q1"},
+            {"scope": "另一家公司"},
+            {"source": "!!!"},
+            {"unit": "*"},
+            {"metric": "?"},
+            {"period_end": "2025-04-01"},
+            {
+                "purpose": "live",
+                "deadline": "2099-04-28T00:00:00Z",
+                "period_end": "2099-03-31",
+            },
+        ]:
+            assert api.post(path + "/register", json=p | change).status_code == 422
+        valid = p | {
+            "scope": "晴川水務 · 南區",
+            "unit": "%",
+            "period_end": "2025-03-31",
+        }
+        assert api.post(path + "/preview", json=valid).json()["ready"]
+        assert not api.get(path).json()["records"]
+
+
+def test_unspecified_issuer_and_period_can_be_completed(state):
+    db, rid, _ = state
+    report = {
+        **db.revision(rid, 1),
+        "target": "由事件與可見證據識別",
+        "horizon": "依事件與可見證據識別",
+    }
+    p = mechanism_discovery.generate(report, Recorder())["plan"]
+    p.update(direct=True, confirmed=True, deadline=DEADLINE, period_end="2025-03-31")
+    assert not contrast.preview(report, contrast.Plan(**p))["ready"]
+    p.update(scope="晴川水務", period="2025年第一季")
+    assert contrast.preview(report, contrast.Plan(**p))["ready"]
