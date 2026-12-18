@@ -19,6 +19,7 @@ from .observations import Observation
 from .earnings_baseline import ImportBook
 from . import causal_graph, causal_model, causal_session, historical_session
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
+from .risk_budget import Batch as RiskBatch
 from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
 from .memo_export import printable, workbook
@@ -366,6 +367,16 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         if inputs is None:
             return await request("GET", path)
         return await request("POST", path + "/preview", body=serial(inputs))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_active_allocate(report_id: ReportID, revision: Revision,
+                                       inputs: RiskBatch) -> dict[str, Any]:
+        """Offline V27.7 batch replay. Read revenue per issuer and share additional_budget follow-ups.
+        Choose reserve, gain, risk, or seeded random. No report change or network access.
+        An optional historical cutoff must be at or before the report timestamp.
+        """
+        path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"
+        return await request("POST", path, body=serial(inputs))
 
     @mcp.tool()
     async def forecast_active_lookup(report_id: ReportID, revision: Revision, inputs: Lookup,

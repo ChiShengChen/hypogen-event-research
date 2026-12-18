@@ -14,7 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
-from . import observations, forecast_translation, earnings_baseline, active_forecast
+from . import observations, forecast_translation, earnings_baseline, active_forecast, risk_budget
 from . import causal_graph, causal_model, causal_session, historical_session
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
@@ -324,6 +324,11 @@ def create_app(store=None, adapter=None):
     @app.post(active_path + "/preview")
     def active_preview(id: str, v: int, body: active_forecast.Request, db=Depends(storage)):
         return active_forecast.preview(db.revision(id, v), body)
+
+    @app.post(active_path + "/allocate")
+    def active_allocate(id: str, v: int, body: risk_budget.Batch, db=Depends(storage)):
+        report = db.revision(id, v)
+        return risk_budget.run(body, datetime.fromisoformat(report["as_of"]))
 
     @app.post(active_path + "/lookup")
     def active_lookup(id: str, v: int, body: active_forecast.Lookup, db=Depends(storage), engine=Depends(generator)):
