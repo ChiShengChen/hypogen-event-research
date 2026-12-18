@@ -6,7 +6,14 @@ from typing import Literal
 
 from pydantic import AwareDatetime, Field, StrictBool
 
-from . import adaptive_selection, contrast, contrast_session, joint, unified_pool
+from . import (
+    adaptive_selection,
+    contrast,
+    contrast_session,
+    economic_focus,
+    joint,
+    unified_pool,
+)
 from .earnings import EarningsError
 from .enrichment import digest
 from .schema import Schema
@@ -80,11 +87,11 @@ def _load(store, rid, rev):
 
 
 def generate(store, rid, rev, adapter, body):
-    generator = (
-        adaptive_selection
-        if isinstance(body, adaptive_selection.Generate)
-        else unified_pool
-    )
+    generator = {
+        economic_focus.Generate: economic_focus,
+        adaptive_selection.Generate: adaptive_selection,
+        unified_pool.Generate: unified_pool,
+    }[type(body)]
     pool = generator.generate(store.revision(rid, rev), adapter, body)
     key = digest([POOL, rid, rev, pool])
     result = store._earnings_action(rid, rev, POOL, key, pool, datetime.now(UTC))
@@ -99,7 +106,7 @@ def _plans(report, pool, config, now):
     ):
         raise EarningsError("請選擇此報告版本內可比較的候選池。")
     selected = {q["id"] for q in config["settings"]}
-    if len(selected) < 2 and pool.get("mode") != "adaptive":
+    if len(selected) < 2 and pool.get("mode") not in ("adaptive", "focus"):
         raise EarningsError("多路比較須啟用至少兩項不同指標。")
     plans = {}
     shared = {

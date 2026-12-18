@@ -17,7 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
-from . import adaptive_selection, unified_pool, unified_session
+from . import adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .hypothesis_route import Allocation as RiskBatch, Route
@@ -340,6 +340,11 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def unified_calibration(report_id: ReportID, revision: Revision) -> dict[str, Any]:
         """Check earlier live, other-issuer observations. No model calls, updates or inferred causal labels."""
         return await request("GET", unified_path(report_id, revision) + "/calibration")
+
+    @mcp.tool()
+    async def unified_focus(report_id: ReportID, revision: Revision, request_id: str) -> dict[str, Any]:
+        """Build and save a signed measurement from a cohort, window and reference. At most one model call."""
+        return await post("unified_focus", request_id, unified_path(report_id, revision) + "/focus", {})
 
     @mcp.tool()
     async def unified_adaptive(report_id: ReportID, revision: Revision, inputs: adaptive_selection.Generate,

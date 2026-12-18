@@ -1,9 +1,10 @@
 // An event-only candidate pool and frozen, versioned decisions per report revision.
 const routes = { switch: "切換條件", direct: "直接找差異", measure: "母體與口徑", repair: "補提",
-  challenge: "挑戰原提案", rethink: "重新提案" };
+  challenge: "挑戰原提案", rethink: "重新提案", focus: "經濟口徑優先" };
 const actions = { keep: "保留原題", replace: "改用新題", recover: "採用補題",
   ask_user: "先請你補充資料", search: "先查找資料", stop: "暫停選題" };
-const editFields = { metric: "指標", baseline: "比較基準" };
+const editFields = { metric: "指標", baseline: "比較基準", population: "適用母體", window: "觀察期間",
+  measure: "衡量方式", denominator: "分母", impact: "經濟影響" };
 const editKinds = { period: "期間", clock: "時段", unit: "單位換算", half: "各半分配" };
 const attempts = { accepted: "保留", duplicate: "重複", abstain: "棄答", invalid: "無效" };
 const reasons = {
@@ -153,6 +154,11 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     }
     generate(control, "生成候選指標", "/generate", () => ({ max_calls: Number(limit.value) }));
 
+    const focus = fold(control, "經濟口徑優先 · 呼叫一次，提出一題");
+    focus.append(note("先界定受影響的母體、期間和比較基準，再提出一項可查核的指標。若採用比率，分母應納入所有符合條件的對象，包括結果為零者。"),
+      note("只根據上方事件提出假設，不會自動搜尋。請自行核對原文、口徑與證據來源。"));
+    generate(focus, "執行經濟口徑優先", "/focus", () => ({}));
+
     const adaptive = fold(control, "自適應選題 · 先提一題，最多呼叫兩次");
     adaptive.append(note("先檢查第一題的缺口，再決定是否值得花一次呼叫重新提案。以下設定只用於自適應選題。"));
     const grid = box(adaptive, "forecast-grid");
@@ -172,6 +178,12 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       replace_cost: calls.value === "repair" ? 1 : (replace.disabled ? 0.05 : numeric(replace)),
       beta: beta.disabled ? 1 : numeric(beta),
     }));
+  }
+
+  function showEdits(parent, edits) {
+    parent.append(fields(edits.map(e => [
+      editFields[e.field] || e.field, (editKinds[e.kind] || e.kind) + " · " + e.before + " → " + e.after,
+    ])));
   }
 
   function recommendation(item, pool) {
@@ -199,9 +211,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       const gaps = checks.filter(c => c.status === "gap").length;
       const detail = fold(item, id + " 結構檢查 · " + gaps + " 項待補 · " + edits.length + " 處修訂");
       detail.append(fields(checks.map(c => [c.name, (c.status === "pass" ? "通過" : "待補") + " · " + c.detail])));
-      if (edits.length) detail.append(fields(edits.map(e => [
-        editFields[e.field] || e.field, (editKinds[e.kind] || e.kind) + " · " + e.before + " → " + e.after,
-      ])));
+      if (edits.length) showEdits(detail, edits);
     }
     if (pool.ready) item.append(note("請核對提案和查核來源。可自行勾選一項或多項指標試算。"));
   }
@@ -209,9 +219,16 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
   function showPool(pool, fresh = false) {
     pools.set(pool.key, pool);
     const adaptive = pool.mode === "adaptive";
-    const item = fold(library, (adaptive ? "自適應選題 · " : "候選組 · ") + time(pool.recorded_at) + " · " + pool.candidates.length +
+    const focus = pool.mode === "focus";
+    const title = focus ? routes.focus : adaptive ? "自適應選題" : "候選組";
+    const item = fold(library, title + " · " + time(pool.recorded_at) + " · " + pool.candidates.length +
       " 項指標 · 呼叫 " + pool.calls + " 次");
-    if (adaptive) recommendation(item, pool);
+    if (focus) {
+      const { reason, edits } = pool.focus;
+      item.append(node("p", reason));
+      if (edits.length) showEdits(fold(item, "口徑修訂 · " + edits.length + " 處"), edits);
+      if (pool.ready) item.append(note("經濟影響是待驗證的假設。系統未自動搜尋，請核對事件原句與查核來源後再試算。"));
+    } else if (adaptive) recommendation(item, pool);
     else item.append(fields([["匿名比較", pool.suggestion.id || "未選出"], ["理由", pool.suggestion.reason]]),
       note("模型建議僅供對照。結構檢查只能確認欄位、原句與文字差異，不能保證經濟解釋正確或指標適用。"));
     if (pool.attempts.length) {
@@ -220,19 +237,22 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     }
     const form = box(item, null, "fieldset");
     const cards = box(form, "unified-grid");
-    for (const candidate of pool.candidates) showCard(cards, candidate);
+    for (const candidate of pool.candidates) showCard(cards, candidate, pool.focus?.specification);
     if (pool.ready) configure(form, pool);
-    else item.append(note(adaptive ? "尚無可供試算的指標。" : "至少需要兩項不同指標，這組暫時無法試算。"));
+    else item.append(note(adaptive || focus ? "尚無可供試算的指標。" : "至少需要兩項不同指標，這組暫時無法試算。"));
     if (fresh) {
       library.prepend(item);
       reveal(item);
     }
   }
 
-  function showCard(parent, { id, route, plan: p, question }) {
+  function showCard(parent, { id, route, plan: p, question }, spec) {
     const card = box(parent, "unified-card", "article");
     card.append(node("span", id + " · " + routes[route], "badge"), node("h3", question),
-      fields([["事件原句", p.discovery.clue], ["共同指標", p.metric + "（" + p.unit + "）"], ["比較基準", p.baseline]]));
+      fields([["事件原句", spec?.clue ?? p.discovery.clue], ["共同指標", p.metric + "（" + p.unit + "）"],
+        ["適用母體", spec?.population], ["觀察期間", spec?.window], ["衡量方式", spec?.measure],
+        ["分母", spec && (spec.denominator ?? "總量，不適用")], ["比較基準", spec?.baseline ?? p.baseline],
+        ["可能的經濟影響", spec?.impact]]));
     for (const key of ["upper", "lower"]) {
       const side = box(card, "contrast-side");
       side.append(node("strong", signs[key] + " · " + p[key + "_mechanism"]), node("p", p[key + "_reason"]));
@@ -271,7 +291,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
   }
 
   function configure(form, pool) {
-    const adaptive = pool.mode === "adaptive";
+    const allowSingle = pool.mode === "adaptive" || pool.mode === "focus";
     form.append(node("h3", "共用口徑與期限"));
     const shared = box(form, "forecast-grid");
     const target = ["由事件與可見證據識別", "事件標的"].includes(report.target) ? "" : report.target;
@@ -288,7 +308,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const controls = pool.candidates.map(({ id, plan }) => {
       const row = box(form, "unified-settings");
       const enabled = check(row, id, id + " · 納入 " + plan.metric);
-      enabled.checked = !adaptive || id === pool.suggestion.id;
+      enabled.checked = !allowSingle || id === pool.suggestion.id;
       const grid = box(row, "unified-params", "fieldset");
       grid.disabled = !enabled.checked;
       enabled.onchange = () => { grid.disabled = !enabled.checked; };
@@ -305,10 +325,12 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const depth = entry(limits, "depth", "往前試算", "1", "", { 1: "一步", 2: "兩步" });
     const sizes = { 1: "一項" };
     if (controls.length > 1) sizes[2] = "兩項";
-    if (!adaptive) sizes[3] = "三項";
-    const size = entry(limits, "size", "最多選入幾項主張", adaptive ? "1" : "3", "", sizes);
+    if (!allowSingle) sizes[3] = "三項";
+    const size = entry(limits, "size", "最多選入幾項主張", allowSingle ? "1" : "3", "", sizes);
     const edges = dependencies(form, controls);
-    const confirm = check(form, "confirm", "我已核對母體、期間、分母與比較基準，確認所選指標實質不同、可獨立查核，並已檢查方向與各項假設。");
+    const confirm = check(form, "confirm", pool.mode === "focus"
+      ? "我已核對事件原句、母體、期間、分母與比較基準，確認指標可獨立查核，並已檢查來源、方向與各項假設。"
+      : "我已核對母體、期間、分母與比較基準，確認所選指標實質不同、可獨立查核，並已檢查方向與各項假設。");
     const feedback = status(form), preview = box(form);
     form.oninput = e => {
       if (e.target !== confirm) confirm.checked = false;
@@ -319,8 +341,8 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       preview.replaceChildren();
       try {
         const chosen = controls.filter(c => c.enabled.checked);
-        if (adaptive && !chosen.length) throw Error("請至少勾選一項指標。");
-        if (!adaptive && chosen.length < 2) throw Error("請至少勾選兩項不同的指標。");
+        if (allowSingle && !chosen.length) throw Error("請至少勾選一項指標。");
+        if (!allowSingle && chosen.length < 2) throw Error("請至少勾選兩項不同的指標。");
         if (!scope.value.trim() || !period.value.trim() || !deadline.value || (purpose.value === "live" && !end.value))
           throw Error("請填齊母體、觀察期間與截止時間。前瞻登記還需要期間末日。");
         if (!confirm.checked) throw Error("請先核對口徑與假設，並勾選確認。");
@@ -395,7 +417,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       const { id, side, prior, reliability, availability, cost } = setting;
       snapshot.append(node("strong", name(id) + " " + signs[side]), note("先驗 " + percent(prior) + " · 可靠度 " +
         percent(reliability) + " · 可判定率 " + percent(availability) + " · 成本 " + number(cost)));
-      showCard(fold(snapshot, id + " 原始提案"), pool.candidates.find(c => c.id === id));
+      showCard(fold(snapshot, id + " 原始提案"), pool.candidates.find(c => c.id === id), pool.focus?.specification);
     }
     if (checks.length) parent.append(node("h3", "查核與決策紀錄"));
     checks.forEach((c, idx) => {

@@ -82,7 +82,12 @@ def _cases(report, issuer, stored, pools, session, cutoff):
         prefix["checks"].append(dict(check, recorded_at=settled.isoformat()))
         state = unified_session._evaluate(prefix)["state"]
         route = routes[q]
-        if route in unified_pool.ROUTES or route in {"repair", "challenge", "rethink"}:
+        if route in unified_pool.ROUTES or route in {
+            "repair",
+            "challenge",
+            "rethink",
+            "focus",
+        }:
             yield _Case(
                 issuer,
                 name_key(obs.source),
