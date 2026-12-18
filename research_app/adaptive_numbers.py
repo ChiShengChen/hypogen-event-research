@@ -48,19 +48,31 @@ def _windows(event):
 
 
 def _split_symbols(event, metric):
-    # Bind the variable to the split quantity. A reference to half a month
-    # alone, or an unrelated variable in the same formula, is insufficient.
-    quantities = re.findall(
-        r"([\u4e00-\u9fff]{2,12})(?<![未不非無有])(?:拆成|拆為|分成|分為)[^。，；]{0,20}各半",
-        event,
+    # Match a complete declaration and an affirmative split at sentence start.
+    # A shared suffix such as 額度 is not enough to identify the quantity.
+    declaration = re.match(
+        r"(?:每([年月季週日])以合約)?([\u4e00-\u9fff]{2,12})\s*([A-Z])(?=[及與，,；;])",
+        metric,
     )
-    return {
-        symbol
-        for noun, symbol in re.findall(
-            r"([\u4e00-\u9fff]{2})\s*([A-Z])(?![A-Za-z])", metric
-        )
-        if any(noun in quantity[-3:] for quantity in quantities)
-    }
+    if not declaration:
+        return set()
+    period, noun, symbol = declaration.groups()
+    if period and noun == period + "額":
+        noun += "度"  # e.g. 每月以合約月額 denotes the contractual 月額度
+    if len(noun) < 3:
+        return set()
+    split = re.compile(
+        r"^(?:[本當上][年月季週](?:續約|簽約|改約)時，)?原?"
+        + re.escape(noun)
+        + r"(?:拆成|拆為|分成|分為)(?:兩[班組段份期]|(?:上、?下|前、?後)半[年月季週日])各半(?=，|$)"
+    )
+    for sentence in re.split(r"[。！\n]", event):
+        if split.match(sentence.strip()) and not re.search(
+            r"[?？若倘擬將]|假設|假如|如果|可能|是否|預計|並非|並未|不實|未定|未必",
+            sentence,
+        ):
+            return {symbol}
+    return set()
 
 
 def normalize_answer(report, answer) -> tuple[dict, list[dict]]:
@@ -96,6 +108,11 @@ def normalize_answer(report, answer) -> tuple[dict, list[dict]]:
             if kind in ("period", "clock") and _BAD_PREFIX.search(left):
                 return match[0]
             if kind == "unit" and left.endswith(("每", "/", "÷", "除以")):
+                return match[0]
+            # Rewriting the divisor in a / X / 2 would invert the factor.
+            if kind == "half" and not left.endswith(
+                ("(", ",", "=", "+", "-", "−", "上限", "下限")
+            ):
                 return match[0]
             after = convert(match)
             if after and after != match[0]:

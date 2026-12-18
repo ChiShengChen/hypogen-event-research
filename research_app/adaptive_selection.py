@@ -11,6 +11,12 @@ from . import mechanism_discovery as discovery
 from .adapters import AdapterError
 from .enrichment import digest
 from .schema import Schema
+from .world_memory import UNKNOWN
+
+PLACEHOLDERS = {
+    contrast._key(x)
+    for x in UNKNOWN | {"", "依事件與可見證據識別", "原題指定期間", "觀察期間"}
+}
 
 FOLLOW = (
     discovery.COMMON
@@ -289,9 +295,7 @@ def generate(report, adapter, request):
         return finish(
             "ask_user", "沒有事件原文。", question="請補充原始事件與可見時間。"
         )
-    if context["issuer"] in ("", "由事件與可見證據識別", "事件標的") or context[
-        "period"
-    ] in ("", "依事件與可見證據識別", "原題指定期間"):
+    if any(contrast._key(context[k]) in PLACEHOLDERS for k in ("issuer", "period")):
         return finish(
             "ask_user",
             "缺少可核對的研究身份。",

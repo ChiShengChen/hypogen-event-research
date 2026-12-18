@@ -123,6 +123,44 @@ def test_unsupported_values_survive_normalization_and_are_rejected(change):
         discovery.build(REPORT, result)
 
 
+@pytest.mark.parametrize(
+    "metric",
+    [
+        "工時額度X，收入/X/2",
+        "工時額度X，收入／ X／2",
+        "工時額度X，收入÷X/2",
+        "工時額度X，收入除以 X/2",
+        "獎金額度X，預算X/2",
+        "獎金額度X，X/2",
+        "額度X，X/2",
+    ],
+)
+def test_no_regrouping_or_borrowing_a_split_for_a_different_quantity(metric):
+    raw = answer(metric=metric)
+    assert normalize_answer(REPORT, raw) == (raw, [])
+    with pytest.raises(EarningsError, match="數量"):
+        discovery.build(REPORT, raw)
+
+
+@pytest.mark.parametrize(
+    "statement",
+    [
+        "工時額度拆成兩班但並非各半",
+        "工時額度沒有拆成兩班各半",
+        "假如工時額度拆成兩班各半",
+        "若續約，工時額度拆成兩班各半",
+        "工時額度拆成兩班各半，僅是假設",
+        "工時額度拆成兩班各半嗎？",
+    ],
+)
+def test_require_affirmative_split(statement):
+    report = REPORT | {"event_text": PROPOSAL["clue"] + "。" + statement + "。"}
+    raw = answer(metric="工時額度X，X/2")
+    assert normalize_answer(report, raw) == (raw, [])
+    with pytest.raises(EarningsError, match="數量"):
+        discovery.build(report, raw)
+
+
 def test_source_must_be_event_body_and_the_split_must_be_explicit():
     raw = answer(metric="工時額度X，分班上限X/2")
     normalized, edits = normalize_answer(REPORT, raw)
