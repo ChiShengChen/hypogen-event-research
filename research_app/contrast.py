@@ -1,7 +1,7 @@
 """P3. An optional, signed observable shared by two conditional economic mechanisms."""
 
 import re
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal, localcontext
 from typing import Annotated, Literal
 from unicodedata import normalize
@@ -88,6 +88,7 @@ class Plan(Schema):
     confirmed: StrictBool = False
     purpose: Literal["historical_replay", "live"] = "historical_replay"
     deadline: AwareDatetime | None = None
+    period_end: date | None = None
 
 
 class Observation(Schema):
@@ -98,7 +99,7 @@ class Observation(Schema):
     scope: Long
     source: Annotated[str, Field(min_length=1, max_length=2000)]
     quote: Annotated[str, Field(min_length=1, max_length=5000)]
-    published_at: AwareDatetime
+    published_at: AwareDatetime | None = None
     obtained_at: AwareDatetime
     value: Amount | None = None
     error: Annotated[Amount, Field(ge=0)] = Decimal(0)
@@ -108,29 +109,35 @@ class Observation(Schema):
         if self.status == "missing":
             if self.value is not None or self.error:
                 raise ValueError("未取得時不可填入數值或誤差")
+        elif self.published_at is None:
+            raise ValueError("有觀測值時必須列出公開時間")
         elif self.value is None or not quoted(self.quote, self.value):
             raise ValueError("請在查證摘錄或可追溯的計算式中明列相同正負號的觀測數值")
-        if self.published_at > self.obtained_at:
+        if self.published_at and self.published_at > self.obtained_at:
             raise ValueError("取得時間不可早於公開時間")
         return self
 
 
+# Only complete, fixed-point numbers. Do not split a malformed amount or an exponent.
+_NUMBER = re.compile(
+    r"(?<![0-9])(?<![0-9][.,])(?<![0-9][eE])(?<![0-9][eE][+-])"
+    r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?![0-9]|[.,][0-9]|[eE][+-]?[0-9])"
+)
+_CURRENCY = re.compile(r"(?:NT\$|US\$|USD|TWD|[$¥€£])\s*$", re.IGNORECASE)
+
+
 def quoted(text, value):
-    # Avoid accepting a positive substring of a negative or parenthesized amount.
+    """Check sign and magnitude in a quoted fixed-point amount or supplied calculation."""
     plain = normalize("NFKC", text).replace("−", "-")
-    for match in re.finditer(
-        r"(?<![0-9.,+\-])([+-]?\s*(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)(?![0-9.,])",
-        plain,
-    ):
-        part = match[1].strip()
-        x = Decimal(re.sub(r"[,\s]", "", part))
-        before = plain[: match.start()].rstrip()
-        if (
-            before.endswith("(")
-            and plain[match.end() :].lstrip().startswith(")")
-            or before.endswith(("-", "負"))
+    for match in _NUMBER.finditer(plain):
+        before = _CURRENCY.sub("", plain[: match.start()].rstrip()).rstrip()
+        if before.endswith("."):
+            continue  # ambiguous leading decimal, require an explicit zero
+        x = Decimal(match[0].replace(",", ""))
+        if before.endswith(("-", "負")) or (
+            before.endswith("(") and re.match(r"\s*%?\s*\)", plain[match.end() :])
         ):
-            x = -abs(x)
+            x = -x
         if x == value:
             return True
     return False
@@ -157,9 +164,15 @@ def generate(report, card, adapter=None):
     fallback = None
     calls = 0
     pair = None
+    model_allowed = card.get("origin") in {
+        "selected",
+        "pending",
+        "supply",
+        "hypothesis",
+    }
     if adapter is not None:
-        if card.get("origin") == "memory":
-            fallback = "記憶題只在本機處理。"
+        if not model_allowed:
+            fallback = "記憶題與私人情境只在本機處理。"
         elif not callable(getattr(adapter, "_generate", None)):
             fallback = "目前未配置提問模型。"
         else:
@@ -209,6 +222,7 @@ def generate(report, card, adapter=None):
         original_sha256=digest(card),
         scope=(card.get("scope") or report.get("target") or "")[:1000],
         period=(card.get("period") or report.get("horizon") or "")[:1000],
+        period_end=card.get("period_end"),
         **(pair.model_dump() if pair else {}),
     )
     return {
@@ -219,7 +233,10 @@ def generate(report, card, adapter=None):
         "method": method,
         "calls": calls,
         "fallback": fallback,
-        "plan": plan.model_dump(mode="json"),
+        "model_allowed": model_allowed,
+        "plan": plan.model_dump(
+            mode="json", exclude={"period_end"} if not plan.period_end else set()
+        ),
     }
 
 
@@ -262,12 +279,24 @@ def preview(report, plan, *, now=None):
         gaps.append("請確認同一指標可直接查核，且兩種原因確實導出所列預期。")
     if not plan.deadline or plan.deadline <= cutoff:
         gaps.append("查核期限須晚於原稿截止時間。")
+    if (
+        plan.period_end
+        and plan.deadline
+        and plan.period_end > plan.deadline.astimezone(UTC).date()
+    ):
+        gaps.append("查核期限不可早於觀測期末。")
     if plan.purpose == "live":
+        if not plan.period_end or plan.period_end <= now.astimezone(UTC).date():
+            gaps.append("正式登記須明列尚未結束的觀測期末。")
+        elif card.get("period_end") and plan.period_end.isoformat() != str(
+            card["period_end"]
+        ):
+            gaps.append("期末須與原題一致。")
         if cutoff > now or not plan.deadline or plan.deadline <= now:
             gaps.append("正式登記須在原稿截點後、查核期限前。")
         if (
             card.get("origin") == "memory"
-            and report.get("world_memory", {}).get("mode") == "replay"
+            and (report.get("world_memory") or {}).get("mode") == "replay"
         ):
             gaps.append("回放記憶衍生的題目僅能回放。")
     chance = (

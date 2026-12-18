@@ -244,3 +244,133 @@ def lock():
             "n": len(choices),
         }
     return frozen
+
+
+def settle(selected, previous, anchor, later):
+    """Return a distinct reason when the single requested measurement cannot be scored."""
+    if later is None:
+        return "no_q3"
+    gap = (date.fromisoformat(later[0]) - date.fromisoformat(anchor[0])).days
+    require(
+        later[3] == "Q3" and 75 <= gap <= 110 and later[1] > anchor[1],
+        "wrong target quarter",
+    )
+    value = later[-1][tuple(FIELDS).index(selected)]
+    if value is None:
+        return "no_pair"
+    base = previous["base"]
+    if not base or Fraction(base[2]) <= 0:
+        return "no_base"
+    end = next(r[0] for r in previous["attempts"] if r[2] == base[0])
+    span = (date.fromisoformat(later[0]) - date.fromisoformat(end)).days
+    if not 350 <= span <= 380:
+        return "no_base"
+    return "hit" if 100 * abs(Fraction(value)) >= Fraction(base[2]) else "small"
+
+
+def summarize(rows):
+    from collections import Counter
+    from math import comb
+
+    metrics = {}
+    for policy in POLICIES:
+        counts = Counter(r["result"][policy] for r in rows)
+        metrics[policy] = {
+            **{k: counts[k] for k in ("hit", "small", "no_base", "no_pair", "no_q3")},
+            "obtained": len(rows) - counts["no_q3"] - counts["no_pair"],
+            "picks": dict(Counter(r["choice"][policy] for r in rows)),
+        }
+    changes = [r for r in rows if r["choice"]["impact"] != r["choice"]["weighted"]]
+    wins = sum(
+        r["result"]["weighted"] == "hit" and r["result"]["impact"] != "hit"
+        for r in rows
+    )
+    losses = sum(
+        r["result"]["weighted"] != "hit" and r["result"]["impact"] == "hit"
+        for r in rows
+    )
+    n = wins + losses
+    exact = min(1, 2 * sum(comb(n, i) for i in range(min(wins, losses) + 1)) / 2**n)
+    return {
+        "n": len(rows),
+        "policies": metrics,
+        "different_choice": len(changes),
+        "wins": wins,
+        "losses": losses,
+        "ties": len(rows) - n,
+        "p_exact": exact,
+        "no_q2_pairs": sum(r["no_q2_pairs"] for r in rows),
+        "no_positive_base": sum(
+            r["base"] is None or Fraction(r["base"]) <= 0 for r in rows
+        ),
+        "oracle": sum(any(r["result"][a] == "hit" for a in FIELDS) for r in rows),
+    }
+
+
+def run():
+    require(
+        lock() == json.loads((HERE / "filings_lock.json").read_bytes()),
+        "changed eligibility or decisions",
+    )
+    rows = []
+    targets = {}
+    for panel in BLOCKS:
+        log, selected = anchors(panel)
+        prior = load(panel, "history", selected)
+        plans = {k: choose(prior[k], a) for k, a in selected.items()}
+        labels = load(panel, "target", selected)
+        targets[panel] = digest(labels)
+        for cik, anchor in selected.items():
+            record = prior[cik]
+            later = labels[cik]
+            choices = plans[cik]
+            results = {
+                arm: settle(field, record, anchor, later)
+                for arm, field in choices.items()
+            }
+            rows.append(
+                {
+                    "panel": panel,
+                    "cik": cik,
+                    "ticker": log[cik]["ticker"],
+                    "choice": choices,
+                    "result": results,
+                    "base": record["base"][-1] if record["base"] else None,
+                    "no_q2_pairs": not any(
+                        x is not None for x in record["attempts"][-1][-1]
+                    ),
+                    "q2": record["attempts"][-1],
+                    "q3": later,
+                }
+            )
+    require(len({r["cik"] for r in rows}) == len(rows), "duplicate CIK")
+    return {
+        "targets": targets,
+        "all": summarize(rows),
+        "blocks": {p: summarize([r for r in rows if r["panel"] == p]) for p in BLOCKS},
+        "changes": [
+            r for r in rows if r["choice"]["impact"] != r["choice"]["weighted"]
+        ],
+    }
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cache", type=Path, help="Optional original V33 Companyfacts directory"
+    )
+    args = parser.parse_args()
+    if args.cache:
+        rebuild(args.cache, "history")
+        save(HERE / "filings_lock.json", lock())
+        rebuild(args.cache, "target")
+    result = run()
+    if args.cache:
+        save(HERE / "filings_results.json", result)
+    require(
+        result == json.loads((HERE / "filings_results.json").read_bytes()),
+        "changed filing study",
+    )
+    print(json.dumps(result["all"], indent=2))

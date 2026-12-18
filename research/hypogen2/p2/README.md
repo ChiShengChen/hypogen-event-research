@@ -2,7 +2,7 @@
 
 **維持記憶預設關閉。** 18 個虛構製造業案例中，完整記憶相對只看公司關係，首輪多命中一案，換三個工作階段重做後少兩案。首輪盲評偏好也沒有隨記憶量增加而上升。此結果不足以支持擴大記憶或自動增加提示內容。
 
-[逐家公司選項與兩輪命中](CASES.md) · [事前規格](PROTOCOL.md) · [首輪數字](results.json) · [獨立重做](repeat_results.json) · [P1 產品設計](../MEMORY.md)
+[逐家公司選項與兩輪命中](CASES.md) · [事前規格](PROTOCOL.md) · [首輪數字](results.json) · [獨立重做](repeat_results.json) · [P1 產品設計](../MEMORY.md) · [後續 P3 單項查證與可得性結果](../p3/README.md)
 
 ## 一次額度能查到什麼
 

@@ -1,3 +1,4 @@
+import { contrastForecast } from "./contrast.js?v=1";
 import { riskBudget } from "./risk-budget.js?v=34";
 import { causalForecast } from "./causal.js?v=4";
 import { historicalSEC } from "./historical.js?v=1";
@@ -337,6 +338,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
   download.href = path + ".xlsx";
   root.append(download);
   historicalSEC(root, { path, request, node, fields, input, fold, button, error, report });
+  contrastForecast(root, { path, request, node, fields, input, fold, button, error, report });
   causalForecast(root, { path, request, node, fields, input, fold, button, table, error, report, documentFields });
   const active = node("section");
   root.append(active);
