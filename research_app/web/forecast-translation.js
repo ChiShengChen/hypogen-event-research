@@ -1,5 +1,5 @@
-import { riskBudget } from "./risk-budget.js?v=33";
-import { causalForecast } from "./causal.js?v=3";
+import { riskBudget } from "./risk-budget.js?v=34";
+import { causalForecast } from "./causal.js?v=4";
 import { historicalSEC } from "./historical.js?v=1";
 import { activeForecast } from "./active-forecast.js?v=5";
 const labels = { revenue: "營收", gross_margin: "毛利率", gross_profit: "毛利", operating_income: "營業利益",
@@ -342,7 +342,7 @@ export async function renderTranslation(body, { report, request, node, fields, e
   root.append(active);
   activeForecast(active, { path, request, node, fields, input, fold, button, table, gapBox, keyTitle, error, report })
     .catch(e => error(active, e));
-  riskBudget(root, { path, request, node, fields, input, fold, button, error, report });
+  riskBudget(root, { path, request, node, fields, input, fold, button, error, report, cards: data.cards });
   baselineBox();
   if (report.v21) {
     const items = report.v21.items;

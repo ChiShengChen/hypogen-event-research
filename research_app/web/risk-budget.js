@@ -1,5 +1,5 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
-export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
+export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report, cards = []}) {
   const panel = fold(root, "V33 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
@@ -13,6 +13,12 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
   budget.min = 0;
   budget.max = 100;
   budget.step = 1;
+  const options = cards.filter(c => c.question && c.mechanism).map(c => [c.id, c.id + " · " + c.question]);
+  const hypothesis = input(controls, "batch-question", "Hypogen 2.0 · 保留一個名額查原題", "", "", {
+    "": "不保留，全部用於財報欄位", ...Object.fromEntries(options)
+  });
+  hypothesis.parentElement.hidden = !options.length;
+  if (options.length) panel.append(node("p", "選原題時請留空歷史截止日，並提供報告標的的快照。原題留待人工查核，剩餘名額照常分配。", "small"));
   const policy = input(controls, "batch-policy", "分配方式", "reserve", "", {
     reserve: "先留三分之一給高風險公司", gain: "依預期誤差改善", risk: "依歷史高誤差風險", random: "隨機抽取",
     stop: "低於或等於門檻就停（每家最多一項）", adaptive: "逐次重排並提早停止（每家最多兩項）",
@@ -260,6 +266,14 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
   }
   function display(r) {
     view.replaceChildren(node("h4", Object.keys(r.cases).length + " 家公司 · 共查 " + r.queries + " 個欄位"));
+    if (r.hypothesis) {
+      const h = r.hypothesis, plan = h.route;
+      view.append(node("h4", "Hypogen 2.0 · " + h.issuer + " · " + plan.question),
+        fields([["追加總額度", String(h.total_budget)], ["預留給原題", String(h.reserved)],
+          ["分配給財報", String(h.financial_budget)], ["原題指定科目", h.focus_label || "不限制"],
+          ["待查", plan.next?.question || plan.stop]]),
+        node("p", h.notice, "small"));
+    }
     view.append(fields([["已分配／可追加", r.allocated + " / " + r.requested],
       ["未用名額", String(r.unused)], ["未取得可用數字", String(r.failed)], ["資料截點", r.as_of]]),
       node("p", r.notice, "small"));
@@ -399,6 +413,10 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       if (!files.files.length) throw Error("請選擇季報快照。");
       if (!budget.value || !budget.checkValidity()) throw Error("請填 0 到 " + budget.max + " 的整數名額。");
       const body = {snapshots: [], policy: policy.value, additional_budget: Number(budget.value)};
+      if (hypothesis.value) {
+        if (date.value) throw Error("選原題時請留空歷史截止日，使用報告截點。");
+        body.hypothesis_card_id = hypothesis.value;
+      }
       if (canStop()) {
         if (!cost.value || !cost.checkValidity()) throw Error("門檻請填非負數，最多八位小數。");
         body.cost_eps = cost.value;
