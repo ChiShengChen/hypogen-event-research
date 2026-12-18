@@ -2,9 +2,9 @@
 
 from typing import Annotated
 
-from pydantic import Field
+from pydantic import Field, StrictBool
 
-from . import adaptive_selection, contrast, unified_pool
+from . import adaptive_selection, contrast, economic_quarters, unified_pool
 from . import mechanism_discovery as discovery
 from .adapters import AdapterError
 from .enrichment import digest, numbers
@@ -22,6 +22,8 @@ source 寫可查原始紀錄，內部資料須註明。assumption 寫必要前�
 
 class Generate(Schema):
     """The stored revision is the entire input. No hints or labels."""
+
+    direct_first: StrictBool = False
 
 
 Term = Annotated[str, Field(min_length=1, max_length=100)]
@@ -104,7 +106,42 @@ def compile_answer(report, answer):
     return discovery.Answer(proposal=discovery.Proposal(**fields), gap=draft.gap)
 
 
-def generate(report, adapter, request: Generate):
+def generate(report, adapter, request: Generate, *, calendar=True):
+    """Optional direct-first path. Only an invalid draft can trigger a second call."""
+    if not request.direct_first:
+        return _focus(report, adapter, calendar)
+    direct = adaptive_selection.generate(
+        report, adapter, adaptive_selection.Generate(max_calls=1)
+    )
+    if direct["attempts"] and direct["attempts"][0]["status"] == "invalid":
+        result = _focus(report, adapter, calendar)
+        result["calls"] += direct["calls"]
+        result["attempts"] = direct["attempts"] + result["attempts"]
+        reason = "直接提案無效，已改用口徑補提。" + result["focus"]["reason"]
+        result["suggestion"]["reason"] = reason
+        result["focus"]["reason"] = reason
+    else:
+        result = direct
+        meta = result.pop("adaptive")
+        result["mode"] = "focus"
+        reason = (
+            "直接提案通過檢查，已保留首稿，未呼叫口徑補提。"
+            if direct["ready"]
+            else meta["reason"]
+        )
+        result["suggestion"]["reason"] = reason
+        result["focus"] = {
+            "reason": reason,
+            "unmatched": [],
+            "specification": None,
+            "edits": meta["audits"][0]["edits"] if meta["audits"] else [],
+        }
+    result["max_calls"] = 2
+    result["focus"]["direct_first"] = True
+    return result
+
+
+def _focus(report, adapter, calendar):
     context = discovery.context(report)
     info = {"reason": "", "specification": None, "edits": [], "unmatched": []}
     pool = {
@@ -147,6 +184,17 @@ def generate(report, adapter, request: Generate):
         pool["attempts"] = [{"route": "focus", "status": "invalid", "reason": msg}]
         return finish(msg)
     cards, attempts = unified_pool.collect(report, [("focus", prepared)])
+    # Only retry validation of rejected drafts. Preserve the original specification
+    # and record every change to the signed measurement that the user registers.
+    if calendar and not cards and prepared and prepared["proposal"]:
+        fields, changes = economic_quarters.rewrite(context, prepared["proposal"])
+        if changes:
+            revised, log = unified_pool.collect(
+                report, [("focus", {**prepared, "proposal": fields})]
+            )
+            if revised:
+                cards, attempts = revised, log
+                edits = edits + changes
     pool.update(candidates=cards, attempts=attempts, ready=bool(cards))
     if not cards:
         if prepared and prepared["proposal"]:

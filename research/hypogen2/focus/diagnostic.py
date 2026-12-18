@@ -5,10 +5,10 @@ from collections import Counter
 from research.hypogen2.p4.design import digest, read, require, shuffle, write
 from research_app import adaptive_selection as adaptive
 from research_app import contrast, economic_focus, unified_pool
+from research_app.economic_quarters import rewrite
 
 from .audit import stage
 from .design import HERE, PROMPTS, RUBRIC, emit, packets
-from .quarters import rewrite
 
 
 def recover():

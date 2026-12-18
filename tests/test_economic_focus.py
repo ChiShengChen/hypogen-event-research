@@ -166,3 +166,96 @@ def test_no_diagnostic_for_supported_number_or_abstention():
         result = focus.generate(report, Model(answer), focus.Generate())
         assert result["ready"] == (answer != ABSTAIN)
         assert result["focus"]["unmatched"] == []
+
+
+def test_direct_first_explicitly_retains_good_primary_and_abstention():
+    config = focus.Generate(direct_first=True)
+    for answer in (proposal(FIRST), ABSTAIN):
+        model = Model(answer)
+        pool = focus.generate(LOCAL, model, config)
+        assert pool["calls"] == len(model.calls) == 1
+        assert pool["ready"] == (answer != ABSTAIN)
+        assert pool["focus"]["direct_first"] and pool["mode"] == "focus"
+        assert pool["focus"]["specification"] is None
+        if pool["ready"]:
+            assert (
+                "已保留首稿" in pool["focus"]["reason"] == pool["suggestion"]["reason"]
+            )
+            assert (
+                pool["candidates"][0]["route"] == "direct"
+                and pool["suggestion"]["id"] == "C1"
+            )
+    assert focus.generate(LOCAL | {"target": "N/A"}, Model(), config)["calls"] == 0
+
+
+def test_repeat_only_if_invalid_never_sends_prior():
+    for answer in (proposal(SPEC), {}, ABSTAIN):
+        model = Model(proposal(FIRST | {"metric": "增加98888元"}), answer)
+        pool = focus.generate(LOCAL, model, focus.Generate(direct_first=True))
+        assert pool["calls"] == pool["max_calls"] == len(model.calls) == 2
+        assert model.calls[-1] == (focus.PROMPT, CONTEXT)
+        assert [a["route"] for a in pool["attempts"]] == ["direct", "focus"]
+        assert pool["ready"] == (answer == proposal(SPEC))
+        assert bool(pool["suggestion"]["id"]) == pool["ready"]
+
+
+def test_calendar_replay_preserves_unsupported_quantities_and_unchanged_snapshot():
+    event = LOCAL | {
+        "horizon": "2025年第1季",
+        "event_text": LOCAL["event_text"] + "載客人次年增。",
+    }
+    value = SPEC | {"window": "2025Q1逐日", "baseline": "2024Q1同路線每班載客數"}
+
+    def run(fields, calendar=True):
+        return focus.generate(
+            event, Model(proposal(fields)), focus.Generate(), calendar=calendar
+        )
+
+    assert not run(value, False)["ready"]
+    r = run(value)
+    assert r["ready"] and r["calls"] == 1
+    assert r["focus"]["specification"]["window"] == value["window"]
+    assert [change["after"] for change in r["focus"]["edits"]] == [
+        "2025年第1季",
+        "去年同季",
+    ]
+    assert r["candidates"][0]["plan"]["baseline"].endswith(
+        "2025年第1季逐日。去年同季同路線每班載客數"
+    )
+    for delta in (
+        {"measure": "增加9876人"},
+        {"baseline": "2024Q4同路線班均"},
+        {"clue": "引文在原文中不存在"},
+    ):
+        assert not run(value | delta)["ready"]
+
+
+def test_direct_first_http_and_mcp(report):
+    db, rid, path = report
+    model = Model({}, proposal(SPEC), proposal(FIRST))
+    with TestClient(create_app(db, model)) as api:
+        for invalid in (1, "true", None):
+            assert (
+                api.post(path + "/focus", json={"direct_first": invalid}).status_code
+                == 422
+            )
+        pool = post(api, path + "/focus", {"direct_first": True})
+        assert pool["calls"] == 2 and pool["ready"]
+        config = configuration(pool)
+        config.update(settings=config["settings"][:1], size=1)
+        assert post(api, path + "/preview", config)["state"]["next_id"] == "C1"
+    server = create_server(db, model)
+
+    async def call():
+        args = {
+            "report_id": rid,
+            "revision": 1,
+            "request_id": "focus-direct-retry",
+            "direct_first": True,
+        }
+        _, result = await server.call_tool("unified_focus", args)
+        assert result["focus"]["direct_first"] and result["calls"] == 1
+        assert result["candidates"][0]["route"] == "direct"
+
+    asyncio.run(call())
+    assert len(model.calls) == 3

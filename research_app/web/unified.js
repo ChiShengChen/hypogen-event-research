@@ -1,6 +1,7 @@
 // An event-only candidate pool and frozen, versioned decisions per report revision.
 const routes = { switch: "切換條件", direct: "直接找差異", measure: "母體與口徑", repair: "補提",
   challenge: "挑戰原提案", rethink: "重新提案", focus: "經濟口徑優先" };
+const directFirstTitle = "直接提案，無效才用口徑補提";
 const actions = { keep: "保留原題", replace: "改用新題", recover: "採用補題",
   ask_user: "先請你補充資料", search: "先查找資料", stop: "暫停選題" };
 const proposalFields = { metric: "指標", unit: "單位", baseline: "比較基準", population: "適用母體",
@@ -136,7 +137,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const event = node("blockquote", data.event_body, "unified-event");
     event.tabIndex = 0;
     section.append(fields([["研究標的", report.target], ["觀察期間", report.horizon]]), event,
-      note("按下生成後，模型會收到上方事件、標的和期間。補提時另附已用指標，匿名比較時另附候選提案。已登記的查核紀錄不會送出。"));
+      note("按下生成後，模型會收到上方事件、標的和期間。生成多項候選指標時，補提會另附已用指標，匿名比較會另附候選提案。已登記的查核紀錄不會送出。"));
     const control = box(section, null, "fieldset");
     const limit = entry(control, "calls", "模型呼叫上限（含比較）", "4", "", {
       3: "3 次 · 僅生成", 4: "4 次 · 生成與匿名比較", 5: "5 次 · 不足兩項時先補提一次再比較",
@@ -158,10 +159,12 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     }
     generate(control, "生成候選指標", "/generate", () => ({ max_calls: Number(limit.value) }));
 
-    const focus = fold(control, "經濟口徑優先 · 呼叫一次，提出一題");
+    const focus = fold(control, "經濟口徑優先 · 呼叫一次，另可選用補提");
     focus.append(note("先界定受影響的母體、期間和比較基準，再提出一項可查核的指標。若採用比率，分母應納入所有符合條件的對象，包括結果為零者。"),
       note("只根據上方事件提出假設，不會自動搜尋。請自行核對原文、口徑與證據來源。"));
     generate(focus, "執行經濟口徑優先", "/focus", () => ({}));
+    focus.append(note("也可先直接提案，最多呼叫兩次。首稿通過檢查就保留，明確棄答就停止。只有首稿無效時，才按經濟口徑再提一次。"));
+    generate(focus, directFirstTitle, "/focus", () => ({ direct_first: true }));
 
     const adaptive = fold(control, "自適應選題 · 先提一題，最多呼叫兩次");
     adaptive.append(note("先檢查第一題的缺口，再決定是否值得花一次呼叫重新提案。以下設定只用於自適應選題。"));
@@ -224,23 +227,27 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     pools.set(pool.key, pool);
     const adaptive = pool.mode === "adaptive";
     const focus = pool.mode === "focus";
-    const title = focus ? routes.focus : adaptive ? "自適應選題" : "候選組";
+    const title = focus ? (pool.focus.direct_first ? directFirstTitle : routes.focus) : adaptive ? "自適應選題" : "候選組";
     const item = fold(library, title + " · " + time(pool.recorded_at) + " · " + pool.candidates.length +
       " 項指標 · 呼叫 " + pool.calls + " 次");
     if (focus) {
-      const { reason, edits, unmatched } = pool.focus;
+      const { reason, edits, unmatched, specification } = pool.focus;
       item.append(node("p", reason));
       if (!pool.ready && unmatched?.length) {
         item.append(node("p", "以下數字尚未核對，請勿當作事實。無法與原文逐字對應，可能只是單位換算或寫法不同，不代表數字一定有誤。", "notice"),
           fields(unmatched.map(({ field, values }) => [proposalFields[field] || field, values.join("、")])));
       }
       if (edits.length) showEdits(fold(item, "口徑修訂 · " + edits.length + " 處"), edits);
-      if (pool.ready) item.append(note("經濟影響是待驗證的假設。系統未自動搜尋，請核對事件原句與查核來源後再試算。"));
+      if (pool.ready) item.append(note(specification
+        ? "經濟影響是待驗證的假設。系統未自動搜尋，請核對事件原句與查核來源後再試算。"
+        : "直接提案未另列經濟口徑。系統未自動搜尋，請核對事件原句、指標定義與查核來源後再試算。"));
     } else if (adaptive) recommendation(item, pool);
     else item.append(fields([["匿名比較", pool.suggestion.id || "未選出"], ["理由", pool.suggestion.reason]]),
       note("模型建議僅供對照。結構檢查只能確認欄位、原句與文字差異，不能保證經濟解釋正確或指標適用。"));
     if (pool.attempts.length) {
-      fold(item, "各次生成結果").append(fields(pool.attempts.map(a =>
+      const detail = fold(item, "各次生成結果");
+      if (focus && pool.attempts.length > 1) detail.open = true;
+      detail.append(fields(pool.attempts.map(a =>
         [routes[a.route], attempts[a.status] + " · " + a.reason])));
     }
     const form = box(item, null, "fieldset");
@@ -337,7 +344,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const size = entry(limits, "size", "最多選入幾項主張", allowSingle ? "1" : "3", "", sizes);
     const edges = dependencies(form, controls);
     const confirm = check(form, "confirm", pool.mode === "focus"
-      ? "我已核對事件原句、母體、期間、分母與比較基準，確認指標可獨立查核，並已檢查來源、方向與各項假設。"
+      ? "我已核對事件原句、母體、期間、指標定義與比較基準，若為比率也已核對分母。我已檢查來源、方向與各項假設，確認指標可獨立查核。"
       : "我已核對母體、期間、分母與比較基準，確認所選指標實質不同、可獨立查核，並已檢查方向與各項假設。");
     const feedback = status(form), preview = box(form);
     form.oninput = e => {

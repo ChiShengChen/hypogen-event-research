@@ -1,10 +1,10 @@
-"""Synthetic cases for the offline calendar-quarter rewrite."""
+"""Synthetic cases for the calendar-quarter rewrite."""
 
 from copy import deepcopy
 
 import pytest
 
-from research.hypogen2.focus.quarters import rewrite
+from research_app.economic_quarters import rewrite
 
 CONTEXT = {"issuer": "甲", "period": "2025年第一季", "event": "來客數年增，收入季減。"}
 

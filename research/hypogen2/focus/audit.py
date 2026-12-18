@@ -18,7 +18,7 @@ from research_app import contrast, economic_focus, unified_pool
 from .design import HERE, LIMITS, PROMPTS, RUBRIC, WRITERS, emit, manifest, packets
 
 
-def replay(event, arm, raw):
+def replay(event, arm, raw, *, calendar=False):
     report = {
         "target": event["issuer"],
         "horizon": event["period"],
@@ -42,7 +42,9 @@ def replay(event, arm, raw):
             before = economic_focus.compile_answer(report, raw)
         except (ValueError, TypeError):
             before = None
-        result = economic_focus.generate(report, Recorded(), economic_focus.Generate())
+        result = economic_focus.generate(
+            report, Recorded(), economic_focus.Generate(), calendar=calendar
+        )
         edits = result["focus"]["edits"]
     require(seen == [(PROMPTS[arm], event)] and result["calls"] == 1, "input mismatch")
     accepted = result["ready"]

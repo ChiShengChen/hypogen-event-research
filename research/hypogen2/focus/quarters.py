@@ -1,96 +1,174 @@
-"""Offline spelling changes for calendar quarters in a P4 proposal."""
+"""Reproduce exploratory quarter recovery and test the optional direct-first route."""
 
-import re
+import json
+from collections import Counter
 from copy import deepcopy
-from unicodedata import normalize
 
-_QUARTER = re.compile(r"([12][0-9]{3})(?:Q([1-4一二三四])|年第?([1-4一二三四])季)")
-_DIGITS = str.maketrans("一二三四", "1234")
+from research.hypogen2.p4.design import read, require, write
+from research_app import contrast, economic_focus
 
-# A date may directly modify Chinese prose. Keep identifiers, quantities and
-# other calendars out, including when a space separates a number from its unit.
-_LEFT = re.compile(r"(?:^|[(:;。、「『,自從於以按依在為至到與和及或較比對同取用距])$")
-_INTEGER_COMMA = re.compile(r"(?<![Q.\d])\d+,$")
-_LABEL = re.compile(
-    r"(?:型號|機型|代號|代碼|編號|料號|序號|貨號|款式|民國|財年|會計年度|百分之|金額|價格|FY|SKU|ID)"
-    r"[\s為是用取在(:「『]*$",
-    re.IGNORECASE,
-)
-_RIGHT = re.compile(r"(?:$|[,;。)、」』:]|[\u3400-\u9fff])")
-_UNSAFE = re.compile(
-    r"[零〇一二三四五六七八九十百千萬億兆點元圓塊角倍折厘個件台噸箱股張月號型款版]"
-    r"|[年季](?![增減])|成(?!本)|分(?!店)|基點|(?:[美港日歐英澳韓加臺]|新[台臺]|人民)[元金幣圓鎊]"
-    r"|公斤|公噸|代號|代碼|編號|系列|機型"
-)
-
-# 今年增加 and 本季減少 do not specify the comparison period.
-_YEAR = re.compile(
-    r"(?:去年|上年|前一年)同[期季]|(?<![相共不])同比(?!例)|(?<![今去本上前全半每逐當\d])年[增減]"
-    r"|(?<![a-z0-9_])yoy(?![a-z0-9_])",
-    re.IGNORECASE,
-)
-_PREVIOUS = re.compile(
-    r"(?<!上)上(?:一)?季|前一季|(?<![今本每逐當單上一二三四\d])季[增減]"
-    r"|(?<![a-z0-9_])qoq(?![a-z0-9_])",
-    re.IGNORECASE,
-)
-_UNCERTAIN = re.compile(
-    r"[?？若否非無]|假設|可能|未提供|未披露|未比較|未列|[不未][含比與較]"
-)
+from .audit import replay, stage
+from .design import HERE, WRITERS, packets
+from .diagnostic import extra
+from .score import evaluate, load_votes, summarize
 
 
-def _index(match):
-    year, q, digit = match.groups()
-    return int(year) * 4 + int((q or digit).translate(_DIGITS))
+def project(result):
+    if not result["ready"]:
+        return None
+    plan = result["candidates"][0]["plan"]
+    return {
+        "clue": plan["discovery"]["clue"],
+        **{k: plan[k] for k in contrast.Pair.model_fields},
+    }
 
 
-def _standalone(match):
-    left = normalize("NFKC", match.string[: match.start()]).rstrip()
-    right = normalize("NFKC", match.string[match.end() :]).lstrip()
-    if right.startswith(","):
-        following = right[1:].lstrip()
-        if following[:1].isdigit() and not _QUARTER.match(following):
-            return False
-    return (
-        _LEFT.search(left)
-        and not _INTEGER_COMMA.search(left)
-        and not _LABEL.search(left)
-        and _RIGHT.match(right)
-        and not _UNSAFE.match(right)
-    )
-
-
-def rewrite(context, proposal) -> tuple[dict, list[dict]]:
-    """Copy the proposal and log each supported replacement in reading order."""
-    result, edits = deepcopy(proposal), []
-    period = context.get("period")
-    quarter = isinstance(period, str) and _QUARTER.fullmatch(period)
-    if not quarter:
-        return result, edits
-
-    current = _index(quarter)
-    names = {current: period}
-    event = context.get("event")
-    if isinstance(event, str):
-        for clause in re.split(r"[。；;，,\n]", event):
-            if _UNCERTAIN.search(clause):
-                continue
-            if _YEAR.search(clause):
-                names[current - 4] = "去年同季"
-            if _PREVIOUS.search(clause):
-                names[current - 1] = "上季"
-
-    def replace(match):
-        before = match[0]
-        after = names.get(_index(match))
-        if not after or after == before or not _standalone(match):
-            return before
-        edits.append(
-            {"field": field, "kind": "period", "before": before, "after": after}
+def primary_and_supplement():
+    primary = evaluate()
+    require(read(HERE / "results.json") == primary, "primary")
+    key, sheets, order = extra()
+    require(key == read(HERE / "quarter_lock.json"), "quarter lock")
+    votes, hashes = load_votes(sheets, order)
+    _, original, first, _ = stage()
+    projected = {}
+    for ballots, assignment in ((original, first), (sheets, order)):
+        for name, items in ballots.items():
+            if name.startswith("u"):
+                for idx, item in zip(assignment[name], items, strict=True):
+                    require(idx not in projected, "duplicate review")
+                    projected[idx] = item["proposal"]
+    cases = deepcopy(primary["cases"])
+    supplemental = []
+    for record in key["recovered"]:
+        k, a = record["id"], record["arm"]
+        r = cases[k][a]
+        require(not r["valid"] and a == "focus", "unexpected route")
+        r.update(valid=True, failure=None, votes=votes[k, a])
+        for f in ("fit", "test"):
+            r[f] = all(v[f] for v in r["votes"].values())
+        r["hit"] = r["fit"] and r["test"]
+        supplemental.append(
+            {
+                **record,
+                "proposal": projected[k, a],
+                "votes": r["votes"],
+                "hit": r["hit"],
+            }
         )
-        return after
+    require(len(supplemental) == len(votes), "supplement size")
+    return cases, projected, supplemental, hashes
 
-    for field in ("metric", "baseline"):
-        if isinstance(result.get(field), str):
-            result[field] = _QUARTER.sub(replace, result[field])
-    return result, edits
+
+def routes():
+    index, sheets = packets()
+    events, answers = {}, {}
+    for name, sheet in sheets.items():
+        arm = WRITERS[name][0]
+        for item, row in zip(sheet, read(HERE / f"{name}.json"), strict=True):
+            k = index[item["id"]]
+            events[k] = {f: item[f] for f in ("issuer", "event", "period")}
+            answers[k, arm] = {f: row[f] for f in ("proposal", "gap")}
+    return events, answers
+
+
+def check_route(event, raw, views):
+    report = {
+        "target": event["issuer"],
+        "horizon": event["period"],
+        "event_text": event["event"],
+    }
+    requested = []
+
+    class Recorded:
+        def _generate(self, schema, prompt, data):
+            require(data == event, "unexpected context")
+            arm = "focus" if schema is economic_focus.Answer else "direct"
+            requested.append(arm)
+            return schema.model_validate(raw[arm])
+
+    pool = economic_focus.generate(
+        report, Recorded(), economic_focus.Generate(direct_first=True)
+    )
+    require(
+        len(requested) == pool["calls"] and requested[0] == "direct", "direct first"
+    )
+    require(
+        (len(requested) == 2) == (pool["attempts"][0]["status"] == "invalid"),
+        "retry policy",
+    )
+    require(
+        len(requested) <= 2 and (len(requested) == 1 or requested[-1] == "focus"),
+        "call limit",
+    )
+    require(project(pool) == views[requested[-1]], "wrong proposal")
+    return requested
+
+
+def compare():
+    cases, projections, supplemental, hashes = primary_and_supplement()
+    calendar = summarize(cases)
+    events, answers = routes()
+    logs = {}
+    for k, row in cases.items():
+        raw = {a: answers[k, a] for a in row}
+        views = {a: projections.get((k, a)) for a in row}
+        for a in row:
+            status, view = replay(events[k], a, raw[a], calendar=True)
+            require(
+                views[a] == view and status["valid"] == row[a]["valid"], "product drift"
+            )
+        calls = check_route(events[k], raw, views)
+        final = dict(row[calls[-1]])
+        for field in ("input", "output"):
+            final[field] = sum(row[a][field] for a in calls)
+        logs[k] = {
+            "calls": calls,
+            "valid": final["valid"],
+            "hit": final["hit"],
+            "input": final["input"],
+            "output": final["output"],
+        }
+        row["focus"] = final
+    hybrid = summarize(cases)
+    require(not hybrid["comparison"]["lost"], "replaced direct")
+    # Retaining all valid primary answers makes signed swaps uninformative for fallback.
+    fallback = {
+        k: hybrid["arms"]["focus"][k]
+        for k in (
+            "valid",
+            "fit",
+            "test",
+            "hit",
+            "complete_pairs",
+            "input",
+            "output",
+            "visible",
+            "by_source",
+        )
+    }
+    fallback.update(
+        visible_ratio=hybrid["comparison"]["visible_ratio"],
+        gained=hybrid["comparison"]["gained"],
+        calls=sum(len(log["calls"]) for log in logs.values()),
+        pair_changes=dict(Counter(map(str, hybrid["comparison"]["pair_changes"]))),
+        missed_union=sorted(
+            set(calendar["comparison"]["gained"]) - set(hybrid["comparison"]["gained"])
+        ),
+    )
+    return {
+        "calendar": calendar,
+        "direct_first": fallback,
+        "ballots": hashes,
+        "supplement": supplemental,
+        "routes": logs,
+    }
+
+
+if __name__ == "__main__":
+    result = compare()
+    path = HERE / "exploratory.json"
+    if path.exists():
+        require(read(path) == result, "replay mismatch")
+    else:
+        write(path, result)
+    print(json.dumps(result["direct_first"], ensure_ascii=False, indent=2))
