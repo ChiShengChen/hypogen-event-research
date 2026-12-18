@@ -1,6 +1,6 @@
 # 從事件建立一個查證指標
 
-在報告的「財報轉譯」展開 Unified Engine，選「經濟口徑優先」。先檢查原文、公司與時間。模型只收到這三項，不會看到既有結論、歷史命中率、參考條件或其他提案。
+在報告的「財報轉譯」展開 Unified Engine，選「經濟口徑優先」。按「執行經濟口徑優先」只生成一次。按「直接提案，無效才用口徑補提」則先執行直接提案，只在無效時追加一次生成。首稿有效或明確棄答都會停止。先檢查原文、公司與時間。模型只收到這三項，不會看到既有結論、歷史命中率、參考條件或其他提案。
 
 **例子**　客運公司增加班次。想區分「便利性吸引新客」與「固定客源被更多班次分攤」，只看全季人次會漏掉新增供給。可選擇增班路線，從增班日開始計算總搭乘人次除以實際行駛班次，空班照算，減去去年可比日期同路線的班均人次。兩個機制各自在主導時預期為正或負。成立的前提包括路線、票種和站點可比。若沿線人口同時改變，差額不能單獨歸因於增班。
 
@@ -10,7 +10,13 @@
 - 共用既有的數字等價處理和 P4 檢查，檢查引文、數字和兩套解釋。遇到無效回覆或棄答便停止。系統能攔下缺欄位、部分比例未填分母或分子與分母相同等情況，仍須由研究員檢查經濟含義、分母是否涵蓋零發生者，以及內部資料是否可得。
 - 通過時只產生一張卡。查證前先核對兩個原因的方向和基準，確認後登記。可用實際數值更新同一份查證紀錄。沒有同一口徑的資料就保留未決。替代指標不會自動登記。
 - 當模型生成的數量無法與原文逐字對應，工作台顯示待核對欄位與數量。REST 回覆放在 `focus.unmatched`。轉換單位、換寫日期或提出算式也可能觸發此檢查。診斷不會放行任何原先被擋的答案。
-- REST 在 `/reports/{id}/revisions/{v}/forecast-translation/unified/focus` 以 POST 傳入 `{}`。MCP 呼叫 `unified_focus(report_id, revision, request_id)`，相同請求重試沿用原紀錄。估計查證價值與機率校準沿用[原有流程](../adaptive/CALIBRATION.md)。
+- REST 在 `/reports/{id}/revisions/{v}/forecast-translation/unified/focus` 以 POST 傳入 `{}`。MCP 呼叫 `unified_focus(report_id, revision, request_id)`，兩種介面都能加選 `direct_first`。REST 傳入 `{"direct_first":true}`，MCP 加入 `direct_first=True`。MCP 相同請求重試沿用原紀錄。估計查證價值與機率校準沿用[原有流程](../adaptive/CALIBRATION.md)。
+
+## 查核版本
+
+- 7815b89 固定生成設計。7ee5c38 固定評讀和計分程式。[兩組初評題本雜湊](review_lock.json)和 200 份首稿在 84fdc52 封存。
+- [季別補評題本](quarter_lock.json)在 2e60d7d 封存，與主試驗分開。四份補評各 20 題，分別存在 u4、u5、v4、v5。來源為原先送評失敗的首稿。全程只嘗試改寫明確的季度，沒有重寫生成理由或參考條件。
+- 8628b9e 保存初評。74628d9 將季度換寫接到可選模式，加入補評與直接優先重播。主試驗程式明確停用新增的季度換寫。[補評重播](quarters.py)逐題比對現行產品產生的卡片是否與實際評過的內容一致，並檢查補提時模型看不到首稿。補提評分只沿用該題實際選用回答的兩張票。原規則的補提對照用相同選用順序，從[原始結果](results.json)取票，不採用補評。
 
 ## 如何核對試驗
 
@@ -22,10 +28,12 @@
 
 [計分程式](score.py)用同一對兩題的合計命中差進行雙尾精確符號翻轉。這項推論假設在虛無假設下每對可交換方法標籤，無法消除不同作答者、出題者、評審或批次共用造成的相關性。兩位評審都認可口徑和可查性才算命中。單臂上限就是實際命中率，兩臂聯集假設可事後選對，不能當成即時表現。
 
-在儲存庫根目錄執行下列指令，不需要模型。第二行需要 tiktoken 和可讀取的 o200k_base 詞表，本輪版本為 0.14.0。
+在儲存庫根目錄執行下列指令，不需要模型。計分、補評重播和逐題報表需要 tiktoken 和可讀取的 o200k_base 詞表，本輪版本為 0.14.0。
 
 ```sh
 python -m research.hypogen2.focus.previous
 python -m research.hypogen2.focus.score
-python -m pytest -q tests/test_economic_focus.py tests/test_focus_trial.py
+python -m research.hypogen2.focus.quarters
+python -m research.hypogen2.focus.cases
+python -m pytest -q tests/test_economic_focus.py tests/test_focus_trial.py tests/test_focus_quarters.py
 ```
