@@ -41,6 +41,9 @@ def view(store, rid, rev):
 def _canonical(model):
     """Equivalent timestamps and decimal spellings must share a single ledger key."""
     data = model.model_dump(mode="json")
+    # Retain P3 keys computed before the optional discovery field existed.
+    if data.get("discovery") is None:
+        data.pop("discovery", None)
     for name in type(model).model_fields:
         value = getattr(model, name)
         if isinstance(value, datetime):
@@ -61,7 +64,11 @@ def register(store, rid, rev, plan):
     audit = contrast.preview(report, plan, now=now)
     if not audit["ready"]:
         raise EarningsError(" ".join(audit["gaps"]))
-    question = causal_graph.original(report, plan.card_id)["question"]
+    question = (
+        contrast.event_question(plan)
+        if plan.discovery
+        else contrast.original(report, plan)["question"]
+    )
     payload = {
         "question": question,
         "plan": raw,

@@ -332,6 +332,12 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         return await request("POST", path + "/preview", body=serial(inputs))
 
     @mcp.tool()
+    async def forecast_discover(report_id: ReportID, revision: Revision, request_id: str) -> dict[str, Any]:
+        """Ask the configured model once using only event text, issuer and horizon. Review before registration."""
+        path = revision_path(report_id, revision) + "/forecast-translation/contrast/discover"
+        return await post("forecast_discover", request_id, path, {})
+
+    @mcp.tool()
     async def forecast_contrast_generate(report_id: ReportID, revision: Revision, inputs: causal_graph.Generate,
                                          request_id: str) -> dict[str, Any]:
         """Try one optional model call for a signed contrast. Memory and scenario cards stay local. Review before freezing."""

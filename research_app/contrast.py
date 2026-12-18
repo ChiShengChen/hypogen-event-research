@@ -63,6 +63,12 @@ class Generation(Schema):
     gap: Short
 
 
+class Trace(Schema):
+    clue: Annotated[str, Field(min_length=4, max_length=96)]
+    switch_if: Name
+    alternative_metric: Name
+
+
 class Plan(Schema):
     card_id: Nonempty
     original_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
@@ -89,6 +95,7 @@ class Plan(Schema):
     purpose: Literal["historical_replay", "live"] = "historical_replay"
     deadline: AwareDatetime | None = None
     period_end: date | None = None
+    discovery: Trace | None = None
 
 
 class Observation(Schema):
@@ -147,7 +154,7 @@ def _key(text):
     return re.sub(r"[\W_]", "", normalize("NFKC", text).casefold())
 
 
-def _distinct(plan):
+def distinct(plan):
     return all(
         _key(a) and _key(b) and _key(a) != _key(b)
         for a, b in (
@@ -202,7 +209,7 @@ def generate(report, card, adapter=None):
                     fallback = result.gap or "模型未提出可區辨的觀測。"
                 else:
                     proposal = result.proposal
-                    if not _distinct(proposal) or numbers(
+                    if not distinct(proposal) or numbers(
                         " ".join(proposal.model_dump().values())
                     ) - numbers(str(data) + " 0"):
                         raise ValueError("unsupported proposed contrast")
@@ -235,7 +242,8 @@ def generate(report, card, adapter=None):
         "fallback": fallback,
         "model_allowed": model_allowed,
         "plan": plan.model_dump(
-            mode="json", exclude={"period_end"} if not plan.period_end else set()
+            mode="json",
+            exclude={"discovery"} if plan.period_end else {"period_end", "discovery"},
         ),
     }
 
@@ -247,10 +255,53 @@ def rules(plan):
     }
 
 
-def preview(report, plan, *, now=None):
-    card = causal_graph.original(report, plan.card_id)
+def event_card(report):
+    # P4 has no preselected question. Bind to the event snapshot, never a P3 card.
+    return {
+        "id": "P4",
+        "origin": "event",
+        "event": report.get("event_text") or "",
+        "scope": report.get("target") or "",
+        "period": report.get("horizon") or "",
+        "as_of": report.get("as_of"),
+    }
+
+
+def event_question(plan):
+    return f"「{plan.discovery.clue}」下，{plan.metric}的方向能區分哪個原因？"
+
+
+def original(report, plan):
+    if plan.card_id == "P4":
+        card = event_card(report)
+        trace = plan.discovery
+        if not trace or not _key(trace.clue) or trace.clue not in card["event"]:
+            raise EarningsError("請保留事件中能逐字核對的關鍵線索。")
+        if (
+            not _key(trace.alternative_metric)
+            or _key(trace.alternative_metric) == _key(plan.metric)
+            or not _key(trace.switch_if)
+            or _key(trace.switch_if) == _key(trace.clue)
+        ):
+            raise EarningsError("請列出會改變查法的條件和另一項指標。")
+        fields = [getattr(plan, k) for k in Pair.model_fields]
+        suggested = " ".join([*fields, *trace.model_dump().values()])
+        available = " ".join([card["event"], card["scope"], card["period"], "0"])
+        if numbers(suggested) - numbers(available):
+            raise EarningsError(
+                "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+            )
+    else:
+        if plan.discovery is not None:
+            raise EarningsError("既有題目不可附加事件探索紀錄。")
+        card = causal_graph.original(report, plan.card_id)
     if digest(card) != plan.original_sha256:
         raise EarningsError("原題或版次不一致，請重新載入")
+    return card
+
+
+def preview(report, plan, *, now=None):
+    card = original(report, plan)
     now = now or datetime.now(UTC)
     cutoff = datetime.fromisoformat(report["as_of"])
     gaps = []
@@ -260,7 +311,7 @@ def preview(report, plan, *, now=None):
         or not plan.scope
     ):
         gaps.append("請補齊兩種解釋、共同觀測、期間、基準、來源與識別假設。")
-    elif not _distinct(plan):
+    elif not distinct(plan):
         gaps.append("兩項機制、推導理由及假設與混淆因素須各自可區別。")
     if plan.period in ("依事件與可見證據識別", "原題指定期間") or plan.scope in (
         "由事件與可見證據識別",
