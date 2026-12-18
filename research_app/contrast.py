@@ -314,6 +314,10 @@ def original(report, plan):
     return card
 
 
+def readable_unit(unit):
+    return bool(_key(unit)) or normalize("NFKC", unit) in {"%", "$", "€", "£", "¥", "‰"}
+
+
 def _event_gaps(card, plan):
     """A free-form observation may narrow a known issuer but cannot substitute a different one."""
     gaps = []
@@ -330,10 +334,7 @@ def _event_gaps(card, plan):
         not _key(getattr(plan, name))
         for name in (*Pair.model_fields, "scope", "period")
         if name != "unit"
-    ) or (
-        not _key(plan.unit)
-        and normalize("NFKC", plan.unit) not in {"%", "$", "€", "£", "¥", "‰"}
-    ):
+    ) or not readable_unit(plan.unit):
         gaps.append("請填入可讀的期間、範圍、指標、來源與推導。")
     end = plan.period_end
     if end:
