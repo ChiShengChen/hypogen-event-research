@@ -15,7 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session
+from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -265,6 +265,10 @@ def create_app(store=None, adapter=None):
     @app.get(contrast_path)
     def contrast_view(id: str, v: int, db=Depends(storage)):
         return contrast_session.view(db, id, v)
+
+    @app.post(contrast_path + "/discover")
+    def event_discover(id: str, v: int, body: mechanism_discovery.Request, db=Depends(storage), engine=Depends(generator)):
+        return mechanism_discovery.generate(db.revision(id, v), engine)
 
     @app.post(contrast_path + "/generate")
     def contrast_generate(id: str, v: int, body: causal_graph.Generate, db=Depends(storage), engine=Depends(generator)):

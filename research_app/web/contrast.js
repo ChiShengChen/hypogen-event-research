@@ -1,7 +1,8 @@
-// P3 runs on demand. Preview, registration and resolution all use the server's rules.
+// P3 and P4 share one editor and one ledger. Model calls require an explicit click.
 export function contrastForecast(root, { path, request, node, fields, input, fold, button, error, report }) {
   const url = path + "/contrast";
-  const panel = fold(root, "Hypogen 2.0 P3 · 用一項指標區分兩個解釋");
+  const hasEvent = !!report.event_text?.trim();
+  const panel = fold(root, "Hypogen 2.0 " + (hasEvent ? "P3 / P4" : "P3") + " · 用一項指標區分兩個解釋");
   panel.classList.add("contrast");
   const work = node("div"), ledger = node("div");
   panel.append(work, ledger);
@@ -49,6 +50,36 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
     }
   }
 
+  function showTrace(parent, trace) {
+    if (!trace) return;
+    const view = box(parent, "discovery-trace");
+    view.append(fields([["事件原句", trace.clue], ["若情況改變", trace.switch_if], ["屆時改查", trace.alternative_metric]]),
+      note("替代指標只說明何時要換個問題。本次登記只查共同指標一次。"));
+  }
+
+  function discovery(parent, eventBody) {
+    const area = fold(parent, "P4 · 從事件找出要查的指標");
+    const event = node("blockquote", eventBody, "discovery-event");
+    event.tabIndex = 0;
+    area.append(fields([["研究標的", report.target], ["觀察期間", report.horizon]]), event);
+    const action = box(area), feedback = status(area);
+    action.append(note("按下按鈕後，只會將這段事件原文、研究標的和期間送給已設定的模型。每次最多呼叫一次。"));
+    button(action, "送給模型找出一項指標", async () => {
+      feedback.replaceChildren(note("正在比對事件線索與可能的解釋…"));
+      try {
+        const draft = await request(url + "/discover", {});
+        if (draft.method !== "discovery" || !draft.plan) {
+          feedback.replaceChildren(note(draft.fallback || "這次未找到可區分兩種解釋的指標。"));
+          return;
+        }
+        const form = editor(draft, false);
+        action.remove();
+        feedback.replaceChildren(note("已取得草稿。請核對原文線索，並在「指標、假設與查證方式」確認實際範圍與期間。"));
+        area.append(form);
+      } catch (e) { error(feedback, e); }
+    });
+  }
+
   // Reopen the panel without losing an unsaved form or issuing any model call.
   let loading = false, loaded = false;
   panel.ontoggle = async () => {
@@ -61,11 +92,12 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
       ledger.replaceChildren(node("h3", "已登記的區辨問題"));
       for (const record of data.records) showRecord(record);
       ledger.hidden = !data.records.length;
-      if (!data.drafts.length) work.append(note("這版報告沒有可比較的研究題。"));
+      if (hasEvent && data.event_body) discovery(work, data.event_body);
+      if (!data.drafts.length) work.append(note("這版報告沒有可供 P3 比較的研究題。"));
       else {
         const drafts = new Map(data.drafts.map(d => [d.card_id, d]));
         const options = Object.fromEntries(data.drafts.map(d => [d.card_id, d.card_id + " · " + d.question]));
-        const selector = input(work, "contrast-card", "選擇原題", data.drafts[0].card_id, "", options);
+        const selector = input(work, "contrast-card", "P3 · 選擇原題", data.drafts[0].card_id, "", options);
         const area = box(work), editors = new Map();
         selector.onchange = () => {
           const d = drafts.get(selector.value);
@@ -83,9 +115,10 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
     const p = draft.plan;
     const area = node("div");
     area.append(node("h3", draft.question));
+    showTrace(area, p.discovery);
     const display = box(area);
     if (draft.method !== "manual") {
-      display.append(node("span", draft.method === "model" ? "模型草稿" : "本機草稿", "badge"),
+      display.append(node("span", draft.method === "local" ? "本機草稿" : "模型草稿", "badge"),
         fields([["共同指標", p.metric], ["比較基準", p.baseline]]));
       thresholds(display, p);
       display.append(note("落在兩個門檻之間或剛好等於門檻，保留兩種解釋。請先核對草稿與原題是否相符。"));
@@ -113,7 +146,9 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
     }
     const form = box(area, null, "fieldset");
     const edits = fold(form, "指標、假設與查證方式");
-    edits.open = draft.method === "manual";
+    edits.open = draft.method === "manual" || (p.discovery &&
+      ["由事件與可見證據識別", "依事件與可見證據識別", "事件標的", "原題指定期間", ""].some(x => x === p.period || x === p.scope));
+    if (p.discovery) edits.append(note("請保留原事件的公司與期間，若原本未指定則請補齊。公司後可加「 · 」和產品名稱。"));
     edits.append(note("請使用可核對的公司、期間及明確單位。若得先計算差額，請寫明同口徑算法。"));
     const controls = {};
     const add = (parent, key, title, type = "text") => {
@@ -197,8 +232,9 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
       const at = ++epoch;
       preview.replaceChildren(note("檢查中…"));
       try {
-        const body = { card_id: draft.card_id, original_sha256: draft.original_sha256, purpose: purpose.value,
+        const body = { card_id: draft.card_id, original_sha256: draft.original_sha256 ?? p.original_sha256, purpose: purpose.value,
           direct: direct.checked, confirmed: confirmed.checked, period_end: periodEnd.value || null, deadline: dateValue(deadline) };
+        if (p.discovery) body.discovery = p.discovery;
         for (const [key, el] of Object.entries(controls)) {
           if (!el.checkValidity() || (el.type === "number" && !el.value)) {
             el.closest("details").open = true;
@@ -241,8 +277,9 @@ export function contrastForecast(root, { path, request, node, fields, input, fol
     const item = fold(ledger, title);
     item.dataset.key = record.key;
     if (prior) prior.replaceWith(item);
-    item.append(node("h3", record.question),
-      fields([["觀察範圍", p.scope], ["期間", p.period], ["期末日（UTC）", p.period_end],
+    item.append(node("h3", record.question));
+    showTrace(item, p.discovery);
+    item.append(fields([["觀察範圍", p.scope], ["期間", p.period], ["期末日（UTC）", p.period_end],
         ["指標", p.metric + "（" + p.unit + "）"], ["比較基準", p.baseline],
         ["預計來源", p.source], ["查證期限", when(p.deadline)], ["登記時間", when(record.recorded_at)],
         ["資料可得性", pct(record.availability)], ["過往取得", p.attempted ? p.obtained + " / " + p.attempted + " 期" : null],

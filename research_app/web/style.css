@@ -398,3 +398,9 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .contrast-side p { margin-block: 6px; }
 .contrast .contrast-side label { font-weight: 500; }
 .contrast button { white-space: normal; }
+.contrast .discovery-event, .contrast .discovery-trace {
+  margin: 10px 0; padding: 10px 12px; border-inline-start: 3px solid var(--green); background: var(--soft);
+}
+.contrast .discovery-event { max-height: 12rem; overflow: auto; white-space: pre-wrap; }
+.contrast .discovery-trace .details { margin-top: 0; }
+.contrast .discovery-trace dd { white-space: pre-wrap; }

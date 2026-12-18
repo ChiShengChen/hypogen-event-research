@@ -1,4 +1,4 @@
-"""P3 one-check register and immutable settlement, scoped to a report revision."""
+"""P3 and P4 one-check register and immutable settlement, scoped to a report revision."""
 
 import json
 from datetime import UTC, datetime
@@ -33,6 +33,7 @@ def view(store, rid, rev):
     report = store.revision(rid, rev)
     return {
         "notice": contrast.NOTICE,
+        "event_body": contrast.event_body(report),
         "drafts": [contrast.generate(report, c) for c in causal_graph.cards(report)],
         "records": list(_records(store, rid, rev).values()),
     }
@@ -41,6 +42,9 @@ def view(store, rid, rev):
 def _canonical(model):
     """Equivalent timestamps and decimal spellings must share a single ledger key."""
     data = model.model_dump(mode="json")
+    # Retain P3 keys computed before the optional discovery field existed.
+    if data.get("discovery") is None:
+        data.pop("discovery", None)
     for name in type(model).model_fields:
         value = getattr(model, name)
         if isinstance(value, datetime):
@@ -61,7 +65,11 @@ def register(store, rid, rev, plan):
     audit = contrast.preview(report, plan, now=now)
     if not audit["ready"]:
         raise EarningsError(" ".join(audit["gaps"]))
-    question = causal_graph.original(report, plan.card_id)["question"]
+    question = (
+        contrast.event_question(plan)
+        if plan.discovery
+        else contrast.original(report, plan)["question"]
+    )
     payload = {
         "question": question,
         "plan": raw,
@@ -114,7 +122,7 @@ def resolve(store, rid, rev, key, observation):
     report = store.revision(rid, rev)
     saved = _records(store, rid, rev).get(key)
     if not saved:
-        raise EarningsError("找不到此報告版本的 P3 登記。")
+        raise EarningsError("找不到此報告版本的單項查證登記。")
     raw = _canonical(observation)
     if saved["result"]:
         if saved["result"]["observation"] == raw:

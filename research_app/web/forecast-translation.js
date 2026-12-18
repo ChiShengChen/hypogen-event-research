@@ -1,4 +1,4 @@
-import { contrastForecast } from "./contrast.js?v=1";
+import { contrastForecast } from "./contrast.js?v=2";
 import { riskBudget } from "./risk-budget.js?v=34";
 import { causalForecast } from "./causal.js?v=4";
 import { historicalSEC } from "./historical.js?v=1";
