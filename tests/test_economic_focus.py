@@ -144,3 +144,25 @@ def test_focus_mcp_retry(report):
 
     asyncio.run(call())
     assert len(model.calls) == 1
+
+
+@pytest.mark.parametrize(
+    "field", ["impact", "upper_reason", "measure", "alternative_metric"]
+)
+def test_unmatched_numbers_flagged_without_returning_rejected_prose(field):
+    model = Model(proposal(SPEC | {field: "private 未核數 ３３３３元，重複 3333元"}))
+    result = focus.generate(LOCAL, model, focus.Generate())
+    assert not result["ready"] and not result["candidates"]
+    assert result["focus"]["unmatched"] == [
+        {"field": "metric" if field == "measure" else field, "values": ["3333元"]}
+    ]
+    assert "private" not in str(result)
+    assert len(model.calls) == 1
+
+
+def test_no_diagnostic_for_supported_number_or_abstention():
+    report = LOCAL | {"event_text": LOCAL["event_text"] + "基準票款3333元。"}
+    for answer in [proposal(SPEC | {"impact": "對照票款3333元"}), ABSTAIN]:
+        result = focus.generate(report, Model(answer), focus.Generate())
+        assert result["ready"] == (answer != ABSTAIN)
+        assert result["focus"]["unmatched"] == []

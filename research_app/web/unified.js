@@ -3,8 +3,12 @@ const routes = { switch: "切換條件", direct: "直接找差異", measure: "�
   challenge: "挑戰原提案", rethink: "重新提案", focus: "經濟口徑優先" };
 const actions = { keep: "保留原題", replace: "改用新題", recover: "採用補題",
   ask_user: "先請你補充資料", search: "先查找資料", stop: "暫停選題" };
-const editFields = { metric: "指標", baseline: "比較基準", population: "適用母體", window: "觀察期間",
-  measure: "衡量方式", denominator: "分母", impact: "經濟影響" };
+const proposalFields = { metric: "指標", unit: "單位", baseline: "比較基準", population: "適用母體",
+  window: "觀察期間", measure: "衡量方式", denominator: "分母", impact: "經濟影響",
+  upper_mechanism: "差額為正的機制", upper_reason: "差額為正的理由",
+  lower_mechanism: "差額為負的機制", lower_reason: "差額為負的理由",
+  source: "查核來源", assumption: "必要假設", confounder: "混淆因素",
+  clue: "事件原句", switch_if: "何時改查", alternative_metric: "替代指標" };
 const editKinds = { period: "期間", clock: "時段", unit: "單位換算", half: "各半分配" };
 const attempts = { accepted: "保留", duplicate: "重複", abstain: "棄答", invalid: "無效" };
 const reasons = {
@@ -182,7 +186,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
 
   function showEdits(parent, edits) {
     parent.append(fields(edits.map(e => [
-      editFields[e.field] || e.field, (editKinds[e.kind] || e.kind) + " · " + e.before + " → " + e.after,
+      proposalFields[e.field] || e.field, (editKinds[e.kind] || e.kind) + " · " + e.before + " → " + e.after,
     ])));
   }
 
@@ -224,8 +228,12 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const item = fold(library, title + " · " + time(pool.recorded_at) + " · " + pool.candidates.length +
       " 項指標 · 呼叫 " + pool.calls + " 次");
     if (focus) {
-      const { reason, edits } = pool.focus;
+      const { reason, edits, unmatched } = pool.focus;
       item.append(node("p", reason));
+      if (!pool.ready && unmatched?.length) {
+        item.append(node("p", "以下數字尚未核對，請勿當作事實。無法與原文逐字對應，可能只是單位換算或寫法不同，不代表數字一定有誤。", "notice"),
+          fields(unmatched.map(({ field, values }) => [proposalFields[field] || field, values.join("、")])));
+      }
       if (edits.length) showEdits(fold(item, "口徑修訂 · " + edits.length + " 處"), edits);
       if (pool.ready) item.append(note("經濟影響是待驗證的假設。系統未自動搜尋，請核對事件原句與查核來源後再試算。"));
     } else if (adaptive) recommendation(item, pool);

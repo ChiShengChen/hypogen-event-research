@@ -49,6 +49,16 @@ class Answer(Schema):
     gap: contrast.Short
 
 
+def _unmatched(context, fields):
+    """Show the literal quantities needing review, never a rejected answer or inferred conversion."""
+    known = numbers(" ".join([*context.values(), "0"]))
+    return [
+        {"field": name, "values": sorted(extra)}
+        for name, value in fields.items()
+        if (extra := numbers(value) - known)
+    ]
+
+
 def compile_answer(report, answer):
     """Bind both forecasts to the same aggregation, cohort, window and comparator."""
     draft = Answer.model_validate(answer)
@@ -81,7 +91,7 @@ def compile_answer(report, answer):
         raise ValueError("比例型指標須明列分母。")
     # The financial explanation is displayed outside the P4 proposal. Validate it too.
     context = discovery.context(report)
-    if numbers(p.impact) - numbers(" ".join([*context.values(), "0"])):
+    if _unmatched(context, {"impact": p.impact}):
         raise ValueError("財務影響含事件以外的數量。")
     amount = (
         p.measure if p.denominator is None else f"（{p.measure}）÷（{p.denominator}）"
@@ -96,7 +106,7 @@ def compile_answer(report, answer):
 
 def generate(report, adapter, request: Generate):
     context = discovery.context(report)
-    info = {"reason": "", "specification": None, "edits": []}
+    info = {"reason": "", "specification": None, "edits": [], "unmatched": []}
     pool = {
         "mode": "focus",
         "event_sha256": digest(contrast.event_card(report)),
@@ -121,6 +131,7 @@ def generate(report, adapter, request: Generate):
     if not callable(getattr(adapter, "_generate", None)):
         return finish("未設定模型，未送出請求。")
     pool["calls"] = 1
+    response = None
     try:
         response = Answer.model_validate(
             adapter._generate(Answer, PROMPT, dict(context))
@@ -128,12 +139,18 @@ def generate(report, adapter, request: Generate):
         raw = compile_answer(report, response)
         prepared, edits = adaptive_selection._prepare(report, raw)
     except (AdapterError, TypeError, ValueError, OSError):
+        if response and response.proposal:
+            info["unmatched"] = _unmatched(
+                context, {"impact": response.proposal.impact}
+            )
         msg = "無法形成完整且有根據的量測口徑，請核對事件與模型回覆。"
         pool["attempts"] = [{"route": "focus", "status": "invalid", "reason": msg}]
         return finish(msg)
     cards, attempts = unified_pool.collect(report, [("focus", prepared)])
     pool.update(candidates=cards, attempts=attempts, ready=bool(cards))
     if not cards:
+        if prepared and prepared["proposal"]:
+            info["unmatched"] = _unmatched(context, prepared["proposal"])
         return finish(attempts[0]["reason"])
     info.update(
         specification=response.proposal.model_dump(
