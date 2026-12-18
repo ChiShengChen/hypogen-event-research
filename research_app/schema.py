@@ -503,7 +503,11 @@ class ResearchReview(Schema):
 MAX_PERSPECTIVES = 12
 
 
+MemoryMode = Literal["off", "local", "replay"]
+
+
 class Event(Schema):
+    world_memory: MemoryMode = "off"
     industry: bool = Field(default=False, strict=True)
     economic_selection: bool = Field(default=False, strict=True)
     v21_enrichment: bool = Field(default=False, strict=True)
@@ -525,6 +529,8 @@ class Event(Schema):
     @model_serializer(mode="wrap")
     def preserve_published_events(self, handler):
         data = handler(self)
+        if self.world_memory == "off":
+            data.pop("world_memory", None)
         if not self.industry:
             data.pop("industry", None)
         if not self.v21_enrichment:

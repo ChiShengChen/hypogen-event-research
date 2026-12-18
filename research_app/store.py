@@ -65,6 +65,11 @@ class Store:
                     PRIMARY KEY (report_id, revision),
                     FOREIGN KEY (report_id, parent_revision) REFERENCES revisions(report_id, revision)
                 );
+                CREATE TABLE IF NOT EXISTS world_clock (
+                    report_id TEXT NOT NULL, revision INTEGER NOT NULL, recorded_at TEXT NOT NULL,
+                    PRIMARY KEY (report_id, revision),
+                    FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision) ON DELETE CASCADE
+                );
                 CREATE TABLE IF NOT EXISTS earnings_log (
                     report_id TEXT NOT NULL, revision INTEGER NOT NULL, kind TEXT NOT NULL,
                     action_key TEXT NOT NULL, recorded_at TEXT NOT NULL, payload TEXT NOT NULL,
@@ -88,6 +93,11 @@ class Store:
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
             """)
+            # Existing reports have no trusted insertion time. Never backdate them to report.as_of.
+            db.execute(
+                "INSERT OR IGNORE INTO world_clock SELECT report_id, revision, ? FROM revisions",
+                (datetime.now(timezone.utc).isoformat(),),
+            )
 
     @contextmanager
     def connection(self):
@@ -104,7 +114,7 @@ class Store:
         return {"run_id": row[0], "report_id": row[1], "revision": 1, "status": "published"}
 
     def create(self, event, adapter, *, live_now=False, baseline_event_at=None):
-        from . import earnings_baseline, forecast_translation, active_forecast, causal_graph
+        from . import earnings_baseline, forecast_translation, active_forecast, causal_graph, world_memory
 
         cutoff = event.earnings_plan.event_at if event.earnings_plan else baseline_event_at or event.as_of
         if cutoff > event.as_of:
@@ -147,7 +157,9 @@ class Store:
                 if reference["provider"] is None:
                     reference.pop("provider")
         v25 = causal_graph.configured()
+        memory = world_memory.snapshot(self, event, cutoff) if event.world_memory != "off" else None
         request_key = hashlib.sha256(encode({
+            **({"memory": memory.cache_key(event.research_target)} if memory else {}),
             **({"v25_mode": v25} if v25 != "off" else {}),
             **({active_key: active} if active else {}),
             **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
@@ -177,12 +189,12 @@ class Store:
             found, discovery = collect(event, adapter)
             event = event.model_copy(update={"documents": event.documents + found})
             payload = event.model_dump(mode="json")
-        report = build_report(event, adapter, discovery=discovery)
+        report = build_report(event, adapter, discovery=discovery, memory=memory)
         if active and (report["target"].casefold() == event.research_target.strip().casefold()):
             report[active_key] = active
             report["markdown"] = render(report)
         if report.get("v21", {}).get("failure") == "batch_failed" or any(
-            d["fallback"] for d in report.get("v25", {}).get("items", [])
+            d["fallback"] not in (None, "local_memory") for d in report.get("v25", {}).get("items", [])
         ):
             # An unavailable supplement must not poison the normal request cache.
             request_key = uuid4().hex
@@ -205,6 +217,7 @@ class Store:
                        (report_id, run_id, request_key, encode(payload)))
             db.execute("INSERT INTO revisions VALUES (?, 1, NULL, ?)",
                        (report_id, encode(report)))
+            world_memory.stamp(db, report_id, 1)
         return self.result((run_id, report_id))
 
     def run(self, run_id):
@@ -327,6 +340,11 @@ class Store:
 
     def save_child(self, report_id, parent_revision, report, *, check=None):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
+        if memory := data.get("world_memory"):
+            # Frozen questions belong to the original company and information set.
+            if (datetime.fromisoformat(data["as_of"]) < datetime.fromisoformat(memory["as_of"])
+                    or any(q["scope"] != data["target"] for q in memory["leads"])):
+                data.pop("world_memory")
         if "auto_questions" in data:
             # A financial override or evidence revision must not silently reuse old priorities.
             from .auto_finance import analyze
@@ -338,7 +356,7 @@ class Store:
         competing.attach(data)
         data["hypothesis_shortlist"] = build_shortlist(data)
         data["report_version"] = REPORT_VERSION
-        from . import forecast_translation, causal_graph
+        from . import forecast_translation, causal_graph, world_memory
         forecast_translation.attach(data)
         if data.get("v25"):
             # A revision may replace quoted text without changing a card's identifier.
@@ -354,6 +372,7 @@ class Store:
             ).fetchone()[0]
             db.execute("INSERT INTO revisions VALUES (?, ?, ?, ?)",
                        (report_id, revision, parent_revision, encode(data)))
+            world_memory.stamp(db, report_id, revision)
         return revision
 
     def earnings_revision_inputs(self, report_id, revision, period_end):

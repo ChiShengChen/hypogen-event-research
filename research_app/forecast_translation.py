@@ -126,7 +126,6 @@ def questions(report):
             "evidence_ids": unique(refs.get(key) for key in item["claim_ids"]),
         }
 
-
 def question_card(origin, item):
     driver = route(" ".join([item.get("driver", ""), item["question"], item["mechanism"]]))
     metric, formula, inputs = ROUTES[driver]
@@ -419,6 +418,13 @@ def attach(report):
     if "v21" in report:
         from .enrichment import refresh
         refresh(report)
+    # Append only after optional V21 cards, preserving their identifiers and digests.
+    cards = report["forecast_translation"]["cards"]
+    seen = {card.get("question") for card in cards}
+    for item in (report.get("world_memory") or {}).get("leads", []):
+        if item["question"] not in seen:
+            cards.append(dict(id=f"F{len(cards)+1}", **question_card("memory", item)))
+            seen.add(item["question"])
 
 
 def display(key, value, delta=False):
@@ -442,7 +448,7 @@ def lines(data):
             "sensitivity": "敏感度",
             "scenario": "季度情境",
         }[c["status"]]
-        if c["origin"] in ("pending", "supply"):
+        if c["origin"] in ("pending", "supply", "memory"):
             tag = "待查線索"
         result.extend([f"### {c['id']} · {tag} · {c['question']}", "", c["formula"]])
         if c.get("baseline"):

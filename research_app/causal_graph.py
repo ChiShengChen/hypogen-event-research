@@ -330,6 +330,10 @@ def generate(report, card, adapter=None):
     graph = None
     fallback = None
     calls = 0
+    if card.get("origin") == "memory":
+        # Historical details stay local even when the optional V25 model button is used.
+        adapter = None
+        fallback = "local_memory"
     if adapter is not None:
         if not callable(getattr(adapter, "_generate", None)):
             fallback = "model_unavailable"

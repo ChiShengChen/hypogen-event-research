@@ -1,4 +1,4 @@
-import { renderTranslation } from "./forecast-translation.js?v=34";
+import { renderTranslation } from "./forecast-translation.js?v=35";
 import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
@@ -162,6 +162,16 @@ function fields(rows) {
   return result;
 }
 
+function openEvidence(ref) {
+  selectTab("evidence");
+  const evidence = document.getElementById(`evidence-${ref}`);
+  if (evidence) {
+    evidence.open = true;
+    evidence.scrollIntoView({ block: "center" });
+    evidence.querySelector("summary").focus({ preventScroll: true });
+  }
+}
+
 function evidenceLinks(refs = []) {
   const links = node("p", null, "small");
   for (const ref of refs) {
@@ -169,13 +179,7 @@ function evidenceLinks(refs = []) {
     link.href = `#evidence-${encodeURIComponent(ref)}`;
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      selectTab("evidence");
-      const evidence = document.getElementById(`evidence-${ref}`);
-      if (evidence) {
-        evidence.open = true;
-        evidence.scrollIntoView({ block: "center" });
-        evidence.querySelector("summary").focus({ preventScroll: true });
-      }
+      openEvidence(ref);
     });
     if (links.childNodes.length) links.append(" · ");
     links.append(link);
@@ -743,7 +747,93 @@ function supplyResearchBlock(supply) {
   return section;
 }
 
+function memoryReportLink({ report_id, revision, evidence_ids, source_evidence_ids }) {
+  const params = new URLSearchParams({ report: report_id, revision });
+  const link = node("a", `來源報告 ${report_id.slice(0, 8)} · 第 ${revision} 版`, "small");
+  const evidence = source_evidence_ids?.[0] || evidence_ids?.[0];
+  if (evidence) {
+    params.set("evidence", evidence);
+    link.append(" · 查看引文 " + evidence);
+  }
+  link.href = "?" + params;
+  link.target = "_blank";
+  link.rel = "noopener";
+  return link;
+}
+
+function worldMemoryBlock(memory) {
+  const { lessons, leads, guidance } = memory;
+  const links = [...memory.links];
+  const mode = memory.mode === "replay" ? "含歷史回放練習" : "排除歷史回放";
+  const kinds = { refuted: "機制被反證", conflicting: "證據衝突", competing: "另有解釋也獲支持",
+    supported: "機制獲支持", unknown: "尚待查證", calibration: "預測校準", relation: "產業關係" };
+  const section = node("section", null, "auto-questions");
+  section.id = "world-memory-report";
+  section.append(heading("跨事件研究記憶", `${mode} · 截止 ${dateText(memory.as_of)}`),
+    node("p", memory.notice, "small"));
+  if (!leads.length) section.append(node("p", "截至研究時點，同一資料庫中沒有可延伸的相關線索。", "notice"));
+  for (const lead of leads) {
+    const item = node("details", null, "item memory-lead");
+    const kind = { chain: "兩段供應關係", split: "同產品供應商比較" }[lead.route] || kinds[lead.kind] || lead.kind;
+    item.append(node("summary", lead.question), fields([
+      ["線索來源", kind], ["查核方向", lead.mechanism],
+      ["另一解釋", lead.rival], ["查核方法", lead.source], ["改判條件", lead.flip],
+    ]));
+    item.append(memoryReportLink(lead));
+    const via = lead.via_reference;
+    if (via) {
+      const next = node("p", `${via.source} → ${via.destination} · ${via.product} · `, "small");
+      if (via.report_id === lead.report_id && via.revision === lead.revision &&
+        via.evidence_ids[0] === lead.source_evidence_ids[0]) {
+        next.append("兩家供應商出自同一段引文。");
+      } else {
+        next.append(memoryReportLink(via));
+      }
+      item.append(next);
+      if (!links.some(link => link.report_id === via.report_id && link.revision === via.revision &&
+        link.source === via.source && link.destination === via.destination && link.product === via.product)) {
+        links.push(via);
+      }
+    }
+    section.append(item);
+  }
+  const sources = node("details", null, "item auto-audit memory-sources");
+  sources.append(node("summary", `查閱來源 · ${links.length} 條關係、${lessons.length} 筆查核紀錄`));
+  if (memory.mode === "replay") sources.append(node("p", $("#world-memory-replay").textContent, "form-note"));
+  for (const row of links) {
+    const source = node("article", null, "auto-check");
+    const pair = [row.source, row.destination].join(row.relation === "supply" ? " → " : " 與 ");
+    source.append(node("strong", pair), fields([
+      ["產品", row.product], ["關係", row.label],
+      ["依據", row.basis === "disclosed_edge" ? "原文揭露關係" : "具名線索，關係待核"],
+      ["公開時間", dateText(row.published_at)], ["取得時間", dateText(row.obtained_at)],
+      ["報告存入時間", dateText(row.stored_at)],
+    ]), memoryReportLink(row));
+    sources.append(source);
+  }
+  for (const row of lessons) {
+    const source = node("article", null, "auto-check");
+    source.append(node("strong", row.question), fields([
+      ["研究標的", row.target], ["查核結果", row.label],
+      ["用途", row.purpose === "live" ? "正式事前登記" : "歷史回放練習"],
+      ["登記時間", dateText(row.recorded_at)],
+    ]), memoryReportLink(row));
+    sources.append(source);
+  }
+  if (guidance.length || memory.prompt_guidance?.length) {
+    sources.append(node("p", $("#world-memory-note").textContent, "form-note"));
+    const prompts = memory.prompt_guidance || [];
+    if (prompts.length) sources.append(fields(prompts.map(text => ["本次模型提示", text])));
+    else sources.append(node("p", "本次未向模型提供研究記憶提示。", "small"));
+    sources.append(fields(guidance.filter(text => !prompts.includes(text)).map(text => ["本機查核建議", text])));
+  }
+  if (memory.fingerprint) sources.append(node("p", "記憶指紋 · " + memory.fingerprint, "form-note"));
+  section.append(sources);
+  return section;
+}
+
 function renderOverview(body, report) {
+  if (report.world_memory) body.append(worldMemoryBlock(report.world_memory));
   const cards = report.forecast_translation?.cards;
   const baselines = report.forecast_translation?.baselines || [];
   if (baselines.length) {
@@ -1451,6 +1541,7 @@ function selectInput(name) {
   $("#simple-input").hidden = !simple;
   $("#json-input").hidden = simple;
   $("#event-json").disabled = simple;
+  $("#world-memory").disabled = !simple;
   showProfileNote();
 }
 
@@ -1458,6 +1549,7 @@ function showDialog(payload, exercise = null) {
   pendingExercise = exercise;
   $("#event-error").textContent = "";
   $("#event-form").reset();
+  $("#world-memory-replay").hidden = true;
   $("#generation-field").hidden = !state.config.generation;
   if (state.config.generation) {
     $("#generation").options[0].textContent = "沿用伺服器設定 · " + state.config.generation.toUpperCase();
@@ -1626,6 +1718,9 @@ $("#preview-run").addEventListener("click", (event) => {
 });
 $("#close-dialog").addEventListener("click", () => $("#event-dialog").close());
 $("#cancel-dialog").addEventListener("click", () => $("#event-dialog").close());
+$("#world-memory").addEventListener("change", (event) => {
+  $("#world-memory-replay").hidden = event.target.value !== "replay";
+});
 $("#search-mode").addEventListener("change", (event) => {
   const mode = event.target.value;
   $("#domains-row").hidden = !mode || mode === "off";
@@ -1693,6 +1788,7 @@ $("#event-form").addEventListener("submit", (event) => {
     const exercise = pendingExercise;
     const generation = $("#generation").value;
     const auto = !$("#auto-input").hidden;
+    const memory = $("#world-memory").disabled ? "" : $("#world-memory").value;
     $("#event-progress").hidden = false;
     try {
       let payload = auto ? await automaticInput() : eventInput();
@@ -1710,6 +1806,7 @@ $("#event-form").addEventListener("submit", (event) => {
         quick = false;
       }
       if (!$("#v21-option").hidden && $("#v21-enrichment").checked) payload.v21_enrichment = true;
+      if (memory) payload.world_memory = memory;
       if (quick && $("#baseline-time").value)
         payload.baseline_event_at = new Date($("#baseline-time").value).toISOString();
       await submitEvent(payload, exercise, generation, quick);
@@ -1755,6 +1852,7 @@ async function boot() {
       const revision = Number(params.get("revision") || "1");
       if (Number.isSafeInteger(revision) && revision > 0) {
         await loadReport(requestedReport, revision);
+        if (params.get("evidence")) openEvidence(params.get("evidence"));
         return;
       }
     }

@@ -1,0 +1,170 @@
+{
+  "scope": "離線開發檢查。同一題的關閉與開啟結果比較，原卡與當期證據不變，新增卡均可選取下一項查證。未評估準確率。",
+  "archived_summaries": [
+    {
+      "issuer": "NVIDIA",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 3,
+      "lessons": [],
+      "additional": [
+        {
+          "kind": "split",
+          "question": "本期「NVIDIA」的「記憶體」採購中，「Micron」和「SK Hynix」供應的規格能互換嗎？若能，兩家份額如何變化？",
+          "citations": [
+            "nvidia-10k:memory"
+          ]
+        },
+        {
+          "kind": "relation",
+          "question": "本期「台積電」仍向「NVIDIA」供應「晶圓代工」嗎？訂單變化來自總需求還是分單比例？",
+          "citations": [
+            "nvidia-10k:foundry"
+          ]
+        }
+      ]
+    },
+    {
+      "issuer": "ASML",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 1,
+      "lessons": [],
+      "additional": [
+        {
+          "kind": "relation",
+          "question": "本期「Carl Zeiss SMT」仍向「ASML」供應「關鍵光學元件」嗎？訂單變化來自總需求還是分單比例？",
+          "citations": [
+            "asml-annual:supplier"
+          ]
+        }
+      ]
+    },
+    {
+      "issuer": "Intel",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [],
+      "additional": []
+    },
+    {
+      "issuer": "NVIDIA Holdings",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [],
+      "additional": []
+    }
+  ],
+  "time_controls": [
+    {
+      "issuer": "NVIDIA",
+      "mode": "local",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [],
+      "additional": []
+    },
+    {
+      "issuer": "NVIDIA",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [],
+      "additional": []
+    }
+  ],
+  "fictional_chain": {
+    "issuer": "辰星設備",
+    "mode": "replay",
+    "original": 3,
+    "direct_links": 1,
+    "lessons": [],
+    "additional": [
+      {
+        "kind": "relation",
+        "question": "本期「北辰光學」仍向「辰星設備」供應「鏡片」嗎？訂單變化來自總需求還是分單比例？",
+        "citations": [
+          "lens:supply"
+        ]
+      },
+      {
+        "kind": "chain",
+        "question": "「星河材料」的「光學玻璃」是否用在「北辰光學」交付「辰星設備」的「鏡片」？若有，本期哪一段先受影響？",
+        "citations": [
+          "lens:supply",
+          "glass:supply"
+        ]
+      }
+    ]
+  },
+  "simulated_eps_hit_then_refuted": [
+    {
+      "issuer": "假設 GPU 供應商",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [
+        "eps_hit_unverified"
+      ],
+      "additional": [
+        {
+          "kind": "unknown",
+          "question": "「替代方案可執行相同工作負載」仍缺明確判讀。本期有哪些獨立資料能交叉查核「合格任務占比」？",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "issuer": "假設 GPU 供應商",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [
+        "eps_hit_refuted"
+      ],
+      "additional": [
+        {
+          "kind": "refuted",
+          "question": "上次「既有任務確實遷移」遭反證。本期有什麼新證據能推翻先前的判斷？",
+          "citations": []
+        }
+      ]
+    }
+  ],
+  "simulated_eps_hit_then_supported": [
+    {
+      "issuer": "假設 GPU 供應商",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [
+        "eps_hit_unverified"
+      ],
+      "additional": [
+        {
+          "kind": "unknown",
+          "question": "「替代方案可執行相同工作負載」仍缺明確判讀。本期有哪些獨立資料能交叉查核「合格任務占比」？",
+          "citations": []
+        }
+      ]
+    },
+    {
+      "issuer": "假設 GPU 供應商",
+      "mode": "replay",
+      "original": 3,
+      "direct_links": 0,
+      "lessons": [
+        "eps_hit_supported"
+      ],
+      "additional": [
+        {
+          "kind": "supported",
+          "question": "「替代方案可執行相同工作負載」在本期仍成立嗎？與未受影響的可比對象相比有何差異？",
+          "citations": []
+        }
+      ]
+    }
+  ]
+}
