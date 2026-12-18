@@ -15,7 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import unified_pool, unified_session
+from . import adaptive_calibration, adaptive_selection, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
@@ -266,6 +266,14 @@ def create_app(store=None, adapter=None):
     @app.get(unified_path)
     def unified_view(id: str, v: int, db=Depends(storage)):
         return unified_session.view(db, id, v)
+
+    @app.get(unified_path + "/calibration")
+    def adaptive_calibration_summary(id: str, v: int, db=Depends(storage)):
+        return adaptive_calibration.summary(db, id, v)
+
+    @app.post(unified_path + "/adaptive")
+    def adaptive_generate(id: str, v: int, body: adaptive_selection.Generate, db=Depends(storage), engine=Depends(generator)):
+        return unified_session.generate(db, id, v, engine, body)
 
     @app.post(unified_path + "/generate")
     def unified_generate(id: str, v: int, body: unified_pool.Generate, db=Depends(storage), engine=Depends(generator)):
