@@ -1,0 +1,5935 @@
+{
+  "summary": {
+    "direct": {
+      "hits": 39,
+      "pairs": 9
+    },
+    "normalized": {
+      "hits": 39,
+      "pairs": 9
+    },
+    "adaptive": {
+      "hits": 42,
+      "pairs": 12
+    },
+    "covered": {
+      "hits": 43,
+      "pairs": 12
+    },
+    "vs_direct": {
+      "rescued": [
+        "07a",
+        "33b",
+        "48a",
+        "50a"
+      ],
+      "lost": [
+        "46b"
+      ],
+      "paired_sign_flip_p": 0.375
+    },
+    "vs_normalized": {
+      "rescued": [
+        "07a",
+        "33b",
+        "48a",
+        "50a"
+      ],
+      "lost": [
+        "46b"
+      ],
+      "paired_sign_flip_p": 0.375
+    },
+    "conditional": 0.9767441860465116,
+    "uniform": 42.0,
+    "agreement": {
+      "fit": 119,
+      "test": 125
+    },
+    "reviewed": 128,
+    "actions": {
+      "replace": 15,
+      "keep": 74,
+      "recover": 10,
+      "stop": 1
+    },
+    "calls": 140,
+    "visible_tokens": {
+      "direct_in": 54978,
+      "direct_out": 31461,
+      "follow_in": 32558,
+      "follow_out": 13224
+    },
+    "token_ratio": 1.5296451833084603,
+    "thresholds": {
+      "hits": false,
+      "coverage": false,
+      "conditional": true,
+      "tokens": true
+    }
+  },
+  "cases": {
+    "01a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R034",
+            "fit": 1,
+            "test": 1,
+            "reason": "按占窯容量計入初燒及重燒，放行件只計一次"
+          },
+          "v": {
+            "id": "R004",
+            "fit": 1,
+            "test": 1,
+            "reason": "含重燒的單件窯時可驗首燒節省與返燒負擔"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R028",
+            "fit": 1,
+            "test": 1,
+            "reason": "初燒重燒合攤放行件，可比返燒損失與首燒節省"
+          },
+          "v": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "按放行件分攤兩次窯時，可驗首燒節省是否足夠"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        327,
+        849,
+        322
+      ]
+    },
+    "01b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R008",
+            "fit": 0,
+            "test": 1,
+            "reason": "另計後加工與工時，無法單獨衡量陶坯負擔"
+          },
+          "v": {
+            "id": "R027",
+            "fit": 0,
+            "test": 1,
+            "reason": "能驗報廢與省工孰大，原批總成本未拆出陶坯"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "適用母體"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        328,
+        0,
+        0
+      ]
+    },
+    "02a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R026",
+            "fit": 0,
+            "test": 1,
+            "reason": "可收款度數混入實售，缺扣除例檢後的限發總損量"
+          },
+          "v": {
+            "id": "R002",
+            "fit": 0,
+            "test": 1,
+            "reason": "補量可否抵銷實售減量可驗，缺限發損量分母"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        323,
+        0,
+        0
+      ]
+    },
+    "02b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對夜間的起訖與結算點。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R010",
+            "fit": 0,
+            "test": 1,
+            "reason": "已到期批次可辨補回多寡，但漏季末跨季批次"
+          },
+          "v": {
+            "id": "R013",
+            "fit": 0,
+            "test": 1,
+            "reason": "限季末已到期且未算占比，仍可辨已補與失效孰多"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R043",
+            "fit": 0,
+            "test": 1,
+            "reason": "只取季末已到期批次，漏跨季補送且缺占比分母"
+          },
+          "v": {
+            "id": "R004",
+            "fit": 0,
+            "test": 1,
+            "reason": "已到期批可比較補回與失效量，漏掉季末限發"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "財務傳導"
+        ],
+        "C2": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        317,
+        834,
+        385
+      ]
+    },
+    "03a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R016",
+            "fit": 1,
+            "test": 1,
+            "reason": "實讀歸回用水月，可分離漏水與帳單遞延"
+          },
+          "v": {
+            "id": "R018",
+            "fit": 1,
+            "test": 1,
+            "reason": "依實讀還原供售差率，能與跨期帳量分辨"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        535,
+        327,
+        0,
+        0
+      ]
+    },
+    "03b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R014",
+            "fit": 0,
+            "test": 1,
+            "reason": "供水與帳單缺口可比，未量同壓夜間每戶餘流"
+          },
+          "v": {
+            "id": "R029",
+            "fit": 0,
+            "test": 1,
+            "reason": "全月水差未作等壓夜流校正，可辨表前漏水與漏帳"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        537,
+        321,
+        695,
+        327
+      ]
+    },
+    "04a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R005",
+            "fit": 1,
+            "test": 1,
+            "reason": "可拆出乾噸加權入選品位與現場回收率影響"
+          },
+          "v": {
+            "id": "R026",
+            "fit": 1,
+            "test": 1,
+            "reason": "給礦品位按乾重計，可與現場回收率分拆比較"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        322,
+        0,
+        0
+      ]
+    },
+    "04b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R033",
+            "fit": 1,
+            "test": 1,
+            "reason": "同批含銅回收率明列，可拆分品位與浮選損失"
+          },
+          "v": {
+            "id": "R023",
+            "fit": 1,
+            "test": 1,
+            "reason": "同批入磨銅為分母，可拆解回收下降與品位損失"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        325,
+        0,
+        0
+      ]
+    },
+    "05a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R004",
+            "fit": 1,
+            "test": 1,
+            "reason": "季末未收補款可拆出，能與實價超漲缺口比較"
+          },
+          "v": {
+            "id": "R017",
+            "fit": 1,
+            "test": 1,
+            "reason": "季末應補未收款可拆出，能比較帳期與實價溢差"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        316,
+        0,
+        0
+      ]
+    },
+    "05b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R033",
+            "fit": 0,
+            "test": 1,
+            "reason": "實付價差混入採購偏差，未單列指數超限額"
+          },
+          "v": {
+            "id": "R027",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比暫墊和自負額，實購價差混入指數外成本"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        309,
+        0,
+        0
+      ]
+    },
+    "06a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R036",
+            "fit": 0,
+            "test": 1,
+            "reason": "只計移到明年的機台，漏掉更晚交機的可能"
+          },
+          "v": {
+            "id": "R010",
+            "fit": 0,
+            "test": 1,
+            "reason": "僅算移至明年，漏更晚交期，仍可辨延交價位"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        317,
+        0,
+        0
+      ]
+    },
+    "06b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R032",
+            "fit": 1,
+            "test": 1,
+            "reason": "固定原清單比較足額金額與台數占比可辨機價偏向"
+          },
+          "v": {
+            "id": "R012",
+            "fit": 1,
+            "test": 1,
+            "reason": "有效金額占比可拆出，與台數差可判高價機去留"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        546,
+        298,
+        0,
+        0
+      ]
+    },
+    "07a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 1.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R036",
+            "fit": 1,
+            "test": 1,
+            "reason": "按銷貨月重估耗料，可區分重置毛利與低價庫存貢獻"
+          },
+          "v": {
+            "id": "R017",
+            "fit": 1,
+            "test": 1,
+            "reason": "按銷貨月重估單噸毛利，可分辨價差與低料成本"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        543,
+        323,
+        701,
+        318
+      ]
+    },
+    "07b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R042",
+            "fit": 1,
+            "test": 1,
+            "reason": "同批結算損益併回每噸毛利，能量出避險後淨變動"
+          },
+          "v": {
+            "id": "R025",
+            "fit": 1,
+            "test": 1,
+            "reason": "結算損益按批歸回每噸，能驗增益是否遭回吐"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        316,
+        0,
+        0
+      ]
+    },
+    "08a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R020",
+            "fit": 1,
+            "test": 1,
+            "reason": "分款保留美元噸價變動，可拆實際認列匯率貢獻"
+          },
+          "v": {
+            "id": "R035",
+            "fit": 1,
+            "test": 1,
+            "reason": "分品項固定匯率計噸價差，可與匯兌貢獻對比"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        542,
+        323,
+        0,
+        0
+      ]
+    },
+    "08b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R006",
+            "fit": 0,
+            "test": 1,
+            "reason": "兩季平均權重可拆價格與組合，但未固定上季占比"
+          },
+          "v": {
+            "id": "R036",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分離售價與組合效果，但權重未固定於上季"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        324,
+        0,
+        0
+      ]
+    },
+    "09a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R023",
+            "fit": 0,
+            "test": 1,
+            "reason": "季費年差未對照剔除同啟時段後的二月次峰"
+          },
+          "v": {
+            "id": "R020",
+            "fit": 0,
+            "test": 1,
+            "reason": "季費年差未剔除二月尖峰，仍可驗各月增減互抵"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        542,
+        307,
+        0,
+        0
+      ]
+    },
+    "09b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R030",
+            "fit": 0,
+            "test": 1,
+            "reason": "可辨三月計費約束，未逐月重算剔除二月峰值的差額"
+          },
+          "v": {
+            "id": "R019",
+            "fit": 0,
+            "test": 1,
+            "reason": "可判三月計費依據，未逐月估算有無峰值的費差"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "分母與加總範圍"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        537,
+        286,
+        0,
+        0
+      ]
+    },
+    "10a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.5,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對夜間的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R004",
+            "fit": 0,
+            "test": 1,
+            "reason": "可重演舊約拆分收入損失，未算得標容量時數占比"
+          },
+          "v": {
+            "id": "R019",
+            "fit": 0,
+            "test": 1,
+            "reason": "舊約重算可分辨條款與低電量，缺得標容量時分母"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R034",
+            "fit": 1,
+            "test": 1,
+            "reason": "同價同容量下實結可比，舊約重算分離規則影響"
+          },
+          "v": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "得標容量與單價固定，結算差可辨改約或耗電"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        328,
+        860,
+        321
+      ]
+    },
+    "10b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R040",
+            "fit": 1,
+            "test": 1,
+            "reason": "兩季等長且容量不變，付費里程可按固定分母比較"
+          },
+          "v": {
+            "id": "R020",
+            "fit": 0,
+            "test": 1,
+            "reason": "能拆調度與追隨損失，未按得標容量小時換算"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        308,
+        0,
+        0
+      ]
+    },
+    "11a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "分母與加總範圍 · 疑似比率，核對除數與整體母體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.3073181485764296,
+        "lower_bound": -0.14065148190976293,
+        "threshold": 0.05,
+        "regressed": true,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R029",
+            "fit": 0,
+            "test": 1,
+            "reason": "全碼頭分層加權，未限定受限泊位同吃水船次"
+          },
+          "v": {
+            "id": "R033",
+            "fit": 0,
+            "test": 1,
+            "reason": "泊位分層未控制吃水，仍能比較靠妥前後延誤"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R036",
+            "fit": 0,
+            "test": 1,
+            "reason": "分段耗時可比，未限定同吃水與受限深水泊位"
+          },
+          "v": {
+            "id": "R014",
+            "fit": 0,
+            "test": 1,
+            "reason": "候泊與泊內增時可比，未限同吃水及受限泊位"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "分母與加總範圍",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        314,
+        838,
+        322
+      ]
+    },
+    "11b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R002",
+            "fit": 0,
+            "test": 1,
+            "reason": "每噸停時可辨兩類延誤，未算作業窗口占比"
+          },
+          "v": {
+            "id": "R018",
+            "fit": 0,
+            "test": 1,
+            "reason": "按噸而非作業窗口計時，仍可分辨滿倉與卸速影響"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        546,
+        289,
+        704,
+        317
+      ]
+    },
+    "12a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R030",
+            "fit": 1,
+            "test": 1,
+            "reason": "溶劑與灌裝成本可拆，能比較省料及讓價幅度"
+          },
+          "v": {
+            "id": "R021",
+            "fit": 1,
+            "test": 1,
+            "reason": "每噸料款與灌裝費可分拆，能驗證讓價是否過大"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        548,
+        314,
+        0,
+        0
+      ]
+    },
+    "12b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R017",
+            "fit": 0,
+            "test": 1,
+            "reason": "季均實耗價差未逐月配對長單前兩月牌價"
+          },
+          "v": {
+            "id": "R032",
+            "fit": 0,
+            "test": 1,
+            "reason": "季均價差可測漲跌影響，未逐月對應前兩月料價"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        559,
+        329,
+        0,
+        0
+      ]
+    },
+    "13a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R018",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較免費與空窗梯日，缺同齡轉約率及去年對照"
+          },
+          "v": {
+            "id": "R006",
+            "fit": 0,
+            "test": 1,
+            "reason": "梯日可區分免費期與空窗，缺同窗轉付費率年比"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        533,
+        304,
+        0,
+        0
+      ]
+    },
+    "13b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R001",
+            "fit": 1,
+            "test": 0,
+            "reason": "逐梯分母正確，但留存改善與流失只重述續接率"
+          },
+          "v": {
+            "id": "R008",
+            "fit": 0,
+            "test": 1,
+            "reason": "無縫續接漏掉得標後空窗，仍可驗留存或轉手"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        535,
+        284,
+        0,
+        0
+      ]
+    },
+    "14a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對每月的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.3073181485764296,
+        "lower_bound": -0.14065148190976293,
+        "threshold": 0.05,
+        "regressed": true,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R002",
+            "fit": 1,
+            "test": 1,
+            "reason": "固定濕噸數可拆出每噸熱值與轉換效率貢獻"
+          },
+          "v": {
+            "id": "R041",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比熱值和效率損失，未按各年實投濕噸計產出"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R017",
+            "fit": 0,
+            "test": 1,
+            "reason": "熱量與效率可比較，總發電損失未按濕噸折算"
+          },
+          "v": {
+            "id": "R021",
+            "fit": 0,
+            "test": 1,
+            "reason": "未除入爐濕噸，仍能比較熱量與轉換效率損失"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        549,
+        327,
+        846,
+        324
+      ]
+    },
+    "14b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對每月的起訖與結算點。 分母與加總範圍 · 核對加總範圍與重複計數。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.5,
+        "uncertainty": 0.22360679774997896,
+        "lower_bound": 0.27639320225002106,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "可拆泵與其餘耗損增量，未除以毛發電量"
+          },
+          "v": {
+            "id": "R013",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分新泵與其他耗損，未按毛發電量換算比率"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R015",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較泵耗和其他損耗增量，未按各季毛發電量折算"
+          },
+          "v": {
+            "id": "R007",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較泵與其餘損耗增量，未以毛發電量標準化"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "分母與加總範圍",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        307,
+        870,
+        323
+      ]
+    },
+    "15a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R008",
+            "fit": 0,
+            "test": 1,
+            "reason": "只計自製熟料，能拆窯耗但未涵蓋全部投入"
+          },
+          "v": {
+            "id": "R027",
+            "fit": 0,
+            "test": 1,
+            "reason": "只計自製熟料漏外購，仍可比較替代與窯效節能"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        329,
+        709,
+        330
+      ]
+    },
+    "15b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R003",
+            "fit": 0,
+            "test": 1,
+            "reason": "全廠均值未限同級水泥，另納入運輸排放"
+          },
+          "v": {
+            "id": "R022",
+            "fit": 0,
+            "test": 1,
+            "reason": "全廠均值可比較外購與自製排放，未限定同級品"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R021",
+            "fit": 1,
+            "test": 1,
+            "reason": "每噸實耗外購生產排放可拆，能比較內外增減"
+          },
+          "v": {
+            "id": "R006",
+            "fit": 0,
+            "test": 1,
+            "reason": "混入運輸且未限同級，仍能比較內外排放增減"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        324,
+        871,
+        329
+      ]
+    },
+    "16a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R013",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐日折算半價套日，可辨增租與折價閒置"
+          },
+          "v": {
+            "id": "R040",
+            "fit": 1,
+            "test": 1,
+            "reason": "按日折算半租占用，可比較全租增加與折損"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R001",
+            "fit": 1,
+            "test": 1,
+            "reason": "依停復工日折算套日，可辨全價增租與折價空檔"
+          },
+          "v": {
+            "id": "R007",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐日按費率折算全額套日，可驗補租能否抵損"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        313,
+        853,
+        329
+      ]
+    },
+    "16b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R032",
+            "fit": 0,
+            "test": 1,
+            "reason": "計租率可辨續租與空置，卻明確排除未接詢單"
+          },
+          "v": {
+            "id": "R023",
+            "fit": 0,
+            "test": 1,
+            "reason": "可判計租空檔增減，卻將受阻詢單完全排除"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R010",
+            "fit": 0,
+            "test": 1,
+            "reason": "計租率能測空檔，卻排除調度受阻的拒單"
+          },
+          "v": {
+            "id": "R033",
+            "fit": 0,
+            "test": 1,
+            "reason": "計租率可驗長租與退場效應，完全漏計被拒詢租"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        324,
+        842,
+        309
+      ]
+    },
+    "17a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對週末的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R020",
+            "fit": 1,
+            "test": 1,
+            "reason": "滿九十天逐櫃去重，可辨品質變化與裝機擴張"
+          },
+          "v": {
+            "id": "R043",
+            "fit": 1,
+            "test": 1,
+            "reason": "同齡逐櫃去重首報，可辨品質惡化或改善伴擴量"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R013",
+            "fit": 1,
+            "test": 1,
+            "reason": "同齡滿期櫃依序號去重，可比較首報風險"
+          },
+          "v": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "同齡批次逐櫃去重，可辨早期失效與裝機擴張"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "影響期間",
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        321,
+        874,
+        390
+      ]
+    },
+    "17b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對週末的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.5,
+        "uncertainty": 0.22360679774997896,
+        "lower_bound": 0.27639320225002106,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "再報限第三季，漏掉六月完修後同月復發的舊櫃"
+          },
+          "v": {
+            "id": "R014",
+            "fit": 0,
+            "test": 1,
+            "reason": "限第三季再報漏六月復發，同窗仍可比較兩法"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R039",
+            "fit": 0,
+            "test": 1,
+            "reason": "按季年比未依實際工法分組，漏六月完修櫃"
+          },
+          "v": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "同齡復發率可比較，按年度分組未區分新舊工法"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        329,
+        879,
+        321
+      ]
+    },
+    "18a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R009",
+            "fit": 1,
+            "test": 1,
+            "reason": "同批實抵額與抵券前年費可拆出一次補償比重"
+          },
+          "v": {
+            "id": "R028",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比實抵額與年費縮減額，未算實抵比或增幅"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        307,
+        0,
+        0
+      ]
+    },
+    "18b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R035",
+            "fit": 0,
+            "test": 1,
+            "reason": "後續登入變化可驗，未比兩次續約的付費席次"
+          },
+          "v": {
+            "id": "R028",
+            "fit": 0,
+            "test": 1,
+            "reason": "可驗登入回升或萎縮，未比兩次合約付費席數"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        549,
+        321,
+        0,
+        0
+      ]
+    },
+    "19a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "分母與加總範圍 · 疑似比率，核對除數與整體母體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R038",
+            "fit": 0,
+            "test": 1,
+            "reason": "人均淨件數能辨提前補貨，未量全月實付淨額"
+          },
+          "v": {
+            "id": "R035",
+            "fit": 0,
+            "test": 1,
+            "reason": "券起淨件數未量全月實付，仍可辨增購與提前"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R012",
+            "fit": 0,
+            "test": 1,
+            "reason": "淨件數可辨移單與增購，未計折券後實付金額"
+          },
+          "v": {
+            "id": "R006",
+            "fit": 0,
+            "test": 1,
+            "reason": "件數可判斷補貨或提前，未衡量折後實付額"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "分母與加總範圍",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        264,
+        832,
+        382
+      ]
+    },
+    "19b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "分母與加總範圍 · 疑似比率，核對除數與整體母體。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R016",
+            "fit": 0,
+            "test": 1,
+            "reason": "全通路淨件數可辨轉單，仍未量到實付淨額"
+          },
+          "v": {
+            "id": "R023",
+            "fit": 0,
+            "test": 1,
+            "reason": "淨件數無法還原實付額，仍可比較增購與轉單"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R005",
+            "fit": 0,
+            "test": 1,
+            "reason": "可辨件數移轉，卻未計入折價後實付淨額"
+          },
+          "v": {
+            "id": "R007",
+            "fit": 0,
+            "test": 1,
+            "reason": "件數可比較新增與轉單，無法得知實付淨額"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "分母與加總範圍",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        549,
+        298,
+        860,
+        325
+      ]
+    },
+    "20a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R029",
+            "fit": 0,
+            "test": 1,
+            "reason": "分解涵蓋至季末的全部請求，未限八月有效請求"
+          },
+          "v": {
+            "id": "R038",
+            "fit": 0,
+            "test": 1,
+            "reason": "跨至季末且含全部請求，仍可辨空置與降價"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        542,
+        325,
+        700,
+        321
+      ]
+    },
+    "20b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R017",
+            "fit": 0,
+            "test": 1,
+            "reason": "以請求取代付費曝光，期間還納入九月"
+          },
+          "v": {
+            "id": "R010",
+            "fit": 0,
+            "test": 1,
+            "reason": "可拆費用與毛款，但按請求計且跨出八月"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        543,
+        318,
+        0,
+        0
+      ]
+    },
+    "21a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R007",
+            "fit": 0,
+            "test": 1,
+            "reason": "掉話原因與嘗試分母受限，仍可驗切換差異"
+          },
+          "v": {
+            "id": "R043",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比拒接逾時掉話率，未涵蓋其他切換致斷原因"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R025",
+            "fit": 0,
+            "test": 1,
+            "reason": "只算首次切換及兩種掉話原因，縮限切換母體"
+          },
+          "v": {
+            "id": "R015",
+            "fit": 0,
+            "test": 1,
+            "reason": "僅算首次及兩種掉話原因，仍可驗切換改善或惡化"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        296,
+        845,
+        373
+      ]
+    },
+    "21b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R035",
+            "fit": 0,
+            "test": 0,
+            "reason": "回鈴前失敗未涵蓋全部未接通，既有通話中斷亦違題"
+          },
+          "v": {
+            "id": "R040",
+            "fit": 0,
+            "test": 0,
+            "reason": "回鈴前失敗不等於全部未接通，既有通話可出洞"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R019",
+            "fit": 0,
+            "test": 0,
+            "reason": "回鈴前故障未涵蓋全程，題面亦排除既有通話掉線"
+          },
+          "v": {
+            "id": "R003",
+            "fit": 1,
+            "test": 0,
+            "reason": "洞內起撥失敗可代理接入，既有通話能通至出站"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        549,
+        326,
+        855,
+        328
+      ]
+    },
+    "22a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.3073181485764296,
+        "lower_bound": -0.14065148190976293,
+        "threshold": 0.05,
+        "regressed": true,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R002",
+            "fit": 0,
+            "test": 1,
+            "reason": "戶數差能區分短繳與遲報，缺到期代扣戶分母"
+          },
+          "v": {
+            "id": "R001",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比兩類增戶數，未除以到期代扣戶數"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R031",
+            "fit": 0,
+            "test": 1,
+            "reason": "混合各繳費管道，未除以當月已到期代扣戶數"
+          },
+          "v": {
+            "id": "R005",
+            "fit": 0,
+            "test": 1,
+            "reason": "能區分短繳與晚回檔增量，缺到期代扣戶分母"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        319,
+        850,
+        320
+      ]
+    },
+    "22b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R007",
+            "fit": 0,
+            "test": 1,
+            "reason": "全體到期戶作分母，未限定首扣餘額不足戶"
+          },
+          "v": {
+            "id": "R011",
+            "fit": 0,
+            "test": 1,
+            "reason": "可檢驗七日欠款變化，未限首扣餘額不足戶"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        303,
+        0,
+        0
+      ]
+    },
+    "23a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R020",
+            "fit": 0,
+            "test": 1,
+            "reason": "全體境內成交稀釋退費，未固定同批超市"
+          },
+          "v": {
+            "id": "R005",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較追退與費率效應，分母卻涵蓋全體商戶"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R033",
+            "fit": 0,
+            "test": 1,
+            "reason": "全體成交額分攤超市追退，未追蹤同批超市費率"
+          },
+          "v": {
+            "id": "R013",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較追退與費率組合，分母混入其他商戶"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        324,
+        852,
+        326
+      ]
+    },
+    "23b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R031",
+            "fit": 0,
+            "test": 1,
+            "reason": "拆單與費制可分，但以全通路加權取代超市綁卡"
+          },
+          "v": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "境內通路混合未限超市，可驗拆單與費制變動"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        320,
+        0,
+        0
+      ]
+    },
+    "24a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "適用母體 · 原文限制待核對：收到完整檔案的回 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R019",
+            "fit": 0,
+            "test": 1,
+            "reason": "原圖去重驗讀可測補救，但只納入付費戶"
+          },
+          "v": {
+            "id": "R034",
+            "fit": 1,
+            "test": 1,
+            "reason": "首傳原圖去重追滿一天，可驗持續失敗或補傳救回"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R011",
+            "fit": 0,
+            "test": 1,
+            "reason": "逐圖讀回可驗補傳成效，但只涵蓋付費分流"
+          },
+          "v": {
+            "id": "R014",
+            "fit": 0,
+            "test": 1,
+            "reason": "逐圖校驗能驗證補傳效果，但只涵蓋付費組"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "適用母體",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        316,
+        850,
+        307
+      ]
+    },
+    "24b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R042",
+            "fit": 0,
+            "test": 1,
+            "reason": "首傳母體可驗重試，未限顯示完成且時點不符"
+          },
+          "v": {
+            "id": "R025",
+            "fit": 0,
+            "test": 1,
+            "reason": "首傳母體未限顯示完成，仍可驗遺失與重試改善"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        557,
+        327,
+        0,
+        0
+      ]
+    },
+    "25a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R021",
+            "fit": 0,
+            "test": 1,
+            "reason": "以交付時數為分母，無法直接比較付費待機占比"
+          },
+          "v": {
+            "id": "R009",
+            "fit": 0,
+            "test": 1,
+            "reason": "分母為交付時長，仍可辨待機與重跑的單位負擔"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        327,
+        0,
+        0
+      ]
+    },
+    "25b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "按交付時長拆分落選稿與其餘全部實算時數"
+          },
+          "v": {
+            "id": "R002",
+            "fit": 1,
+            "test": 1,
+            "reason": "按交付時長拆全數算時，可辨兩段成本增幅"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        542,
+        319,
+        0,
+        0
+      ]
+    },
+    "26a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R010",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐人追滿七天，可拆出月末漏計與首扣轉弱"
+          },
+          "v": {
+            "id": "R030",
+            "fit": 1,
+            "test": 1,
+            "reason": "全月起試者逐人追滿七天，可分辨漏計與轉弱"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R018",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐人追滿七天並保留取消者，能檢驗截尾影響"
+          },
+          "v": {
+            "id": "R033",
+            "fit": 1,
+            "test": 1,
+            "reason": "全體追滿七天計首扣，可分截尾與轉付費轉弱"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        553,
+        315,
+        854,
+        322
+      ]
+    },
+    "26b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R001",
+            "fit": 0,
+            "test": 1,
+            "reason": "按啟動月取全體試聽者，未限定到期首扣失敗者"
+          },
+          "v": {
+            "id": "R029",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分辨晚付與未付，錯用啟動月及全體試聽分母"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        553,
+        295,
+        711,
+        323
+      ]
+    },
+    "27a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R012",
+            "fit": 0,
+            "test": 1,
+            "reason": "已分離外流及投資損失，未除一月底資產"
+          },
+          "v": {
+            "id": "R016",
+            "fit": 0,
+            "test": 1,
+            "reason": "款券外流可與投資損失比較，未除以期初資產"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R014",
+            "fit": 1,
+            "test": 1,
+            "reason": "期初資產及含股票的對外淨流出均可獨立取出"
+          },
+          "v": {
+            "id": "R012",
+            "fit": 0,
+            "test": 1,
+            "reason": "外流可與投資淨損對比，未除以期初資產"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        544,
+        320,
+        845,
+        318
+      ]
+    },
+    "27b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R016",
+            "fit": 0,
+            "test": 1,
+            "reason": "能拆原持股及換股損失，缺期初資產分母"
+          },
+          "v": {
+            "id": "R003",
+            "fit": 0,
+            "test": 1,
+            "reason": "能比較原持股與換股損失，未算期初資產報酬率"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        546,
+        310,
+        0,
+        0
+      ]
+    },
+    "28a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R029",
+            "fit": 1,
+            "test": 1,
+            "reason": "同星期比交集增量，能區分跨端重計與回流"
+          },
+          "v": {
+            "id": "R039",
+            "fit": 1,
+            "test": 1,
+            "reason": "同星期權重下交集即重複數，可與回流增量比"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        556,
+        322,
+        0,
+        0
+      ]
+    },
+    "28b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R021",
+            "fit": 0,
+            "test": 1,
+            "reason": "回流群含復玩後續人日，也未對照相同星期幾"
+          },
+          "v": {
+            "id": "R041",
+            "fit": 0,
+            "test": 1,
+            "reason": "兩群人日可比，但重計回流後續局且未配對星期"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        303,
+        0,
+        0
+      ]
+    },
+    "29a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R040",
+            "fit": 0,
+            "test": 1,
+            "reason": "首包與額外包按訂單比較，缺實退衣物件數分母"
+          },
+          "v": {
+            "id": "R039",
+            "fit": 0,
+            "test": 1,
+            "reason": "按百單未按實退件數，仍可辨首包與拆包增量"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        323,
+        0,
+        0
+      ]
+    },
+    "29b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": null
+      },
+      "kept": [],
+      "uniform": 0,
+      "action": "stop",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {},
+      "structural_gaps": {},
+      "edits": [],
+      "tokens": [
+        559,
+        325,
+        717,
+        325
+      ]
+    },
+    "30a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對月底的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.5,
+        "uncertainty": 0.22360679774997896,
+        "lower_bound": 0.27639320225002106,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R022",
+            "fit": 0,
+            "test": 1,
+            "reason": "比較兩類空置櫃日，未以全部已簽櫃日為分母"
+          },
+          "v": {
+            "id": "R031",
+            "fit": 0,
+            "test": 1,
+            "reason": "缺已簽櫃日分母，仍可比較待驗與空置櫃日"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R003",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較兩類閒置櫃日，缺已簽櫃日分母"
+          },
+          "v": {
+            "id": "R008",
+            "fit": 0,
+            "test": 1,
+            "reason": "可區分驗收及招商延誤，缺已簽櫃日分母"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        559,
+        318,
+        874,
+        325
+      ]
+    },
+    "30b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R023",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較搬遷和晚簽缺口，缺全園兩季日均淨增"
+          },
+          "v": {
+            "id": "R015",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比換館和晚簽缺口，未算全園日均季增量"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        561,
+        318,
+        0,
+        0
+      ]
+    },
+    "31a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R004",
+            "fit": 0,
+            "test": 1,
+            "reason": "月初分界漏計當月開場前已購入的餘點"
+          },
+          "v": {
+            "id": "R038",
+            "fit": 0,
+            "test": 1,
+            "reason": "月初切分可驗舊點消耗，漏掉當月開場前餘點"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        548,
+        329,
+        0,
+        0
+      ]
+    },
+    "31b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R005",
+            "fit": 1,
+            "test": 1,
+            "reason": "按批號拆出實耗付費點，能比較贈點增量"
+          },
+          "v": {
+            "id": "R016",
+            "fit": 1,
+            "test": 1,
+            "reason": "分批核算實耗點數，可分辨付費餘額與贈點貢獻"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        553,
+        322,
+        0,
+        0
+      ]
+    },
+    "32a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對週末的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R041",
+            "fit": 0,
+            "test": 1,
+            "reason": "本金日混入存量，未按新貸固定貸後期間追蹤"
+          },
+          "v": {
+            "id": "R003",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分本金日與利率，卻混存量且貸齡不齊"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分計息天數與利率，但混入舊貸且觀察期不一"
+          },
+          "v": {
+            "id": "R041",
+            "fit": 0,
+            "test": 1,
+            "reason": "含期初存量且觀察期不齊，仍可比較早償與組合"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        328,
+        864,
+        327
+      ]
+    },
+    "32b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R006",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分利率與本金日損失，但存量混入舊貸及不同期限"
+          },
+          "v": {
+            "id": "R001",
+            "fit": 0,
+            "test": 1,
+            "reason": "存量混入舊貸且未限同期限，仍可比較折息與時點"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        327,
+        0,
+        0
+      ]
+    },
+    "33a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R015",
+            "fit": 0,
+            "test": 1,
+            "reason": "分組票數缺口能比客源分流，未算本季每場均銷"
+          },
+          "v": {
+            "id": "R036",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比加場與原場缺票數，未算本季全場均量"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        307,
+        0,
+        0
+      ]
+    },
+    "33b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 1.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R014",
+            "fit": 1,
+            "test": 1,
+            "reason": "票價固定且普通費率不變，每票溢額等價於費率差"
+          },
+          "v": {
+            "id": "R001",
+            "fit": 1,
+            "test": 1,
+            "reason": "同價使每票加抽額等價，可與其他成本增幅比較"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        325,
+        705,
+        315
+      ]
+    },
+    "34a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R028",
+            "fit": 0,
+            "test": 1,
+            "reason": "負值把餐等人抵去人等餐，僅能比較相對快慢"
+          },
+          "v": {
+            "id": "R021",
+            "fit": 0,
+            "test": 1,
+            "reason": "可辨哪方相對變慢，負值卻抵銷實際等餐時間"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        559,
+        319,
+        0,
+        0
+      ]
+    },
+    "34b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R006",
+            "fit": 1,
+            "test": 1,
+            "reason": "零等待單納入均值，可比較騎手與備餐延誤"
+          },
+          "v": {
+            "id": "R028",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐單取正差且保留零值，可區分運力與備餐延誤"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        562,
+        321,
+        0,
+        0
+      ]
+    },
+    "35a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R028",
+            "fit": 0,
+            "test": 1,
+            "reason": "座位公里作分母量到載客率，未量平均乘距"
+          },
+          "v": {
+            "id": "R042",
+            "fit": 0,
+            "test": 1,
+            "reason": "可辨補空與替代，分母用座位公里未用搭車人次"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        540,
+        327,
+        0,
+        0
+      ]
+    },
+    "35b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R025",
+            "fit": 1,
+            "test": 1,
+            "reason": "直達等距，折讓與折前均價可還原實收變化"
+          },
+          "v": {
+            "id": "R030",
+            "fit": 1,
+            "test": 1,
+            "reason": "等距下可還原人均實收，區分折讓與其他降價"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        541,
+        318,
+        0,
+        0
+      ]
+    },
+    "36a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R031",
+            "fit": 1,
+            "test": 1,
+            "reason": "空駛攤入雙向重櫃，可比回頭貨流失與調位節省"
+          },
+          "v": {
+            "id": "R019",
+            "fit": 1,
+            "test": 1,
+            "reason": "進出口重櫃同作分母，可驗失配與調位節省孰大"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        324,
+        0,
+        0
+      ]
+    },
+    "36b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐次計超時並按實交櫃分攤，可比其他車費"
+          },
+          "v": {
+            "id": "R032",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐次按超時段計每櫃津貼，可對比其餘成本"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        547,
+        328,
+        0,
+        0
+      ]
+    },
+    "37a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R024",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐批計前三箱自付額，可辨損失集中或分散"
+          },
+          "v": {
+            "id": "R011",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐批計足前三箱，可驗損失集中或分散的影響"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        324,
+        0,
+        0
+      ]
+    },
+    "37b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R026",
+            "fit": 1,
+            "test": 1,
+            "reason": "按批排除滿四箱者後逐箱計算自付年差"
+          },
+          "v": {
+            "id": "R025",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐批排除滿四箱全賠案，能驗損害分散或集中"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        318,
+        0,
+        0
+      ]
+    },
+    "38a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R023",
+            "fit": 1,
+            "test": 1,
+            "reason": "兩櫃合併年增可拆出，能比較新增與移櫃流失"
+          },
+          "v": {
+            "id": "R017",
+            "fit": 1,
+            "test": 1,
+            "reason": "兩通路年增額可拆出，能與月台流失比較"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        546,
+        315,
+        0,
+        0
+      ]
+    },
+    "38b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "適用母體 · 原文限制待核對：這一家店 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R042",
+            "fit": 1,
+            "test": 1,
+            "reason": "整季交貨增額可直接拆出並與九月缺口比較"
+          },
+          "v": {
+            "id": "R030",
+            "fit": 1,
+            "test": 1,
+            "reason": "全季交貨增額獨立可取，可辨新增購買與提前入帳"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R026",
+            "fit": 1,
+            "test": 1,
+            "reason": "整季增收明列，可與九月提前交貨缺口比較"
+          },
+          "v": {
+            "id": "R026",
+            "fit": 1,
+            "test": 1,
+            "reason": "整季淨增與九月回落可比，能辨新增或提前交貨"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "適用母體",
+          "反事實基準"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        543,
+        296,
+        804,
+        319
+      ]
+    },
+    "39a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R032",
+            "fit": 1,
+            "test": 0,
+            "reason": "每杯佣金與舊制扣料額可取，另扣變動費缺來源"
+          },
+          "v": {
+            "id": "R020",
+            "fit": 1,
+            "test": 1,
+            "reason": "可拆出每杯佣金與舊制扣料餘額，檢驗成本抵銷"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        556,
+        322,
+        0,
+        0
+      ]
+    },
+    "39b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R041",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐杯歸回補款並扣實耗成本，可比較每杯實留"
+          },
+          "v": {
+            "id": "R004",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐杯歸回補款扣耗材，可驗折價是否抵回"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        556,
+        317,
+        0,
+        0
+      ]
+    },
+    "40a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R038",
+            "fit": 1,
+            "test": 1,
+            "reason": "含停售房的固定房晚可驗其餘房費是否補足損失"
+          },
+          "v": {
+            "id": "R031",
+            "fit": 1,
+            "test": 1,
+            "reason": "固定房晚含停售房，可驗其餘客房能否補足損失"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        315,
+        0,
+        0
+      ]
+    },
+    "40b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R027",
+            "fit": 1,
+            "test": 1,
+            "reason": "合併房款與房帳外早餐可消除套裝轉列影響"
+          },
+          "v": {
+            "id": "R009",
+            "fit": 1,
+            "test": 1,
+            "reason": "套裝只計一次，可檢驗整館實收增減"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        284,
+        0,
+        0
+      ]
+    },
+    "41a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對試辦的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.18639320225002107
+      },
+      "decision": {
+        "gain": 0.0,
+        "uncertainty": 0.0,
+        "lower_bound": 0.0,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R027",
+            "fit": 1,
+            "test": 1,
+            "reason": "同段掃碼交付份數按實作人時比較，排除拆單晚取"
+          },
+          "v": {
+            "id": "R034",
+            "fit": 1,
+            "test": 1,
+            "reason": "按午段實交份數計人時產出，可辨排程與排擠"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R040",
+            "fit": 1,
+            "test": 1,
+            "reason": "限時掃碼按份去重，可辨排程增產與晚取排擠"
+          },
+          "v": {
+            "id": "R040",
+            "fit": 1,
+            "test": 1,
+            "reason": "交付掃碼去重按人時比較，可驗排程與晚取排擠"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        319,
+        880,
+        363
+      ]
+    },
+    "41b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "適用母體 · 原文限制待核對：一份 影響期間 · 請核對試辦的起訖與結算點。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.3658481559887746
+      },
+      "decision": {
+        "gain": 0.5,
+        "uncertainty": 0.22360679774997896,
+        "lower_bound": 0.27639320225002106,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R012",
+            "fit": 1,
+            "test": 1,
+            "reason": "全批人時含早班，可辨批製省工或提前耗工"
+          },
+          "v": {
+            "id": "R016",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐店含早班總人時，可驗批製省工或提前耗工"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R038",
+            "fit": 1,
+            "test": 1,
+            "reason": "按交付批次納入提前備餐人時，可檢驗批製效率"
+          },
+          "v": {
+            "id": "R012",
+            "fit": 1,
+            "test": 1,
+            "reason": "納入早班全部工時，可驗批製節省或人力加碼"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "適用母體",
+          "影響期間",
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        556,
+        305,
+        873,
+        314
+      ]
+    },
+    "42a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R007",
+            "fit": 1,
+            "test": 1,
+            "reason": "同場實補抵銷取消後按每桌毛利比較損失"
+          },
+          "v": {
+            "id": "R031",
+            "fit": 1,
+            "test": 1,
+            "reason": "同場抵銷候補後按桌算毛利，可辨損失增減"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        554,
+        288,
+        0,
+        0
+      ]
+    },
+    "42b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R011",
+            "fit": 1,
+            "test": 1,
+            "reason": "取消桌款扣實留訂金，能比較桌數與留款影響"
+          },
+          "v": {
+            "id": "R039",
+            "fit": 1,
+            "test": 1,
+            "reason": "取消桌款扣實留訂金，能驗留款是否抵銷多退桌"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        558,
+        299,
+        0,
+        0
+      ]
+    },
+    "43a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R009",
+            "fit": 1,
+            "test": 1,
+            "reason": "日夜計租時數可合計還原利用率並比較增量"
+          },
+          "v": {
+            "id": "R011",
+            "fit": 1,
+            "test": 1,
+            "reason": "每可租車日可換算利用率，分時淨增量可比較"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        553,
+        321,
+        0,
+        0
+      ]
+    },
+    "43b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R041",
+            "fit": 1,
+            "test": 1,
+            "reason": "每車櫃機費單列，可比較加價與折讓減少"
+          },
+          "v": {
+            "id": "R005",
+            "fit": 1,
+            "test": 1,
+            "reason": "每車夜取費獨立列算，折讓減少亦可增收"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        557,
+        311,
+        0,
+        0
+      ]
+    },
+    "44a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R019",
+            "fit": 0,
+            "test": 1,
+            "reason": "機隊日曆台日含未出租日，稀釋合約內免租比率"
+          },
+          "v": {
+            "id": "R026",
+            "fit": 0,
+            "test": 1,
+            "reason": "機隊日曆台日含未出租日，仍可驗收費利用增減"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        550,
+        310,
+        0,
+        0
+      ]
+    },
+    "44b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R022",
+            "fit": 0,
+            "test": 1,
+            "reason": "全價折算總量混合租量與折扣，缺在租台日分母"
+          },
+          "v": {
+            "id": "R035",
+            "fit": 0,
+            "test": 1,
+            "reason": "全價等值量可驗增租與折讓，缺在租台日分母"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        324,
+        0,
+        0
+      ]
+    },
+    "45a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R035",
+            "fit": 1,
+            "test": 1,
+            "reason": "依學籍配對繳費者，排除外校插班生干擾"
+          },
+          "v": {
+            "id": "R038",
+            "fit": 1,
+            "test": 1,
+            "reason": "按學籍配對直升繳費者，可排除外校插班干擾"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        320,
+        0,
+        0
+      ]
+    },
+    "45b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R013",
+            "fit": 0,
+            "test": 1,
+            "reason": "去年只追至開課前，未核三月十五日留位"
+          },
+          "v": {
+            "id": "R009",
+            "fit": 0,
+            "test": 1,
+            "reason": "付清率可驗占位效應，去年未追至三月十五日"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        560,
+        299,
+        0,
+        0
+      ]
+    },
+    "46a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 0.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R030",
+            "fit": 0,
+            "test": 1,
+            "reason": "逐室進位可拆工時增量，未按出席人時換算"
+          },
+          "v": {
+            "id": "R036",
+            "fit": 0,
+            "test": 1,
+            "reason": "未按出席人時標準化，可驗進位與人數增量負擔"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        555,
+        310,
+        713,
+        318
+      ]
+    },
+    "46b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": false,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 0.5,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "適用母體 · 原文限制待核對：上課時領薪 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R022",
+            "fit": 1,
+            "test": 1,
+            "reason": "總工時固定，加給增額等價於每工時加給變動"
+          },
+          "v": {
+            "id": "R022",
+            "fit": 0,
+            "test": 1,
+            "reason": "可分加給與人員組合，未換算每工時加給"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R043",
+            "fit": 1,
+            "test": 1,
+            "reason": "總工時固定，加給增額等比例反映每工時加給變動"
+          },
+          "v": {
+            "id": "R008",
+            "fit": 1,
+            "test": 1,
+            "reason": "總工時固定，加給增額可換算每工時並對照底薪"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "適用母體",
+          "反事實基準"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        558,
+        313,
+        851,
+        328
+      ]
+    },
+    "47a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R039",
+            "fit": 0,
+            "test": 1,
+            "reason": "按人追足六十日，但分母另限具首購資格者"
+          },
+          "v": {
+            "id": "R037",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比首購轉換，但分母限合資格者而非全體體驗者"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        559,
+        318,
+        0,
+        0
+      ]
+    },
+    "47b": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": false,
+        "covered": false
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 0.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R034",
+            "fit": 0,
+            "test": 1,
+            "reason": "可比較兩年抽籤效果，分母排除曾購年籍者"
+          },
+          "v": {
+            "id": "R042",
+            "fit": 0,
+            "test": 0,
+            "reason": "未購者分母縮窄，營隊效果升降僅重述組間差"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        563,
+        328,
+        0,
+        0
+      ]
+    },
+    "48a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 1.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R011",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐片按淨票房與合約分帳可比較影院留款"
+          },
+          "v": {
+            "id": "R034",
+            "fit": 1,
+            "test": 1,
+            "reason": "按實售票房逐片分帳，可驗增收能否抵銷多分款"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        545,
+        261,
+        703,
+        316
+      ]
+    },
+    "48b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "keep",
+        "reason": "即使補滿所有缺口，保守增益也不足以抵銷成本。",
+        "net": -0.09000000000000002
+      },
+      "decision": null,
+      "votes": {
+        "direct": {
+          "u": {
+            "id": "R008",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐片逐週末扣較高額，可辨增收與保底負擔"
+          },
+          "v": {
+            "id": "R042",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐片逐週末取較高分帳，可驗增收與保底補差"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        324,
+        0,
+        0
+      ]
+    },
+    "49a": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "反事實基準 · 缺乏可辨識的對照期或未受影響群體。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.16666666666666666,
+        "uncertainty": 0.16666666666666669,
+        "lower_bound": -2.7755575615628914e-17,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R039",
+            "fit": 1,
+            "test": 1,
+            "reason": "可還原票種占比變化，並比較兒童增客與成人流失"
+          },
+          "v": {
+            "id": "R010",
+            "fit": 1,
+            "test": 1,
+            "reason": "固定票價下可拆出兒童增客與成人流失的影響"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R015",
+            "fit": 1,
+            "test": 1,
+            "reason": "共同分母可拆出兒童增加與成人減少的占比貢獻"
+          },
+          "v": {
+            "id": "R022",
+            "fit": 1,
+            "test": 1,
+            "reason": "兒童占比變化可拆出，可辨兒童增加與成人流失"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "反事實基準",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        552,
+        297,
+        852,
+        357
+      ]
+    },
+    "49b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "challenge"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "replace",
+      "routing": {
+        "action": "challenge",
+        "reason": "分母與加總範圍 · 疑似比率，核對除數與整體母體。 反事實基準 · 缺乏可辨識的對照期或未受影響群體。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.3333333333333333,
+        "uncertainty": 0.210818510677892,
+        "lower_bound": 0.12251482265544131,
+        "threshold": 0.05,
+        "regressed": false,
+        "improved": true
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R025",
+            "fit": 1,
+            "test": 1,
+            "reason": "去年無代售，人均佣金增量可與原價變動分離"
+          },
+          "v": {
+            "id": "R002",
+            "fit": 1,
+            "test": 1,
+            "reason": "每人佣金可拆出，並能與原價降幅比較"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R003",
+            "fit": 1,
+            "test": 1,
+            "reason": "全員人均抽成可拆出，能與票面降價比較"
+          },
+          "v": {
+            "id": "R015",
+            "fit": 1,
+            "test": 1,
+            "reason": "人均佣金可拆出，原價售票仍容許跨年改價"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "分母與加總範圍",
+          "反事實基準"
+        ],
+        "C2": []
+      },
+      "edits": [],
+      "tokens": [
+        551,
+        326,
+        861,
+        319
+      ]
+    },
+    "50a": {
+      "pass": {
+        "direct": false,
+        "normalized": false,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": null,
+        "normalized": null,
+        "adaptive": "rethink"
+      },
+      "kept": [
+        "rethink"
+      ],
+      "uniform": 1.0,
+      "action": "recover",
+      "routing": {
+        "action": "rethink",
+        "reason": "請重新提出完整、可核對的觀測。不得補造原文未給的數字。",
+        "net": 0.96
+      },
+      "decision": null,
+      "votes": {
+        "rethink": {
+          "u": {
+            "id": "R018",
+            "fit": 1,
+            "test": 1,
+            "reason": "校隊場時保留在分母，可辨轉場增售與排擠"
+          },
+          "v": {
+            "id": "R032",
+            "fit": 1,
+            "test": 1,
+            "reason": "校隊場時留在原分母，可驗散客擴張或排擠"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": []
+      },
+      "edits": [],
+      "tokens": [
+        561,
+        282,
+        719,
+        375
+      ]
+    },
+    "50b": {
+      "pass": {
+        "direct": true,
+        "normalized": true,
+        "adaptive": true,
+        "covered": true
+      },
+      "methods": {
+        "direct": "direct",
+        "normalized": "direct",
+        "adaptive": "direct"
+      },
+      "kept": [
+        "direct",
+        "challenge"
+      ],
+      "uniform": 1.0,
+      "action": "keep",
+      "routing": {
+        "action": "challenge",
+        "reason": "影響期間 · 請核對週末的起訖與結算點。 財務傳導 · 未辨識出主指標或推導如何影響收入或成本。",
+        "net": 0.032514822655441304
+      },
+      "decision": {
+        "gain": 0.0,
+        "uncertainty": 0.25819888974716115,
+        "lower_bound": -0.25819888974716115,
+        "threshold": 0.05,
+        "regressed": true,
+        "improved": false
+      },
+      "votes": {
+        "challenge": {
+          "u": {
+            "id": "R009",
+            "fit": 1,
+            "test": 1,
+            "reason": "同一可訂場時分母拆出刷卡實用與空訂變化"
+          },
+          "v": {
+            "id": "R029",
+            "fit": 1,
+            "test": 1,
+            "reason": "刷卡實用率可獨立拆出，並與空訂率增幅比較"
+          }
+        },
+        "direct": {
+          "u": {
+            "id": "R027",
+            "fit": 1,
+            "test": 1,
+            "reason": "逐場時去重核對刷卡，可辨實到成長與空占"
+          },
+          "v": {
+            "id": "R018",
+            "fit": 1,
+            "test": 1,
+            "reason": "刷卡去重後按可訂場時計算，可驗增需或空占"
+          }
+        }
+      },
+      "structural_gaps": {
+        "C1": [
+          "影響期間",
+          "財務傳導"
+        ],
+        "C2": [
+          "反事實基準",
+          "財務傳導"
+        ]
+      },
+      "edits": [],
+      "tokens": [
+        564,
+        328,
+        863,
+        311
+      ]
+    }
+  }
+}
