@@ -77,11 +77,97 @@ export function causalForecast(root, tools) {
     box.append(fields([["為什麼", n.mechanism], ["觀測指標", n.metric + " · " + n.unit], ["怎麼查", n.check],
       ["何時推翻", n.falsifier], ["其他解釋", n.rival], ["原題線索", n.evidence_ids.join("、")]]));
   }
+
+  // Keep the analyst's limits across ledger redraws, but never reuse a previous version's advice.
+  const limits = new Map();
+  const routePanel = box => fold(box, "Hypogen 2.0 · 下一項查證");
+  function route(box, ref, select) {
+    const previous = limits.get(ref.key);
+    box.append(tip(select ? "總次數包含已登記的查證，無法判斷也算一次。只評估優先順序，不會搜尋或送出證據。" :
+      "只看原題拆解，不使用下方試填的假設。草稿尚無先驗機率，不估算 Brier 降幅與每股價值。"));
+    const controls = grid(box);
+    const budget = num(controls, "route-budget", "查證總次數（0–24）", previous?.budget ?? "2");
+    budget.min = 0;
+    budget.max = 24;
+    budget.step = 1;
+    const cost = select && num(controls, "route-cost", "每股總成本上限（選填）", previous?.max_cost_eps);
+    if (cost) cost.min = 0;
+    const output = node("div");
+    output.setAttribute("aria-live", "polite");
+    let setup;
+    let epoch = 0;
+    controls.oninput = () => { epoch++; output.replaceChildren(); };
+    button(box, "評估下一項查證", async () => {
+      const now = ++epoch;
+      try {
+        const body = { ...ref, budget: Number(check(budget, "查證總次數")) };
+        if (!budget.checkValidity()) throw Error("查證總次數請填 0 到 24 的整數。");
+        if (cost && !cost.checkValidity()) throw Error("每股總成本上限須為零或正數。");
+        if (cost?.value) body.max_cost_eps = cost.value;
+        if (select) limits.set(ref.key, body);
+        output.replaceChildren(tip("比較可查項目…"));
+        const result = await request(url + "/route", body);
+        if (epoch !== now) return;
+        showRoute(output, result, select);
+        if (!select && result.draft) button(output, "用這份拆解設定假設", () => {
+          // Keep unsaved inputs separate from both the original form and the ranking display.
+          if (!setup) {
+            setup = fold(box, "原題查核 · 假設與財務影響");
+            draft(setup, result.draft, false);
+          }
+          setup.open = true;
+          setup.scrollIntoView({ block: "start" });
+        });
+      } catch (e) { if (epoch === now) error(output, e); }
+    });
+    box.append(output);
+  }
+
+  function showRoute(box, result, select) {
+    const { next, audit, used, budget, remaining, spent_eps } = result;
+    const title = c => [c.node_id, c.role === "alternative" ? "其他解釋" : "主因", c.claim].join(" · ");
+    function explain(area, c) {
+      area.append(node("p", c.question), fields([["觀測指標", c.metric + " · " + c.unit],
+        ["反證條件", c.falsifier], ["選題理由", c.reason]]));
+      if (select) area.append(tip("預期 Brier 降幅 " +
+        (c.gain_brier == null ? "未知" : c.gain_brier.toLocaleString("zh-TW", { maximumSignificantDigits: 5 })) +
+        " · 每股成本 " + (c.cost_eps ?? "未知") + " · 每股淨查證價值 " + (c.net_eps ?? "未知")));
+    }
+    box.replaceChildren(tip(`已用 ${used} / ${budget} 次 · 剩餘 ${remaining} 次` +
+      (select ? " · 每股累計成本 " + (spent_eps ?? "未知") : "")));
+    if (result.action === "ask" && next) {
+      box.append(flag("建議先查 " + title(next)));
+      explain(box, next);
+      if (select && next.eligible) button(box, "帶入查證表單", () => select(next.node_id));
+    } else box.append(flag("停止查證 · " + result.stop));
+    box.append(tip(result.notice));
+    if (select) box.append(tip("Brier 降幅衡量查證後，主因與其他解釋的聯合機率預測誤差預計能減少多少。"));
+    const others = result.candidates.filter(c => c.node_id !== next?.node_id);
+    if (others.length) {
+      const list = fold(box, "比較其餘項目與理由 · " + others.length);
+      for (const c of others) {
+        list.append(node("h4", (c.eligible ? "可查 · " : "暫不查 · ") + title(c)));
+        explain(list, c);
+      }
+    }
+    if (!audit) return;
+    const { coverage, eps, at_resolution } = audit;
+    const verdict = a => a.label + " · " + a.explanation;
+    box.append(node("h4", "查證與實績核對"), fields([
+      ["目前判讀", verdict(audit)], ["已有結論", coverage.decided + " / " + coverage.total + " 項"],
+      ["登記實績當時", at_resolution ? verdict(at_resolution) : "尚未登記實績"],
+      ["EPS 預估／實績", (eps?.predicted ?? "未知") + " ／ " + (eps?.actual ?? "待查")],
+      ["EPS 誤差／容差", (eps?.error ?? "待查") + " ／ " + (eps?.tolerance ?? "未知")],
+      ["EPS 判定", eps?.hit == null ? "待查" : eps.hit ? "命中" : "未命中"]]));
+  }
+
   function draft(box, d, allowModel = true) {
     const nodes = d.graph.nodes;
-    box.append(node("h4", d.question), tip((d.method === "model" ? "模型拆解" : "本機查核") +
+    const method = d.method === "original" ? "原題查核" : d.method === "model" ? "模型拆解" : "本機查核";
+    box.append(node("h4", d.question), tip(method +
       (d.fallback ? " · 模型未通過檢查或無法使用" : "") + " · " + (d.period || "期間待定")),
       node("p", d.mechanism));
+    if (allowModel) route(routePanel(box), { card_id: d.card_id });
     if (d.context_ids.length) {
       const original = fold(box, "查看原題可用引文");
       for (const e of report.evidence.filter(x => d.context_ids.includes(x.id)))
@@ -108,6 +194,7 @@ export function causalForecast(root, tools) {
       box.append(result);
     }
     const form = fold(box, "設定各步假設與財務影響");
+    if (!allowModel && d.method === "original") form.open = true;
     form.append(tip("先填沒有事件的單季合併基準。金額與股數用原單位，稅率與毛利率填小數。"));
     const linked = pick(form, "anchor", "基準來源", { "": "自行填入", ...Object.fromEntries(data.anchors.map(a =>
       [a.active_id, a.baseline.key.issuer + " · " + a.baseline.key.period_end + " · " + a.baseline.source.slice(0, 15)])) });
@@ -216,7 +303,7 @@ export function causalForecast(root, tools) {
       fields([["無事件 EPS", result.scenarios.thesis.eps.baseline], ["主因全成立 EPS", result.scenarios.thesis.eps.revised],
         ["其他解釋單獨成立 EPS", result.alternative_quantified ? result.scenarios.alternative.eps.revised : "未另估金額"], ["全情境期望 EPS", result.expected_eps],
         ["中位數 EPS", result.median_eps], ["最弱環節", byId(nodes, result.weakest).claim],
-        ["下一步", next ? next.check : result.stop]]));
+        ["按 EPS 誤差選題（V25）", next ? next.check : result.stop]]));
     if (next) {
       const stat = byId(result.nodes, next.id);
       box.append(tip(next.metric + " · 查到支持時期望 EPS " + stat.after_check.support +
@@ -260,6 +347,7 @@ export function causalForecast(root, tools) {
       box.open = r.id === openId;
       box.append(node("h4", r.question), tip([r.recorded_at, b.key.currency, b.key.basis, b.source].join(" · ")),
         fields([["登記時期望 EPS", r.frozen.expected_eps], ["登記時全鏈機率", pct(r.frozen.chain_probability)]]));
+      const guide = routePanel(box);
       if (score) {
         const outcome = s => s.predicted + " · 誤差 " + s.error + (s.hit ? " · 命中" : " · 未命中");
         box.append(flag("原情境" + (score.thesis.hit ? "命中" : "未命中") + "，" + states[score.mechanism]),
@@ -290,7 +378,8 @@ export function causalForecast(root, tools) {
         }
       }
       const add = fold(box, "加入查證或財報實績");
-      editor(add, r);
+      const select = editor(add, r);
+      route(guide, { key: r.id, version: r.version }, select);
     }
   }
 
@@ -357,5 +446,13 @@ export function causalForecast(root, tools) {
       } catch (e) { error(alert, e); }
     });
     box.append(alert);
+    return id => {
+      box.open = true;
+      if (target.value !== id) {
+        target.value = id;
+        target.onchange();
+      }
+      target.focus();
+    };
   }
 }

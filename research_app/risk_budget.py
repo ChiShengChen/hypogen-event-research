@@ -358,7 +358,7 @@ def schedule(
                 rethink_cost=rethink_cost,
             )
             menus[k] = voi.rank(menus[k], fallbacks[k], stage=2 if prior else 1, **context)
-            if multistep and prior is None and budget >= 2:
+            if multistep and prior is None and budget >= 2 and not cards[k].get("focus_driver"):
                 from . import multistep_voi
 
                 one_slot[k] = menus[k]
@@ -418,7 +418,9 @@ def schedule(
         reader = readers[issuer]
         update = attempt(reader, best["driver"], prior)
         states[issuer] = update
-        menus[issuer] = rerank(reader, update) if revisit and prior is None else []
+        # An explicit one-field hypothesis cannot justify an unrelated continuation.
+        again = revisit and prior is None and not cards[issuer].get("focus_driver")
+        menus[issuer] = rerank(reader, update) if again else []
         if fallback:
             fallbacks[issuer] = fallback(issuer, update)
             if guard != "off":
@@ -547,12 +549,19 @@ def sequential(batch, as_of, cards, readers, *, common_bonus=False):
     )
 
 
-def run(batch, as_of):
+def run(batch, as_of, *, focus=None):
     if batch.cutoff is not None:
         if batch.cutoff > as_of:
             raise EarningsError("批次截止時間不得晚於報告截點")
         as_of = batch.cutoff
     cards, readers = prepare(batch, as_of)
+    if focus is not None:
+        issuer, driver = focus
+        if issuer not in cards or driver not in ("gross_margin", "opex", "tax_rate"):
+            raise EarningsError("原題查證的公司或財報欄位不適用")
+        card = cards[issuer]
+        card["focus_driver"] = driver
+        card["candidates"] = [row for row in card["candidates"] if row["driver"] == driver]
     if batch.policy in ("stop", "adaptive", "think_or_ask"):
         result = sequential(batch, as_of, cards, readers)
         if batch.baseline_mode != "unchanged":

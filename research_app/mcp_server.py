@@ -19,7 +19,7 @@ from .observations import Observation
 from .earnings_baseline import ImportBook
 from . import causal_graph, causal_model, causal_session, historical_session
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
-from .risk_budget import Batch as RiskBatch
+from .hypothesis_route import Allocation as RiskBatch, Route
 from .forecast_translation import Freeze, Translation
 from .auto_intake import AutoInput
 from .memo_export import printable, workbook
@@ -331,6 +331,13 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
             return await request("GET", path)
         return await request("POST", path + "/preview", body=serial(inputs))
 
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_causal_route(report_id: ReportID, revision: Revision, inputs: Route) -> dict[str, Any]:
+        """Select one direct check from card_id, or key + version for a saved plan and evidence audit.
+        Budget counts all prior findings including unknowns. No lookup or write."""
+        path = revision_path(report_id, revision) + "/forecast-translation/causal/route"
+        return await request("POST", path, body=serial(inputs))
+
     @mcp.tool()
     async def forecast_causal_generate(report_id: ReportID, revision: Revision, inputs: causal_graph.Generate,
                                        request_id: str) -> dict[str, Any]:
@@ -372,6 +379,8 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def forecast_active_allocate(report_id: ReportID, revision: Revision,
                                        inputs: RiskBatch) -> dict[str, Any]:
         """Offline batch replay. Read revenue per issuer and share additional_budget follow-ups.
+        Optional hypothesis_card_id reserves the first available slot for an original question at the
+        report cutoff. hypothesis.route.next is pending manual verification, excluded from SEC reads.
         V27.7 uses reserve (default), gain, risk or seeded random. V27.8 stop allows one extra
         per issuer and adaptive re-ranks after a successful extra for up to two. Both stop when
         gain <= cost_eps (default 0.01 EPS units). V27.9 think_or_ask compares each extra with

@@ -212,7 +212,8 @@ def evaluate(plan, findings=()):
         return _evaluate(plan, findings)
 
 
-def _evaluate(plan, findings):
+def evidence_state(plan, findings):
+    """Shared posterior for financial scenarios and hypothesis checks. Caller sets decimal precision."""
     if len(findings) > 24:
         raise EarningsError("單一假說最多記錄 24 份觀測")
     nodes = plan.graph.ordered()
@@ -259,6 +260,16 @@ def _evaluate(plan, findings):
                 **extra,
             }
         )
+    return nodes, instruments, weights, eps, judgments, trace
+
+
+def _evaluate(plan, findings):
+    nodes, instruments, weights, eps, judgments, trace = evidence_state(plan, findings)
+    ids = [n.id for n in nodes]
+
+    def average(w):
+        return fsum(p * y for p, y in zip(w, eps))
+
     order = sorted(range(len(eps)), key=eps.__getitem__)
     loss = risk(order, eps, weights)
     moments = joint.moments(weights)

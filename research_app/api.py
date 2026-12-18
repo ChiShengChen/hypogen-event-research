@@ -14,7 +14,7 @@ from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
-from . import observations, forecast_translation, earnings_baseline, active_forecast, risk_budget
+from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
 from . import causal_graph, causal_model, causal_session, historical_session
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
@@ -271,6 +271,13 @@ def create_app(store=None, adapter=None):
         report = db.revision(id, v)
         return causal_graph.generate(report, causal_graph.original(report, body.card_id), engine)
 
+    @app.post(causal_path + "/route")
+    def causal_route(id: str, v: int, body: hypothesis_route.Route, db=Depends(storage)):
+        try:
+            return hypothesis_route.route(db, id, v, body)
+        except causal_session.Stale as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
     @app.post(causal_path + "/preview")
     def causal_preview(id: str, v: int, body: causal_model.Plan, db=Depends(storage)):
         causal_session.checked(db, id, v, body)
@@ -326,9 +333,9 @@ def create_app(store=None, adapter=None):
         return active_forecast.preview(db.revision(id, v), body)
 
     @app.post(active_path + "/allocate")
-    def active_allocate(id: str, v: int, body: risk_budget.Batch, db=Depends(storage)):
+    def active_allocate(id: str, v: int, body: hypothesis_route.Allocation, db=Depends(storage)):
         report = db.revision(id, v)
-        return risk_budget.run(body, datetime.fromisoformat(report["as_of"]))
+        return hypothesis_route.allocate(report, body)
 
     @app.post(active_path + "/lookup")
     def active_lookup(id: str, v: int, body: active_forecast.Lookup, db=Depends(storage), engine=Depends(generator)):
