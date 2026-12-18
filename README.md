@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V33 · 先想第二個問題，能挑出更有用的第一個問題嗎？](research/industry/forecast/v33/README.md)** · [七組比較圖](research/industry/forecast/v33/comparison.svg) · [13 筆決策差異](research/industry/forecast/v33/changes.md)。112 筆可核對的季度中，V33 相對 V32 的含成本誤差從 0.68009 降到 0.66682 美元／股，區間跨零。98.5% 的淨改善來自同一家公司三次交換查證順序。V30 誤差最低。工作台新增選配的兩步規劃與順序敏感度檢查。
+
 **[V32 · 用過去的實績，能挑出值得多查的財報欄位嗎？](research/industry/forecast/v32/README.md)** · [六組比較圖](research/industry/forecast/v32/comparison.svg) · [90 筆決策差異](research/industry/forecast/v32/changes.md)。345 筆可核對的下一季 EPS 中，V32 相對 V31 多查 91 次，含成本誤差從 0.27005 降到 0.26650 美元／股。95% 區間跨零，移除 MED 後方向反轉。工作台可逐欄查看校準依據，預設維持不變。
 
 **[V31 · 查下一個欄位會改得太多嗎？](research/industry/forecast/v31/README.md)** · [成本與誤差圖](research/industry/forecast/v31/comparison.svg) · [98 筆決策差異](research/industry/forecast/v31/changes.md)。新公司 520 筆試算中，風險控制讓追加查證由 152 次降到 42 次。494 筆可核對的 EPS 平均絕對誤差從 0.36371 降至 0.36191 美元／股，差值區間跨零。不追加、保留免費重估的誤差為 0.36002。工作台可在查證前比較風險扣減與重估選擇，預設不變。
