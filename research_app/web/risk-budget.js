@@ -1,6 +1,6 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
 export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
-  const panel = fold(root, "V29 · 分配追加查證預算與檢查去年同期基準");
+  const panel = fold(root, "V30 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
   files.multiple = true;
@@ -31,7 +31,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
   }
   const modes = {
     unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算",
-    adaptive: "依異常延續幅度調整（V29）"
+    adaptive: "依異常延續幅度調整（V29）", seasonal: "比較同財季與特殊損益（V30）"
   };
   const baseline = input(controls, "batch-baseline", "去年同期基準", "unchanged", "", modes);
   const source = input(panel, "batch-base-file", "去年同期特殊損益 JSON（按公司代號索引）", "", "file");
@@ -47,6 +47,8 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     info.hidden = source.parentElement.hidden = !enabled || baseline.value === "unchanged";
     info.textContent = baseline.value === "tagged"
       ? "只採用去年同期同份申報的減損、處分或停業損益。缺附件的公司保留原估，仍顯示淨利率試算。"
+      : baseline.value === "seasonal"
+      ? "向前比對五年內的同一財季。若提供特殊損益附件，會把科目金額與季節性修正分開顯示，僅採用較大的修正。"
       : baseline.value === "adaptive"
       ? "檢查去年同期到事件季之間的申報。淨利率與營業利益率都支持的異常幅度才保留，缺中間季時取兩種估計的中點。附件僅供對照。"
       : "將偏離歷史範圍的淨利率移回最近邊界。特殊損益附件選填，可同時對照有科目支持的試算。";
@@ -76,6 +78,51 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     GainLossOnDispositionOfAssets1: "處分資產損益",
     DiscontinuedOperationIncomeLossFromDiscontinuedOperationNetOfTaxPerDilutedShare: "停業部門稅後每股損益"
   };
+  function sourceLink(q) {
+    const ref = node("a", q.period_end + " 季末 · " + q.filed + " 申報 · SEC 10-Q");
+    ref.href = q.source;
+    ref.target = "_blank";
+    ref.rel = "noopener noreferrer";
+    return ref;
+  }
+  function showSeason(box, a, pct) {
+    const s = a.seasonality;
+    const points = x => (100 * Number(x)).toFixed(2) + " 個百分點";
+    const share = x => x == null ? "資料不足" : pct(x);
+    box.append(node("h4", "同財季比較與特殊損益"), node("p", s.reason + "。"));
+    if (s.retained != null) {
+      box.append(fields([
+        ["V29 EPS", money(a.adaptive_eps)], ["只加季節性 EPS", money(a.season_only_eps)],
+        ["V29 只加申報科目 EPS", money(a.tag_floor_eps)], ["V30 EPS", money(a.seasonal_eps)],
+        ["同財季重複的比例", share(s.recurring)], ["中間季支持的比例", share(s.continuation)],
+        ["最終保留比例", share(s.retained)], ["同向重大科目", s.component ? itemNames[s.component.tag] : "未採用"]
+      ]));
+      if (s.component) box.append(fields([
+        ["科目估計影響（美元／股）", money(s.component.effect_eps)],
+        ["科目是否改變結果", s.component_binds ? "是，修正一次" : "否，已有足夠修正"]
+      ]));
+      if (!s.complete) box.append(node("p", "中間季或同財季資料不足，這一項沿用 V29 比例。", "small"));
+    }
+    if (s.bridge) {
+      const c = s.bridge.contributions;
+      box.append(node("h4", "與上次同財季相比，淨利率為何改變？"), sourceLink(s.bridge.reference),
+        fields([["毛利率貢獻", points(c.gross)], ["營業費用率貢獻", points(c.expense)],
+          ["營業外、稅負與其他差額", points(c.other)], ["淨利率變化", points(s.bridge.net_change)]]),
+        node("p", "正值表示推高淨利率。費用率下降時，費用率貢獻為正。這些差額供查證使用，不會另加到 EPS。", "small"));
+    }
+    if (s.question) box.append(node("h4", "下一季要查證的問題"), node("p", s.question));
+    const details = fold(box, "核對各年同財季申報");
+    for (const q of [s.base, ...s.intervening]) {
+      details.append(node("h4", q.period_end + " · " + q.quarter + " · " + q.references.length + " 年可比"));
+      if (q.enough) {
+        details.append(fields([["同季淨利率中位數", pct(q.median)], ["同季營業利益率中位數", pct(q.operating)],
+          ["同季淨利率範圍", pct(q.low) + " 至 " + pct(q.high)]]));
+      } else details.append(node("p", "少於三年，不採用這一季的季節性判斷。", "small"));
+      if (q !== s.base) details.append(sourceLink(q));
+      for (const r of q.references) details.append(sourceLink(r),
+        fields([["淨利率", pct(r.margin)], ["營業利益率", pct(r.operating)]]));
+    }
+  }
   function showBaseline(box, a, mode) {
     const pct = x => (100 * Number(x)).toFixed(2) + "%";
     const b = a.base;
@@ -87,7 +134,8 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       ["申報科目判斷", a.reason]
     ]));
     const p = a.persistence;
-    if (p) {
+    if (a.seasonality) showSeason(box, a, pct);
+    else if (p) {
       box.append(node("h4", "去年同期的異常延續了多少？"), node("p", p.reason + "。"));
       if (p.retained != null) {
         box.append(fields([
@@ -103,11 +151,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
           ]), node("p", "取三項支持比例的最小值。保留比例不代表發生機率。", "small"));
         }
         for (const q of p.intervening) {
-          const ref = node("a", q.period_end + " 季末 · " + q.filed + " 申報 · SEC 10-Q");
-          ref.href = q.source;
-          ref.target = "_blank";
-          ref.rel = "noopener noreferrer";
-          box.append(ref, fields([["淨利率", pct(q.margin)], ["營業利益率", pct(q.operating_margin)]]));
+          box.append(sourceLink(q), fields([["淨利率", pct(q.margin)], ["營業利益率", pct(q.operating_margin)]]));
         }
         box.append(node("h4", "下一季要查證的問題"), node("p", p.question));
       }
@@ -185,7 +229,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       const action = rethink ? (paid ? paid + " → " : "") + alternative(d) : paid || (next ? reason[item.reason] + " · 查" + best.label : best ? "只查營收" : "無可用候選");
       const audit = item.baseline;
       const changed = audit && audit.original_eps !== item.eps;
-      const note = changed ? " · 基準調整" : audit?.persistence?.status === "persistent"
+      const note = changed ? " · 基準調整" : (audit?.seasonality || audit?.persistence)?.retained === "1"
         ? " · 保留全部異常幅度" : audit && audit.statistical_delta !== "0" ? " · 基準待核" : "";
       const detail = fold(view, ticker + " · " + action + note + " · EPS " + money(item.anchor_eps) +
         (next || paid || rethink || changed ? " → " + money(item.eps) : ""));

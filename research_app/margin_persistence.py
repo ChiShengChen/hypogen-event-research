@@ -30,11 +30,16 @@ def fraction(margin, edge, excess, side):
 
 
 def assess(book, event, base, history, bounds, shift):
+    state, delta, _ = evaluate(book, event, base, history, bounds, shift)
+    return state, delta
+
+
+def evaluate(book, event, base, history, bounds, shift):
     """The selector sees only event dates, uniformly for the paid and no-extra paths."""
     state = {"status": "history" if bounds is None else "inside", "retained": None, "intervening": []}
     if not shift:
         state["reason"] = REASONS[state["status"]]
-        return state, "0"
+        return state, "0", None
 
     low, high = bounds
     m = base.net / base.revenue
@@ -90,4 +95,4 @@ def assess(book, event, base, history, bounds, shift):
         question=f"{book.issuer} 下一季淨利率會再度{direction} {fmt(edge * 100)}% 嗎？"
         f"核對營業利益率是否也{direction}歷史中位數 {fmt(center * 100)}%，並分開查看營業外損益與稅負。",
     )
-    return state, fmt((1 - retain) * shift)
+    return state, fmt((1 - retain) * shift), retain
