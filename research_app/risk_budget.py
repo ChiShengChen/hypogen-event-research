@@ -47,6 +47,7 @@ class Batch(Schema):
     baseline_mode: Literal["unchanged", "statistical", "tagged", "adaptive", "seasonal"] = "unchanged"
     acquisition_guard: Literal["off", "downside", "veto", "calibrated", "multistep"] = "off"
     compare_reuse: StrictBool = False
+    audit_order: StrictBool = False
     base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
 
@@ -59,6 +60,8 @@ class Batch(Schema):
             raise ValueError("只有可提早停止的策略能設定查證門檻")
         if self.acquisition_guard != "off" and self.policy != "think_or_ask":
             raise ValueError("查證風險控制限停手、重估或查新欄位策略使用")
+        if self.audit_order and self.policy != "think_or_ask":
+            raise ValueError("查證順序檢查限停手、重估或查新欄位策略使用")
         if self.rethink_cost_eps is not None and self.policy != "think_or_ask":
             raise ValueError("只有重估策略能設定重估成本")
         if self.baseline_mode != "unchanged" and self.policy != "think_or_ask":
@@ -316,6 +319,7 @@ def schedule(
     baseline_mode="unchanged",
     rethink_cost=D(0),
     common_bonus=False,
+    audit_order=False,
 ):
     """None disables stopping for the forced research control. The product always supplies a price."""
     if type(budget) is not int or not 0 <= budget <= len(cards) * (2 if revisit else 1):
@@ -437,6 +441,14 @@ def schedule(
         path["terminal"] = fallbacks
     if guard != "off":
         path.update(initial=initial, guard_checks=checks)
+    if audit_order:
+        from . import order_audit
+
+        path["order_checks"] = {
+            k: order_audit.evaluate(readers[k], state.paid)
+            for k, state in states.items()
+            if len(state.paid) == 2 and state.answer["applied"]
+        }
     return path
 
 
@@ -464,6 +476,7 @@ def sequential(batch, as_of, cards, readers, *, common_bonus=False):
         baseline_mode=batch.baseline_mode,
         rethink_cost=batch.rethink_cost_eps or D(0),
         common_bonus=common_bonus,
+        audit_order=batch.audit_order,
     )
     steps = path["steps"]
     selected = {}
@@ -548,6 +561,28 @@ def run(batch, as_of):
             result = comparable_baseline.apply(result, batch, readers)
         if batch.acquisition_guard != "off":
             result["version"] = {"multistep": "33", "calibrated": "32"}.get(batch.acquisition_guard, "31")
+        if batch.audit_order:
+            from . import order_audit
+
+            checks = result.pop("order_checks")
+            for k, row in result["cases"].items():
+                check = checks.get(k)
+                if not check:
+                    row["order_audit"] = dict(status="unavailable" if k in checks else "needs_two")
+                    continue
+                shift = D(row["eps"]) - D(row["decision"]["eps"])
+                pair = order_audit.adjusted(check, shift)
+                if pair["forward"] != row["eps"]:
+                    row["order_audit"] = dict(status="unavailable")
+                    continue
+                row["order_audit"] = dict(
+                    status="ok",
+                    pair=pair["pair"],
+                    forward=pair["forward"],
+                    reverse=pair["reverse"],
+                    symmetric=pair["symmetric"],
+                    difference=fmt(D(pair["reverse"]) - D(pair["forward"])),
+                )
         return result
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}

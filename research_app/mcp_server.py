@@ -398,6 +398,14 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         stop/rethink alternative using completed, strictly earlier filings of other issuers.
         No V31 penalty is stacked. candidates[].calibration shows value_eps before read
         cost, raw_eps, evidence count, band and latest_filed. Below 12 issuers use zero.
+        V33 acquisition_guard="multistep" adds credit_eps for the option to buy a
+        second field to the immediate calibration.value_eps. It holds one slot
+        for that issuer and releases it if the updated V32 bid fails. The future
+        read price is already in the credit. With under two slots use V32 alone.
+        See continuation, total_value_eps, v32_rank and steps[].next_candidates.
+        With think_or_ask set audit_order=true for a post-decision sensitivity
+        check on two successfully paid fields. cases[].order_audit shows
+        forward, reverse and symmetric EPS without extra reads or policy changes.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"
