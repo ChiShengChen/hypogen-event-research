@@ -17,7 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
-from . import unified_pool, unified_session
+from . import adaptive_selection, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .hypothesis_route import Allocation as RiskBatch, Route
@@ -335,6 +335,17 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def unified_preview(report_id: ReportID, revision: Revision, inputs: unified_session.Start) -> dict[str, Any]:
         """Preview a joint decision under explicit assumptions. No model calls or writes."""
         return await request("POST", unified_path(report_id, revision) + "/preview", body=serial(inputs))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def unified_calibration(report_id: ReportID, revision: Revision) -> dict[str, Any]:
+        """Check earlier live, other-issuer observations. No model calls, updates or inferred causal labels."""
+        return await request("GET", unified_path(report_id, revision) + "/calibration")
+
+    @mcp.tool()
+    async def unified_adaptive(report_id: ReportID, revision: Revision, inputs: adaptive_selection.Generate,
+                               request_id: str) -> dict[str, Any]:
+        """Generate a primary and conditionally one challenger. No automatic searches or external questions."""
+        return await post("unified_adaptive", request_id, unified_path(report_id, revision) + "/adaptive", serial(inputs))
 
     @mcp.tool()
     async def unified_generate(report_id: ReportID, revision: Revision, inputs: unified_pool.Generate,

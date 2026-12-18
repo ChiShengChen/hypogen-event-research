@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, Field, StrictBool
 
-from . import contrast, contrast_session, joint, unified_pool
+from . import adaptive_selection, contrast, contrast_session, joint, unified_pool
 from .earnings import EarningsError
 from .enrichment import digest
 from .schema import Schema
@@ -40,7 +40,7 @@ class Start(Schema):
     period_end: date | None = None
     deadline: AwareDatetime
     confirmed: StrictBool
-    settings: list[Setting] = Field(min_length=2, max_length=4)
+    settings: list[Setting] = Field(min_length=1, max_length=4)
     budget: joint.Price
     depth: int = Field(strict=True, ge=1, le=2)
     size: int = Field(strict=True, ge=1, le=3)
@@ -80,7 +80,12 @@ def _load(store, rid, rev):
 
 
 def generate(store, rid, rev, adapter, body):
-    pool = unified_pool.generate(store.revision(rid, rev), adapter, body)
+    generator = (
+        adaptive_selection
+        if isinstance(body, adaptive_selection.Generate)
+        else unified_pool
+    )
+    pool = generator.generate(store.revision(rid, rev), adapter, body)
     key = digest([POOL, rid, rev, pool])
     result = store._earnings_action(rid, rev, POOL, key, pool, datetime.now(UTC))
     return dict(pool, key=key, recorded_at=result["recorded_at"])
@@ -94,6 +99,8 @@ def _plans(report, pool, config, now):
     ):
         raise EarningsError("請選擇此報告版本內可比較的候選池。")
     selected = {q["id"] for q in config["settings"]}
+    if len(selected) < 2 and pool.get("mode") != "adaptive":
+        raise EarningsError("多路比較須啟用至少兩項不同指標。")
     plans = {}
     shared = {
         k: config[k]
