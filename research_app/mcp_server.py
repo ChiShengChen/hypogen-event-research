@@ -17,6 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
+from . import unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .hypothesis_route import Allocation as RiskBatch, Route
@@ -321,6 +322,38 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         """Score one frozen V26 SEC estimate from a later snapshot. Never resolves a product claim."""
         path = revision_path(report_id, revision) + f"/forecast-translation/causal/history/{key}/resolve"
         return await post("forecast_history_resolve", request_id, path, serial(snapshot))
+
+    def unified_path(report_id: str, revision: int) -> str:
+        return revision_path(report_id, revision) + "/forecast-translation/unified"
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def unified_view(report_id: ReportID, revision: Revision) -> dict[str, Any]:
+        """Read the event, bounded proposal pools, decisions and immutable observations."""
+        return await request("GET", unified_path(report_id, revision))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def unified_preview(report_id: ReportID, revision: Revision, inputs: unified_session.Start) -> dict[str, Any]:
+        """Preview a joint decision under explicit assumptions. No model calls or writes."""
+        return await request("POST", unified_path(report_id, revision) + "/preview", body=serial(inputs))
+
+    @mcp.tool()
+    async def unified_generate(report_id: ReportID, revision: Revision, inputs: unified_pool.Generate,
+                               request_id: str) -> dict[str, Any]:
+        """Generate and save an event-only pool with up to 3–5 model calls, including any comparison."""
+        return await post("unified_generate", request_id, unified_path(report_id, revision) + "/generate", serial(inputs))
+
+    @mcp.tool()
+    async def unified_start(report_id: ReportID, revision: Revision, inputs: unified_session.Start,
+                            request_id: str) -> dict[str, Any]:
+        """Freeze reviewed signs, conditional priors, graph, costs, period and deadline."""
+        return await post("unified_start", request_id, unified_path(report_id, revision) + "/start", serial(inputs))
+
+    @mcp.tool()
+    async def unified_observe(report_id: ReportID, revision: Revision, key: MemoID,
+                              inputs: unified_session.Check, request_id: str) -> dict[str, Any]:
+        """Record only the requested observation at this version. Outcome and next decision are computed locally."""
+        path = unified_path(report_id, revision) + f"/{key}/observe"
+        return await post("unified_observe", request_id, path, serial(inputs))
 
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_contrast(report_id: ReportID, revision: Revision,

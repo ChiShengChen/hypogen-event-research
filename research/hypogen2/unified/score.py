@@ -145,7 +145,47 @@ def score():
     }
 
 
+def diagnose(result):
+    """Post-hoc decomposition. Keep the preregistered score and denominators intact."""
+    groups = {
+        k: []
+        for k in (
+            "no_good_proposal",
+            "filtered_all_good",
+            "too_few",
+            "all_pass",
+            "mixed_hit",
+            "mixed_miss",
+        )
+    }
+    for case, row in result["cases"].items():
+        if not row["raw"]:
+            category = "no_good_proposal"
+        elif not row["passed"]:
+            category = "filtered_all_good"
+        elif len(row["kept"]) < 2:
+            category = "too_few"
+        elif len(row["passed"]) == len(row["kept"]):
+            category = "all_pass"
+        elif row["success"]["chosen"]:
+            category = "mixed_hit"
+        else:
+            category = "mixed_miss"
+        groups[category].append(case)
+    mixed = groups["mixed_hit"] + groups["mixed_miss"]
+    return {
+        "groups": groups,
+        "mixed_uniform_expected_hits": sum(
+            result["cases"][k]["uniform"] for k in mixed
+        ),
+    }
+
+
 if __name__ == "__main__":
     result = score()
     require(result == read(HERE / "results.json"), "result mismatch")
-    print(json.dumps(result["summary"], indent=2))
+    print(
+        json.dumps(
+            {"summary": result["summary"], "post_hoc": diagnose(result)}, indent=2
+        )
+    )

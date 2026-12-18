@@ -15,6 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
+from . import unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
@@ -259,6 +260,31 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/earnings/consensus")
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
+
+    unified_path = "/reports/{id}/revisions/{v}/forecast-translation/unified"
+
+    @app.get(unified_path)
+    def unified_view(id: str, v: int, db=Depends(storage)):
+        return unified_session.view(db, id, v)
+
+    @app.post(unified_path + "/generate")
+    def unified_generate(id: str, v: int, body: unified_pool.Generate, db=Depends(storage), engine=Depends(generator)):
+        return unified_session.generate(db, id, v, engine, body)
+
+    @app.post(unified_path + "/preview")
+    def unified_preview(id: str, v: int, body: unified_session.Start, db=Depends(storage)):
+        return unified_session.start(db, id, v, body, preview=True)
+
+    @app.post(unified_path + "/start")
+    def unified_start(id: str, v: int, body: unified_session.Start, db=Depends(storage)):
+        return unified_session.start(db, id, v, body)
+
+    @app.post(unified_path + "/{key}/observe")
+    def unified_observe(id: str, v: int, key: str, body: unified_session.Check, db=Depends(storage)):
+        try:
+            return unified_session.observe(db, id, v, key, body)
+        except unified_session.Stale as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     contrast_path = "/reports/{id}/revisions/{v}/forecast-translation/contrast"
 
