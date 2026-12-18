@@ -45,7 +45,7 @@ class Batch(Schema):
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     baseline_mode: Literal["unchanged", "statistical", "tagged", "adaptive", "seasonal"] = "unchanged"
-    acquisition_guard: Literal["off", "downside", "veto", "calibrated"] = "off"
+    acquisition_guard: Literal["off", "downside", "veto", "calibrated", "multistep"] = "off"
     compare_reuse: StrictBool = False
     base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
@@ -284,6 +284,8 @@ def bid(item):
 
 
 def incremental(item, alternative):
+    if "total_value_eps" in item:
+        return D(item["total_value_eps"])
     if "calibration" in item:
         return D(item["calibration"]["value_eps"])
     return bid(item) - (D(alternative["opportunity_eps"]) if alternative else D(0))
@@ -313,6 +315,7 @@ def schedule(
     guard="off",
     baseline_mode="unchanged",
     rethink_cost=D(0),
+    common_bonus=False,
 ):
     """None disables stopping for the forced research control. The product always supplies a price."""
     if type(budget) is not int or not 0 <= budget <= len(cards) * (2 if revisit else 1):
@@ -323,9 +326,15 @@ def schedule(
     if fallback and cost is None:
         raise ValueError("Rethinking requires an explicit ask price")
     fallbacks = {k: fallback(k, None) for k in cards} if fallback else {}
-    if guard not in ("off", "downside", "veto", "calibrated") or (guard != "off" and not fallback):
+    if guard not in ("off", "downside", "veto", "calibrated", "multistep") or (
+        guard != "off" and not fallback
+    ):
         raise ValueError("Invalid acquisition guard")
+    multistep = guard == "multistep"
+    if (multistep and not revisit) or (common_bonus and not multistep):
+        raise ValueError("Continuation requires a two-step policy")
     checks = {k: [] for k in cards}
+    one_slot = {}
 
     def guarded(k, prior):
         from . import acquisition_guard as ag
@@ -333,20 +342,23 @@ def schedule(
         if not menus[k]:
             return
         reader = readers[k]
-        if guard == "calibrated":
+        if guard == "calibrated" or multistep:
             from . import voi_calibration as voi
 
-            menus[k] = voi.rank(
-                menus[k],
-                fallbacks[k],
+            context = dict(
                 cik=cards[k]["cik"],
                 cutoff=reader.event.filed.isoformat(),
-                stage=2 if prior else 1,
                 scale=D(fmt(econ.scale(reader.base))),
                 mode=baseline_mode,
                 cost=cost,
                 rethink_cost=rethink_cost,
             )
+            menus[k] = voi.rank(menus[k], fallbacks[k], stage=2 if prior else 1, **context)
+            if multistep and prior is None and budget >= 2:
+                from . import multistep_voi
+
+                one_slot[k] = menus[k]
+                menus[k] = multistep_voi.plan(menus[k], common_bonus=common_bonus, **context)
             checks[k].append(ag.describe(menus[k]))
             return
         with localcontext() as ctx:
@@ -370,8 +382,20 @@ def schedule(
         initial = menus.copy()
     states = {}
     steps = []
+    reserved = None
     while True:
-        best = best_action(cards, menus, fallbacks)
+        # A first purchase cannot earn continuation credit after the last pair of slots is gone.
+        if one_slot and budget - len(steps) < 2:
+            from . import acquisition_guard as ag
+
+            for k, menu in one_slot.items():
+                if k not in states:
+                    initial[k] = menus[k] = menu
+                    checks[k][0] = ag.describe(menu)
+            one_slot.clear()
+        bids = {reserved: menus[reserved]} if reserved is not None else menus
+        best = best_action(cards, bids, fallbacks)
+        reserved = None
         if best and fallback:
             alternative = fallbacks[best["issuer"]]
             surplus = incremental(best, alternative) - cost
@@ -395,6 +419,10 @@ def schedule(
             fallbacks[issuer] = fallback(issuer, update)
             if guard != "off":
                 guarded(issuer, update)
+        if multistep and prior is None and len(steps) + 1 < budget and menus[issuer]:
+            # The realized second bid is recomputed only after buying the actual first field.
+            if D(menus[issuer][0]["surplus_eps"]) > 0:
+                reserved = issuer
         steps.append(
             dict(
                 step=len(steps) + 1,
@@ -412,7 +440,7 @@ def schedule(
     return path
 
 
-def sequential(batch, as_of, cards, readers):
+def sequential(batch, as_of, cards, readers, *, common_bonus=False):
     cost = D(".01") if batch.cost_eps is None else batch.cost_eps
     revisit = batch.policy != "stop"
     options = {}
@@ -435,6 +463,7 @@ def sequential(batch, as_of, cards, readers):
         guard=batch.acquisition_guard,
         baseline_mode=batch.baseline_mode,
         rethink_cost=batch.rethink_cost_eps or D(0),
+        common_bonus=common_bonus,
     )
     steps = path["steps"]
     selected = {}
@@ -451,7 +480,7 @@ def sequential(batch, as_of, cards, readers):
             substituted=sum(s["original_rank"] != 1 for s in steps),
             guard_fingerprint=digest(dict(initial=initial, checks=checks)),
         )
-        if batch.acquisition_guard == "calibrated":
+        if batch.acquisition_guard in ("calibrated", "multistep"):
             from . import voi_calibration as voi
 
             options.update(
@@ -460,7 +489,18 @@ def sequential(batch, as_of, cards, readers):
                     D(c["raw_surplus_eps"]) <= 0 < D(c["surplus_eps"]) for v in checks.values() for c in v
                 ),
             )
-            notice += voi.NOTICE
+            if batch.acquisition_guard == "multistep":
+                from . import multistep_voi
+
+                notice += multistep_voi.NOTICE
+                planned = [s for s in steps if "continuation" in s]
+                options.update(
+                    planned_first=len(planned),
+                    switched_first=sum(s["v32_rank"] != 1 for s in planned),
+                    enabled_first=sum(D(s["calibration"]["value_eps"]) <= cost for s in planned),
+                )
+            else:
+                notice += voi.NOTICE
         else:
             notice += ag.NOTICE
     for step in steps:
@@ -507,7 +547,7 @@ def run(batch, as_of):
 
             result = comparable_baseline.apply(result, batch, readers)
         if batch.acquisition_guard != "off":
-            result["version"] = "32" if batch.acquisition_guard == "calibrated" else "31"
+            result["version"] = {"multistep": "33", "calibrated": "32"}.get(batch.acquisition_guard, "31")
         return result
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}

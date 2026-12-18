@@ -38,7 +38,7 @@ def config(panel, books):
     )
 
 
-def product(item, arm, *, cap=2, settings=SETTINGS):
+def request(item, arm, *, cap=2, settings=SETTINGS):
     snapshot = rb.Snapshot.model_validate(item["snapshot"])
     guard, price = settings[arm]
     batch = rb.Batch(
@@ -53,7 +53,11 @@ def product(item, arm, *, cap=2, settings=SETTINGS):
         acquisition_guard=guard,
         compare_reuse=True,
     )
-    return rb.run(batch, snapshot.quarters[-1].published)
+    return batch, snapshot.quarters[-1].published
+
+
+def product(item, arm, *, cap=2, settings=SETTINGS):
+    return rb.run(*request(item, arm, cap=cap, settings=settings))
 
 
 def pack(result):
