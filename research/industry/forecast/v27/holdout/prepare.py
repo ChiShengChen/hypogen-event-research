@@ -66,6 +66,9 @@ def mask(raw, *, cutoff=CUTOFF):
 def screen(
     raw, ticker, cik, captured, *, fp="Q1", start=date(2026, 3, 15), end=date(2026, 4, 15), cutoff=CUTOFF
 ):
+    # SEC can return an empty JSON object for a registered issuer without facts.
+    if raw.strip() == b"{}":
+        return "no_usable_statements", None
     try:
         snapshot = extract(mask(raw, cutoff=cutoff), ticker, cik, captured)
     except ValidationError as exc:

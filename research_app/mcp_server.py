@@ -374,7 +374,9 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         """Offline batch replay. Read revenue per issuer and share additional_budget follow-ups.
         V27.7 uses reserve (default), gain, risk or seeded random. V27.8 stop allows one extra
         per issuer and adaptive re-ranks after a successful extra for up to two. Both stop when
-        gain <= cost_eps (default 0.01 EPS units). No report change or network access.
+        gain <= cost_eps (default 0.01 EPS units). V27.9 think_or_ask compares each extra with
+        stopping or reweighting the last paid evidence. Set rethink_cost_eps (default 0) for
+        the latter. Reweighting uses no extra read and ends that issuer. No report change or network access.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"
