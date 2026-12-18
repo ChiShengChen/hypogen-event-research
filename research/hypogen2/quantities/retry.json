@@ -1,0 +1,332 @@
+{
+  "before": {
+    "calls": 142,
+    "retries": 22,
+    "visible_tokens": 131451,
+    "first_valid": 98,
+    "valid": 107
+  },
+  "after": {
+    "calls": 131,
+    "retries": 11,
+    "visible_tokens": 120772,
+    "first_valid": 109,
+    "valid": 114
+  },
+  "cases": 120,
+  "decision_digest": "265cdcde56d31d7abe84d838676dee0767164d4970fe35a365c8312d67f3c6b8",
+  "unchanged_hits": 48,
+  "displaced_fallbacks": [
+    "10b",
+    "19b",
+    "36b",
+    "42a",
+    "58a"
+  ],
+  "displaced_hits": [],
+  "controls": {
+    "anchor_removed": 16,
+    "still_proved": 0,
+    "operand_changed": 16,
+    "still_accepted": 0
+  },
+  "changes": {
+    "02b": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 963,
+      "metric": "每池日淨代養款本季減去年同期。逐池以起捕公斤乘工價，扣牌價乘最大值〔實耗飼料量－1.4×（起捕重－放苗重），0〕，合計除以總占池日數",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 39,
+          "end": 43,
+          "term": "－1.4",
+          "rule": "factor",
+          "source": "1.4倍",
+          "source_start": 82,
+          "source_end": 86,
+          "equivalence": "減去原文倍數所乘的量"
+        }
+      ]
+    },
+    "09a": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 964,
+      "metric": "本季每合格箱電費減去年同期。各期以（日間度數×5＋夜間度數×2）除合格瓜果箱數",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 23,
+          "end": 24,
+          "term": "5",
+          "rule": "tariff",
+          "source": "日間每度五元",
+          "source_start": 76,
+          "source_end": 82,
+          "equivalence": "日間每度5元"
+        },
+        {
+          "field": "metric",
+          "start": 30,
+          "end": 31,
+          "term": "2",
+          "rule": "tariff",
+          "source": "夜間每度兩元",
+          "source_start": 83,
+          "source_end": 89,
+          "equivalence": "夜間每度2元"
+        },
+        {
+          "field": "baseline",
+          "start": 25,
+          "end": 29,
+          "term": "15分鐘",
+          "rule": "duration",
+          "source": "十五分鐘",
+          "source_start": 95,
+          "source_end": 99,
+          "equivalence": "15分鐘"
+        }
+      ]
+    },
+    "10b": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 1016,
+      "metric": "店日貢獻＝實售額×70%－售出及報廢盒的產配變動成本－報廢處理費。取試辦店貢獻前後差減對照店同期差。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 9,
+          "end": 12,
+          "term": "70%",
+          "rule": "net",
+          "source": "按實售金額抽三成",
+          "source_start": 64,
+          "source_end": 72,
+          "equivalence": "100%－30%＝70%"
+        }
+      ]
+    },
+    "14b": {
+      "before": null,
+      "after": "focus",
+      "previous_hit": false,
+      "tokens_saved": 0,
+      "metric": "（首次報修滿24小時仍未實質修復的案件數，交班、重開不重計或重置時鐘）÷（全部原案數，含早修復者）相對基準的差額（觀測減基準）",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 6,
+          "end": 10,
+          "term": "24小時",
+          "rule": "duration",
+          "source": "二十四小時",
+          "source_start": 72,
+          "source_end": 77,
+          "equivalence": "24小時"
+        },
+        {
+          "field": "baseline",
+          "start": 45,
+          "end": 49,
+          "term": "24小時",
+          "rule": "duration",
+          "source": "二十四小時",
+          "source_start": 72,
+          "source_end": 77,
+          "equivalence": "24小時"
+        }
+      ]
+    },
+    "19b": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 975,
+      "metric": "逐戶逐結算期計訂費×40%×該批曲目合格播放數÷該戶全部合格配樂播放數，無合格播放者該批計零，逐季加總取本年減去年。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 10,
+          "end": 13,
+          "term": "40%",
+          "rule": "share",
+          "source": "訂費的四成",
+          "source_start": 65,
+          "source_end": 70,
+          "equivalence": "4／10＝40%"
+        }
+      ]
+    },
+    "28b": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 930,
+      "metric": "本季減去年同期的每投放箱補損成本。取季內屆滿第45天的批次，以屆時仍未還箱數乘相應實際補購單價加總，除以這些批次投放總箱數。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 23,
+          "end": 26,
+          "term": "45天",
+          "rule": "elapsed",
+          "source": "可用30天，逾期再過15天",
+          "source_start": 40,
+          "source_end": 53,
+          "equivalence": "30天＋15天＝45天"
+        }
+      ]
+    },
+    "36b": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 956,
+      "metric": "本季三個月各自最高的15分鐘平均功率取算術平均，減上季同值",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 10,
+          "end": 14,
+          "term": "15分鐘",
+          "rule": "duration",
+          "source": "十五分鐘",
+          "source_start": 74,
+          "source_end": 78,
+          "equivalence": "15分鐘"
+        }
+      ]
+    },
+    "42a": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 966,
+      "metric": "15%×（早開場均全日餐飲銷額－配對場均全日餐飲銷額）－20,000",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 27,
+          "end": 34,
+          "term": "－20,000",
+          "rule": "money",
+          "source": "兩萬元",
+          "source_start": 33,
+          "source_end": 36,
+          "equivalence": "減去20000元"
+        }
+      ]
+    },
+    "43b": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 1018,
+      "metric": "每櫃日貢獻＝22%×（成交額－退貨退款額）－百貨應補出清折損。算試行組平均貢獻年差減照舊組同期年差。",
+      "proof": [
+        {
+          "field": "baseline",
+          "start": 18,
+          "end": 21,
+          "term": "30天",
+          "rule": "duration",
+          "source": "三十天",
+          "source_start": 26,
+          "source_end": 29,
+          "equivalence": "30天"
+        }
+      ]
+    },
+    "51a": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 975,
+      "metric": "令s＝Σ月max(工業供電量－合約交付量,0)／季工業供電量。M＝s年差×兩季備援對合約每度價差的算術平均。求M－(0.09－M)。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 58,
+          "end": 62,
+          "term": "0.09",
+          "rule": "money",
+          "source": "0.09元",
+          "source_start": 39,
+          "source_end": 44,
+          "equivalence": "0.09元"
+        }
+      ]
+    },
+    "51b": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 931,
+      "metric": "逐季以各15分鐘工業負載減可用綠電的正值合計除供電量得備援占比s，以備援實付額除備援度數得均價p。取s年差×兩期平均p，減p年差×兩期平均s，年差均為本季減去年同期。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 4,
+          "end": 8,
+          "term": "15分鐘",
+          "rule": "duration",
+          "source": "十五分鐘",
+          "source_start": 60,
+          "source_end": 64,
+          "equivalence": "15分鐘"
+        }
+      ]
+    },
+    "58a": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 985,
+      "metric": "各季末按棟取已收件且未逾60天的未收尾款年增額，減已收件逾60天仍未收尾款年增額。",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 12,
+          "end": 15,
+          "term": "60天",
+          "rule": "duration",
+          "source": "六十天",
+          "source_start": 90,
+          "source_end": 93,
+          "equivalence": "60天"
+        },
+        {
+          "field": "metric",
+          "start": 29,
+          "end": 32,
+          "term": "60天",
+          "rule": "duration",
+          "source": "六十天",
+          "source_start": 90,
+          "source_end": 93,
+          "equivalence": "60天"
+        }
+      ]
+    }
+  },
+  "rejected_draft_review": {
+    "02b": true,
+    "09a": true,
+    "10b": true,
+    "19b": true,
+    "28b": true,
+    "36b": false,
+    "42a": true,
+    "43b": false,
+    "51a": true,
+    "51b": false,
+    "58a": false
+  }
+}

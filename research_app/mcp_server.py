@@ -1,7 +1,7 @@
 """Conversation tools backed by the same application and SQLite as the workbench."""
 
-from datetime import date
 import os
+from datetime import date
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -11,21 +11,45 @@ from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
 from pydantic import AwareDatetime, Field, StrictBool, ValidationError
 
-from . import mcp_benchmarks as benchmarks, mcp_guidance as guidance
-from .api import ArchivedMemoGuidance, FullRevenueRevisionCheck, RevenueRevisionCheck, create_app, default_store
-from .hypothesis_inputs import NewsInput, OpinionInput
-from .mcp_state import ConversationState
-from .observations import Observation
-from .earnings_baseline import ImportBook
-from . import adaptive_selection, economic_focus, unified_pool, unified_session
-from . import causal_graph, causal_model, causal_session, historical_session, contrast
-from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
-from .hypothesis_route import Allocation as RiskBatch, Route
-from .forecast_translation import Freeze, Translation
+from . import (
+    adaptive_selection,
+    causal_graph,
+    causal_model,
+    causal_session,
+    contrast,
+    historical_session,
+    unified_pool,
+    unified_session,
+)
+from . import mcp_benchmarks as benchmarks
+from . import mcp_guidance as guidance
+from .active_forecast import Lookup, Snapshot
+from .active_forecast import Request as ActiveRequest
+from .api import (
+    ArchivedMemoGuidance,
+    FullRevenueRevisionCheck,
+    RevenueRevisionCheck,
+    create_app,
+    default_store,
+)
 from .auto_intake import AutoInput
+from .earnings_baseline import ImportBook
+from .forecast_translation import Freeze, Translation
+from .hypothesis_inputs import NewsInput, OpinionInput
+from .hypothesis_route import Allocation as RiskBatch
+from .hypothesis_route import Route
+from .mcp_state import ConversationState
 from .memo_export import printable, workbook
+from .observations import Observation
 from .schema import (
-    ConsensusImport, EarningsBranch, Event, ForecastRegistration, ForecastResolution, Question, ResearchReview, Schema,
+    ConsensusImport,
+    EarningsBranch,
+    Event,
+    ForecastRegistration,
+    ForecastResolution,
+    Question,
+    ResearchReview,
+    Schema,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -342,9 +366,16 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         return await request("GET", unified_path(report_id, revision) + "/calibration")
 
     @mcp.tool()
-    async def unified_focus(report_id: ReportID, revision: Revision, request_id: str, direct_first: StrictBool = False) -> dict[str, Any]:
-        """Save a signed measurement in one call, or try direct first and retry only an invalid draft."""
-        return await post("unified_focus", request_id, unified_path(report_id, revision) + "/focus", {"direct_first": direct_first})
+    async def unified_focus(report_id: ReportID, revision: Revision, request_id: str,
+                            direct_first: StrictBool = False, verify_quantities: StrictBool = False,
+                            retry_invalid: StrictBool = True) -> dict[str, Any]:
+        """Save one measurement. Verify quantities locally if requested. For direct only, set direct_first=True and retry_invalid=False."""
+        body = {"direct_first": direct_first}
+        if not retry_invalid:
+            body["retry_invalid"] = False
+        if verify_quantities:
+            body["verify_quantities"] = True
+        return await post("unified_focus", request_id, unified_path(report_id, revision) + "/focus", body)
 
     @mcp.tool()
     async def unified_adaptive(report_id: ReportID, revision: Revision, inputs: adaptive_selection.Generate,

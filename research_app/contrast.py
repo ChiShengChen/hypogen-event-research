@@ -8,7 +8,7 @@ from unicodedata import normalize
 
 from pydantic import AwareDatetime, Field, StrictBool, model_validator
 
-from . import causal_graph
+from . import causal_graph, quantity_proofs
 from .adapters import AdapterError
 from .earnings import EarningsError
 from .enrichment import digest, numbers
@@ -285,7 +285,8 @@ def event_question(plan):
     return f"「{plan.discovery.clue}」下，{plan.metric}的方向能區分哪個原因？"
 
 
-def original(report, plan):
+def original(report, plan, *, quantity_log=None):
+    """An optional output list requests event-only proofs. Never trust a supplied match."""
     if plan.card_id == "P4":
         card = event_card(report)
         trace = plan.discovery
@@ -298,13 +299,21 @@ def original(report, plan):
             or _key(trace.switch_if) == _key(trace.clue)
         ):
             raise EarningsError("請列出會改變查法的條件和另一項指標。")
-        fields = [getattr(plan, k) for k in Pair.model_fields]
-        suggested = " ".join([*fields, *trace.model_dump().values()])
-        available = " ".join([card["event"], card["scope"], card["period"], "0"])
-        if numbers(suggested) - numbers(available):
-            raise EarningsError(
-                "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
-            )
+        fields = {k: getattr(plan, k) for k in Pair.model_fields} | trace.model_dump()
+        if quantity_log is not None:
+            proof = quantity_proofs.prove(card, fields)
+            if proof is None:
+                raise EarningsError(
+                    "事件草稿含無法核對的數量。請檢查數值、單位和計算依據。"
+                )
+            quantity_log.extend(proof)
+        else:
+            suggested = " ".join(fields.values())
+            available = " ".join([card["event"], card["scope"], card["period"], "0"])
+            if numbers(suggested) - numbers(available):
+                raise EarningsError(
+                    "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+                )
     else:
         if plan.discovery is not None:
             raise EarningsError("既有題目不可附加事件探索紀錄。")
@@ -358,8 +367,11 @@ def _event_gaps(card, plan):
     return gaps
 
 
-def preview(report, plan, *, now=None):
-    card = original(report, plan)
+def preview(report, plan, *, now=None, quantity_evidence=None):
+    recomputed = [] if quantity_evidence is not None else None
+    card = original(report, plan, quantity_log=recomputed)
+    if recomputed != quantity_evidence:
+        raise EarningsError("數量核對紀錄與原文或提案不一致，請重新生成。")
     now = now or datetime.now(UTC)
     cutoff = datetime.fromisoformat(report["as_of"])
     gaps = _event_gaps(card, plan) if plan.discovery else []
