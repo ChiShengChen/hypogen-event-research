@@ -381,7 +381,10 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         prior-year net margin after the decision. Tagged mode (tagged) also requires a
         matching item in base_filings keyed by issuer. Missing records leave that estimate
         unchanged. Original and scenario EPS are retained in each case's baseline.
-        Set compare_reuse=true in either V28 mode for a no_extra estimate from the initial
+        V29 baseline_mode="adaptive" keeps the fraction of the unusual margin supported by
+        subsequent pre-event net and operating margins. Read baseline.persistence for the
+        source filings, retained share, rationale, and next question when outside the band.
+        Set compare_reuse=true in V28 or V29 for a no_extra estimate from the initial
         fallback with the same correction. Its effect_eps is final minus no_extra EPS.
         An optional historical cutoff must be at or before the report timestamp.
         """

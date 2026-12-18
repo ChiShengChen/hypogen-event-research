@@ -1,6 +1,6 @@
 // Offline batch replay lives alongside the separate single-issuer ledger.
 export function riskBudget(root, {path, request, node, fields, input, fold, button, error, report}) {
-  const panel = fold(root, "V28 · 分配追加查證預算與檢查去年同期基準");
+  const panel = fold(root, "V29 · 分配追加查證預算與檢查去年同期基準");
   panel.append(node("p", "每家先查營收。選「停手、重估或查新欄位」，可用已讀資料修正預測，再決定哪些公司值得花名額。歷史試算不改動原報告。"));
   const files = input(panel, "batch-files", "SEC 季報快照 JSON（可多選，最多 100 家）", "", "file");
   files.multiple = true;
@@ -29,9 +29,11 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     price.max = "99999999.99999999";
     price.step = "0.00000001";
   }
-  const baseline = input(controls, "batch-baseline", "去年同期基準", "unchanged", "", {
-    unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算"
-  });
+  const modes = {
+    unchanged: "保留原估（V27.9）", tagged: "淨利率異常且有申報科目才調整", statistical: "只按歷史淨利率試算",
+    adaptive: "依異常延續幅度調整（V29）"
+  };
+  const baseline = input(controls, "batch-baseline", "去年同期基準", "unchanged", "", modes);
   const source = input(panel, "batch-base-file", "去年同期特殊損益 JSON（按公司代號索引）", "", "file");
   source.accept = "application/json,.json";
   const info = node("p", "", "small");
@@ -45,6 +47,8 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
     info.hidden = source.parentElement.hidden = !enabled || baseline.value === "unchanged";
     info.textContent = baseline.value === "tagged"
       ? "只採用去年同期同份申報的減損、處分或停業損益。缺附件的公司保留原估，仍顯示淨利率試算。"
+      : baseline.value === "adaptive"
+      ? "檢查去年同期到事件季之間的申報。淨利率與營業利益率都支持的異常幅度才保留，缺中間季時取兩種估計的中點。附件僅供對照。"
       : "將偏離歷史範圍的淨利率移回最近邊界。特殊損益附件選填，可同時對照有科目支持的試算。";
     seed.parentElement.hidden = policy.value !== "random";
     cost.parentElement.hidden = !canStop();
@@ -82,6 +86,32 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       ["要求科目支持", money(a.tagged_eps)], ["本次 EPS 調整", money(a[mode + "_delta"])],
       ["申報科目判斷", a.reason]
     ]));
+    const p = a.persistence;
+    if (p) {
+      box.append(node("h4", "去年同期的異常延續了多少？"), node("p", p.reason + "。"));
+      if (p.retained != null) {
+        box.append(fields([
+          ["異常幅度保留比例", pct(p.retained)], ["V29 EPS", money(a.adaptive_eps)],
+          ["歷史淨利率邊界", pct(p.edge)], ["基準超出幅度", (100 * Number(p.excess)).toFixed(2) + " 個百分點"],
+          ["歷史營業利益率中位數", pct(p.operating_center)], ["基準營業利益率", pct(p.base_operating)]
+        ]));
+        if (p.support) {
+          box.append(fields([
+            ["中間季淨利率中位數", pct(p.later_margin)], ["中間季營業利益率中位數", pct(p.later_operating)],
+            ["中間季淨利率支持比例", pct(p.support.net)], ["基準營業利益率支持比例", pct(p.support.base_operating)],
+            ["中間季營業利益率支持比例", pct(p.support.later_operating)]
+          ]), node("p", "取三項支持比例的最小值。保留比例不代表發生機率。", "small"));
+        }
+        for (const q of p.intervening) {
+          const ref = node("a", q.period_end + " 季末 · " + q.filed + " 申報 · SEC 10-Q");
+          ref.href = q.source;
+          ref.target = "_blank";
+          ref.rel = "noopener noreferrer";
+          box.append(ref, fields([["淨利率", pct(q.margin)], ["營業利益率", pct(q.operating_margin)]]));
+        }
+        box.append(node("h4", "下一季要查證的問題"), node("p", p.question));
+      }
+    }
     const audit = fold(box, "核對原始申報和歷史淨利率");
     const link = node("a", b.filed + " · SEC 10-Q · " + b.accession);
     link.href = b.source;
@@ -110,7 +140,7 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     });
     if (r.baseline_mode) {
-      view.append(fields([["基準試算", r.baseline_mode === "tagged" ? "要求同向申報科目" : "只按歷史淨利率"],
+      view.append(fields([["基準試算", modes[r.baseline_mode]],
         ["提供科目附件", String(r.supplied)], ["淨利率異常", String(r.outliers)], ["調整公司", String(r.adjusted)]]));
       if (r.baseline_mode === "tagged" && r.supplied < Object.keys(r.cases).length) {
         view.append(node("p", "未提供基準科目的公司保留原估。", "notice"));
@@ -155,7 +185,8 @@ export function riskBudget(root, {path, request, node, fields, input, fold, butt
       const action = rethink ? (paid ? paid + " → " : "") + alternative(d) : paid || (next ? reason[item.reason] + " · 查" + best.label : best ? "只查營收" : "無可用候選");
       const audit = item.baseline;
       const changed = audit && audit.original_eps !== item.eps;
-      const note = changed ? " · 基準調整" : audit && audit.statistical_delta !== "0" ? " · 基準待核" : "";
+      const note = changed ? " · 基準調整" : audit?.persistence?.status === "persistent"
+        ? " · 保留全部異常幅度" : audit && audit.statistical_delta !== "0" ? " · 基準待核" : "";
       const detail = fold(view, ticker + " · " + action + note + " · EPS " + money(item.anchor_eps) +
         (next || paid || rethink || changed ? " → " + money(item.eps) : ""));
       detail.append(fields([["事件季", item.period], ["營收年增", money(100 * Number(item.revenue_growth)) + "%"],

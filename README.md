@@ -4,6 +4,8 @@
 
 **[評測總報告｜V20 盲評與 Token Efficiency V1–V3](docs/hypogen-evaluation.md)** · 比較研究問題、供應鏈路徑、輸入成本與引用定位，附設定與重算方式。
 
+**[V29 · 異常獲利會延續嗎？](research/industry/forecast/v29/README.md)** · [分步比較圖](research/industry/forecast/v29/comparison.svg) · [逐筆差異](research/industry/forecast/v29/changed.json)。主測試 754 筆歷史預測中，V28 固定修正將每股盈餘平均絕對誤差從 0.6107 降至 0.5430 美元。V29 依後續申報保留部分異常後為 0.5454 美元，轉移測試則略有改善。兩組差異都受單一公司影響。新版可查看保留依據與下一季查證問題，預設不變。
+
 **[V28 · 去年同期基準與追加查證](research/industry/forecast/v28/README.md)** · [誤差與成本圖](research/industry/forecast/v28/comparison.svg) · [逐批結果](research/industry/forecast/v28/summary.json) · [不追加對照](research/industry/forecast/v28/controls.json)。2026 主批次的科目支持版未觸發。只按歷史淨利率修正，2025 年 365 筆可比預測的 EPS 平均絕對誤差降低 15.61%，2023 年則上升 2.70%。工作台可查看原估、修正幅度和不追加查證時的 EPS，預設不變。
 
 **[V27.9 · 停手、重估或查新欄位](research/industry/forecast/v27/think/README.md)** · [成本與誤差](research/industry/forecast/v27/think/comparison.svg) · [原始申報查核](research/industry/forecast/v27/think/audit.json)。三組共 150 家可核對。相較 V27.8，兩組新公司分別少查 4 和 17 次，EPS 平均絕對誤差降低 0.17% 和 15.66%。補充組少查 23 次，誤差上升 2.63%。三組的成本調整差值區間都含零，工作台保留原預設。

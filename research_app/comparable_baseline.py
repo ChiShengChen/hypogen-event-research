@@ -5,6 +5,7 @@ from decimal import localcontext
 from statistics import median
 
 from . import base_filing as filing
+from . import margin_persistence
 from .earnings_baseline import fmt
 from .enrichment import digest
 
@@ -66,7 +67,7 @@ def match(move, record, impacts):
     return "matched", tag, min(move, -impacts[tag], key=abs)
 
 
-def check(book, event, base, record):
+def check(book, event, base, record, *, adaptive=False):
     """Exclude the event, the base itself and every filing unavailable before the event."""
     if record:
         record.validate_source(book, base)
@@ -76,17 +77,17 @@ def check(book, event, base, record):
     )[-8:]
     margins = [q.net / q.revenue for q in history]
     m = base.net / base.revenue
-    move = band = None
+    move = band = bounds = None
     if len(history) >= 4:
         center = median(margins)
         mad = median(abs(x - center) for x in margins)
         width = max(D(".03"), D("4.4478") * mad)
-        low, high = center - width, center + width
+        bounds = low, high = center - width, center + width
         band = dict(center=fmt(center), mad=fmt(mad), low=fmt(low), high=fmt(high))
         move = (max(low, min(m, high)) - m) * base.revenue / base.shares
     items, impacts = components(record, base)
     status, selected, capped = match(move, record, impacts)
-    return dict(
+    audit = dict(
         base=book.source(base)
         | dict(
             accession=base.accession,
@@ -112,6 +113,10 @@ def check(book, event, base, record):
         statistical_delta=fmt(move or D(0)),
         tagged_delta=fmt(capped),
     )
+    if adaptive:
+        state, delta = margin_persistence.assess(book, event, base, history, bounds, move)
+        audit.update(persistence=state, adaptive_delta=delta)
+    return audit
 
 
 def no_extra(result, row, shift):
@@ -131,27 +136,29 @@ def no_extra(result, row, shift):
 def apply(result, batch, readers):
     """Keep the original final action intact. A separate sensitivity changes the level only once."""
     mode = batch.baseline_mode
+    adaptive = mode == "adaptive"
+    scenarios = ("statistical", "tagged", "adaptive") if adaptive else ("statistical", "tagged")
     with localcontext() as ctx:
         ctx.prec = 60
         for book in batch.snapshots:
             key = book.issuer
             reader = readers[key]
             row = result["cases"][key]
-            audit = check(book, reader.event, reader.base, batch.base_filings.get(key))
+            audit = check(book, reader.event, reader.base, batch.base_filings.get(key), adaptive=adaptive)
             audit["original_eps"] = row["eps"]
-            for name in ("statistical", "tagged"):
+            for name in scenarios:
                 audit[name + "_eps"] = fmt(D(row["eps"]) + D(audit[name + "_delta"]))
             row.update(baseline=audit, eps=audit[mode + "_eps"])
             if batch.compare_reuse:
                 row["no_extra"] = no_extra(result, row, audit[mode + "_delta"])
     audits = {k: v["baseline"] for k, v in result["cases"].items()}
     result.update(
-        version="28",
+        version="29" if adaptive else "28",
         baseline_mode=mode,
         baseline_fingerprint=digest(dict(mode=mode, cases=audits)),
         outliers=sum(a["statistical_delta"] != "0" for a in audits.values()),
         adjusted=sum(a[mode + "_delta"] != "0" for a in audits.values()),
         supplied=len(batch.base_filings),
-        notice=result["notice"] + NOTICE,
+        notice=result["notice"] + NOTICE + (margin_persistence.NOTICE if adaptive else ""),
     )
     return result

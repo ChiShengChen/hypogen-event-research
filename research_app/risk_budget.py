@@ -44,7 +44,7 @@ class Batch(Schema):
     policy: Policy | Literal["stop", "adaptive", "think_or_ask"] = "reserve"
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
-    baseline_mode: Literal["unchanged", "statistical", "tagged"] = "unchanged"
+    baseline_mode: Literal["unchanged", "statistical", "tagged", "adaptive"] = "unchanged"
     compare_reuse: StrictBool = False
     base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
