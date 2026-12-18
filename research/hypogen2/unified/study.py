@@ -12,14 +12,14 @@ from research.hypogen2.p4.design import (
     tokens,
     write,
 )
-from research_app.unified_pool import ROUTES, COMPARE
+from research_app.unified_pool import COMPARE, ROUTES
 
 HERE = Path(__file__).resolve().parent
 WRITERS = {
     f"w{i + 1}": (arm, i % 2)
     for i, arm in enumerate(arm for arm in ROUTES for _ in range(2))
 }
-LIMITS = dict(input=800, output=600, choose_input=2200, choose_output=240)
+LIMITS = {"input": 800, "output": 600, "choose_input": 2200, "choose_output": 240}
 
 
 def packets():
@@ -47,7 +47,7 @@ def packets():
 def manifest(key):
     aliases, bundles = packets()
     require(
-        [x["id"] for x in key] == list(sorted(aliases))
+        [x["id"] for x in key] == sorted(aliases)
         and all(
             set(x) == {"id", "target", "accept", "reject", "why"} and all(x.values())
             for x in key
@@ -62,18 +62,18 @@ def manifest(key):
         for name, (arm, _) in WRITERS.items()
     }
     require(max(map(max, costs.values())) <= LIMITS["input"], "input cap")
-    return dict(
-        protocol=digest((HERE / "PROTOCOL.md").read_text()),
-        events=digest(read(HERE / "events.json")),
-        reference=digest(key),
-        writers=WRITERS,
-        packets=digest(bundles),
-        prompts=digest(ROUTES),
-        choice=digest(COMPARE),
-        rubric=digest(RUBRIC),
-        limits=LIMITS,
-        inputs=costs,
-    )
+    return {
+        "protocol": digest((HERE / "PROTOCOL.md").read_text()),
+        "events": digest(read(HERE / "events.json")),
+        "reference": digest(key),
+        "writers": WRITERS,
+        "packets": digest(bundles),
+        "prompts": digest(ROUTES),
+        "choice": digest(COMPARE),
+        "rubric": digest(RUBRIC),
+        "limits": LIMITS,
+        "inputs": costs,
+    }
 
 
 def freeze(key, dest):
