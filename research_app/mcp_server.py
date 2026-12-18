@@ -126,13 +126,13 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
             return result
         fields = ("report_id", "revision", "parent_revision", "adapter", "target", "event_text", "as_of", "horizon", "claims",
                   "hypotheses", "hypothesis_shortlist", "forecast_translation", "stance_cases", "competition", "auto_questions", "supply_research", "assessment", "business_linkages",
-                  "business_linkage_gap", "evidence")
+                  "business_linkage_gap", "evidence", "world_memory")
         return {name: result[name] for name in fields if name in result}
 
     @mcp.tool()
     async def report_create(event: Event, request_id: str,
                             generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None) -> dict[str, Any]:
-        """Generate research with the server default or a profile. Keep request_id stable across retries."""
+        """Generate research. Opt in with world_memory=local or replay for prior leads. Keep request_id stable across retries."""
         path = "/events" if generation is None else f"/events?generation={generation}"
         result = await post("report_create", request_id, path, serial(event))
         return result | {"report": await report_get(result["report_id"], result["revision"])}
@@ -140,7 +140,7 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     @mcp.tool()
     async def report_auto(payload: AutoInput, request_id: str,
                           generation: Literal["v18", "v19", "v20"] | None = None) -> dict[str, Any]:
-        """V18, V19 or V20. Turn one pasted event, allowed HTTPS URL or text PDF into conditional research questions."""
+        """V18 to V20. Analyze pasted text, an allowed HTTPS URL or text PDF. world_memory defaults to off. local uses prior recorded research, replay also permits historical reconstruction. Only fixed memory hints enter internal question generation. The report returned to this client includes local leads."""
         path = "/events/auto" if generation is None else f"/events/auto?generation={generation}"
         result = await post("report_auto", request_id, path, serial(payload))
         return result | {"report": await report_get(result["report_id"], result["revision"])}

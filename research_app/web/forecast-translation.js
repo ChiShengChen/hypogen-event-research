@@ -8,7 +8,7 @@ const allLabels = { ...labels, net_income: "淨利", opex: "營業費用" };
 const verdict = { revised_only: "只有修正情境命中", baseline_only: "只有原基準命中",
   neither: "兩者都落空", both: "兩者都命中，無法區分", not_comparable: "無法比較" };
 const status = { selected: "優先查核", pending: "待查線索", supply: "供應鏈線索",
-  hypothesis: "研究假說", link: "單一假說", plan: "整體情境" };
+  hypothesis: "研究假說", link: "單一假說", plan: "整體情境", memory: "研究記憶 · 待查線索" };
 
 function format(metric, value, delta = false) {
   const rate = metric === "gross_margin";

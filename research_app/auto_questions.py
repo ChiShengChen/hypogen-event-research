@@ -286,7 +286,7 @@ def compile_batch(batch, data, limit, *, screened_paths=None):
     )
 
 
-def attach(report, adapter, requested, *, industry_mode=False, economic_selection=False):
+def attach(report, adapter, requested, *, industry_mode=False, economic_selection=False, guidance=()):
     from .adapters import AdapterError
 
     limit = min(requested or 6, 6)
@@ -295,7 +295,7 @@ def attach(report, adapter, requested, *, industry_mode=False, economic_selectio
         from . import supply_research
 
         data = supply_research.packet(report, limit)
-        batch = adapter._generate(supply_research.SupplyBatch, supply_research.PROMPT, data)
+        schema, instruction = supply_research.SupplyBatch, supply_research.PROMPT
     else:
         data = context(report, limit)
         schema, instruction = AutoBatch, PROMPT
@@ -308,7 +308,11 @@ def attach(report, adapter, requested, *, industry_mode=False, economic_selectio
 
             data["industry"] = industry.discover(report)
             instruction += industry.PROMPT
-        batch = adapter._generate(schema, instruction, data)
+    if guidance:
+        from . import world_memory
+        data["research_guidance"] = list(guidance)
+        instruction += world_memory.PROMPT
+    batch = adapter._generate(schema, instruction, data)
     if len(batch.candidates) > data["candidate_limit"]:
         raise AdapterError("候選問題超過指定上限，請檢查生成結果。")
     screened = None

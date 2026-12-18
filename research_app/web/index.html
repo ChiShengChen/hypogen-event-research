@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>Hypogen｜研究工作台</title>
   <link rel="stylesheet" href="/workbench-assets/style.css?v=20261215-baselines">
-  <script type="module" src="/workbench-assets/app.js?v=20261218-h2"></script>
+  <script type="module" src="/workbench-assets/app.js?v=20261218-memory"></script>
 </head>
 <body>
 <div class="shell">
@@ -228,10 +228,19 @@
           <p id="search-help" class="form-note"></p>
         </div>
       </fieldset>
+      <label for="world-memory">研究記憶（選填）</label>
+      <select id="world-memory" aria-describedby="world-memory-note" autocomplete="off">
+        <option value="">關閉</option>
+        <option value="local">本機紀錄 · 排除歷史回放</option>
+        <option value="replay">本機紀錄 · 包含歷史回放練習</option>
+      </select>
+      <p class="form-note" id="world-memory-note">只查同一資料庫，依研究截止時點篩選，不額外呼叫外部服務。V18–V20 只會把查核類別的固定提示交給模型，不傳送舊報告文字、財務數字或引文。</p>
+      <p class="form-note" id="world-memory-replay" hidden>回放可從事後建立的報告重建關係。文件的公開與取得時間、查核登記時間仍須在研究截止前。</p>
     </div>
     <div id="json-input" hidden>
       <label for="event-json">符合事件 API 格式的 JSON</label>
       <textarea id="event-json" rows="12" spellcheck="false"></textarea>
+      <p class="form-note">研究記憶預設關閉。將 <code>world_memory</code> 設為 <code>"local"</code> 可參考本機紀錄，設為 <code>"replay"</code> 可一併參考歷史回放練習。</p>
     </div>
     <p id="event-error" class="error-text" role="alert"></p>
     <p id="event-progress" class="form-note" role="status" hidden>正在分析資料並比較不同解釋，請稍候…</p>

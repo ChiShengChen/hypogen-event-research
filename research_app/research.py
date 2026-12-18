@@ -271,12 +271,12 @@ def apply_financial_scenario(report, inputs):
     }
 
 
-def build_report(event, adapter, inputs=None, *, discovery=None):
+def build_report(event, adapter, inputs=None, *, discovery=None, memory=None):
     report = build_context(event, inputs)
     if event.earnings_plan is not None:
         validate_plan(event.earnings_plan, event.as_of, report["evidence"])
     populate_hypotheses(event, report, adapter)
-    return finish_report(event, adapter, report, discovery)
+    return finish_report(event, adapter, report, discovery, memory=memory)
 
 
 def populate_hypotheses(event, report, adapter, *, rejected=None):
@@ -355,15 +355,18 @@ def populate_hypotheses(event, report, adapter, *, rejected=None):
     report["report_version"] = REPORT_VERSION
 
 
-def finish_report(event, adapter, report, discovery):
+def finish_report(event, adapter, report, discovery, *, memory=None):
     if discovery is not None:
         report["discovery"] = discovery
     if event.earnings_plan is not None:
         report["earnings"] = complete_plan(event.earnings_plan, event.as_of, report, adapter)
     competing.attach(report)
+    hints = []
     if getattr(adapter, "prompt_version", None) in (18, 19, 20):
+        if memory:
+            hints = memory.hints(report["target"], report["event_text"])
         auto_questions.attach(
-            report, adapter, event.perspective_count,
+            report, adapter, event.perspective_count, guidance=hints,
             industry_mode=event.industry, economic_selection=event.economic_selection,
         )
     report["hypothesis_shortlist"] = build_shortlist(report)
@@ -375,6 +378,10 @@ def finish_report(event, adapter, report, discovery):
     forecast_translation.attach(report)
     if event.v21_enrichment:
         enrichment.attach(report, adapter)
+    if memory:
+        # Attach source-bearing material after question generation and enrichment.
+        report["world_memory"] = memory.select(report["target"], report["horizon"], prompt_guidance=hints)
+        forecast_translation.attach(report)
     if (mode := causal_graph.configured()) != "off":
         causal_graph.attach(report, adapter, mode)
     report["markdown"] = render(report)
@@ -532,6 +539,9 @@ def render(report):
     else:
         lines.extend(competing.summary_lines(report))
         lines.extend(shortlist_lines(report, cite))
+    if memory := report.get("world_memory"):
+        from . import world_memory
+        lines.extend(world_memory.lines(memory))
     if active := report.get("v27") or report.get("v24") or report.get("v23") or report.get("v22"):
         from . import active_forecast
         lines.extend(active_forecast.lines(active))

@@ -18,7 +18,7 @@ from urllib.parse import quote, urlsplit
 
 from pydantic import AwareDatetime, Field, model_validator
 
-from .schema import Event, Schema
+from .schema import Event, MemoryMode, Schema
 
 MAX_BYTES = 5 * 1024 * 1024
 MAX_TEXT = 60_000
@@ -38,6 +38,7 @@ PublicDomain = Annotated[
 
 
 class AutoInput(Schema):
+    world_memory: MemoryMode = "off"
     baseline_event_at: AwareDatetime | None = None
     industry: bool = Field(default=False, strict=True)
     economic_selection: bool = Field(default=False, strict=True)
@@ -234,6 +235,7 @@ def to_event(payload: AutoInput) -> Event:
         event_text=f"【{label}】\n{body.strip()}",
         as_of=cutoff,
         industry=payload.industry,
+        world_memory=payload.world_memory,
         economic_selection=payload.economic_selection,
         v21_enrichment=payload.v21_enrichment,
         perspective_count=payload.max_questions,
