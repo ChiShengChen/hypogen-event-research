@@ -390,6 +390,10 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         and next question. season_only_eps and tag_floor_eps isolate the two steps.
         Set compare_reuse=true in V28, V29 or V30 for a no_extra estimate from the initial
         fallback with the same correction. Its effect_eps is final minus no_extra EPS.
+        V31 acquisition_guard="downside" prices the worst fifth of incremental historical
+        harm before a read and re-ranks fields. Use "veto" to test only the original winner,
+        or "off" (default) for prior behavior. Requires think_or_ask and works independently
+        of baseline_mode. See guard_checks, candidates[].downside and steps[].next_candidates.
         An optional historical cutoff must be at or before the report timestamp.
         """
         path = revision_path(report_id, revision) + "/forecast-translation/active/allocate"

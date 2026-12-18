@@ -45,6 +45,7 @@ class Batch(Schema):
     cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     rethink_cost_eps: D | None = Field(default=None, ge=0, max_digits=16, decimal_places=8)
     baseline_mode: Literal["unchanged", "statistical", "tagged", "adaptive", "seasonal"] = "unchanged"
+    acquisition_guard: Literal["off", "downside", "veto"] = "off"
     compare_reuse: StrictBool = False
     base_filings: dict[str, BaseFiling] = Field(default_factory=dict, max_length=100)
     seed: int = Field(default=27, strict=True, ge=0, le=2**32 - 1)
@@ -56,6 +57,8 @@ class Batch(Schema):
             raise ValueError(f"每家公司最多追加 {limit} 項")
         if self.cost_eps is not None and self.policy not in ("stop", "adaptive", "think_or_ask"):
             raise ValueError("只有可提早停止的策略能設定查證門檻")
+        if self.acquisition_guard != "off" and self.policy != "think_or_ask":
+            raise ValueError("查證風險控制限停手、重估或查新欄位策略使用")
         if self.rethink_cost_eps is not None and self.policy != "think_or_ask":
             raise ValueError("只有重估策略能設定重估成本")
         if self.baseline_mode != "unchanged" and self.policy != "think_or_ask":
@@ -276,13 +279,17 @@ def rerank(reader, update):
         return history(reader.replay, reader.growth, reader.base, paid=scaled)[1]
 
 
+def bid(item):
+    return D(item.get("adjusted_gain_eps", item["gain_eps"]))
+
+
 def best_action(cards, menus, fallbacks=None):
     """Only visible bids and the cost of forgoing each fallback. No event readers."""
     eligible = (k for k, menu in menus.items() if menu)
 
     def priority(k):
         outside = D(fallbacks[k]["opportunity_eps"]) if fallbacks else D(0)
-        return outside - D(menus[k][0]["gain_eps"]), cards[k]["cik"]
+        return outside - bid(menus[k][0]), cards[k]["cik"]
 
     issuer = min(eligible, key=priority, default=None)
     if issuer is None:
@@ -290,7 +297,7 @@ def best_action(cards, menus, fallbacks=None):
     return {"issuer": issuer, **menus[issuer][0]}
 
 
-def schedule(cards, readers, budget, *, revisit, cost, fallback=None):
+def schedule(cards, readers, budget, *, revisit, cost, fallback=None, guard="off"):
     """None disables stopping for the forced research control. The product always supplies a price."""
     if type(budget) is not int or not 0 <= budget <= len(cards) * (2 if revisit else 1):
         raise ValueError("Invalid additional budget")
@@ -300,13 +307,42 @@ def schedule(cards, readers, budget, *, revisit, cost, fallback=None):
     if fallback and cost is None:
         raise ValueError("Rethinking requires an explicit ask price")
     fallbacks = {k: fallback(k, None) for k in cards} if fallback else {}
+    if guard not in ("off", "downside", "veto") or (guard != "off" and not fallback):
+        raise ValueError("Invalid acquisition guard")
+    checks = {k: [] for k in cards}
+
+    def guarded(k, prior):
+        from . import acquisition_guard as ag
+
+        if not menus[k]:
+            return
+        reader = readers[k]
+        with localcontext() as ctx:
+            ctx.prec = 60
+            paid = seq.scaled(prior.paid, reader.previous.revenue) if prior else None
+            menus[k] = ag.rank(
+                reader.replay,
+                reader.growth,
+                econ.scale(reader.base),
+                paid,
+                menus[k],
+                fallbacks[k],
+                cost,
+                substitute=guard == "downside",
+            )
+        checks[k].append(ag.describe(menus[k]))
+
+    if guard != "off":
+        for k in cards:
+            guarded(k, None)
+        initial = menus.copy()
     states = {}
     steps = []
     while True:
         best = best_action(cards, menus, fallbacks)
         if best and fallback:
             alternative = fallbacks[best["issuer"]]
-            surplus = D(best["gain_eps"]) - cost - D(alternative["opportunity_eps"])
+            surplus = bid(best) - cost - D(alternative["opportunity_eps"])
             best.update(fallback=alternative, surplus_eps=fmt(surplus))
         if len(steps) >= budget:
             reason = "budget"
@@ -325,6 +361,8 @@ def schedule(cards, readers, budget, *, revisit, cost, fallback=None):
         menus[issuer] = rerank(reader, update) if revisit and prior is None else []
         if fallback:
             fallbacks[issuer] = fallback(issuer, update)
+            if guard != "off":
+                guarded(issuer, update)
         steps.append(
             dict(
                 step=len(steps) + 1,
@@ -337,6 +375,8 @@ def schedule(cards, readers, budget, *, revisit, cost, fallback=None):
     path = dict(steps=steps, stopped=reason, next_action=best)
     if fallback:
         path["terminal"] = fallbacks
+    if guard != "off":
+        path.update(initial=initial, guard_checks=checks)
     return path
 
 
@@ -353,10 +393,31 @@ def sequential(batch, as_of, cards, readers):
         fallback = think_or_ask.choices(cards, readers, rethink_cost)
         notice = think_or_ask.NOTICE
         options["rethink_cost_eps"] = fmt(rethink_cost)
-    path = schedule(cards, readers, batch.additional_budget, revisit=revisit, cost=cost, fallback=fallback)
+    path = schedule(
+        cards,
+        readers,
+        batch.additional_budget,
+        revisit=revisit,
+        cost=cost,
+        fallback=fallback,
+        guard=batch.acquisition_guard,
+    )
     steps = path["steps"]
     selected = {}
     result = {k: dict(**v, reason=None, followups=[], eps=v["anchor_eps"]) for k, v in cards.items()}
+    if batch.acquisition_guard != "off":
+        from . import acquisition_guard as ag
+
+        initial, checks = path.pop("initial"), path.pop("guard_checks")
+        for k, row in result.items():
+            row.update(candidates=initial[k], guard_checks=checks[k])
+        options.update(
+            acquisition_guard=batch.acquisition_guard,
+            blocked_bids=sum(c["blocked"] for v in checks.values() for c in v),
+            substituted=sum(s["original_rank"] != 1 for s in steps),
+            guard_fingerprint=digest(dict(initial=initial, checks=checks)),
+        )
+        notice += ag.NOTICE
     for step in steps:
         issuer = step["issuer"]
         selected.setdefault(issuer, []).append(step["step"])
@@ -399,7 +460,9 @@ def run(batch, as_of):
         if batch.baseline_mode != "unchanged":
             from . import comparable_baseline
 
-            return comparable_baseline.apply(result, batch, readers)
+            result = comparable_baseline.apply(result, batch, readers)
+        if batch.acquisition_guard != "off":
+            result["version"] = "31"
         return result
     selected = allocate(cards, batch.additional_budget, batch.policy, batch.seed)
     result = {}
