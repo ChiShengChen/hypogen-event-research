@@ -15,7 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import causal_graph, causal_model, causal_session, historical_session
+from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session
 from .auto_intake import AutoInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
@@ -259,6 +259,29 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/earnings/consensus")
     def earnings_consensus(id: str, body: ConsensusImport, db=Depends(storage)):
         return db.earnings_consensus(id, body)
+
+    contrast_path = "/reports/{id}/revisions/{v}/forecast-translation/contrast"
+
+    @app.get(contrast_path)
+    def contrast_view(id: str, v: int, db=Depends(storage)):
+        return contrast_session.view(db, id, v)
+
+    @app.post(contrast_path + "/generate")
+    def contrast_generate(id: str, v: int, body: causal_graph.Generate, db=Depends(storage), engine=Depends(generator)):
+        report = db.revision(id, v)
+        return contrast.generate(report, causal_graph.original(report, body.card_id), engine)
+
+    @app.post(contrast_path + "/preview")
+    def contrast_preview(id: str, v: int, body: contrast.Plan, db=Depends(storage)):
+        return contrast.preview(db.revision(id, v), body)
+
+    @app.post(contrast_path + "/register")
+    def contrast_register(id: str, v: int, body: contrast.Plan, db=Depends(storage)):
+        return contrast_session.register(db, id, v, body)
+
+    @app.post(contrast_path + "/{key}/resolve")
+    def contrast_resolve(id: str, v: int, key: str, body: contrast.Observation, db=Depends(storage)):
+        return contrast_session.resolve(db, id, v, key, body)
 
     causal_path = "/reports/{id}/revisions/{v}/forecast-translation/causal"
 

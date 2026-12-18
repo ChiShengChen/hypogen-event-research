@@ -17,7 +17,7 @@ from .hypothesis_inputs import NewsInput, OpinionInput
 from .mcp_state import ConversationState
 from .observations import Observation
 from .earnings_baseline import ImportBook
-from . import causal_graph, causal_model, causal_session, historical_session
+from . import causal_graph, causal_model, causal_session, historical_session, contrast
 from .active_forecast import Request as ActiveRequest, Lookup, Snapshot
 from .hypothesis_route import Allocation as RiskBatch, Route
 from .forecast_translation import Freeze, Translation
@@ -321,6 +321,36 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         """Score one frozen V26 SEC estimate from a later snapshot. Never resolves a product claim."""
         path = revision_path(report_id, revision) + f"/forecast-translation/causal/history/{key}/resolve"
         return await post("forecast_history_resolve", request_id, path, serial(snapshot))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def forecast_contrast(report_id: ReportID, revision: Revision,
+                                inputs: contrast.Plan | None = None) -> dict[str, Any]:
+        """Read P3 local rival pairs and records, or preview one Plan. No model call or write."""
+        path = revision_path(report_id, revision) + "/forecast-translation/contrast"
+        if inputs is None:
+            return await request("GET", path)
+        return await request("POST", path + "/preview", body=serial(inputs))
+
+    @mcp.tool()
+    async def forecast_contrast_generate(report_id: ReportID, revision: Revision, inputs: causal_graph.Generate,
+                                         request_id: str) -> dict[str, Any]:
+        """Try one optional model call for a signed contrast. Memory and scenario cards stay local. Review before freezing."""
+        path = revision_path(report_id, revision) + "/forecast-translation/contrast/generate"
+        return await post("forecast_contrast_generate", request_id, path, serial(inputs))
+
+    @mcp.tool()
+    async def forecast_contrast_register(report_id: ReportID, revision: Revision, inputs: contrast.Plan,
+                                         request_id: str) -> dict[str, Any]:
+        """Freeze a reviewed P3 pair, its disclosure history and its deadline for one observation."""
+        path = revision_path(report_id, revision) + "/forecast-translation/contrast/register"
+        return await post("forecast_contrast_register", request_id, path, serial(inputs))
+
+    @mcp.tool()
+    async def forecast_contrast_resolve(report_id: ReportID, revision: Revision, key: MemoID,
+                                        inputs: contrast.Observation, request_id: str) -> dict[str, Any]:
+        """Settle a P3 contrast once. Missing data also close the record and never support a side."""
+        path = revision_path(report_id, revision) + f"/forecast-translation/contrast/{key}/resolve"
+        return await post("forecast_contrast_resolve", request_id, path, serial(inputs))
 
     @mcp.tool(annotations=READ_ONLY)
     async def forecast_causal(report_id: ReportID, revision: Revision,

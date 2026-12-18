@@ -385,3 +385,16 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .forecast .item { padding: 10px; }
   .forecast button { width: 100%; }
 }
+
+/* A shared observation and two competing explanations. */
+.contrast fieldset { margin: 0; padding: 0; min-width: 0; border: 0; }
+.contrast label, .contrast .forecast-grid > * { min-width: 0; }
+.contrast input, .contrast textarea, .contrast select { display: block; margin-top: 4px; max-width: 100%; }
+.contrast .checkbox input { margin: 0; flex: none; }
+.contrast .contrast-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%),1fr)); gap: 10px; margin: 12px 0; }
+.contrast-side { border-radius: 9px; border-inline-start: 3px solid #3e785f; padding: 10px 12px; background: var(--soft); min-width: 0; }
+.contrast-side + .contrast-side { border-color: #907035; background: #faf6ed; }
+.contrast-side strong { display: block; font-variant-numeric: tabular-nums; }
+.contrast-side p { margin-block: 6px; }
+.contrast .contrast-side label { font-weight: 500; }
+.contrast button { white-space: normal; }
