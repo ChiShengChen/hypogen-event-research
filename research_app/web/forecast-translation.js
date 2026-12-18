@@ -1,4 +1,4 @@
-import { riskBudget } from "./risk-budget.js?v=32";
+import { riskBudget } from "./risk-budget.js?v=33";
 import { causalForecast } from "./causal.js?v=3";
 import { historicalSEC } from "./historical.js?v=1";
 import { activeForecast } from "./active-forecast.js?v=5";

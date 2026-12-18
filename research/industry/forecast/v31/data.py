@@ -15,14 +15,14 @@ DEV = ("dev1", "dev2")
 INDEX = prior.archive.prev.slate("fresh")["sha256"]
 
 
-def slates(raw, *, offset=0, size=600):
+def slates(raw, *, offset=0, size=600, start=4000):
     if sha256(raw).hexdigest() != INDEX:
         raise ValueError("Supply the frozen SEC ticker index")
     rows = list(json.loads(raw).values())
     excluded = set(prior.archive.prev.slate("fresh")["excluded_ciks"])
-    excluded.update(str(r["cik_str"]).zfill(10) for r in rows[:4000])
+    excluded.update(str(r["cik_str"]).zfill(10) for r in rows[:start])
     names = {}
-    for r in rows[4000:6000]:
+    for r in rows[start : start + 2000]:
         cik, ticker = str(r["cik_str"]).zfill(10), r["ticker"]
         if cik not in excluded and re.fullmatch("[A-Z]{1,5}", ticker):
             names.setdefault(cik, ticker)
