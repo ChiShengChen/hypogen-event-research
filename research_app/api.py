@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
+from . import analyst_export, analyst_note
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
@@ -520,6 +521,46 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/revisions/{v}/reviews")
     def research_review(id: str, v: int, body: ResearchReview, db=Depends(storage)):
         return db.research_review(id, v, body)
+
+    notes_path = "/reports/{id}/revisions/{v}/analyst-notes"
+
+    @app.post(notes_path)
+    def note_draft(id: str, v: int, body: analyst_note.Request, request: Request, db=Depends(storage)):
+        actor = identity(request.headers.get("authorization"))
+        if actor and actor["role"] != "author":
+            raise HTTPException(403, "研報須由作者身分建立。")
+        report = db.revision(id, v)
+        note = analyst_note.build(report, body, generator() if body.use_model else None)
+        return freeze(db, note, actor, kind="analyst_note")
+
+    @app.get(notes_path)
+    def note_index(id: str, v: int, db=Depends(storage)):
+        db.revision(id, v)
+        with db.connection() as conn:
+            rows = conn.execute("""
+                SELECT action_key, recorded_at, json_extract(payload, '$.focus'), json_extract(payload, '$.headline')
+                FROM earnings_log WHERE report_id=? AND revision=? AND kind='analyst_note'
+                ORDER BY rowid DESC LIMIT 50
+            """, (id, v)).fetchall()
+        return {"notes": [{"memo_id": key, "created_at": at, "focus": focus, "headline": headline}
+                          for key, at, focus, headline in rows]}
+
+    @app.get(notes_path + "/{note_id}")
+    def note_get(id: str, v: int, note_id: str, db=Depends(storage)):
+        return load(db, id, v, note_id, kind="analyst_note")
+
+    @app.post(notes_path + "/{note_id}/signoffs")
+    def note_sign(id: str, v: int, note_id: str, body: MemoSignoff, request: Request, db=Depends(storage)):
+        return sign(db, id, v, note_id, body, identity(request.headers.get("authorization"), required=True),
+                    kind="analyst_note")
+
+    @app.get(notes_path + "/{note_id}/exports/html")
+    def note_document(id: str, v: int, note_id: str, db=Depends(storage)):
+        record = load(db, id, v, note_id, kind="analyst_note")
+        return Response(analyst_export.document(record), media_type="text/html", headers={
+            "Content-Security-Policy": analyst_export.CSP, "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+        })
 
     @app.post("/reports/{id}/revisions/{v}/revision-memos")
     def memo_create(id: str, v: int, body: MemoRequest, request: Request, db=Depends(storage)):
