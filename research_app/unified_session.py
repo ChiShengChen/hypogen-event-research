@@ -12,6 +12,7 @@ from . import (
     contrast_session,
     economic_focus,
     joint,
+    mechanism_compiler,
     settlement,
     unified_pool,
 )
@@ -89,6 +90,8 @@ def _load(store, rid, rev):
 
 def generate(store, rid, rev, adapter, body):
     generator = {
+        mechanism_compiler.Generate: mechanism_compiler,
+        mechanism_compiler.Program: mechanism_compiler,
         settlement.Generate: settlement,
         economic_focus.Generate: economic_focus,
         adaptive_selection.Generate: adaptive_selection,
@@ -98,6 +101,13 @@ def generate(store, rid, rev, adapter, body):
     key = digest([POOL, rid, rev, pool])
     result = store._earnings_action(rid, rev, POOL, key, pool, datetime.now(UTC))
     return dict(pool, key=key, recorded_at=result["recorded_at"])
+
+
+def compute_program(store, rid, rev, sheet):
+    report = store.revision(rid, rev)
+    pools, _ = _load(store, rid, rev)
+    pool = pools.get(sheet.pool_key)
+    return mechanism_compiler.compute(report, pool, sheet)
 
 
 def _plans(report, pool, config, now):
@@ -110,7 +120,14 @@ def _plans(report, pool, config, now):
     selected = {q["id"] for q in config["settings"]}
     if now is not None and pool.get("mode") == "settlement":
         settlement.verify(report, pool)
-    if len(selected) < 2 and pool.get("mode") not in ("adaptive", "focus", "settlement"):
+    if now is not None and pool.get("mode") == "compiler":
+        mechanism_compiler.verify(report, pool)
+    if len(selected) < 2 and pool.get("mode") not in (
+        "adaptive",
+        "focus",
+        "settlement",
+        "compiler",
+    ):
         raise EarningsError("多路比較須啟用至少兩項不同指標。")
     plans = {}
     shared = {
