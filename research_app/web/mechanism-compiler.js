@@ -60,6 +60,10 @@ export function showCompiler(item, pool, editProgram, { node, fields, note, fold
     const value = q.value == null ? "" : " = " + q.value;
     return [v.symbol + " · " + v.label, kinds[v.kind] + value + "（" + v.unit + "） · 「" + q.quote + "」"];
   })));
+  for (const proof of c.period_evidence || []) {
+    definitions.append(note((proof.field === "window" ? "結算期間" : "比較基準") + " · " +
+      proof.before + " → " + proof.after + "，依據「" + proof.quote + "」。請確認公司採用日曆季。"));
+  }
   for (const constraint of p.constraints) {
     const a = constraint.left, b = constraint.right;
     definitions.append(note(constraint.op === "le" ? a + " ≤ " + b : a + " 為正時，" + b + " 也須為正。"));

@@ -5,7 +5,13 @@ from typing import Annotated
 
 from pydantic import Field, ValidationError
 
-from . import adaptive_selection, contrast, mechanism_discovery, unified_pool
+from . import (
+    adaptive_selection,
+    compiler_periods,
+    contrast,
+    mechanism_discovery,
+    unified_pool,
+)
 from . import mechanism_math as math
 from .adapters import AdapterError
 from .earnings import EarningsError
@@ -136,7 +142,7 @@ def bind(event, p):
     return compiled, evidence
 
 
-def _compile(report, p, *, exchange=True):
+def _compile(report, p, *, exchange=True, calendar=True):
     context = mechanism_discovery.context(report)
     event = context["event"]
     program, evidence = bind(event, p)
@@ -151,10 +157,15 @@ def _compile(report, p, *, exchange=True):
         for k in contrast.Pair.model_fields
         if k not in ("metric", "baseline")
     }
+    window, baseline, periods = p.window, p.baseline, []
+    if calendar:
+        window, baseline, periods = compiler_periods.normalize(
+            context, window, baseline
+        )
     proposal.update(
         clue=p.clue,
         metric=f"{p.title}（{main}），本期減基準期",
-        baseline=f"{p.population}。每列為{p.grain}。{p.window}。{p.baseline}",
+        baseline=f"{p.population}。每列為{p.grain}。{window}。{baseline}",
         switch_if=p.switch_if,
         alternative_metric=f"{p.proxy_label}（{proxy}）",
     )
@@ -199,6 +210,8 @@ def _compile(report, p, *, exchange=True):
     if any(node.op == "MEAN" for node in program.primary.walk()):
         spec["divisors"].append("明細列數（平均）")
     spec["denominator"] = "、".join(spec["divisors"]) or "未使用除法或平均"
+    if periods:
+        spec.update(version=3, period_evidence=periods)
     fid = digest([contrast.event_card(report), spec, cards])
     return program, {
         "candidates": cards,
@@ -268,9 +281,11 @@ def verify(report, pool):
         p = Program.model_validate(pool["compiler"]["program"])
         # Replay old unresolved records with their original bounded search.
         version = pool["compiler"]["version"]
-        if type(version) is not int or version not in (1, 2):
+        if type(version) is not int or version not in (1, 2, 3):
             raise EarningsError("不支援的編譯版本，請重新建立。")
-        program, expected = _compile(report, p, exchange=version == 2)
+        program, expected = _compile(
+            report, p, exchange=version >= 2, calendar=version >= 3
+        )
     except (KeyError, TypeError, ValidationError) as exc:
         raise EarningsError("編譯紀錄不完整，請重新建立。") from exc
     if any(pool.get(k) != v for k, v in expected.items()) or pool.get(

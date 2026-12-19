@@ -1,0 +1,834 @@
+{
+  "summary": {
+    "n": 20,
+    "pairs": 10,
+    "compiled": {
+      "cases": 0,
+      "pairs": 0
+    },
+    "numerical": {
+      "cases": 0,
+      "pairs": 0
+    },
+    "double_review": {
+      "cases": 20,
+      "pairs": 10
+    },
+    "joint": {
+      "cases": 0,
+      "pairs": 0
+    },
+    "judges_agree": {
+      "fit": 20,
+      "test": 20
+    },
+    "rank": {
+      "plain": {
+        "cases": 20,
+        "pairs": 10
+      },
+      "control": {
+        "cases": 20,
+        "pairs": 10
+      },
+      "diagnostic": {
+        "cases": 20,
+        "pairs": 10
+      }
+    },
+    "changes": {
+      "plain": {
+        "gains": 0,
+        "losses": 0,
+        "switched": 0,
+        "effect_pp": 0.0,
+        "descriptive_sign_flip": 1.0
+      },
+      "control": {
+        "gains": 0,
+        "losses": 0,
+        "switched": 0,
+        "effect_pp": 0.0,
+        "descriptive_sign_flip": 1.0
+      }
+    },
+    "distinct": {
+      "control": {
+        "1": 20
+      },
+      "diagnostic": {
+        "4": 20
+      }
+    },
+    "adjustment_form": 18,
+    "max_response": 801,
+    "visible_tokens": {
+      "generate": 37573,
+      "plain": 12213,
+      "control": 13509,
+      "diagnostic": 13501
+    }
+  },
+  "cases": {
+    "Q01": {
+      "pair": 9,
+      "side": 1,
+      "issuer": "青磐水務",
+      "gold": "K3",
+      "reference": "MEAN(POS(A-B-MIN(C,D))*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 779,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "僅雨水受過濾上限，回收水直供，零外購日仍入平均。缺水日增需推高費用，雨水充足時提升過濾量可降費，同期日表與帳單可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "回收水直供，僅雨水受過濾限制，逐日費用含零日平均。缺水日增需推升外購，濾能提高可替代外購，同期水表及帳單可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K3",
+        "control": "K3",
+        "diagnostic": "K3"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q02": {
+      "pair": 8,
+      "side": 0,
+      "issuer": "里灣旅宿",
+      "gold": "K1",
+      "reference": "PEAK(POS(A-POS(C-B))*D+POS(B-C)*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 762,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "先載溪館再用餘位載松館，逐日合費取峰。峰日松館漲價推高費用，唯一峰日增車位則壓低，可據同期交接及日結單核對。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "先裝溪館再裝松館，逐日分館計價合計取峰。峰日松館剩件漲價抬峰，唯一峰日增車位可降峰，去年同期交接及價表可查。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q03": {
+      "pair": 8,
+      "side": 1,
+      "issuer": "里灣旅宿",
+      "gold": "K2",
+      "reference": "PEAK(POS(A-C)*D+POS(B-POS(C-A))*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 757,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "先載松館，按餘位分算溪館外送，再取同日合費峰值。滿載後溪館增件可創新高，原峰日增容且別日未補峰可下降，同期裝車及結算單可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "松館先裝，溪館用餘位，兩館同日合費取峰。溪館增件可創新高，原峰日增運減少正價外送且其餘日低於舊峰可降峰，同期交接表可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K2",
+        "control": "K2",
+        "diagnostic": "K2"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q04": {
+      "pair": 1,
+      "side": 1,
+      "issuer": "璟琛微機電",
+      "gold": "K4",
+      "reference": "SUM(MIN(D,MAX(MIN(A+C,B),MIN(A,B+C)))*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 753,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐款比較整批協力支援任一工序的完工量，再受待交量限制。另一道有餘裕時增加協力可增收，訂單縮至原驗收量以下則減收，第二季排程可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐款比較協力整批支援兩道工序各自的瓶頸產量，擇高再限待交量。補瓶頸可增收，縮單可減收，第二季排程與配額可查。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q05": {
+      "pair": 6,
+      "side": 1,
+      "issuer": "沐聲有聲出版",
+      "gold": "K2",
+      "reference": "SUM(POS(MAX(A+B,D)-C-E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 754,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐書先按合併權利金與保底擇高，再扣轉製費和預付，不跨書互抵。逾保底的訂閱成長與預付回收增加方向相反，同期季結及台帳可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐書合併全額套保底才扣轉製費及預付，負額不互抵。超保底且有餘時訂閱成長增匯，增抵預付減匯，同期季結及台帳可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K2",
+        "control": "K2",
+        "diagnostic": "K2"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q06": {
+      "pair": 2,
+      "side": 0,
+      "issuer": "佑禾家電",
+      "gold": "K3",
+      "reference": "SUM(GT(A,B+C,E)+POS(A-B-C)*D)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 738,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "兩費均以超過展延後期限為準，追件每單一次。超時總量不變但分散多單會增費，延長期限使原逾時單免收則減費，第二季工單及立案簿可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "嚴格超過展延後期限才計時及收一次追件費。固定超時量分散至更多單會增收，展延使工單回到期限內則減收，第二季工單可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K3",
+        "control": "K3",
+        "diagnostic": "K3"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q07": {
+      "pair": 5,
+      "side": 1,
+      "issuer": "澄谷冷運",
+      "gold": "K1",
+      "reference": "SUM(MAX(GE(A,B,E),GT(C,D,E)))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 779,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "溫升含等號、晚點嚴格超限，任一亮燈取一次報價。準時批次新增溫控燈會增費，僅晚點者恢復合格會減費，第二季送驗及報價可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "溫升含等號、晚點嚴格超限，取兩燈報價較高者避免重收。準時批溫升達標增費，單亮時效燈者恢復準時減費，第二季送驗單可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q08": {
+      "pair": 10,
+      "side": 0,
+      "issuer": "嶺行接駁",
+      "gold": "K1",
+      "reference": "MIN(PEAK(POS(A-B-C)*D),SUM(POS(A-B-C)*E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 746,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐日缺口乘當日包季價後取峰，與日租合計擇低。包季仍便宜時峰日漲價提高付款，唯一峰日增援降低付款，同期調度與報價可重做。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "每日缺口乘當日包季價取峰，再與日租合計擇低。包季仍便宜時，峰日調價或唯一峰日增援可使付款增減，同期報價可查。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q09": {
+      "pair": 6,
+      "side": 0,
+      "issuer": "沐聲有聲出版",
+      "gold": "K4",
+      "reference": "SUM(POS(MAX(A+B-C,D)-E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 736,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐書先扣轉製費再比保底，抵預付後只匯正餘額。已有保底匯款者調高保底會增加匯款，增加抵扣則減少，同期季結及沖抵明細可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐書先扣轉製費再保底，抵預付後取正。原靠保底匯款的書調高保底可增匯，增抵預付則減匯，同期季結及沖抵明細可查。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q10": {
+      "pair": 7,
+      "side": 1,
+      "issuer": "岫雲代管",
+      "gold": "K1",
+      "reference": "SUM(GE(C,A,GE(C+D,A+B,E)))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 700,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "首報單獨核時，復原按兩段合計對約定總期限，均含等號。復原加快可恢復給付，首報逾時則取消，同期時間戳及核發清冊可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "首報按首限、復原按兩段總時限，均含等號。復原加快可恢復給付，首報逾時則取消，可核去年同期時間戳及清冊。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q11": {
+      "pair": 1,
+      "side": 0,
+      "issuer": "璟琛微機電",
+      "gold": "K2",
+      "reference": "SUM(MIN(D,MIN(A+C,B+C))*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 751,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐款以廠內瓶頸加獨立協力，受待交量限制再計價。缺產能時增協力可增收，訂單降至原驗收量以下則減收，次季排程及訂單可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐款取廠內瓶頸加獨立協力，再限待交量計價。協力增與訂單縮能使貨款分別增減，可查第二季排程及訂單。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K2",
+        "control": "K2",
+        "diagnostic": "K2"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q12": {
+      "pair": 7,
+      "side": 0,
+      "issuer": "岫雲代管",
+      "gold": "K2",
+      "reference": "SUM(GE(C,A,GE(D,B,E)))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 753,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "復原從實際首報起算，兩段分別含截止時刻。僅首報逾時者加快首報可獲給付，復原轉逾時則整筆取消，同期時間戳及核發清冊可重做。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "從實際首報起算復原，兩段各自含等號核時。首報加快可恢復全額，復原逾時則失格，去年同期結案簿及時戳可重核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K2",
+        "control": "K2",
+        "diagnostic": "K2"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q13": {
+      "pair": 4,
+      "side": 1,
+      "issuer": "暮嶼雲端",
+      "gold": "K1",
+      "reference": "PEAK(A*C)+PEAK(B*D)+MEAN(E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 728,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "渲染與轉檔分取日費峰值，維運含停工日平均一次。渲染集中推高峰值、維運降價壓低季費，可按同工作室第二季日表與帳單重做。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "分取渲染與轉檔日費高點，加全季維運均價一次。渲染集中抬峰增費，雙峰不變下維運降價減費，第二季用量及價表可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q14": {
+      "pair": 9,
+      "side": 0,
+      "issuer": "青磐水務",
+      "gold": "K1",
+      "reference": "MEAN(POS(A-MIN(B+C,D))*E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 773,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "兩路合計共用過濾上限，逐日缺口計價後含零值等權平均。能力降至需求以下推高外購，缺水日減需降低外購，同期流量、濾機及水價可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "兩路合計受同一過濾上限約束，逐日計費含零購日。濾能不足增購、用水減少縮小缺口，去年同期流量表與帳單可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q15": {
+      "pair": 4,
+      "side": 0,
+      "issuer": "暮嶼雲端",
+      "gold": "K3",
+      "reference": "PEAK(A*C+B*D)+MEAN(E)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 718,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "先合兩類日費再取峰，另加全季維運均價。兩峰由錯開改同日會增費，唯一最高日轉檔降價可減費，同工作室第二季日帳及時價可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "同日兩費合計取峰，加全日曆日維運均價。錯峰改同峰可增費，唯一最高頁的轉檔降價可減費，第二季用量及報價可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K3",
+        "control": "K3",
+        "diagnostic": "K3"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q16": {
+      "pair": 5,
+      "side": 0,
+      "issuer": "澄谷冷運",
+      "gold": "K4",
+      "reference": "SUM(GE(A,B,GT(C,D,E)))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 760,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "溫升達標且晚點嚴格超限才逐批收費。晚點加劇使單燈變雙燈，放寬容許時數使雙燈轉免驗，第二季簽收、溫控與報價紀錄可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "同批溫升達標且晚點嚴格超限才收費。延誤加劇可新增送驗，放寬時限可免驗，第二季簽收及送驗紀錄可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q17": {
+      "pair": 10,
+      "side": 1,
+      "issuer": "嶺行接駁",
+      "gold": "K4",
+      "reference": "MIN(PEAK(POS(A-B-C))*PEAK(D),SUM(POS(A-B-C)*E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 761,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "缺車峰值乘全季最高包季價，與日租合計擇低。日租仍較低時漲價增加付款，包季較低時增援削峰降低付款，同期調度與逐日報價可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "缺車與包季價分取峰值相乘，再與日租總額擇低。日租勝時租價上調增支，包季勝時加派削峰減支，同期調度及報價可核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q18": {
+      "pair": 2,
+      "side": 1,
+      "issuer": "佑禾家電",
+      "gold": "K4",
+      "reference": "SUM(GT(A,B,E)+POS(A-B-C)*D)",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 716,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "超原時限即收一次追件費，按時費只算展延後超時。展延期內完工可新增追件費，延長展期可減計時費，第二季工單及核准單可重做。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "原限一過收一次追件費，展延後才計時費。準時轉展延內完成會增收，延長展期可減計費時數，第二季工單及核准紀錄可查。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q19": {
+      "pair": 3,
+      "side": 0,
+      "issuer": "同岱工控",
+      "gold": "K4",
+      "reference": "MIN(SUM(A*B),SUM(A*(C+D)+E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 801,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "整包各自加總再擇低，新廠含零叫貨料號驗證費。新廠保持低價時，備用品驗證加費與有量料號運費下降效果相反，第二季標單可核。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "兩廠先算整包再擇低，新廠含零叫貨驗證費。新廠仍勝時備料驗證漲、實購配送降各有反向效果，可查第二季招標及報價。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K4",
+        "control": "K4",
+        "diagnostic": "K4"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    },
+    "Q20": {
+      "pair": 3,
+      "side": 1,
+      "issuer": "同岱工控",
+      "gold": "K1",
+      "reference": "SUM(MIN(A*B,A*(C+D)+E))",
+      "generation": {
+        "ready": false,
+        "hit": false,
+        "equal": 0,
+        "within_budget": true,
+        "issue": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      },
+      "tokens": 753,
+      "votes": {
+        "a": {
+          "fit": 1,
+          "test": 1,
+          "reason": "新廠含逐件配送及整筆驗證費，各料號擇低後加總。舊廠仍勝出的有量料號漲價增加支出，新廠勝出項減驗證費降低支出，第二季標單可查。"
+        },
+        "b": {
+          "fit": 1,
+          "test": 1,
+          "reason": "逐料號比較舊廠到倉款與新廠含運及整筆驗證費後加總。舊廠勝項漲價增支、新廠勝項減驗證費降支，第二季標單可重核。"
+        }
+      },
+      "dual": true,
+      "joint": false,
+      "rank": {
+        "plain": "K1",
+        "control": "K1",
+        "diagnostic": "K1"
+      },
+      "distinct": {
+        "control": 1,
+        "diagnostic": 4
+      }
+    }
+  }
+}

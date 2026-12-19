@@ -2,7 +2,9 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
-**[從事件提出算式，找出會改變方向的反例](research/hypogen2/compiler/README.md)** · 在「財報轉譯」的 Unified Engine，可由模型提案或手動編譯，核對引句、單位和分母，試算不同條款的損益兩平點。八份手寫提案均可重算，1,860 個算術核對值一致。尚未驗證新題自動生成的準確率。[逐題結果](research/hypogen2/compiler/results.json)
+**[20 題獨立盲測｜日期寫法擋住了哪些算式？](research/hypogen2/compiler_blind/isolated/README.md)** · 二十份原稿均通過雙評，但季別展開為日曆日期導致全數退件。修正後用同批原稿重播，20 份可編譯，12 份符合事前的嚴格單位及算式檢查。其餘 8 份的差異是「時」與「小時」。三種排序條件均為 20/20，加入反例未觀察到增益。另見[工單額度反例與開發試驗](research/hypogen2/compiler_blind/README.md)。
+
+**[從事件提出算式，找出會改變方向的反例](research/hypogen2/compiler/README.md)** · 在「財報轉譯」的 Unified Engine，可由模型提案或手動編譯，核對引句、單位和分母，試算不同條款的損益兩平點。八份手寫提案均可重算，1,860 個算術核對值一致。[逐題結果](research/hypogen2/compiler/results.json)
 
 **[換一條結算條款，方向會反過來嗎？](research/hypogen2/settlement/README.md)** · 在「財報轉譯」的 Unified Engine，可依原文建立查核問題，用兩期明細並列條款算法和簡化算法。支援部分電費、補購、退貨抽成及尾款條款，模型呼叫為零。三批封存事件僅 8/320 題可套用。合成試算有 3 例方向相反、2 例簡化算法漏掉變化。尚未做新題盲評。
 
