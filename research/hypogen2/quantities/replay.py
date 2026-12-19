@@ -19,6 +19,7 @@ from research_app import (
     quantity_proofs,
     unified_pool,
 )
+from research_app.enrichment import archived_literal_counts
 
 HERE = Path(__file__).resolve().parent
 RETRY_SHA = "997487d0bdd862e27c754f32fda0af6d4e0efd14"
@@ -181,6 +182,7 @@ def challenge(event, card):
     return counts
 
 
+@archived_literal_counts()
 def evaluate(records, n, retry, diagnostic=None):
     rows, totals, trials = {}, {k: Counter() for k in ("before", "after")}, Counter()
     changed, kept, replaced = {}, [], []

@@ -1,0 +1,674 @@
+{
+  "E01": {
+    "proposal": {
+      "title": "應發場租補貼",
+      "clue": "每段收入必須高於營運門檻才算",
+      "population": "兩期相同範圍的全部場地，含未產生款項者",
+      "grain": "場地",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "營運門檻",
+          "unit": "元",
+          "kind": "row",
+          "quote": "營運門檻"
+        },
+        {
+          "symbol": "B",
+          "label": "夜租款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "夜租款"
+        },
+        {
+          "symbol": "C",
+          "label": "補貼額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "補貼額"
+        },
+        {
+          "symbol": "D",
+          "label": "日租款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "日租款"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(GT(MIN(B,D),A,C))",
+      "unit": "元",
+      "proxy": "SUM(GT(MAX(B,D),A,C))",
+      "proxy_label": "熱門時段達標補貼",
+      "risk": "單段熱租可能掩蓋冷門時段落空",
+      "switch_if": "任一時段超標即可申領",
+      "upper_mechanism": "日間團體客補空檔",
+      "upper_reason": "夜間原已達標的場地新增日間跨線，帶動補貼增加",
+      "lower_mechanism": "夜間活動改白天",
+      "lower_reason": "原先都達標的場地失去夜間資格，補貼縮水",
+      "impact": "若由市集負擔，新增補貼提高費用",
+      "source": "逐場分時租賃與補貼核定簿",
+      "assumption": "核定單價穩定",
+      "confounder": "新場試營運改變場地組成"
+    },
+    "gap": ""
+  },
+  "E02": {
+    "proposal": {
+      "title": "承保理賠總額",
+      "clue": "每筆分得的季度額度均不可流用",
+      "population": "兩期相同範圍的全部工單，含未產生款項者",
+      "grain": "工單",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "季度上限",
+          "unit": "元",
+          "kind": "row",
+          "quote": "季度上限"
+        },
+        {
+          "symbol": "B",
+          "label": "分單上限",
+          "unit": "元",
+          "kind": "row",
+          "quote": "分單上限"
+        },
+        {
+          "symbol": "C",
+          "label": "免賠款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "免賠款"
+        },
+        {
+          "symbol": "D",
+          "label": "工料額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "工料額"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(MIN(A,MIN(B,POS(D-C))))",
+      "unit": "元",
+      "proxy": "MIN(SUM(A),SUM(MIN(B,POS(D-C))))",
+      "proxy_label": "共用季額度理賠",
+      "risk": "零損失工單的閒置額度會錯補大單",
+      "switch_if": "季額度可全體流用",
+      "upper_mechanism": "零件漲價",
+      "upper_reason": "未達雙重上限工單的工料上升，扣免賠後理賠提高",
+      "lower_mechanism": "集中損害",
+      "lower_reason": "損失移往受限工單，其他工單閒置額度使理賠下降",
+      "impact": "若無再保攤回，承保成本隨理賠增加",
+      "source": "逐單理算表和額度分配簿",
+      "assumption": "賠付範圍不變",
+      "confounder": "免賠方案換約"
+    },
+    "gap": ""
+  },
+  "E03": {
+    "proposal": {
+      "title": "實付清運獎勵",
+      "clue": "淨額未達警戒額才發該區完整獎勵",
+      "population": "兩期相同範圍的全部服務區，含未產生款項者",
+      "grain": "服務區",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "警戒額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "警戒額"
+        },
+        {
+          "symbol": "B",
+          "label": "獎勵額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "獎勵額"
+        },
+        {
+          "symbol": "C",
+          "label": "調整款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "調整款"
+        },
+        {
+          "symbol": "D",
+          "label": "清運款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "清運款"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(GT(A,D+C,B))",
+      "unit": "元",
+      "proxy": "SUM(GT(A,D,B))",
+      "proxy_label": "只按原清運款核獎",
+      "risk": "漏算追加款使超線區仍領獎",
+      "switch_if": "調整款不列入清運額",
+      "upper_mechanism": "路線縮短降低支出",
+      "upper_reason": "更多區域的總款低於警戒值，增加獎勵",
+      "lower_mechanism": "追加清運積壓物",
+      "lower_reason": "追加款使原合格區碰線失格，發放額減少",
+      "impact": "由清運方獲獎時增加收入",
+      "source": "服務區清運帳與獎勵撥款表",
+      "assumption": "警戒與獎額固定",
+      "confounder": "服務範圍重劃"
+    },
+    "gap": ""
+  },
+  "E04": {
+    "proposal": {
+      "title": "逐站結清實收",
+      "clue": "兩類收付可通用，合併後仍有結餘才收錢",
+      "population": "兩期相同範圍的全部轉運站，含未產生款項者",
+      "grain": "轉運站",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "站務抵用額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "站務抵用額"
+        },
+        {
+          "symbol": "B",
+          "label": "裝載費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "裝載費"
+        },
+        {
+          "symbol": "C",
+          "label": "站務費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "站務費"
+        },
+        {
+          "symbol": "D",
+          "label": "回程抵用額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "回程抵用額"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(POS(B+C-A-D))",
+      "unit": "元",
+      "proxy": "POS(SUM(B+C)-SUM(A+D))",
+      "proxy_label": "全網一次結清",
+      "risk": "餘額跨站挪用會低估應收",
+      "switch_if": "合約改准跨站抵用",
+      "upper_mechanism": "改線帶入付費貨源",
+      "upper_reason": "原有正結餘站新增裝載費大於新增抵用，總收增加",
+      "lower_mechanism": "回程配載更密集",
+      "lower_reason": "新增抵用集中流向應收站且超過費用增量，總收減少",
+      "impact": "站務成本固定時實收增加提高貢獻",
+      "source": "逐站裝載、站務及抵用結清簿",
+      "assumption": "費率與關帳時點相同",
+      "confounder": "客戶付款展期"
+    },
+    "gap": ""
+  },
+  "E05": {
+    "proposal": {
+      "title": "劇場應付演出費",
+      "clue": "退款只減少分成方案，買斷方案不受影響",
+      "population": "兩期相同範圍的全部巡演團，含未產生款項者",
+      "grain": "巡演團",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "會員分成",
+          "unit": "元",
+          "kind": "row",
+          "quote": "會員分成"
+        },
+        {
+          "symbol": "B",
+          "label": "票房分成",
+          "unit": "元",
+          "kind": "row",
+          "quote": "票房分成"
+        },
+        {
+          "symbol": "C",
+          "label": "退回額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "退回額"
+        },
+        {
+          "symbol": "D",
+          "label": "買斷報價",
+          "unit": "元",
+          "kind": "row",
+          "quote": "買斷報價"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(MAX(MAX(A-B,B-A)-C,D))",
+      "unit": "元",
+      "proxy": "SUM(MAX(MAX(A-B,B-A),D)-C)",
+      "proxy_label": "擇優後統扣退款",
+      "risk": "錯扣買斷報價會少估支付額",
+      "switch_if": "退款可自兩種方案扣除",
+      "upper_mechanism": "票房旺季客源擴張",
+      "upper_reason": "票房強勢團的差額擴大並超過買斷，應付上升",
+      "lower_mechanism": "會員分流一般售票",
+      "lower_reason": "分成趨近使原本高於買斷的支付下降",
+      "impact": "其他成本固定時演出費增加壓縮劇場收益",
+      "source": "各團分成、退票和買斷結算表",
+      "assumption": "買斷價格不變",
+      "confounder": "臨時更換演出團"
+    },
+    "gap": ""
+  },
+  "E06": {
+    "proposal": {
+      "title": "展務淨分紅",
+      "clue": "費用超過免扣額的部分才能扣，分紅至多扣至零",
+      "population": "兩期相同範圍的全部策展組，含未產生款項者",
+      "grain": "策展組",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "免扣額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "免扣額"
+        },
+        {
+          "symbol": "B",
+          "label": "線上分紅",
+          "unit": "元",
+          "kind": "row",
+          "quote": "線上分紅"
+        },
+        {
+          "symbol": "C",
+          "label": "展售分紅",
+          "unit": "元",
+          "kind": "row",
+          "quote": "展售分紅"
+        },
+        {
+          "symbol": "D",
+          "label": "應扣費用",
+          "unit": "元",
+          "kind": "row",
+          "quote": "應扣費用"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(POS(MIN(B,C)-POS(D-A)))",
+      "unit": "元",
+      "proxy": "SUM(POS(MIN(B,C)-D))",
+      "proxy_label": "全額扣費分紅",
+      "risk": "將免扣範圍當作支出扣回會低估分紅",
+      "switch_if": "取消免扣額",
+      "upper_mechanism": "線上引流改善弱通路",
+      "upper_reason": "原本較小的線上分紅增加，在有效扣費不變下提高淨額",
+      "lower_mechanism": "展場服務採購成本升高",
+      "lower_reason": "超過免扣額的費用增加，正分紅組被多扣",
+      "impact": "由主辦方負擔時增加分紅費用",
+      "source": "逐組通路分紅和費用結清表",
+      "assumption": "兩通路使用相同結算期",
+      "confounder": "例外減免核准時點"
+    },
+    "gap": ""
+  },
+  "E07": {
+    "proposal": {
+      "title": "達標應收加價",
+      "clue": "與緩衝額相同視作超標",
+      "population": "兩期相同範圍的全部機房，含未產生款項者",
+      "grain": "機房",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "緩衝額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "緩衝額"
+        },
+        {
+          "symbol": "B",
+          "label": "加價款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "加價款"
+        },
+        {
+          "symbol": "C",
+          "label": "平時費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "平時費"
+        },
+        {
+          "symbol": "D",
+          "label": "尖時費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "尖時費"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(GE(MAX(C-D,D-C),A,B))",
+      "unit": "元",
+      "proxy": "SUM(GE(D-C,A,B))",
+      "proxy_label": "只看尖時超出額",
+      "risk": "移峰過度使平時費反超也能觸發加價",
+      "switch_if": "只針對尖時高於平時計價",
+      "upper_mechanism": "負載集中轉移",
+      "upper_reason": "平時費反向拉開差距，新增符合條件的加價使總額增加",
+      "lower_mechanism": "排程分散尖峰",
+      "lower_reason": "原超標機房兩時段費差降至緩衝額以下，加價消失",
+      "impact": "若可全額收回，加價提高收入",
+      "source": "機房分時帳單與加價實收簿",
+      "assumption": "緩衝條件穩定且加價均回收",
+      "confounder": "不同時段牌價調整"
+    },
+    "gap": ""
+  },
+  "E08": {
+    "proposal": {
+      "title": "授權淨入帳",
+      "clue": "先依保底補足認列分帳，平台再扣協銷款，允許負數",
+      "population": "兩期相同範圍的全部授權區，含未產生款項者",
+      "grain": "授權區",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "重播分帳",
+          "unit": "元",
+          "kind": "row",
+          "quote": "重播分帳"
+        },
+        {
+          "symbol": "B",
+          "label": "協銷扣款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "協銷扣款"
+        },
+        {
+          "symbol": "C",
+          "label": "季保底",
+          "unit": "元",
+          "kind": "row",
+          "quote": "季保底"
+        },
+        {
+          "symbol": "D",
+          "label": "首播分帳",
+          "unit": "元",
+          "kind": "row",
+          "quote": "首播分帳"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(MAX(A+D,C)-B)",
+      "unit": "元",
+      "proxy": "SUM(MAX(A+D-B,C))",
+      "proxy_label": "扣協銷後保底",
+      "risk": "將保底當成實收下限，高估協銷負擔較大地區",
+      "switch_if": "平台對扣款後的淨額保底",
+      "upper_mechanism": "熱門首播拉動觀影",
+      "upper_reason": "分帳突破保底的增量高於新增扣款，淨收入提高",
+      "lower_mechanism": "推廣依賴折扣",
+      "lower_reason": "保底區分帳未突破但協銷費增加，淨入帳減少",
+      "impact": "授權收入按淨額入帳時改變營收",
+      "source": "分區分帳與平台扣補款單",
+      "assumption": "保底與幣別可比",
+      "confounder": "匯率變動"
+    },
+    "gap": ""
+  },
+  "E09": {
+    "proposal": {
+      "title": "媒體整季淨撥款",
+      "clue": "最低撥款合計只保護扣費前的投放款",
+      "population": "兩期相同範圍的全部媒體版位，含未產生款項者",
+      "grain": "媒體版位",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "長約款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "長約款"
+        },
+        {
+          "symbol": "B",
+          "label": "通路費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "通路費"
+        },
+        {
+          "symbol": "C",
+          "label": "快閃款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "快閃款"
+        },
+        {
+          "symbol": "D",
+          "label": "最低撥款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "最低撥款"
+        }
+      ],
+      "constraints": [],
+      "formula": "MAX(SUM(A+C),SUM(D))-SUM(B)",
+      "unit": "元",
+      "proxy": "SUM(MAX(A+C,D)-B)",
+      "proxy_label": "逐版位最低撥款",
+      "risk": "弱版位被單獨補足會造成額外撥款",
+      "switch_if": "最低撥款逐版位保障",
+      "upper_mechanism": "快閃填補剩餘庫存",
+      "upper_reason": "總投放超過最低額且增量大於通路費增量，淨撥款增加",
+      "lower_mechanism": "投放轉向高費率通路",
+      "lower_reason": "投放未超最低保障而通路費上升，淨撥款降低",
+      "impact": "媒體若按淨額認列，撥款增加帶動收入",
+      "source": "全季版位投放與媒體撥款總表",
+      "assumption": "最低撥款合計不變",
+      "confounder": "跨季調帳"
+    },
+    "gap": ""
+  },
+  "E10": {
+    "proposal": {
+      "title": "應退超額佣金",
+      "clue": "回沖先抵限時佣金，抵完為零，剩下不能扣常態佣金",
+      "population": "兩期相同範圍的全部寄售櫃，含未產生款項者",
+      "grain": "寄售櫃",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "回沖款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "回沖款"
+        },
+        {
+          "symbol": "B",
+          "label": "限時佣金",
+          "unit": "元",
+          "kind": "row",
+          "quote": "限時佣金"
+        },
+        {
+          "symbol": "C",
+          "label": "超額上限",
+          "unit": "元",
+          "kind": "row",
+          "quote": "超額上限"
+        },
+        {
+          "symbol": "D",
+          "label": "常態佣金",
+          "unit": "元",
+          "kind": "row",
+          "quote": "常態佣金"
+        }
+      ],
+      "constraints": [],
+      "formula": "POS(SUM(D+POS(B-A))-SUM(C))",
+      "unit": "元",
+      "proxy": "POS(SUM(D+B-A)-SUM(C))",
+      "proxy_label": "合併後全額回沖",
+      "risk": "限時佣金不足時錯用常態佣金或別櫃吸收回沖",
+      "switch_if": "回沖可跨櫃且跨佣金類別",
+      "upper_mechanism": "高佣常態品放量",
+      "upper_reason": "佣金結餘突破總上限，應退增加",
+      "lower_mechanism": "限時活動退貨集中",
+      "lower_reason": "原有超額下，仍能抵用的回沖變多，應退縮小",
+      "impact": "若沖減已認列佣金，退回增加壓低收入",
+      "source": "各櫃分類佣金與總部退款明細",
+      "assumption": "封頂政策固定",
+      "confounder": "跨期退貨延後認列"
+    },
+    "gap": ""
+  },
+  "E11": {
+    "proposal": {
+      "title": "倉租現金支出",
+      "clue": "先對各棚套用其上限，再扣整季回運抵扣合計",
+      "population": "兩期相同範圍的全部貨棚，含未產生款項者",
+      "grain": "貨棚",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "結算上限",
+          "unit": "元",
+          "kind": "row",
+          "quote": "結算上限"
+        },
+        {
+          "symbol": "B",
+          "label": "延存費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "延存費"
+        },
+        {
+          "symbol": "C",
+          "label": "在倉費",
+          "unit": "元",
+          "kind": "row",
+          "quote": "在倉費"
+        },
+        {
+          "symbol": "D",
+          "label": "回運抵扣",
+          "unit": "元",
+          "kind": "row",
+          "quote": "回運抵扣"
+        }
+      ],
+      "constraints": [],
+      "formula": "POS(SUM(MIN(B+C,A))-SUM(D))",
+      "unit": "元",
+      "proxy": "SUM(POS(MIN(B+C,A)-D))",
+      "proxy_label": "棚內抵扣至零",
+      "risk": "把可共用的回運額限制在棚內會高估付款",
+      "switch_if": "回運只能抵同棚費用",
+      "upper_mechanism": "庫存滯留",
+      "upper_reason": "尚未封頂的貨棚增加延存費，淨支出增加",
+      "lower_mechanism": "回運調度改善",
+      "lower_reason": "新增抵扣超過有效租金增量，使正支出下降",
+      "impact": "由承租人列作當期費用時增加負擔",
+      "source": "各棚租費和季度回運抵扣結算單",
+      "assumption": "未產生新的付款寬限期",
+      "confounder": "租約上限調整"
+    },
+    "gap": ""
+  },
+  "E12": {
+    "proposal": {
+      "title": "維運客戶淨付",
+      "clue": "耗材併入服務款後才能扣掉自負額，扣至零為止",
+      "population": "兩期相同範圍的全部維運點，含未產生款項者",
+      "grain": "維運點",
+      "window": "季初至季末依發生期歸批，待各項款額對帳結清",
+      "baseline": "去年同季原班母體以本條款重算",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "維護款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "維護款"
+        },
+        {
+          "symbol": "B",
+          "label": "巡檢款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "巡檢款"
+        },
+        {
+          "symbol": "C",
+          "label": "自負額",
+          "unit": "元",
+          "kind": "row",
+          "quote": "自負額"
+        },
+        {
+          "symbol": "D",
+          "label": "耗材款",
+          "unit": "元",
+          "kind": "row",
+          "quote": "耗材款"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(POS(MIN(A,B)+D-C))",
+      "unit": "元",
+      "proxy": "SUM(POS(MIN(A,B)-C)+D)",
+      "proxy_label": "先抵服務再加耗材",
+      "risk": "剩餘自負額可抵耗材，分開處理會高估實付",
+      "switch_if": "耗材必須全額另付",
+      "upper_mechanism": "耗材更換頻繁",
+      "upper_reason": "已超出自負額的點位多付耗材款，支出增加",
+      "lower_mechanism": "巡檢自動化",
+      "lower_reason": "較低的巡檢款縮減，使原有正額點位少付",
+      "impact": "耗材和服務直接費用化時影響成本",
+      "source": "逐點維護巡檢收據與耗材核銷單",
+      "assumption": "自負額政策穩定",
+      "confounder": "維運點啟停"
+    },
+    "gap": ""
+  }
+}

@@ -1,6 +1,8 @@
 """V21: one optional, additive pass. Originals and computed financial rows stay authoritative."""
 
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from hashlib import sha256
 import json
 import re
@@ -104,9 +106,45 @@ _NUMBER = re.compile(
 )
 
 
+# In Traditional Chinese 零件 can mean either components or a count of zero.
+# Only discard a standalone match in a narrow component collocation. An explicit
+# count cue takes precedence. Apply the same test to evidence and to claims.
+_PART_TERM = re.compile(
+    r"價格|漲價|降價|報價|單價|單位成本|成本|供應|短缺|缺貨|庫存|採購|製造|耗用|損耗|廠"
+)
+_COUNT_CUE = re.compile(
+    r"(?:[0-9〇零一二三四五六七八九十百千萬億兆兩=<>≤≥]|為|合計|共計|總計|達|剩|共|僅|"
+    r"等於|降至|減至|增至|截至|不超過|數量|件數|售出|交付量|出貨量)[: ]*$"
+)
+
+
+_ARCHIVED_LITERAL_COUNTS = ContextVar("archived_literal_counts", default=False)
+
+
+@contextmanager
+def archived_literal_counts():
+    """Replay the historical count tokenizer in this context only."""
+    token = _ARCHIVED_LITERAL_COUNTS.set(True)
+    try:
+        yield
+    finally:
+        _ARCHIVED_LITERAL_COUNTS.reset(token)
+
+
+def _component_noun(match):
+    if match[0] != "零件" or not _PART_TERM.match(match.string, match.end()):
+        return False
+    prefix = match.string[max(0, match.start() - 16) : match.start()]
+    return not _COUNT_CUE.search(prefix)
+
+
 def literal_numbers(text):
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalize("NFKC", text).replace("−", "-"))
-    return {re.sub(r"\s+", "", m.group()).lower() for m in _NUMBER.finditer(text)}
+    return {
+        re.sub(r"\s+", "", m.group()).lower()
+        for m in _NUMBER.finditer(text)
+        if _ARCHIVED_LITERAL_COUNTS.get() or not _component_noun(m)
+    }
 
 
 def numbers(text):

@@ -1,0 +1,1260 @@
+{
+  "summary": {
+    "catalog_checks": 11664,
+    "open": {
+      "n": 12,
+      "compiled": 11,
+      "correct": 11,
+      "equal_invoices": 5500
+    },
+    "all": {
+      "n": 24,
+      "before": 24,
+      "after": 24,
+      "fixed": 0,
+      "spoiled": 0,
+      "switched": 0
+    },
+    "control": {
+      "n": 12,
+      "before": 12,
+      "after": 12,
+      "fixed": 0,
+      "spoiled": 0,
+      "switched": 0
+    },
+    "diagnostic": {
+      "n": 12,
+      "before": 12,
+      "after": 12,
+      "fixed": 0,
+      "spoiled": 0,
+      "switched": 0
+    },
+    "paired": {
+      "blocks": 12,
+      "effect_percentage_points": 0.0,
+      "sign_flip_two_sided": 1.0
+    },
+    "uniform_prior_truthful_invoice_only": {
+      "none": 0.25,
+      "random": 0.550553,
+      "one": 0.979167,
+      "two": 1.0
+    }
+  },
+  "generation": {
+    "E01": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(GT(MIN(B,D),A,C))",
+      "proxy": "SUM(GT(MAX(B,D),A,C))",
+      "stress": "missed"
+    },
+    "E02": {
+      "compiled": false,
+      "hit": false,
+      "equal": 0,
+      "error": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+    },
+    "E03": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(GT(A,(D+C),B))",
+      "proxy": "SUM(GT(A,D,B))",
+      "stress": "missed"
+    },
+    "E04": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(POS((((B+C)-A)-D)))",
+      "proxy": "POS((SUM((B+C))-SUM((A+D))))",
+      "stress": "missed"
+    },
+    "E05": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(MAX((MAX((A-B),(B-A))-C),D))",
+      "proxy": "SUM((MAX(MAX((A-B),(B-A)),D)-C))",
+      "stress": "missed"
+    },
+    "E06": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(POS((MIN(B,C)-POS((D-A)))))",
+      "proxy": "SUM(POS((MIN(B,C)-D)))",
+      "stress": "missed"
+    },
+    "E07": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(GE(MAX((C-D),(D-C)),A,B))",
+      "proxy": "SUM(GE((D-C),A,B))",
+      "stress": "missed"
+    },
+    "E08": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM((MAX((A+D),C)-B))",
+      "proxy": "SUM(MAX(((A+D)-B),C))",
+      "stress": "missed"
+    },
+    "E09": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "(MAX(SUM((A+C)),SUM(D))-SUM(B))",
+      "proxy": "SUM((MAX((A+C),D)-B))",
+      "stress": "missed"
+    },
+    "E10": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "POS((SUM((D+POS((B-A))))-SUM(C)))",
+      "proxy": "POS((SUM(((D+B)-A))-SUM(C)))",
+      "stress": "missed"
+    },
+    "E11": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "POS((SUM(MIN((B+C),A))-SUM(D)))",
+      "proxy": "SUM(POS((MIN((B+C),A)-D)))",
+      "stress": "missed"
+    },
+    "E12": {
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(POS(((MIN(A,B)+D)-C)))",
+      "proxy": "SUM((POS((MIN(A,B)-C))+D))",
+      "stress": "missed"
+    }
+  },
+  "ranking": {
+    "R01": {
+      "family": "雲弦算力",
+      "arm": "diagnostic",
+      "gold": "K3",
+      "before": "K3",
+      "after": "K3",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            2,
+            2,
+            4,
+            0
+          ],
+          [
+            6,
+            8,
+            5,
+            6
+          ],
+          [
+            2,
+            7,
+            5,
+            6
+          ]
+        ],
+        "values": {
+          "K1": "10",
+          "K2": "14",
+          "K3": "0",
+          "K4": "4"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "413/838",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R02": {
+      "family": "庭霧清運",
+      "arm": "control",
+      "gold": "K2",
+      "before": "K2",
+      "after": "K2",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            2,
+            1,
+            2,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "2",
+          "K2": "2",
+          "K3": "2",
+          "K4": "2"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "983/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R03": {
+      "family": "苔泉設備",
+      "arm": "diagnostic",
+      "gold": "K2",
+      "before": "K2",
+      "after": "K2",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            3,
+            3,
+            1,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "4",
+          "K2": "5",
+          "K3": "3",
+          "K4": "6"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "336/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R04": {
+      "family": "杉橋場租",
+      "arm": "diagnostic",
+      "gold": "K2",
+      "before": "K2",
+      "after": "K2",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            0,
+            2
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "3",
+          "K3": "2",
+          "K4": "0"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "897/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R05": {
+      "family": "飛隼理貨",
+      "arm": "diagnostic",
+      "gold": "K3",
+      "before": "K3",
+      "after": "K3",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            3,
+            6,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            5,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "3",
+          "K2": "0",
+          "K3": "1",
+          "K4": "5"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "267/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R06": {
+      "family": "牧月劇場",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            9,
+            5,
+            0,
+            7
+          ],
+          [
+            2,
+            1,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "11",
+          "K2": "11",
+          "K3": "11",
+          "K4": "11"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "1391/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R07": {
+      "family": "紗嶼展務",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "1",
+          "K3": "1",
+          "K4": "1"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "350/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R08": {
+      "family": "拓灣堆存",
+      "arm": "control",
+      "gold": "K4",
+      "before": "K4",
+      "after": "K4",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            2,
+            2,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "288/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R09": {
+      "family": "雲弦算力",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "214/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R10": {
+      "family": "紗嶼展務",
+      "arm": "diagnostic",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            5,
+            5,
+            1,
+            2
+          ],
+          [
+            1,
+            3,
+            3,
+            5
+          ]
+        ],
+        "values": {
+          "K1": "8",
+          "K2": "6",
+          "K3": "7",
+          "K4": "3"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "1401/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R11": {
+      "family": "岑川分售",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "227/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R12": {
+      "family": "庭霧清運",
+      "arm": "diagnostic",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "3",
+          "K2": "1",
+          "K3": "0",
+          "K4": "2"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "481/998",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R13": {
+      "family": "稜窗廣告",
+      "arm": "diagnostic",
+      "gold": "K2",
+      "before": "K2",
+      "after": "K2",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "2",
+          "K2": "2",
+          "K3": "0",
+          "K4": "1"
+        }
+      },
+      "distinct": 3,
+      "invoice_if_truthful": {
+        "random": "254/499",
+        "one": "3/4",
+        "two": "1",
+        "followup": {
+          "columns": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "values": {
+            "K1": "1",
+            "K2": "2",
+            "K3": "1",
+            "K4": "2"
+          }
+        }
+      }
+    },
+    "R14": {
+      "family": "蘭峽修護",
+      "arm": "diagnostic",
+      "gold": "K4",
+      "before": "K4",
+      "after": "K4",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            3,
+            0,
+            6,
+            0
+          ],
+          [
+            1,
+            6,
+            7,
+            8
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "0",
+          "K3": "4",
+          "K4": "3"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "173/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R15": {
+      "family": "澄港授權",
+      "arm": "diagnostic",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "2",
+          "K2": "1",
+          "K3": "3",
+          "K4": "4"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "1467/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R16": {
+      "family": "岑川分售",
+      "arm": "diagnostic",
+      "gold": "K3",
+      "before": "K3",
+      "after": "K3",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            7,
+            0,
+            6,
+            1
+          ],
+          [
+            1,
+            3,
+            7,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "5",
+          "K2": "0",
+          "K3": "2",
+          "K4": "7"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "227/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R17": {
+      "family": "牧月劇場",
+      "arm": "diagnostic",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            2
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "2",
+          "K3": "0",
+          "K4": "3"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "346/499",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R18": {
+      "family": "杉橋場租",
+      "arm": "control",
+      "gold": "K3",
+      "before": "K3",
+      "after": "K3",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            2,
+            1
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "903/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R19": {
+      "family": "拓灣堆存",
+      "arm": "diagnostic",
+      "gold": "K2",
+      "before": "K2",
+      "after": "K2",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            4,
+            6,
+            3,
+            0
+          ],
+          [
+            3,
+            5,
+            6,
+            5
+          ]
+        ],
+        "values": {
+          "K1": "8",
+          "K2": "4",
+          "K3": "2",
+          "K4": "1"
+        }
+      },
+      "distinct": 4,
+      "invoice_if_truthful": {
+        "random": "1127/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R20": {
+      "family": "飛隼理貨",
+      "arm": "control",
+      "gold": "K3",
+      "before": "K3",
+      "after": "K3",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "1051/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R21": {
+      "family": "蘭峽修護",
+      "arm": "control",
+      "gold": "K4",
+      "before": "K4",
+      "after": "K4",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "0",
+          "K2": "0",
+          "K3": "0",
+          "K4": "0"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "693/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R22": {
+      "family": "稜窗廣告",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "1",
+          "K3": "1",
+          "K4": "1"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "1015/1996",
+        "one": "3/4",
+        "two": "1",
+        "followup": {
+          "columns": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "values": {
+            "K1": "1",
+            "K2": "1",
+            "K3": "2",
+            "K4": "2"
+          }
+        }
+      }
+    },
+    "R23": {
+      "family": "苔泉設備",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "1",
+          "K2": "1",
+          "K3": "1",
+          "K4": "1"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "1305/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    },
+    "R24": {
+      "family": "澄港授權",
+      "arm": "control",
+      "gold": "K1",
+      "before": "K1",
+      "after": "K1",
+      "pre": 1,
+      "post": 1,
+      "example": {
+        "columns": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "rows": [
+          [
+            0,
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ]
+        ],
+        "values": {
+          "K1": "2",
+          "K2": "2",
+          "K3": "2",
+          "K4": "2"
+        }
+      },
+      "distinct": 1,
+      "invoice_if_truthful": {
+        "random": "1467/1996",
+        "one": "1",
+        "two": "1",
+        "followup": null
+      }
+    }
+  }
+}

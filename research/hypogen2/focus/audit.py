@@ -14,10 +14,12 @@ from research.hypogen2.p4.design import (
 )
 from research_app import adaptive_selection as adaptive
 from research_app import contrast, economic_focus, unified_pool
+from research_app.enrichment import archived_literal_counts
 
 from .design import HERE, LIMITS, PROMPTS, RUBRIC, WRITERS, emit, manifest, packets
 
 
+@archived_literal_counts()
 def replay(event, arm, raw, *, calendar=False):
     report = {
         "target": event["issuer"],

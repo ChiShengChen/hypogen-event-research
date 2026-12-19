@@ -310,7 +310,65 @@ def _scenarios(program):
                             yield rows
 
 
-def stress(program):
+def _key(rows):
+    return tuple(tuple(sorted(row.items())) for row in rows)
+
+
+def _exchange(program, seen, tested):
+    """Hold each column's multiset fixed, changing only one column's pairing.
+
+    Enumerate complementary rows on a few small grids. A one-bit flip exchanges
+    one field between the two rows. Check feasibility after each exchange too.
+    The grid shares both its evaluation budget and cache with the first pass.
+    """
+    keys = sorted(program.row)
+    fixed = {
+        **program.constants,
+        **{k: Fraction(i + 2) for i, k in enumerate(sorted(program.shared))},
+    }
+    result = {"status": "unresolved", "tested": tested, "search": "exchange"}
+    for lo, hi in ((0, 1), (1, 2), (0, 3), (1, 3)):
+        past = {}
+        for mask in range(1 << len(keys)):
+            rows = [dict(fixed), dict(fixed)]
+            for i, key in enumerate(keys):
+                side = (mask >> i) & 1
+                rows[side][key] = Fraction(hi)
+                rows[1 - side][key] = Fraction(lo)
+            if not all(program.feasible(r) for r in rows):
+                continue
+            index = _key(rows)
+            if index not in seen:
+                if len(seen) >= 1024:
+                    return result
+                seen[index] = _measure(program, rows)
+                result["tested"] += int(seen[index] is not None)
+            pair = seen[index]
+            if pair is None:
+                continue
+            past[mask] = pair
+            for i, key in enumerate(keys):
+                other = past.get(mask ^ (1 << i))
+                if not other:
+                    continue
+                if other[1] == pair[1] and other[2] != pair[2]:
+                    return _witness("missed", result["tested"], other, pair) | {
+                        "search": "exchange",
+                        "exchanged": key,
+                    }
+    return result
+
+
+def _measure(program, rows):
+    try:
+        y = evaluate(program.primary, rows)
+        x = evaluate(program.proxy, rows)
+    except EarningsError:
+        return None
+    return rows, x, y
+
+
+def stress(program, *, exchange=True):
     """Find a changing target at constant proxy, or a strict reversal.
 
     Group by identical row count. All shared parameters are kept fixed.
@@ -318,23 +376,20 @@ def stress(program):
     """
     by_proxy = {}
     by_target = {}
-    seen = set()
+    seen = {}
     missed = vanished = opposite = size = None
     tested = 0
     for rows in _scenarios(program):
-        key = tuple(tuple(sorted(row.items())) for row in rows)
+        key = _key(rows)
         if key in seen or not all(program.feasible(r) for r in rows):
             continue
         if len(seen) >= 1024:
             break
-        seen.add(key)
-        try:
-            y = evaluate(program.primary, rows)
-            x = evaluate(program.proxy, rows)
-        except EarningsError:
+        pair = seen[key] = _measure(program, rows)
+        if pair is None:
             continue
         tested += 1
-        pair = (rows, x, y)
+        _, x, y = pair
         n = len(rows)
         other = by_proxy.setdefault((n, x), pair)
         if other[2] != y and not missed:
@@ -368,6 +423,8 @@ def stress(program):
     ):
         if pair:
             return _witness(status, tested, *pair)
+    if exchange and len(program.row) > 1 and len(seen) < 1024:
+        return _exchange(program, seen, tested)
     return {"status": "unresolved", "tested": tested}
 
 
