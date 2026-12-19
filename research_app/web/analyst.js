@@ -1,3 +1,4 @@
+import { renderCoverage } from "./coverage.js?v=1";
 // Local, revision-scoped drafts. Requests that can use a model require a separate opt-in.
 const statuses = { draft: "草稿", reviewed: "已覆核", changes_requested: "退回修改", approved_internal: "已內部核准" };
 export function suggestedFocus(report) {
@@ -161,6 +162,7 @@ export function renderAnalyst(parent, { report, node, request, config, initialNo
         show(await submit(url + "/signoffs", { decision: decision.value, conflict_check: conflict.value, note: note.value }, token));
       });
     }
+    renderCoverage(view, { entry, url, block, fold, select, input, hint, button, request, perform });
     const frame = block(view, "iframe", "an-paper");
     frame.title = "分析師研報全文";
     frame.setAttribute("sandbox", "allow-same-origin allow-popups allow-popups-to-escape-sandbox");
