@@ -1,3 +1,5 @@
+import { activeQuestions } from "./receipt-discrimination.js?v=1";
+
 // The model can propose clauses. Only the stateless planner sees receipt inputs.
 const states = {
   ask: "請查一張結清單",
@@ -244,6 +246,7 @@ export function receiptInquiry(parent, url, ui) {
         button(split, "兩次自由補提 · 兩次模型呼叫", () => load("double"));
       }
       const output = status(tools);
+      activeQuestions(card, url, ui, proposal, busy);
       const order = ["匿名單號", ...proposal.fields.map(f => f.symbol + " " + f.label + "（" + f.unit + "）")];
       head.replaceChildren(node("h3", "貼入已知明細，先不填總額"), node("p", order.join(" → ")),
         note("相同單號的多列會合併計算。最多十二批，每批一百列。請勿使用千分位或四捨五入。若改過欄位，請重新核對每列順序。"));
@@ -257,21 +260,22 @@ export function receiptInquiry(parent, url, ui) {
     busy(true);
     try {
       if (!complete.checked) throw Error("請先確認明細和條款。");
-      const data = await request(url + "/plan", {
+      const context = {
         proposal, batches: readRows(rows.value, proposal.fields), complete: true, readings: next,
         budget: Number(budget.value), cross_check: !guard.disabled && guard.checked,
-      });
+      };
+      const data = await request(url + "/plan", context);
       readings = next;
       start.hidden = true;
       issues.replaceChildren();
-      render(data);
+      render(data, context);
     } catch (e) {
       error(issues, e);
       if (!next.length && e.message.includes("各候選金額")) issues.append(note("請用「逐式檢查明細」找出需要核對的算法和單號。"));
     }
     finally { busy(false); }
   }
-  function render(data) {
+  function render(data, context) {
     answerArea.replaceChildren();
     const card = box(answerArea, "unified-card");
     const title = node("h3", states[data.status]);
@@ -316,6 +320,9 @@ export function receiptInquiry(parent, url, ui) {
         note("這是合成例子，未讀取額外單據。請先核實合約允許這組明細。回覆不會自動計入查證。"));
       const detail = fold(boxForQuestion, "查看試算 · " + follow.candidates + " 個算法有 " + follow.distinct + " 種金額");
       detail.append(fields(Object.entries(follow.predictions).map(([k, v]) => [k, v + " 元"])));
+    }
+    if (readings.length && data.active.length && (data.active.length > 1 || !data.next)) {
+      activeQuestions(card, url, ui, context, busy, data.active.length === 1);
     }
     const query = data.next;
     const action = box(card, null, "fieldset");
