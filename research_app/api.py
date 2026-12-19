@@ -15,7 +15,8 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import mechanism_compiler, receipt_alternatives, receipt_boundary, receipt_inquiry, settlement, settlement_math
+from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight
+from . import settlement, settlement_math
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
@@ -287,9 +288,22 @@ def create_app(store=None, adapter=None):
                        db: Annotated[Store, Depends(storage)], engine: Annotated[object, Depends(generator)]):
         return receipt_alternatives.extend(db.revision(id, v), body, engine)
 
+    @app.post(unified_path + "/receipts/discover")
+    def receipt_discover(id: str, v: int, body: receipt_alternatives.Candidates, db: Annotated[Store, Depends(storage)]):
+        return receipt_discovery.audit(db.revision(id, v), body)
+
+    @app.post(unified_path + "/receipts/guided")
+    def receipt_guided(id: str, v: int, body: receipt_inquiry.Proposal,
+                       db: Annotated[Store, Depends(storage)], engine: Annotated[object, Depends(generator)]):
+        return receipt_discovery.guided(db.revision(id, v), body, engine)
+
+    @app.post(unified_path + "/receipts/preflight")
+    def receipt_preflight_check(id: str, v: int, body: receipt_preflight.Check, db: Annotated[Store, Depends(storage)]):
+        return receipt_preflight.inspect(db.revision(id, v), body)
+
     @app.post(unified_path + "/receipts/plan")
     def receipt_plan(id: str, v: int, body: receipt_alternatives.Inquiry, db: Annotated[Store, Depends(storage)]):
-        return receipt_boundary.plan(db.revision(id, v), body)
+        return receipt_discovery.inspect(db.revision(id, v), body)
 
     @app.post(unified_path + "/compiler")
     def compiler_generate(id: str, v: int, body: mechanism_compiler.Generate,

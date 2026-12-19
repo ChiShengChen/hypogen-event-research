@@ -36,7 +36,7 @@ export function receiptInquiry(parent, url, ui) {
   const { node, fields, fold, button, entry, note, status, box, error, check, request } = ui;
   const panel = fold(parent, "條款沒寫清楚 · 該查哪一張結清單？");
   panel.append(note("先提出可能的計法，再從已結清且適用相同條款的歷史批次中，自動挑選最能排除歧義的單據。可先單獨取得查證問題。"),
-    note("首稿只送本版公告、公司及期間。選用補提時另送目標、欄位和候選算式。明細及回覆只送到工作台計算，重新整理即清空。"));
+    note("首稿只送本版公告、公司及期間。補提時另送目標、欄位和候選算式。選用引導補提時也會送出試算公式。明細及回覆只送到工作台計算，重新整理即清空。"));
   const form = box(panel, null, "fieldset");
   const feedback = status(panel);
   const proposalView = box(panel);
@@ -63,11 +63,14 @@ export function receiptInquiry(parent, url, ui) {
   const answerArea = status(panel);
   const issues = status(panel);
   const start = box(work);
+  const checks = status(start);
+  button(start, "逐式檢查明細 · 不查結清金額", preflight);
   button(start, "選擇下一張結清單", () => submit([]));
   function reset() {
     start.hidden = false;
     complete.checked = false;
     readings = [];
+    checks.replaceChildren();
     answerArea.replaceChildren();
     issues.replaceChildren();
   }
@@ -84,10 +87,88 @@ export function receiptInquiry(parent, url, ui) {
     reset();
   };
   function busy(value) {
-    pending = form.disabled = work.disabled = value;
-    for (const el of answerArea.querySelectorAll("fieldset")) el.disabled = value;
+    pending = value;
+    for (const el of panel.querySelectorAll("fieldset")) el.disabled = value;
   }
-  async function load(mode) {
+  async function preflight() {
+    if (pending || readings.length) return;
+    busy(true);
+    try {
+      checks.replaceChildren();
+      issues.replaceChildren();
+      const data = await request(url + "/preflight", {
+        proposal, batches: readRows(rows.value, proposal.fields),
+      });
+      const ids = Object.keys(data.invalid);
+      if (!ids.length) {
+        checks.append(note("各算法在這批明細上都能算出非負且可精確核對的金額。"));
+        return;
+      }
+      checks.append(node("strong", "這些試算超出可核對範圍"), fields(ids.map(k => {
+        const item = data.invalid[k];
+        return [k + " " + proposal.rules[Number(k.slice(1)) - 1].label, "單據 " + item.ticket + " · " + item.reason];
+      })), note("請先確認單位與給付方向。超出範圍的算法仍可能符合條款，不會自動排除或歸零。"));
+      if (data.proposal) {
+        const original = proposal;
+        button(checks, "暫停 " + ids.join("、") + "，重新載入其餘算法", async () => {
+          await load("manual", data.proposal);
+          if (proposal !== original) {
+            feedback.append(note("已暫停 " + ids.join("、") + "。其餘算法已重新編號，請確認查核範圍。"));
+            button(feedback, "還原檢查前的提案", () => load("manual", original));
+          }
+        });
+      } else checks.append(note("請編輯提案。需保留至少兩種算法，且每欄均須用到。"));
+    } catch (e) { error(issues, e); }
+    finally { busy(false); }
+  }
+  function witness(target, suggestion) {
+    const pair = suggestion.witness.length === 2;
+    const detail = fold(target, pair ? "為什麼需要兩批合看？" : "查看一批合成反例");
+    if (pair) detail.append(note("兩批分別能找到同額的原算法，但沒有任何一個原算法能同時吻合。請分開計算，勿合併成一批。"));
+    for (const [i, w] of suggestion.witness.entries()) {
+      const list = row => Object.entries(row).map(([k, v]) => k + "=" + v).join(" · ");
+      detail.append(fields([
+        ["合成批次 " + (i + 1), w.rows.map(list).join("\n")],
+        ["原算法（元）", list(w.before)], ["試案金額", w.after + " 元"],
+        ["同額的原算法", w.same.join("、") || "無"],
+      ]));
+    }
+  }
+  async function discover(output) {
+    if (pending) return;
+    busy(true);
+    try {
+      output.replaceChildren(note("正在比較合成明細…"));
+      const data = await request(url + "/discover", proposal);
+      const limit = Math.min(2, 6 - proposal.rules.length);
+      output.replaceChildren(note("檢查 " + data.tested + " 種變化，使用 " + data.batches +
+        " 批合成明細。其中 " + data.unanimous + " 批的原算法全都同額。"), note(data.notice));
+      if (!data.suggestions.length) {
+        output.append(note("在這次搜尋範圍內，找不到能區分的新算法。"));
+        return;
+      }
+      const choices = data.suggestions.map((s, i) => {
+        const item = box(output, "contrast-side");
+        item.append(node("strong", s.axis + " · " + s.origin + " " + s.change),
+          fields([["試算公式", s.rule.formula]]), note("改變了 " + s.agreement_broken + " 批原本一致的金額。"));
+        witness(item, s);
+        return limit && check(item, "receipt-choice-" + i, "納入這個試案");
+      });
+      if (!limit) {
+        output.append(note("已達六項上限，可先編輯提案再比較。"));
+        return;
+      }
+      output.append(note("最多選 " + limit + " 項。加入後會保留明細，清空舊的查詢與回覆。"));
+      const problem = status(output);
+      button(output, "加入所選算法並重新核對", () => {
+        const add = data.suggestions.filter((s, i) => choices[i].checked).map(s => s.rule);
+        if (!add.length || add.length > limit) return error(problem, Error("請勾選 1 至 " + limit + " 項。"));
+        return load("manual", { ...proposal, rules: [...proposal.rules, ...add] });
+      });
+    } catch (e) { error(output, e); }
+    finally { busy(false); }
+  }
+  async function load(mode, prepared) {
     if (pending) return;
     busy(true);
     try {
@@ -99,12 +180,12 @@ export function receiptInquiry(parent, url, ui) {
         if (!data.proposal) throw Error(data.gap);
         p = data.proposal;
       } else {
-        try { p = JSON.parse(edit.value); }
+        try { p = prepared || JSON.parse(edit.value); }
         catch { throw Error("請貼入完整的提案 JSON，或由公告產生首稿。"); }
-        if (mode === "expand") {
+        if (mode === "expand" || mode === "guided") {
           if (p?.rules?.length > 4) throw Error("補提只接受二至四項首稿。");
           feedback.replaceChildren(note("正在檢查共同忽略的條款…"));
-          const data = await request(url + "/expand", p);
+          const data = await request(url + "/" + mode, p);
           p = data.proposal;
           hint = "新增 " + data.added + " 項。 " + data.skipped.join(" ");
         }
@@ -120,6 +201,17 @@ export function receiptInquiry(parent, url, ui) {
       const card = box(proposalView, "contrast-side");
       card.append(node("strong", proposal.target), node("p", review.clarification),
         note("查核來源 · " + proposal.source), fields(proposal.rules.map((r, i) => ["K" + (i + 1) + " · " + r.label, r.formula])));
+      const tools = box(card, null, "fieldset");
+      tools.append(note(proposal.fields.map(f => f.symbol + " " + f.label + "（" + f.unit + "）").join(" · ")));
+      button(tools, "檢查共同假設 · 不呼叫模型", () => discover(output));
+      if (proposal.rules.length <= 4) {
+        button(tools, "原版補提 · 另一次模型呼叫", () => load("expand"));
+        tools.append(note("補提會重新載入提案，清空先前的查詢與回覆。"));
+        const experiment = fold(tools, "實驗選項 · 用試算公式引導模型");
+        experiment.append(note("模型會看到本機產生的試算公式。新題測試尚未顯示這樣能提高辨識率。"));
+        button(experiment, "引導補提 · 另一次模型呼叫", () => load("guided"));
+      }
+      const output = status(tools);
       const order = ["匿名單號", ...proposal.fields.map(f => f.symbol + " " + f.label + "（" + f.unit + "）")];
       head.replaceChildren(node("h3", "貼入已知明細，先不填總額"), node("p", order.join(" → ")),
         note("相同單號的多列會合併計算。最多十二批，每批一百列。請勿使用千分位或四捨五入。若改過欄位，請重新核對每列順序。"));
@@ -141,7 +233,10 @@ export function receiptInquiry(parent, url, ui) {
       start.hidden = true;
       issues.replaceChildren();
       render(data);
-    } catch (e) { error(issues, e); }
+    } catch (e) {
+      error(issues, e);
+      if (!next.length && e.message.includes("各候選金額")) issues.append(note("請用「逐式檢查明細」找出需要核對的算法和單號。"));
+    }
     finally { busy(false); }
   }
   function render(data) {
@@ -166,6 +261,19 @@ export function receiptInquiry(parent, url, ui) {
           ["單列試算", Object.entries(x.row).map(([k,v]) => k + "=" + v).join(" · ")],
           [gap.rule + " 算法", x.original + " 元"], ["只切換等號歸屬", x.alternative + " 元"],
         ]), note("合成輸入僅用來比較算式。請確認現實中可能出現這組明細。"));
+      }
+    }
+    const others = data.other_explanations || [];
+    if (others.length) {
+      const alert = box(card, "contrast-side");
+      alert.append(node("strong", "清單外仍有其他算法符合已查金額"),
+        note("試案只供核對條款，未改變排名或增加查詢。合成試算不算憑證。"));
+      for (const s of others) {
+        const detail = fold(alert, s.axis + " · " + s.origin + " " + s.change);
+        detail.append(fields([["試算公式", s.rule.formula]]));
+        detail.append(note(s.ticket ? "另查「" + s.ticket + "」可區分。" + s.incumbent + " 預測 " +
+          s.disagreement[0] + " 元，試案預測 " + s.disagreement[1] + " 元。" : "剩下的明細無法區分。請核對條文或補充不同批次。"));
+        witness(detail, s);
       }
     }
     const query = data.next;
