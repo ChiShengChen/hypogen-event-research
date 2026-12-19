@@ -1,3 +1,5 @@
+import { rebuild } from "./receipt-rebuild.js?v=1";
+
 // Hypothetical contract replies stay separate from the settled receipt log.
 const states = {
   ask: "建議向合約方確認",
@@ -21,7 +23,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
   form.append(note("用假設明細測試條款，最多追問兩次。請先確認明細在合約內可行。系統不會代為聯絡、寫入憑證或變更原有排名。"),
     note("清單內的權重以金額精確且候選完整為前提。每列扣一點，未回覆也扣點。預設共三點，每點成本 0.05 bit。"));
   const stress = check(form, prefix + "stress", "實驗選項 · 檢查漏掉的條款");
-  form.append(note("在列數與候選分組相同的問題中，優先測試清單外的解讀。若只剩一項，可用剩餘額度另問一題。切換模式會清空本組問答。"));
+  form.append(note("在列數與候選分組相同的問題中，優先測試清單外的解讀。若只剩一項，可用剩餘額度另問一題。全部不符時在本機重建試案。切換模式會清空本組問答。"));
   const options = fold(form, "追問預算、回覆機率及候選權重");
   options.append(note("修改設定會清空這組追問。回覆機率指能取得精確金額的機率，假設每次獨立。"));
   const controls = {};
@@ -73,7 +75,10 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       const data = await request(url + (stress.checked ? "/stress" : "/discriminate"), { context, settings: cfg, replies, challenge });
       clear();
       start.hidden = true;
-      render(data, replies);
+      const meter = render(data, replies);
+      if (stress.checked && data.status === "conflict") {
+        await rebuild(output, url, ui, { context, settings: cfg, replies, challenge }, busy, prefix + "rebuild-", meter);
+      }
     } catch (e) { error(issues, e); }
     finally { busy(false); }
   }
@@ -132,7 +137,8 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
   function render(data, replies) {
     const title = node("h3", states[data.status]);
     title.tabIndex = -1;
-    output.append(title, note("已用 " + data.spent + " 點 · 剩 " + data.remaining + " 點 · 還可問 " + data.attempts_left + " 次"));
+    const meter = note("已用 " + data.spent + " 點 · 剩 " + data.remaining + " 點 · 還可問 " + data.attempts_left + " 次");
+    output.append(title, meter);
     if (data.active.length === 1) {
       const k = data.active[0];
       output.append(fields([[k + " " + rules[Number(k.slice(1)) - 1].label, "僅清單內相符，尚待核對"]]));
@@ -186,5 +192,6 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     }
     button(output, "清空這組追問", clear);
     title.focus();
+    return meter;
   }
 }

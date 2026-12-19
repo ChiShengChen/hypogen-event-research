@@ -1,0 +1,104 @@
+[
+  {
+    "B01": [
+      "SUM(GT(A,B,A*C))",
+      "SUM(GE(A,B,A*C))"
+    ],
+    "B04": [
+      "SUM(GE(A,B,A*D)+GT(B,A,A*C))",
+      "SUM(A*C+GE(A,B,A*POS(D-C)))"
+    ],
+    "B07": [
+      "MAX(SUM(A*B)-SUM(D),SUM(C))",
+      "MAX(SUM(MAX(A*B,C))-SUM(D),SUM(C))"
+    ],
+    "B10": [
+      "SUM(MIN(A*B,C)+D)",
+      "SUM(MIN(A*B,C)+GT(C,A*B,D))+PEAK(GE(A*B,C,D))"
+    ],
+    "B13": [
+      "MAX(SUM(A)-SUM(B),SUM(C))",
+      "MAX(SUM(A)-PEAK(B),SUM(C))"
+    ],
+    "B16": [
+      "SUM(MAX(A+C-D,B))",
+      "POS(MAX(SUM(A),SUM(B))+SUM(C)-PEAK(D))"
+    ],
+    "B19": [
+      "SUM(A+MAX(B,C))",
+      "SUM(A+B)+PEAK(POS(C-B))"
+    ],
+    "B22": [
+      "SUM(A*C+POS(A-B)*C)",
+      "SUM(A*C)+PEAK(POS(A-B)*C)"
+    ]
+  },
+  {
+    "B02": [
+      "POS(SUM(A)-PEAK(B))*PEAK(C)",
+      "SUM(GT(A,B,A*C))"
+    ],
+    "B05": [
+      "SUM(MAX(A*B-D,C))",
+      "SUM(POS(MAX(A*B,C)-GT(A*B,C,D)))"
+    ],
+    "B08": [
+      "SUM(MAX(A,B)*C+GE(A,B,A*D))",
+      "SUM(MAX(A,B)*C)+PEAK(GE(A,B,A*D))"
+    ],
+    "B11": [
+      "SUM(MIN(A,B)*C)+GE(SUM(A),SUM(B),SUM(D))",
+      "SUM(MIN(A,B)*C)+GE(SUM(A*C),SUM(B*C),SUM(D))"
+    ],
+    "B14": [
+      "MAX(SUM(A)-SUM(B),PEAK(C))",
+      "MAX(SUM(A)-PEAK(B),PEAK(C))"
+    ],
+    "B17": [
+      "SUM(MAX(A,B)+POS(C-D))",
+      "SUM(MAX(A,B))+POS(SUM(C)-SUM(D))"
+    ],
+    "B20": [
+      "SUM(A*C+GE(A,B,A*C))",
+      "SUM(A*C+GT(A,B,A*C))"
+    ],
+    "B23": [
+      "SUM(C+GE(A,B,D))",
+      "SUM(C)+PEAK(GE(A,B,D))"
+    ]
+  },
+  {
+    "B03": [
+      "SUM(POS(A-B)*C)",
+      "PEAK(POS(A-B)*C)"
+    ],
+    "B06": [
+      "SUM(POS(MAX(A*B,C)-D))",
+      "MAX(SUM(POS(A*B-D)),SUM(C))"
+    ],
+    "B09": [
+      "MIN(SUM(A*B+D),SUM(C))",
+      "MIN(SUM(MIN(A*B,C))+PEAK(D),SUM(C))"
+    ],
+    "B12": [
+      "POS(SUM(A+B)-PEAK(C))",
+      "SUM(A+B)-PEAK(MIN(A+B,C))"
+    ],
+    "B15": [
+      "SUM(MAX(A-B,C))",
+      "SUM(MAX(A,C))-PEAK(MIN(B,POS(A-C)))"
+    ],
+    "B18": [
+      "POS(SUM(MAX(A,B)+C-D))",
+      "POS(MAX(SUM(A),SUM(B))+SUM(C)-SUM(D))"
+    ],
+    "B21": [
+      "SUM(A*C)+POS(SUM(A)-SUM(B))*PEAK(C)",
+      "SUM(A*C)+GT(SUM(A),SUM(B),SUM(POS(A-B)*C))"
+    ],
+    "B24": [
+      "SUM(C+GT(A,B,D))",
+      "SUM(C)+PEAK(GT(A,B,D))"
+    ]
+  }
+]
