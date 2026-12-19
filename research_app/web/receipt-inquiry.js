@@ -36,7 +36,7 @@ export function receiptInquiry(parent, url, ui) {
   const { node, fields, fold, button, entry, note, status, box, error, check, request } = ui;
   const panel = fold(parent, "條款沒寫清楚 · 該查哪一張結清單？");
   panel.append(note("先提出可能的計法，再從已結清且適用相同條款的歷史批次中，自動挑選最能排除歧義的單據。可先單獨取得查證問題。"),
-    note("首稿只送本版公告、公司及期間。補提時另送目標、欄位和候選算式。選用引導補提時也會送出試算公式。明細及回覆只送到工作台計算，重新整理即清空。"));
+    note("首稿只送本版公告、公司及期間。補提時另送目標、欄位和候選算式。引導補提加送試算公式，混合補提的第二次呼叫加送合成明細對照。你貼入的單據和實付金額只在工作台計算，重新整理即清空。"));
   const form = box(panel, null, "fieldset");
   const feedback = status(panel);
   const proposalView = box(panel);
@@ -168,11 +168,36 @@ export function receiptInquiry(parent, url, ui) {
     } catch (e) { error(output, e); }
     finally { busy(false); }
   }
+  function showPasses(card, mode, steps) {
+    const [first, second] = steps;
+    const n = proposal.rules.length;
+    const firstCode = first.added ? "K" + (n - Number(second.added)) : "未新增";
+    const lastCode = second.added ? "K" + n : "未新增";
+    const isHybrid = mode === "hybrid";
+    const label = isHybrid ? "第二次 · 明細對照" : "第二次 · 自由補提";
+    card.append(fields([["第一次 · 自由補提", firstCode], [label, lastCode]]));
+    if (!isHybrid) return;
+    if (!second.contrasts.length) {
+      if (!second.skipped.length) card.append(note("在本次搜尋範圍內找不到同額對照，第二次仍可自由補提。"));
+      return;
+    }
+    const show = fold(card, "查看第二次補提收到的合成明細");
+    show.append(note("對照中的兩批明細不同，先前每種算法在左右兩邊算出的金額都一樣。新算法若能分開兩批，就證明它和所有先前算法都有差異。仍須查證條款。"));
+    const format = rows => rows.map(row => row.map((v, i) => proposal.fields[i].symbol + "=" + v).join(" · ")).join("\n");
+    second.contrasts.forEach((pair, i) => {
+      const split = second.splits.find(s => s.pair === i + 1);
+      const summary = split ? "左 " + split.left + " 元，右 " + split.right + " 元" : "未證明兩批金額有別";
+      show.append(node("strong", (i + 1) + " · " + pair.column + " " + pair.change),
+        fields([["左批", format(pair.left)], ["右批", format(pair.right)],
+          ["兩批各自的預測（元）", pair.totals.map((v, j) => "K" + (j + 1) + "=" + v).join(" · ")],
+          [lastCode, second.added ? summary : "第二次未加入新算法"]]));
+    });
+  }
   async function load(mode, prepared) {
     if (pending) return;
     busy(true);
     try {
-      let p, hint = "";
+      let p, steps, hint = "";
       if (mode === "generate") {
         if (edit.value.trim()) throw Error("已有提案。請先保存並清空編輯區，避免覆蓋。");
         feedback.replaceChildren(note("正在讀取公告…"));
@@ -182,11 +207,13 @@ export function receiptInquiry(parent, url, ui) {
       } else {
         try { p = prepared || JSON.parse(edit.value); }
         catch { throw Error("請貼入完整的提案 JSON，或由公告產生首稿。"); }
-        if (mode === "expand" || mode === "guided") {
+        if (["expand", "guided", "hybrid", "double"].includes(mode)) {
           if (p?.rules?.length > 4) throw Error("補提只接受二至四項首稿。");
-          feedback.replaceChildren(note("正在檢查共同忽略的條款…"));
+          feedback.replaceChildren(note(["hybrid", "double"].includes(mode)
+            ? "正在依序補提兩次，第一項會保留…" : "正在檢查共同忽略的條款…"));
           const data = await request(url + "/" + mode, p);
           p = data.proposal;
+          steps = data.steps;
           hint = "新增 " + data.added + " 項。 " + data.skipped.join(" ");
         }
       }
@@ -201,6 +228,7 @@ export function receiptInquiry(parent, url, ui) {
       const card = box(proposalView, "contrast-side");
       card.append(node("strong", proposal.target), node("p", review.clarification),
         note("查核來源 · " + proposal.source), fields(proposal.rules.map((r, i) => ["K" + (i + 1) + " · " + r.label, r.formula])));
+      if (steps) showPasses(card, mode, steps);
       const tools = box(card, null, "fieldset");
       tools.append(note(proposal.fields.map(f => f.symbol + " " + f.label + "（" + f.unit + "）").join(" · ")));
       button(tools, "檢查共同假設 · 不呼叫模型", () => discover(output));
@@ -210,6 +238,10 @@ export function receiptInquiry(parent, url, ui) {
         const experiment = fold(tools, "實驗選項 · 用試算公式引導模型");
         experiment.append(note("模型會看到本機產生的試算公式。新題測試尚未顯示這樣能提高辨識率。"));
         button(experiment, "引導補提 · 另一次模型呼叫", () => load("guided"));
+        const split = fold(tools, "實驗選項 · 分兩次補提");
+        split.append(note("每次最多一項。第一次自由提出新條款，第二次保留前面的算法。混合模式另附合成明細，讓模型找出仍未涵蓋的差異。兩種模式都會增加輸入成本。"));
+        button(split, "先自由再對照 · 兩次模型呼叫", () => load("hybrid"));
+        button(split, "兩次自由補提 · 兩次模型呼叫", () => load("double"));
       }
       const output = status(tools);
       const order = ["匿名單號", ...proposal.fields.map(f => f.symbol + " " + f.label + "（" + f.unit + "）")];
