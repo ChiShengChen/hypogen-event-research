@@ -308,6 +308,15 @@ export function receiptInquiry(parent, url, ui) {
         witness(detail, s);
       }
     }
+    if (data.clause_question) {
+      const follow = data.clause_question;
+      const boxForQuestion = box(card, "contrast-side");
+      boxForQuestion.append(node("strong", "每張單都分不出算法 · 可向合約方追問"),
+        node("p", follow.question),
+        note("這是合成例子，未讀取額外單據。請先核實合約允許這組明細。回覆不會自動計入查證。"));
+      const detail = fold(boxForQuestion, "查看試算 · " + follow.candidates + " 個算法有 " + follow.distinct + " 種金額");
+      detail.append(fields(Object.entries(follow.predictions).map(([k, v]) => [k, v + " 元"])));
+    }
     const query = data.next;
     const action = box(card, null, "fieldset");
     if (query) {

@@ -134,3 +134,45 @@ def test_endpoint_rejects_evidence_and_does_not_mutate_report(tmp_path):
     for i, (_, payload) in enumerate(m.calls):
         keys = {"event", "period", "issuer", "fields", "target", "existing"}
         assert set(payload) == (keys | {"contrasts"} if i == 1 else keys)
+
+
+def test_same_bills_trigger_an_unobserved_question_without_changing_evidence():
+    from test_receipt_inquiry import body
+
+    from research_app import receipt_clarification as ask
+    from research_app import receipt_discovery as old
+
+    b = body(batches=[{"id": "private-ticket", "rows": [{"A": "999", "B": "0"}]}])
+    previous = old.inspect(REPORT, b)
+    after = ask.plan(REPORT, b)
+    q = after.pop("clause_question")
+    assert previous == after and not after["trace"] and after["next"] is None
+    assert q["distinct"] == q["candidates"] == 2
+    assert "調機補貼" in q["question"] and "趕工補貼" in q["question"]
+    assert "999" not in str(q) and "private-ticket" not in str(q)
+    batch = mix.base.Batch(id="x", rows=q["rows"])
+    predictions = mix.base.predictions(
+        mix.base.compile_rules(EVENT, b.proposal), b.proposal, [batch]
+    )
+    assert (
+        predictions["x"] == q["predictions"]
+        and len(set(predictions["x"].values())) == 2
+    )
+    assert ask.plan(REPORT, body())["clause_question"] is None
+
+
+def test_tie_follow_up_never_overrides_a_discriminating_or_missing_receipt():
+    from test_receipt_inquiry import body, respond
+
+    from research_app import receipt_clarification as ask
+
+    b = body(budget=1)
+    respond(b, None)
+    result = ask.plan(REPORT, b)
+    assert result["status"] == "budget" and result["clause_question"] is None
+    same = P | {"rules": [P["rules"][0], {"label": "換個順序", "formula": "SUM(B+A)"}]}
+    result = ask.plan(REPORT, body(proposal=same))
+    assert result["status"] == "indistinguishable" and result["clause_question"] is None
+    b = body()
+    respond(b, "0.2")
+    assert ask.plan(REPORT, b)["clause_question"] is None

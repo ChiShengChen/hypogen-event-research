@@ -113,3 +113,35 @@ def test_immutable_replay_keeps_abstentions_and_errors():
     assert d["pp"] == round(
         100 * result["hybrid_minus_double"]["correct"]["net"] / 96, 4
     )
+
+
+def test_exploratory_questions_are_never_scored_as_answers():
+    from research.hypogen2.hybrid import clarify
+
+    results = read(HERE / "results.json")
+    diagnostic = clarify.run()
+    assert diagnostic == read(HERE / "clarify.json")
+    for arm, details in diagnostic.items():
+        summary = details["summary"]
+        assert summary["worlds"] == results["summary"][arm]["archive"]["unresolved"]
+        assert summary["all_distinct"] <= summary["questions"] <= summary["groups"]
+        for q, groups in details["events"].items():
+            for g in groups:
+                if g["example"]:
+                    example = g["example"]
+                    assert list(example["predictions"]) == g["active"]
+                    assert (
+                        len(set(example["predictions"].values()))
+                        == example["distinct"]
+                        >= 2
+                    )
+                    assert "amount" not in example
+                    assert "若" in example["question"]
+                tied = [
+                    active
+                    for state, _read, active, _alert in results["events"][q][arm][
+                        "traces"
+                    ]["archive"].values()
+                    if state == "unresolved"
+                ]
+                assert tied.count(g["active"]) == g["worlds"]
