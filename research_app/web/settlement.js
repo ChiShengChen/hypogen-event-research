@@ -1,6 +1,6 @@
 // A worksheet never populates an observation or edits the registered question.
 export function worksheet(parent, pool, url, { request, node, fields, fold, button, error, note, box, status, entry, check }) {
-  const spec = pool.settlement;
+  const spec = pool.compiler || pool.settlement;
   const monthly = ["monthly", "interval", "peak", "energy"].includes(spec.rule);
   const retail = ["brand", "store"].includes(spec.rule);
   const series = spec.rule === "interval" ? ["load", "supply"] : ["usage", "rates"];
@@ -14,6 +14,23 @@ export function worksheet(parent, pool, url, { request, node, fields, fold, butt
   if (retail) form.append(note("本期試行組退貨期限為 " + spec.terms.return_days + " 天。請分別核對各期及各組實際期限。"));
   if (spec.rule === "individual") form.append(note("按實際收件日算起，超過 " + spec.terms.days + " 天才算逾期。"));
   const controls = box(form, null, "fieldset");
+  const loadExample = {};
+  let sampleLoaded = false;
+  if (pool.compiler?.stress.current) {
+    const sample = node("button", "帶入合成反例", "button");
+    sample.type = "button";
+    sample.onclick = () => {
+      if (Array.from(grid.querySelectorAll("input")).some(el => el.value.trim())) {
+        error(result, Error("已有試算內容。請先清空數值及代號，避免覆蓋。"));
+        return;
+      }
+      sampleLoaded = true;
+      for (const side of ["current", "baseline"]) loadExample[side](spec.stress[side].rows);
+      controls.dispatchEvent(new Event("input"));
+      result.append(note("已帶入合成資料。確認完整性後可試算，這些數值不會寫入查證。"));
+    };
+    controls.append(sample);
+  }
   const grid = box(controls, "unified-grid");
   const result = status(form);
   let serial = 0;
@@ -48,6 +65,16 @@ export function worksheet(parent, pool, url, { request, node, fields, fold, butt
       row.append(remove);
       return inputs.id;
     }
+    loadExample[side] = values => {
+      rows.clear();
+      list.replaceChildren();
+      values.forEach((row, i) => {
+        add();
+        const inputs = rows.get(serial);
+        inputs.id.value = "示例" + (i + 1);
+        for (const name of Object.keys(spec.fields)) inputs[name].value = row[name];
+      });
+    };
     add();
     if (retail) add();
     const more = node("button", "新增一列", "button");
@@ -77,9 +104,10 @@ export function worksheet(parent, pool, url, { request, node, fields, fold, butt
       const payload = { formula_id: pool.formula_id, current: current(), baseline: baseline(), complete: true };
       controls.disabled = true;
       result.replaceChildren(note("正在核對明細…"));
-      const data = await request(url + "/settlement/compute", payload);
+      if (pool.compiler) payload.pool_key = pool.key;
+      const data = await request(url + (pool.compiler ? "/compiler/compute" : "/settlement/compute"), payload);
       const sign = { upper: "正差額", lower: "負差額", tie: "差額為零，未分出方向" }[data.direction];
-      const unit = data.unit === "百分點" ? "%" : " " + data.unit;
+      const unit = !pool.compiler && data.unit === "百分點" ? "%" : " " + data.unit;
       const title = retail ? "兩組每櫃差額" : "計算值";
       result.replaceChildren(node("h3", sign + " · " + data.delta + " " + data.unit),
         fields([["本期" + title, data.current.value + unit], ["基準期" + title, data.baseline.value + unit]]));
@@ -89,8 +117,20 @@ export function worksheet(parent, pool, url, { request, node, fields, fold, butt
       const diagnostic = box(result, "contrast-side");
       diagnostic.append(node("strong", effects[comparison.effect]),
         fields([["簡化算法", comparison.label], ["簡化後差額", comparison.delta + " " + comparison.unit],
-          ["按條款計算", data.delta + " " + data.unit]]),
+          [pool.compiler ? "主算式差額" : "按條款計算", data.delta + " " + data.unit]]),
         note("使用相同明細，只比較方向。兩種算法的差額不能直接相減。"));
+      if (sampleLoaded) result.prepend(node("p", "本表曾帶入合成反例，請勿當作實績。", "notice"));
+      if (data.break_even?.length) {
+        const roots = box(result, "contrast-side");
+        roots.append(node("strong", "主指標何時改變方向？"),
+          note("每次只改一個共用參數，固定兩期其餘明細。門檻上差額為零，單位沿用該參數。"));
+        for (const r of data.break_even) {
+          const direction = r.above === "upper" ? "大於零" : "小於零";
+          roots.append(fields([[r.symbol + " · " + r.label, r.value + " " + r.unit],
+            ["精確門檻", r.exact], ["差額算式", "(" + r.slope + ") × " + r.symbol + " + (" + r.intercept + ")"],
+            ["高於門檻", "主指標差額" + direction]]));
+        }
+      }
       const detail = fold(result, "查看分項與分母");
       for (const [label, x] of [["本期", data.current], ["基準期", data.baseline]]) {
         detail.append(node("strong", label), fields(Object.entries(x.parts)));

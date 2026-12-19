@@ -1,0 +1,491 @@
+[
+  {
+    "event": {
+      "id": "01a",
+      "issuer": "禾映食品",
+      "period": "2025Q2",
+      "event": "禾映食品2025Q2冷凍毛豆分裝線開機時數年增12%，出貨袋數只多3%。客戶自備豆仁，分裝規格有250克與500克兩種。兩年來每公斤工費沒變，按進線過磅重量收費，篩退的豆仁也照算。廠內留有各班進料及封袋紀錄，同期冷麵線新添兩家客戶。"
+    },
+    "program": {
+      "title": "每機時加工收入",
+      "clue": "按進線過磅重量收費",
+      "population": "同一毛豆分裝線所有班次，包含零出貨與篩退",
+      "grain": "一個班次",
+      "window": "以當季同班進料配對最終驗收淨重並核對開機時數",
+      "baseline": "上年同期同一條線與相同每公斤工費",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "進線過磅量",
+          "unit": "公斤",
+          "kind": "row",
+          "quote": "進料"
+        },
+        {
+          "symbol": "B",
+          "label": "驗收淨重",
+          "unit": "公斤",
+          "kind": "row",
+          "quote": "封袋"
+        },
+        {
+          "symbol": "C",
+          "label": "開機時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "開機時數"
+        },
+        {
+          "symbol": "D",
+          "label": "每公斤工費",
+          "unit": "元/公斤",
+          "kind": "shared",
+          "quote": "每公斤工費沒變"
+        }
+      ],
+      "constraints": [
+        {
+          "left": "B",
+          "op": "le",
+          "right": "A"
+        }
+      ],
+      "formula": "SUM(A)*D/SUM(C)",
+      "unit": "元/小時",
+      "proxy": "SUM(B)*D/SUM(C)",
+      "proxy_label": "按驗收淨重估收入",
+      "risk": "篩退量仍可計費，按封袋重量會漏算。",
+      "switch_if": "若只按驗收淨重收費",
+      "upper_mechanism": "連續處理減少換線",
+      "upper_reason": "每機時可計費的進料量增加，工費收入提高",
+      "lower_mechanism": "頻繁換規格造成空轉",
+      "lower_reason": "開機時間增加但進料量未跟上，單位機時收入降低",
+      "impact": "若每機時成本固定，單位工費收入會傳到加工毛利。",
+      "source": "內部進料秤單、封袋驗收表、班表與工費合約",
+      "assumption": "工費固定，按相同重量標準比對",
+      "confounder": "小包裝比重或水分損耗改變"
+    }
+  },
+  {
+    "event": {
+      "id": "01b",
+      "issuer": "禾映食品",
+      "period": "2025Q2",
+      "event": "禾映食品2025Q2冷凍毛豆分裝線開機時數年增12%，出貨袋數只多3%。客戶自備豆仁，分裝規格有250克與500克兩種。兩年來每公斤工費沒變，按封袋驗收淨重收費，篩退的豆仁不計費。廠內留有各班進料及封袋紀錄，同期冷麵線新添兩家客戶。"
+    },
+    "program": {
+      "title": "每機時加工收入",
+      "clue": "按封袋驗收淨重收費",
+      "population": "同一毛豆分裝線所有班次，包含零出貨與篩退",
+      "grain": "一個班次",
+      "window": "以當季同班進料配對最終驗收淨重並核對開機時數",
+      "baseline": "上年同期同一條線與相同每公斤工費",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "進線過磅量",
+          "unit": "公斤",
+          "kind": "row",
+          "quote": "進料"
+        },
+        {
+          "symbol": "B",
+          "label": "驗收淨重",
+          "unit": "公斤",
+          "kind": "row",
+          "quote": "封袋"
+        },
+        {
+          "symbol": "C",
+          "label": "開機時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "開機時數"
+        },
+        {
+          "symbol": "D",
+          "label": "每公斤工費",
+          "unit": "元/公斤",
+          "kind": "shared",
+          "quote": "每公斤工費沒變"
+        }
+      ],
+      "constraints": [
+        {
+          "left": "B",
+          "op": "le",
+          "right": "A"
+        }
+      ],
+      "formula": "SUM(B)*D/SUM(C)",
+      "unit": "元/小時",
+      "proxy": "SUM(A)*D/SUM(C)",
+      "proxy_label": "按進料量估收入",
+      "risk": "篩退量不可計費，按進料會高估。",
+      "switch_if": "若改按進線重量收費",
+      "upper_mechanism": "連續處理減少換線",
+      "upper_reason": "每機時可計費的驗收量增加，工費收入提高",
+      "lower_mechanism": "頻繁換規格造成空轉",
+      "lower_reason": "開機時間增加但驗收量未跟上，單位機時收入降低",
+      "impact": "若每機時成本固定，單位工費收入會傳到加工毛利。",
+      "source": "內部進料秤單、封袋驗收表、班表與工費合約",
+      "assumption": "工費固定，按相同重量標準比對",
+      "confounder": "小包裝比重或水分損耗改變"
+    }
+  },
+  {
+    "event": {
+      "id": "11a",
+      "issuer": "澄岳雲務",
+      "period": "2025Q2",
+      "event": "澄岳雲務在2025Q2替採購系統加上跨廠代簽功能，原有製造業客戶的簽核動作比上季多了27%，同一張單可經多人覆核。合約單價未調整，月底按當月實際簽過單的員工逐人結算。公司同期在台中增設客服據點。"
+    },
+    "program": {
+      "title": "每期計費員工人月",
+      "clue": "按當月實際簽過單的員工逐人結算",
+      "population": "原有製造業客戶全體，保留零活動月份",
+      "grain": "一個客戶在一個完整月份的紀錄",
+      "window": "依月結日去重當月完成過簽核的員工",
+      "baseline": "同一批企業上季同長月份，合約單價固定",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "去重簽核員工數",
+          "unit": "人月",
+          "kind": "row",
+          "quote": "簽過單的員工"
+        },
+        {
+          "symbol": "B",
+          "label": "簽核動作數",
+          "unit": "次",
+          "kind": "row",
+          "quote": "簽核動作"
+        }
+      ],
+      "constraints": [
+        {
+          "left": "B",
+          "op": "requires",
+          "right": "A"
+        },
+        {
+          "left": "A",
+          "op": "requires",
+          "right": "B"
+        }
+      ],
+      "formula": "SUM(A)",
+      "unit": "人月",
+      "proxy": "SUM(B)",
+      "proxy_label": "簽核動作總數",
+      "risk": "同一員工可多次簽核。",
+      "switch_if": "改採每次簽核動作收費",
+      "upper_mechanism": "跨廠代簽增加有效參與",
+      "upper_reason": "更多員工首次在當月完成簽核，計費人月增多",
+      "lower_mechanism": "代簽權集中少數人",
+      "lower_reason": "既有人員接手更多工作，去重後付費人月減少",
+      "impact": "若單價及折扣固定，計費量變化會改變簽核收入。",
+      "source": "內部月結帳單與簽核軌跡",
+      "assumption": "跨廠識別碼可去重且客群固定",
+      "confounder": "客戶的採購旺季或組織重整"
+    }
+  },
+  {
+    "event": {
+      "id": "11b",
+      "issuer": "澄岳雲務",
+      "period": "2025Q2",
+      "event": "澄岳雲務在2025Q2替採購系統加上跨廠代簽功能，原有製造業客戶的簽核動作比上季多了27%，同一張單可經多人覆核。合約單價未調整，月底按當月走完全部簽核程序的採購單逐張結算。公司同期在台中增設客服據點。"
+    },
+    "program": {
+      "title": "每期計費採購單數",
+      "clue": "按當月走完全部簽核程序的採購單逐張結算",
+      "population": "原有製造業客戶全體，保留零活動月份",
+      "grain": "一個客戶在一個完整月份的紀錄",
+      "window": "依月結日去重月底前當月完成全部流程的採購單",
+      "baseline": "同一批企業上季同長月份，合約單價固定",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "完成採購單數",
+          "unit": "張",
+          "kind": "row",
+          "quote": "走完全部簽核程序的採購單"
+        },
+        {
+          "symbol": "B",
+          "label": "簽核動作數",
+          "unit": "次",
+          "kind": "row",
+          "quote": "簽核動作"
+        }
+      ],
+      "constraints": [
+        {
+          "left": "A",
+          "op": "requires",
+          "right": "B"
+        }
+      ],
+      "formula": "SUM(A)",
+      "unit": "張",
+      "proxy": "SUM(B)",
+      "proxy_label": "簽核動作總數",
+      "risk": "同一張單可多人覆核，動作增加不保證完成更多單。",
+      "switch_if": "改採每次簽核動作收費",
+      "upper_mechanism": "代簽排除等待瓶頸",
+      "upper_reason": "更多訂單在月底前完成整個流程，計費張數增加",
+      "lower_mechanism": "重複審核拖慢結案",
+      "lower_reason": "跨廠覆核增加退回，月內走完流程的單量下降",
+      "impact": "若單價及折扣固定，計費量變化會改變簽核收入。",
+      "source": "內部月結帳單與簽核軌跡",
+      "assumption": "跨廠識別碼可去重且客群固定",
+      "confounder": "客戶的採購旺季或組織重整"
+    }
+  },
+  {
+    "event": {
+      "id": "23a",
+      "issuer": "景嶼散運",
+      "period": "2025Q3",
+      "event": "景嶼散運2025Q3租船運礦，平均每航次卸港計費作業時間較上年同期增加9小時，裝港則減少7小時。租約分列兩港准用時數，裝卸兩港各自結清，餘時不得挪用，超時由公司按小時付費，節省時間無獎金。船用燃油均價季減6%。"
+    },
+    "program": {
+      "title": "每航次應付超時",
+      "clue": "裝卸兩港各自結清，餘時不得挪用",
+      "population": "同一租約範圍內所有已結算航次，含無超時者",
+      "grain": "一個同時有裝卸兩港紀錄的航次",
+      "window": "按雙港結清日歸期，同航次核對兩港計費工時與准用額度",
+      "baseline": "上年同期相同港口、船型及計時規則",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "裝港工時",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "裝港"
+        },
+        {
+          "symbol": "B",
+          "label": "裝港准用時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "兩港准用時數"
+        },
+        {
+          "symbol": "C",
+          "label": "卸港工時",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "卸港"
+        },
+        {
+          "symbol": "D",
+          "label": "卸港准用時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "兩港准用時數"
+        }
+      ],
+      "constraints": [],
+      "formula": "MEAN(POS(A-B)+POS(C-D))",
+      "unit": "小時",
+      "proxy": "MEAN(POS(A+C-B-D))",
+      "proxy_label": "先抵銷再算超時",
+      "risk": "不可把裝港節餘抵掉卸港超時。",
+      "switch_if": "若改成同航次可互抵",
+      "upper_mechanism": "卸港壅塞集中於用盡額度的航次",
+      "upper_reason": "等待落在已用盡准用時間的航次，額外付費時數增多",
+      "lower_mechanism": "裝港改善集中於原先超時的航次",
+      "lower_reason": "裝港少付的超時超過卸港新增應付時數，平均付費時數減少",
+      "source": "內部租約、雙港作業時表及超時結算單",
+      "impact": "在每小時費率固定時，超時增加會壓低航次毛利。",
+      "assumption": "排除免計時段且同航次可正確配對",
+      "confounder": "船型或免計天候時數的組成改變"
+    }
+  },
+  {
+    "event": {
+      "id": "23b",
+      "issuer": "景嶼散運",
+      "period": "2025Q3",
+      "event": "景嶼散運2025Q3租船運礦，平均每航次卸港計費作業時間較上年同期增加9小時，裝港則減少7小時。租約分列兩港准用時數，同航次兩港時數可互相挪用，超時由公司按小時付費，節省時間無獎金。船用燃油均價季減6%。"
+    },
+    "program": {
+      "title": "每航次應付超時",
+      "clue": "同航次兩港時數可互相挪用",
+      "population": "同一租約範圍內所有已結算航次，含無超時者",
+      "grain": "一個同時有裝卸兩港紀錄的航次",
+      "window": "按雙港結清日歸期，同航次核對兩港計費工時與准用額度",
+      "baseline": "上年同期相同港口、船型及計時規則",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "裝港工時",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "裝港"
+        },
+        {
+          "symbol": "B",
+          "label": "裝港准用時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "兩港准用時數"
+        },
+        {
+          "symbol": "C",
+          "label": "卸港工時",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "卸港"
+        },
+        {
+          "symbol": "D",
+          "label": "卸港准用時數",
+          "unit": "小時",
+          "kind": "row",
+          "quote": "兩港准用時數"
+        }
+      ],
+      "constraints": [],
+      "formula": "MEAN(POS(A+C-B-D))",
+      "unit": "小時",
+      "proxy": "MEAN(POS(A-B)+POS(C-D))",
+      "proxy_label": "兩港超時分計",
+      "risk": "忽略同航次互抵會多算超時。",
+      "switch_if": "若改成雙港獨立結算",
+      "upper_mechanism": "卸港壅塞集中於用盡額度的航次",
+      "upper_reason": "等待落在已用盡准用時間的航次，額外付費時數增多",
+      "lower_mechanism": "裝港改善集中於原先超時的航次",
+      "lower_reason": "裝港少付的超時超過卸港新增應付時數，平均付費時數減少",
+      "source": "內部租約、雙港作業時表及超時結算單",
+      "impact": "在每小時費率固定時，超時增加會壓低航次毛利。",
+      "assumption": "排除免計時段且同航次可正確配對",
+      "confounder": "船型或免計天候時數的組成改變"
+    }
+  },
+  {
+    "event": {
+      "id": "40a",
+      "issuer": "競棠連接器",
+      "period": "2025年第3季",
+      "event": "競棠連接器2025年第3季末接獲車廠追加的18萬套急單，當季交貨量因而從190萬套增至208萬套。季約規定交貨超過200萬套後每套折讓4元，折讓追溯當季全部交貨。工廠為此連開三個週末班，樹脂現貨價回落。"
+    },
+    "program": {
+      "title": "季約折讓後貢獻",
+      "clue": "折讓追溯當季全部交貨",
+      "population": "同一車廠季約內的全部交貨",
+      "grain": "一批交貨，季度合計後判斷門檻",
+      "window": "同一季約結清時，包含急單及既有交貨",
+      "baseline": "同季未接急單的原排程，固定每套折讓前貢獻與折讓條款",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "交貨數量",
+          "unit": "套",
+          "kind": "row",
+          "quote": "當季交貨量"
+        },
+        {
+          "symbol": "B",
+          "label": "交貨門檻",
+          "unit": "套",
+          "kind": "literal",
+          "quote": "200萬套"
+        },
+        {
+          "symbol": "C",
+          "label": "每套折讓",
+          "unit": "元/套",
+          "kind": "literal",
+          "quote": "每套折讓4元"
+        },
+        {
+          "symbol": "D",
+          "label": "折讓前單位貢獻",
+          "unit": "元/套",
+          "kind": "shared",
+          "quote": "每套折讓"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(A)*D-GT(SUM(A),B,SUM(A))*C",
+      "unit": "元",
+      "proxy": "SUM(A)*D-POS(SUM(A)-B)*C",
+      "proxy_label": "只折超量部分",
+      "risk": "忽略跨門檻後既有訂單的折讓。",
+      "switch_if": "改為只就超過的數量折讓",
+      "upper_mechanism": "新增交貨貢獻足夠",
+      "upper_reason": "新增量的折讓前貢獻超過新增折讓負擔",
+      "lower_mechanism": "折讓負擔蓋過增量貢獻",
+      "lower_reason": "新增折讓大於急單增加的折讓前貢獻，淨額下降",
+      "source": "內部交貨明細、車廠折讓單與變動成本表",
+      "impact": "其他成本固定時，折讓後貢獻增加可改善營業利益。",
+      "assumption": "按共用單位貢獻隔離折讓規則，急單不排擠其他交貨",
+      "confounder": "週末加班溢價可能改變急單單位成本"
+    }
+  },
+  {
+    "event": {
+      "id": "40b",
+      "issuer": "競棠連接器",
+      "period": "2025年第3季",
+      "event": "競棠連接器2025年第3季末接獲車廠追加的18萬套急單，當季交貨量因而從190萬套增至208萬套。季約規定交貨超過200萬套後每套折讓4元，僅超出門檻的數量適用。工廠為此連開三個週末班，樹脂現貨價回落。"
+    },
+    "program": {
+      "title": "季約折讓後貢獻",
+      "clue": "僅超出門檻的數量適用",
+      "population": "同一車廠季約內的全部交貨",
+      "grain": "一批交貨，季度合計後判斷門檻",
+      "window": "同一季約結清時，包含急單及既有交貨",
+      "baseline": "同季未接急單的原排程，固定每套折讓前貢獻與折讓條款",
+      "variables": [
+        {
+          "symbol": "A",
+          "label": "交貨數量",
+          "unit": "套",
+          "kind": "row",
+          "quote": "當季交貨量"
+        },
+        {
+          "symbol": "B",
+          "label": "交貨門檻",
+          "unit": "套",
+          "kind": "literal",
+          "quote": "200萬套"
+        },
+        {
+          "symbol": "C",
+          "label": "每套折讓",
+          "unit": "元/套",
+          "kind": "literal",
+          "quote": "每套折讓4元"
+        },
+        {
+          "symbol": "D",
+          "label": "折讓前單位貢獻",
+          "unit": "元/套",
+          "kind": "shared",
+          "quote": "每套折讓"
+        }
+      ],
+      "constraints": [],
+      "formula": "SUM(A)*D-POS(SUM(A)-B)*C",
+      "unit": "元",
+      "proxy": "SUM(A)*D-GT(SUM(A),B,SUM(A))*C",
+      "proxy_label": "超量即全季追溯",
+      "risk": "把未達門檻的交貨也列入折讓。",
+      "switch_if": "改為超量後全季折讓",
+      "upper_mechanism": "新增交貨貢獻足夠",
+      "upper_reason": "新增量的折讓前貢獻超過新增折讓負擔",
+      "lower_mechanism": "折讓負擔蓋過增量貢獻",
+      "lower_reason": "新增折讓大於急單增加的折讓前貢獻，淨額下降",
+      "source": "內部交貨明細、車廠折讓單與變動成本表",
+      "impact": "其他成本固定時，折讓後貢獻增加可改善營業利益。",
+      "assumption": "按共用單位貢獻隔離折讓規則，急單不排擠其他交貨",
+      "confounder": "週末加班溢價可能改變急單單位成本"
+    }
+  }
+]

@@ -82,12 +82,16 @@ def _cases(report, issuer, stored, pools, session, cutoff):
         prefix["checks"].append(dict(check, recorded_at=settled.isoformat()))
         state = unified_session._evaluate(prefix)["state"]
         route = routes[q]
+        if route == "compiler" and pool.get("origin") == "manual":
+            route = "compiler_manual"
         if route in unified_pool.ROUTES or route in {
             "repair",
             "challenge",
             "rethink",
             "focus",
             "settlement",
+            "compiler",
+            "compiler_manual",
         }:
             yield _Case(
                 issuer,

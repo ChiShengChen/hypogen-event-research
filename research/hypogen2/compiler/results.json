@@ -1,0 +1,361 @@
+{
+  "manual_examples": 8,
+  "live_generations": 0,
+  "invalid_variants_rejected": 40,
+  "voyage_checks": 1250,
+  "rebate_checks": 610,
+  "cases": {
+    "01a": {
+      "formula_id": "5732b5c30f9f402fb16ed2f0483fe50b6e9b6790704fab802165f2f252fb2ea8",
+      "formula": "SUM(A)*D/SUM(C)",
+      "proxy": "SUM(B)*D/SUM(C)",
+      "unit": "元/小時",
+      "proxy_unit": "元／小時",
+      "stress": {
+        "status": "missed",
+        "tested": 101,
+        "baseline": {
+          "rows": [
+            {
+              "A": "2",
+              "B": "2",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "2",
+          "proxy": "2"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "3",
+              "B": "2",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "3",
+          "proxy": "2"
+        }
+      }
+    },
+    "01b": {
+      "formula_id": "6da0861356637ed42919661b345a0dc4a83ddeb5cbc13cfd556b3ffceb538a58",
+      "formula": "SUM(B)*D/SUM(C)",
+      "proxy": "SUM(A)*D/SUM(C)",
+      "unit": "元/小時",
+      "proxy_unit": "元／小時",
+      "stress": {
+        "status": "missed",
+        "tested": 101,
+        "baseline": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "1",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "1",
+          "proxy": "1"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "0",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "0",
+          "proxy": "1"
+        }
+      }
+    },
+    "11a": {
+      "formula_id": "054b1ca46949465d7061e27c51553dda6286f7c3efba45460016e37d5fcf1eb3",
+      "formula": "SUM(A)",
+      "proxy": "SUM(B)",
+      "unit": "人月",
+      "proxy_unit": "次",
+      "stress": {
+        "status": "missed",
+        "tested": 50,
+        "baseline": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2"
+            }
+          ],
+          "primary": "1",
+          "proxy": "2"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "2",
+              "B": "2"
+            }
+          ],
+          "primary": "2",
+          "proxy": "2"
+        }
+      }
+    },
+    "11b": {
+      "formula_id": "55d6ddf094bc4726dbe5c4f8c4ca5296e6aaf63640f0218d44b0a448b115f87c",
+      "formula": "SUM(A)",
+      "proxy": "SUM(B)",
+      "unit": "張",
+      "proxy_unit": "次",
+      "stress": {
+        "status": "missed",
+        "tested": 71,
+        "baseline": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2"
+            }
+          ],
+          "primary": "1",
+          "proxy": "2"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "2",
+              "B": "2"
+            }
+          ],
+          "primary": "2",
+          "proxy": "2"
+        }
+      }
+    },
+    "23a": {
+      "formula_id": "91ddc829ac7ec04dea0848fd339e9bbf113b1a458a4fed2762c9ba7712331a58",
+      "formula": "MEAN(POS(A-B)+POS(C-D))",
+      "proxy": "MEAN(POS(A+C-B-D))",
+      "unit": "小時",
+      "proxy_unit": "小時",
+      "stress": {
+        "status": "missed",
+        "tested": 358,
+        "baseline": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "0",
+          "proxy": "0"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2",
+              "C": "3",
+              "D": "2"
+            }
+          ],
+          "primary": "1",
+          "proxy": "0"
+        }
+      }
+    },
+    "23b": {
+      "formula_id": "0a210239c8c6b10b3716acb2e76e9db845a4bf5233f068aff02b6a0d6992b4cb",
+      "formula": "MEAN(POS(A+C-B-D))",
+      "proxy": "MEAN(POS(A-B)+POS(C-D))",
+      "unit": "小時",
+      "proxy_unit": "小時",
+      "stress": {
+        "status": "missed",
+        "tested": 358,
+        "baseline": {
+          "rows": [
+            {
+              "A": "3",
+              "B": "2",
+              "C": "2",
+              "D": "2"
+            }
+          ],
+          "primary": "1",
+          "proxy": "1"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2",
+              "C": "3",
+              "D": "2"
+            }
+          ],
+          "primary": "0",
+          "proxy": "1"
+        }
+      }
+    },
+    "40a": {
+      "formula_id": "c0983bb8b225dfa6b31c04fb9cb73ed54505af18be16a0dbca92aa93dc9226b8",
+      "formula": "SUM(A)*D-GT(SUM(A),B,SUM(A))*C",
+      "proxy": "SUM(A)*D-POS(SUM(A)-B)*C",
+      "unit": "元",
+      "proxy_unit": "元",
+      "stress": {
+        "status": "missed",
+        "tested": 90,
+        "baseline": {
+          "rows": [
+            {
+              "A": "1999999",
+              "B": "2000000",
+              "C": "4",
+              "D": "2"
+            }
+          ],
+          "primary": "3999998",
+          "proxy": "3999998"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "2000001",
+              "B": "2000000",
+              "C": "4",
+              "D": "2"
+            }
+          ],
+          "primary": "-4000002",
+          "proxy": "3999998"
+        }
+      },
+      "illustration_at_ten": {
+        "formula_id": "c0983bb8b225dfa6b31c04fb9cb73ed54505af18be16a0dbca92aa93dc9226b8",
+        "current": {
+          "value": "12480000",
+          "parts": {
+            "SUM(A)": "2080000"
+          }
+        },
+        "baseline": {
+          "value": "19000000",
+          "parts": {
+            "SUM(A)": "1900000"
+          }
+        },
+        "delta": "-6520000",
+        "unit": "元",
+        "direction": "lower",
+        "break_even": [
+          {
+            "symbol": "D",
+            "label": "折讓前單位貢獻",
+            "unit": "元/套",
+            "slope": "180000",
+            "intercept": "-8320000",
+            "exact": "416/9",
+            "value": "46.222222222222",
+            "above": "upper"
+          }
+        ],
+        "comparison": {
+          "label": "只折超量部分",
+          "unit": "元",
+          "current": "20480000",
+          "baseline": "19000000",
+          "delta": "1480000",
+          "direction": "upper",
+          "effect": "opposite"
+        },
+        "notice": "只依所填明細試算，差額先精確運算再顯示。未登記、未寫入查證。"
+      }
+    },
+    "40b": {
+      "formula_id": "fee3d5ffa9a45db8ed89a60a0bdd05b7ba6875a1ee613c71328463ca93ca703e",
+      "formula": "SUM(A)*D-POS(SUM(A)-B)*C",
+      "proxy": "SUM(A)*D-GT(SUM(A),B,SUM(A))*C",
+      "unit": "元",
+      "proxy_unit": "元",
+      "stress": {
+        "status": "opposite",
+        "tested": 90,
+        "baseline": {
+          "rows": [
+            {
+              "A": "2000001",
+              "B": "2000000",
+              "C": "4",
+              "D": "2"
+            }
+          ],
+          "primary": "3999998",
+          "proxy": "-4000002"
+        },
+        "current": {
+          "rows": [
+            {
+              "A": "0",
+              "B": "2000000",
+              "C": "4",
+              "D": "2"
+            }
+          ],
+          "primary": "0",
+          "proxy": "0"
+        }
+      },
+      "illustration_at_ten": {
+        "formula_id": "fee3d5ffa9a45db8ed89a60a0bdd05b7ba6875a1ee613c71328463ca93ca703e",
+        "current": {
+          "value": "20480000",
+          "parts": {
+            "SUM(A)": "2080000"
+          }
+        },
+        "baseline": {
+          "value": "19000000",
+          "parts": {
+            "SUM(A)": "1900000"
+          }
+        },
+        "delta": "1480000",
+        "unit": "元",
+        "direction": "upper",
+        "break_even": [
+          {
+            "symbol": "D",
+            "label": "折讓前單位貢獻",
+            "unit": "元/套",
+            "slope": "180000",
+            "intercept": "-320000",
+            "exact": "16/9",
+            "value": "1.7777777777778",
+            "above": "upper"
+          }
+        ],
+        "comparison": {
+          "label": "超量即全季追溯",
+          "unit": "元",
+          "current": "12480000",
+          "baseline": "19000000",
+          "delta": "-6520000",
+          "direction": "lower",
+          "effect": "opposite"
+        },
+        "notice": "只依所填明細試算，差額先精確運算再顯示。未登記、未寫入查證。"
+      }
+    }
+  }
+}

@@ -79,7 +79,10 @@ def _direction(delta):
 
 
 def _comparison(rule, current, baseline, delta):
-    label, unit = _PROXY[rule]
+    return comparison(*_PROXY[rule], current, baseline, delta)
+
+
+def comparison(label, unit, current, baseline, delta):
     change = current - baseline
     if delta * change < 0:
         effect = "opposite"

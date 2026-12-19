@@ -18,6 +18,7 @@ from . import (
     causal_session,
     contrast,
     historical_session,
+    mechanism_compiler,
     settlement_math,
     unified_pool,
     unified_session,
@@ -365,6 +366,29 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def unified_calibration(report_id: ReportID, revision: Revision) -> dict[str, Any]:
         """Check earlier live, other-issuer observations. No model calls, updates or inferred causal labels."""
         return await request("GET", unified_path(report_id, revision) + "/calibration")
+
+    @mcp.tool()
+    async def unified_compile(report_id: ReportID, revision: Revision, request_id: str) -> dict[str, Any]:
+        """Ask the configured model once for an event-only formula and save its local checks."""
+        return await post("unified_compile", request_id, unified_path(report_id, revision) + "/compiler", {})
+
+    @mcp.tool()
+    async def unified_compile_manual(report_id: ReportID, revision: Revision, request_id: str,
+                                     program: mechanism_compiler.Program) -> dict[str, Any]:
+        """Save an analyst formula without invoking a model. Use exact event quotes. No numeric literals.
+        Use SUM, MEAN, PEAK on rows. POS, MIN, MAX, GT and GE operate before or after aggregation.
+        Divide only period totals. Use separate symbols for shared rates or amounts bound to source quotes.
+        """
+        return await post("unified_compile_manual", request_id,
+                          unified_path(report_id, revision) + "/compiler/manual", serial(program))
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def unified_compile_compute(report_id: ReportID, revision: Revision,
+                                      inputs: mechanism_compiler.Calculate) -> dict[str, Any]:
+        """Calculate two periods without storing rows. Supply pool_key and formula_id of a saved compiler pool.
+        Rows contain unique id and every compiler.fields symbol as strings. Keep shared values the same.
+        """
+        return await request("POST", unified_path(report_id, revision) + "/compiler/compute", body=serial(inputs))
 
     @mcp.tool()
     async def unified_settlement(report_id: ReportID, revision: Revision, request_id: str) -> dict[str, Any]:

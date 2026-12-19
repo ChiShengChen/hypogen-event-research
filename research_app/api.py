@@ -15,7 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import settlement, settlement_math
+from . import mechanism_compiler, settlement, settlement_math
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
@@ -271,6 +271,19 @@ def create_app(store=None, adapter=None):
     @app.get(unified_path + "/calibration")
     def adaptive_calibration_summary(id: str, v: int, db=Depends(storage)):
         return adaptive_calibration.summary(db, id, v)
+
+    @app.post(unified_path + "/compiler")
+    def compiler_generate(id: str, v: int, body: mechanism_compiler.Generate,
+                          db: Annotated[Store, Depends(storage)], engine: Annotated[object, Depends(generator)]):
+        return unified_session.generate(db, id, v, engine, body)
+
+    @app.post(unified_path + "/compiler/manual")
+    def compiler_manual(id: str, v: int, body: mechanism_compiler.Program, db: Annotated[Store, Depends(storage)]):
+        return unified_session.generate(db, id, v, None, body)
+
+    @app.post(unified_path + "/compiler/compute")
+    def compiler_compute(id: str, v: int, body: mechanism_compiler.Calculate, db: Annotated[Store, Depends(storage)]):
+        return unified_session.compute_program(db, id, v, body)
 
     @app.post(unified_path + "/settlement")
     def settlement_generate(id: str, v: int, body: settlement.Generate, db: Annotated[Store, Depends(storage)]):
