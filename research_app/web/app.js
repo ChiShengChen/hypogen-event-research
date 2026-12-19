@@ -1,3 +1,4 @@
+import { notePath, renderAnalyst, suggestedFocus } from "./analyst.js?v=2";
 import { renderTranslation } from "./forecast-translation.js?v=48";
 import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
@@ -1366,7 +1367,7 @@ function renderEarnings(body, report) {
   }).catch((error) => records.append(node("p", error.message, "error-text")));
 }
 
-function selectTab(name) {
+function selectTab(name, initialNote) {
   if (name === "earnings" && !state.report?.earnings) name = "overview";
   state.tab = name;
   all("[data-tab]").forEach((button) => {
@@ -1381,6 +1382,7 @@ function selectTab(name) {
   const report = state.report;
   if (!report) return;
   if (name === "overview") renderOverview(body, report);
+  if (name === "analyst") renderAnalyst(body, { report, request, node, config: state.config, initialNote });
   if (name === "translation") renderTranslation(body, { report, request, node, fields, evidenceLinks, renderReport })
     .catch(error => body.append(node("p", error.message, "error-text")));
   if (name === "joint") renderJoint(body, { report, request, node, fields, loadReport });
@@ -1402,7 +1404,7 @@ function selectAction(name) {
   $("#scenario-form").hidden = name !== "scenario";
 }
 
-function renderReport(report) {
+function renderReport(report, initialNote) {
   state.report = report;
   $("[data-tab=earnings]").hidden = !report.earnings;
   keepReport(report);
@@ -1452,7 +1454,7 @@ function renderReport(report) {
   $("#answer").replaceChildren();
   $("#answer").hidden = true;
   renderHistory();
-  selectTab(state.tab);
+  selectTab(state.tab, initialNote);
 }
 
 async function loadReport(id, revision) {
@@ -1656,6 +1658,7 @@ function eventInput() {
 function previewExample(name, payload, exercise) {
   previewSelection = { payload, exercise };
   switchPage("preview");
+  $("#preview-analyst").hidden = state.config.mode !== "fixture";
   $("#preview-title").textContent = exampleLabels[name];
   $("#preview-event").textContent = payload.event_text;
   $("#preview-note").textContent = `截止 ${dateText(payload.as_of)}。來源日期以 UTC 日末作為回放代理。`;
@@ -1711,6 +1714,14 @@ $("#go-history").addEventListener("click", () => { renderHistory(); switchPage("
 $("#new-analysis").addEventListener("click", () => showDialog());
 $("#open-question-bank").addEventListener("click", showQuestionBank);
 $("#close-question-bank").addEventListener("click", () => $("#question-bank").close());
+$("#preview-analyst").addEventListener("click", () => perform(async () => {
+  if (state.config.mode !== "fixture" || !previewSelection) return;
+  const info = await request("/events", { ...previewSelection.payload, search_mode: "off" });
+  const report = await request(`/reports/${info.report_id}/revisions/${info.revision}`);
+  const entry = await request(notePath(report), { focus: suggestedFocus(report), use_model: false });
+  state.tab = "analyst";
+  renderReport(report, entry);
+}, "正在整理本機案例…"));
 $("#preview-run").addEventListener("click", (event) => {
   if (state.config.mode === "fixture" || !previewSelection) return;
   event.preventDefault();
@@ -1848,7 +1859,7 @@ async function boot() {
     const params = new URLSearchParams(location.search);
     const requestedReport = params.get("report") || "";
     if (/^[a-f0-9]{32}$/.test(requestedReport)) {
-      if (["tree", "joint"].includes(params.get("view"))) state.tab = params.get("view");
+      if (["tree", "joint", "analyst"].includes(params.get("view"))) state.tab = params.get("view");
       const revision = Number(params.get("revision") || "1");
       if (Number.isSafeInteger(revision) && revision > 0) {
         await loadReport(requestedReport, revision);

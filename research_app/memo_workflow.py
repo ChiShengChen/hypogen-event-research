@@ -50,28 +50,28 @@ def identity(header, *, required=False):
     raise HTTPException(401, "需要已配置的研究身分憑證。", headers={"WWW-Authenticate": "Bearer"})
 
 
-def freeze(store, memo, actor):
+def freeze(store, memo, actor, *, kind="revision_memo"):
     memo = {**memo, "author": actor["name"] if actor else None}
     report_id, revision = memo["report_id"], memo["report_revision"]
-    store._earnings_action(report_id, revision, "revision_memo", fingerprint(memo), memo, datetime.now(timezone.utc))
-    return load(store, report_id, revision, fingerprint(memo))
+    store._earnings_action(report_id, revision, kind, fingerprint(memo), memo, datetime.now(timezone.utc))
+    return load(store, report_id, revision, fingerprint(memo), kind=kind)
 
 
-def _load(db, report_id, revision, memo_id):
+def _load(db, report_id, revision, memo_id, *, kind="revision_memo"):
     row = db.execute("""
-        SELECT payload, recorded_at FROM earnings_log WHERE report_id=? AND revision=? AND kind='revision_memo'
+        SELECT payload, recorded_at FROM earnings_log WHERE report_id=? AND revision=? AND kind=?
           AND action_key=?
-    """, (report_id, revision, memo_id)).fetchone()
+    """, (report_id, revision, kind, memo_id)).fetchone()
     if not row:
-        raise MissingReport("找不到財報預估修正稿。")
+        raise MissingReport("找不到分析師研報。" if kind == "analyst_note" else "找不到財報預估修正稿。")
     memo = json.loads(row[0])
     if fingerprint(memo) != memo_id:
         raise EarningsError("修正稿內容與凍結指紋不符。")
     reviews = []
     for key, at, value in db.execute("""
         SELECT action_key, recorded_at, payload FROM earnings_log
-        WHERE report_id=? AND revision=? AND kind='revision_memo_signoff' AND action_key LIKE ? ORDER BY rowid
-    """, (report_id, revision, memo_id + ":%")):
+        WHERE report_id=? AND revision=? AND kind=? AND action_key LIKE ? ORDER BY rowid
+    """, (report_id, revision, kind + "_signoff", memo_id + ":%")):
         reviews.append({"id": key, "recorded_at": at, **json.loads(value)})
     status = "draft"
     if reviews:
@@ -81,17 +81,17 @@ def _load(db, report_id, revision, memo_id):
     return {"memo_id": memo_id, "memo": memo, "created_at": row[1], "status": status, "reviews": reviews}
 
 
-def load(store, report_id, revision, memo_id):
+def load(store, report_id, revision, memo_id, *, kind="revision_memo"):
     with store.connection() as db:
-        return _load(db, report_id, revision, memo_id)
+        return _load(db, report_id, revision, memo_id, kind=kind)
 
 
-def sign(store, report_id, revision, memo_id, review, actor):
+def sign(store, report_id, revision, memo_id, review, actor, *, kind="revision_memo"):
     if actor["role"] not in {"reviewer", "approver"}:
         raise HTTPException(403, "此身分無覆核權限。")
     with store.connection() as db:
         db.execute("BEGIN IMMEDIATE")
-        current = _load(db, report_id, revision, memo_id)
+        current = _load(db, report_id, revision, memo_id, kind=kind)
         memo = current["memo"]
         if current["status"] == "approved_internal":
             raise EarningsError("已內部核准的修正稿已凍結，請以新報告版次重開覆核。")
@@ -106,7 +106,7 @@ def sign(store, report_id, revision, memo_id, review, actor):
                 raise EarningsError("內部核准須有具名作者，且已補齊修正稿上的重大證據缺口。")
         payload = {**review.model_dump(mode="json"), "actor": actor["name"], "role": actor["role"], "memo_id": memo_id}
         db.execute("INSERT INTO earnings_log VALUES (?, ?, ?, ?, ?, ?)", (
-            report_id, revision, "revision_memo_signoff", f"{memo_id}:{uuid4().hex}",
+            report_id, revision, kind + "_signoff", f"{memo_id}:{uuid4().hex}",
             datetime.now(timezone.utc).isoformat(), encode(payload),
         ))
-        return _load(db, report_id, revision, memo_id)
+        return _load(db, report_id, revision, memo_id, kind=kind)

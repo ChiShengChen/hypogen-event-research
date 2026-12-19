@@ -13,10 +13,13 @@ from pydantic import AwareDatetime, Field, StrictBool, ValidationError
 
 from . import (
     adaptive_selection,
+    analyst_coverage,
+    analyst_export,
     causal_graph,
     causal_model,
     causal_session,
     contrast,
+    coverage_export,
     historical_session,
     mechanism_compiler,
     settlement_math,
@@ -127,6 +130,8 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
         engine = await request("GET", "/workbench/config")
         return {"engine": engine, "database": str(store.path.resolve()), "inbox": str(inbox),
                 "attachments_max_bytes": 2_097_152,
+                "analyst_note_focus": ["event", "earnings", "supply"],
+                "analyst_coverage_modes": ["live", "historical_replay", "example"],
                 "search_modes": ["off", "historical_replay", "live"] if engine["mode"] == "codex" else ["off"],
                 "branch_modes": ["followup", "fanout", "custom"] if engine["mode"] != "fixture" else [],
                 "question_suggestions": engine["mode"] != "fixture",
@@ -266,6 +271,75 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def earnings_get(report_id: ReportID, revision: Revision) -> dict[str, Any]:
         """Read the saved forecasts, financial branches, resolutions and reviews for this report revision."""
         return await request("GET", revision_path(report_id, revision) + "/earnings")
+
+    @mcp.tool()
+    async def analyst_note_create(report_id: ReportID, revision: Revision, request_id: str,
+                                  focus: Literal["event", "earnings", "supply"] = "event") -> dict[str, Any]:
+        """Build a local analyst draft from a fixed revision. No additional model request or publication."""
+        path = revision_path(report_id, revision) + "/analyst-notes"
+        token = os.getenv("RESEARCH_MEMO_AUTHOR_TOKEN")
+        entry = await post("analyst_note_create", request_id, path, {"focus": focus, "use_model": False},
+                           headers={"Authorization": "Bearer " + token} if token else None)
+        return {"memo_id": entry["memo_id"], "headline": entry["memo"]["headline"],
+                "focus": entry["memo"]["focus"], "gaps": entry["memo"]["gaps"]}
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def analyst_note_get(report_id: ReportID, revision: Revision, memo_id: MemoID) -> dict[str, Any]:
+        """Read a saved analyst note with citations, assumptions, evidence gaps and current signoffs."""
+        return await request("GET", revision_path(report_id, revision) + f"/analyst-notes/{memo_id}")
+
+    @mcp.tool()
+    async def analyst_note_export(report_id: ReportID, revision: Revision, memo_id: MemoID) -> dict[str, Any]:
+        """Write the current review snapshot to a local printable HTML file. Does not publish it."""
+        entry = await analyst_note_get(report_id, revision, memo_id)
+        directory = ROOT / "output/analyst-notes" / memo_id
+        directory.mkdir(parents=True, exist_ok=True)
+        html = directory / f"analyst-note-{len(entry['reviews'])}.html"
+        html.write_text(analyst_export.document(entry), encoding="utf-8")
+        return {"memo_id": memo_id, "status": entry["status"], "html": str(html)}
+
+    def coverage_url(report_id, revision, memo_id):
+        return revision_path(report_id, revision) + f"/analyst-notes/{memo_id}/coverage"
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def analyst_coverage_get(report_id: ReportID, revision: Revision, memo_id: MemoID,
+                                   mode: analyst_coverage.View = "live",
+                                   as_of: AwareDatetime | None = None) -> dict[str, Any]:
+        """Compare frozen forecasts with subsequent filings visible by cutoff. Example mode only replays ASML."""
+        params = {"mode": mode, **({"as_of": as_of.isoformat()} if as_of else {})}
+        return await request("GET", coverage_url(report_id, revision, memo_id), params=params)
+
+    @mcp.tool()
+    async def analyst_coverage_register(report_id: ReportID, revision: Revision, memo_id: MemoID,
+                                         checks: analyst_coverage.Register, request_id: str) -> dict[str, Any]:
+        """Register one immutable set of dated hypothesis checks before importing results. Use raw currency units."""
+        return await post("analyst_coverage_register", request_id, coverage_url(report_id, revision, memo_id)
+                          + "/checks", serial(checks))
+
+    @mcp.tool()
+    async def analyst_coverage_import(report_id: ReportID, revision: Revision, memo_id: MemoID,
+                                      filing: analyst_coverage.Import, request_id: str) -> dict[str, Any]:
+        """Record a sourced quarterly transcription shared across the same issuer and mode. Never invent inputs."""
+        result = await post("analyst_coverage_import", request_id, coverage_url(report_id, revision, memo_id)
+                            + "/releases", serial(filing))
+        return result["receipt"]
+
+    @mcp.tool()
+    async def analyst_coverage_receive(filing: analyst_coverage.Import, request_id: str) -> dict[str, Any]:
+        """Given a sourced quarterly release, update matching notes and return the latest eligible prior review."""
+        return await post("analyst_coverage_receive", request_id, "/analyst-coverage/releases", serial(filing))
+
+    @mcp.tool()
+    async def analyst_coverage_export(report_id: ReportID, revision: Revision, memo_id: MemoID,
+                                      mode: analyst_coverage.View = "live",
+                                      as_of: AwareDatetime | None = None) -> dict[str, Any]:
+        """Save a local printable follow-up under its snapshot ID, without changing the analyst note."""
+        view = await analyst_coverage_get(report_id, revision, memo_id, mode, as_of)
+        directory = ROOT / "output/analyst-coverage" / memo_id
+        directory.mkdir(parents=True, exist_ok=True)
+        html = directory / (view["snapshot_id"] + ".html")
+        html.write_text(coverage_export.document(view), encoding="utf-8")
+        return {"memo_id": memo_id, "snapshot_id": view["snapshot_id"], "html": str(html)}
 
     @mcp.tool()
     async def revision_memo_create(report_id: ReportID, revision: Revision, request_id: str,

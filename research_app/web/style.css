@@ -431,3 +431,31 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .unified .unified-params { grid-template-columns: 1fr 1fr; }
   .unified-params label:first-child { grid-column: 1 / -1; }
 }
+
+/* Analyst drafts and source-linked print view */
+.content-grid[data-view="analyst"] { grid-template-columns: minmax(0,1fr); }
+.content-grid[data-view="analyst"] .tools-column, #research[data-view="analyst"] #metrics { display:none; }
+.analyst .an-box { border:0; margin:0; padding:0; min-width:0; display:grid; gap:10px; }
+.analyst .an-row { display:flex; align-items:end; gap:10px; flex-wrap:wrap; }
+.analyst .an-row label { min-width:160px; max-width:100%; }
+.analyst .an-fold { margin:0; padding:9px 0; border-top:1px solid var(--border); }
+.analyst .an-fold summary { cursor:pointer; color:var(--green); font-weight:650; }
+.analyst .an-fold[open] summary { margin-bottom:8px; }
+.analyst .an-history, .analyst label, .analyst select { min-width:0; max-width:100%; }
+.analyst .an-feedback:not(:empty) { margin:10px 0; color:var(--muted); }
+.analyst .an-actions { align-items:center; margin:20px 0 12px; }
+.analyst .an-actions strong { margin-right:auto; }
+.analyst .an-paper { width:100%; display:block; border:1px solid var(--border); height:680px; margin:10px 0 0; }
+#preview-analyst { margin:7px 0; }
+@media(max-width:560px) {
+  .analyst .an-row label, .analyst .an-row button, .analyst .an-actions strong { flex:1 0 100%; }
+  .analyst .an-actions a { font-size:.85rem; padding:7px; }
+}
+.analyst .cv-pane > summary { font-size:1.05rem; }
+.analyst .cv-pane label[hidden] { display:none; }
+.analyst .cv-actions { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
+.analyst .cv-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+.analyst .cv-json { min-height:17em; resize:vertical; font:13px/1.5 ui-monospace,monospace; }
+.analyst .cv-pane .an-fold { margin:5px 0; padding-left:10px; }
+.analyst .cv-pane[open] + .an-paper { display:none; }
+.analyst .cv-previous { display:block; overflow-wrap:anywhere; padding:6px 0; }

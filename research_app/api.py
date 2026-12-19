@@ -9,6 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
+from . import analyst_coverage, analyst_export, analyst_note, coverage_export
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
@@ -520,6 +521,81 @@ def create_app(store=None, adapter=None):
     @app.post("/reports/{id}/revisions/{v}/reviews")
     def research_review(id: str, v: int, body: ResearchReview, db=Depends(storage)):
         return db.research_review(id, v, body)
+
+    notes_path = "/reports/{id}/revisions/{v}/analyst-notes"
+
+    @app.post(notes_path)
+    def note_draft(id: str, v: int, body: analyst_note.Request, request: Request, db=Depends(storage)):
+        actor = identity(request.headers.get("authorization"))
+        if actor and actor["role"] != "author":
+            raise HTTPException(403, "研報須由作者身分建立。")
+        report = db.revision(id, v)
+        note = analyst_note.build(report, body, generator() if body.use_model else None)
+        return freeze(db, note, actor, kind="analyst_note")
+
+    @app.get(notes_path)
+    def note_index(id: str, v: int, db=Depends(storage)):
+        db.revision(id, v)
+        with db.connection() as conn:
+            rows = conn.execute("""
+                SELECT action_key, recorded_at, json_extract(payload, '$.focus'), json_extract(payload, '$.headline')
+                FROM earnings_log WHERE report_id=? AND revision=? AND kind='analyst_note'
+                ORDER BY rowid DESC LIMIT 50
+            """, (id, v)).fetchall()
+        return {"notes": [{"memo_id": key, "created_at": at, "focus": focus, "headline": headline}
+                          for key, at, focus, headline in rows]}
+
+    @app.get(notes_path + "/{note_id}")
+    def note_get(id: str, v: int, note_id: str, db=Depends(storage)):
+        return load(db, id, v, note_id, kind="analyst_note")
+
+    @app.post(notes_path + "/{note_id}/signoffs")
+    def note_sign(id: str, v: int, note_id: str, body: MemoSignoff, request: Request, db=Depends(storage)):
+        return sign(db, id, v, note_id, body, identity(request.headers.get("authorization"), required=True),
+                    kind="analyst_note")
+
+    @app.get(notes_path + "/{note_id}/exports/html")
+    def note_document(id: str, v: int, note_id: str, db=Depends(storage)):
+        record = load(db, id, v, note_id, kind="analyst_note")
+        return Response(analyst_export.document(record), media_type="text/html", headers={
+            "Content-Security-Policy": analyst_export.CSP, "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+        })
+
+    coverage_storage = Depends(storage)
+    coverage_path = notes_path + "/{note_id}/coverage"
+
+    @app.post("/analyst-coverage/releases")
+    def coverage_receive(body: analyst_coverage.Import, db=coverage_storage):
+        return analyst_coverage.receive(db, body)
+
+    @app.get(coverage_path + "/history")
+    def coverage_history(id: str, v: int, note_id: str, mode: analyst_coverage.Mode = "live",
+                         as_of: AwareDatetime | None = None, db=coverage_storage):
+        return analyst_coverage.related(db, id, v, note_id, mode, as_of)
+
+    @app.get(coverage_path)
+    def note_coverage(id: str, v: int, note_id: str, mode: analyst_coverage.View = "live",
+                      as_of: AwareDatetime | None = None, db=coverage_storage):
+        return analyst_coverage.build(db, id, v, note_id, mode, as_of)
+
+    @app.get(coverage_path + "/exports/html")
+    def note_coverage_document(id: str, v: int, note_id: str, mode: analyst_coverage.View = "live",
+                               as_of: AwareDatetime | None = None, db=coverage_storage):
+        data = analyst_coverage.build(db, id, v, note_id, mode, as_of)
+        return Response(coverage_export.document(data), media_type="text/html", headers={
+            "Content-Security-Policy": analyst_export.CSP, "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+        })
+
+    @app.post(coverage_path + "/releases")
+    def note_release(id: str, v: int, note_id: str, body: analyst_coverage.Import, db=coverage_storage):
+        receipt = analyst_coverage.insert(db, id, v, note_id, body)
+        return {"receipt": receipt, "coverage": analyst_coverage.build(db, id, v, note_id, body.mode)}
+
+    @app.post(coverage_path + "/checks")
+    def note_checks(id: str, v: int, note_id: str, body: analyst_coverage.Register, db=coverage_storage):
+        return analyst_coverage.insert(db, id, v, note_id, body)
 
     @app.post("/reports/{id}/revisions/{v}/revision-memos")
     def memo_create(id: str, v: int, body: MemoRequest, request: Request, db=Depends(storage)):
