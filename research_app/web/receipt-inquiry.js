@@ -1,4 +1,4 @@
-import { activeQuestions } from "./receipt-discrimination.js?v=3";
+import { activeQuestions } from "./receipt-discrimination.js?v=4";
 
 // The model can propose clauses. Only the stateless planner sees receipt inputs.
 const states = {

@@ -5,6 +5,7 @@ from pydantic import Field, StrictBool
 from . import contrast
 from . import receipt_alternatives as extra
 from . import receipt_inquiry as live
+from . import receipt_probe as probe
 from . import receipt_rebuild as repair
 from . import receipt_stress as stress
 from .adapters import AdapterError
@@ -21,15 +22,18 @@ class Draft(Schema):
 
 
 class Manual(Draft):
-    session: repair.Request
+    session: probe.Joint | repair.Request
 
 
 class Generate(Schema):
-    session: repair.Request
+    session: probe.Joint | repair.Request
     share_hypothetical_answers: StrictBool
 
 
 def _prepare(report, session):
+    if isinstance(session, probe.Joint):
+        game, known, _ = probe.observations(report, session)
+        return game, known
     result = repair.inspect(report, session)
     if result["original_status"] != "conflict":
         raise EarningsError("原候選尚未全數排除，請先核對回覆。")
