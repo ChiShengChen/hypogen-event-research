@@ -41,7 +41,7 @@ def context(report):
     }
 
 
-def build(report, answer):
+def build(report, answer, *, quantity_log=None):
     """Reused for offline decisions and live generation. Only return an unconfirmed draft."""
     answer = Answer.model_validate(answer)
     if not answer.proposal:
@@ -59,7 +59,7 @@ def build(report, answer):
         discovery=trace,
         **fields,
     )
-    contrast.original(report, plan)
+    contrast.original(report, plan, quantity_log=quantity_log)
     if not contrast.distinct(plan):
         raise EarningsError("兩個原因、推導或限制缺乏區別。")
     return {

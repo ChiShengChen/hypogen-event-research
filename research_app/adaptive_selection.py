@@ -10,6 +10,7 @@ from . import adaptive_numbers, contrast, unified_pool
 from . import mechanism_discovery as discovery
 from .adapters import AdapterError
 from .enrichment import digest
+from .quantity_proofs import unmatched
 from .schema import Schema
 from .world_memory import UNKNOWN
 
@@ -233,7 +234,7 @@ def _prepare(report, answer):
         return None, []
 
 
-def generate(report, adapter, request):
+def generate(report, adapter, request, *, verify_quantities=False):
     context = discovery.context(report)
     cards = []
     attempts = []
@@ -268,9 +269,13 @@ def generate(report, adapter, request):
         except (AdapterError, ValueError, TypeError, OSError):
             raw = None
         answer, edits = _prepare(report, raw)
-        kept, log = unified_pool.collect(report, [(route, answer)])
+        kept, log = unified_pool.collect(
+            report, [(route, answer)], verify_quantities=verify_quantities
+        )
         attempts.extend(log)
         if not kept:
+            if verify_quantities and answer and answer["proposal"]:
+                extra["unmatched"] = unmatched(context, answer["proposal"], typed=True)
             return
         card = kept[0]
         if cards and unified_pool.unique_metric(

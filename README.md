@@ -4,6 +4,8 @@
 
 **[直接提案無效時，怎麼補提？](research/hypogen2/focus/README.md)** · 另一批 100 題的事前盲評中，直接提案命中 68 題，口徑優先只中 32 題。事後修正季度寫法並保留有效的直接首稿，只補提 18 題，重播命中 76 題，用量增加 17.8%。目前可在「財報轉譯」的 Unified Engine 選用，仍待新題與同預算重試驗證。[逐題評語](research/hypogen2/focus/CASES.md) · [使用與重現](research/hypogen2/focus/METHOD.md)
 
+**[先對原文核算數量，能少提幾次？](research/hypogen2/quantities/README.md)** · 工作台可選擇只用直接首稿，或在補提前核對單價、抽成與期限。120 題事後重播，補提 22 → 11 次，可查提案 107 → 114 份，可見 tokens 減少 8.12%。找回的 11 份首稿中有 7 份通過先前退件複評。另兩批各 100 題分開報告，尚待新題盲評。預設關閉。
+
 **[自適應選題 · 何時值得多提一題？](research/hypogen2/adaptive/README.md)** · 100 題新盲評中，直接提案通過 39 題，自適應通過 42 題，差異未達顯著。事後只重試無效首稿通過 43 題，用量為直接生成的 1.13 倍。在「財報轉譯」的自適應選題面板可選三種策略，也可檢視[按時間驗證的校準紀錄](research/hypogen2/adaptive/CALIBRATION.md)。
 
 **[Hypogen 2.0 Unified Engine · 選題和查證](research/hypogen2/unified/README.md)** · 在「財報轉譯」可選用三路生成、匿名比較及聯合查證。16 題新盲評中，12 題留有合格提案，匿名選中 9 題，直接提案通過 10 題，維持原預設。另以 [54 組合成情境](research/hypogen2/unified/UTILITY.md) 驗算何時查證有價值，並在工作台顯示可靠度或可判定率下降時的決策。

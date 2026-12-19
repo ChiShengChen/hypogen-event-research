@@ -120,7 +120,16 @@ def _plans(report, pool, config, now):
             )
             # Only registration is time-sensitive. Replaying an existing plan cannot re-open it.
             if now is not None:
-                audit = contrast.preview(report, plan, now=now)
+                audit = contrast.preview(
+                    report,
+                    plan,
+                    now=now,
+                    quantity_evidence=(
+                        card.get("quantity_evidence", [])
+                        if pool.get("focus", {}).get("verify_quantities")
+                        else None
+                    ),
+                )
                 if not audit["ready"]:
                     raise EarningsError(" ".join(audit["gaps"]))
             plans[card["id"]] = plan

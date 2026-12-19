@@ -44,7 +44,7 @@ def unique_metric(text):
     return contrast._key(re.sub(r"\s+", "", text))
 
 
-def collect(report, responses):
+def collect(report, responses, *, verify_quantities=False):
     """Same path for adapter replies and archived generation. Count malformed replies too."""
     candidates = []
     attempts = []
@@ -53,7 +53,8 @@ def collect(report, responses):
         row = {"route": route, "status": "invalid", "reason": "回覆無效或生成失敗。"}
         attempts.append(row)
         try:
-            draft = discovery.build(report, answer)
+            proof = [] if verify_quantities else None
+            draft = discovery.build(report, answer, quantity_log=proof)
         except EarningsError as exc:
             row["reason"] = str(exc)
             continue
@@ -82,6 +83,8 @@ def collect(report, responses):
         candidates.append(
             {"id": key, "route": route, "question": draft["question"], "plan": plan}
         )
+        if proof:
+            candidates[-1]["quantity_evidence"] = proof
         row.update(status="accepted", reason=key)
     return candidates, attempts
 

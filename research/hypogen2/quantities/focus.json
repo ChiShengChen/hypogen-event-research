@@ -1,0 +1,135 @@
+{
+  "before": {
+    "calls": 118,
+    "retries": 18,
+    "visible_tokens": 99557,
+    "first_valid": 82,
+    "valid": 94
+  },
+  "after": {
+    "calls": 115,
+    "retries": 15,
+    "visible_tokens": 97066,
+    "first_valid": 85,
+    "valid": 96
+  },
+  "cases": 100,
+  "decision_digest": "be4346254042b3cb81fb539b2dd874f15d703e0668f34d1980c55994772e674a",
+  "unchanged_hits": 76,
+  "displaced_fallbacks": [
+    "34a"
+  ],
+  "displaced_hits": [],
+  "controls": {
+    "anchor_removed": 7,
+    "still_proved": 0,
+    "operand_changed": 7,
+    "still_accepted": 0
+  },
+  "changes": {
+    "20a": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 809,
+      "metric": "本季兩站各月五分鐘樣本剔除最高5%後的剩餘最大值之和減上季同值",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 15,
+          "end": 17,
+          "term": "5%",
+          "rule": "percent",
+          "source": "百分之五",
+          "source_start": 57,
+          "source_end": 61,
+          "equivalence": "5%"
+        },
+        {
+          "field": "alternative_metric",
+          "start": 13,
+          "end": 15,
+          "term": "5%",
+          "rule": "percent",
+          "source": "百分之五",
+          "source_start": 57,
+          "source_end": 61,
+          "equivalence": "5%"
+        }
+      ]
+    },
+    "20b": {
+      "before": null,
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 827,
+      "metric": "每月將兩站同時刻五分鐘讀數相加，剔除最高5%後取最大值。季內加總，本季減上季",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 20,
+          "end": 22,
+          "term": "5%",
+          "rule": "percent",
+          "source": "百分之五",
+          "source_start": 57,
+          "source_end": 61,
+          "equivalence": "5%"
+        },
+        {
+          "field": "alternative_metric",
+          "start": 10,
+          "end": 12,
+          "term": "5%",
+          "rule": "percent",
+          "source": "百分之五",
+          "source_start": 57,
+          "source_end": 61,
+          "equivalence": "5%"
+        }
+      ]
+    },
+    "34a": {
+      "before": "focus",
+      "after": "direct",
+      "previous_hit": false,
+      "tokens_saved": 855,
+      "metric": "本季已觀察滿期放款的首期逾期滿30天本金率減去年同期同率",
+      "proof": [
+        {
+          "field": "metric",
+          "start": 15,
+          "end": 18,
+          "term": "30天",
+          "rule": "duration",
+          "source": "三十天",
+          "source_start": 32,
+          "source_end": 35,
+          "equivalence": "30天"
+        },
+        {
+          "field": "baseline",
+          "start": 14,
+          "end": 17,
+          "term": "30天",
+          "rule": "duration",
+          "source": "三十天",
+          "source_start": 32,
+          "source_end": 35,
+          "equivalence": "30天"
+        },
+        {
+          "field": "alternative_metric",
+          "start": 16,
+          "end": 19,
+          "term": "30天",
+          "rule": "duration",
+          "source": "三十天",
+          "source_start": 32,
+          "source_end": 35,
+          "equivalence": "30天"
+        }
+      ]
+    }
+  }
+}

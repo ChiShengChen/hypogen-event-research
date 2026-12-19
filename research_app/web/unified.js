@@ -2,6 +2,9 @@
 const routes = { switch: "切換條件", direct: "直接找差異", measure: "母體與口徑", repair: "補提",
   challenge: "挑戰原提案", rethink: "重新提案", focus: "經濟口徑優先" };
 const directFirstTitle = "直接提案，無效才用口徑補提";
+const directOnlyTitle = "只用直接首稿";
+const proofKinds = { duration: "時長", percent: "百分比", share: "分配比例", net: "扣除抽成",
+  elapsed: "期限加總", factor: "減法與倍數", tariff: "分項單價", money: "同單位金額" };
 const actions = { keep: "保留原題", replace: "改用新題", recover: "採用補題",
   ask_user: "先請你補充資料", search: "先查找資料", stop: "暫停選題" };
 const proposalFields = { metric: "指標", unit: "單位", baseline: "比較基準", population: "適用母體",
@@ -81,7 +84,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
   }
 
   const intro = status(panel), history = box(panel), library = box(panel);
-  let loading = false, loaded = false;
+  let loading = false, loaded = false, eventText = "";
   panel.ontoggle = async () => {
     if (!panel.open || loading || loaded) return;
     loading = true;
@@ -89,7 +92,8 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     try {
       const data = await request(url);
       intro.replaceChildren(note(data.notice));
-      if (data.event_body?.trim()) generation(data);
+      eventText = data.event_body || "";
+      if (eventText.trim()) generation(data);
       else intro.append(note("本版沒有可用的事件正文，無法生成指標。"));
       calibration();
       history.replaceChildren();
@@ -162,9 +166,13 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const focus = fold(control, "經濟口徑優先 · 呼叫一次，另可選用補提");
     focus.append(note("先界定受影響的母體、期間和比較基準，再提出一項可查核的指標。若採用比率，分母應納入所有符合條件的對象，包括結果為零者。"),
       note("只根據上方事件提出假設，不會自動搜尋。請自行核對原文、口徑與證據來源。"));
-    generate(focus, "執行經濟口徑優先", "/focus", () => ({}));
-    focus.append(note("也可先直接提案，最多呼叫兩次。首稿通過檢查就保留，明確棄答就停止。只有首稿無效時，才按經濟口徑再提一次。"));
-    generate(focus, directFirstTitle, "/focus", () => ({ direct_first: true }));
+    const verify = check(focus, "verify-quantities", "依原文核對等值數量與算式");
+    focus.append(note("適用下方三種方式。遇到不同寫法，例如「十五分鐘」和「15分鐘」，在本機核對並列出原句。無法核對時仍退回，不會增加呼叫。"));
+    const proof = () => verify.checked ? { verify_quantities: true } : {};
+    generate(focus, "執行經濟口徑優先", "/focus", proof);
+    focus.append(note("直接首稿只呼叫一次。選擇補提時，只有首稿無效才按經濟口徑再提一次。首稿有效或明確棄答都會停止。"));
+    generate(focus, directOnlyTitle, "/focus", () => ({ ...proof(), direct_first: true, retry_invalid: false }));
+    generate(focus, directFirstTitle, "/focus", () => ({ ...proof(), direct_first: true }));
 
     const adaptive = fold(control, "自適應選題 · 先提一題，最多呼叫兩次");
     adaptive.append(note("先檢查第一題的缺口，再決定是否值得花一次呼叫重新提案。以下設定只用於自適應選題。"));
@@ -227,14 +235,17 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     pools.set(pool.key, pool);
     const adaptive = pool.mode === "adaptive";
     const focus = pool.mode === "focus";
-    const title = focus ? (pool.focus.direct_first ? directFirstTitle : routes.focus) : adaptive ? "自適應選題" : "候選組";
+    const directTitle = pool.focus?.retry_invalid === false ? directOnlyTitle : directFirstTitle;
+    const title = focus ? (pool.focus.direct_first ? directTitle : routes.focus) : adaptive ? "自適應選題" : "候選組";
     const item = fold(library, title + " · " + time(pool.recorded_at) + " · " + pool.candidates.length +
       " 項指標 · 呼叫 " + pool.calls + " 次");
     if (focus) {
       const { reason, edits, unmatched, specification } = pool.focus;
       item.append(node("p", reason));
+      if (pool.focus.verify_quantities && !pool.candidates.some(c => c.quantity_evidence?.length))
+        item.append(note("已啟用原文數量核對。這次沒有透過額外換算保留的指標。"));
       if (!pool.ready && unmatched?.length) {
-        item.append(node("p", "以下數字尚未核對，請勿當作事實。無法與原文逐字對應，可能只是單位換算或寫法不同，不代表數字一定有誤。", "notice"),
+        item.append(node("p", "請一併核對以下數量、單位和計算依據。可能只是寫法不同，請勿當作已查證的事實。", "notice"),
           fields(unmatched.map(({ field, values }) => [proposalFields[field] || field, values.join("、")])));
       }
       if (edits.length) showEdits(fold(item, "口徑修訂 · " + edits.length + " 處"), edits);
@@ -261,13 +272,29 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     }
   }
 
-  function showCard(parent, { id, route, plan: p, question }, spec) {
+  function showCard(parent, { id, route, plan: p, question, quantity_evidence: evidence }, spec) {
     const card = box(parent, "unified-card", "article");
     card.append(node("span", id + " · " + routes[route], "badge"), node("h3", question),
       fields([["事件原句", spec?.clue ?? p.discovery.clue], ["共同指標", p.metric + "（" + p.unit + "）"],
         ["適用母體", spec?.population], ["觀察期間", spec?.window], ["衡量方式", spec?.measure],
         ["分母", spec && (spec.denominator ?? "總量，不適用")], ["比較基準", spec?.baseline ?? p.baseline],
         ["可能的經濟影響", spec?.impact]]));
+    if (evidence?.length) {
+      const audit = fold(card, "原文數量核對 · " + evidence.length + " 處");
+      audit.open = true;
+      audit.append(note("保留提案原句。以下僅核對數量與算式，請另確認適用對象、期間和查核來源。"));
+      // API offsets count Unicode code points, not JavaScript UTF-16 units.
+      const chars = Array.from(eventText);
+      for (const row of evidence) {
+        const label = proposalFields[row.field] || row.field;
+        const start = Math.max(0, row.source_start - 14), end = row.source_end + 14;
+        const excerpt = node("p", start ? "…" : "", "form-note");
+        excerpt.append(chars.slice(start, row.source_start).join(""), node("mark", row.source),
+          chars.slice(row.source_end, end).join(""), end < chars.length ? "…" : "");
+        audit.append(fields([[label + " · " + (proofKinds[row.rule] || row.rule),
+          row.term === row.equivalence ? row.term : row.term + " · " + row.equivalence]]), excerpt);
+      }
+    }
     for (const key of ["upper", "lower"]) {
       const side = box(card, "contrast-side");
       side.append(node("strong", signs[key] + " · " + p[key + "_mechanism"]), node("p", p[key + "_reason"]));
