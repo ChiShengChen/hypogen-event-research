@@ -12,6 +12,7 @@ from . import (
     contrast_session,
     economic_focus,
     joint,
+    settlement,
     unified_pool,
 )
 from .earnings import EarningsError
@@ -88,6 +89,7 @@ def _load(store, rid, rev):
 
 def generate(store, rid, rev, adapter, body):
     generator = {
+        settlement.Generate: settlement,
         economic_focus.Generate: economic_focus,
         adaptive_selection.Generate: adaptive_selection,
         unified_pool.Generate: unified_pool,
@@ -106,7 +108,9 @@ def _plans(report, pool, config, now):
     ):
         raise EarningsError("請選擇此報告版本內可比較的候選池。")
     selected = {q["id"] for q in config["settings"]}
-    if len(selected) < 2 and pool.get("mode") not in ("adaptive", "focus"):
+    if now is not None and pool.get("mode") == "settlement":
+        settlement.verify(report, pool)
+    if len(selected) < 2 and pool.get("mode") not in ("adaptive", "focus", "settlement"):
         raise EarningsError("多路比較須啟用至少兩項不同指標。")
     plans = {}
     shared = {
@@ -250,7 +254,13 @@ def _render(session):
 def view(store, rid, rev):
     report = store.revision(rid, rev)
     pools, sessions = _load(store, rid, rev)
+    local = settlement.generate(report)
+    hint = {}
+    if local["ready"]:
+        spec = local["settlement"]
+        hint["settlement_hint"] = {k: spec[k] for k in ("title", "risk")}
     return {
+        **hint,
         "notice": NOTICE,
         "event_body": contrast.event_body(report),
         "pools": list(pools.values()),

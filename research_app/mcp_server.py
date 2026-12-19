@@ -18,6 +18,7 @@ from . import (
     causal_session,
     contrast,
     historical_session,
+    settlement_math,
     unified_pool,
     unified_session,
 )
@@ -364,6 +365,20 @@ def create_server(store=None, adapter=None, *, inbox=None, jobs=None):
     async def unified_calibration(report_id: ReportID, revision: Revision) -> dict[str, Any]:
         """Check earlier live, other-issuer observations. No model calls, updates or inferred causal labels."""
         return await request("GET", unified_path(report_id, revision) + "/calibration")
+
+    @mcp.tool()
+    async def unified_settlement(report_id: ReportID, revision: Revision, request_id: str) -> dict[str, Any]:
+        """Save a local contract contrast from this event. No model calls. Inspect settlement.fields and terms."""
+        return await post("unified_settlement", request_id, unified_path(report_id, revision) + "/settlement", {})
+
+    @mcp.tool(annotations=READ_ONLY)
+    async def unified_settlement_compute(report_id: ReportID, revision: Revision,
+                                         inputs: settlement_math.Worksheet) -> dict[str, Any]:
+        """Recompute without saving. Use formula_id and rows with id plus all settlement.fields as strings.
+        Use YYYY-MM for electricity, spaces for series, trial/control for group, yes/no for flags.
+        Include zero rows. Only confirm complete after checking scope, periods and comparability.
+        """
+        return await request("POST", unified_path(report_id, revision) + "/settlement/compute", body=serial(inputs))
 
     @mcp.tool()
     async def unified_focus(report_id: ReportID, revision: Revision, request_id: str,

@@ -87,6 +87,7 @@ def _cases(report, issuer, stored, pools, session, cutoff):
             "challenge",
             "rethink",
             "focus",
+            "settlement",
         }:
             yield _Case(
                 issuer,
