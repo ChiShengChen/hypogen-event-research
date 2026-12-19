@@ -11,7 +11,7 @@ const bits = x => Number(x.toFixed(4)) + " bit";
 const pct = x => x.toLocaleString("zh-TW", { style: "percent", maximumFractionDigits: 2 });
 
 export function activeQuestions(parent, url, ui, context, busy, verifyOnly = false) {
-  const { node, fields, fold, button, entry, note, status, box, error, request } = ui;
+  const { node, fields, fold, button, entry, note, status, box, error, request, check } = ui;
   const prior = context.proposal;
   const rules = (prior || context).rules;
   const panel = fold(parent, verifyOnly ? "主動追問 · 用反例覆核單據留下的算法" :
@@ -19,7 +19,9 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
   const form = box(panel, null, "fieldset");
   const prefix = prior ? "receipt-remaining-" : "receipt-active-";
   form.append(note("用假設明細測試條款，最多追問兩次。請先確認明細在合約內可行。系統不會代為聯絡、寫入憑證或變更原有排名。"),
-    note("假設候選完整且金額精確。每列扣一點，未回覆也扣點。預設共三點，每點成本 0.05 bit。"));
+    note("清單內的權重以金額精確且候選完整為前提。每列扣一點，未回覆也扣點。預設共三點，每點成本 0.05 bit。"));
+  const stress = check(form, prefix + "stress", "實驗選項 · 檢查漏掉的條款");
+  form.append(note("在列數與候選分組相同的問題中，優先測試清單外的解讀。若只剩一項，可用剩餘額度另問一題。切換模式會清空本組問答。"));
   const options = fold(form, "追問預算、回覆機率及候選權重");
   options.append(note("修改設定會清空這組追問。回覆機率指能取得精確金額的機率，假設每次獨立。"));
   const controls = {};
@@ -62,12 +64,13 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     output.replaceChildren();
   }
   options.oninput = clear;
+  stress.oninput = clear;
   button(start, verifyOnly ? "尋找可覆核的反例" : "設計第一個問題", () => send([]));
   async function send(replies, challenge = null) {
     try {
       const cfg = settings();
       busy(true);
-      const data = await request(url + "/discriminate", { context, settings: cfg, replies, challenge });
+      const data = await request(url + (stress.checked ? "/stress" : "/discriminate"), { context, settings: cfg, replies, challenge });
       clear();
       start.hidden = true;
       render(data, replies);
@@ -95,10 +98,10 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     const matches = Object.entries(audit.matches);
     if (!matches.length) {
       output.append(note("有限搜尋中未發現另一個符合所有已知回覆的試案。仍可能漏掉真實條款。"));
-      return;
+      if (!audit.next && !audit.reply) return;
     }
     const boxForCheck = box(output, "contrast-side");
-    boxForCheck.append(node("strong", "原清單外還有 " + matches.length + " 種算法符合覆核前的金額"),
+    if (matches.length) boxForCheck.append(node("strong", "原清單外還有 " + matches.length + " 種算法符合覆核前的金額"),
       note("已核對 " + audit.observations + " 筆金額。下列試案只用來找反例，請先確認條款是否允許。"),
       fields(matches.map(([k, v]) => [k + " · " + v.origin + " " + v.change, v.formula])));
     const reply = audit.reply;
@@ -115,7 +118,9 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     } else if (audit.next) {
       const q = audit.next;
       const extra = fold(boxForCheck, "選用 · 用剩餘點數覆核 " + audit.pick + "（" + q.cost + " 點）");
-      extra.append(note("這是額外的反例檢查，優先讓現有算法與盡量多個試案得到不同金額。這一步不套用資訊成本門檻。"),
+      extra.append(note(stress.checked
+        ? "先試著區分尚未排除的解讀，再選變化較多的明細。即使暫時找不到其他解讀，也能用不同明細檢查原算法。這一步會扣點，不套用資訊成本門檻。"
+        : "這是額外的反例檢查，優先讓現有算法與盡量多個試案得到不同金額。這一步不套用資訊成本門檻。"),
         node("p", q.question));
       const predictions = fold(extra, "回覆後再看 · 反例試算");
       predictions.append(fields(Object.entries(q.predictions).map(([k,v]) => [k, v + " 元"])));
@@ -128,8 +133,12 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     const title = node("h3", states[data.status]);
     title.tabIndex = -1;
     output.append(title, note("已用 " + data.spent + " 點 · 剩 " + data.remaining + " 點 · 還可問 " + data.attempts_left + " 次"));
-    if (data.active.length) {
-      output.append(fields(data.active.map(k => [k + " " + rules[Number(k.slice(1)) - 1].label, pct(data.probabilities[k])])),
+    if (data.active.length === 1) {
+      const k = data.active[0];
+      output.append(fields([[k + " " + rules[Number(k.slice(1)) - 1].label, "僅清單內相符，尚待核對"]]));
+    } else if (data.active.length) {
+      const weights = data.conditional_weights || data.probabilities;
+      output.append(fields(data.active.map(k => [k + " " + rules[Number(k.slice(1)) - 1].label, pct(weights[k])])),
         note("比例只計原清單內的算法。剩餘不確定性為 " + bits(data.entropy_bits) + "。"));
     }
     if (data.trace.length) {
@@ -141,6 +150,12 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     }
     const next = data.next;
     if (next) {
+      if (next.design) {
+        const d = next.design;
+        output.append(note("共 " + d.equivalent_questions + " 題的列數與候選分組相同。" +
+          (d.changed ? "已改用另一組明細。" : "沿用原問題。") +
+          (d.alternatives ? "本題能讓 " + d.alternatives + " 個清單外試案中的 " + d.separates + " 個算出清單內沒有的金額。" : "本次搜尋未找到相容的清單外試案。")));
+      }
       output.append(node("p", next.question),
         fields([["本題成本", next.cost + " 點"], ["本題預期資訊", bits(next.immediate_bits)],
           ["含後續的預期資訊", bits(next.expected_bits)], ["預期總成本", Number(next.expected_cost.toFixed(3)) + " 點"],
@@ -149,7 +164,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       branches.append(note("機率以取得回覆為條件。其他金額會觸發衝突，未取得則保留全部現有算法。"),
         fields(next.branches.map(b => [b.amount + " 元 · " + pct(b.probability), b.keep.join("、")])));
     }
-    if (data.best_by_cost.length) {
+    if (data.best_by_cost?.length) {
       const compare = fold(output, "不同列數下，哪一題最值得問？");
       compare.append(note("在有限的正整數明細裡搜尋。淨資訊包含後續可問的問題，停止的價值為零。"));
       for (const c of data.best_by_cost) {
@@ -158,6 +173,14 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     }
     if (next) answer(output, next, replies);
     if (data.challenge) showChallenge(data.challenge, replies);
+    if (data.compatible_alternatives && (data.status === "conflict" || data.challenge?.reply?.status === "consistent")) {
+      const remaining = Object.entries(data.compatible_alternatives);
+      if (remaining.length) {
+        const more = fold(output, "另有 " + remaining.length + " 個清單外試案仍相符 · 待查合約");
+        more.append(note("請核對條款原文與適用範圍。符合金額的試案不會自動加入候選。"),
+          fields(remaining.map(([k, x]) => [k + " · " + x.change, x.formula])));
+      }
+    }
     if (replies.length && !data.challenge?.reply) {
       button(output, "修正上一筆條款回覆", () => send(replies.slice(0, -1)));
     }

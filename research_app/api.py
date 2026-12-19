@@ -18,6 +18,7 @@ from .joint_session import Conflict, Record, Regenerate, Start, regenerate, sess
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
 from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight
 from . import receipt_challenge, receipt_clarification, receipt_hybrid, settlement, settlement_math
+from . import receipt_stress
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
@@ -315,6 +316,10 @@ def create_app(store=None, adapter=None):
     @app.post(unified_path + "/receipts/discriminate")
     def receipt_discriminate(id: str, v: int, body: receipt_challenge.Request, db: Annotated[Store, Depends(storage)]):
         return receipt_challenge.inspect(db.revision(id, v), body)
+
+    @app.post(unified_path + "/receipts/stress")
+    def receipt_stress_test(id: str, v: int, body: receipt_challenge.Request, db: Annotated[Store, Depends(storage)]):
+        return receipt_stress.inspect(db.revision(id, v), body)
 
     @app.post(unified_path + "/receipts/plan")
     def receipt_plan(id: str, v: int, body: receipt_alternatives.Inquiry, db: Annotated[Store, Depends(storage)]):
