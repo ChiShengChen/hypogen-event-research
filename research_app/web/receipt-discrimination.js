@@ -1,4 +1,4 @@
-import { rebuild } from "./receipt-rebuild.js?v=1";
+import { rebuild } from "./receipt-rebuild.js?v=2";
 
 // Hypothetical contract replies stay separate from the settled receipt log.
 const states = {

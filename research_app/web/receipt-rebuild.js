@@ -1,3 +1,5 @@
+import { recover } from "./receipt-synthesis.js?v=1";
+
 // Revised hypotheses stay separate from the frozen proposal and paid receipts.
 export async function rebuild(parent, url, ui, original, busy, prefix, meter) {
   const { node, fields, fold, button, entry, note, box, error, request, check } = ui;
@@ -83,6 +85,8 @@ export async function rebuild(parent, url, ui, original, busy, prefix, meter) {
           r.fits.length ? "仍相符的試案 " + r.fits.join("、") + "，請查合約原文。" : "兩個試案都不符，請回到原文查證。"));
       button(content, "修正新試案回覆", () => run(() => refresh()));
     }
+    const fits = result.reply ? result.reply.fits.length : Object.keys(result.suggestions).length;
+    if (fits < 2) await recover(content, url, ui, session);
     independent(session, ["no_fit","rejected"].includes(result.state));
   }
   content.append(note("正在本機搜尋符合已知金額的條款…"));
