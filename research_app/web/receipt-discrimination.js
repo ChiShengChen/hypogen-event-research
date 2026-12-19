@@ -24,6 +24,10 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     note("清單內的權重以金額精確且候選完整為前提。每列扣一點，未回覆也扣點。預設共三點，每點成本 0.05 bit。"));
   const stress = check(form, prefix + "stress", "實驗選項 · 檢查漏掉的條款");
   form.append(note("在列數與候選分組相同的問題中，優先測試清單外的解讀。若只剩一項，可用剩餘額度另問一題。全部不符時在本機重建試案。切換模式會清空本組問答。"));
+  const jointPanel = box(form);
+  jointPanel.hidden = true;
+  const joint = check(jointPanel, prefix + "joint", "用一題三列檢查整期算法");
+  jointPanel.append(note("適合比較逐筆計算與整期結算。若能一次區分所有現有算法，會一次用完三點，未取得回覆也扣點。總點數與每題上限都需設為三，條件不合時會沿用分步追問。"));
   const options = fold(form, "追問預算、回覆機率及候選權重");
   options.append(note("修改設定會清空這組追問。回覆機率指能取得精確金額的機率，假設每次獨立。"));
   const controls = {};
@@ -66,18 +70,26 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     output.replaceChildren();
   }
   options.oninput = clear;
-  stress.oninput = clear;
+  joint.oninput = clear;
+  stress.oninput = () => {
+    jointPanel.hidden = !stress.checked;
+    if (!stress.checked) joint.checked = false;
+    clear();
+  };
   button(start, verifyOnly ? "尋找可覆核的反例" : "設計第一個問題", () => send([]));
   async function send(replies, challenge = null) {
     try {
       const cfg = settings();
       busy(true);
-      const data = await request(url + (stress.checked ? "/stress" : "/discriminate"), { context, settings: cfg, replies, challenge });
+      const endpoint = !stress.checked ? "/discriminate" : joint.checked ? "/probe" : "/stress";
+      const session = { context, settings: cfg, replies, challenge };
+      const data = await request(url + endpoint, session);
       clear();
       start.hidden = true;
       const meter = render(data, replies);
       if (stress.checked && data.status === "conflict") {
-        await rebuild(output, url, ui, { context, settings: cfg, replies, challenge }, busy, prefix + "rebuild-", meter);
+        if (data.joint) session.design = "joint";
+        await rebuild(output, url, ui, session, busy, prefix + "rebuild-", meter);
       }
     } catch (e) { error(issues, e); }
     finally { busy(false); }
@@ -139,6 +151,8 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     title.tabIndex = -1;
     const meter = note("已用 " + data.spent + " 點 · 剩 " + data.remaining + " 點 · 還可問 " + data.attempts_left + " 次");
     output.append(title, meter);
+    if (data.joint === false) output.append(note("本次沒有符合預算、資訊價值與區分條件的三列題，已沿用分步追問。"));
+    if (data.joint && data.spent) output.append(note("三列已用完額度。即使只剩一式，也需核對合約原文。"));
     if (data.active.length === 1) {
       const k = data.active[0];
       output.append(fields([[k + " " + rules[Number(k.slice(1)) - 1].label, "僅清單內相符，尚待核對"]]));
@@ -156,7 +170,12 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     }
     const next = data.next;
     if (next) {
-      if (next.design) {
+      if (next.design?.mode === "joint") {
+        const d = next.design;
+        output.append(note("有 " + d.equivalent_questions + " 道三列題能區分全部現有算法。" +
+          (d.alternatives ? "可用題庫能揭露 " + d.alternatives + " 種不同的清單外算法，本題可揭露其中 " + d.separates + " 種。"
+            : "有限搜尋沒有找到可揭露的清單外算法。") + " 不代表清單已經完整。"));
+      } else if (next.design) {
         const d = next.design;
         output.append(note("共 " + d.equivalent_questions + " 題的列數與候選分組相同。" +
           (d.changed ? "已改用另一組明細。" : "沿用原問題。") +
