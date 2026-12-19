@@ -1,0 +1,126 @@
+{
+  "calc0": {
+    "Q01": [
+      "0"
+    ],
+    "Q03": [
+      "8"
+    ],
+    "Q05": [
+      "18",
+      "52"
+    ],
+    "Q07": [
+      "17"
+    ],
+    "Q09": [
+      "6",
+      "24"
+    ],
+    "Q11": [
+      "5"
+    ],
+    "Q13": [
+      "15",
+      "8"
+    ],
+    "Q15": [
+      "10"
+    ]
+  },
+  "calc1": {
+    "Q02": [
+      "18",
+      "27"
+    ],
+    "Q04": [
+      "70",
+      "15"
+    ],
+    "Q06": [
+      "10"
+    ],
+    "Q08": [
+      "19"
+    ],
+    "Q10": [
+      "17",
+      "3"
+    ],
+    "Q12": [
+      "3",
+      "8"
+    ],
+    "Q14": [
+      "52"
+    ],
+    "Q16": [
+      "6"
+    ]
+  },
+  "free0": {
+    "Q01": [
+      "POS(SUM(A)-SUM(B))*PEAK(C)",
+      "POS(SUM(A*C)-SUM(B)*PEAK(C))"
+    ],
+    "Q03": [
+      "POS(SUM(MAX(A*B,C)-D))",
+      "MAX(SUM(MAX(A*B,C)-D),PEAK(C))"
+    ],
+    "Q05": [
+      "SUM(A*C)+SUM(POS(B-A))*PEAK(D)",
+      "SUM(A*C)+POS(SUM(B)-SUM(A))*PEAK(D)"
+    ],
+    "Q07": [
+      "SUM(B+POS(A-MIN(C,D)))"
+    ],
+    "Q09": [
+      "MIN(SUM(A*B),SUM(A*C+D))"
+    ],
+    "Q11": [
+      "MAX(SUM(POS(A-B)),SUM(C))",
+      "SUM(POS(MAX(A,C)-B))"
+    ],
+    "Q13": [
+      "SUM(A)+PEAK(B)+PEAK(C)"
+    ],
+    "Q15": [
+      "SUM(C)+PEAK(GE(A,B,D))",
+      "SUM(C)+GE(PEAK(A),PEAK(B),PEAK(D))"
+    ]
+  },
+  "free1": {
+    "Q02": [
+      "GE(SUM(A),SUM(B),SUM(A*D))+GT(SUM(B),SUM(A),SUM(A*C))",
+      "GE(SUM(A),PEAK(B),SUM(A*D))+GT(PEAK(B),SUM(A),SUM(A*C))"
+    ],
+    "Q04": [
+      "SUM(MAX(A,B)*C+GT(A,B,A*D))",
+      "SUM(MAX(A,B)*C)+PEAK(GT(A,B,A*D))"
+    ],
+    "Q06": [
+      "MIN(SUM(A*B),SUM(C))+PEAK(D)",
+      "MIN(SUM(A*B+D),SUM(C)+PEAK(D))"
+    ],
+    "Q08": [
+      "SUM(GE(A,B,B*C)+GT(A,B,D))",
+      "SUM(MIN(A,B)*C)+POS(PEAK(D)-SUM(POS(B-A)*C))"
+    ],
+    "Q10": [
+      "SUM(A+B)-PEAK(MIN(B,C))",
+      "SUM(A)+POS(SUM(B)-PEAK(C))"
+    ],
+    "Q12": [
+      "SUM(POS(MAX(A,B)+C-D))",
+      "MAX(SUM(POS(A+C-D)),SUM(POS(B+C-D)))"
+    ],
+    "Q14": [
+      "SUM(A*C)+GT(SUM(A),SUM(B),SUM(A*C))",
+      "SUM(A*C)+GE(SUM(A),SUM(B),SUM(A*C))"
+    ],
+    "Q16": [
+      "SUM(POS(A-B)+GT(A,B,C))",
+      "SUM(POS(A-B))+PEAK(GT(A,B,C))"
+    ]
+  }
+}
