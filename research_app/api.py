@@ -2,7 +2,7 @@ import os
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -15,6 +15,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
+from . import settlement, settlement_math
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
 from .auto_intake import AutoInput, to_event
@@ -270,6 +271,14 @@ def create_app(store=None, adapter=None):
     @app.get(unified_path + "/calibration")
     def adaptive_calibration_summary(id: str, v: int, db=Depends(storage)):
         return adaptive_calibration.summary(db, id, v)
+
+    @app.post(unified_path + "/settlement")
+    def settlement_generate(id: str, v: int, body: settlement.Generate, db: Annotated[Store, Depends(storage)]):
+        return unified_session.generate(db, id, v, None, body)
+
+    @app.post(unified_path + "/settlement/compute")
+    def settlement_compute(id: str, v: int, body: settlement_math.Worksheet, db: Annotated[Store, Depends(storage)]):
+        return settlement_math.compute(db.revision(id, v), body)
 
     @app.post(unified_path + "/focus")
     def focus_generate(id: str, v: int, body: economic_focus.Generate, db=Depends(storage), engine=Depends(generator)):

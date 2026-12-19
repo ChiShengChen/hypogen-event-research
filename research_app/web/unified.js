@@ -1,6 +1,8 @@
+import { worksheet } from "./settlement.js?v=1";
+
 // An event-only candidate pool and frozen, versioned decisions per report revision.
 const routes = { switch: "切換條件", direct: "直接找差異", measure: "母體與口徑", repair: "補提",
-  challenge: "挑戰原提案", rethink: "重新提案", focus: "經濟口徑優先" };
+  challenge: "挑戰原提案", rethink: "重新提案", settlement: "結算條款", focus: "經濟口徑優先" };
 const directFirstTitle = "直接提案，無效才用口徑補提";
 const directOnlyTitle = "只用直接首稿";
 const proofKinds = { duration: "時長", percent: "百分比", share: "分配比例", net: "扣除抽成",
@@ -137,12 +139,18 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
 
   function generation(data) {
     const section = fold(intro, "從原始事件建立一組候選指標");
-    section.open = !data.pools.length;
+    section.open = !data.pools.length || !!data.settlement_hint && !data.pools.some(p => p.settlement);
     const event = node("blockquote", data.event_body, "unified-event");
     event.tabIndex = 0;
     section.append(fields([["研究標的", report.target], ["觀察期間", report.horizon]]), event,
-      note("按下生成後，模型會收到上方事件、標的和期間。生成多項候選指標時，補提會另附已用指標，匿名比較會另附候選提案。已登記的查核紀錄不會送出。"));
+      note("使用模型生成時，模型會收到上方事件、標的和期間。生成多項候選指標時，補提會另附已用指標，匿名比較會另附候選提案。已登記的查核紀錄不會送出。"));
     const control = box(section, null, "fieldset");
+    if (data.settlement_hint) {
+      const local = box(control, "contrast-side");
+      local.append(node("strong", "條款可重算 · " + data.settlement_hint.title),
+        node("p", data.settlement_hint.risk), note("直接從本版原文建立一項對照，保留既有候選，不呼叫模型。"));
+      generate(local, "依結算條款建立指標", "/settlement", () => ({}));
+    }
     const limit = entry(control, "calls", "模型呼叫上限（含比較）", "4", "", {
       3: "3 次 · 僅生成", 4: "4 次 · 生成與匿名比較", 5: "5 次 · 不足兩項時先補提一次再比較",
     });
@@ -236,10 +244,19 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     const adaptive = pool.mode === "adaptive";
     const focus = pool.mode === "focus";
     const directTitle = pool.focus?.retry_invalid === false ? directOnlyTitle : directFirstTitle;
-    const title = focus ? (pool.focus.direct_first ? directTitle : routes.focus) : adaptive ? "自適應選題" : "候選組";
+    const local = pool.mode === "settlement";
+    const title = local ? (pool.settlement?.title || routes.settlement) : focus ? (pool.focus.direct_first ? directTitle : routes.focus) : adaptive ? "自適應選題" : "候選組";
     const item = fold(library, title + " · " + time(pool.recorded_at) + " · " + pool.candidates.length +
       " 項指標 · 呼叫 " + pool.calls + " 次");
-    if (focus) {
+    if (local) {
+      item.append(node("p", pool.suggestion.reason));
+      if (pool.ready) {
+        const spec = pool.settlement;
+        item.append(node("p", spec.risk, "notice"));
+        const sources = fold(item, "核對條款與參數");
+        sources.append(fields(spec.evidence.map((q, i) => [i === spec.evidence.length - 1 ? "決定查法" : "原文", q.text])));
+      }
+    } else if (focus) {
       const { reason, edits, unmatched, specification } = pool.focus;
       item.append(node("p", reason));
       if (pool.focus.verify_quantities && !pool.candidates.some(c => c.quantity_evidence?.length))
@@ -261,11 +278,12 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       detail.append(fields(pool.attempts.map(a =>
         [routes[a.route], attempts[a.status] + " · " + a.reason])));
     }
+    const cards = box(item, "unified-grid");
+    for (const candidate of pool.candidates) showCard(cards, candidate, pool.settlement || pool.focus?.specification);
+    if (pool.settlement) worksheet(item, pool, url, { request, node, fields, fold, button, error, note, box, status, entry, check });
     const form = box(item, null, "fieldset");
-    const cards = box(form, "unified-grid");
-    for (const candidate of pool.candidates) showCard(cards, candidate, pool.focus?.specification);
     if (pool.ready) configure(form, pool);
-    else item.append(note(adaptive || focus ? "尚無可供試算的指標。" : "至少需要兩項不同指標，這組暫時無法試算。"));
+    else item.append(note(adaptive || focus || local ? "尚無可供試算的指標。" : "至少需要兩項不同指標，這組暫時無法試算。"));
     if (fresh) {
       library.prepend(item);
       reveal(item);
@@ -333,7 +351,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
   }
 
   function configure(form, pool) {
-    const allowSingle = pool.mode === "adaptive" || pool.mode === "focus";
+    const allowSingle = ["adaptive", "focus", "settlement"].includes(pool.mode);
     form.append(node("h3", "共用口徑與期限"));
     const shared = box(form, "forecast-grid");
     const target = ["由事件與可見證據識別", "事件標的"].includes(report.target) ? "" : report.target;
@@ -370,7 +388,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
     if (!allowSingle) sizes[3] = "三項";
     const size = entry(limits, "size", "最多選入幾項主張", allowSingle ? "1" : "3", "", sizes);
     const edges = dependencies(form, controls);
-    const confirm = check(form, "confirm", pool.mode === "focus"
+    const confirm = check(form, "confirm", ["focus", "settlement"].includes(pool.mode)
       ? "我已核對事件原句、母體、期間、指標定義與比較基準，若為比率也已核對分母。我已檢查來源、方向與各項假設，確認指標可獨立查核。"
       : "我已核對母體、期間、分母與比較基準，確認所選指標實質不同、可獨立查核，並已檢查方向與各項假設。");
     const feedback = status(form), preview = box(form);
@@ -459,7 +477,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
       const { id, side, prior, reliability, availability, cost } = setting;
       snapshot.append(node("strong", name(id) + " " + signs[side]), note("先驗 " + percent(prior) + " · 可靠度 " +
         percent(reliability) + " · 可判定率 " + percent(availability) + " · 成本 " + number(cost)));
-      showCard(fold(snapshot, id + " 原始提案"), pool.candidates.find(c => c.id === id), pool.focus?.specification);
+      showCard(fold(snapshot, id + " 原始提案"), pool.candidates.find(c => c.id === id), pool.settlement || pool.focus?.specification);
     }
     if (checks.length) parent.append(node("h3", "查核與決策紀錄"));
     checks.forEach((c, idx) => {
