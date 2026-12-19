@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
-from . import analyst_export, analyst_note
+from . import analyst_coverage, analyst_export, analyst_note, coverage_export
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
@@ -561,6 +561,41 @@ def create_app(store=None, adapter=None):
             "Content-Security-Policy": analyst_export.CSP, "X-Content-Type-Options": "nosniff",
             "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
         })
+
+    coverage_storage = Depends(storage)
+    coverage_path = notes_path + "/{note_id}/coverage"
+
+    @app.post("/analyst-coverage/releases")
+    def coverage_receive(body: analyst_coverage.Import, db=coverage_storage):
+        return analyst_coverage.receive(db, body)
+
+    @app.get(coverage_path + "/history")
+    def coverage_history(id: str, v: int, note_id: str, mode: analyst_coverage.Mode = "live",
+                         as_of: AwareDatetime | None = None, db=coverage_storage):
+        return analyst_coverage.related(db, id, v, note_id, mode, as_of)
+
+    @app.get(coverage_path)
+    def note_coverage(id: str, v: int, note_id: str, mode: analyst_coverage.View = "live",
+                      as_of: AwareDatetime | None = None, db=coverage_storage):
+        return analyst_coverage.build(db, id, v, note_id, mode, as_of)
+
+    @app.get(coverage_path + "/exports/html")
+    def note_coverage_document(id: str, v: int, note_id: str, mode: analyst_coverage.View = "live",
+                               as_of: AwareDatetime | None = None, db=coverage_storage):
+        data = analyst_coverage.build(db, id, v, note_id, mode, as_of)
+        return Response(coverage_export.document(data), media_type="text/html", headers={
+            "Content-Security-Policy": analyst_export.CSP, "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "no-referrer", "Cache-Control": "no-store",
+        })
+
+    @app.post(coverage_path + "/releases")
+    def note_release(id: str, v: int, note_id: str, body: analyst_coverage.Import, db=coverage_storage):
+        receipt = analyst_coverage.insert(db, id, v, note_id, body)
+        return {"receipt": receipt, "coverage": analyst_coverage.build(db, id, v, note_id, body.mode)}
+
+    @app.post(coverage_path + "/checks")
+    def note_checks(id: str, v: int, note_id: str, body: analyst_coverage.Register, db=coverage_storage):
+        return analyst_coverage.insert(db, id, v, note_id, body)
 
     @app.post("/reports/{id}/revisions/{v}/revision-memos")
     def memo_create(id: str, v: int, body: MemoRequest, request: Request, db=Depends(storage)):

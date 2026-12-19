@@ -451,3 +451,11 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
   .analyst .an-row label, .analyst .an-row button, .analyst .an-actions strong { flex:1 0 100%; }
   .analyst .an-actions a { font-size:.85rem; padding:7px; }
 }
+.analyst .cv-pane > summary { font-size:1.05rem; }
+.analyst .cv-pane label[hidden] { display:none; }
+.analyst .cv-actions { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
+.analyst .cv-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); }
+.analyst .cv-json { min-height:17em; resize:vertical; font:13px/1.5 ui-monospace,monospace; }
+.analyst .cv-pane .an-fold { margin:5px 0; padding-left:10px; }
+.analyst .cv-pane[open] + .an-paper { display:none; }
+.analyst .cv-previous { display:block; overflow-wrap:anywhere; padding:6px 0; }
