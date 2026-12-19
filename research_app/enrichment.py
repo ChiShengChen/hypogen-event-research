@@ -1,6 +1,8 @@
 """V21: one optional, additive pass. Originals and computed financial rows stay authoritative."""
 
 from collections import Counter
+from contextlib import contextmanager
+from contextvars import ContextVar
 from hashlib import sha256
 import json
 import re
@@ -116,6 +118,19 @@ _COUNT_CUE = re.compile(
 )
 
 
+_ARCHIVED_LITERAL_COUNTS = ContextVar("archived_literal_counts", default=False)
+
+
+@contextmanager
+def archived_literal_counts():
+    """Replay the historical count tokenizer in this context only."""
+    token = _ARCHIVED_LITERAL_COUNTS.set(True)
+    try:
+        yield
+    finally:
+        _ARCHIVED_LITERAL_COUNTS.reset(token)
+
+
 def _component_noun(match):
     if match[0] != "零件" or not _PART_TERM.match(match.string, match.end()):
         return False
@@ -128,7 +143,7 @@ def literal_numbers(text):
     return {
         re.sub(r"\s+", "", m.group()).lower()
         for m in _NUMBER.finditer(text)
-        if not _component_noun(m)
+        if _ARCHIVED_LITERAL_COUNTS.get() or not _component_noun(m)
     }
 
 

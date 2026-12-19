@@ -6,6 +6,7 @@ from copy import deepcopy
 
 from research.hypogen2.p4.design import read, require, write
 from research_app import contrast, economic_focus
+from research_app.enrichment import archived_literal_counts
 
 from .audit import replay, stage
 from .design import HERE, WRITERS, packets
@@ -71,6 +72,7 @@ def routes():
     return events, answers
 
 
+@archived_literal_counts()
 def check_route(event, raw, views):
     report = {
         "target": event["issuer"],

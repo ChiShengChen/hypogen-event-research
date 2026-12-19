@@ -248,3 +248,26 @@ def test_repeat_candidates_are_not_proof_of_uniqueness():
         {"a": "SUM(A+B)", "b": "SUM(B+A)"},
     )
     assert test["split"] == test["joint_split"] == 0 and test["followup"] is None
+
+
+def test_archived_tokenizer_is_local_and_resets_after_error():
+    from contextvars import Context
+
+    from research_app.enrichment import archived_literal_counts
+
+    with pytest.raises(RuntimeError, match="interrupted"), archived_literal_counts():
+        assert numbers("零件缺貨") == {"零件"}
+        assert not Context().run(numbers, "零件缺貨")
+        raise RuntimeError("interrupted")
+    assert not numbers("零件缺貨")
+
+
+def test_previous_receipt_still_replays_current_product_recovers_components():
+    from research.hypogen2.quantities.replay import generate, old_focus
+    from research_app.enrichment import archived_literal_counts
+
+    _, event, raw, _, reference = next(x for x in old_focus() if x[0] == "49a")
+    assert not reference["valid"]
+    with archived_literal_counts():
+        assert not generate(event, raw, False, True)["ready"]
+    assert generate(event, raw, False, True)["ready"]
