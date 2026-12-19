@@ -61,14 +61,21 @@ def propose(report, game, known, used, pick):
     return select(game, known, used, pick, candidates)
 
 
-def inspect(report, body):
+def inspect(report, body, *, expand=False):
     game = probe.Planner(report, body)
     state = stress._replay(report, body, game)
     if not game.detail or state["status"] != "singleton" or not state["trace"]:
         raise EarningsError("請先用三列題取得精確回覆，且清單內僅剩一個相符算法。")
     known, used = repair._historical(report, body, game)
     pick = state["active"][0]
-    rival = propose(report, game, known, used, pick)
+    if expand:
+        rival = propose(report, game, known, used, pick)
+    else:
+        listed = (
+            {"formula": x["formula"], "sources": ["existing"]}
+            for x in game.matches(known).values()
+        )
+        rival = select(game, known, used, pick, listed)
     return {
         "pick": pick,
         "formula": game.trees[pick].render(),
