@@ -1,0 +1,369 @@
+{
+  "summary": {
+    "fixed_correct": 26,
+    "fixed_reads": 54,
+    "adaptive_reads": 54,
+    "alerts": {
+      "correct": 7,
+      "wrong": 2
+    }
+  },
+  "example": {
+    "id": "E07",
+    "queries": [
+      {
+        "id": "R1",
+        "predictions": {
+          "K1": "147",
+          "K2": "42",
+          "K3": "147",
+          "K4": "42"
+        },
+        "amount": "147"
+      },
+      {
+        "id": "R3",
+        "predictions": {
+          "K1": "83",
+          "K3": "81"
+        },
+        "amount": "81"
+      }
+    ],
+    "remaining": [
+      "K3"
+    ]
+  },
+  "cases": {
+    "E01": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 4,
+        "groups": 4,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {
+        "K1": [
+          {
+            "rule": "K3",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「實售件數」恰好等於「目標件數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "1",
+              "alternative": "0"
+            }
+          }
+        ],
+        "K2": [
+          {
+            "rule": "K1",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「實售件數」恰好等於「目標件數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "2",
+              "alternative": "1"
+            }
+          }
+        ],
+        "K4": [
+          {
+            "rule": "K2",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「實售件數」恰好等於「目標件數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "2",
+              "alternative": "0"
+            }
+          }
+        ]
+      }
+    },
+    "E02": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 2,
+        "groups": 3,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E03": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 0,
+        "groups": 2,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E04": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 4,
+        "groups": 4,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E05": {
+      "fixed": {
+        "schedule": [
+          "R3",
+          "R1"
+        ],
+        "correct": 4,
+        "groups": 4,
+        "reads": 6
+      },
+      "adaptive_reads": 6,
+      "boundary": {}
+    },
+    "E06": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 2,
+        "groups": 3,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E07": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R3"
+        ],
+        "correct": 4,
+        "groups": 4,
+        "reads": 8
+      },
+      "adaptive_reads": 8,
+      "boundary": {
+        "K3": [
+          {
+            "rule": "K3",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": "R6",
+            "question": "「預約時數」恰好等於「實際使用時數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": null
+          }
+        ],
+        "K4": [
+          {
+            "rule": "K4",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": "R6",
+            "question": "「預約時數」恰好等於「實際使用時數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": null
+          }
+        ]
+      }
+    },
+    "E08": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 0,
+        "groups": 2,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E09": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R3"
+        ],
+        "correct": 2,
+        "groups": 3,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E10": {
+      "fixed": {
+        "schedule": [
+          "R3",
+          "R1"
+        ],
+        "correct": 4,
+        "groups": 4,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    },
+    "E11": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 0,
+        "groups": 2,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {
+        "K1": [
+          {
+            "rule": "K2",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「完賽人數」恰好等於「推廣目標人數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "2",
+              "alternative": "0"
+            }
+          }
+        ],
+        "K2": [
+          {
+            "rule": "K2",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「完賽人數」恰好等於「推廣目標人數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "2",
+              "alternative": "0"
+            }
+          }
+        ],
+        "K3": [
+          {
+            "rule": "K3",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「完賽人數」恰好等於「推廣目標人數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "1",
+              "alternative": "0"
+            }
+          }
+        ],
+        "K4": [
+          {
+            "rule": "K3",
+            "symbols": [
+              "A",
+              "B"
+            ],
+            "available_ticket": null,
+            "question": "「完賽人數」恰好等於「推廣目標人數」時，合約按達標還是未達標結算？請查等號條文或恰好相等的簽認明細。",
+            "synthetic": {
+              "row": {
+                "A": "1",
+                "B": "1",
+                "C": "1",
+                "D": "1"
+              },
+              "original": "1",
+              "alternative": "0"
+            }
+          }
+        ]
+      }
+    },
+    "E12": {
+      "fixed": {
+        "schedule": [
+          "R1",
+          "R2"
+        ],
+        "correct": 0,
+        "groups": 2,
+        "reads": 4
+      },
+      "adaptive_reads": 4,
+      "boundary": {}
+    }
+  }
+}

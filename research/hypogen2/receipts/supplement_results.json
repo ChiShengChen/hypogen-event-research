@@ -1,0 +1,4359 @@
+{
+  "summary": {
+    "visible_tokens": {
+      "repeat": 6836,
+      "challenge": 8969,
+      "check": 24609
+    },
+    "max_response": 133,
+    "original": 5,
+    "explicit": 12,
+    "repeat": {
+      "added": 4,
+      "coverage": 34,
+      "extra_aliases": 2,
+      "alias_unresolved": 0,
+      "all_covered": 2,
+      "scores": {
+        "one": {
+          "correct": 14,
+          "wrong": 2,
+          "unresolved": 23,
+          "conflict": 9,
+          "unavailable": 0,
+          "unconfirmed": 0,
+          "reads": 48
+        },
+        "two": {
+          "correct": 23,
+          "wrong": 4,
+          "unresolved": 12,
+          "conflict": 9,
+          "unavailable": 0,
+          "unconfirmed": 0,
+          "reads": 59
+        },
+        "guard": {
+          "correct": 14,
+          "wrong": 2,
+          "unresolved": 12,
+          "conflict": 9,
+          "unavailable": 0,
+          "unconfirmed": 11,
+          "reads": 75
+        }
+      }
+    },
+    "challenge": {
+      "added": 24,
+      "coverage": 40,
+      "extra_aliases": 0,
+      "alias_unresolved": 0,
+      "all_covered": 6,
+      "scores": {
+        "one": {
+          "correct": 17,
+          "wrong": 3,
+          "unresolved": 23,
+          "conflict": 5,
+          "unavailable": 0,
+          "unconfirmed": 0,
+          "reads": 48
+        },
+        "two": {
+          "correct": 23,
+          "wrong": 4,
+          "unresolved": 17,
+          "conflict": 4,
+          "unavailable": 0,
+          "unconfirmed": 0,
+          "reads": 61
+        },
+        "guard": {
+          "correct": 16,
+          "wrong": 3,
+          "unresolved": 17,
+          "conflict": 5,
+          "unavailable": 0,
+          "unconfirmed": 7,
+          "reads": 81
+        }
+      }
+    }
+  },
+  "cases": {
+    "E01": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K2",
+          "K2": "K4",
+          "K3": "K1",
+          "K4": null
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 7
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K2",
+          "K2": "K4",
+          "K3": "K1",
+          "K4": null,
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 7
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E02": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K3",
+          "K2": null,
+          "K3": "K4",
+          "K4": "K2"
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 5
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K3",
+          "K2": null,
+          "K3": "K4",
+          "K4": "K2",
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 5
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E03": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 1,
+        "skipped": [
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": null,
+          "K2": null,
+          "K3": "K1",
+          "K4": "K4",
+          "K5": "K4"
+        },
+        "coverage": 2,
+        "extra_aliases": 1,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R2"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K3",
+                "K4",
+                "K5"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": null,
+          "K2": null,
+          "K3": "K1",
+          "K4": "K4",
+          "K5": "K2",
+          "K6": null
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 1,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 1,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 6
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 1,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3",
+                "K4"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K3": [
+              "wrong",
+              [
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K3": [
+              "wrong",
+              [
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K3": [
+              "wrong",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E04": {
+      "original": true,
+      "explicit": true,
+      "repeat": {
+        "added": 1,
+        "skipped": [
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K1",
+          "K2": null,
+          "K3": null,
+          "K4": "K3",
+          "K5": null
+        },
+        "coverage": 2,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 1,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 5
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 1,
+            "reads": 6
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K5"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R1",
+                "R6"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R1",
+                "R6"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K1",
+          "K2": null,
+          "K3": null,
+          "K4": "K3",
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 2,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 1,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 1,
+            "unresolved": 1,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 1,
+            "conflict": 2,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 6
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K5",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K1",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R6"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R6"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R6"
+              ],
+              []
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K1",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R6",
+                "R1"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R6"
+              ],
+              []
+            ]
+          }
+        }
+      }
+    },
+    "E05": {
+      "original": true,
+      "explicit": true,
+      "repeat": {
+        "added": 1,
+        "skipped": [
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K4",
+          "K3": null,
+          "K4": null,
+          "K5": "K3"
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 6
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 2,
+            "reads": 7
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K1",
+                "K5"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K1",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K3": [
+              "unconfirmed",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K4",
+          "K3": null,
+          "K4": null,
+          "K5": null,
+          "K6": "K3"
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 3,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 7
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 3,
+            "reads": 7
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R5"
+              ],
+              [
+                "K1",
+                "K5",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R5"
+              ],
+              []
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R5"
+              ],
+              [
+                "K1",
+                "K5",
+                "K6"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R5"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K6"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K3": [
+              "unconfirmed",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K6"
+              ]
+            ],
+            "K4": [
+              "unconfirmed",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E06": {
+      "original": true,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K3",
+          "K2": "K2",
+          "K3": "K1"
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 5
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1",
+                "R2"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "conflict",
+              [
+                "R1"
+              ],
+              []
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K3",
+          "K2": "K2",
+          "K3": "K1",
+          "K4": "K4",
+          "K5": null
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 6
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R2"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R2"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R2"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R2"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R2",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R2",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E07": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K2",
+          "K3": "K3",
+          "K4": "K4"
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 4,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "unconfirmed",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "unconfirmed",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "unconfirmed",
+              [
+                "R1",
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K2",
+          "K3": "K3",
+          "K4": "K4",
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 4,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K1",
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K1",
+                "K2"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R6"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ],
+            "K2": [
+              "unconfirmed",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "unconfirmed",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "unconfirmed",
+              [
+                "R6",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E08": {
+      "original": true,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": null,
+          "K2": null,
+          "K3": "K4",
+          "K4": "K1"
+        },
+        "coverage": 2,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 4,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K1",
+                "K4"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K3": [
+              "wrong",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unconfirmed",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K2": [
+              "unconfirmed",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unconfirmed",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "unconfirmed",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": null,
+          "K2": null,
+          "K3": "K4",
+          "K4": "K1",
+          "K5": "K2",
+          "K6": "K3"
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K1",
+                "K4",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3",
+                "K5"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K1",
+                "K4",
+                "K6"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2"
+              ],
+              [
+                "K2",
+                "K3",
+                "K5"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3",
+                "K5"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4",
+                "K6"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3",
+                "K5"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4",
+                "K6"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3",
+                "K5"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K4",
+                "K6"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R2",
+                "R4"
+              ],
+              [
+                "K3",
+                "K5"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E09": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": null,
+          "K2": "K1",
+          "K3": "K4",
+          "K4": "K2"
+        },
+        "coverage": 3,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 1,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 1,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 5
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "conflict",
+              [
+                "R3"
+              ],
+              []
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": null,
+          "K2": "K1",
+          "K3": "K4",
+          "K4": "K2",
+          "K5": "K3",
+          "K6": null
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 2,
+            "wrong": 0,
+            "unresolved": 2,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 6
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R3"
+              ],
+              [
+                "K3",
+                "K4"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E10": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K4",
+          "K2": "K2",
+          "K3": "K1",
+          "K4": "K3"
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K4",
+          "K2": "K2",
+          "K3": "K1",
+          "K4": "K3",
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 4,
+            "wrong": 0,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K2": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K4"
+              ]
+            ],
+            "K4": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K1"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E11": {
+      "original": false,
+      "explicit": true,
+      "repeat": {
+        "added": 0,
+        "skipped": [
+          "請移除重複的算式或重名的假說。",
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": null,
+          "K2": "K1",
+          "K3": "K3",
+          "K4": null
+        },
+        "coverage": 2,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": null,
+          "K2": "K1",
+          "K3": "K3",
+          "K4": null,
+          "K5": null,
+          "K6": null
+        },
+        "coverage": 2,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 2,
+            "wrong": 2,
+            "unresolved": 0,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 8
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K2": [
+              "wrong",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K2"
+              ]
+            ],
+            "K3": [
+              "correct",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ],
+            "K4": [
+              "wrong",
+              [
+                "R3",
+                "R1"
+              ],
+              [
+                "K3"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "E12": {
+      "original": true,
+      "explicit": true,
+      "repeat": {
+        "added": 1,
+        "skipped": [
+          "請移除重複的算式或重名的假說。"
+        ],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K3",
+          "K3": "K2",
+          "K4": null,
+          "K5": null
+        },
+        "coverage": 3,
+        "extra_aliases": 1,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          }
+        }
+      },
+      "challenge": {
+        "added": 2,
+        "skipped": [],
+        "mapping": {
+          "K1": "K1",
+          "K2": "K3",
+          "K3": "K2",
+          "K4": null,
+          "K5": "K4",
+          "K6": null
+        },
+        "coverage": 4,
+        "extra_aliases": 0,
+        "alias_unresolved": 0,
+        "scores": {
+          "one": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "two": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          },
+          "guard": {
+            "correct": 0,
+            "wrong": 0,
+            "unresolved": 4,
+            "conflict": 0,
+            "unavailable": 0,
+            "unconfirmed": 0,
+            "reads": 4
+          }
+        },
+        "traces": {
+          "one": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "two": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          },
+          "guard": {
+            "K1": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K2": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K1",
+                "K3"
+              ]
+            ],
+            "K3": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ],
+            "K4": [
+              "unresolved",
+              [
+                "R1"
+              ],
+              [
+                "K2",
+                "K4",
+                "K5"
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "votes": {
+    "explicitE08": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE12": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE11": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE11": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "explicitE07": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE10": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE03": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE01": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "originalE03": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "originalE09": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "originalE08": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE06": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE06": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE04": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE05": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE05": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE12": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE07": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "explicitE09": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "originalE10": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "originalE02": {
+      "check0": [
+        0,
+        1
+      ],
+      "check1": [
+        0,
+        1
+      ]
+    },
+    "explicitE02": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE01": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    },
+    "explicitE04": {
+      "check0": [
+        1,
+        1
+      ],
+      "check1": [
+        1,
+        1
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { receiptInquiry } from "./receipt-inquiry.js?v=1";
 import { worksheet } from "./settlement.js?v=2";
 import { compilerControls, showCompiler } from "./mechanism-compiler.js?v=1";
 
@@ -152,6 +153,7 @@ export function unifiedForecast(root, { path, request, node, fields, input, fold
         node("p", data.settlement_hint.risk), note("直接從本版原文建立一項對照，保留既有候選，不呼叫模型。"));
       generate(local, "依結算條款建立指標", "/settlement", () => ({}));
     }
+    receiptInquiry(control, url + "/receipts", { node, fields, fold, button, entry, note, status, box, error, check, request });
     editProgram = compilerControls(control, section, { fold, note, entry, generate });
     const limit = entry(control, "calls", "模型呼叫上限（含比較）", "4", "", {
       3: "3 次 · 僅生成", 4: "4 次 · 生成與匿名比較", 5: "5 次 · 不足兩項時先補提一次再比較",
