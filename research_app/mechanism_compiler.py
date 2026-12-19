@@ -136,7 +136,7 @@ def bind(event, p):
     return compiled, evidence
 
 
-def _compile(report, p):
+def _compile(report, p, *, exchange=True):
     context = mechanism_discovery.context(report)
     event = context["event"]
     program, evidence = bind(event, p)
@@ -165,7 +165,7 @@ def _compile(report, p):
     )
     if not cards:
         raise EarningsError(attempts[0]["reason"])
-    stress = math.stress(program)
+    stress = math.stress(program, exchange=exchange)
     if stress["status"] == "flat":
         raise EarningsError(
             "在目前的可行測試明細中主指標或對照沒有變化，或無法計算，請檢查分母、限制或門檻。"
@@ -177,7 +177,7 @@ def _compile(report, p):
         if v.kind != "literal"
     }
     spec = {
-        "version": 1,
+        "version": 2 if stress.get("search") == "exchange" else 1,
         "program": p.model_dump(mode="json"),
         "evidence": evidence,
         "stress": stress,
@@ -266,7 +266,11 @@ def verify(report, pool):
         raise EarningsError("請使用本版已編譯的提案。")
     try:
         p = Program.model_validate(pool["compiler"]["program"])
-        program, expected = _compile(report, p)
+        # Replay old unresolved records with their original bounded search.
+        version = pool["compiler"]["version"]
+        if type(version) is not int or version not in (1, 2):
+            raise EarningsError("不支援的編譯版本，請重新建立。")
+        program, expected = _compile(report, p, exchange=version == 2)
     except (KeyError, TypeError, ValidationError) as exc:
         raise EarningsError("編譯紀錄不完整，請重新建立。") from exc
     if any(pool.get(k) != v for k, v in expected.items()) or pool.get(

@@ -67,6 +67,10 @@ export function showCompiler(item, pool, editProgram, { node, fields, note, fold
   const example = fold(item, "合成檢查 · " + outcomes[test.status]);
   example.open = true;
   example.append(note("測試了 " + test.tested + " 組可計算的合成明細。沒有找到差異時，仍不能推論兩式等價。"));
+  if (test.exchanged) {
+    const label = p.variables.find(v => v.symbol === test.exchanged).label;
+    example.append(note("各欄合計相同。只交換兩列的「" + label + "」，對照值不變，主算式的結果卻改變了。"));
+  }
   if (test.current) {
     const values = rows => rows.map(row => Object.entries(row).map(([k, v]) => k + "=" + v).join(" · ")).join("\n");
     example.append(fields([

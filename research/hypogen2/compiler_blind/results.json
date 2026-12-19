@@ -3,9 +3,9 @@
     "catalog_checks": 11664,
     "open": {
       "n": 12,
-      "compiled": 11,
-      "correct": 11,
-      "equal_invoices": 5500
+      "compiled": 12,
+      "correct": 12,
+      "equal_invoices": 6000
     },
     "all": {
       "n": 24,
@@ -53,10 +53,12 @@
       "stress": "missed"
     },
     "E02": {
-      "compiled": false,
-      "hit": false,
-      "equal": 0,
-      "error": "事件草稿含原文沒有的數量。請改以符號描述，非零門檻另填依據。"
+      "compiled": true,
+      "hit": true,
+      "equal": 500,
+      "formula": "SUM(MIN(A,MIN(B,POS((D-C)))))",
+      "proxy": "MIN(SUM(A),SUM(MIN(B,POS((D-C)))))",
+      "stress": "missed"
     },
     "E03": {
       "compiled": true,

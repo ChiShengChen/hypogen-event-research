@@ -1,0 +1,251 @@
+{
+  "exchange_case": {
+    "before": {
+      "status": "unresolved",
+      "tested": 358
+    },
+    "after": {
+      "status": "missed",
+      "tested": 364,
+      "baseline": {
+        "rows": [
+          {
+            "A": "1",
+            "B": "1",
+            "C": "0",
+            "D": "1"
+          },
+          {
+            "A": "0",
+            "B": "0",
+            "C": "1",
+            "D": "0"
+          }
+        ],
+        "primary": "1",
+        "proxy": "1"
+      },
+      "current": {
+        "rows": [
+          {
+            "A": "0",
+            "B": "1",
+            "C": "0",
+            "D": "1"
+          },
+          {
+            "A": "1",
+            "B": "0",
+            "C": "1",
+            "D": "0"
+          }
+        ],
+        "primary": "0",
+        "proxy": "1"
+      },
+      "search": "exchange",
+      "exchanged": "A"
+    },
+    "delta": "-1"
+  },
+  "comparisons": {
+    "ordered_pairs": 144,
+    "transitions": {
+      "missed -> missed": 140,
+      "unresolved -> missed": 4
+    },
+    "current": {
+      "missed": 144
+    },
+    "recovered": [
+      {
+        "issuer": "蘭峽修護",
+        "primary": "MIN(SUM(MIN(POS(A-B),C)),SUM(D))",
+        "proxy": "SUM(MIN(MIN(POS(A-B),C),D))",
+        "witness": {
+          "status": "missed",
+          "tested": 364,
+          "baseline": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              },
+              {
+                "A": "0",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              }
+            ],
+            "primary": "0",
+            "proxy": "0"
+          },
+          "current": {
+            "rows": [
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              },
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              }
+            ],
+            "primary": "1",
+            "proxy": "0"
+          },
+          "search": "exchange",
+          "exchanged": "A"
+        }
+      },
+      {
+        "issuer": "蘭峽修護",
+        "primary": "SUM(MIN(MIN(POS(A-B),C),D))",
+        "proxy": "MIN(SUM(MIN(POS(A-B),C)),SUM(D))",
+        "witness": {
+          "status": "missed",
+          "tested": 369,
+          "baseline": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "1"
+              },
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "0"
+              }
+            ],
+            "primary": "1",
+            "proxy": "1"
+          },
+          "current": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              },
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              }
+            ],
+            "primary": "0",
+            "proxy": "1"
+          },
+          "search": "exchange",
+          "exchanged": "D"
+        }
+      },
+      {
+        "issuer": "蘭峽修護",
+        "primary": "MIN(SUM(POS(MIN(A,C)-B)),SUM(D))",
+        "proxy": "SUM(MIN(POS(MIN(A,C)-B),D))",
+        "witness": {
+          "status": "missed",
+          "tested": 364,
+          "baseline": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              },
+              {
+                "A": "0",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              }
+            ],
+            "primary": "0",
+            "proxy": "0"
+          },
+          "current": {
+            "rows": [
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              },
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              }
+            ],
+            "primary": "1",
+            "proxy": "0"
+          },
+          "search": "exchange",
+          "exchanged": "A"
+        }
+      },
+      {
+        "issuer": "蘭峽修護",
+        "primary": "SUM(MIN(POS(MIN(A,C)-B),D))",
+        "proxy": "MIN(SUM(POS(MIN(A,C)-B)),SUM(D))",
+        "witness": {
+          "status": "missed",
+          "tested": 369,
+          "baseline": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "1"
+              },
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "0"
+              }
+            ],
+            "primary": "1",
+            "proxy": "1"
+          },
+          "current": {
+            "rows": [
+              {
+                "A": "1",
+                "B": "0",
+                "C": "1",
+                "D": "0"
+              },
+              {
+                "A": "0",
+                "B": "1",
+                "C": "0",
+                "D": "1"
+              }
+            ],
+            "primary": "0",
+            "proxy": "1"
+          },
+          "search": "exchange",
+          "exchanged": "D"
+        }
+      }
+    ]
+  }
+}
