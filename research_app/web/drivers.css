@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+input{background:white;border:1px solid #b6c7bd;padding:8px 10px;font:inherit;color:inherit;border-radius:8px;min-width:0;width:100%}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:10px;align-items:end}
+.fields label,select{min-width:0}
+#raw-label{margin-top:15px}
+#raw{margin:4px 0 0;font-size:.86rem;line-height:1.6}
+#run{background:#195342;color:white}
+#ideas p{overflow-wrap:anywhere}
+#error{color:#853a18}
+#ideas h3{margin:16px 0 7px}
+#probe{border-top:1px solid #d7ded6;margin-top:16px;padding-top:14px}
+#probe h3{margin-bottom:8px}
+#book details{margin:9px 0;padding:13px 15px}
+#book summary{font-weight:550}
+.amount{float:right;text-align:right;font-weight:700;color:#17533d}
+#book a{margin-right:13px}
+#intro .metric{border:1px solid #d3dfd5;background:#e7f0e8}
+#intro{margin:18px 0}
+#book,#intro,#history{overflow-wrap:anywhere}
+#book summary::after{display:block;content:"";clear:both}
+#history{border-top:3px solid #ba8645}
+#ideas td:nth-child(2){text-align:left}
+#ideas table{table-layout:fixed}
+#ideas td:first-child,#ideas th:first-child{width:56px}
+#ideas td:nth-child(3),#ideas th:nth-child(3){width:34%}
+@media(max-width:700px){.fields{grid-template-columns:1fr 1fr}#lab .fields label:first-child{grid-column:1/-1}.amount{display:block;float:none;text-align:left}#ideas td:nth-child(3){font-size:.8rem}}
+@media print{#lab,header,button{display:none}main .title,main>p{display:block}section{break-inside:auto}details{break-inside:avoid}details>summary{font-size:10pt}}

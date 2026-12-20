@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "as_of": "2026-12-20",
+  "period_end": "2026-12-31",
+  "inputs": {
+    "forward/sources.json": "bbd030ab9b88ab815142d7a210cd14ae99e1ea8be3a4ae8404894e7f5a1ee7a1",
+    "forward/PROTOCOL.md": "4080c11e5cd237235267d774677a800b094c60e077d4cbf8f86fd0f0e8902b75",
+    "tw_earnings/monthly.json": "3fdb8b3d891ce4e054cd2e2121ff194b8c81f580840b278f790fb5364c57a1d8",
+    "tw_earnings/2026.json": "7fbd9f724a67cf8d40b55abbc01e4836e15d02c8d3e02300216ff4b2669f3986"
+  },
+  "status_at_freeze": "pending",
+  "cases": [
+    {
+      "id": "uniqlo1",
+      "issuer": "UNIQLO 日本",
+      "scope": "日本直營同店含線上",
+      "period": "2026-12",
+      "deadline": "2027-02-28",
+      "metric": "Net Sales",
+      "unit": "YoY_pct",
+      "value": 4.276,
+      "growth_pct": 4.276,
+      "comparison": "yoy",
+      "base": 1.0,
+      "baselines_pct": {
+        "last": 5.3,
+        "direct": 5.3
+      },
+      "expected": {
+        "Average Purchase": 1,
+        "Customer Numbers": -1
+      },
+      "factor_pct": {
+        "Average Purchase": 4.8,
+        "Customer Numbers": -0.5
+      },
+      "sources": [
+        "https://www.fastretailing.com/eng/ir/monthly/pdf/MonthlySales_2025_en.pdf",
+        "https://www.fastretailing.com/eng/ir/monthly/pdf/MonthlySales_2026_en.pdf",
+        "https://www.fastretailing.com/eng/ir/monthly/pdf/MonthlySales_2027_en.pdf"
+      ],
+      "last_input": "2026-11",
+      "ahead": 1,
+      "relationships": [
+        {
+          "operator": "product",
+          "terms": [
+            "Average Purchase",
+            "Customer Numbers"
+          ],
+          "train_max_pct": 0.0984802,
+          "check_max_pct": 0.0509928
+        }
+      ],
+      "test": {
+        "scenarios": [
+          {
+            "directions": {
+              "Average Purchase": 1,
+              "Customer Numbers": -1
+            },
+            "example_pct": {
+              "Average Purchase": 4.8,
+              "Customer Numbers": -0.5
+            }
+          },
+          {
+            "directions": {
+              "Average Purchase": -1,
+              "Customer Numbers": 1
+            },
+            "example_pct": {
+              "Average Purchase": -4.761905,
+              "Customer Numbers": 9.4898
+            }
+          },
+          {
+            "directions": {
+              "Average Purchase": 0,
+              "Customer Numbers": 1
+            },
+            "example_pct": {
+              "Average Purchase": 0.0,
+              "Customer Numbers": 4.276
+            }
+          },
+          {
+            "directions": {
+              "Average Purchase": 1,
+              "Customer Numbers": 0
+            },
+            "example_pct": {
+              "Average Purchase": 4.276,
+              "Customer Numbers": 0.0
+            }
+          },
+          {
+            "directions": {
+              "Average Purchase": 1,
+              "Customer Numbers": 1
+            },
+            "example_pct": {
+              "Average Purchase": 2.115621,
+              "Customer Numbers": 2.115621
+            }
+          }
+        ],
+        "compatible": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ask": "Average Purchase",
+        "separated_pairs": {
+          "Average Purchase": 7,
+          "Customer Numbers": 7
+        },
+        "state": "ambiguous"
+      }
+    },
+    {
+      "id": "mcd1",
+      "issuer": "日本麥當勞",
+      "scope": "日本既存店",
+      "period": "2026-12",
+      "deadline": "2027-02-28",
+      "metric": "既存店 売上高",
+      "unit": "YoY_pct",
+      "value": 8.8872,
+      "growth_pct": 8.8872,
+      "comparison": "yoy",
+      "base": 1.0,
+      "baselines_pct": {
+        "last": 7.8,
+        "direct": 9.7
+      },
+      "expected": {
+        "客単価": 1,
+        "客数": 1
+      },
+      "factor_pct": {
+        "客単価": 3.9,
+        "客数": 4.8
+      },
+      "sources": [
+        "https://www.mcd-holdings.co.jp/ir/library_result/sales_report/"
+      ],
+      "last_input": "2026-11",
+      "ahead": 1,
+      "relationships": [
+        {
+          "operator": "product",
+          "terms": [
+            "客単価",
+            "客数"
+          ],
+          "train_max_pct": 0.0873769,
+          "check_max_pct": 0.1114859
+        }
+      ],
+      "test": {
+        "scenarios": [
+          {
+            "directions": {
+              "客単価": 1,
+              "客数": 1
+            },
+            "example_pct": {
+              "客単価": 3.9,
+              "客数": 4.8
+            }
+          },
+          {
+            "directions": {
+              "客単価": -1,
+              "客数": 1
+            },
+            "example_pct": {
+              "客単価": -4.761905,
+              "客数": 14.33156
+            }
+          },
+          {
+            "directions": {
+              "客単価": 0,
+              "客数": 1
+            },
+            "example_pct": {
+              "客単価": 0.0,
+              "客数": 8.8872
+            }
+          },
+          {
+            "directions": {
+              "客単価": 1,
+              "客数": -1
+            },
+            "example_pct": {
+              "客単価": 14.33156,
+              "客数": -4.761905
+            }
+          },
+          {
+            "directions": {
+              "客単価": 1,
+              "客数": 0
+            },
+            "example_pct": {
+              "客単価": 8.8872,
+              "客数": 0.0
+            }
+          }
+        ],
+        "compatible": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ask": "客単価",
+        "separated_pairs": {
+          "客単価": 7,
+          "客数": 7
+        },
+        "state": "ambiguous"
+      }
+    },
+    {
+      "id": "eva1",
+      "issuer": "長榮航空",
+      "scope": "EVA Airways 客運與貨運，收入為新台幣百萬元",
+      "period": "2026-12",
+      "deadline": "2027-02-28",
+      "metric": "PAX REVENUE",
+      "unit": "TWD_m",
+      "value": 15310.390533,
+      "growth_pct": 20.782507,
+      "comparison": "yoy",
+      "base": 12676.0,
+      "baselines_pct": {
+        "last": 13.271967,
+        "direct": 21.05308
+      },
+      "expected": {
+        "RPK": 1,
+        "YIELD (NT$/RPK)": 1
+      },
+      "factor_pct": {
+        "RPK": 9.498328,
+        "YIELD (NT$/RPK)": 10.305344
+      },
+      "sources": [
+        "https://www.evaair.com/zh-tw/images/evaair-2026-monthly-revenue-report-jan_tcm27-96214.pdf",
+        "https://www.evaair.com/zh-tw/images/evaair-2026-monthly-revenue-report-nov_tcm27-97450.pdf"
+      ],
+      "last_input": "2026-10",
+      "ahead": 2,
+      "relationships": [
+        {
+          "operator": "product",
+          "terms": [
+            "RPK",
+            "YIELD (NT$/RPK)"
+          ],
+          "train_max_pct": 0.1762966,
+          "check_max_pct": 0.1070524
+        },
+        {
+          "operator": "product",
+          "terms": [
+            "ASK",
+            "PAX LOAD FACTOR",
+            "YIELD (NT$/RPK)"
+          ],
+          "train_max_pct": 0.18024,
+          "check_max_pct": 0.1052949
+        }
+      ],
+      "test": {
+        "scenarios": [
+          {
+            "directions": {
+              "RPK": 1,
+              "YIELD (NT$/RPK)": 1
+            },
+            "example_pct": {
+              "RPK": 9.498328,
+              "YIELD (NT$/RPK)": 10.305344
+            }
+          },
+          {
+            "directions": {
+              "RPK": -1,
+              "YIELD (NT$/RPK)": 1
+            },
+            "example_pct": {
+              "RPK": -4.761905,
+              "YIELD (NT$/RPK)": 26.821632
+            }
+          },
+          {
+            "directions": {
+              "RPK": 0,
+              "YIELD (NT$/RPK)": 1
+            },
+            "example_pct": {
+              "RPK": 0.0,
+              "YIELD (NT$/RPK)": 20.782507
+            }
+          },
+          {
+            "directions": {
+              "RPK": 1,
+              "YIELD (NT$/RPK)": -1
+            },
+            "example_pct": {
+              "RPK": 26.821632,
+              "YIELD (NT$/RPK)": -4.761905
+            }
+          },
+          {
+            "directions": {
+              "RPK": 1,
+              "YIELD (NT$/RPK)": 0
+            },
+            "example_pct": {
+              "RPK": 20.782507,
+              "YIELD (NT$/RPK)": 0.0
+            }
+          }
+        ],
+        "compatible": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ask": "RPK",
+        "separated_pairs": {
+          "RPK": 7,
+          "YIELD (NT$/RPK)": 7
+        },
+        "state": "ambiguous"
+      }
+    },
+    {
+      "id": "eva2",
+      "issuer": "長榮航空",
+      "scope": "EVA Airways 客運與貨運，收入為新台幣百萬元",
+      "period": "2026-12",
+      "deadline": "2027-02-28",
+      "metric": "CGO REVENUE",
+      "unit": "TWD_m",
+      "value": 7499.995805,
+      "growth_pct": 41.509355,
+      "comparison": "yoy",
+      "base": 5300.0,
+      "baselines_pct": {
+        "last": 46.158757,
+        "direct": 42.556634
+      },
+      "expected": {
+        "FTK": 1,
+        "YIELD (NT$/FTK)": 1
+      },
+      "factor_pct": {
+        "FTK": 3.892944,
+        "YIELD (NT$/FTK)": 36.206897
+      },
+      "sources": [
+        "https://www.evaair.com/zh-tw/images/evaair-2026-monthly-revenue-report-jan_tcm27-96214.pdf",
+        "https://www.evaair.com/zh-tw/images/evaair-2026-monthly-revenue-report-nov_tcm27-97450.pdf"
+      ],
+      "last_input": "2026-10",
+      "ahead": 2,
+      "relationships": [
+        {
+          "operator": "product",
+          "terms": [
+            "FTK",
+            "YIELD (NT$/FTK)"
+          ],
+          "train_max_pct": 0.1879397,
+          "check_max_pct": 0.0889633
+        },
+        {
+          "operator": "product",
+          "terms": [
+            "AFTK",
+            "CGO LOAD FACTOR",
+            "YIELD (NT$/FTK)"
+          ],
+          "train_max_pct": 0.1263972,
+          "check_max_pct": 0.0588132
+        }
+      ],
+      "test": {
+        "scenarios": [
+          {
+            "directions": {
+              "FTK": 1,
+              "YIELD (NT$/FTK)": 1
+            },
+            "example_pct": {
+              "FTK": 3.892944,
+              "YIELD (NT$/FTK)": 36.206897
+            }
+          },
+          {
+            "directions": {
+              "FTK": -1,
+              "YIELD (NT$/FTK)": 1
+            },
+            "example_pct": {
+              "FTK": -4.761905,
+              "YIELD (NT$/FTK)": 48.584823
+            }
+          },
+          {
+            "directions": {
+              "FTK": 0,
+              "YIELD (NT$/FTK)": 1
+            },
+            "example_pct": {
+              "FTK": 0.0,
+              "YIELD (NT$/FTK)": 41.509355
+            }
+          },
+          {
+            "directions": {
+              "FTK": 1,
+              "YIELD (NT$/FTK)": -1
+            },
+            "example_pct": {
+              "FTK": 48.584823,
+              "YIELD (NT$/FTK)": -4.761905
+            }
+          },
+          {
+            "directions": {
+              "FTK": 1,
+              "YIELD (NT$/FTK)": 0
+            },
+            "example_pct": {
+              "FTK": 41.509355,
+              "YIELD (NT$/FTK)": 0.0
+            }
+          }
+        ],
+        "compatible": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ask": "FTK",
+        "separated_pairs": {
+          "FTK": 7,
+          "YIELD (NT$/FTK)": 7
+        },
+        "state": "ambiguous"
+      }
+    },
+    {
+      "id": "2330",
+      "issuer": "台積電",
+      "scope": "IFRS 合併單季",
+      "period": "2026Q4",
+      "deadline": "2027-04-30",
+      "metric": "revenue",
+      "unit": "TWD_m",
+      "value": 1683945.314,
+      "growth_pct": 12.695546,
+      "comparison": "qoq",
+      "base": 1494243.0,
+      "baselines_m": {
+        "flat": 1494243.0,
+        "run_rate": 1723195.5
+      },
+      "sources": [
+        "https://investor.tsmc.com/english/monthly-revenue/2026"
+      ],
+      "months_m": [
+        586890.0,
+        561907.0,
+        535148.314
+      ],
+      "reference": "2022Q2",
+      "last_input": "2026-11",
+      "expected": {}
+    },
+    {
+      "id": "2303",
+      "issuer": "聯電",
+      "scope": "IFRS 合併單季",
+      "period": "2026Q4",
+      "deadline": "2027-04-30",
+      "metric": "revenue",
+      "unit": "TWD_m",
+      "value": 75272.565,
+      "growth_pct": 1.392053,
+      "comparison": "qoq",
+      "base": 74239.117,
+      "baselines_m": {
+        "flat": 74239.117,
+        "run_rate": 75220.653
+      },
+      "sources": [
+        "https://www.umc.com/en/IR_Financial/monthly_sales_revenue?param1=2026"
+      ],
+      "months_m": [
+        25197.532,
+        24949.57,
+        25125.463
+      ],
+      "reference": "2023Q3",
+      "last_input": "2026-11",
+      "expected": {}
+    },
+    {
+      "id": "2408",
+      "issuer": "南亞科",
+      "scope": "IFRS 合併單季",
+      "period": "2026Q4",
+      "deadline": "2027-04-30",
+      "metric": "revenue",
+      "unit": "TWD_m",
+      "value": 145618.184,
+      "growth_pct": 8.955713,
+      "comparison": "qoq",
+      "base": 133648.966,
+      "baselines_m": {
+        "flat": 133648.966,
+        "run_rate": 140706.813
+      },
+      "sources": [
+        "https://www.nanya.com/en/IR/36/Monthly%20Revenue?Year=2026",
+        "https://www.nanya.com/en/IR/16/Press%20Release?IRId=14188"
+      ],
+      "months_m": [
+        46476.051,
+        47328.491,
+        51813.642
+      ],
+      "reference": "2023Q3",
+      "last_input": "2026-11",
+      "expected": {
+        "average selling prices (ASP)": 1,
+        "bit shipment": -1
+      },
+      "facts": {
+        "average selling prices (ASP)": {
+          "direction": 1,
+          "span": "average selling prices (ASP) increased"
+        },
+        "bit shipment": {
+          "direction": -1,
+          "span": "bit shipment decreased"
+        }
+      },
+      "test": {
+        "scenarios": [
+          {
+            "directions": {
+              "average selling prices (ASP)": 1,
+              "bit shipment": -1
+            },
+            "example_pct": {
+              "average selling prices (ASP)": 14.403499,
+              "bit shipment": -4.761905
+            }
+          },
+          {
+            "directions": {
+              "average selling prices (ASP)": 1,
+              "bit shipment": 0
+            },
+            "example_pct": {
+              "average selling prices (ASP)": 8.955713,
+              "bit shipment": 0.0
+            }
+          },
+          {
+            "directions": {
+              "average selling prices (ASP)": 1,
+              "bit shipment": 1
+            },
+            "example_pct": {
+              "average selling prices (ASP)": 4.381853,
+              "bit shipment": 4.381853
+            }
+          },
+          {
+            "directions": {
+              "average selling prices (ASP)": 0,
+              "bit shipment": 1
+            },
+            "example_pct": {
+              "average selling prices (ASP)": 0.0,
+              "bit shipment": 8.955713
+            }
+          },
+          {
+            "directions": {
+              "average selling prices (ASP)": -1,
+              "bit shipment": 1
+            },
+            "example_pct": {
+              "average selling prices (ASP)": -4.761905,
+              "bit shipment": 14.403499
+            }
+          }
+        ],
+        "compatible": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "ask": "average selling prices (ASP)",
+        "separated_pairs": {
+          "average selling prices (ASP)": 7,
+          "bit shipment": 7
+        },
+        "state": "ambiguous"
+      }
+    },
+    {
+      "id": "2454",
+      "issuer": "聯發科",
+      "scope": "IFRS 合併單季",
+      "period": "2026Q4",
+      "deadline": "2027-04-30",
+      "metric": "revenue",
+      "unit": "TWD_m",
+      "value": 188314.244,
+      "growth_pct": 12.053794,
+      "comparison": "qoq",
+      "base": 168057.0,
+      "baselines_m": {
+        "flat": 168057.0,
+        "run_rate": 189796.5
+      },
+      "sources": [
+        "https://www.mediatek.com/investor-relations/financial-information"
+      ],
+      "months_m": [
+        55026.0,
+        71505.0,
+        61783.244
+      ],
+      "reference": "2023Q3",
+      "last_input": "2026-11",
+      "expected": {}
+    }
+  ]
+}
