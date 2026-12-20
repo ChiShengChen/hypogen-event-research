@@ -9,7 +9,16 @@ from pydantic import Field, model_validator
 
 from . import analyst_numbers
 from . import analyst_v3 as model
-from .desk import horizon, inquiry, shadow, strategy, turns
+from .desk import (
+    continuation,
+    expectation,
+    horizon,
+    inquiry,
+    shadow,
+    strategy,
+    transmission,
+    turns,
+)
 from .schema import Schema
 
 PATH = "/api/hypogen/v1/analyst"
@@ -21,6 +30,7 @@ QueryCost = Annotated[float, Field(strict=True, ge=0, le=1000)]
 
 class AnalystRequest(Schema):
     pricing: horizon.Pricing | None = None
+    research_options: transmission.Options | None = None
     query_cost: QueryCost | None = None
     packet: analyst_numbers.Packet
     sector: str = Field(default="未分類", min_length=1, max_length=40)
@@ -40,6 +50,8 @@ class AnalystRequest(Schema):
     def point_in_time(self):
         # Validate even unselected entries, including duplicates across both lists.
         self.operating(include_catalog=True)
+        if self.research_options:
+            self.research_options.validate_for(self.packet)
         if self.pricing and (self.pricing.code, self.pricing.as_of) != (
             self.packet.code,
             self.packet.as_of,
@@ -113,7 +125,8 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
         "unused": sorted(pending),
     }
     research["turn_v7"] = turns.review(current, report | research)
-    research["core_version"] = "1.1"
+    research["core_version"] = "1.2"
+    options = request.research_options or transmission.Options()
     research["horizon_v9"] = horizon.review(current, report | research, request.pricing)
     research["guard_v10"] = strategy.guard(research["horizon_v9"].get("valuation"))
     graph, session = strategy.review(
@@ -122,10 +135,23 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
         history,
         request.budget - len(steps),
         request.query_cost if request.query_cost is not None else strategy.DEFAULT_COST,
+        gate=continuation.GATE if options.stopping == "v13" else None,
     )
     research["graph_v11"] = graph
     research["acquisition_v12"] = session
-    # V8 only consumes receipts already opened by V12, never a second budget.
+    research["stopping_v13"] = {
+        "policy": options.stopping,
+        "published": False,
+        "status": session["status"],
+        "decision": session.get("continuation"),
+    }
+    research["transmission_v14"] = transmission.review(
+        options.chain, current.packet, report
+    )
+    research["expectation_v15"] = expectation.review(
+        current.packet, research["horizon_v9"], options.consensus
+    )
+    # V8 only consumes receipts already opened, never a second budget.
     research["inquiry_v8"] = inquiry.review(
         current,
         report | research,

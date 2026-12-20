@@ -121,6 +121,9 @@ def test_identity_and_sources():
     assert old.pop("horizon_v9")["valuation"]["status"] == "no_market"
     assert old.pop("guard_v10")["status"] == "no_market"
     assert new.pop("guard_v10")["published"] is False
+    plain, priced = old.pop("expectation_v15"), new.pop("expectation_v15")
+    assert plain["fiscal"] == priced["fiscal"]
+    assert plain["rolling"]["status"] == "no_market"
     assert old == new
 
 

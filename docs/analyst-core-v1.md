@@ -1,6 +1,6 @@
-# Hypogen Core v1.1 共用財報 API
+# Hypogen Core v1.2 共用財報 API
 
-Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V12 分開管理。
+Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V15 分開管理。
 
 ## 用合成案例驗證
 
@@ -41,6 +41,7 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `catalog` | 可追加查閱的證據。兩份清單合計最多五項，欄位不可重複。連未採用的項目也須通過公司、季度、來源與可見日期驗證。 |
 | `budget` | 允許追加的總次數，整數 0 到 5，預設 2。先查 catalog，再由 V12 使用剩餘額度。 |
 | `pricing` | 選填的 [V9 月底估值](../research_app/desk/README.md)。公司與月底須符合 packet，獨立於舊版 packet.market。 |
+| `research_options` | 選填的查證策略 stopping、外部事件 chain 和同年度共識 consensus。未知欄位會被拒絕。 |
 | `query_cost` | 選填。每次歷史查核須超過的預期絕對誤差減少量，單位為元 EPS。預設 0.001，範圍 0 到 1000。 |
 
 每筆補充證據需有 `code`、`period`、`field`、`value`、`source`、`locator`、`published`、`obtained`。支援出貨量、單價、單位成本相對上季的倍數，以及毛利率百分點與稅後增額。日期須滿足發布日 ≤ 取得日 ≤ 研究截止日。服務只讀請求中提供的資料，不會開啟來源網址。
@@ -52,9 +53,9 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `driverEvidence` | 實際採用的證據，包含原有和追加兩部分。 |
 | `research` | `rechecks` 記錄每次查證前後的 EPS 與解釋，`unused` 僅列未查的欄位名。V6 毛利率試算、V7 轉折排序與 V8 查證建議保留為研究結果。 |
 
-### Core 1.1 研究欄位
+### Core 1.2 研究欄位
 
-`research.core_version` 為 `"1.1"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
+`research.core_version` 為 `"1.2"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
 
 | research 欄位 | 解讀 |
 | --- | --- |
@@ -62,6 +63,9 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `guard_v10` | 若所有估值情境方向一致，取離期初最近的邊界。其餘回傳空的 target，status 說明原因。 |
 | `graph_v11` | 用最近四季重算研究基準。nodes 與 edges 列關係，cases 含 EPS 敏感度、損平值和兩個假設等距的判別門檻。 |
 | `acquisition_v12` | 讀取前年同期的歷史比率。每步列出當時的選項、預期淨改善、取得值和前後 EPS。status 記錄略過、缺資料、額度用完、效益不足或查完。 |
+| `stopping_v13` | 本案策略、是否進入第二步及其校準公司數、估計改善與保守值。實際步驟共用 acquisition_v12，不重複消耗額度。 |
+| `transmission_v14` | 一或兩段傳導、來源、到達日及條件式營收與 EPS 變動。不可累加。 |
+| `expectation_v15` | rolling 的四季隱含門檻與 fiscal 的當年度 EPS。無市場資料仍可比較當年度共識。 |
 
 V12 沿用 V7 適用範圍。限 2026Q2 起、當季前兩個月營收齊備、股數可用、上季 EPS 非零及無額外指引或營運證據的適用案件。V8 在此 API 只重用已取得的比率。若 V8 選到的比率未查，狀態為 `deferred`。V11 與 V12 用獨立四季起算，可能與原單季模型使用較長歷史的結果不同。
 
@@ -74,6 +78,27 @@ req = AnalystRequest(**case["data"], budget=2, query_cost=0.001)
 print(analyze(req).research["acquisition_v12"]["steps"])
 ```
 
+### 研究選項
+
+- `stopping` 可選 `v12` 或 `v13`，預設 v12。V13 將剩餘歷史查證限制為至多兩項，第二次要有足夠的校準支持。調整這個選項不影響正式查證的優先順序。
+- `chain.event` 需指定外部 actor、event_day、change_pct 與 description。`chain.links` 的每段包含 origin、destination、product、kind、lag_days 與選填 exposure。orders 和 capacity 同向傳導，substitution 反向。exposure 取 0 至 1。選填的 incremental_net_pct 用百分點，供估計增量 EPS。
+- `consensus` 使用 code、fiscal_year、eps、basis、analysts。公司、年度及 EPS 口徑需符合封包，至少三位分析師，截止日前 60 天內公布，取得日早於截止日。
+- 事件、每段關係和共識均須附 HTTPS 的 source、locator、published 和 obtained，滿足公告日不晚於取得日。Desk 會逐項核對允許網域。使用者仍須核實內容與比例假設。模型沒有自動下載或核實公告。
+
+```python
+from research_app.analyst_core import AnalystRequest, analyze
+from research_app.desk.examples import integrated_example
+
+demo = integrated_example()["submission"]
+req = AnalystRequest(**demo["data"], pricing=demo["pricing"],
+                     research_options=demo["research_options"], budget=2)
+result = analyze(req)
+for key in ("stopping_v13", "transmission_v14", "expectation_v15"):
+    print(key, result.research[key])
+```
+
+完整輸入可從 Desk 匯出，亦可用上例的 `req.model_dump_json(indent=2, exclude_none=True)` 產生。[試驗規則與結果](../research/hypogen2/desk_v15/README.md)。
+
 ## Desk 與股鏡的分工
 
 - [Desk](../research_app/desk/README.md) 在試算及鎖定時直接呼叫相同的 Python API。只有工作區內符合時間限制的已結案紀錄可參與校準。預覽摘要、CSV 核對、角色權限、覆核與實績保存都留在 Desk。HTTP 請求無法注入這些資料。
@@ -84,6 +109,6 @@ print(analyze(req).research["acquisition_v12"]["steps"])
 ## 驗證
 
 ```bash
-python -m pytest -q tests/test_analyst_core.py tests/test_analyst_desk.py tests/test_desk_shadow.py tests/test_desk_v7.py tests/test_desk_v8.py tests/test_desk_v9.py tests/test_desk_v12.py
+python -m pytest -q tests/test_analyst_core.py tests/test_analyst_desk.py tests/test_desk_shadow.py tests/test_desk_v7.py tests/test_desk_v8.py tests/test_desk_v9.py tests/test_desk_v12.py tests/test_desk_v15.py
 python -m research_app.desk.schemas
 ```

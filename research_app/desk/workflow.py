@@ -19,7 +19,7 @@ from .. import analyst_core
 from .. import analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
-from . import horizon, intake
+from . import horizon, intake, transmission
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -58,6 +58,9 @@ def require(actor, role):
 
 
 class Submission(Schema):
+    research_options: transmission.Options | None = Field(
+        default=None, exclude_if=lambda x: x is None
+    )
     query_cost: analyst_core.QueryCost | None = Field(
         default=None, exclude_if=lambda x: x is None
     )
@@ -106,6 +109,7 @@ class Submission(Schema):
             budget=self.budget,
             pricing=self.pricing,
             query_cost=self.query_cost,
+            research_options=self.research_options,
         )
 
 
@@ -187,6 +191,17 @@ def sources(sub):
         # Keep the actual dates and locators for every original observation.
         _, _, trail, _ = intake.convert(sub.intake_csv)
         result = trail + [x for x in result if x["item"] in model.FIELDS]
+    if sub.research_options:
+        for name, receipt in sub.research_options.receipts():
+            result.append(
+                {
+                    "item": name,
+                    "url": receipt.source,
+                    "as_of": receipt.published.isoformat(),
+                    "obtained": receipt.obtained.isoformat(),
+                    "locator": receipt.locator,
+                }
+            )
     if sub.pricing:
         result.append(
             {

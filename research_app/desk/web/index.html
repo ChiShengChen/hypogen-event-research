@@ -12,7 +12,7 @@
 <div id="message" role="alert" hidden></div>
 <section id="welcome">
 <div class="intro">
-<small>ANALYST DESK　 /　 V12 · 財務假說與逐項查證</small>
+<small>ANALYST DESK　 /　 V15 · 財務假說與市場預期差</small>
 <h1>這季的獲利變化，<br>能延續多久？</h1>
 <p>從月營收推算單季 EPS，比較四季獲利路徑，拆解估值變化。每次修訂都有原稿可查。</p>
 <div class="line"><span>01　建立預測</span><span>02　獨立覆核</span><span>03　實績對帳</span></div>
@@ -35,7 +35,7 @@
 <div id="compose" hidden class="card">
 <div class="row"><h2 id="compose-title">建立季度預測</h2><button class="ghost" id="cancel">取消</button></div>
 <p>載入範例、匯入 CSV 或使用既有 JSON。系統僅查詢這次附上的證據，不會連網抓取。研究資料請將 origin 設為 research 並替換所有來源。</p>
-<div class="actions"><button id="example" class="ghost">載入合成範例</button><button class="ghost" id="valuation">載入 V9 估值範例</button><button class="ghost" id="strategy">載入 V12 查證範例</button><label class="button ghost">匯入 JSON<input id="import" type="file" accept="application/json,.json" hidden></label><button id="template" class="ghost">下載範本</button></div>
+<div class="actions"><button id="example" class="ghost">載入合成範例</button><button class="ghost" id="valuation">載入 V9 估值範例</button><button class="ghost" id="strategy">載入 V12 查證範例</button><button class="ghost" id="integrated">載入 V13–V15 範例</button><label class="button ghost">匯入 JSON<input id="import" type="file" accept="application/json,.json" hidden></label><button id="template" class="ghost">下載範本</button></div>
 <div class="intake">
 <small>財報核對　 /　 CSV</small>
 <p>同一家公司、至少 24 個歷史月份及 4 季損益。累計只換算金額，EPS 和股數一律填單季值。</p>
@@ -46,7 +46,7 @@
 <details><summary>格式與允許的研究網域</summary><p>金額為新台幣百萬元，股數為百萬股，EPS 為元。毛利率 14.9 表示 14.9%，量價倍數 1.03 表示季增 3%。budget 為最多自動複查次數，範圍 0 至 5。V12 的 query_cost 為每次查證需超過的 EPS 預期改善，預設 0.001 元。附上完整的季度、月營收與來源。</p><p>如需估值，另附頂層 pricing。公司與月底須和預測一致。請核實每股口徑、期初收盤、近十二個月的正本益比及同業資料。欄位見估值範例。</p><p id="domains"></p></details>
 <label for="payload">送審資料</label><textarea id="payload" rows="16" spellcheck="false" placeholder="可先載入合成範例"></textarea>
 <label for="budget">自動複查總上限（先核對候選證據，再查歷史比率）</label>
-<div class="actions"><select id="budget"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select><button class="ghost" id="preview">試算，不留存</button></div>
+<div class="actions"><select id="budget"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select><select aria-label="歷史查證策略" id="policy"><option value="v12">V12 逐項重排</option><option value="v13">V13 檢查是否續查</option></select><button class="ghost" id="preview">試算，不留存</button></div>
 <div id="draft" hidden></div>
 <div class="row"><span class="muted" id="request"></span><button id="send" disabled>鎖定預測並送審</button></div>
 </div><div id="report" aria-live="polite"></div>

@@ -53,6 +53,9 @@ def files():
         "horizon",
         "strategy",
         "strategy_weights",
+        "continuation",
+        "expectation",
+        "transmission",
     ):
         add(DESK / (name + ".py"))
     for name in ("index.html", "desk.css", "desk.js", "favicon.svg"):

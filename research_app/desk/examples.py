@@ -127,3 +127,85 @@ def strategy_example():
     sample = advance(example())
     sample.update(catalog=[], budget=2, query_cost=0.001)
     return {"submission": sample, "settlement": advance(actual_example())}
+
+
+def integrated_example():
+    """A fictional demand shock with two distinct paths to issuer 0001."""
+    sample = strategy_example()
+    sub = sample["submission"]
+    packet = sub["data"]["packet"]
+    packet["as_of"] = "2026-09-30"
+    for q in [*packet["quarters"], sample["settlement"]["actual"]]:
+        for name in ("gross_m", "operating_m", "net_m"):
+            q[name] += 56
+        q["eps"] = q["net_m"] / q["shares_m"]
+
+    def receipt(name):
+        return {
+            "published": "2026-09-02",
+            "obtained": "2026-09-03",
+            "source": "https://example.org/fiction/" + name,
+            "locator": "合成示範 " + name,
+        }
+
+    sub["research_options"] = {
+        "stopping": "v13",
+        "chain": {
+            "event": {
+                **receipt("event"),
+                "event_day": "2026-09-01",
+                "actor": "BUY",
+                "change_pct": -20,
+                "description": "合成客戶因去庫存削減訂單",
+            },
+            "links": [
+                {
+                    **receipt("module"),
+                    "origin": "BUY",
+                    "destination": "MID",
+                    "product": "模組",
+                    "kind": "orders",
+                    "lag_days": 5,
+                    "exposure": 0.5,
+                },
+                {
+                    **receipt("material"),
+                    "origin": "MID",
+                    "destination": "0001",
+                    "product": "基板",
+                    "kind": "orders",
+                    "lag_days": 8,
+                    "exposure": 0.3,
+                },
+                {
+                    **receipt("alternative"),
+                    "origin": "BUY",
+                    "destination": "0001",
+                    "product": "已認證替代料",
+                    "kind": "substitution",
+                    "lag_days": 25,
+                    "exposure": 0.1,
+                },
+            ],
+            "incremental_net_pct": 15,
+        },
+        "consensus": {
+            **receipt("consensus"),
+            "code": "0001",
+            "fiscal_year": 2026,
+            "basis": "basic",
+            "eps": 1.7,
+            "analysts": 6,
+        },
+    }
+    sub["pricing"] = {
+        "code": "0001",
+        "as_of": packet["as_of"],
+        "source": "https://example.org/fiction/close",
+        "locator": "合成月底行情",
+        "close": 19.4,
+        "comparable": True,
+        "history_pe": {f"2026-{i:02d}": 13 + i / 3 for i in range(1, 10)},
+        "peers": {str(1100 + i): 12 + i for i in range(6)},
+    }
+    return sample

@@ -6,7 +6,7 @@ const roles = {analyst:"分析師",reviewer:"覆核者",reader:"讀者"};
 const flags = {no_shares:"股數不可用，禁止核准",break_even:"損益接近零",interval_crosses_zero:"EPS 區間跨零",no_calibration:"尚無足夠樣本估計區間",turn_disagreement:"轉折證據分歧或不足",regime_change:"月營收趨勢改變"};
 const calls = {to_profit:"虧轉盈",to_loss:"盈轉虧",no_cross:"未翻轉",break_even:"損益兩平"};
 const statuses = {pending:"待覆核",approved:"已核准",returned:"已退回",settled:"已對帳"};
-const fields = {pricing:"估值來源",gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
+const fields = {event_shock:"外部事件",consensus:"分析師共識",pricing:"估值來源",gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
 const regimes = {steady:"平穩",acceleration:"年增加速",slowdown:"年增減速",insufficient:"歷史不足"};
 const basis = {basic:"基本",diluted:"稀釋",reported:"公告口徑"};
 const pill = s => `<span class="pill ${["pending","returned"].includes(s)?"warn":""}">${statuses[s]}</span>`;
@@ -92,12 +92,13 @@ function compose(packet,prior=null){
   fail();parent=prior;requestId=crypto.randomUUID();
   $("request").textContent="送件編號 "+requestId.slice(0,8);
   $("compose-title").textContent=prior?"修訂退回案件":"建立季度預測";
-  $("strategy").hidden=$("valuation").hidden=$("example").hidden=!!prior;$("payload").value=packet?pretty(packet):"";
+  $("integrated").hidden=$("strategy").hidden=$("valuation").hidden=$("example").hidden=!!prior;$("payload").value=packet?pretty(packet):"";
   clearDraft();$("report").hidden=true;$("compose").hidden=false;focusPanel();
 }
 $("new").onclick=()=>compose(null);
 $("cancel").onclick=()=>{$("compose").hidden=true;$("report").hidden=false;fail()};
 $("example").onclick=()=>{$("payload").value=pretty(sample.submission);clearDraft()};
+$("integrated").onclick=()=>{$("payload").value=pretty(sample.integrated.submission);clearDraft()};
 $("strategy").onclick=()=>{$("payload").value=pretty(sample.strategy.submission);clearDraft()};
 $("valuation").onclick=()=>{
   const demo=structuredClone(sample.submission);
@@ -174,7 +175,7 @@ function controls(rec){
     <textarea id="note" maxlength="1000" rows="3"></textarea>
     <div class="actions"><button id="approve" ${r.decision==="blocked"?"disabled":""}>核准此版本</button><button class="ghost" id="return">退回補件</button></div></div>`;
   if(rec.state!=="approved")return "";
-  const form=rec.origin==="example"?(r.period===sample.strategy.settlement.actual.period?sample.strategy.settlement:sample.settlement):{code:r.code,basis:r.eps_basis,unit:"TWD_m",locator:"",actual:{period:r.period,published:"",source:"",revenue_m:null,gross_m:null,operating_m:null,net_m:null,eps:null,shares_m:null}};
+  const form=rec.origin==="example"?(r.period===sample.strategy.settlement.actual.period?(rec.submission?.research_options?.chain?sample.integrated.settlement:sample.strategy.settlement):sample.settlement):{code:r.code,basis:r.eps_basis,unit:"TWD_m",locator:"",actual:{period:r.period,published:"",source:"",revenue_m:null,gross_m:null,operating_m:null,net_m:null,eps:null,shares_m:null}};
   return `<div class="card"><small>ACTUALS</small><h2>登錄實績</h2><p>這一步只可執行一次。請先核對公司、季別、EPS 口徑與公告日。${r.intake?"請在 net_m 填寫歸母淨利，並使用同口徑基本 EPS。":""}${rec.origin==="example"?"已填入合成數字。":""}</p>
     <textarea id="actual" rows="12" spellcheck="false">${esc(pretty(form))}</textarea>
     <label><input id="confirm" type="checkbox">已核對實績，確認鎖定</label><button id="settle">對帳並鎖定</button></div>`;
@@ -207,6 +208,31 @@ function horizonCard(r){
     <p>${m.band?"價格壓力範圍 "+fmt(m.band[0])+" 至 "+fmt(m.band[1])+" 元。":"含非正 EPS 情境，停算價格範圍。"} 使用 ${m.months} 個歷史月份和 ${m.peers} 家同業。</p></details>`:`<p>${labels[m.status]||"缺少估值資料。"}</p>`}
     <p class="muted">僅為情境比較，無涵蓋率保證。正式覆核與對帳仍採單季原估。</p></section>`;
 }
+function advancedCard(r){
+  const g=r.stopping_v13,t=r.transmission_v14,e=r.expectation_v15;
+  if(!g||!t||!e)return "";
+  const d=g.decision;
+  const gate=g.policy==="v13"?(d?
+    '第二項候選為'+esc(d.name)+'。依 '+fmt(d.issuers,0)+' 家公司估算，扣一個標準誤後的改善為 '+fmt(d.lower,4)+' 元。'+
+    (g.status==="insufficient_gain"?"未達公司數或成本門檻，已停止。":"達到門檻，進行第二次查核。"):"本案未進入第二次查證。"):
+    "本次沿用 V12。可在草稿上方切換至 V13，檢查第二次查證的必要性。";
+  const paths=t.paths.map(x=>'<details class="propagation"><summary>'+x.actors.map(esc).join(' → ')+
+    '　'+(x.status==="outside_quarter"?"跨季暫停":x.status==="unknown_exposure"?"曝險待查":"營收變動 "+fmt(x.revenue_delta_m,2)+" 百萬元")+'</summary>'+
+    x.hops.map(h=>'<p><b>'+esc(h.product)+'</b>　'+fmt(h.lag_days,0)+' 天，'+esc(h.arrival)+'。'+esc(h.check)+'</p><p class="muted">'+esc(h.locator)+'　'+esc(h.source)+'</p>').join("")+
+    (x.eps_delta==null?"":'<p>假設增量淨利率 '+fmt(t.incremental_net_pct)+'%，單季 EPS 變動 '+fmt(x.eps_delta,4)+' 元。</p>')+
+    (x.favors_shock?'<p>若季營收'+(x.favors_shock==="above"?"高於":"低於")+fmt(x.revenue_midpoint_m)+' 百萬元，這條路徑比原估更接近實績。</p>':"")+'</details>').join("");
+  const a=e.rolling,f=e.fiscal;
+  const market=a?.implied?
+    '<p>歷史與同業倍數對應的四季 EPS 為 '+fmt(a.low,3)+' 至 '+fmt(a.high,3)+' 元。模型為 '+fmt(a.model_eps,3)+' 元，'+
+    (a.direction===1?"全部情境較高。":a.direction===-1?"全部情境較低。":"情境有重疊或有非正 EPS，暫不判方向。")+'</p>':
+    '<p>缺足夠的可比月底估值資料，無法反推市場門檻。</p>';
+  return '<section class="step horizon"><h3>V13　是否繼續查證</h3><p>'+gate+'</p>'+
+    '<h3>V14　跨公司傳導</h3>'+(paths?'<p>'+esc(t.event.description)+'，變動 '+fmt(t.event.change_pct)+'%。各路徑獨立試算，不能相加。</p>'+paths:
+    '<p>'+(t.status==="no_event"?"未附帶來源的外部事件。":"找不到兩段內可達本公司的路徑。")+'</p>')+
+    '<h3>V15　市場預期差</h3>'+market+(f?'<p>'+esc(e.year)+' 年 EPS 試算 '+fmt(f.model_eps,3)+' 元，含已公告 '+fmt(f.reported_eps,3)+' 元。'+
+    (e.quote?esc(e.quote.analysts)+' 位分析師共識 '+fmt(f.consensus_eps,3)+' 元，差額 '+fmt(f.gap_eps,3)+' 元。':'沒有同年度、同口徑的共識。')+'</p>':'')+
+    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p></section>';
+}
 function researchCard(r){
   const g=r.graph_v11,v=r.guard_v10,q=r.acquisition_v12;
   if(!g||!v||!q)return "";
@@ -214,7 +240,7 @@ function researchCard(r){
   const guard=v.status==="scenario"?
     "各情境方向一致。距期初最近的情境價為 "+fmt(v.target)+" 元，保留原價差的 "+fmt(v.weight*100,1)+"%。":
     "暫不給方向。"+(labels[v.status]||"估值條件不足，詳見 V9。");
-  const reasons={missing:"未取得同口徑財報",complete:"三項已查完",budget:"已達次數上限",low_value:"下一項預期改善不足以抵銷成本"};
+  const reasons={insufficient_gain:"V13 提早停止",two_checks:"V13 完成兩次查證",missing:"未取得同口徑財報",complete:"三項已查完",budget:"已達次數上限",low_value:"下一項預期改善不足以抵銷成本"};
   const skipped={months:"缺少當季前兩個月營收",zero:"上季 EPS 為零",before_holdout:"僅適用 2026Q2 起的案件",extra_evidence:"有額外證據或稀釋 EPS",guidance:"另有指引或成本證據",missing_shares:"缺可核實股數"};
   const stop=q.status==="skip"?(skipped[q.reason]||"不在模型適用範圍"):reasons[q.status];
   const nodes={volume:"銷量",price:"單價",unit_cost:"單位成本",revenue:"營收",gross_pct:"毛利率",cost_pct:"營業費用率",below_pct:"稅後淨調整率",operating:"營業利益",net:"淨利",eps:"EPS"};
@@ -229,7 +255,7 @@ function researchCard(r){
   const trace=q.steps.map((s,i)=>'<p><b>'+(i+1)+'　'+esc(q.target)+' '+esc(s.name)+'</b>　'+(s.answer_pct==null?"缺資料":fmt(s.answer_pct)+'%')+
     '　EPS '+fmt(s.before_eps,3)+' → '+fmt(s.after_eps,3)+' 元</p>'+
     '<details><summary>這次為何先查這項</summary>'+s.options.map(o=>esc(o.name)+'　預期淨改善 '+fmt(o.net_gain,5)+' 元').join('<br>')+'</details>').join("");
-  return '<section class="step horizon"><small>Core 1.1　/　研究試算，不改正式預測</small>'+
+  return '<section class="step horizon"><small>Core 1.2　/　研究試算，不改正式預測</small>'+
     '<h3>V10　估值方向</h3><p>'+guard+'</p>'+
     '<h3>V11　影響獲利的假說</h3>'+
     (cases?'<p>以最近四季推估單季 EPS '+fmt(g.eps,3)+' 元。固定營收與股數，每次只改一項比率。展開各項可查看影響路徑，正負號表示同向或反向。</p>'+cases+'<p class="muted">'+esc(g.comparison_period)+' 對照財報　'+esc(g.published_at)+'　'+esc(g.source)+'</p>':'缺股數，暫停試算。')+
@@ -275,7 +301,7 @@ function render(rec){
     <div class="muted">${esc(r.sector)}　·　金額為新台幣百萬元　·　${basis[r.eps_basis]} EPS 為元</div>
     <div class="stats">${stat("EPS","eps",3)}${stat("毛利率","gross_pct",2,"%")}${stat("營收","revenue_m",1)}${stat("營業利益","operating_m",1)}</div>
     ${intakeCard(r.intake)}${hypothesesCard(r)}
-    ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}${researchCard(r)}
+    ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}${researchCard(r)}${advancedCard(r)}
     ${risk?`<div class="note"><b>${r.decision==="blocked"?"暫停核准":"覆核重點"}</b><p>${risk}</p></div>`:""}
     ${below?`<p>覆核意見　${esc(below)}</p>`:""}
     ${rec.submission?.parent?`<p>修訂自 <button class="ghost" id="parent">${esc(rec.submission.parent.slice(0,8))} 原稿</button></p>`:""}
@@ -326,10 +352,15 @@ function render(rec){
 function clearDraft(){
   $("checks").replaceChildren();
   previewDigest="";$("send").disabled=true;$("draft").replaceChildren();$("draft").hidden=true;
-  try{$("budget").value=String(JSON.parse($("payload").value).budget??2)}
-  catch{$("budget").value="2"}
+  try{const data=JSON.parse($("payload").value);$("budget").value=String(data.budget??2);$("policy").value=data.research_options?.stopping??"v12"}
+  catch{$("budget").value="2";$("policy").value="v12"}
 }
 $("payload").oninput=clearDraft;
+$("policy").onchange=()=>run(async()=>{
+  const data=JSON.parse($("payload").value);
+  data.research_options={...data.research_options,stopping:$("policy").value};
+  $("payload").value=pretty(data);clearDraft()
+});
 $("budget").onchange=()=>run(async()=>{
   const data=JSON.parse($("payload").value);
   data.budget=Number($("budget").value);
@@ -343,14 +374,14 @@ $("preview").onclick=()=>run(async()=>{
   previewDigest=proof;
   $("draft").innerHTML=`<small>草稿　·　未送審　·　${esc(r.core_schema)}</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
     ${intakeCard(r.intake)}${hypothesesCard(r)}
-    ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}${researchCard(r)}
+    ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}${researchCard(r)}${advancedCard(r)}
     ${r.rechecks.map(q=>`<div class="step">${fields[q.field]}　EPS ${fmt(q.before_eps,3)} → ${fmt(q.after_eps,3)} 元</div>`).join("")}
     <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>
     <button type="button" class="ghost" id="export-core">匯出股鏡試算資料</button>
     <p class="muted">含財報、來源與待查證據，不含工作區校準紀錄。只在受信任的主機重算。</p>`;
   $("export-core").onclick=()=>{
-    const {data:{packet,sector,evidence=[]},catalog=[],budget=2,pricing,query_cost}=JSON.parse(before);
-    download({packet,sector,evidence,catalog,budget,pricing,query_cost},`Hypogen-Core-${r.code}-${r.period}`);
+    const {data:{packet,sector,evidence=[]},catalog=[],budget=2,pricing,query_cost,research_options}=JSON.parse(before);
+    download({packet,sector,evidence,catalog,budget,pricing,query_cost,research_options},`Hypogen-Core-${r.code}-${r.period}`);
   };
   $("draft").hidden=false;$("send").disabled=false;
   $("draft").scrollIntoView({block:"nearest"});

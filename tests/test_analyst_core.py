@@ -133,3 +133,19 @@ def test_pricing_policy_applies_to_stateless_request(desk, research):
     assert reply.json() == research.post(core.PATH, json=body).json()
     for key, val in (("code", "9999"), ("as_of", "2025-10-31"), ("future_price", 123)):
         assert research.post(core.PATH, json=body | {"pricing": inputs | {key: val}}).status_code == 422
+
+
+@pytest.mark.parametrize("item", ["consensus", "event", "link"])
+def test_desk_rejects_unapproved_extra_sources(desk, item):
+    from research_app.desk.examples import integrated_example
+
+    client, keys = desk
+    raw = integrated_example()["submission"]
+    options = raw["research_options"]
+    receipt = {"consensus":options["consensus"], "event":options["chain"]["event"],
+               "link":options["chain"]["links"][0]}[item]
+    receipt["source"] = "https://untrusted.example/report"
+    payload = {**raw["data"], "research_options":options}
+    assert client.post(core.PATH, json=payload, headers=keys["analyst"]).status_code == 422
+    assert client.post("/api/preview", json={**raw,"request_id":"advanced-sources-15"},
+                       headers=keys["analyst"]).status_code == 422

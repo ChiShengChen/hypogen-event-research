@@ -99,7 +99,14 @@ def state(n, delta, cell):
     return f"{n}/{sign}/{cell}"
 
 
-def acquire(row, read, weights, budget, cost=DEFAULT_COST, policy="active"):
+def gate_key(first, field):
+    moved = abs(first["after_eps"] - first["before_eps"]) >= 0.01
+    return f"{int(moved)}/{field}"
+
+
+def acquire(
+    row, read, weights, budget, cost=DEFAULT_COST, policy="active", *, gate=None
+):
     """Choose with features and a prior only. read(i) opens one archived ratio."""
     if (
         policy not in ("active", "static", "fixed", "impact")
@@ -113,6 +120,7 @@ def acquire(row, read, weights, budget, cost=DEFAULT_COST, policy="active"):
     delta = 0.0
     steps = []
     stop = "budget"
+    decision = None
     while left and len(steps) < budget:
         options = []
         for i in left:
@@ -141,6 +149,22 @@ def acquire(row, read, weights, budget, cost=DEFAULT_COST, policy="active"):
             if pick["net_gain"] <= 0:
                 stop = "low_value"
                 break
+        if gate is not None and steps:
+            key = gate_key(steps[0], pick["field"])
+            stats = gate.get(key, {"issuers": 0, "lower": None})
+            decision = {
+                "key": key,
+                "field": pick["field"],
+                "name": pick["name"],
+                **stats,
+            }
+            if (
+                stats["issuers"] < 15
+                or stats["lower"] is None
+                or stats["lower"] <= cost
+            ):
+                stop = "insufficient_gain"
+                break
         i = pick["field"]
         left.remove(i)
         answer = read(i)
@@ -158,6 +182,9 @@ def acquire(row, read, weights, budget, cost=DEFAULT_COST, policy="active"):
         if answer is None:
             stop = "missing"
             break
+        if gate is not None and len(steps) == 2:
+            stop = "two_checks"
+            break
     else:
         if not left:
             stop = "complete"
@@ -170,11 +197,12 @@ def acquire(row, read, weights, budget, cost=DEFAULT_COST, policy="active"):
         "steps": steps,
         "initial_eps": row["eps"],
         "eps": row["eps"] + delta,
-        "declined": options if stop == "low_value" else [],
+        "declined": options if stop in ("low_value", "insufficient_gain") else [],
+        **({"continuation": decision} if gate is not None else {}),
     }
 
 
-def review(data, report, history, budget, cost):
+def review(data, report, history, budget, cost, *, gate=None):
     """Isolate the research baseline from the older statements used as answers."""
     packet = data.packet
     q = packet.quarters
@@ -225,7 +253,7 @@ def review(data, report, history, budget, cost):
             numerator = filing.net_m - filing.operating_m
         return 100 * numerator / filing.revenue_m
 
-    result = acquire(row, read, WEIGHTS, budget, cost)
+    result = acquire(row, read, WEIGHTS, budget, cost, gate=gate)
     result.update(target=target, training_end="2025Q4")
     if filing and result["used"]:
         result.update(source=filing.source, published_at=filing.published.isoformat())
