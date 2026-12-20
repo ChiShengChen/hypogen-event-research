@@ -4,6 +4,8 @@
 
 [逐案數據](results.json) · [題目來源與抽樣](SOURCES.md) · [評審原票](votes.json) · [選題程式](../../research_app/hypothesis_route.py) · [結案核對](../../research_app/mechanism_audit.py)
 
+延伸研究可參考[自主假說、原文查核、資訊價值與 Astra 盲評](reasoning/README.md)。
+
 ## 如何試用
 
 在工作台打開「財報轉譯」。
