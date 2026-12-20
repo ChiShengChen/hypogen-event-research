@@ -115,14 +115,14 @@ function intakeCard(a){
   return `<div class="step"><b>已核對 ${a.quarters.length} 季損益</b>　歷史 ${a.months} 個月，當季 ${a.observed} 個月<br>${shareName(a.method)}
     <details><summary>逐季核對表與來源摘要</summary>
     <p>金額為百萬元，股數為百萬股。差額為單季營收減三個月合計。請另核對原公告。</p>
-    <div class="qtable"><table><thead><tr><th>季別</th><th>輸入</th><th>差額</th><th>歸母淨利</th><th>股數</th><th>EPS</th></tr></thead><tbody>
-    ${a.quarters.map(q=>`<tr><td>${esc(q.period)}</td><td>${q.kind==="ytd"?"累計":"單季"}</td><td>${fmt(q.gap_m,3)}</td><td>${fmt(q.net_m,3)}</td><td>${fmt(q.shares_m,3)}</td><td>${fmt(q.eps)}</td></tr>`).join("")}
+    <div class="qtable"><table><thead><tr><th>季別</th><th>輸入</th><th>月報合計</th><th>季度營收</th><th>差額</th><th>容差</th><th>歸母淨利</th><th>股數</th><th>EPS</th></tr></thead><tbody>
+    ${a.quarters.map(q=>`<tr><td>${esc(q.period)}</td><td>${q.kind==="ytd"?"累計":"單季"}</td><td>${fmt(q.monthly_total_m,3)}</td><td>${fmt(q.revenue_m,3)}</td><td>${fmt(q.gap_m,3)}</td><td>${fmt(q.limit_m,3)}</td><td>${fmt(q.net_m,3)}</td><td>${fmt(q.shares_m,3)}</td><td>${fmt(q.eps)}</td></tr>`).join("")}
     </tbody></table></div><code>${esc(a.sha256)}</code></details></div>`;
 }
 $("csv-template").onclick=()=>run(async()=>{
   const {csv_text}=await api("intake/template");
   const url=URL.createObjectURL(new Blob(["\ufeff",csv_text],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download="Hypogen-Desk-V4.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+  const a=document.createElement("a");a.href=url;a.download="Hypogen-Desk-V8.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
 });
 $("csv").onchange=()=>run(async()=>{
   const file=$("csv").files[0];if(!file)return;
@@ -164,6 +164,33 @@ function controls(rec){
     <textarea id="actual" rows="12" spellcheck="false">${esc(pretty(form))}</textarea>
     <label><input id="confirm" type="checkbox">已核對實績，確認鎖定</label><button id="settle">對帳並鎖定</button></div>`;
 }
+function inquiryCard(r){
+ const v=r.inquiry_v8;if(!v)return "";
+ const title='<div class="step shadow"><small>V8　/　下一筆證據 · 僅供研究</small>';
+ if(v.gross==null)return title+'<p>'+esc(v.reason)+'</p></div>';
+ const pick=v.status==="skip"?esc(v.reason):'優先查 '+esc(v.target)+' '+esc(v.name)+'。'+(v.status==="missing"?'歷史欄位不足，保留原試算。':'來源 '+esc(v.source)+' · '+esc(v.published)+'。歷史值 '+fmt(v.answer,2)+'%，單項試算 EPS '+fmt(v.eps,3)+' 元。');
+ return title+'<p><b>'+pick+'</b></p><p>毛利率損平線 '+fmt(v.breakeven,2)+'%，每增加 1 個百分點，EPS 增加 '+fmt(v.unit,3)+' 元。其餘假設固定。</p>'+
+ '<p>① 產品組合改善或單位成本下降。若毛利率達 '+fmt(v.high,2)+'%，EPS 為 '+fmt(v.eps_high,3)+' 元。對照同產品實現單價及單位成本，確認價差是否擴大。</p>'+
+ '<p>② 降價或存貨跌價侵蝕毛利。若毛利率為 '+fmt(v.low,2)+'%，EPS 為 '+fmt(v.eps_low,3)+' 元。核對 '+esc(v.previous)+' 期末存貨、跌價損失與本季交付或取消訂單。合約負債無法代替在手訂單。</p>'+
+ '<p>兩端取上季、去年同期與 V6 試算的極值。僅採用 '+esc(v.cutoff)+' 前可取得的同口徑資料，缺證據等下一次公告再核對。</p>'+
+ (v.options?'<details><summary>查核價值與可得率</summary>'+v.options.map(o=>esc(o.name)+'　歷史取得 '+o.answered+'/'+o.n+'　預期誤差減少 '+fmt(o.gain,5)+' 元').join('<br>')+'</details>':'')+'</div>';
+}
+function turnCard(r){
+  const t=r.turn_v7;if(!t)return "";
+  const skip={months:"需要當季前兩月營收",zero:"上季 EPS 為零",before_holdout:"模型僅用於 2026Q2 起的案件",extra_evidence:"額外證據或稀釋 EPS 超出模型範圍",guidance:"另有指引或成本證據",missing_shares:"股數不足"};
+  const labels={profit:"轉盈方向",persistence:"過去三季盈虧",last_size:"上季 EPS 幅度",eps_trend:"上季變動",margin4:"原估損平距離",margin6:"試算損平距離",relative_eps:"相對 EPS",prior_op:"上季營益率",cost_change:"成本率變化",cost_range:"成本率波幅",below_change:"淨調整變化",nonop:"淨調整偏離",sales:"營收季變動",yoy:"月營收年變動",signal:"營運篩查",abstain:"篩查棄判"};
+  return '<div class="step shadow"><small>V7　/　研究用排序 · 未通過升級門檻</small><p>'+(t.status==="research"?
+  '<b>'+(t.direction==="to_loss"?"轉虧":"轉盈")+'分數 '+fmt(100*t.score,1)+'/100</b>　V6 毛利率高於損平線的幅度（負值代表低於） '+fmt(t.gap_pp,2)+' 個百分點</p><p>主要模型項目（對數勝算） '+t.terms.map(([k,v])=>labels[k]+(v>0?" +":" ")+fmt(v,2)).join("、")+'。分數僅供排序，未校準為發生機率。':skip[t.status]||"暫停計算")+'</p></div>';
+}
+function shadowCard(r,a){
+  const s=r.v6_shadow;
+  if(!s)return "";
+  const reason={missing_shares:"缺可靠股數，暫停 EPS 比較。",months:"僅在當季前兩個月營收齊備時試算。",guidance:"已有獨立毛利率或成本證據，保留原判斷。"};
+  return `<div class="step shadow"><small>V6　/　毛利率試算 · 不影響核准與對帳</small>
+    ${s.reason?`<p>${reason[s.reason]}</p>`:`<p><b>EPS　${fmt(r.v3.eps,3)} → ${fmt(s.eps,3)} 元</b>　差額 ${s.delta>0?"+":""}${fmt(s.delta,3)} 元</p>
+    <p>原估毛利率 ${fmt(r.v3.gross_pct)}%，上季 ${fmt(s.previous_pct)}%，去年同季 ${fmt(s.seasonal_pct)}%。三者取中位數為 ${fmt(s.gross_pct)}%。${s.applied?"營收、費用率、淨調整率及股數固定。":"原估已在範圍內。"}${a?" 實績對照的絕對誤差為 "+fmt(Math.abs(s.eps-a.eps),3)+" 元。":""}</p>`}
+  </div>`;
+}
 function render(rec){
   const r=rec.report,d=r.drivers,interval=r.interval,v=r.v3,a=rec.actual;
   const risk=r.triggers.map(t=>flags[t]).join("、");
@@ -176,6 +203,7 @@ function render(rec){
     <div class="muted">${esc(r.sector)}　·　金額為新台幣百萬元　·　${basis[r.eps_basis]} EPS 為元</div>
     <div class="stats">${stat("EPS","eps",3)}${stat("毛利率","gross_pct",2,"%")}${stat("營收","revenue_m",1)}${stat("營業利益","operating_m",1)}</div>
     ${intakeCard(r.intake)}
+    ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}
     ${risk?`<div class="note"><b>${r.decision==="blocked"?"暫停核准":"覆核重點"}</b><p>${risk}</p></div>`:""}
     ${below?`<p>覆核意見　${esc(below)}</p>`:""}
     ${rec.submission?.parent?`<p>修訂自 <button class="ghost" id="parent">${esc(rec.submission.parent.slice(0,8))} 原稿</button></p>`:""}
@@ -243,6 +271,7 @@ $("preview").onclick=()=>run(async()=>{
   previewDigest=proof;
   $("draft").innerHTML=`<small>草稿　·　未送審</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
     ${intakeCard(r.intake)}
+    ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}
     ${r.rechecks.map(q=>`<div class="step">${fields[q.field]}　EPS ${fmt(q.before_eps,3)} → ${fmt(q.after_eps,3)} 元</div>`).join("")}
     <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>`;
   $("draft").hidden=false;$("send").disabled=false;

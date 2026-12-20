@@ -18,7 +18,7 @@ from pydantic import Field, StringConstraints, model_validator
 from .. import analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
-from . import intake
+from . import inquiry, intake, shadow, turns
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -234,6 +234,9 @@ def generate(sub, history):
         report = newer
     if sub.intake_csv:
         report["intake"] = intake.convert(sub.intake_csv)[3]
+    report["v6_shadow"] = shadow.compare(current, report)
+    report["turn_v7"] = turns.review(current, report)
+    report["inquiry_v8"] = inquiry.review(current, report)
     report["rechecks"] = steps
     report["unused"] = sorted(pending)
     return report
