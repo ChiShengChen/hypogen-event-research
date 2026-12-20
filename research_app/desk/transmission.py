@@ -166,10 +166,32 @@ class Consensus(Receipt):
     analysts: int = Field(strict=True, ge=3, le=1000)
 
 
+class MarketSnapshot(Receipt):
+    """Listed equity statistics through the month-end session."""
+
+    month: fin.Month
+    breadth: float = Field(strict=True, ge=0, le=1)
+    prior_breadth: float = Field(strict=True, ge=0, le=1)
+    turbulence: float = Field(strict=True, ge=0, le=1000)
+    n: int = Field(strict=True, ge=600, le=100000)
+
+    @model_validator(mode="after")
+    def check_month(self):
+        end = fin.month_end(self.month)
+        if (
+            self.published.weekday() >= 5
+            or not 0 <= (end - self.published).days <= 10
+            or self.obtained > end
+        ):
+            raise ValueError("請使用當月最後交易日的收盤快照，且月底前已取得。")
+        return self
+
+
 class Options(Schema):
     stopping: Literal["v12", "v13"] = "v12"
     chain: Chain | None = None
     consensus: Consensus | None = None
+    market: MarketSnapshot | None = Field(default=None, exclude_if=lambda x: x is None)
 
     def receipts(self):
         if self.chain:
@@ -178,6 +200,8 @@ class Options(Schema):
                 yield f"link/{i}", link
         if self.consensus:
             yield "consensus", self.consensus
+        if self.market:
+            yield "market_breadth", self.market
 
     def validate_for(self, packet):
         if any(item.obtained > packet.as_of for _, item in self.receipts()):
@@ -186,6 +210,8 @@ class Options(Schema):
             event = self.chain.event
             if event.actor == packet.code or event.event_day > packet.as_of:
                 raise ValueError("須提供截止日前已發生的外部公司事件。")
+        if self.market and fin.month_end(self.market.month) != packet.as_of:
+            raise ValueError("市場快照月份須與月底研究基準日一致。")
         q = self.consensus
         if q and (
             (q.code, q.fiscal_year, q.basis)

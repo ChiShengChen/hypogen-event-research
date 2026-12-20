@@ -60,6 +60,8 @@ def files():
         "transmission",
         "repricing",
         "repricing_weights",
+        "joint",
+        "joint_weights",
         "reaction",
     ):
         add(DESK / (name + ".py"))

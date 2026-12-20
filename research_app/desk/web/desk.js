@@ -6,7 +6,7 @@ const roles = {analyst:"分析師",reviewer:"覆核者",reader:"讀者"};
 const flags = {no_shares:"股數不可用，禁止核准",break_even:"損益接近零",interval_crosses_zero:"EPS 區間跨零",no_calibration:"尚無足夠樣本估計區間",turn_disagreement:"轉折證據分歧或不足",regime_change:"月營收趨勢改變"};
 const calls = {to_profit:"虧轉盈",to_loss:"盈轉虧",no_cross:"未翻轉",break_even:"損益兩平"};
 const statuses = {pending:"待覆核",approved:"已核准",returned:"已退回",settled:"已對帳"};
-const fields = {event_shock:"外部事件",consensus:"分析師共識",pricing:"估值來源",gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
+const fields = {market_breadth:"市場廣度",event_shock:"外部事件",consensus:"分析師共識",pricing:"估值來源",gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
 const regimes = {steady:"平穩",acceleration:"年增加速",slowdown:"年增減速",insufficient:"歷史不足"};
 const basis = {basic:"基本",diluted:"稀釋",reported:"公告口徑"};
 const pill = s => `<span class="pill ${["pending","returned"].includes(s)?"warn":""}">${statuses[s]}</span>`;
@@ -248,6 +248,23 @@ function repricingCard(r){
     '<p>V17 以 EPS '+fmt(b.estimated_eps,3)+' 元乘以動態本益比 '+fmt(b.dynamic_pe)+' 倍，得到 '+fmt(b.price)+' 元（'+fmt(b.change*100)+'%）。期初本益比為 '+fmt(b.spot_pe)+' 倍。</p>'+
     '<p class="muted">僅調整 EPS 為 '+fmt(b.eps_only)+' 元，僅調整倍數為 '+fmt(b.pe_only)+' 元。歷史回放未超越原方向判斷，維持研究用途。</p>';
 }
+function distributionCard(r){
+  const a=r.regime_v19,b=r.joint_v20,g=r.selective_v21;
+  if(!a||!b||!g)return "";
+  const title='<h3>V19　市場狀態</h3>';
+  if(!a.snapshot)return title+'<p>未附當月市場快照。可在 research_options.market 加入廣度與波動資料，或載入整合範例。</p>';
+  const m=a.snapshot,states={advance:"普漲",decline:"普跌",mixed:"分歧",stress:"高波動",reversal:"反轉"};
+  const market=title+'<p>'+esc(m.month)+'　'+esc(states[a.state])+'　'+fmt(m.n,0)+' 檔。前後兩段三個月的上漲比例為 '+
+    fmt(m.prior_breadth*100,1)+'% → '+fmt(m.breadth*100,1)+'%，波動倍數 '+fmt(m.turbulence)+'。</p>';
+  if(b.status!=="research")return market+'<p>需具備 V16 估值條件才能試算 V20、V21。</p>';
+  const reason={stress:"市場波動過高",unstable:"逐月排除後方向不穩定",low_confidence:"方向機率未達 60%"};
+  const verdict=g.status==="selected"?(g.direction===1?"偏漲":"偏跌"):"暫不判斷，"+(reason[g.status]||"資料不足");
+  return market+'<h3>V20　獲利與本益比聯合估計</h3><p>'+esc(b.due)+' 價格中位數 '+fmt(b.price)+' 元，模型中央 80% 區間為 '+
+    fmt(b.interval80[0])+' 至 '+fmt(b.interval80[1])+' 元。模型上漲機率 '+fmt(100*b.p_up,1)+'%。</p>'+
+    '<h3>V21　選擇性預測</h3><p><b>'+esc(verdict)+'</b>。輪流排除八個訓練起算月，上漲機率為 '+
+    fmt(100*g.fold_range[0],1)+'% 至 '+fmt(100*g.fold_range[1],1)+'%。</p>'+
+    '<p class="muted">機率未校準。歷史 540 筆的區間涵蓋率為 70.4%，篩選後命中率未勝過同批全猜跌。僅供研究。</p>';
+}
 function advancedCard(r){
   const g=r.stopping_v13,t=r.transmission_v14,e=r.expectation_v15;
   if(!g||!t||!e)return "";
@@ -271,7 +288,7 @@ function advancedCard(r){
     '<p>'+(t.status==="no_event"?"未附帶來源的外部事件。":"找不到兩段內可達本公司的路徑。")+'</p>')+
     '<h3>V15　市場預期差</h3>'+market+(f?'<p>'+esc(e.year)+' 年 EPS 試算 '+fmt(f.model_eps,3)+' 元，含已公告 '+fmt(f.reported_eps,3)+' 元。'+
     (e.quote?esc(e.quote.analysts)+' 位分析師共識 '+fmt(f.consensus_eps,3)+' 元，差額 '+fmt(f.gap_eps,3)+' 元。':'沒有同年度、同口徑的共識。')+'</p>':'')+
-    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p>'+repricingCard(r)+'</section>';
+    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p>'+repricingCard(r)+distributionCard(r)+'</section>';
 }
 function researchCard(r){
   const g=r.graph_v11,v=r.guard_v10,q=r.acquisition_v12;

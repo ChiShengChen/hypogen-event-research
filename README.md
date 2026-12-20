@@ -8,11 +8,13 @@
 
 **[Core 1.3 與 Desk V16–V18](research/hypogen2/desk_v18/README.md)** · 同一批 200 筆，V16 直接估價命中 49.5%，V17 分開估 EPS 與本益比命中 52%，與 V15 持平。V18 另測公告後五日相對表現，已知時刻僅 7 筆。三項保留研究用途。
 
+**[Core 1.4 與 Desk V19–V21](research/hypogen2/desk_v21/README.md)** · 原有方向的 200 筆，V20 命中 123 筆，只用市場資料命中 121 筆。全部 540 筆的 V20 命中率與全猜跌相同。V21 顯示逐月排除後的穩定性和不判斷原因。維持研究用途。
+
 **[Core 1.2 與 Desk V13–V15](research/hypogen2/desk_v15/README.md)** · V13 比 V12 的兩次上限少查 190 次，限查一次的 EPS 平均誤差仍最低。V14 追蹤跨公司訂單、供應與轉單情境。V15 在 540 筆中有 200 筆判定方向，獲利門檻命中 71.5%，股價方向命中 52%。[本機操作](research_app/desk/README.md)
 
 **[Core 1.1 與 Desk V10–V12 回放](research/hypogen2/desk_v12/README.md)** · V10 在 540 筆價格中有 143 筆給方向，整體誤差 48.56%，持平 48.54%。V11 拆解獲利假說。V12 在 396 筆已結案件中限查一次的單季 EPS 誤差為 0.4922 元，限查兩次為 0.4972 元。新結果只供研究。
 
-**[Hypogen Core v1.3 共用財報 API](docs/analyst-core-v1.md)** · Desk 與股鏡共用財務假說、單季 EPS 和逐步查證。可從 Desk 草稿匯出試算資料，在股鏡核對相同假設。
+**[Hypogen Core v1.4 共用財報 API](docs/analyst-core-v1.md)** · Desk 與股鏡共用財務假說、單季 EPS 和逐步查證。可從 Desk 草稿匯出試算資料，在股鏡核對相同假設。
 
 **[分析師研究台 V9 · 四季 EPS 與十二個月估值](research/hypogen2/desk_v9/README.md)** · [本機啟動與合成範例](research_app/desk/README.md)。321 家、915 個起點，補查後 738 筆四季 EPS 可比。540 筆同案價格比較，以 V4 首季搭配歷史倍數的誤差為 72.39%，V9 為 57.40%，股價持平為 48.54%。五個起始季均未勝過持平。保留為情境試算，正式單季預測及前瞻登錄不變。
 

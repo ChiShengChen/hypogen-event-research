@@ -14,6 +14,7 @@ from .desk import (
     expectation,
     horizon,
     inquiry,
+    joint,
     repricing,
     shadow,
     strategy,
@@ -140,7 +141,7 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
         "unused": sorted(pending),
     }
     research["turn_v7"] = turns.review(current, report | research)
-    research["core_version"] = "1.3"
+    research["core_version"] = "1.4"
     options = request.research_options or transmission.Options()
     research["horizon_v9"] = horizon.review(current, report | research, request.pricing)
     research["guard_v10"] = strategy.guard(research["horizon_v9"].get("valuation"))
@@ -168,6 +169,13 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
     )
     research["repricing_v16"], research["multiple_v17"] = repricing.review(
         research["horizon_v9"], request.pricing
+    )
+    research["regime_v19"], research["joint_v20"], research["selective_v21"] = (
+        joint.review(
+            options.market,
+            research["repricing_v16"],
+            request.pricing.close if request.pricing else None,
+        )
     )
     # V8 only consumes receipts already opened, never a second budget.
     research["inquiry_v8"] = inquiry.review(
