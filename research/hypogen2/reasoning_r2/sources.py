@@ -33,8 +33,10 @@ def put(path, value):
         file.write(encode(value))
 
 
-def extract(raw, cik, until=CUTOFF):
+def extract(raw, cik, until=CUTOFF, *, first_year=2024):
     """Ignore later records before reading values. No reference to current fiscal year or name."""
+    if type(first_year) is not int or not 1900 <= first_year <= 2026:
+        raise ValueError("invalid first filing year")
     body = json.loads(raw)
     if int(body.get("cik", -1)) != int(cik):
         raise ValueError("CIK mismatch")
@@ -46,7 +48,7 @@ def extract(raw, cik, until=CUTOFF):
                 if (
                     not x.get("filed")
                     or x["filed"] > until
-                    or x["filed"] < "2024-03-15"
+                    or x["filed"] < f"{first_year}-03-15"
                     or x.get("form") != "10-Q"
                     or x.get("fp") not in ("Q1", "Q2", "Q3")
                     or not x.get("start")
@@ -58,7 +60,7 @@ def extract(raw, cik, until=CUTOFF):
                 q = int(x["fp"][1])
                 expected = date(end.year, 3 * q, 30 if q > 1 else 31)
                 if not (
-                    2024 <= end.year <= 2026
+                    first_year <= end.year <= 2026
                     and abs((end - expected).days) <= 15
                     and 77 <= (end - start).days <= 105
                     and 0 < (issued - end).days <= 65
