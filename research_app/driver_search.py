@@ -28,6 +28,8 @@ def parse(raw, basis):
     """Labels precede numeric cells. Preserve row order for audit only."""
     rows = {}
     for line in raw.splitlines():
+        if re.search(r"[|]\s*[|]", line):
+            raise ValueError("表中存在空欄，不能跨月拼接。")
         if not line.strip():
             continue
         fields = re.split(r"[\s|]+", line.strip(" |\t").replace("−", "-"))
@@ -191,6 +193,65 @@ def joint(total, keys, seed=None):
     return output
 
 
+def condition(worlds, observed, total, anchors=None):
+    """Re-solve for missing factors under the same total after a quantitative disclosure."""
+    if not observed:
+        return audit(worlds, {})
+    keys = list(worlds[0]["directions"])
+    if set(observed) - set(keys):
+        raise ValueError("已查因素不在本次分解中。")
+    fixed = {k: 1 + x / 100 for k, x in observed.items()}
+    free = [k for k in keys if k not in fixed]
+    explained = (
+        prod(fixed.values())
+        if anchors is None
+        else sum(anchors[k] * x for k, x in fixed.items())
+    )
+    residual = total / explained if anchors is None else total - explained
+    result = []
+    if not free:
+        if abs(explained / total - 1) <= TOL:
+            result = [witness(fixed)]
+    elif residual > 0:
+        if anchors is None:
+            partials = joint(residual, free)
+            for w in partials:
+                result.append(
+                    {
+                        "directions": {
+                            **witness(fixed)["directions"],
+                            **w["directions"],
+                        },
+                        "example_pct": {**observed, **w["example_pct"]},
+                    }
+                )
+        else:
+            weight = sum(anchors[k] for k in free)
+            result.append(witness({**fixed, **dict.fromkeys(free, residual / weight)}))
+            if len(free) == 2:
+                for k, j in (free, free[::-1]):
+                    amt = min(0.95 * anchors[k], residual / 2)
+                    other = witness(
+                        {**fixed, k: amt / anchors[k], j: (residual - amt) / anchors[j]}
+                    )
+                    if other["directions"] not in [v["directions"] for v in result]:
+                        result.append(other)
+    prior = worlds[0]["directions"]
+    result.sort(
+        key=lambda w: sum(abs(prior[k] - d) for k, d in w["directions"].items())
+    )
+    if not result:
+        return {
+            "scenarios": [],
+            "compatible": [],
+            "state": "reopen",
+            "ask": None,
+            "residual_pct": growth(total / explained),
+            "prior": prior,
+        }
+    return {**audit(result, observed), "prior": prior, "conditional_on_pct": observed}
+
+
 def predict(rows, target, basis, ahead=1, observed=None):
     fits = discover(rows, target, basis)
     prior = rates(rows[target], basis)
@@ -234,7 +295,9 @@ def predict(rows, target, basis, ahead=1, observed=None):
         forecast_pct=growth(ratio),
         forecast_level=round(base * ratio, 6) if basis == "level" else None,
         factor_pct={k: growth(v) for k, v in factors.items()},
-        test=audit(worlds, observed or {}),
+        test=condition(worlds, observed or {}, ratio)
+        if fit["operator"] == "product"
+        else condition(worlds, observed or {}, amount, anchors),
     )
     return report
 
@@ -263,10 +326,10 @@ ACTION = re.compile(
     r"(?i)^(.{1,70}?)\s+(increased|rose|grew|declined|fell|decreased|remained flat|was unchanged)\b"
 )
 CH_ACTION = re.compile(
-    r"^([\u4e00-\u9fffA-Za-z0-9（）() ]{1,40}?)(?:較上季|季比|季|環比)?(上升|增加|成長|增長|下降|下滑|減少|持平|增|減)(?=[\d\s約近逾百分之，。]|$)"
+    r"^([\u4e00-\u9fffA-Za-z0-9（）() ]{1,40}?)(?:較上季|季比|季|環比)?(上升|增加|成長|增長|下降|下滑|減少|持平|增|減)(?=[\d\s約近逾百分之一二三四五六七八九十兩，。]|$)"
 )
 UNCERTAIN = re.compile(
-    r"(?i)\b(may|could|if|would|might|expects?|expected|projected|not|never|forecast|forecasted|guidance|will)\b|預期|有望|預估|可能|如果|未見|並未|沒有|預計|未曾|不會"
+    r"(?i)\b(may|could|if|would|might|expects?|expected|projected|not|never|forecast|forecasted|guidance|will)\b|預期|有望|預估|可能|如果|未見|並未|沒有|預計|未曾|不會|並無|尚未|未能|不再|不一定|未增|未減|未上升|未下降"
 )
 
 
@@ -322,5 +385,5 @@ def interpret(body: Excerpt):
         "total_pct": body.total_pct,
         "assumption": "two_positive_multiplicative_factors",
         "identification": "unresolved",
-        "test": audit(worlds, body.observed_pct),
+        "test": condition(worlds, body.observed_pct, 1 + body.total_pct / 100),
     }

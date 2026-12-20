@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hypogen｜營收因素與前瞻驗證</title>
+  <link rel="stylesheet" href="/workbench-assets/tw-earnings.css">
+  <link rel="stylesheet" href="/workbench-assets/drivers.css">
+  <script type="module" src="/workbench-assets/drivers.js"></script>
+</head>
+<body>
+  <header><div><a href="/">← Hypogen 工作台</a><a href="/workbench/tw-earnings">台股季報回放 →</a></div></header>
+  <main>
+    <div class="title">
+      <div><small>營收研究　/　跨產業前瞻驗證</small><h1>營收猜對了，原因呢？</h1></div>
+      <button id="print">列印預測清單</button>
+    </div>
+    <p>先從公司揭露找出能重算營收的關係，再對同樣總額提出不同解釋。每個預測都可另查數字驗證。</p>
+    <div id="status" role="status"></div>
+    <div id="intro"></div>
+    <section id="lab" hidden>
+      <div class="line"><h2>試算與反證</h2><small>這裡的調整不會改寫封存預測</small></div>
+      <div class="fields">
+        <label>資料來源<select id="case"></select></label>
+        <label class="numeric">目標列<input id="target" maxlength="90"></label>
+        <label class="numeric">表格口徑<select id="basis"><option value="growth">年增率 %</option><option value="index">年比指數（100 持平）</option><option value="level">原始月額與數量</option></select></label>
+        <label class="numeric">提前月數<select id="ahead"><option>1</option><option>2</option></select></label>
+        <label id="total-label">假設營收季變動 %<input type="number" step="any" min="-99.999" id="total"></label>
+      </div>
+      <label id="raw-label"><span id="hint"></span><textarea id="raw" spellcheck="false" rows="4"></textarea></label>
+      <div class="line"><button id="run">重新找解釋</button><button id="reset">恢復原始資料</button></div>
+      <div id="error" role="alert"></div>
+      <div id="ideas" aria-live="polite"></div>
+      <form id="probe" hidden><h3>用一筆數字檢查候選</h3>
+        <div class="fields">
+          <label>已知因素<select id="factor"></select></label>
+          <label>實測或假設漲跌幅 %<input type="number" step="any" required min="-99.999" id="change"></label>
+          <button type="submit" class="go">加入條件重搜</button>
+          <button type="button" id="clear">清除條件</button>
+        </div>
+        <p class="muted" id="conditions"></p>
+      </form>
+    </section>
+    <div id="book"></div>
+    <div id="history"></div>
+    <footer>公司公告與營運表的節錄由研究者選取。數值關係和文字線索只能提出可查的解釋，無法單獨證明因果。試算資料只送至工作台，沒有對外查詢或寫入。此頁只顯示封存時的狀態。</footer>
+  </main>
+</body>
+</html>
