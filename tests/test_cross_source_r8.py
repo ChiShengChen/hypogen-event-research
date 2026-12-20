@@ -281,3 +281,18 @@ def test_blind_invalid(tmp_path):
         panel([{}] * 31)
     with pytest.raises(FileNotFoundError):
         locked(tmp_path)
+
+
+def test_reference_sensitivity():
+    from research_app.market_evidence import reference_check
+
+    z = reference_check(
+        [9, 9, 16], [10, 10, 10], [{"price_delta": 1}, {"price_delta": -1}]
+    )
+    assert z["sign_matches"] == 1 and not z["stable_direction"]
+    assert z["exclude_month_change"] == [2.5, 2.5, -1]
+    assert not z["identifies_pass_through"]
+    with pytest.raises(ValueError):
+        reference_check([1, 2], [2, 3, 4], [{"price_delta": 1}])
+    with pytest.raises(ValueError):
+        reference_check([1, 2, 3], [2, 3, float("nan")], [{"price_delta": 1}])

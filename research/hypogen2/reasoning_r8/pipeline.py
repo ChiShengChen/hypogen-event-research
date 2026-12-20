@@ -78,6 +78,7 @@ def run(root, *, verify=True):
     parts = reviewed["decomposition"]
     probe = {
         "firms": len(parts),
+        "market": links.external_reference(root, parts),
         "consistent": sum(r["consistent"] for r in parts),
         "larger_price": sum(r["larger_price_component"] for r in parts),
         "volume_down": sum(r["quantity_delta"] < 0 for r in parts),

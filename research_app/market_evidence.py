@@ -72,3 +72,28 @@ def cost_panel(records, cutoff):
         )
         r["larger_price_component"] = abs(r["price"]) > abs(r["volume"])
     return out
+
+
+def reference_check(current, base, decompositions):
+    """External index sensitivity. Calendar-month averages, not transaction prices."""
+    from statistics import mean
+
+    if len(current) != 3 or len(base) != 3 or not decompositions:
+        raise ValueError("need two complete quarters and observed changes")
+    if not all(isfinite(v) and v > 0 for v in (*current, *base)):
+        raise ValueError("invalid market series")
+    delta = [a - b for a, b in zip(current, base, strict=True)]
+    change = mean(delta)
+    drops = [mean(delta[:i] + delta[i + 1 :]) for i in range(3)]
+    observations = [r["price_delta"] for r in decompositions]
+    if not all(isfinite(v) for v in observations):
+        raise ValueError("invalid firm change")
+    return {
+        "index_change": round(change, 6),
+        "index_growth_pct": round(100 * change / mean(base), 6),
+        "exclude_month_change": [round(d, 6) for d in drops],
+        "stable_direction": all(d * change > 0 for d in drops),
+        "sign_matches": sum(change * x > 0 for x in observations),
+        "independent_index_series": 1,
+        "identifies_pass_through": False,
+    }

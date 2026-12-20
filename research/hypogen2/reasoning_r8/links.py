@@ -111,3 +111,31 @@ def inspect(root, cases, pool):
             )
         )
     return {"records": records, "decomposition": parts, "links": relationships}
+
+
+def external_reference(root, parts):
+    """Post-vote reference. Never read by selection, writers or the blind judges."""
+    import gzip
+
+    from lxml import html
+
+    from research_app.market_evidence import reference_check
+
+    with gzip.open(root / "market.gz", "rb") as f:
+        raw = f.read(100_001)
+    key = digest(raw)
+    if key != "83c5fe33e04190a07cb17febe438884fb1940e8cccdbc1f0153e213036a85df5":
+        raise ValueError("changed external index")
+    page = html.fromstring(raw, parser=html.HTMLParser(no_network=True))
+    years = {}
+    for row in page.xpath("//tr"):
+        cells = [" ".join(z.text_content().split()) for z in row.xpath("./td")]
+        if cells and cells[0] in ("2025", "2026"):
+            years[cells[0]] = list(map(float, cells[1:4]))
+    return {
+        "source": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=EER_EPJK_PF4_RGC_DPG&f=M",
+        "snapshot_sha256": key,
+        "release": "2026-12-16",
+        "used_for_forecasting": False,
+        **reference_check(years["2026"], years["2025"], parts),
+    }
