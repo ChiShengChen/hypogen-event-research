@@ -15,10 +15,11 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field, StringConstraints, model_validator
 
-from .. import analyst_core, analyst_numbers as v1
+from .. import analyst_core
+from .. import analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
-from . import intake
+from . import horizon, intake
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -57,6 +58,12 @@ def require(actor, role):
 
 
 class Submission(Schema):
+    query_cost: analyst_core.QueryCost | None = Field(
+        default=None, exclude_if=lambda x: x is None
+    )
+    pricing: horizon.Pricing | None = Field(
+        default=None, exclude_if=lambda x: x is None
+    )
     intake_csv: Annotated[str, StringConstraints(strip_whitespace=False)] | None = (
         Field(
             default=None, min_length=1, max_length=65536, exclude_if=lambda x: x is None
@@ -71,6 +78,12 @@ class Submission(Schema):
 
     @model_validator(mode="after")
     def visible(self):
+        p = self.data.packet
+        if self.pricing and (self.pricing.code, self.pricing.as_of) != (
+            p.code,
+            p.as_of,
+        ):
+            raise ValueError("估值公司與基準日須和研究資料一致。")
         if self.intake_csv is not None:
             origin, parsed, _, _ = intake.convert(self.intake_csv)
             if (self.origin, self.data.packet, self.data.sector) != (
@@ -91,6 +104,8 @@ class Submission(Schema):
             evidence=self.data.evidence,
             catalog=self.catalog,
             budget=self.budget,
+            pricing=self.pricing,
+            query_cost=self.query_cost,
         )
 
 
@@ -172,6 +187,15 @@ def sources(sub):
         # Keep the actual dates and locators for every original observation.
         _, _, trail, _ = intake.convert(sub.intake_csv)
         result = trail + [x for x in result if x["item"] in model.FIELDS]
+    if sub.pricing:
+        result.append(
+            {
+                "item": "pricing",
+                "url": sub.pricing.source,
+                "as_of": sub.pricing.as_of.isoformat(),
+                "locator": sub.pricing.locator,
+            }
+        )
     return result
 
 

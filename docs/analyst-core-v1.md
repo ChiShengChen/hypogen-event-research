@@ -1,6 +1,6 @@
-# Hypogen Core v1 共用財報 API
+# Hypogen Core v1.1 共用財報 API
 
-Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V8 分開管理。
+Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V12 分開管理。
 
 ## 用合成案例驗證
 
@@ -39,7 +39,9 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `sector` | 產業別，預設「未分類」。 |
 | `evidence` | 試算開始時已採用的補充證據。 |
 | `catalog` | 可追加查閱的證據。兩份清單合計最多五項，欄位不可重複。連未採用的項目也須通過公司、季度、來源與可見日期驗證。 |
-| `budget` | 允許追加的次數，整數 0 到 5，預設 2。沒有可回答的問題就停止。 |
+| `budget` | 允許追加的總次數，整數 0 到 5，預設 2。先查 catalog，再由 V12 使用剩餘額度。 |
+| `pricing` | 選填的 [V9 月底估值](../research_app/desk/README.md)。公司與月底須符合 packet，獨立於舊版 packet.market。 |
+| `query_cost` | 選填。每次歷史查核須超過的預期絕對誤差減少量，單位為元 EPS。預設 0.001，範圍 0 到 1000。 |
 
 每筆補充證據需有 `code`、`period`、`field`、`value`、`source`、`locator`、`published`、`obtained`。支援出貨量、單價、單位成本相對上季的倍數，以及毛利率百分點與稅後增額。日期須滿足發布日 ≤ 取得日 ≤ 研究截止日。服務只讀請求中提供的資料，不會開啟來源網址。
 
@@ -49,6 +51,28 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `singleQuarter` | 單季 V2、V3、驅動因素、損平線、風險與後續查證。正式單季 EPS 讀 `v3.eps`。其中 `budget` 沿用 V3 的已知月營收筆數。 |
 | `driverEvidence` | 實際採用的證據，包含原有和追加兩部分。 |
 | `research` | `rechecks` 記錄每次查證前後的 EPS 與解釋，`unused` 僅列未查的欄位名。V6 毛利率試算、V7 轉折排序與 V8 查證建議保留為研究結果。 |
+
+### Core 1.1 研究欄位
+
+`research.core_version` 為 `"1.1"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
+
+| research 欄位 | 解讀 |
+| --- | --- |
+| `horizon_v9` | 四季 EPS 情境和選填的十二個月估值。沒有月底資料仍可估 EPS。 |
+| `guard_v10` | 若所有估值情境方向一致，取離期初最近的邊界。其餘回傳空的 target，status 說明原因。 |
+| `graph_v11` | 用最近四季重算研究基準。nodes 與 edges 列關係，cases 含 EPS 敏感度、損平值和兩個假設等距的判別門檻。 |
+| `acquisition_v12` | 讀取前年同期的歷史比率。每步列出當時的選項、預期淨改善、取得值和前後 EPS。status 記錄略過、缺資料、額度用完、效益不足或查完。 |
+
+V12 沿用 V7 適用範圍。限 2026Q2 起、當季前兩個月營收齊備、股數可用、上季 EPS 非零及無額外指引或營運證據的適用案件。V8 在此 API 只重用已取得的比率。若 V8 選到的比率未查，狀態為 `deferred`。V11 與 V12 用獨立四季起算，可能與原單季模型使用較長歷史的結果不同。
+
+```python
+from research_app.analyst_core import AnalystRequest, analyze
+from research_app.desk.examples import strategy_example
+
+case = strategy_example()["submission"]
+req = AnalystRequest(**case["data"], budget=2, query_cost=0.001)
+print(analyze(req).research["acquisition_v12"]["steps"])
+```
 
 ## Desk 與股鏡的分工
 
@@ -60,6 +84,6 @@ print([step["field"] for step in local["research"]["rechecks"]])
 ## 驗證
 
 ```bash
-python -m pytest -q tests/test_analyst_core.py tests/test_analyst_desk.py tests/test_desk_shadow.py tests/test_desk_v7.py tests/test_desk_v8.py
+python -m pytest -q tests/test_analyst_core.py tests/test_analyst_desk.py tests/test_desk_shadow.py tests/test_desk_v7.py tests/test_desk_v8.py tests/test_desk_v9.py tests/test_desk_v12.py
 python -m research_app.desk.schemas
 ```

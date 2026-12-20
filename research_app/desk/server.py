@@ -18,7 +18,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .. import analyst_core
 from ..schema import Schema
 from . import intake
-from .examples import actual_example, example
+from .examples import actual_example, example, strategy_example
 from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -224,7 +224,11 @@ def create_app(config: Settings, db_path):
 
     @app.get("/api/sample")
     def sample():
-        return {"submission": example(), "settlement": actual_example()}
+        return {
+            "submission": example(),
+            "settlement": actual_example(),
+            "strategy": strategy_example(),
+        }
 
     @app.get("/api/intake/template")
     def template(user=USER):
@@ -275,6 +279,8 @@ def create_app(config: Settings, db_path):
             request_id="stateless-core-v1",
             catalog=payload.catalog,
             budget=payload.budget,
+            pricing=payload.pricing,
+            query_cost=payload.query_cost,
         )
         store._inputs(user, sub)
         if market := payload.packet.market:

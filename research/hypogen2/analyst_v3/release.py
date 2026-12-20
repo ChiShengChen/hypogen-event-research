@@ -50,6 +50,9 @@ def files():
         "turn_weights",
         "inquiry",
         "inquiry_weights",
+        "horizon",
+        "strategy",
+        "strategy_weights",
     ):
         add(DESK / (name + ".py"))
     for name in ("index.html", "desk.css", "desk.js", "favicon.svg"):

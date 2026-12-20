@@ -14,12 +14,12 @@ def ratios(q):
 
 
 def features(q, f, shadow, shares):
-    return dict(
-        scale=f["revenue_m"] / shares,
-        eps=shadow["eps"],
-        base=[shadow["gross_pct"], f["cost_pct"], f["below_pct"]],
-        lastyear=ratios(q[-4]),
-    )
+    return {
+        "scale": f["revenue_m"] / shares,
+        "eps": shadow["eps"],
+        "base": [shadow["gross_pct"], f["cost_pct"], f["below_pct"]],
+        "lastyear": ratios(q[-4]),
+    }
 
 
 def impact(row, i):
@@ -44,7 +44,7 @@ def revise(row, i, answer):
     return row["eps"] + SIGNS[i] * (x - row["base"][i]) * row["scale"] / 100
 
 
-def review(data, r):
+def review(data, r, *, opened=None):
     from .inquiry_weights import WEIGHTS
 
     p = data.packet
@@ -80,15 +80,21 @@ def review(data, r):
     )
     if i is None:
         return rep | {"reason": "三項預期收益均不為正，停止查詢"}
+    if opened is not None and i not in opened:
+        return rep | {
+            "status": "deferred",
+            "reason": "未在共用額度內查核",
+            "name": NAMES[i],
+        }
     q = next(
         (q for q in p.quarters if q.period == target and q.published <= p.as_of), None
     )
-    answer = ratios(q)[i] if q else None
-    return rep | dict(
-        status="answered" if q else "missing",
-        name=NAMES[i],
-        answer=answer,
-        source=q.source if q else None,
-        published=str(q.published) if q else None,
-        eps=revise(row, i, answer),
-    )
+    answer = opened[i] if opened is not None else (ratios(q)[i] if q else None)
+    return rep | {
+        "status": "answered" if q else "missing",
+        "name": NAMES[i],
+        "answer": answer,
+        "source": q.source if q else None,
+        "published": str(q.published) if q else None,
+        "eps": revise(row, i, answer),
+    }

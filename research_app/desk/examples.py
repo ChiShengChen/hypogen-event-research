@@ -112,3 +112,18 @@ def actual_example():
             "source": "https://example.org/fiction/2025Q3",
         },
     }
+
+
+def strategy_example():
+    """Shift only dates, periods and synthetic source labels by one year."""
+    import json
+    import re
+
+    def advance(obj):
+        return json.loads(
+            re.sub(r"202[2-5]", lambda m: str(int(m[0]) + 1), json.dumps(obj))
+        )
+
+    sample = advance(example())
+    sample.update(catalog=[], budget=2, query_cost=0.001)
+    return {"submission": sample, "settlement": advance(actual_example())}

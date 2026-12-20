@@ -114,3 +114,22 @@ def test_history_only_in_trusted_call(research):
     calibrated = workflow.generate(sub, [private])
     assert calibrated["weights"]["issuer_n"] == 1
     assert research.post(core.PATH, json=case()).json()["singleQuarter"]["weights"]["global_n"] == 0
+
+
+def test_pricing_policy_applies_to_stateless_request(desk, research):
+    client, keys = desk
+    body = case(0)
+    body["packet"]["as_of"] = "2025-09-30"
+    inputs = {
+        "code": "0001", "as_of": "2025-09-30", "source": "https://untrusted.example/price",
+        "locator": "synthetic quote", "close": 123, "comparable": True, "history_pe": {},
+    }
+    body["pricing"] = inputs
+    assert research.post(core.PATH, json=body).status_code == 200
+    assert client.post(core.PATH, json=body, headers=keys["analyst"]).status_code == 422
+    inputs["source"] = "https://example.org/price"
+    reply = client.post(core.PATH, json=body, headers=keys["analyst"])
+    assert reply.status_code == 200
+    assert reply.json() == research.post(core.PATH, json=body).json()
+    for key, val in (("code", "9999"), ("as_of", "2025-10-31"), ("future_price", 123)):
+        assert research.post(core.PATH, json=body | {"pricing": inputs | {key: val}}).status_code == 422
