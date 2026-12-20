@@ -6,7 +6,7 @@ const roles = {analyst:"分析師",reviewer:"覆核者",reader:"讀者"};
 const flags = {no_shares:"股數不可用，禁止核准",break_even:"損益接近零",interval_crosses_zero:"EPS 區間跨零",no_calibration:"尚無足夠樣本估計區間",turn_disagreement:"轉折證據分歧或不足",regime_change:"月營收趨勢改變"};
 const calls = {to_profit:"虧轉盈",to_loss:"盈轉虧",no_cross:"未翻轉",break_even:"損益兩平"};
 const statuses = {pending:"待覆核",approved:"已核准",returned:"已退回",settled:"已對帳"};
-const fields = {gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
+const fields = {pricing:"估值來源",gross_pct:"毛利率",below_delta_m:"業外與稅後增額",volume_ratio:"出貨量",price_ratio:"實現單價",unit_cost_ratio:"單位成本",shares_m:"股數"};
 const regimes = {steady:"平穩",acceleration:"年增加速",slowdown:"年增減速",insufficient:"歷史不足"};
 const basis = {basic:"基本",diluted:"稀釋",reported:"公告口徑"};
 const pill = s => `<span class="pill ${["pending","returned"].includes(s)?"warn":""}">${statuses[s]}</span>`;
@@ -92,12 +92,26 @@ function compose(packet,prior=null){
   fail();parent=prior;requestId=crypto.randomUUID();
   $("request").textContent="送件編號 "+requestId.slice(0,8);
   $("compose-title").textContent=prior?"修訂退回案件":"建立季度預測";
-  $("example").hidden=!!prior;$("payload").value=packet?pretty(packet):"";
+  $("valuation").hidden=$("example").hidden=!!prior;$("payload").value=packet?pretty(packet):"";
   clearDraft();$("report").hidden=true;$("compose").hidden=false;focusPanel();
 }
 $("new").onclick=()=>compose(null);
 $("cancel").onclick=()=>{$("compose").hidden=true;$("report").hidden=false;fail()};
 $("example").onclick=()=>{$("payload").value=pretty(sample.submission);clearDraft()};
+$("valuation").onclick=()=>{
+  const demo=structuredClone(sample.submission);
+  const packet=demo.data.packet;
+  packet.as_of="2025-09-30";
+  for(const q of packet.quarters){
+    q.gross_m+=56;q.operating_m+=56;q.net_m+=56;q.eps=q.net_m/q.shares_m;
+  }
+  demo.catalog.find(x=>x.field==="gross_pct").value=20.5;
+  demo.pricing={code:packet.code,as_of:packet.as_of,close:19.4,comparable:true,
+    history_pe:{"2025-01":14,"2025-02":14.5,"2025-04":13,"2025-05":15,"2025-07":17,"2025-09":14},
+    peers:{"1001":12,"1002":18,"1003":15,"1004":13,"1005":16},
+    source:"https://example.org/fiction/prices",locator:"合成範例，月末本益比與同業清單"};
+  $("payload").value=pretty(demo);clearDraft();
+};
 $("template").onclick=()=>download(sample.submission,"hypogen-synthetic");
 $("import").onchange=()=>run(async()=>{
   const file=$("import").files[0];if(!file)return;
@@ -164,6 +178,27 @@ function controls(rec){
     <textarea id="actual" rows="12" spellcheck="false">${esc(pretty(form))}</textarea>
     <label><input id="confirm" type="checkbox">已核對實績，確認鎖定</label><button id="settle">對帳並鎖定</button></div>`;
 }
+function horizonCard(r){
+  const h=r.horizon_v9;
+  if(!h)return "";
+  const header='<section class="step horizon"><small>V9　/　四季 EPS 與十二個月估值 · 僅供研究</small>';
+  if(h.status==="no_shares")return header+"<p>缺可核實的股數，四季試算暫停。</p></section>";
+  const m=h.valuation, labels={no_market:"未附月底估值資料，僅試算 EPS。",basis:"每股口徑尚未核對。",loss:"近四季 EPS 非正，停用本益比。",forecast_loss:"未來四季 EPS 試算非正，停用該情境估值。",short_history:"需至少六個月、跨三季的正本益比。",short_peers:"同業正本益比不足五家。"};
+  const line=(name,i)=>'<tr><td>'+esc(name)+'</td>'+["trailing","v6","persist","reverse"].map(k=>'<td>'+fmt(i==null?h.totals[k]:h.paths[k][i],3)+'</td>').join("")+'</tr>';
+  const check=h.threshold==null?"兩種假說預測相同，下一季 EPS 無法區分。":
+    '若 '+esc(h.periods[1])+' 單季 EPS '+(h.persist_if==="above"?"高於":"低於")+' <b>'+fmt(h.threshold,4)+'</b> 元，延續假說會較接近實績。反向則較支持消退。';
+  return header+`
+    <h3>這一季的獲利變化會維持多久？</h3>
+    <p>首季沿用 V6 試算。消退情境的後三季沿用去年同期，延續情境則把首季年增減額逐季減半。反轉情境以相反方向試算。</p>
+    <div class="seasons"><table><thead><tr><th>元／股</th><th>去年</th><th>消退</th><th>延續</th><th>反轉</th></tr></thead>
+    <tbody>${h.periods.map(line).join("")}${line("合計",null)}</tbody></table></div>
+    <p class="sub">${check}</p>
+    ${m.status==="available"?`<h3>${esc(m.due)} 月底情境價　${fmt(m.prices.both)} 元</h3>
+    <p>期初 ${fmt(m.close)} 元。以歷史 ${fmt(m.history)}、同業 ${fmt(m.peer)} 及現行 ${fmt(m.spot)} 倍的中位數 ${fmt(m.combined)} 倍試算，維持期初價格需四季 EPS ${fmt(m.implied_eps,3)} 元。</p>
+    <details><summary>拆開 EPS 和估值倍數的影響</summary><p>原估 × 歷史倍數　${fmt(m.prices.v4_history)} 元<br>只換 EPS　${fmt(m.prices.eps_only)} 元<br>只換倍數　${fmt(m.prices.pe_only)} 元<br>兩者都換　${fmt(m.prices.both)} 元</p>
+    <p>${m.band?"價格壓力範圍 "+fmt(m.band[0])+" 至 "+fmt(m.band[1])+" 元。":"含非正 EPS 情境，停算價格範圍。"} 使用 ${m.months} 個歷史月份和 ${m.peers} 家同業。</p></details>`:`<p>${labels[m.status]||"缺少估值資料。"}</p>`}
+    <p class="muted">僅為情境比較，無涵蓋率保證。正式覆核與對帳仍採單季原估。</p></section>`;
+}
 function inquiryCard(r){
  const v=r.inquiry_v8;if(!v)return "";
  const title='<div class="step shadow"><small>V8　/　下一筆證據 · 僅供研究</small>';
@@ -203,7 +238,7 @@ function render(rec){
     <div class="muted">${esc(r.sector)}　·　金額為新台幣百萬元　·　${basis[r.eps_basis]} EPS 為元</div>
     <div class="stats">${stat("EPS","eps",3)}${stat("毛利率","gross_pct",2,"%")}${stat("營收","revenue_m",1)}${stat("營業利益","operating_m",1)}</div>
     ${intakeCard(r.intake)}
-    ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}
+    ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}
     ${risk?`<div class="note"><b>${r.decision==="blocked"?"暫停核准":"覆核重點"}</b><p>${risk}</p></div>`:""}
     ${below?`<p>覆核意見　${esc(below)}</p>`:""}
     ${rec.submission?.parent?`<p>修訂自 <button class="ghost" id="parent">${esc(rec.submission.parent.slice(0,8))} 原稿</button></p>`:""}
@@ -271,7 +306,7 @@ $("preview").onclick=()=>run(async()=>{
   previewDigest=proof;
   $("draft").innerHTML=`<small>草稿　·　未送審</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
     ${intakeCard(r.intake)}
-    ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}
+    ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}${horizonCard(r)}
     ${r.rechecks.map(q=>`<div class="step">${fields[q.field]}　EPS ${fmt(q.before_eps,3)} → ${fmt(q.after_eps,3)} 元</div>`).join("")}
     <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>`;
   $("draft").hidden=false;$("send").disabled=false;

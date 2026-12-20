@@ -18,7 +18,7 @@ from pydantic import Field, StringConstraints, model_validator
 from .. import analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
-from . import inquiry, intake, shadow, turns
+from . import horizon, inquiry, intake, shadow, turns
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -57,6 +57,9 @@ def require(actor, role):
 
 
 class Submission(Schema):
+    pricing: horizon.Pricing | None = Field(
+        default=None, exclude_if=lambda x: x is None
+    )
     intake_csv: Annotated[str, StringConstraints(strip_whitespace=False)] | None = (
         Field(
             default=None, min_length=1, max_length=65536, exclude_if=lambda x: x is None
@@ -71,6 +74,12 @@ class Submission(Schema):
 
     @model_validator(mode="after")
     def visible(self):
+        p = self.data.packet
+        if self.pricing and (self.pricing.code, self.pricing.as_of) != (
+            p.code,
+            p.as_of,
+        ):
+            raise ValueError("估值公司與基準日須和研究資料一致。")
         if self.intake_csv is not None:
             origin, parsed, _, _ = intake.convert(self.intake_csv)
             if (self.origin, self.data.packet, self.data.sector) != (
@@ -170,6 +179,15 @@ def sources(sub):
         # Keep the actual dates and locators for every original observation.
         _, _, trail, _ = intake.convert(sub.intake_csv)
         result = trail + [x for x in result if x["item"] in model.FIELDS]
+    if sub.pricing:
+        result.append(
+            {
+                "item": "pricing",
+                "url": sub.pricing.source,
+                "as_of": sub.pricing.as_of.isoformat(),
+                "locator": sub.pricing.locator,
+            }
+        )
     return result
 
 
@@ -237,6 +255,7 @@ def generate(sub, history):
     report["v6_shadow"] = shadow.compare(current, report)
     report["turn_v7"] = turns.review(current, report)
     report["inquiry_v8"] = inquiry.review(current, report)
+    report["horizon_v9"] = horizon.review(current, report, sub.pricing)
     report["rechecks"] = steps
     report["unused"] = sorted(pending)
     return report
