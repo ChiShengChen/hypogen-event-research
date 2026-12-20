@@ -1,0 +1,309 @@
+{
+  "design": {
+    "fixed": {
+      "price+scope": {
+        "accuracy": 0.7234848,
+        "entropy": 0.9777763223193469,
+        "mass": 1.0
+      },
+      "units+price": {
+        "accuracy": 0.7433291999999999,
+        "entropy": 0.9501834799804829,
+        "mass": 1.0
+      },
+      "units+scope": {
+        "accuracy": 0.7295528,
+        "entropy": 0.9415404579642691,
+        "mass": 1.0
+      }
+    },
+    "greedy": {
+      "accuracy": 0.7401127999999999,
+      "entropy": 0.9403996960863492,
+      "mass": 1.0
+    },
+    "optimal_information": {
+      "accuracy": 0.7552820000000001,
+      "entropy": 0.9274440312119175,
+      "mass": 1.0
+    },
+    "optimal_top1": {
+      "accuracy": 0.7552820000000001,
+      "entropy": 0.9274440312119175,
+      "mass": 1.0
+    }
+  },
+  "exploratory": {
+    "consistent": 5,
+    "firms": 5,
+    "larger_price": 5,
+    "link_deferred": 2,
+    "links": 2,
+    "volume_down": 1
+  },
+  "passages": [
+    3139,
+    4636
+  ],
+  "process": {
+    "active": {
+      "audit_reasons": {
+        "between-product comparison": 1,
+        "bundled metric": 1,
+        "expense category not reconciled": 1,
+        "intent rather than an observation": 1,
+        "product and market not verified": 1,
+        "segment boundary": 1
+      },
+      "context": {
+        "divergent": 4,
+        "insufficient_scope": 18,
+        "no_peer": 10,
+        "parallel": 2,
+        "unmatched": 51
+      },
+      "issuers": 85,
+      "matched_second": 82,
+      "novel_signed_axis": 24,
+      "readings": 245,
+      "sic_digits": {
+        "0": 10,
+        "2": 18,
+        "3": 6,
+        "4": 51
+      }
+    },
+    "changed_second": 78,
+    "fixed": {
+      "audit_reasons": {},
+      "context": {
+        "insufficient_scope": 18,
+        "no_peer": 10,
+        "unmatched": 57
+      },
+      "issuers": 85,
+      "matched_second": 85,
+      "novel_signed_axis": 10,
+      "readings": 245,
+      "sic_digits": {
+        "0": 10,
+        "2": 18,
+        "3": 6,
+        "4": 51
+      }
+    },
+    "paths": {
+      "burden": 38,
+      "margin": 14,
+      "sales": 33
+    }
+  },
+  "screen": {
+    "comparison": {
+      "eligible": 102,
+      "no_report": 1,
+      "off_period": 1,
+      "too_few": 1
+    },
+    "focal": {
+      "eligible": 85,
+      "missing": 1,
+      "short_history": 114
+    }
+  },
+  "seals": {
+    "answers.sha256": "469698edde4c8a1ffe60198141bd4753f2f24106cbfbc3200b8591a748fcda6d",
+    "final.sha256": "870686741877f7ddae0a0e2a0dd227ca9dd1c7490d83ca5fcc8e539ad7b55968",
+    "inputs.sha256": "33221e23d18b8279ef9872a443214b2ad515839d2658bf9c066067688bbda5dc",
+    "turn.sha256": "84deb921910606a433acf504376b5b1b965acb3dc8843b496969ee5a97c182b3"
+  },
+  "study": {
+    "budgets": [
+      {
+        "input": [
+          3148,
+          3242,
+          3148,
+          3242
+        ],
+        "output": [
+          992,
+          827,
+          885,
+          1155
+        ],
+        "valid": [
+          16,
+          16,
+          16,
+          16
+        ]
+      },
+      {
+        "input": [
+          2897,
+          3221,
+          2897,
+          3221
+        ],
+        "output": [
+          2133,
+          2176,
+          2202,
+          2141
+        ],
+        "valid": [
+          16,
+          16,
+          16,
+          16
+        ]
+      }
+    ],
+    "controls": [
+      2,
+      2
+    ],
+    "forecast": {
+      "assisted": {
+        "direction_hits": 28,
+        "mae": 9.92966183603511,
+        "median": 5.129686724788727,
+        "scored": 32
+      },
+      "carry": {
+        "direction_hits": 30,
+        "mae": 402.36060939725047,
+        "median": 6.177186248509642,
+        "scored": 32
+      },
+      "direct": {
+        "direction_hits": 30,
+        "mae": 9.239128411126687,
+        "median": 4.553617871066594,
+        "scored": 32
+      },
+      "mae_reduction": {
+        "interval": [
+          -1.78125,
+          0.234375
+        ],
+        "losses": 10,
+        "mean": -0.6905334,
+        "mean_flip_p": 0.21943561128777425,
+        "omit_best": -0.8095829,
+        "p": 1.0,
+        "ties": 11,
+        "wins": 11
+      },
+      "zero": {
+        "direction_hits": 0,
+        "mae": 19.958728860153446,
+        "median": 14.66656188561769,
+        "scored": 32
+      }
+    },
+    "judge_inputs": [
+      23927,
+      23927
+    ],
+    "leave_one_out_gain": [
+      -0.809582890228051,
+      -0.3902280515183736
+    ],
+    "n": 32,
+    "per_judge": [
+      2,
+      2
+    ],
+    "primary": {
+      "interval": [
+        -0.28125,
+        0.59375
+      ],
+      "losses": 5,
+      "mean": 0.125,
+      "mean_flip_p": 0.6753664926701466,
+      "omit_best": 0.0,
+      "p": 1.0,
+      "ties": 23,
+      "wins": 4
+    },
+    "rubric": {
+      "assisted": {
+        "agree_bits": 188,
+        "criteria": {
+          "external": 64,
+          "mechanism": 64,
+          "revision": 63,
+          "rival": 63,
+          "scope": 60,
+          "test": 62
+        },
+        "external_read": 28,
+        "input": [
+          6390,
+          6118
+        ],
+        "maximum": 384,
+        "output": [
+          1712,
+          4378
+        ],
+        "perfect": 56,
+        "total": 376,
+        "valid": [
+          32,
+          32
+        ]
+      },
+      "direct": {
+        "agree_bits": 192,
+        "criteria": {
+          "external": 60,
+          "mechanism": 64,
+          "revision": 64,
+          "rival": 60,
+          "scope": 64,
+          "test": 60
+        },
+        "external_read": 28,
+        "input": [
+          6390,
+          6118
+        ],
+        "maximum": 384,
+        "output": [
+          2147,
+          4274
+        ],
+        "perfect": 56,
+        "total": 372,
+        "valid": [
+          32,
+          32
+        ]
+      }
+    },
+    "sensitivity": {
+      "at_least_5m": {
+        "assisted": 9.92966183603511,
+        "direct": 9.239128411126687,
+        "gain": -0.6905334249084244,
+        "n": 32
+      },
+      "below_5m": {
+        "n": 0
+      },
+      "largest_share_net": null,
+      "omit_top_three": -0.9688644688644683,
+      "revenue_weighted_gain": -0.9806348866291997
+    },
+    "shared_nonempty": [
+      32,
+      13,
+      9
+    ]
+  },
+  "targets": "af95a9941fd7f0295b9d1547c80278a4d8b564009ffa6b864341ce6dc139ca1a"
+}
