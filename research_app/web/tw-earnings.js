@@ -33,6 +33,9 @@ function table(head, rows) {
     group("tbody", "", ...rows.map(cells => row(cells, "td"))));
 }
 function show(r, stage) {
+  $("analyst").href = "/workbench/analyst-numbers?code=" + $("issuer").value;
+  $("analyst").textContent = "同公司季初回放 · 分析師數字假說 ↗";
+  $("analyst").hidden = stage === "custom";
   const out = $("report");
   const e = r.event, h = r.reasoning, b = r.previous_m;
   const n = r.observations.length;
