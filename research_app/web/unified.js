@@ -1,4 +1,4 @@
-import { receiptInquiry } from "./receipt-inquiry.js?v=11";
+import { receiptInquiry } from "./receipt-inquiry.js?v=12";
 import { worksheet } from "./settlement.js?v=2";
 import { compilerControls, showCompiler } from "./mechanism-compiler.js?v=1";
 

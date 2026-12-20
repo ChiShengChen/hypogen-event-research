@@ -1,4 +1,4 @@
-import { activeQuestions } from "./receipt-discrimination.js?v=7";
+import { activeQuestions } from "./receipt-discrimination.js?v=8";
 
 import { fromBills, recover } from "./receipt-synthesis.js?v=2";
 
