@@ -9,7 +9,8 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
-from . import analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
+from . import analyst_followup
+from . import analyst_core, analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
@@ -121,6 +122,9 @@ def create_app(store=None, adapter=None):
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
 
+    app.post(analyst_core.reaction.PATH, tags=["Hypogen Core"])(analyst_core.reaction.endpoint)
+    app.post(analyst_followup.PATH, tags=["Hypogen Core"])(analyst_followup.endpoint)
+    app.post(analyst_core.PATH, tags=["Hypogen Core"])(analyst_core.endpoint)
     app.include_router(tw_workbench.router)
     app.include_router(driver_lab.router)
 

@@ -2,6 +2,20 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
+**[六家公司、61 個公司季的原文查核回放](research/hypogen2/evidence_replay/README.md)** · 嚴格按取得日，三組誤差相同。按公告日讀取指引區間後，單季 EPS 平均絕對誤差從 0.9474 元降到 0.7020 元。約 91% 的降幅來自已附文件，補查效果對個別案例敏感。
+
+**[公告原文查核與自動補查](docs/analyst-evidence.md)** · 在 Desk 核對公司、期間和數值，查看每次補查如何改變單季 EPS。支援離線證據包與可重播試算。
+
+**[Core 1.3 與 Desk V16–V18](research/hypogen2/desk_v18/README.md)** · 同一批 200 筆，V16 直接估價命中 49.5%，V17 分開估 EPS 與本益比命中 52%，與 V15 持平。V18 另測公告後五日相對表現，已知時刻僅 7 筆。三項保留研究用途。
+
+**[Core 1.2 與 Desk V13–V15](research/hypogen2/desk_v15/README.md)** · V13 比 V12 的兩次上限少查 190 次，限查一次的 EPS 平均誤差仍最低。V14 追蹤跨公司訂單、供應與轉單情境。V15 在 540 筆中有 200 筆判定方向，獲利門檻命中 71.5%，股價方向命中 52%。[本機操作](research_app/desk/README.md)
+
+**[Core 1.1 與 Desk V10–V12 回放](research/hypogen2/desk_v12/README.md)** · V10 在 540 筆價格中有 143 筆給方向，整體誤差 48.56%，持平 48.54%。V11 拆解獲利假說。V12 在 396 筆已結案件中限查一次的單季 EPS 誤差為 0.4922 元，限查兩次為 0.4972 元。新結果只供研究。
+
+**[Hypogen Core v1.3 共用財報 API](docs/analyst-core-v1.md)** · Desk 與股鏡共用財務假說、單季 EPS 和逐步查證。可從 Desk 草稿匯出試算資料，在股鏡核對相同假設。
+
+**[分析師研究台 V9 · 四季 EPS 與十二個月估值](research/hypogen2/desk_v9/README.md)** · [本機啟動與合成範例](research_app/desk/README.md)。321 家、915 個起點，補查後 738 筆四季 EPS 可比。540 筆同案價格比較，以 V4 首季搭配歷史倍數的誤差為 72.39%，V9 為 57.40%，股價持平為 48.54%。五個起始季均未勝過持平。保留為情境試算，正式單季預測及前瞻登錄不變。
+
 **[分析師研究台 V8 · 本機啟動](research_app/desk/README.md)** · [V5／V6 季報查核與 EPS](research/hypogen2/desk_v56/README.md) · [V7 盈虧轉折](research/hypogen2/desk_v7/README.md) · [V8 證據選查](research/hypogen2/desk_v8/README.md)。V8 在 396 筆已結歷史案件的 EPS 平均絕對誤差由 0.5036 降至 0.4924 元，改善只來自 D 組，誤報增加 2 次。研究試算不改正式預測或前瞻登錄。
 
 **[分析師研究台 V4 · 財報核對](research/hypogen2/analyst_v4/README.md)** · [匯入 CSV 與雙人覆核](research_app/desk/README.md)。修正正隆五季損益，補查歸母淨利和加權平均股數。可比較 EPS 由 46 增至 89／180 案。兩月條件下，原 46 案誤差由 0.642 增至 0.661 元，獨立篩查命中修正為 7／25。V3 舊結果僅供比對。

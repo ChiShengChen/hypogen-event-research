@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from research_app.desk.examples import actual_example, example
+from research_app.desk.examples import actual_example, example, reaction_example
 from research_app.desk.schemas import contracts
 
 from .report import build
@@ -25,6 +25,9 @@ def files():
 
     for name in (
         "__init__",
+        "analyst_core",
+        "analyst_evidence",
+        "analyst_followup",
         "analyst_numbers",
         "analyst_v2",
         "analyst_v3",
@@ -49,6 +52,15 @@ def files():
         "turn_weights",
         "inquiry",
         "inquiry_weights",
+        "horizon",
+        "strategy",
+        "strategy_weights",
+        "continuation",
+        "expectation",
+        "transmission",
+        "repricing",
+        "repricing_weights",
+        "reaction",
     ):
         add(DESK / (name + ".py"))
     for name in ("index.html", "desk.css", "desk.js", "favicon.svg"):
@@ -66,7 +78,11 @@ def files():
         "stability.json",
     ):
         add(ROOT / name, "evaluation/" + name)
-    for name, obj in (("submission", example()), ("settlement", actual_example())):
+    for name, obj in (
+        ("submission", example()),
+        ("settlement", actual_example()),
+        ("reaction", reaction_example()),
+    ):
         entries["examples/" + name + ".json"] = (
             json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
         ).encode()

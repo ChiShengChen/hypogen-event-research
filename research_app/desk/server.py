@@ -9,15 +9,22 @@ import sqlite3
 from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Query, Request
+from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .. import analyst_core, analyst_followup
 from ..schema import Schema
 from . import intake
-from .examples import actual_example, example
+from .examples import (
+    actual_example,
+    example,
+    integrated_example,
+    reaction_example,
+    strategy_example,
+)
 from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -223,7 +230,13 @@ def create_app(config: Settings, db_path):
 
     @app.get("/api/sample")
     def sample():
-        return {"submission": example(), "settlement": actual_example()}
+        return {
+            "submission": example(),
+            "settlement": actual_example(),
+            "strategy": strategy_example(),
+            "integrated": integrated_example(),
+            "reaction": reaction_example(),
+        }
 
     @app.get("/api/intake/template")
     def template(user=USER):
@@ -260,6 +273,55 @@ def create_app(config: Settings, db_path):
     def create(request: Request, payload: Submission, user=USER):
         require(user, "analyst")
         return store.create(user, payload, request.headers.get("x-preview-digest"))
+
+    def check_analyst_request(payload, user):
+        # Stateless comparisons stay subject to analyst roles and source policy.
+        require(user, "analyst")
+        data = payload.operating()
+        url = data.packet.sales.brief.event.source
+        origin = "example" if url.startswith("https://example.org/") else "research"
+        sub = Submission(
+            origin=origin,
+            data=data,
+            request_id="stateless-core-v1",
+            catalog=payload.catalog,
+            budget=payload.budget,
+            pricing=payload.pricing,
+            query_cost=payload.query_cost,
+            research_options=payload.research_options,
+        )
+        store._inputs(user, sub)
+        if market := payload.packet.market:
+            store._validate_source(user, origin, market.source)
+            if market.crosscheck:
+                store._validate_source(user, origin, market.crosscheck)
+        return origin
+
+    @app.post(analyst_core.PATH)
+    def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
+        check_analyst_request(payload, user)
+        return analyst_core.endpoint(payload, response)
+
+    @app.post(analyst_core.reaction.PATH)
+    def post_release(
+        payload: analyst_core.reaction.ReactionRequest, response: Response, user=USER
+    ):
+        require(user, "analyst")
+        origin = (
+            "example"
+            if payload.source.startswith("https://example.org/")
+            else "research"
+        )
+        for link in (payload.source, payload.prior.source, payload.market_source):
+            store._validate_source(user, origin, link)
+        return analyst_core.reaction.endpoint(payload, response)
+
+    @app.post(analyst_followup.PATH)
+    def audit_evidence(payload: analyst_followup.Review, response: Response, user=USER):
+        origin = check_analyst_request(payload.request, user)
+        for doc in payload.documents + payload.archive:
+            store._validate_source(user, origin, doc.source)
+        return analyst_followup.endpoint(payload, response)
 
     @app.post("/api/preview")
     def preview(payload: Submission, user=USER):

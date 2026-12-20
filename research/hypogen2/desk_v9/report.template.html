@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hypogen Desk V9｜四季獲利與十二個月估值</title>
+<style>
+:root{--ink:#142f38;--muted:#506670;--bg:#f3f5f3;--line:#dce4e1;--accent:#007563;--sand:#9e531b;--sky:#e4f4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}header{background:#102f39;color:white}main,.head{width:min(1140px,94vw);margin:auto}
+.head{padding:26px 0 32px}nav,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{border-bottom:1px solid #39535a;padding-bottom:18px;margin-bottom:22px;color:#a5d5cb;font:600 12px ui-monospace,monospace;letter-spacing:1.4px}nav b{font:680 20px system-ui;color:white;letter-spacing:-.3px}nav i{color:#70e0bf;font-style:normal}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,36px);line-height:1.38;letter-spacing:-.03em}h2{font-size:20px;line-height:1.4}h3{font-size:16px}.head p{color:#c9dcda;margin-top:9px;max-width:810px}
+section,.filters{padding:22px 24px;background:white;border:1px solid var(--line);border-radius:14px;margin-top:16px;min-width:0}
+.filters{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px}label{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:14px}
+button,select,input{font:inherit;border:1px solid #c2d3cf;border-radius:7px;background:white;color:var(--ink);padding:7px 10px;max-width:100%}button,select{cursor:pointer}button:hover{background:var(--sky)}button:disabled{opacity:.4;cursor:default}button.primary{color:white;background:#03695c;border-color:#03695c}
+input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
+:focus-visible{outline:3px solid #25a287;outline-offset:2px}
+#counts{margin-left:auto;font-weight:650}.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:16px}
+small,.small,footer,p{color:var(--muted);font-size:14px}small{font:600 12px system-ui;letter-spacing:.06em;color:var(--accent);display:block;margin:0 0 6px}
+.metric{margin:20px 0 18px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}.metric b{font-size:30px;line-height:1.15;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:13px}
+.bar{display:grid;grid-template-columns:126px 1fr 78px;align-items:center;gap:12px;margin-top:12px;font-size:14px}
+.bar em{display:block;height:10px;border-radius:2px;background:#acc0c4}.bar .track{background:#f0f4f3;border-radius:2px}.bar strong{text-align:right}
+.bar.focus{color:var(--accent);font-weight:650}.bar.focus em{background:var(--accent)}
+.bar.ref em{background:#516c7d}.bar.alt em{background:#bf8047}
+.note{border-top:1px solid var(--line);margin-top:20px;padding-top:12px}.note p+p{margin-top:6px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}th,td{padding:11px 10px;border-bottom:1px solid var(--line)}th{font-size:13px;font-weight:560;color:var(--muted);background:#f7f9f8}th:first-child,td:first-child{text-align:left}
+.tools{justify-content:flex-start;margin:16px 0}.tools input{width:220px}.tools button{margin-left:auto}
+.link{border:0;color:var(--accent);font-weight:630;background:none;padding:2px 0;text-align:left;text-decoration:underline;text-underline-offset:4px}
+#detail{background:#f0f7f5;border-radius:9px;margin:12px 0;padding:16px 20px;scroll-margin-top:14px}
+#detail p,details p{margin-top:8px}.muted{color:var(--muted)}.warning{color:var(--sand)}.good{color:var(--accent)}.pager{margin-top:14px}
+details{margin-top:12px}summary{cursor:pointer;color:var(--accent);font-weight:600}
+footer{padding:22px 0 38px}a{color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:0}section,.filters{padding:16px}.bar{grid-template-columns:116px 1fr 66px;gap:8px;font-size:13px}.filters{gap:9px}.tools{gap:8px}.tools input{width:100%}.tools button{margin-left:0}#counts{margin-left:0}.head{padding:18px 0 24px}.metric{margin:14px 0}.metric b{font-size:26px}nav{margin-bottom:14px}nav b{font-size:18px}td,th{padding:9px 6px}#detail{padding:12px 10px}}
+@media print{button:not(.link),input,select,.tools,.pager{display:none}section{break-inside:avoid}body,header{background:white;color:black}.head p,nav b{color:#123}}
+</style>
+</head>
+<body>
+<header><div class="head"><nav><b><i>∿</i> Hypogen　/　Desk V9</b><span>2026.12.20　 ·　歷史回放</span></nav>
+<h1>獲利估得更準，目標價也會更準嗎？</h1>
+<p>同一批公司、同一個預測起點，分開比較 EPS 和估值倍數。每個起點都只使用當季前兩個月營收，十二個月後再核對收盤價。</p></div></header>
+<main>
+<div class="filters">
+<label>起始季<select id="period"><option value="">全部季度</option></select></label>
+<label>樣本<select id="group"><option value="">兩組合計</option><option>C</option><option>D</option></select></label>
+<label>季報<select id="source"><option value="">含補查</option><option value="FinMind">FinMind</option><option value="Wearn">僅聚財網補查</option></select></label>
+<label><input type="checkbox" id="strict">只看通過加嚴核對的案件</label>
+<button id="reset">重設</button><span id="counts" aria-live="polite"></span></div>
+<div class="grid">
+<section><small>01　/　獲利</small><h2>未來四季 EPS 合計誤差</h2><div id="earn"></div></section>
+<section><small>02　/　估值</small><h2>十二個月到期價誤差</h2><div id="price"></div></section>
+</div>
+<section><small>03　/　追加診斷 · 非事先指定</small><h2>把情境價拉回現價，能降低誤差嗎？</h2>
+<p>調整所有案件共用的權重。0% 採股價持平，100% 採 V9 情境價，50% 取兩者中點。</p>
+<label for="weight" style="margin-top:14px">V9 權重 <input type="range" id="weight" style="width:min(50vw,400px);accent-color:var(--accent)" min="0" max="100" value="50"><b id="weightText"></b></label>
+<p id="slope" aria-live="polite"></p></section>
+<section><small>04　/　逐案核對</small><h2>哪些公司影響了結果？</h2>
+<p>點選公司可看四季路徑及下一季的判別門檻。下列搜尋只篩選明細，保留上方對照。</p>
+<div class="tools"><input type="search" id="query" aria-label="公司名稱或代號" placeholder="搜尋公司或代號">
+<select id="scope" aria-label="篩選案件"><option value="">所有案件</option><option value="scored">價格可比</option><option value="skip">價格無法比較</option><option value="win">兩者都換較持平準</option><option value="loss">持平較準</option></select>
+<select id="sort" aria-label="排序"><option value="default">按代號</option><option value="worst">落後持平最多</option><option value="best">領先持平最多</option></select>
+<button class="primary" id="csv">匯出明細 CSV</button></div>
+<div id="detail" hidden tabindex="-1"></div>
+<div class="scroll"><table><thead><tr><th>公司</th><th>起始季</th><th>四季 EPS 試算</th><th>實績</th><th>期初價</th><th>情境價</th><th>到期價</th><th>價格比較</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="row pager"><button id="prev">上一頁</button><span id="page" class="small"></span><button id="next">下一頁</button></div>
+</section>
+<section><h2>判讀範圍</h2>
+<div id="coverage"></div>
+<details><summary>起點、資料與口徑</summary>
+<p>V6 於季末月 20 日截斷營運資料。股價取同月底最後交易日與次年同月底收盤。C、D 為不同歷史樣本。加嚴組要求當季、上季與去年同季誤差可重現、原資料足以核對毛利、未記載 EPS 衝突，D 組另核對快照。未確認每筆初次公告與更正時間，母體有存續偏差，鄰近預測區間會重疊。</p>
+<p>主分析取自 FinMind 單季基本 EPS。另以聚財網季損益表補查 51 家，兩批可分開檢視。收盤、本益比、除權息、減資及變更面額依證交所公開資料。每股口徑變化無法核實、停牌或缺值不以零補入。含息變化用純除息金額，不計稅費、再投資。月末曾達標不表示到期命中，亦未檢查日中觸價。</p></details>
+<details><summary>模型、對照與區間</summary>
+<p>V4 和 V6 都只替換去年同季的第一季 EPS，後三季按去年對應季。延續情境把首季年增減額依次帶入一半、四分之一、八分之一，反轉則反向。三個情境的極值是壓力範圍，沒有名目涵蓋率保證。</p>
+<p>估值基準採 V4 四季合計與歷史本益比中位數。新倍數是歷史、同產業及現行三者的中位數。只用正倍數，需要近十二個月至少六個月、跨三季及至少五家同業。股價持平直接採起始價。方向分漲、平、跌三類。相同樣本下比較各組，不以可估股代替整個市場。</p></details>
+</section>
+<footer>Hypogen 研究紀錄　·　僅供歷史診斷。正式預測、原有八項前瞻登錄與覆核結果未變更。</footer>
+</main>
+<script id="rows" type="application/json">__ROWS__</script>
+<script>
+"use strict";
+const all=JSON.parse(document.querySelector("#rows").textContent);
+const el=id=>document.getElementById(id), n=(a,d=2)=>a==null?"—":a.toFixed(d), pct=(a,d=2)=>a==null?"—":n(a,d)+"%";
+const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mean=(xs,f)=>xs.length?xs.reduce((s,r)=>s+f(r),0)/xs.length:null;
+const why={action:"後續每股口徑變動",prior_action:"歷史每股口徑變動",history:"歷史 EPS 不足",missing_actual:"季報未齊",loss:"近四季虧損或損平",no_market:"缺期初價",forecast_loss:"預估虧損或損平",short_history:"歷史倍數不足",short_peers:"同業不足",missing_end:"缺到期價",v4_loss:"原估非正",scored:"可比較"};
+const eq={trailing:"近四季不變",v4:"V4 首季",v6:"V6 首季・消退",persist:"影響延續",reverse:"影響反轉"};
+const pq={flat:"股價持平",trailing_history:"近四季 × 歷史",v6_spot:"V6 × 現行",v4_history:"V4 × 歷史",eps_only:"只換 EPS",pe_only:"只換倍數",both:"兩者都換"};
+const delta=r=>r.price_status==="scored"?r.price_errors.both-r.price_errors.flat:null;
+let active=[],filtered=[],page=0;
+for(const t of [...new Set(all.map(r=>r.period))].sort()) el("period").add(new Option(t,t));
+function chart(sample,keys,metric,focus,ref){
+ if(!sample.length)return "<p class='note'>這組沒有可比較的案件。</p>";
+ const v=Object.keys(keys).map(k=>mean(sample,r=>r[metric][k])),top=Math.max(...v,1e-9),money=metric==="eps_errors",fmt=money?a=>n(a,4):pct;
+ return '<div class="metric"><b>'+fmt(v[Object.keys(keys).indexOf(focus)])+'</b><span>'+keys[focus]+' · '+sample.length+' 案'+(money?" · 元／股":" · 相對期初價")+'</span></div>'+
+ Object.keys(keys).map((k,i)=>'<div class="bar '+(k===focus?'focus':k===ref?'ref':'')+'"><span>'+keys[k]+'</span><span class="track"><em style="width:'+v[i]*100/top+'%"></em></span><strong>'+fmt(v[i])+'</strong></div>').join("");
+}
+function render(){
+ active=all.filter(r=>(!el("period").value||r.period===el("period").value)&&(!el("group").value||r.group===el("group").value)&&(!el("source").value||r.source===el("source").value)&&(!el("strict").checked||r.strict));
+ const e=active.filter(r=>r.eps_status==="scored"),p=active.filter(r=>r.price_status==="scored"),b=p.filter(r=>r.price_inside!=null),t=p.filter(r=>r.touch!=null);
+ el("counts").textContent=new Set(active.map(r=>r.code)).size+' 家 · '+active.length+' 案';
+ el("earn").innerHTML=chart(e,eq,"eps_errors","v6","v4")+(e.length?'<div class="note"><p>平均絕對誤差，越低越好。V6 相對 V4 的差額為 '+n(mean(e,r=>r.eps_errors.v6-r.eps_errors.v4),4)+' 元。</p><p>觀察下一季 EPS，'+e.filter(r=>r.next===-1).length+' 案更接近延續，'+e.filter(r=>r.next===1).length+' 案更接近消退，'+e.filter(r=>r.next===0).length+' 案平手。</p><p>壓力範圍涵蓋 '+pct(mean(e,r=>100*r.eps_inside),1)+'，平均寬度 '+n(mean(e,r=>r.projection.band[1]-r.projection.band[0]))+' 元。</p></div>':"");
+ el("price").innerHTML=chart(p,pq,"price_errors","both","flat")+(p.length?'<div class="note"><p>兩者都換較持平準的有 '+p.filter(r=>delta(r)<0).length+' 案，方向命中 '+p.filter(r=>r.price_direction.both).length+' 案。</p><p>價格壓力範圍共 '+b.length+' 案，涵蓋 '+pct(mean(b,r=>100*r.price_inside),1)+'，平均寬度為期初價的 '+pct(mean(b,r=>r.price_width),1)+'。</p></div>':"");
+ el("coverage").innerHTML='<p class="note">價格可比 '+p.length+'／'+active.length+' 案。'+Object.keys(why).filter(k=>k!=="scored").map(k=>[why[k],active.filter(r=>r.price_status===k).length]).filter(a=>a[1]).map(a=>a.join(" ")).join("、")+'</p>'+(p.length?'<p>平均價格變化 '+pct(mean(p,r=>100*(r.end/r.close-1)))+'，含息變化 '+pct(mean(p,r=>100*r.total_return))+'。有 '+t.filter(r=>r.touch).length+'／'+t.length+' 案在後續月末曾達到或跨過情境價。</p>':"");
+ slope();filter();
+}
+function slope(){
+ const pairs=active.filter(r=>r.price_status==="scored"),w=el("weight").value/100;
+ el("weightText").textContent=pct(100*w,0);
+ if(!pairs.length){el("slope").textContent="此組沒有配對價格。";return}
+ const error=mean(pairs,r=>100*Math.abs(w*(r.market.prices.both-r.close)-(r.end-r.close))/r.close);
+ const m=mean(pairs,r=>{const x=(r.market.prices.both-r.close)*100/r.close;return r.end===r.close?Math.abs(x):-x*Math.sign(r.end-r.close)});
+ el("slope").textContent="目前平均誤差 "+pct(error,3)+"。從持平開始的右斜率為 "+n(m,3)+"。"+(m>=0?"這組固定案件的平均絕對誤差是凸函數，因此沒有任何正權重能勝過持平。":"在這個子集，小幅調高權重可降低樣本內誤差。")+" 事後診斷不代表下批結果。";
+}
+el("weight").oninput=slope;
+function filter(){
+ page=0;el("detail").hidden=true;
+ const q=el("query").value.trim().toLowerCase(),s=el("scope").value,a=el("sort").value;
+ filtered=active.filter(r=>(r.name+r.code).toLowerCase().includes(q)&&(!s||(s==="skip"?delta(r)==null:s==="scored"?delta(r)!=null:delta(r)!=null&&(s==="win"?delta(r)<0:delta(r)>0))));
+ filtered.sort((r,z)=>a==="default"||delta(z)==null&&delta(r)==null?r.id.localeCompare(z.id):delta(r)==null?1:delta(z)==null?-1:(delta(r)-delta(z))*(a==="best"?1:-1));
+ table();
+}
+function table(){
+ el("body").innerHTML=filtered.slice(page*12,page*12+12).map((r,i)=>'<tr><td><button class="link" data-index="'+(page*12+i)+'">'+r.code+' '+escapeText(r.name)+'</button></td><td>'+r.period+'</td><td>'+n(r.projection?.totals.v6)+'</td><td>'+n(r.actual_eps)+'</td><td>'+n(r.close)+'</td><td>'+n(r.market?.prices?.both)+'</td><td>'+n(r.end)+'</td><td class="'+(delta(r)==null?'muted':delta(r)>0?'warning':'good')+'">'+(delta(r)==null?why[r.price_status]:delta(r)===0?"平手":(delta(r)>0?"落後 ":"領先 ")+n(Math.abs(delta(r)))+' 百分點')+'</td></tr>').join("")||'<tr><td colspan="8">沒有符合的案件。</td></tr>';
+ el("page").textContent=filtered.length+' 案　'+(filtered.length?page+1:0)+' / '+Math.ceil(filtered.length/12);
+ el("prev").disabled=page===0;el("next").disabled=(page+1)*12>=filtered.length;el("csv").disabled=!filtered.length;
+}
+el("body").onclick=e=>{
+ const i=e.target.closest("button")?.dataset.index;if(i==null)return;
+ const r=filtered[+i],h=r.projection,v=r.market,d=el("detail");
+ d.innerHTML='<div class="row"><h3>'+r.code+' '+escapeText(r.name)+'　'+r.period+' · '+r.group+' 組</h3><button id="hide">收合</button></div><p>期初 '+r.snapshot+'　→　到期 '+r.due+'　·　'+why[r.price_status]+'</p>'+
+ (h?'<div class="scroll"><table><thead><tr><th>EPS</th><th>首季</th><th>第二季</th><th>第三季</th><th>第四季</th><th>合計</th></tr></thead><tbody>'+[...Object.keys(eq),"actual"].map(k=>'<tr><td>'+(eq[k]||"實績")+'</td>'+(h.paths[k]||r.actual||[null,null,null,null]).map(x=>'<td>'+n(x,3)+'</td>').join("")+'<td>'+n(k==="actual"?r.actual_eps:h.totals[k],3)+'</td></tr>').join("")+'</tbody></table></div><p>'+(h.threshold==null?'消退和延續沒有數字差異。':'若第二季 EPS '+(h.persist_if==="above"?"高於":"低於")+n(h.threshold,4)+' 元，實績更接近延續假說。')+'</p>':'')+
+ (v?.prices?'<p>本益比　歷史 '+n(v.history)+' 倍　／　現行 '+n(v.spot)+' 倍　／　同業 '+n(v.peer)+' 倍</p><p>'+Object.keys(pq).map(k=>pq[k]+' '+n(v.prices[k])).join('　·　')+'</p>':'');
+ d.hidden=false;el("hide").onclick=()=>{d.hidden=true};d.focus();
+};
+el("csv").onclick=()=>{
+ const fields=["id","name","group","source","snapshot","due","eps_status","price_status","eps_v4","eps_v6","eps_actual","close","target","end","cash","actual_total_return","price_error_pct","flat_error_pct"];
+ const lines=[fields,...filtered.map(r=>[r.id,r.name,r.group,r.source,r.snapshot,r.due,r.eps_status,r.price_status,r.projection?.totals.v4,r.projection?.totals.v6,r.actual_eps,r.close,r.market?.prices?.both,r.end,r.cash,r.total_return,r.price_errors?.both,r.price_errors?.flat])];
+ const csv=lines.map(line=>line.map(v=>'"'+(typeof v==="string"&&/^[=+\-@\t\r]/.test(v)?"'":"")+String(v??"").replaceAll('"','""')+'"').join(",")).join("\r\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));a.download="Hypogen-V9.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+};
+el("next").onclick=()=>{page++;table()};el("prev").onclick=()=>{page--;table()};
+for(const k of ["period","group","strict","source"])el(k).onchange=render;
+for(const k of ["scope","sort"])el(k).onchange=filter;
+el("query").oninput=filter;
+el("reset").onclick=()=>{for(const k of ["period","group","query","scope","source"])el(k).value="";el("sort").value="default";el("strict").checked=false;el("weight").value=50;render()};
+render();
+</script>
+</body>
+</html>
