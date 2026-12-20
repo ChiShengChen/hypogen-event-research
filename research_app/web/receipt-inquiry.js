@@ -1,4 +1,6 @@
-import { activeQuestions } from "./receipt-discrimination.js?v=4";
+import { activeQuestions } from "./receipt-discrimination.js?v=5";
+
+import { fromBills, recover } from "./receipt-synthesis.js?v=1";
 
 // The model can propose clauses. Only the stateless planner sees receipt inputs.
 const states = {
@@ -47,6 +49,7 @@ export function receiptInquiry(parent, url, ui) {
   let proposal, readings = [], pending = false;
 
   button(form, "從公告找出待查條款 · 一次呼叫", () => load("generate"));
+  fromBills(form, url, ui, busy, readRows);
   const manual = fold(form, "檢視或編輯提案 JSON · 可手動建立");
   manual.append(note("欄名須逐字取自公告，一列一筆，使用 A 至 F。各算法都須產生同一筆總金額（元）。支援加、減、乘、SUM、PEAK、POS、MIN、MAX、GT、GE。"));
   const edit = entry(manual, "receipt-program", "條款提案", "", "textarea");
@@ -269,6 +272,7 @@ export function receiptInquiry(parent, url, ui) {
       start.hidden = true;
       issues.replaceChildren();
       render(data, context);
+      if (data.status === "conflict") await recover(answerArea, url, ui, { context });
     } catch (e) {
       error(issues, e);
       if (!next.length && e.message.includes("各候選金額")) issues.append(note("請用「逐式檢查明細」找出需要核對的算法和單號。"));

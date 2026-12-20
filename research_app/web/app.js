@@ -1,5 +1,5 @@
 import { notePath, renderAnalyst, suggestedFocus } from "./analyst.js?v=2";
-import { renderTranslation } from "./forecast-translation.js?v=51";
+import { renderTranslation } from "./forecast-translation.js?v=52";
 import { renderJoint } from "./joint.js?v=20261215-v16";
 import { exampleLabels, questionBank } from "./question-bank.js";
 import { disposeHypothesisTree, renderHypothesisTree } from "./hypothesis-tree.js?v=20261129-1";
