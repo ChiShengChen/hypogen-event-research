@@ -1,0 +1,119 @@
+"""Hypogen Analyst API v1. No database, model credentials, network or outcome joins."""
+
+from datetime import datetime
+from typing import Literal
+from zoneinfo import ZoneInfo
+
+from fastapi import HTTPException, Response
+from pydantic import Field, model_validator
+
+from . import analyst_numbers, analyst_v3 as model
+from .desk import inquiry, shadow, turns
+from .schema import Schema
+
+PATH = "/api/hypogen/v1/analyst"
+VERSION = "hypogen.analyst.v1"
+
+
+class AnalystRequest(Schema):
+    packet: analyst_numbers.Packet
+    sector: str = Field(default="未分類", min_length=1, max_length=40)
+    evidence: list[model.Evidence] = Field(default_factory=list, max_length=5)
+    catalog: list[model.Evidence] = Field(default_factory=list, max_length=5)
+    budget: int = Field(default=2, ge=0, le=5, strict=True)
+
+    def operating(self, *, include_catalog=False):
+        # Market prices belong to four-quarter scenarios only.
+        return model.Input(
+            packet=self.packet.model_copy(update={"market": None}),
+            sector=self.sector,
+            evidence=self.evidence + (self.catalog if include_catalog else []),
+        )
+
+    @model_validator(mode="after")
+    def point_in_time(self):
+        # Validate even unselected entries, including duplicates across both lists.
+        self.operating(include_catalog=True)
+        if self.packet.as_of > datetime.now(ZoneInfo("Asia/Taipei")).date():
+            raise ValueError("研究截止日晚於今天。")
+        return self
+
+
+class AnalystResult(Schema):
+    schema_id: Literal["hypogen.analyst.v1"] = VERSION
+    annual: dict
+    singleQuarter: dict
+    driverEvidence: list[model.Evidence]
+    research: dict
+
+
+def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
+    """Only Desk may supply trusted, tenant-scoped feedback in process."""
+    pending = {e.field: e for e in request.catalog}
+    current = request.operating()
+    report = model.forecast(current, history)
+    steps = []
+    for _ in range(request.budget):
+        if report["decision"] == "blocked":
+            break
+        questions = list(report["checks"])
+        if any(q["field"] == "volume_ratio" for q in questions):
+            # When units aren't available, either independent price or unit
+            # cost constrains the same split. Keep both subject to the budget.
+            questions.extend(
+                [
+                    {
+                        "field": "price_ratio",
+                        "check": "由同口徑實現單價與營收反推出貨量，核對產品組合。",
+                    },
+                    {
+                        "field": "unit_cost_ratio",
+                        "check": "由單位成本與預估銷貨成本反推出貨量，核對存貨口徑。",
+                    },
+                ]
+            )
+        item = next((q for q in questions if q["field"] in pending), None)
+        if item is None:
+            break
+        field = item["field"]
+        receipt = pending.pop(field)
+        current = model.Input(
+            packet=current.packet,
+            sector=current.sector,
+            evidence=[*current.evidence, receipt],
+        )
+        newer = model.forecast(current, history)
+        steps.append(
+            {
+                "field": field,
+                "check": item["check"],
+                "source": receipt.source,
+                "before_eps": report["v3"]["eps"],
+                "after_eps": newer["v3"]["eps"],
+                "before_driver": report["drivers"]["status"],
+                "after_driver": newer["drivers"]["status"],
+            }
+        )
+        report = newer
+    research = {
+        "v6_shadow": shadow.compare(current, report),
+        "rechecks": steps,
+        "unused": sorted(pending),
+    }
+    research["turn_v7"] = turns.review(current, report | research)
+    research["inquiry_v8"] = inquiry.review(current, report | research)
+    return AnalystResult(
+        annual=analyst_numbers.forecast(request.packet),
+        singleQuarter=report,
+        driverEvidence=current.evidence,
+        research=research,
+    )
+
+
+def endpoint(payload: AnalystRequest, response: Response) -> AnalystResult:
+    """Stateless forecast. No access to Desk records or actuals."""
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return analyze(payload)
+    except (ArithmeticError, ValueError) as exc:
+        raise HTTPException(422, "請核對財報、量價證據及單位。") from exc

@@ -164,6 +164,13 @@ function controls(rec){
     <textarea id="actual" rows="12" spellcheck="false">${esc(pretty(form))}</textarea>
     <label><input id="confirm" type="checkbox">已核對實績，確認鎖定</label><button id="settle">對帳並鎖定</button></div>`;
 }
+function hypothesesCard(r){
+  if(!r.hypotheses?.length)return "";
+  const scenario={lower:"保守",base:"基準",upper:"樂觀",same_sales:"同營收反例"};
+  return '<details><summary>V1 財務假說與查證條件</summary><p>以下以原始財報推演，追加查證後的單季預測另列。</p>'+
+    r.hypotheses.map(h=>`<div class="step"><b>${esc(scenario[h.case]||h.case)}</b>　${esc(h.mechanism)}
+      <p>${esc(h.claim)}</p><p>${esc(h.check)}</p></div>`).join("")+'</details>';
+}
 function inquiryCard(r){
  const v=r.inquiry_v8;if(!v)return "";
  const title='<div class="step shadow"><small>V8　/　下一筆證據 · 僅供研究</small>';
@@ -202,7 +209,7 @@ function render(rec){
     <div class="row"><h2>${esc(r.code)}　${esc(r.issuer)}</h2><div class="actions"><button id="print" class="ghost">列印</button><button id="download" class="ghost">下載紀錄</button></div></div>
     <div class="muted">${esc(r.sector)}　·　金額為新台幣百萬元　·　${basis[r.eps_basis]} EPS 為元</div>
     <div class="stats">${stat("EPS","eps",3)}${stat("毛利率","gross_pct",2,"%")}${stat("營收","revenue_m",1)}${stat("營業利益","operating_m",1)}</div>
-    ${intakeCard(r.intake)}
+    ${intakeCard(r.intake)}${hypothesesCard(r)}
     ${shadowCard(r,a)}${turnCard(r)}${inquiryCard(r)}
     ${risk?`<div class="note"><b>${r.decision==="blocked"?"暫停核准":"覆核重點"}</b><p>${risk}</p></div>`:""}
     ${below?`<p>覆核意見　${esc(below)}</p>`:""}
@@ -269,11 +276,17 @@ $("preview").onclick=()=>run(async()=>{
   const {report:r,preview_digest:proof}=await api("preview",{...JSON.parse(before),request_id:requestId,parent});
   if(before!==$("payload").value)throw Error("輸入已變更，請重新試算。");
   previewDigest=proof;
-  $("draft").innerHTML=`<small>草稿　·　未送審</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
-    ${intakeCard(r.intake)}
+  $("draft").innerHTML=`<small>草稿　·　未送審　·　${esc(r.core_schema)}</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
+    ${intakeCard(r.intake)}${hypothesesCard(r)}
     ${shadowCard(r,null)}${turnCard(r)}${inquiryCard(r)}
     ${r.rechecks.map(q=>`<div class="step">${fields[q.field]}　EPS ${fmt(q.before_eps,3)} → ${fmt(q.after_eps,3)} 元</div>`).join("")}
-    <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>`;
+    <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>
+    <button type="button" class="ghost" id="export-core">匯出股鏡試算資料</button>
+    <p class="muted">含財報、來源與待查證據，不含工作區校準紀錄。只在受信任的主機重算。</p>`;
+  $("export-core").onclick=()=>{
+    const {data:{packet,sector,evidence=[]},catalog=[],budget=2}=JSON.parse(before);
+    download({packet,sector,evidence,catalog,budget},`Hypogen-Core-${r.code}-${r.period}`);
+  };
   $("draft").hidden=false;$("send").disabled=false;
   $("draft").scrollIntoView({block:"nearest"});
 });

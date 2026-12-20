@@ -25,6 +25,7 @@ def files():
 
     for name in (
         "__init__",
+        "analyst_core",
         "analyst_numbers",
         "analyst_v2",
         "analyst_v3",

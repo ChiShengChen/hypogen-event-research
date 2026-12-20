@@ -2,12 +2,14 @@
 
 import json
 
+from ..analyst_core import AnalystRequest, AnalystResult
 from .workflow import Decision, Settlement, Submission
 
 
 def contracts():
     return {
-        t.__name__: t.model_json_schema() for t in (Submission, Decision, Settlement)
+        t.__name__: t.model_json_schema()
+        for t in (Submission, Decision, Settlement, AnalystRequest, AnalystResult)
     }
 
 

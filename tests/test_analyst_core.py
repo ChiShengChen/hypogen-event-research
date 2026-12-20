@@ -1,0 +1,116 @@
+"""API contract and parity at the boundary between the research app and Desk."""
+
+import json
+from datetime import date
+
+import pytest
+from fastapi.testclient import TestClient
+
+from research_app import analyst_core as core, analyst_numbers, analyst_v3
+from research_app.api import create_app
+from research_app.desk import server, workflow
+from research_app.desk.examples import example
+
+
+def case(budget=3):
+    sub = example()
+    return {**sub["data"], "catalog": sub["catalog"], "budget": budget}
+
+
+@pytest.fixture(scope="module")
+def research():
+    with TestClient(create_app()) as client:
+        yield client
+
+
+@pytest.fixture
+def desk(tmp_path):
+    folder = tmp_path / "pilot"
+    server.initialize(folder)
+    keys = json.loads((folder / "onboarding.json").read_text())
+    config = server.Settings.model_validate_json((folder / "settings.json").read_text())
+    app = server.create_app(config, folder / "desk.sqlite3")
+    with TestClient(app, base_url="http://127.0.0.1") as client:
+        yield client, {k: {"Authorization": f"Bearer {v}"} for k, v in keys.items()}
+
+
+@pytest.mark.parametrize("budget", [0, 1, 2, 3, 5])
+def test_api_desk_preview_and_sealed_record_agree(research, desk, budget):
+    payload = case(budget)
+    output = research.post(core.PATH, json=payload)
+    assert output.status_code == 200
+    assert output.headers["cache-control"] == "no-store"
+    result = output.json()
+    assert result["schema_id"] == "hypogen.analyst.v1"
+    assert result["annual"] == analyst_numbers.forecast(analyst_numbers.Packet(**payload["packet"]))
+    assert result["research"]["v6_shadow"]["published"] is False
+    steps = result["research"]["rechecks"]
+    fields = ["gross_pct", "below_delta_m", "volume_ratio"][:budget]
+    assert [step["field"] for step in steps] == fields
+    assert [e["field"] for e in result["driverEvidence"]] == fields
+    if steps:
+        assert steps[-1]["after_eps"] == result["singleQuarter"]["v3"]["eps"]
+    client, keys = desk
+    client.headers.update(keys["analyst"])
+    assert client.post(core.PATH, json=payload).json() == result
+    sub = {**example(), "request_id": "core-integration", "budget": budget}
+    draft = client.post("/api/preview", json=sub).json()
+    assert client.get("/api/records").json() == []
+    sealed = client.post("/api/records", json=sub,
+                         headers={"x-preview-digest": draft["preview_digest"]}).json()
+    assert sealed["report"] == draft["report"] == {
+        **result["singleQuarter"], **result["research"], "core_schema": core.VERSION,
+        "hypotheses": result["annual"]["hypotheses"],
+    }
+
+
+def test_role_source_and_no_workspace_access(desk):
+    client, keys = desk
+    assert client.post(core.PATH, json={}).status_code == 401
+    for role in ("reader", "reviewer"):
+        assert client.post(core.PATH, json=case(), headers=keys[role]).status_code == 403
+    payload = case(0)
+    payload["catalog"][0]["source"] = "https://untrusted.example/data"
+    assert client.post(core.PATH, json=payload, headers=keys["analyst"]).status_code == 422
+    payload = case()
+    payload["packet"]["market"] = {"source": "https://untrusted.example/market", "closes": {}}
+    assert client.post(core.PATH, json=payload, headers=keys["analyst"]).status_code == 422
+
+
+@pytest.mark.parametrize("extra", [
+    {"history": []}, {"actual": {}}, {"review": {}}, {"budget": True},
+    {"budget": 6}, {"request_id": "never-forwarded"}, {"intake_csv": "private"},
+])
+def test_no_outcomes_or_workflow_on_wire(research, extra):
+    assert research.post(core.PATH, json=case() | extra).status_code == 422
+
+
+def test_validate_entire_catalog_even_at_zero_budget(research):
+    payload = case(0)
+    payload["evidence"] = payload["catalog"][:1]
+    assert research.post(core.PATH, json=payload).status_code == 422
+    for key, value in [("obtained", "2025-10-31"), ("code", "0002"), ("period", "2025Q4")]:
+        payload = case(0)
+        payload["catalog"][-1][key] = value
+        assert research.post(core.PATH, json=payload).status_code == 422
+
+
+def test_prices_never_influence_operating_forecast(research):
+    payload = case()
+    plain = research.post(core.PATH, json=payload).json()
+    payload["packet"]["market"] = {
+        "source": "https://example.org/prices", "closes": {"2025-08": 100}
+    }
+    valued = research.post(core.PATH, json=payload).json()
+    assert valued["annual"]["packet"]["market"] is not None
+    assert valued["singleQuarter"] == plain["singleQuarter"]
+    assert valued["research"] == plain["research"]
+
+
+def test_history_only_in_trusted_call(research):
+    private = analyst_v3.Feedback("0001", "合成材料", "2025Q2",
+                                  date(2025, 8, 1), 2, True, 0.1)
+    sub = workflow.Submission(**example(), request_id="local-feedback")
+    calibrated = workflow.generate(sub, [private])
+    assert calibrated["weights"]["issuer_n"] == 1
+    assert research.post(core.PATH, json=case()).json()["singleQuarter"]["weights"]["global_n"] == 0

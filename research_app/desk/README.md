@@ -2,6 +2,10 @@
 
 [V7](../../research/hypogen2/desk_v7/README.md) 顯示轉盈或轉虧排序分數與主要因素。[V8](../../research/hypogen2/desk_v8/README.md) 列出損平線、兩種情境與查核建議。請提供連續八季同口徑報表以試算前年同期比率。合成範例早於研究評估期，只展示情境。兩版均未通過正式升級門檻。
 
+## 共用財報 API
+
+試算與送審共用 Hypogen Core v1。可展開 V1 財務假說，對照追加證據後的單季 EPS。草稿的「匯出股鏡試算資料」只匯出財報封包、產業、已知及待查證據和次數上限。檔案含來源與財務數字，請在可信任的環境使用。股鏡無法讀取 Desk 的私人校準與覆核紀錄。
+
 ## V5 與 V6
 
 CSV 核對會顯示三個月合計、季報、差額和容差。預覽與送審同步保存 V6 毛利率試算，當季已知兩個月且沒有獨立指引或成本證據時才計算。以原估、上季與去年同季毛利率的中位數重算 EPS。主報告、審核、轉折、校準與實績對帳仍用原版。既有紀錄不回填。
@@ -81,6 +85,7 @@ python -m research_app.desk serve
 | GET /api/me、GET /api/sample | 取得自己的身分和合成範本 |
 | GET /api/intake/template | 分析師下載 CSV 範本 |
 | POST /api/intake | 傳入 csv_text，取得 submission 與 audit，核對階段不寫入案件 |
+| POST /api/hypogen/v1/analyst | 分析師無狀態試算。使用 AnalystRequest，保留來源網域檢查，不載入工作區校準，不寫入案件 |
 | POST /api/preview | 分析師試算，不寫案件。取得 preview_digest |
 | POST /api/records | 分析師以 request_id 登錄。介面附 X-Preview-Digest，若資料或試算變更會拒絕。相同 request_id 和內容重試只保留一案 |
 | GET /api/records、GET /api/records/{id} | 依工作區與角色讀取。清單可設 limit 和 offset |

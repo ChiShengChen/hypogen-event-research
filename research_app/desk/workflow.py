@@ -15,10 +15,10 @@ from zoneinfo import ZoneInfo
 
 from pydantic import Field, StringConstraints, model_validator
 
-from .. import analyst_numbers as v1
+from .. import analyst_core, analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
-from . import inquiry, intake, shadow, turns
+from . import intake
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -81,15 +81,17 @@ class Submission(Schema):
                 raise ValueError(
                     "試算或送審資料與 CSV 不一致，請修改原始表格後重新匯入。"
                 )
-        # A catalog is local to this packet, with the same dated evidence rules.
-        model.Input(
+        self.core_request()
+        return self
+
+    def core_request(self):
+        return analyst_core.AnalystRequest(
             packet=self.data.packet,
             sector=self.data.sector,
-            evidence=self.data.evidence + self.catalog,
+            evidence=self.data.evidence,
+            catalog=self.catalog,
+            budget=self.budget,
         )
-        if self.data.packet.as_of > today():
-            raise ValueError("研究截止日晚於今天。")
-        return self
 
 
 class Decision(Schema):
@@ -185,60 +187,16 @@ def check_url(url, hosts):
 
 
 def generate(sub, history):
-    """Retrieve only requested fields from the supplied dated catalog, then rerun."""
-    pending = {e.field: e for e in sub.catalog}
-    current = sub.data
-    report = model.forecast(current, history)
-    steps = []
-    for _ in range(sub.budget):
-        if report["decision"] == "blocked":
-            break
-        questions = list(report["checks"])
-        if any(q["field"] == "volume_ratio" for q in questions):
-            # When units aren't available, either independent price or unit
-            # cost constrains the same split. Keep both subject to the budget.
-            questions.extend(
-                [
-                    {
-                        "field": "price_ratio",
-                        "check": "由同口徑實現單價與營收反推出貨量，核對產品組合。",
-                    },
-                    {
-                        "field": "unit_cost_ratio",
-                        "check": "由單位成本與預估銷貨成本反推出貨量，核對存貨口徑。",
-                    },
-                ]
-            )
-        item = next((q for q in questions if q["field"] in pending), None)
-        if item is None:
-            break
-        field = item["field"]
-        receipt = pending.pop(field)
-        current = model.Input(
-            packet=current.packet,
-            sector=current.sector,
-            evidence=[*current.evidence, receipt],
-        )
-        newer = model.forecast(current, history)
-        steps.append(
-            {
-                "field": field,
-                "check": item["check"],
-                "source": receipt.source,
-                "before_eps": report["v3"]["eps"],
-                "after_eps": newer["v3"]["eps"],
-                "before_driver": report["drivers"]["status"],
-                "after_driver": newer["drivers"]["status"],
-            }
-        )
-        report = newer
+    """The CSV proof and tenant feedback stay inside the Desk trust boundary."""
+    result = analyst_core.analyze(sub.core_request(), history=history)
+    report = {
+        **result.singleQuarter,
+        **result.research,
+        "core_schema": result.schema_id,
+        "hypotheses": result.annual["hypotheses"],
+    }
     if sub.intake_csv:
         report["intake"] = intake.convert(sub.intake_csv)[3]
-    report["v6_shadow"] = shadow.compare(current, report)
-    report["turn_v7"] = turns.review(current, report)
-    report["inquiry_v8"] = inquiry.review(current, report)
-    report["rechecks"] = steps
-    report["unused"] = sorted(pending)
     return report
 
 

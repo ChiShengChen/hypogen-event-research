@@ -9,12 +9,13 @@ import sqlite3
 from pathlib import Path
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Query, Request
+from fastapi import Depends, FastAPI, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from .. import analyst_core
 from ..schema import Schema
 from . import intake
 from .examples import actual_example, example
@@ -260,6 +261,27 @@ def create_app(config: Settings, db_path):
     def create(request: Request, payload: Submission, user=USER):
         require(user, "analyst")
         return store.create(user, payload, request.headers.get("x-preview-digest"))
+
+    @app.post(analyst_core.PATH)
+    def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
+        # Stateless comparisons stay subject to analyst roles and source policy.
+        require(user, "analyst")
+        data = payload.operating()
+        url = data.packet.sales.brief.event.source
+        origin = "example" if url.startswith("https://example.org/") else "research"
+        sub = Submission(
+            origin=origin,
+            data=data,
+            request_id="stateless-core-v1",
+            catalog=payload.catalog,
+            budget=payload.budget,
+        )
+        store._inputs(user, sub)
+        if market := payload.packet.market:
+            store._validate_source(user, origin, market.source)
+            if market.crosscheck:
+                store._validate_source(user, origin, market.crosscheck)
+        return analyst_core.endpoint(payload, response)
 
     @app.post("/api/preview")
     def preview(payload: Submission, user=USER):
