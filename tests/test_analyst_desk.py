@@ -403,3 +403,42 @@ def test_offline_access_rejects_unsafe_workspace(tmp_path):
     assert cfg.read_bytes() == original
     assert not list(folder.glob("enroll-*.json"))
     assert not (folder / "admin.lock").exists()
+
+
+def test_csv_ledger_link_and_access(desk):
+    for role in ["reader", "reviewer"]:
+        assert desk.call(role, "/intake/template").status_code == 403
+        assert desk.call(role, "/intake", {"csv_text": "invalid"}).status_code == 403
+    tmp = desk.call("analyst", "/intake/template").json()
+    assert (
+        desk.call(
+            "analyst",
+            "/intake",
+            {"csv_text": tmp["csv_text"].replace("example.org", "invalid.example", 1)},
+        ).status_code
+        == 422
+    )
+    ok = desk.call("analyst", "/intake", tmp)
+    assert ok.status_code == 200
+    assert not desk.call("analyst").json()
+    result = ok.json()
+    sub = dict(result["submission"], request_id="receipt-check-001")
+    assert tmp["csv_text"] == sub["intake_csv"]
+    origin = desk.call("analyst", "/preview", sub).json()
+    assert origin["report"]["intake"] == result["audit"]
+    assert not desk.call("analyst").json()
+    forged = json.loads(json.dumps(sub))
+    forged["data"]["packet"]["quarters"][-1]["gross_m"] += 1
+    for path in ("/preview", "/records"):
+        assert desk.call("analyst", path, forged).status_code == 422
+    rec = desk.call(
+        "analyst", "/records", sub, {"x-preview-digest": origin["preview_digest"]}
+    ).json()
+    assert len(rec["sources"]) == 53
+    assert all(s["obtained"] >= s["as_of"] for s in rec["sources"])
+    assert rec["submission"]["intake_csv"] == tmp["csv_text"]
+    endpoint = "/records/" + rec["id"]
+    assert desk.call("reviewer", endpoint + "/decision", decide(rec)).status_code == 200
+    visible = desk.call("reader", endpoint).json()
+    assert "submission" not in visible and "intake_csv" not in json.dumps(visible)
+    assert visible["report"]["intake"] == result["audit"]

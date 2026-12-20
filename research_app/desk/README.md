@@ -1,4 +1,4 @@
-# Hypogen Analyst Desk V3
+# Hypogen Analyst Desk V4
 
 這是給台股研究團隊試用的本機研究台。分析師可以先試算，再交給另一人覆核。讀者只看已核准的報告。研究台可用合成案例走完流程，無須模型 API 或網路資料服務。主程式只監聽本機。未開放收費、下單、推送、公開託管或自動發布。
 
@@ -20,7 +20,8 @@ Windows 可使用 `py -3.12 -m venv .venv`，接下來將每個 `python` 換成 
 2. 用 `analyst` 的值登入，按「用合成範例開始」。將複查次數從 0 調至 3，每次按「試算，不留存」。合成 EPS 由約 −0.025 元轉為 0.185 元。毛利率改變了盈虧方向，稅後收益又增加 0.12 元，補入量的證據只改變量價拆解。
 3. 按「鎖定預測並送審」。以 `reader` 登入檢查案件不可見。再切換 `reviewer`，比對資料、核對各項風險、填寫至少六個字覆核意見。可先退回，讓分析師連回原稿修訂，再核准新稿。
 4. 核准後讀者可以下載去除送審原文和內部意見的 JSON，也能列印。覆核者可再登錄一次實績。範例有合成實績 0.19 元。正式資料須自行核對原公告與 EPS 類別。鎖定後無法在介面內覆寫，錯誤實績的更正流程尚未開放。
-5. 離線回測頁 `Hypogen-Desk-V3.html` 可直接用瀏覽器開啟。切換樣本、月營收可見數、績效指標和合成複查步驟。這個頁面沒有登入功能，也不連結案件資料庫。
+5. 打開 `Hypogen-Desk-V4.html`，查 180 案的歸母口徑、股數與差異，切換月份或篩選未納入原因。
+6. 舊版離線回測頁 `Hypogen-Desk-V3.html` 可直接用瀏覽器開啟。切換樣本、月營收可見數、績效指標和合成複查步驟。這個頁面沒有登入功能，也不連結案件資料庫。
 
 ## 小組作業
 
@@ -40,6 +41,21 @@ python -m research_app.desk serve
 
 需要換發金鑰時，停機後執行 `python -m research_app.desk.admin rotate --name chen`。移走舊的 `onboarding.json` 與交付檔。程式每次啟動讀取 `settings.json` 的帳戶摘要、工作區資料網域和稽核金鑰。請加密備份設定檔並分開保管。不要覆寫 audit_key，否則舊紀錄無法通過驗證。可於 domains 增列工作區及核准的確切網域，再用 `--workspace` 建立該組人員。預設工作區 pilot。服務的權限隔離限於應用層，能直接操作資料庫、主機或設定檔的人仍受信任。
 
+## 匯入財報 CSV
+
+分析師按「新增預測」後，下載 CSV 範本，保留標題和欄位順序。可先將範本直接匯回，檢查八季資料，接著按試算。CSV 範本沒有另附 JSON 示範中的三項補查證據，結果會不同。支援 UTF-8 和 BOM，上限 64 KiB。請將四位代號設為文字，數字不含千分位。每列可填不同來源，不會下載或執行檔案內的內容。
+
+| 欄位 | 要填的內容 |
+|---|---|
+| origin、code、issuer、sector、target、as_of、unit | 全檔一致。研究用 research，單季形如 2025Q3，日期如 2025-09-20，金額可選 TWD_k 千元或 TWD_m 百萬元 |
+| kind、period | 首列 event 填預測季，month 填 YYYY-MM，quarter 或 ytd 填歷史季。歷史季按時間升序 |
+| published、obtained、source、locator | 每列分開填公告日、取得日、完整 HTTPS 網址及頁碼或表名。取得日不能早於公告或晚於研究截止日 |
+| revenue、news | 事件列為季初公告中的前季營收及摘要，月列填月營收，季表填該列的單季或年初累計營收。摘要只填事件列 |
+| gross、operating、net_group、noncontrolling、net_owner、preferred | 毛利、營業利益、合併淨利、非控制權益損益、歸母淨利及特別股股利。後者不為零時暫停，須另核普通股分子 |
+| basic_eps_q、weighted_shares_m_q | 一律是單季基本 EPS（元）及單季加權平均股數（百萬股）。即使選擇千元，股數仍以百萬股填寫。股數可留白，系統會標明反推或不可用 |
+
+至少 24 個完整歷史月份、4 個連續歷史季。每季營收與該季三個月之和核對。年初累計只在同年度相鄰 ytd 間差分金額，不對股數或每股數做差分。累計列必須從 Q1 開始。每一列都要滿足合併淨利減非控制權益等於歸母淨利。若原始揭露精度造成差異，請查更細的來源，不能填補推測值。試算和送審會重新解析 CSV，比對公司、口徑和財報。修正原始數字請重新匯入。來源網域採工作區白名單。分析師和覆核者可讀原始 CSV，讀者只會看到報告中的查核表及出處。摘要對應送審的 UTF-8 文字，瀏覽器讀取時可能移除 BOM。對帳時請填同一單季歸母淨利和基本 EPS。
+
 ## 匯入與資料邊界
 
 - 按「下載範本」取得合成 JSON。實際資料需將 `origin` 設為 `research` 並更換所有合成欄位。網域只接受清單中的完整 HTTPS 主機名。來源通過格式檢查不代表已驗證公告內容或取得授權。歷史月表只有年度來源，個別修訂時點須另查。
@@ -57,6 +73,8 @@ python -m research_app.desk serve
 | --- | --- |
 | GET /health | 最小化存活檢查，不回傳案件內容 |
 | GET /api/me、GET /api/sample | 取得自己的身分和合成範本 |
+| GET /api/intake/template | 分析師下載 CSV 範本 |
+| POST /api/intake | 傳入 csv_text，取得 submission 與 audit，核對階段不寫入案件 |
 | POST /api/preview | 分析師試算，不寫案件。取得 preview_digest |
 | POST /api/records | 分析師以 request_id 登錄。介面附 X-Preview-Digest，若資料或試算變更會拒絕。相同 request_id 和內容重試只保留一案 |
 | GET /api/records、GET /api/records/{id} | 依工作區與角色讀取。清單可設 limit 和 offset |
@@ -83,7 +101,7 @@ python -m research_app.desk restore --directory "$HOME/hypogen-restore-01" --sna
 python -m research_app.desk serve --directory "$HOME/hypogen-restore-01" --port 8732
 ```
 
-獨立包可執行 `python -m pip install -r requirements-test.txt` 及 `python -m pytest -q tests/test_analyst_desk.py`。內含 19 項獨立測試。完整專案另有模型與回放測試。
+獨立包可執行 `python -m pip install -r requirements-test.txt` 及 `python -m pytest -q tests/test_analyst_desk.py tests/test_analyst_intake.py`。完整專案另有模型與回放測試。
 
 ## 對外提供服務前
 

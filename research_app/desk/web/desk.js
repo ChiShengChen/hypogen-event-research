@@ -38,7 +38,7 @@ function download(data,name){
 }
 function logout(){
   clearDraft();key="";user=sample=current=parent=null;offset=0;requestId="";
-  for(const id of ["token","payload","import"]) $(id).value="";
+  for(const id of ["token","payload","import","csv"]) $(id).value="";
   for(const id of ["list","report","identity","domains","workspace","request"]) $(id).replaceChildren();
   $("account").hidden=$("desk").hidden=$("compose").hidden=true;
   $("welcome").hidden=false;fail();$("token").focus();
@@ -109,6 +109,33 @@ $("send").onclick=()=>run(async()=>{
   const r=await api("records",{...obj,request_id:requestId,parent},previewDigest);
   offset=0;$("payload").value="";await list(r.id);focusPanel()
 });
+const shareName=s=>({reported:"已提供加權平均股數",implied_median:"歷史反推股數，須另查",unstable_or_missing:"分母不足，暫停核准"})[s]||"待核對";
+function intakeCard(a){
+  if(!a)return "";
+  return `<div class="step"><b>已核對 ${a.quarters.length} 季損益</b>　歷史 ${a.months} 個月，當季 ${a.observed} 個月<br>${shareName(a.method)}
+    <details><summary>逐季核對表與來源摘要</summary>
+    <p>金額為百萬元，股數為百萬股。差額為單季營收減三個月合計。請另核對原公告。</p>
+    <div class="qtable"><table><thead><tr><th>季別</th><th>輸入</th><th>差額</th><th>歸母淨利</th><th>股數</th><th>EPS</th></tr></thead><tbody>
+    ${a.quarters.map(q=>`<tr><td>${esc(q.period)}</td><td>${q.kind==="ytd"?"累計":"單季"}</td><td>${fmt(q.gap_m,3)}</td><td>${fmt(q.net_m,3)}</td><td>${fmt(q.shares_m,3)}</td><td>${fmt(q.eps)}</td></tr>`).join("")}
+    </tbody></table></div><code>${esc(a.sha256)}</code></details></div>`;
+}
+$("csv-template").onclick=()=>run(async()=>{
+  const {csv_text}=await api("intake/template");
+  const url=URL.createObjectURL(new Blob(["\ufeff",csv_text],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="Hypogen-Desk-V4.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+});
+$("csv").onchange=()=>run(async()=>{
+  const file=$("csv").files[0];if(!file)return;
+  $("csv").value="";clearDraft();
+  if(file.size>65536)throw Error("CSV 限 64 KiB 以內。");
+  const before=$("payload").value, active=requestId;
+  const csv_text=new TextDecoder("utf-8",{fatal:true}).decode(await file.arrayBuffer());
+  const obj=await api("intake",{csv_text});
+  if(active!==requestId||!user||before!==$("payload").value)throw Error("草稿已變更，請再匯入一次。");
+  const {intake_csv,...rest}=obj.submission;
+  $("payload").value=pretty({...rest,intake_csv});clearDraft();
+  $("checks").innerHTML=intakeCard(obj.audit);
+});
 function driverRow(v,title){
   const change=x=>x==null?"—":((x>1?"+":"")+fmt((x-1)*100)+"%");
   return `<tr><td>${title}</td><td>${change(v.volume_ratio)}</td><td>${change(v.price_ratio)}</td><td>${change(v.cost_ratio)}</td></tr>`;
@@ -117,7 +144,7 @@ function evidence(record){
   const r=record.report, used=new Set(r.rechecks.map(s=>s.field));
   return record.sources.map(s=>{
     const state=used.has(s.item)?"補查採用":r.unused.includes(s.item)?"未採用":"";
-    return `<div class="source"><b>${esc(fields[s.item]||s.item)}</b>　${esc(s.as_of||"歷史資料")} ${state}<br>${esc(s.locator)}<br>${record.origin==="example"?esc(s.url):`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a>`}</div>`;
+    return `<div class="source"><b>${esc(fields[s.item]||s.item)}</b>　${esc(s.as_of||"歷史資料")} ${s.obtained?"取得 "+esc(s.obtained):""} ${state}<br>${esc(s.locator)}<br>${record.origin==="example"?esc(s.url):`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a>`}</div>`;
   }).join("");
 }
 function controls(rec){
@@ -133,7 +160,7 @@ function controls(rec){
     <div class="actions"><button id="approve" ${r.decision==="blocked"?"disabled":""}>核准此版本</button><button class="ghost" id="return">退回補件</button></div></div>`;
   if(rec.state!=="approved")return "";
   const form=rec.origin==="example"?sample.settlement:{code:r.code,basis:r.eps_basis,unit:"TWD_m",locator:"",actual:{period:r.period,published:"",source:"",revenue_m:null,gross_m:null,operating_m:null,net_m:null,eps:null,shares_m:null}};
-  return `<div class="card"><small>ACTUALS</small><h2>登錄實績</h2><p>這一步只可執行一次。請先核對公司、季別、EPS 口徑與公告日。${rec.origin==="example"?"已填入合成數字。":""}</p>
+  return `<div class="card"><small>ACTUALS</small><h2>登錄實績</h2><p>這一步只可執行一次。請先核對公司、季別、EPS 口徑與公告日。${r.intake?"請在 net_m 填寫歸母淨利，並使用同口徑基本 EPS。":""}${rec.origin==="example"?"已填入合成數字。":""}</p>
     <textarea id="actual" rows="12" spellcheck="false">${esc(pretty(form))}</textarea>
     <label><input id="confirm" type="checkbox">已核對實績，確認鎖定</label><button id="settle">對帳並鎖定</button></div>`;
 }
@@ -148,6 +175,7 @@ function render(rec){
     <div class="row"><h2>${esc(r.code)}　${esc(r.issuer)}</h2><div class="actions"><button id="print" class="ghost">列印</button><button id="download" class="ghost">下載紀錄</button></div></div>
     <div class="muted">${esc(r.sector)}　·　金額為新台幣百萬元　·　${basis[r.eps_basis]} EPS 為元</div>
     <div class="stats">${stat("EPS","eps",3)}${stat("毛利率","gross_pct",2,"%")}${stat("營收","revenue_m",1)}${stat("營業利益","operating_m",1)}</div>
+    ${intakeCard(r.intake)}
     ${risk?`<div class="note"><b>${r.decision==="blocked"?"暫停核准":"覆核重點"}</b><p>${risk}</p></div>`:""}
     ${below?`<p>覆核意見　${esc(below)}</p>`:""}
     ${rec.submission?.parent?`<p>修訂自 <button class="ghost" id="parent">${esc(rec.submission.parent.slice(0,8))} 原稿</button></p>`:""}
@@ -196,6 +224,7 @@ function render(rec){
   })
 }
 function clearDraft(){
+  $("checks").replaceChildren();
   previewDigest="";$("send").disabled=true;$("draft").replaceChildren();$("draft").hidden=true;
   try{$("budget").value=String(JSON.parse($("payload").value).budget??2)}
   catch{$("budget").value="2"}
@@ -213,6 +242,7 @@ $("preview").onclick=()=>run(async()=>{
   if(before!==$("payload").value)throw Error("輸入已變更，請重新試算。");
   previewDigest=proof;
   $("draft").innerHTML=`<small>草稿　·　未送審</small><h3>${esc(r.issuer)}　${r.period}</h3><p>營收 ${fmt(r.v3.revenue_m)} 百萬元，毛利率 ${fmt(r.v3.gross_pct)}%，EPS <b>${fmt(r.v3.eps,3)}</b> 元。</p>
+    ${intakeCard(r.intake)}
     ${r.rechecks.map(q=>`<div class="step">${fields[q.field]}　EPS ${fmt(q.before_eps,3)} → ${fmt(q.after_eps,3)} 元</div>`).join("")}
     <div class="note">${r.triggers.map(t=>flags[t]).join("、")||"待覆核者查證"}。送審後原稿將鎖定。</div>`;
   $("draft").hidden=false;$("send").disabled=false;

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Hypogen V4 ｜ 每股盈餘資料核對</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#18363d;font:15px/1.65 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#103139;color:white;padding:26px 0 33px}main,header>div{width:min(1120px,93%);margin:auto}
+nav,section,.row,.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{margin-bottom:23px}nav b{font-size:21px;letter-spacing:-.6px}nav span,small{letter-spacing:.1em;font-weight:660;color:#097463;font-size:12px}
+nav span{color:#98e1ce}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.02em;line-height:1.3}h2{font-size:21px;margin:2px 0 9px}
+header p{margin-top:10px;color:#d5e8e8;max-width:730px}.tiles,article{display:grid;gap:16px;margin:17px 0}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}article{grid-template-columns:1.05fr 1fr}
+.box{min-width:0;border:1px solid #dce5e1;background:white;border-radius:14px;padding:22px}
+strong{font-size:30px;display:block;margin:4px 0;color:#075c51;line-height:1.25}strong em{font:500 16px system-ui;color:#60757b}
+.muted,footer{color:#597076;font-size:14px}.amber{color:#994d16}
+section{margin:24px 0 6px}select,input,button{font:inherit;padding:8px 10px;border-radius:8px;background:white;color:inherit;border:1px solid #b5c9c5;max-width:100%}
+input{min-width:0;width:180px}button{cursor:pointer}button:hover{background:#e4f6ee}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:10px 5px;border-bottom:1px solid #e3eae8;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:#647d81;font-weight:600}tr:last-child td{border-bottom:0}.hi{background:#e7f6ef;font-weight:650}
+.bar{background:#e9eeed;border-radius:3px;height:12px;overflow:hidden;margin:5px 0 15px}.bar i{display:block;height:100%;background:#117663}.bar:first-of-type i{background:#8b9fa4}
+.note{border-left:3px solid #c88643;background:#fff7ec;color:#764719;padding:12px 15px;margin-top:14px}
+.scroll{overflow:auto;width:100%}.tools{justify-content:flex-start;margin:14px 0}a{color:#0b6e5c}footer{padding:20px 0 40px}
+#grid td{font-size:13px}#grid td:first-child{font-weight:650}#grid tr:hover{background:#f3f9f6}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650;color:#126859}details p{margin:8px 0}
+#grid a{margin-right:8px}#grid .ok{color:#036a58}#grid .stop{color:#915123}
+@media(max-width:800px){.box{padding:16px}article{grid-template-columns:1fr}.tiles{gap:7px}.tiles .box{padding:12px}.tiles strong{font-size:22px}.tiles .muted{font-size:12px}.tiles small{letter-spacing:0;font-size:11px}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr 1fr}.tiles .box:first-child{grid-column:span 2}.tiles .box:first-child strong{font-size:30px}.tools{gap:6px}.tools input{width:100%}th,td{padding:8px 4px;font-size:12px}header{padding:17px 0 23px}nav{margin-bottom:16px}h2{font-size:18px}#grid thead{display:none}#grid tr{border-bottom:1px solid #d1dfdc;padding:11px 0;display:block}#grid td{display:flex;justify-content:space-between;white-space:normal;border:0;padding:3px 0}#grid td:not(:first-child)::before{content:attr(data-label);color:#62787a}#grid td:first-child{font-size:16px}.box p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><nav><b>Hypogen　/　研究台</b><span>V4　 FINANCIAL DATA AUDIT</span></nav>
+<h1>哪些公司季可以比較 EPS？</h1><p>30 家台灣上市公司，2024 與 2025 年各取第二至第四季。逐季核對營收、歸母淨利與股數，保留原始 180 案。所有結果均為歷史回放。</p></div></header>
+<main>
+<section><b>資料核對與預測結果</b><label>當季已知月營收　<select id="budget"><option value="0">0 個月</option><option value="1">1 個月</option><option value="2" selected>2 個月</option></select></label></section>
+<div class="tiles" id="tiles"></div>
+<article>
+<div class="box"><small>01　/　涵蓋率</small><h2>每一步多了多少可比案件</h2><div id="bars"></div><div class="muted" id="gaps"></div></div>
+<div class="box"><small>02　/　平均絕對誤差</small><h2>相同樣本上的 EPS 誤差（元）</h2><div class="scroll"><table><thead><tr><th>樣本</th><th>案數</th><th>上季</th><th>V2</th><th>V3</th></tr></thead><tbody id="mae"></tbody></table></div>
+<div id="note" class="note"></div></div>
+</article>
+<div class="box"><small>03　/　逐案追查</small><h2>查詢公司、季度與未納入原因</h2><p class="muted">展開來源可查單季損益、EPS、月報及估計時使用的前季資料。彙整頁面可能更新。來源連結需連網開啟。</p>
+<div class="tools"><input type="search" id="company" aria-label="公司或季度" placeholder="代號、名稱或季度">
+<select id="filter" aria-label="案件篩選"><option value="">全部案件</option><option value="added">新增可比較</option><option value="reported">有加權股數</option><option value="implied_median">反推分母</option><option value="monthly_reconciliation">月季不符</option><option value="preferred_dividends">特別股待核</option><option value="unstable_or_missing">分母不足</option></select>
+<button id="reset">重設</button><b id="count" aria-live="polite"></b></div>
+<div class="scroll"><table id="grid"><thead><tr><th>公司與季別</th><th>原始 V3</th><th>修正季表</th><th>歸母口徑</th><th>V4 主分析</th><th>來源</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="row"><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></div></div>
+<article>
+<div class="box"><small>04　/　修正紀錄</small><h2>正隆有五季損益被重複差分</h2><p>原表已有單季金額。用公司累計公告還原後，2024 年第二季營收從 5.84 億元更正為 106.84 億元。單季 EPS 未更改。</p><div id="turn" class="note"></div>
+<details><summary>正隆公告與轉折誤差</summary><p id="official"></p><p>兩月條件下，2024 Q4 新增一次誤報，2025 Q3 漏掉轉盈，2025 Q4 移除一次誤報。轉折警示與點估分開計分。</p></details></div>
+<div class="box"><small>05　/　研究限制</small><h2>案件變多之後，怎麼看誤差？</h2><p>V4 沿用 V3 模型。修正資料會改變損益與歷史校準。原有案件的前後差距應分開看，避免讓新增公司的難度影響判讀。</p>
+<details open><summary>兩個月資料下的穩定性</summary><p>依公司重抽 10,000 次，V3 減 V2 的 EPS 誤差差值約為 −0.012 元，95% 範圍為 −0.034 至 +0.015 元，仍包含零。未重新估計校準器。</p></details>
+<details><summary>台塑與時點限制</summary><p>台塑 2025 Q3 的前季股數只從隔年比較欄核實，主分析排除。其他歷史發布日期仍沿用 V3 假設，未逐筆排除修訂。每股分母若採反推值，仍需核對財報附註。</p></details></div></article>
+<footer>Hypogen Analyst Desk　·　內部研究　·　資料使用權待確認。此頁未更動前瞻登錄，沒有下單或自動核准功能。</footer>
+</main>
+<script>
+const {results:D,names:N,refs:R,proof:P}=__DATA__;
+const $=id=>document.getElementById(id),fmt=n=>n.toFixed(3);
+const methods={reported:"加權股數",implied_median:"反推股數",prior_statement_basis:"損益不符",monthly_reconciliation:"月季不符",preferred_dividends:"特別股待核",unstable_or_missing:"分母不足"};
+const usable=k=>k==="reported"||k==="implied_median";
+const link=(u,s)=>u?'<a rel="noopener noreferrer" target="_blank" href="'+u.replaceAll('&','&amp;').replaceAll('"','&quot;')+'">'+s+'</a>':"";
+function render(){
+const b=$("budget").value,{arms:a,pairs:p}=D.scores[b],w=a.weighted,x=p.original_to_weighted;
+$("tiles").innerHTML=[["可比 EPS",w.matched_eps_n+' <em>/ 180 案</em>',w.matched_issuers+' 家，新增 '+x.added.n+' 案'],["V3 誤差",fmt(w.eps_mae.v3)+' <em>元</em>',"同組 V2 為 "+fmt(w.eps_mae.v2)+" 元"],["營運轉折命中",w.all_screen.tp+' <em>/ '+w.all_screen.actual+' 次</em>',w.all_screen.fp+' 次誤報，'+w.all_screen.abstain+' 案棄判']].map(([a,b,c])=>`<div class="box"><small>${a}</small><strong>${b}</strong><div class="muted">${c}</div></div>`).join('');
+$("bars").innerHTML=["原始資料","更正單季損益","核對歸母淨利","加上可用股數"].map((title,i)=>{let n=a[["original","corrected","owners","weighted"][i]].matched_eps_n;return `<div class="row"><b>${title}</b><span>${n} 案　${(100*n/180).toFixed(1)}%</span></div><div class="bar"><i style="width:${100*n/180}%"></i></div>`}).join("");
+$("gaps").textContent="未納入的 91 案中，84 案月季營收不符，6 案待核特別股股利，1 案缺當時可驗證的股數。";
+$("mae").innerHTML=[["原案修正前",x.before],["原案修正後",x.after],["新增案件",x.added],["主分析",{n:w.matched_eps_n,mae:w.eps_mae}]].map(([t,r],i)=>`<tr class="${i===3?"hi":""}"><td>${t}</td><td>${r.n}</td><td>${fmt(r.mae.flat)}</td><td>${fmt(r.mae.v2)}</td><td>${fmt(r.mae.v3)}</td></tr>`).join("");
+const delta=x.after.mae.v3-x.before.mae.v3;
+$("note").textContent="原有 46 案的 V3 誤差"+(delta>0?"增加":"減少")+" "+fmt(Math.abs(delta))+" 元。主分析中 "+w.methods.reported+" 案有加權股數，另 "+w.methods.implied_median+" 案沿用反推分母。";
+$("turn").textContent="修正前後，獨立篩查命中 "+a.original.all_screen.tp+" → "+w.all_screen.tp+" 次，誤報 "+a.original.all_screen.fp+" → "+w.all_screen.fp+" 次。";
+}
+let offset=0;
+function list(){
+const f=$("filter").value,q=$("company").value.trim().toUpperCase(),rows=Object.entries(D.audit).filter(([k,v])=>(k+" "+N[k.slice(0,4)].name).includes(q)&&(!f||(f==="added"?usable(v[3])&&!usable(v[0]):f===v[3])));
+$("count").textContent=rows.length+" 案";$("page").textContent=rows.length?(offset/10+1)+" / "+Math.ceil(rows.length/10):"沒有符合的資料";$("prev").disabled=!offset;$("next").disabled=offset+10>=rows.length;
+$("rows").innerHTML=rows.slice(offset,offset+10).map(([k,v])=>{
+let c=k.slice(0,4),p=k.slice(-6),n=N[c],last=p.slice(0,-1)+(+p.at(-1)-1);
+return `<tr><td>${c} ${n.name}　${p}</td>${v.slice(0,4).map((m,i)=>`<td data-label="${["原始 V3","修正季表","歸母口徑","V4 主分析"][i]}" class="${usable(m)?"ok":"stop"}">${methods[m]}</td>`).join("")}<td data-label="來源"><span>${link(n.monthly_source,"月")}${link(n.earnings_source,"季")}${link(n.eps_source,"EPS")}${link(R[c]?.ytd[last],"歸母")}${link(R[c]?.weights[last],"股數")}</span></td></tr>`}).join("");
+}
+$("budget").onchange=render;$("official").innerHTML=P.map(x=>link(x.source,x.period)).join('　');
+$("filter").onchange=$("company").oninput=()=>{offset=0;list()};
+$("prev").onclick=()=>{offset-=10;list()};$("next").onclick=()=>{offset+=10;list()};
+$("reset").onclick=()=>{$("company").value=$("filter").value="";offset=0;list()};render();list();
+</script></body></html>

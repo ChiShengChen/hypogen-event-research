@@ -67,3 +67,26 @@ select{background:white;font:inherit;color:inherit;padding:8px 14px;border-radiu
 #compose .row:last-child{margin-top:18px}#draft{margin-top:14px}
 .note+h3{margin-top:18px}
 @media print{header,aside,#message,.toolbar,button,form,#compose,#report .controls{display:none!important}body,main,.card{background:white;color:black;width:100%}.grid,#report{display:block}.card{margin:12px 0;break-inside:avoid;box-shadow:none}.stat:first-child,.stat:first-child strong{color:var(--ink)}}
+
+.intake{margin:18px 0;padding:14px;background:#f0f7f5;border:1px solid #d3e4df;border-radius:10px}
+.intake p{margin:7px 0 12px;font-size:14px}
+.qtable{overflow:auto;max-width:100%;margin:10px 0}
+.qtable table{min-width:465px}
+.qtable th,.qtable td{white-space:nowrap;padding:8px;text-align:right}
+.qtable th:first-child,.qtable td:first-child{text-align:left}
+#checks:empty{display:none}
+#checks{margin-top:12px}
+
+@media(max-width:640px){
+.qtable table{min-width:0}
+.qtable table,.qtable tbody{display:block}
+.qtable thead{display:none}
+.qtable tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid #c6d7d3;padding:6px 0}
+.qtable td,.qtable td:first-child{display:flex;justify-content:space-between;gap:4px;padding:3px 5px;text-align:right;white-space:normal;overflow-wrap:anywhere;border:0;font-size:12px}
+.qtable td:nth-child(1),.qtable td:nth-child(2){font-size:14px;font-weight:650}
+.qtable td:nth-child(2){justify-content:flex-end}
+.qtable td:nth-child(3)::before{content:"差額"}
+.qtable td:nth-child(4)::before{content:"歸母"}
+.qtable td:nth-child(5)::before{content:"股數"}
+.qtable td:nth-child(6)::before{content:"EPS"}
+}
