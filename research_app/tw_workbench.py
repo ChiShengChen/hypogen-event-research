@@ -4,10 +4,36 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException
 
+from . import analyst_numbers
 from . import tw_earnings as model
 
 router = APIRouter()
 Policy = Literal["active", "latest"]
+
+
+@router.post("/earnings/tw/analyst")
+def analyst_forecast(payload: analyst_numbers.Packet):
+    """Calendar-quarter scenarios using only the supplied sources."""
+    return analyst_numbers.forecast(payload)
+
+
+@router.get("/earnings/tw/analyst/{code}")
+def analyst_example(
+    code: str, stage: Literal["input", "draft", "update", "review"] = "draft"
+):
+    from research.hypogen2.analyst_numbers import replay
+
+    if code not in replay.CODES:
+        raise HTTPException(status_code=404, detail="找不到該公司。")
+    payload = replay.packet(code)
+    if stage == "input":
+        return payload.model_dump(mode="json")
+    result = analyst_numbers.forecast(payload)
+    if stage in ("update", "review"):
+        result["revision"] = replay.revision(payload)
+    if stage == "review":
+        result["review"] = replay.review(result)
+    return result
 
 
 def choose(report, policy):

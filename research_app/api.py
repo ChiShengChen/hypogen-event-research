@@ -127,6 +127,10 @@ def create_app(store=None, adapter=None):
     def tw_earnings_workbench():
         return FileResponse(PACKAGE / "web" / "tw-earnings.html")
 
+    @app.get("/workbench/analyst-numbers", include_in_schema=False)
+    def analyst_numbers_workbench():
+        return FileResponse(PACKAGE / "web" / "analyst-numbers.html")
+
     @app.get("/workbench/config", include_in_schema=False)
     def workbench_config(engine=Depends(generator)):
         return {

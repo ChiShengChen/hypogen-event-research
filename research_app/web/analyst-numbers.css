@@ -1,0 +1,65 @@
+main{max-width:1020px}
+.controls{margin:16px 0;align-items:flex-end}
+#steps{margin-left:0}
+#status:empty{display:none}
+#steps button{min-height:44px}
+.hero{border-top:none;background:#133d34;color:#f5faf6;padding:24px}
+.hero h2{font-size:clamp(1.3rem,3vw,1.65rem)}
+.hero small,.hero a,.hero .muted{color:#c8e0d4}
+.hero .metric{background:#ffffff10}
+.hero .metric strong{font-size:clamp(1.45rem,3vw,2.1rem);color:#fff}
+.hero .metric:last-child strong{color:#efda95}
+.hero .chain{color:#badcc9}
+.line{gap:8px}
+.line .tag{font-size:.85rem;border:1px solid #c8d9cf;padding:3px 12px;border-radius:30px}
+h2{letter-spacing:.02em}
+h3{margin:14px 0 5px}
+p{line-height:1.75}
+section details{padding:12px 14px}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#f6f7f5;padding:14px 10px;border-radius:12px}
+.bar-slot{height:112px;position:relative}
+.bar-slot:before{content:"";position:absolute;left:0;right:0;bottom:var(--zero);border-top:1px solid #b6c8be}
+.bar{background:#287362;position:absolute;width:44%;left:28%;border-radius:3px}
+.bar.neg{background:#a75237}
+.bar-col{text-align:center;min-width:0}
+.bar-col b{display:block;font-size:1.1rem}
+.scroll{overflow-x:auto}
+table{white-space:nowrap}
+tr.emph{background:#ebf5ef}
+tr.emph td{font-weight:700}
+#paths{display:flex;gap:6px;flex-wrap:wrap}
+#paths button{padding:6px 16px}
+.sensitivity{padding:16px;border-radius:10px;background:#f3f6f2}
+.sensitivity input{min-width:0;accent-color:#17634d;width:100%;height:28px;cursor:pointer}
+.sensitivity output{font-size:1.04rem;font-weight:650}
+.sensitivity label{color:#194a3c}
+.sensitivity button{padding:2px 9px;font-size:.86rem}
+dl{margin:0}
+.refs{display:flex;gap:9px;flex-wrap:wrap}
+a{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .hero{padding:16px}
+ .hero .metric strong{font-size:1.42rem}
+ .controls{display:flex;gap:10px}
+ .controls label{width:100%}
+ header div{font-size:.8rem;padding:10px 0;gap:4px}
+ .title>div>small{display:none}
+ .title h1{font-size:1.36rem}
+ main{padding:17px 0}
+ .title button{padding:5px;font-size:.8rem}
+ #steps{grid-template-columns:repeat(3,1fr);width:100%}
+ .chart{gap:4px;padding:9px 4px}
+ .bar-col small{letter-spacing:0;font-size:.8rem}
+ .bar-col b{font-size:.97rem}
+ #paths button{flex:1;padding:6px}
+ .line{gap:5px}
+ section details{padding:10px}
+}
+@media print{
+ .hero,.metric,.hero .metric{background:#fff;color:#111}
+ .hero small,.hero .metric strong,.hero .metric:last-child strong,.hero a,.hero .chain{color:#111}
+ .sensitivity input{display:none}
+ .scroll{overflow:visible}
+ .chart{display:none}
+ table{font-size:9pt}
+}
