@@ -4,7 +4,7 @@
 
 [逐案數據](results.json) · [題目來源與抽樣](SOURCES.md) · [評審原票](votes.json) · [選題程式](../../research_app/hypothesis_route.py) · [結案核對](../../research_app/mechanism_audit.py)
 
-延伸研究可參考[自主假說、原文查核、資訊價值與 Astra 盲評](reasoning/README.md)。 [R2 等輸入預算與新公司首選測試](reasoning_r2/README.md)另行檢查反例能否改善排序。 [R3 雙目標排序](reasoning_r3/README.md)分別估計首選命中機率與預期誤差。
+延伸研究可參考[自主假說、原文查核、資訊價值與 Astra 盲評](reasoning/README.md)。 [R2 等輸入預算與新公司首選測試](reasoning_r2/README.md)另行檢查反例能否改善排序。 [R3 雙目標排序](reasoning_r3/README.md)分別估計首選命中機率與預期誤差。 [R4 假說生成](reasoning_r4/README.md)檢驗同樣六個候選能多涵蓋幾家公司。
 
 ## 如何試用
 
