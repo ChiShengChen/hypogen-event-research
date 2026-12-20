@@ -8,16 +8,17 @@ from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from pydantic import Field, model_validator
+from pydantic import Field, StringConstraints, model_validator
 
 from .. import analyst_numbers as v1
 from .. import analyst_v3 as model
 from ..schema import Schema
+from . import intake
 
 TZ = ZoneInfo("Asia/Taipei")
 
@@ -56,6 +57,11 @@ def require(actor, role):
 
 
 class Submission(Schema):
+    intake_csv: Annotated[str, StringConstraints(strip_whitespace=False)] | None = (
+        Field(
+            default=None, min_length=1, max_length=65536, exclude_if=lambda x: x is None
+        )
+    )
     request_id: str = Field(pattern=r"^[A-Za-z0-9_-]{12,80}$")
     origin: Literal["example", "research"]
     data: model.Input
@@ -65,6 +71,16 @@ class Submission(Schema):
 
     @model_validator(mode="after")
     def visible(self):
+        if self.intake_csv is not None:
+            origin, parsed, _, _ = intake.convert(self.intake_csv)
+            if (self.origin, self.data.packet, self.data.sector) != (
+                origin,
+                parsed.packet,
+                parsed.sector,
+            ):
+                raise ValueError(
+                    "試算或送審資料與 CSV 不一致，請修改原始表格後重新匯入。"
+                )
         # A catalog is local to this packet, with the same dated evidence rules.
         model.Input(
             packet=self.data.packet,
@@ -150,6 +166,10 @@ def sources(sub):
                 "locator": e.locator,
             }
         )
+    if sub.intake_csv:
+        # Keep the actual dates and locators for every original observation.
+        _, _, trail, _ = intake.convert(sub.intake_csv)
+        result = trail + [x for x in result if x["item"] in model.FIELDS]
     return result
 
 
@@ -212,6 +232,8 @@ def generate(sub, history):
             }
         )
         report = newer
+    if sub.intake_csv:
+        report["intake"] = intake.convert(sub.intake_csv)[3]
     report["rechecks"] = steps
     report["unused"] = sorted(pending)
     return report

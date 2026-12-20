@@ -40,6 +40,7 @@ def files():
         "admin",
         "backup",
         "examples",
+        "intake",
         "schemas",
         "server",
         "workflow",
@@ -50,6 +51,7 @@ def files():
     for name in ("README.md", "requirements.txt", "requirements-test.txt"):
         add(DESK / name, name)
     add(REPO / "tests" / "test_analyst_desk.py")
+    add(REPO / "tests" / "test_analyst_intake.py")
     for name in (
         "PROTOCOL.md",
         "sources.json",

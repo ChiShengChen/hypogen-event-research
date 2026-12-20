@@ -16,6 +16,7 @@ from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ..schema import Schema
+from . import intake
 from .examples import actual_example, example
 from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
 
@@ -223,6 +224,29 @@ def create_app(config: Settings, db_path):
     @app.get("/api/sample")
     def sample():
         return {"submission": example(), "settlement": actual_example()}
+
+    @app.get("/api/intake/template")
+    def template(user=USER):
+        require(user, "analyst")
+        return {"csv_text": intake.template()}
+
+    @app.post("/api/intake")
+    def reconcile(upload: intake.Upload, user=USER):
+        require(user, "analyst")
+        origin, data, _, proof = intake.convert(upload.csv_text)
+        draft = Submission(
+            origin=origin,
+            data=data,
+            request_id="csv-preview-only",
+            intake_csv=upload.csv_text,
+        )
+        store._inputs(user, draft)
+        return {
+            "submission": draft.model_dump(
+                mode="json", exclude={"request_id", "parent"}
+            ),
+            "audit": proof,
+        }
 
     @app.get("/api/records")
     def records(
