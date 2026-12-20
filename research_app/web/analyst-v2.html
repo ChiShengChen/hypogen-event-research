@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Hypogen 分析師 V2 · 量價與獲利轉折</title>
+  <link rel="stylesheet" href="/workbench-assets/tw-earnings.css">
+  <link rel="stylesheet" href="/workbench-assets/analyst-v2.css">
+  <script type="module" src="/workbench-assets/analyst-v2.js"></script>
+</head>
+<body>
+  <header><div><a id="home" href="/">← Hypogen 工作台</a><span>分析師數字生成器　／　V2</span></div></header>
+  <main>
+    <div class="title">
+      <div><small>營收　×　成本　×　損益兩平</small><h1>量價與獲利轉折</h1></div>
+      <div class="line"><button id="download" disabled>匯出 JSON</button><button id="print">列印</button></div>
+    </div>
+    <nav aria-label="檢視">
+      <button id="overview" aria-pressed="true">V1 與 V2 回測</button>
+      <button id="detail" aria-pressed="false">逐季拆解</button>
+    </nav>
+    <div class="controls">
+      <label id="samples">比較樣本<select id="group">
+        <option value="additional">新增 57 案</option>
+        <option value="development">原開發 4 案</option>
+        <option value="later_original">原四家公司後續 16 案</option>
+        <option value="new_issuer">友達與旺宏 18 案</option>
+        <option value="without_2408">新增樣本排除南亞科</option>
+        <option value="all">全部 61 案</option>
+      </select></label>
+      <label id="firms" hidden>公司<select id="issuer">
+        <option value="2408">南亞科 2408</option><option value="2330">台積電 2330</option>
+        <option value="2303">聯電 2303</option><option value="2454">聯發科 2454</option>
+        <option value="2409">友達 2409</option><option value="2337">旺宏 2337</option>
+      </select></label>
+      <label id="dates" hidden>預測季度<select id="period"></select></label>
+      <div id="steps" role="group" aria-label="當季月營收可見筆數">
+        <button data-n="0" aria-pressed="false">未查月報</button>
+        <button data-n="1" aria-pressed="false">查首月</button>
+        <button data-n="2" aria-pressed="true">查兩月</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <article id="report"></article>
+    <details id="import" hidden>
+      <summary>用自己的資料生成假說</summary>
+      <p>載入所選公司目前階段的輸入，可替換季初事件、歷史月營收、至少四季的財報、已知指引及來源。只送到此 Hypogen 服務，不連外補值。</p>
+      <button id="fill">載入輸入範本</button>
+      <textarea id="input" rows="15" aria-label="輸入資料 JSON" spellcheck="false"></textarea>
+      <button id="run">試算 V1 與 V2</button>
+      <div id="invalid" role="alert"></div>
+    </details>
+    <footer>截至 2026 Q3 的歷史回放。原四案保留當時指引，新增案例兩版都不讀展望。三種月報筆數是同一季度的不同資訊量，不能加總為三筆樣本。資料來自後來整理的公司季報、月報與證交所資料，可能包含修訂。未使用前瞻登記或其他回放的分數。僅供研究。</footer>
+  </main>
+</body>
+</html>

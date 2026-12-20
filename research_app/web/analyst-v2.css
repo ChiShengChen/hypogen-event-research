@@ -1,0 +1,57 @@
+[hidden]{display:none!important}
+:root{--dark:#10483f;--sea:#196e5b;--neutral:#72889b}
+header{background:var(--dark)}
+main{padding-top:24px}
+nav{display:flex;border-bottom:1px solid #cad9d1;gap:18px;margin-top:18px}
+nav button,nav button[aria-pressed=true]{color:var(--dark);background:none;border-radius:0;border:none;border-bottom:3px solid transparent;padding:10px 2px}
+nav button[aria-pressed=true]{font-weight:700;border-color:var(--sea)}
+h2+p,summary+p{color:#50645d}
+.wrap{overflow-x:auto}
+td,th{font-variant-numeric:tabular-nums}
+th{font-weight:600}
+td:not(:first-child),th:not(:first-child){white-space:nowrap}
+td:nth-child(3){font-weight:650}
+.barbox{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pair{background:#f4f7f4;padding:14px;border-radius:10px}
+.pair h3{margin-bottom:8px}
+.bar{display:grid;grid-template-columns:36px 1fr 60px;align-items:center;gap:10px;font-size:.9rem;padding:4px 0}
+.bar i{background:var(--neutral);display:block;height:13px;border-radius:0 5px 5px 0}
+.bar.v2 i{background:var(--sea)}
+.bar.flat i{background:#a99a72}
+.bar b{text-align:right}
+.grid>section{min-width:0;margin:0}
+#report>.grid{margin:14px 0}
+#report>.grid+section{margin-top:14px}
+.hero .line{align-items:center}
+.info{padding-left:14px;border-left:3px solid #b59042}
+.actions{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.actions button{font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--sea);margin:10px 0}
+output{display:block;font-weight:650;color:var(--dark)}
+a{overflow-wrap:anywhere}
+small{letter-spacing:.02em}
+@media(max-width:760px){
+  header div{font-size:.78rem;gap:6px;padding:10px 0}
+  header span{letter-spacing:-.03em}
+  td button{white-space:nowrap;padding:4px}
+  .barbox{grid-template-columns:1fr;gap:9px}
+  .pair{padding:10px}
+  .pair h3{margin-bottom:4px}
+  .bar{padding:1px 0}
+  nav{margin-top:10px}
+  #samples{grid-column:1/-1}
+  #steps{grid-template-columns:repeat(3,1fr)}
+  .controls{margin:14px 0}
+  .title{gap:8px}
+  .title>.line{gap:6px}
+  .title button{padding:4px 11px;font-size:.85rem}
+  h2{font-size:1.1rem}
+  td,th{font-size:.83rem}
+  select{width:100%}
+}
+@media print{
+  nav,.actions{display:none}
+  .bar i{print-color-adjust:exact}
+  .grid{display:block}
+  details>*{display:block}
+}

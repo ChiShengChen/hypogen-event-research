@@ -131,6 +131,10 @@ def create_app(store=None, adapter=None):
     def analyst_numbers_workbench():
         return FileResponse(PACKAGE / "web" / "analyst-numbers.html")
 
+    @app.get("/workbench/analyst-v2", include_in_schema=False)
+    def analyst_v2_workbench():
+        return FileResponse(PACKAGE / "web" / "analyst-v2.html")
+
     @app.get("/workbench/config", include_in_schema=False)
     def workbench_config(engine=Depends(generator)):
         return {
