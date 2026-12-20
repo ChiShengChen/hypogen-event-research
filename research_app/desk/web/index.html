@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102e35"><link rel="icon" href="/favicon.svg">
+<title>Hypogen｜分析師研究台</title>
+<link rel="stylesheet" href="/desk.css"><script src="/desk.js" defer></script>
+</head>
+<body>
+<header><nav><div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none"><path stroke="#71e7c7" stroke-width="4" d="M5 3v26m22-26v26M6 21l10-11 10 7"/><circle cx="16" cy="10" r="4" fill="#fafbf7"/></svg>Hypogen <span>研究台</span></div><div id="account" hidden><span id="identity"></span><button id="exit" class="lite">登出</button></div></nav></header>
+<main>
+<div id="message" role="alert" hidden></div>
+<section id="welcome">
+<div class="intro">
+<small>ANALYST DESK　 /　 V3</small>
+<h1>從一筆月營收，<br>追到一季的獲利。</h1>
+<p>比較量價解釋，檢視轉盈門檻，再讓另一位研究員逐項核對。每次修訂都有原稿可查。</p>
+<div class="line"><span>01　建立預測</span><span>02　獨立覆核</span><span>03　實績對帳</span></div>
+</div>
+<form id="login" class="card">
+<small>LOCAL WORKSPACE</small><h2>登入研究台</h2>
+<label for="token">個人存取金鑰</label><input type="password" id="token" autocomplete="off" required maxlength="150" placeholder="貼上管理員發給你的金鑰">
+<button type="submit" class="wide">進入工作區</button>
+<p class="muted">金鑰只在此分頁的記憶體內使用。重新整理後須再次登入。</p>
+<details><summary>第一次在本機試用</summary><p>在解壓後的資料夾安裝依賴套件，再執行</p><code>python -m research_app.desk init</code><p>在家目錄的 <code>.hypogen-desk/onboarding.json</code> 選用 analyst 金鑰。先以合成範例試算，再登出並切換至 reviewer 覆核。實際作業請分人保管金鑰。</p></details>
+</form></section>
+<section id="desk" hidden>
+<div class="toolbar"><div><small id="workspace"></small><h1 id="heading">研究案件</h1></div>
+<div class="actions"><button class="ghost" id="refresh">重新整理</button><button id="new">＋ 新增預測</button></div></div>
+<div class="grid">
+<aside class="card"><div class="row"><h3>案件清單</h3><span class="muted" id="count"></span></div>
+<div id="list"></div>
+<div class="row" id="pages"><button id="prev" class="ghost">上頁</button><button id="next" class="ghost">下頁</button></div></aside>
+<div id="content">
+<div id="compose" hidden class="card">
+<div class="row"><h2 id="compose-title">建立季度預測</h2><button class="ghost" id="cancel">取消</button></div>
+<p>載入範例或匯入 JSON。系統僅查詢這次附上的證據，不會連網抓取。研究資料請將 origin 設為 research 並替換所有來源。</p>
+<div class="actions"><button id="example" class="ghost">載入合成範例</button><label class="button ghost">匯入 JSON<input id="import" type="file" accept="application/json,.json" hidden></label><button id="template" class="ghost">下載範本</button></div>
+<details><summary>格式與允許的研究網域</summary><p>金額為新台幣百萬元，股數為百萬股，EPS 為元。毛利率 14.9 表示 14.9%，量價倍數 1.03 表示季增 3%。budget 為最多自動複查次數，範圍 0 至 5。附上完整的季度、月營收與來源。</p><p id="domains"></p></details>
+<label for="payload">送審資料</label><textarea id="payload" rows="16" spellcheck="false" placeholder="可先載入合成範例"></textarea>
+<label for="budget">可用的自動複查次數</label>
+<div class="actions"><select id="budget"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select><button class="ghost" id="preview">試算，不留存</button></div>
+<div id="draft" hidden></div>
+<div class="row"><span class="muted" id="request"></span><button id="send" disabled>鎖定預測並送審</button></div>
+</div><div id="report" aria-live="polite"></div>
+</div></div>
+</section>
+<footer>Hypogen Analyst Desk　·　內部試用　·　合成範例與歷史回放不計入前瞻校準。僅供研究，未提供交易建議。</footer>
+</main>
+</body></html>
