@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core
+from .. import analyst_core, analyst_followup
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -274,8 +274,7 @@ def create_app(config: Settings, db_path):
         require(user, "analyst")
         return store.create(user, payload, request.headers.get("x-preview-digest"))
 
-    @app.post(analyst_core.PATH)
-    def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
+    def check_analyst_request(payload, user):
         # Stateless comparisons stay subject to analyst roles and source policy.
         require(user, "analyst")
         data = payload.operating()
@@ -296,6 +295,11 @@ def create_app(config: Settings, db_path):
             store._validate_source(user, origin, market.source)
             if market.crosscheck:
                 store._validate_source(user, origin, market.crosscheck)
+        return origin
+
+    @app.post(analyst_core.PATH)
+    def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
+        check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
 
     @app.post(analyst_core.reaction.PATH)
@@ -311,6 +315,13 @@ def create_app(config: Settings, db_path):
         for link in (payload.source, payload.prior.source, payload.market_source):
             store._validate_source(user, origin, link)
         return analyst_core.reaction.endpoint(payload, response)
+
+    @app.post(analyst_followup.PATH)
+    def audit_evidence(payload: analyst_followup.Review, response: Response, user=USER):
+        origin = check_analyst_request(payload.request, user)
+        for doc in payload.documents + payload.archive:
+            store._validate_source(user, origin, doc.source)
+        return analyst_followup.endpoint(payload, response)
 
     @app.post("/api/preview")
     def preview(payload: Submission, user=USER):

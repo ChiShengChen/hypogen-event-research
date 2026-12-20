@@ -58,6 +58,23 @@
 <label for="payload">送審資料</label><textarea id="payload" rows="16" spellcheck="false" placeholder="可先載入合成範例"></textarea>
 <label for="budget">自動複查總上限（先核對候選證據，再查歷史比率）</label>
 <div class="actions"><select id="budget"><option value="0">0 次</option><option value="1">1 次</option><option value="2">2 次</option><option value="3">3 次</option><option value="4">4 次</option><option value="5">5 次</option></select><select aria-label="歷史查證策略" id="policy"><option value="v12">V12 逐項重排</option><option value="v13">V13 檢查是否續查</option></select><button class="ghost" id="preview">試算，不留存</button></div>
+<details id="audit-panel">
+<summary>原文查核與補查試算</summary>
+<p>核對送審資料中的補充數字。找不到來源時，可從本機文件補查。結果只供比較，不會改寫草稿或送審。</p>
+<div class="actions"><button class="ghost" id="audit-demo">載入查核範例</button><label class="button ghost">匯入證據 JSON<input id="audit-file" type="file" accept="application/json,.json" hidden></label></div>
+<details id="audit-paste"><summary>依草稿來源貼入原文</summary>
+<p>選取要核對的欄位，確認發布日與取得日，再貼入完整原文。引文須能同時辨識公司、季度、指標及數字。</p>
+<label for="audit-item">資料來源</label>
+<select id="audit-item"></select>
+<div class="muted" id="audit-meta"></div>
+<label for="audit-text">公告原文</label>
+<textarea id="audit-text" rows="4" maxlength="60000" placeholder="請貼原文，不要填入自行改寫的數字"></textarea>
+<button class="ghost" id="audit-add">加入核對清單</button></details>
+<label for="audit-data">原文與補查預算</label>
+<textarea id="audit-data" spellcheck="false" rows="7" placeholder='{"documents":[],"archive":[],"policy":{"max_queries":2}}'></textarea>
+<button id="audit-run">查核並重算</button>
+<div id="audit-result" aria-live="polite"></div>
+</details>
 <div id="draft" hidden></div>
 <div class="row"><span class="muted" id="request"></span><button id="send" disabled>鎖定預測並送審</button></div>
 </div><div id="report" aria-live="polite"></div>
