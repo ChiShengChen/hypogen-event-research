@@ -189,6 +189,16 @@ def integrated_example():
             ],
             "incremental_net_pct": 15,
         },
+        "market": {
+            **receipt("breadth"),
+            "month": "2026-09",
+            "published": "2026-09-30",
+            "obtained": "2026-09-30",
+            "breadth": 0.38,
+            "prior_breadth": 0.69,
+            "turbulence": 1.1,
+            "n": 925,
+        },
         "consensus": {
             **receipt("consensus"),
             "code": "0001",

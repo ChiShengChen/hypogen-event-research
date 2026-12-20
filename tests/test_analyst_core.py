@@ -171,3 +171,21 @@ def test_reaction_separate_role_and_source_checks(research, desk):
     payload["prior"]["source"] = "https://untrusted.example/eps"
     assert client.post(path, json=payload).status_code == 422
     assert client.get("/api/records").json() == []
+
+
+def test_market_snapshot_visibility_and_desk_authorization(desk, research):
+    from research_app.desk.examples import integrated_example
+
+    client, keys = desk
+    sub = integrated_example()["submission"]
+    payload = {**sub["data"], **{k:sub[k] for k in ("research_options","pricing","query_cost","budget")}}
+    expected = research.post(core.PATH, json=payload)
+    assert expected.status_code == 200
+    assert client.post(core.PATH, json=payload, headers=keys["reader"]).status_code == 403
+    client.headers.update(keys["analyst"])
+    assert client.post(core.PATH, json=payload).json() == expected.json()
+    market = payload["research_options"]["market"]
+    market["source"] = "https://untrusted.example/market"
+    assert client.post(core.PATH, json=payload).status_code == 422
+    market["obtained"] = "2026-10-01"
+    assert research.post(core.PATH, json=payload).status_code == 422

@@ -125,6 +125,8 @@ def test_identity_and_sources():
     for key in ("repricing_v16", "multiple_v17"):
         assert old.pop(key)["status"] == "no_market"
         assert new.pop(key)["published"] is False
+    assert old.pop("excess_v22") == {"published": False, "status": "no_market"}
+    assert new.pop("excess_v22") == {"published": False, "status": "loss"}
     assert plain["fiscal"] == priced["fiscal"]
     assert plain["rolling"]["status"] == "no_market"
     assert old == new
