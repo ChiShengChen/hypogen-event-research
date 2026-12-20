@@ -95,7 +95,7 @@ def forecast(x: ReactionRequest):
     score = signal - 0.25 * runup
     return {
         "schema_id": VERSION,
-        "core_version": "1.4",
+        "core_version": "1.5",
         "published": False,
         "code": x.code,
         "period": x.period,

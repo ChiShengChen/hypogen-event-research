@@ -45,7 +45,7 @@ def test_core_and_desk_reconcile():
         "link/2",
         "consensus",
     }
-    assert report["core_version"] == "1.4"
+    assert report["core_version"] == "1.5"
     assert report["stopping_v13"]["status"] == "insufficient_gain"
     assert report["acquisition_v12"]["used"] == 1
     assert report["expectation_v15"]["rolling"]["direction"] == 1

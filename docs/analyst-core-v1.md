@@ -1,4 +1,4 @@
-# Hypogen Core v1.4 共用財報 API
+# Hypogen Core v1.5 共用財報 API
 
 Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V21 分開管理。
 
@@ -55,9 +55,9 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `driverEvidence` | 實際採用的證據，包含原有和追加兩部分。 |
 | `research` | `rechecks` 記錄每次查證前後的 EPS 與解釋，`unused` 僅列未查的欄位名。V6 毛利率試算、V7 轉折排序與 V8 查證建議保留為研究結果。 |
 
-### Core 1.4 研究欄位
+### Core 1.5 研究欄位
 
-`research.core_version` 為 `"1.4"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
+`research.core_version` 為 `"1.5"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
 
 | research 欄位 | 解讀 |
 | --- | --- |
@@ -139,7 +139,23 @@ print(report["score"], report["direction"])
 - direction 為 1、−1 或 null，分別指次日開盤至第五個交易日收盤的報酬高於指數、低於指數或不判斷。score 是方向分數，不代表預期報酬或機率。估計結果固定 published=false。
 
 
-## Core 1.4 的市場快照
+## V22 相對報酬
+
+原有分析師請求只需符合 V16 的 pricing 條件，不增加必填欄位。無須提供大盤、同業的未來報酬或 V19 的廣度快照。兩個模型只使用三個估值比率。不能用事後報酬作為輸入。相對基準採上市股和同產業股各自的十二個月價格報酬中位數，均排除本公司。
+
+在 `research.excess_v22` 讀取 `status` 和 `published`。狀態與 V16 一致。無法估值時只有這兩個欄位，沒有數字。狀態為 `research` 時，`due` 為到期月，`basis` 為 `tw_listed_ex_self_median_12m`。所有報酬差均以小數輸出，0.01 代表相差一個百分點。
+
+| 欄位 | 意義 |
+| --- | --- |
+| `vs_market` | 個股相對上市股中位數的報酬。 |
+| `vs_peers` | 個股相對同業中位數的報酬，已扣除市場與產業共同變動。 |
+| `implied_sector_spread` | 前兩項相減，代表隱含的產業相對市場差距。 |
+| `peer_without_eps` | 移除預估 EPS 比率後重新擬合的同業超額估計，仍使用本益比。 |
+| `eps_delta` | vs_peers 減 peer_without_eps，反映兩種模型的差異。 |
+
+試算僅供研究，沒有改變正式單季核准、既有估值或對帳。詳見[回放資料與誤差](../research/hypogen2/desk_v22/README.md)。
+
+## 市場快照
 
 分析師端點接受選填的 `research_options.market`。完整示例可用下列方式在本機執行。
 
@@ -158,4 +174,4 @@ print(research["regime_v19"], research["joint_v20"], research["selective_v21"])
 - regime_v19.state 回傳 advance、decline、mixed、reversal 或 stress。joint_v20 使用 V16 相同的估值條件，p_up 為嚴格高於期初收盤的模型機率，price 為中位數，interval80 為第 10、90 百分位。兩個對數變動與 correlation 只對正到期 EPS 分支有意義。
 - selective_v21.direction 只在 selected 時為 1 或 −1。fold_range 表示逐月排除的上漲機率範圍，並非統計信賴區間。stress、unstable、low_confidence 分別表示高波動、排除月份後方向不一致與機率不足。缺市場快照回傳 missing_market，V20 和 V21 也可能沿用 V16 缺資料的原因。
 
-[計算方式與回放](../research/hypogen2/desk_v21/README.md)列出估計限制。V18 仍走獨立端點。兩個端點的 core_version 都更新為 1.4，schema_id 維持不變。
+[計算方式與回放](../research/hypogen2/desk_v21/README.md)列出估計限制。V18 仍走獨立端點。兩個端點的 core_version 都更新為 1.5，schema_id 維持不變。

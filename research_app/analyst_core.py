@@ -11,6 +11,7 @@ from . import analyst_numbers
 from . import analyst_v3 as model
 from .desk import (
     continuation,
+    excess,
     expectation,
     horizon,
     inquiry,
@@ -21,7 +22,7 @@ from .desk import (
     transmission,
     turns,
 )
-from .desk import reaction as reaction
+from .desk import reaction as reaction  # noqa: PLC0414 -- public adapter import
 from .schema import Schema
 
 PATH = "/api/hypogen/v1/analyst"
@@ -141,7 +142,7 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
         "unused": sorted(pending),
     }
     research["turn_v7"] = turns.review(current, report | research)
-    research["core_version"] = "1.4"
+    research["core_version"] = "1.5"
     options = request.research_options or transmission.Options()
     research["horizon_v9"] = horizon.review(current, report | research, request.pricing)
     research["guard_v10"] = strategy.guard(research["horizon_v9"].get("valuation"))
@@ -177,6 +178,7 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
             request.pricing.close if request.pricing else None,
         )
     )
+    research["excess_v22"] = excess.review(research["repricing_v16"])
     # V8 only consumes receipts already opened, never a second budget.
     research["inquiry_v8"] = inquiry.review(
         current,

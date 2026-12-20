@@ -265,6 +265,17 @@ function distributionCard(r){
     fmt(100*g.fold_range[0],1)+'% 至 '+fmt(100*g.fold_range[1],1)+'%。</p>'+
     '<p class="muted">機率未校準。歷史 540 筆的區間涵蓋率為 70.4%，篩選後命中率未勝過同批全猜跌。僅供研究。</p>';
 }
+function excessCard(r){
+  const x=r.excess_v22;
+  if(!x)return "";
+  const title='<h3>V22　十二個月超額報酬</h3>';
+  if(x.status!=="research")return title+'<p>缺可比估值，請核對 V16 的試算條件。</p>';
+  const pp=v=>(v>0?"+":"")+fmt(100*v,2)+" 個百分點";
+  return title+'<p>'+esc(x.due)+' 到期。相對上市股中位數 <b>'+pp(x.vs_market)+'</b>，相對同業中位數 <b>'+pp(x.vs_peers)+'</b>。</p>'+
+    '<p>兩者相差 '+pp(x.implied_sector_spread)+'，代表推估的產業相對市場差距。兩個基準都排除本公司。</p>'+
+    '<p>移除預估 EPS 後重估，相對同業為 '+pp(x.peer_without_eps)+'。納入預估 EPS 後改變 '+pp(x.eps_delta)+'。</p>'+
+    '<p class="muted">正值代表預估跑贏基準，仍可能下跌。490 筆歷史試算未穩定優於零超額。僅供研究。</p>';
+}
 function advancedCard(r){
   const g=r.stopping_v13,t=r.transmission_v14,e=r.expectation_v15;
   if(!g||!t||!e)return "";
@@ -288,7 +299,7 @@ function advancedCard(r){
     '<p>'+(t.status==="no_event"?"未附帶來源的外部事件。":"找不到兩段內可達本公司的路徑。")+'</p>')+
     '<h3>V15　市場預期差</h3>'+market+(f?'<p>'+esc(e.year)+' 年 EPS 試算 '+fmt(f.model_eps,3)+' 元，含已公告 '+fmt(f.reported_eps,3)+' 元。'+
     (e.quote?esc(e.quote.analysts)+' 位分析師共識 '+fmt(f.consensus_eps,3)+' 元，差額 '+fmt(f.gap_eps,3)+' 元。':'沒有同年度、同口徑的共識。')+'</p>':'')+
-    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p>'+repricingCard(r)+distributionCard(r)+'</section>';
+    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p>'+repricingCard(r)+distributionCard(r)+excessCard(r)+'</section>';
 }
 function researchCard(r){
   const g=r.graph_v11,v=r.guard_v10,q=r.acquisition_v12;

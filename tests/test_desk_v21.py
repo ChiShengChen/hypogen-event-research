@@ -67,7 +67,7 @@ def test_isolated_outputs_and_source():
     assert any(x["item"] == "market_breadth" for x in workflow.sources(item))
     report = workflow.generate(item, [])
     research = analyst_core.analyze(item.core_request()).research
-    assert research["core_version"] == "1.4"
+    assert research["core_version"] == "1.5"
     assert research["regime_v19"]["state"] == "reversal"
     assert 0 < research["joint_v20"]["p_up"] < 1
     assert research["selective_v21"]["status"] == "selected"
