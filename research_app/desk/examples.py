@@ -1,0 +1,114 @@
+"""Pure synthetic data for local walkthroughs. No external license or API key required."""
+
+from .. import analyst_numbers as v1
+from ..tw_earnings import ym
+
+
+def example():
+    totals = [900, 935, 960, 1000, 1030, 950, 910, 940, 960, 930, 920, 950, 1000, 1040]
+    history = {}
+    first = 12 * 2022
+    for i, total in enumerate(totals):
+        for j, x in enumerate((0.32, 0.33, 0.35)):
+            history[ym(first + 3 * i + j)] = round(total * x, 3)
+    quarters = []
+    for i, gm in enumerate((150, 171, 170, 143, 114, 124, 135, 146), 6):
+        target = v1.quarter(first, i)
+        operating = gm - 158
+        quarters.append(
+            {
+                "period": target,
+                "published": ym(first + 3 * i + 3) + "-22",
+                "gross_m": gm,
+                "operating_m": operating,
+                "net_m": operating + 5,
+                "eps": (operating + 5) / 100,
+                "shares_m": 100,
+                "revenue_m": totals[i],
+                "source": "https://example.org/fiction/earnings/" + target,
+            }
+        )
+    packet = {
+        "as_of": "2025-09-20",
+        "code": "0001",
+        "eps_basis": "basic",
+        "unit": "TWD_m",
+        "locator": "合成示範損益表第 1 頁",
+        "quarters": quarters,
+        "sales": {
+            "brief": {
+                "target": "2025Q3",
+                "history": history,
+                "event": {
+                    "code": "0001",
+                    "issuer": "東嶼晶材（示範）",
+                    "published": "2025-07-22",
+                    "source": "https://example.org/fiction/earnings/2025Q2",
+                    "locator": "合成資料",
+                    "news": "產能利用率逐步回升，另有一次性收益待核實。",
+                    "reported_previous_m": 1040,
+                },
+            },
+            "observations": [
+                {
+                    "month": "2025-07",
+                    "sales_m": 350,
+                    "source": "https://example.org/fiction/jul",
+                    "available": "2025-08-10",
+                },
+                {
+                    "month": "2025-08",
+                    "sales_m": 355,
+                    "source": "https://example.org/fiction/aug",
+                    "available": "2025-09-10",
+                },
+            ],
+        },
+        "history_sources": {
+            str(y): "https://example.org/fiction/monthly/" + str(y)
+            for y in range(2022, 2026)
+        },
+    }
+    catalog = [
+        {
+            "code": "0001",
+            "period": "2025Q3",
+            "field": k,
+            "value": v,
+            "published": "2025-09-12",
+            "obtained": "2025-09-13",
+            "locator": name,
+            "source": "https://example.org/fiction/" + k,
+        }
+        for k, v, name in (
+            ("gross_pct", 14.9, "合成資料，預期毛利率"),
+            ("below_delta_m", 12, "合成資料，業外稅後增額"),
+            ("volume_ratio", 1.03, "合成資料，同口徑出貨量季比"),
+        )
+    ]
+    return {
+        "origin": "example",
+        "data": {"packet": packet, "sector": "合成材料", "evidence": []},
+        "budget": 3,
+        "catalog": catalog,
+    }
+
+
+def actual_example():
+    return {
+        "code": "0001",
+        "basis": "basic",
+        "unit": "TWD_m",
+        "locator": "合成財報綜合損益表",
+        "actual": {
+            "period": "2025Q3",
+            "published": "2025-10-22",
+            "revenue_m": 1090,
+            "gross_m": 165,
+            "operating_m": 7,
+            "net_m": 19,
+            "eps": 0.19,
+            "shares_m": 100,
+            "source": "https://example.org/fiction/2025Q3",
+        },
+    }

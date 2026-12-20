@@ -27,7 +27,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
   const jointPanel = box(form);
   jointPanel.hidden = true;
   const joint = check(jointPanel, prefix + "joint", "用一題三列檢查整期算法");
-  jointPanel.append(note("適合比較逐筆計算與整期結算。若能一次區分所有現有算法，會一次用完三點，未取得回覆也扣點。總點數與每題上限都需設為三，條件不合時會沿用分步追問。若只剩一項，本機會再找一種也能算出相同金額的解讀。"));
+  jointPanel.append(note("適合比較逐筆計算與整期結算。若能一次區分所有現有算法，會一次用完三點，未取得回覆也扣點。總點數與每題上限都需設為三，條件不合時會沿用分步追問。若只剩一項，本機會檢查同額解讀，有歧義就自動重搜並設計反例。下一題須另加點數。"));
   const options = fold(form, "追問預算、回覆機率及候選權重");
   options.append(note("修改設定會清空這組追問。回覆機率指能取得精確金額的機率，假設每次獨立。"));
   const controls = {};
@@ -86,10 +86,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       const data = await request(url + endpoint, session);
       clear();
       start.hidden = true;
-      const meter = render(data, replies);
-      if (data.joint && data.status === "singleton") {
-        await showRival({ ...session, design: "joint" }, meter);
-      }
+      const meter = render(data, replies, session);
       if (stress.checked && data.status === "conflict") {
         if (data.joint) session.design = "joint";
         await rebuild(output, url, ui, session, busy, prefix + "rebuild-", meter);
@@ -97,43 +94,88 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
     } catch (e) { error(issues, e); }
     finally { busy(false); }
   }
-  async function showRival(session, meter) {
+  function showRecheck(session, initial, meter, title) {
     const card = box(output, "contrast-side");
     meter.after(card);
-    async function search(expand) {
-      card.replaceChildren(note("正在核對清單外是否也有相同金額…"));
+    async function update(force, extra, reading = null) {
+      busy(true);
+      issues.replaceChildren();
       try {
-        const result = await request(url + "/rival" + (expand ? "?expand=true" : ""), session);
-        const other = result.rival;
-        if (!other) {
-          card.replaceChildren(note(result.notice));
-          if (!expand) {
-            button(card, "從欄位與原式擴大搜尋", async () => {
-              busy(true);
-              try { await search(true); }
-              finally { busy(false); }
-            });
-          }
-          return;
+        const result = await request(url + "/recheck", {
+          session, extra_points: extra, force_search: force, reading,
+        });
+        draw(result, force, reading);
+      } catch (e) { error(issues, e); }
+      finally { busy(false); }
+    }
+    function draw(r, force, reading) {
+      const labels = {
+        ambiguous: "清單內只剩一式，清單外仍有其他解釋",
+        unverified: "目前只找到一式，尚未驗證",
+        missing: "未取得反例回覆，保留未決",
+        consistent: "原式符合追加回覆，仍須核對條款",
+        contradicted: "追加回覆推翻原式，已重新搜尋",
+      };
+      title.textContent = labels[r.verdict];
+      meter.textContent = "原題 3 點 · 追加已用 " + r.extra_spent + " 點 · 合計 " + r.spent +
+        " 點 · 還可問 " + r.attempts_left + " 次";
+      card.replaceChildren();
+      const q = r.example;
+      if (reading) {
+        card.append(note(reading.source + " · " + (reading.amount == null ? "未取得金額" : r.observed.at(-1) + " 元")));
+        if (r.surviving_alternatives != null) {
+          card.append(note("原先的 " + r.alternatives + " 個清單外試案中，還有 " + r.surviving_alternatives + " 個符合兩次回覆。"));
         }
-        const example = other.example;
-        const p = example.predictions;
-        card.replaceChildren(node("strong", expand ? "擴大搜尋找到同額試案" : "清單外還有一種解讀也符合回覆"),
-          note("本次回覆 " + result.observed.at(-1) + " 元，兩式皆符合全部 " +
-            result.observed.length + " 筆已知金額。清單內的選擇維持不變。"),
-          fields([[result.pick + " · 清單內", result.formula], ["同額試案", other.formula]]),
-          node("p", other.explanation));
-        const compare = fold(card, "哪種明細能區分兩式？");
-        compare.append(note(result.notice), node("p", example.question),
-          fields([[result.pick + " · 試算", p.original + " 元"], ["同額試案 · 試算", p.other + " 元"]]));
-      } catch (e) {
-        card.replaceChildren(note("同額試案未完成，原本的核對結果仍保留。"));
-        error(card, e);
+        if (r.verdict === "contradicted" && !r.proposals.length) {
+          card.append(node("strong", "搜尋範圍內找不到符合所有金額的公式。請查條文、單位與回覆來源。"));
+        }
+        for (const [i, p] of r.proposals.entries()) {
+          const label = r.verdict === "consistent" ? "原式" : i ? "另一種解釋" : "重搜首選 · 待核對";
+          card.append(fields([[label, p.formula]]), node("p", p.explanation));
+        }
+        if (r.remaining_difference) {
+          const diff = r.remaining_difference;
+          const columns = (prior || context).fields;
+          const rows = diff.rows.map(row => columns.map(f => f.label + " " + row[f.symbol] + " " + f.unit).join("、"));
+          const more = fold(card, "兩式仍吻合，哪些明細能分辨？");
+          more.append(note("以下是合成示例，沒有新增回覆或扣點。可用來核對合約，兩式目前都不能定案。"),
+            fields([...rows.map((v, i) => ["明細 " + (i + 1), v]),
+              ["首選試算", diff.amounts[0] + " 元"], ["另一式試算", diff.amounts[1] + " 元"]]));
+        }
+        if (r.refit_capped) card.append(note("重搜已達搜尋或保留上限。"));
+        button(card, "修正追加回覆", () => update(force, q.cost));
+      } else {
+        card.append(node("strong", "第一次回覆 " + r.observed.at(-1) + " 元"),
+          note(r.searched ? (force ? "手動擴搜" : "發現同額的其他解釋，已自動重搜") +
+            "。保留 " + r.alternatives + " 種清單外解讀。" + (r.capped ? "已達搜尋或保留上限。" : "") :
+            "局部檢查未發現能用新明細區分的同額解讀，已停止自動搜尋。"));
+      }
+      if (!q) {
+        card.append(fields([[r.pick + " · 原式", r.formula]]), note(r.notice));
+        if (!r.searched) button(card, "從欄位與原式擴大搜尋", () => update(true, 0));
+        return;
+      }
+      const details = fold(card, reading ? "回看原式與反例" : "查看反例明細與兩種算法");
+      details.append(node("p", q.question), note(r.notice),
+        fields([[r.pick + " · 原式", r.formula], ["同額試案", q.alternative],
+          ["原式試算", q.predictions.original + " 元"], ["試案試算", q.predictions.alternative + " 元"]]),
+        note("可區分原式與 " + q.separates + " 個試案。估計淨資訊 " + bits(q.net_bits) +
+          "。選題時原式佔一半權重，其餘依順位分配，權重只供選題。"));
+      if (reading) return;
+      if (r.next) {
+        card.append(node("p", q.question), note("僅在有依據時填入。提交或未取得回覆都扣 " + q.cost + " 點。"));
+        answer(card, r.next, [], true, reply => update(force, q.cost, reply));
+        button(card, "取消追加覆核", () => update(force, 0));
+      } else if (r.can_request) {
+        card.append(note("本機試算不扣點。若要核對第二題，可另加額度，不會自動聯絡對方。"));
+        button(card, "追加 " + q.cost + " 點覆核反例", () => update(force, q.cost));
+      } else {
+        card.append(note(r.attempts_left ? "預期資訊未超過成本，停止追問。" : "已無可用追問次數。"));
       }
     }
-    await search(false);
+    draw(initial, false, null);
   }
-  function answer(parent, query, replies, verify = false) {
+  function answer(parent, query, replies, verify = false, onReply = null) {
     const name = prefix + (verify ? "check-" : "");
     const source = entry(parent, name + "source", "條款依據、回覆來源或未取得原因");
     source.maxLength = 100;
@@ -145,6 +187,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       if (!missing && !value) return error(issues, Error("請填入精確金額，零元請填 0。"));
       if (missing && value) return error(issues, Error("請先清空金額再標示未取得。"));
       const reply = { key: query.key, amount: missing ? null : value, source: why };
+      if (onReply) return onReply(reply);
       return verify ? send(replies, reply) : send([...replies, reply]);
     };
     button(parent, verify ? "依反例回覆覆核" : "依條款回覆更新候選", () => submit(false));
@@ -185,17 +228,19 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       boxForCheck.append(note("目前設定、可用明細與剩餘額度下沒有可用反例。請直接核對合約。"));
     }
   }
-  function render(data, replies) {
+  function render(data, replies, session) {
     const title = node("h3", states[data.status]);
     title.tabIndex = -1;
     const meter = note("已用 " + data.spent + " 點 · 剩 " + data.remaining + " 點 · 還可問 " + data.attempts_left + " 次");
     output.append(title, meter);
     if (data.joint === false) output.append(note("本次沒有符合預算、資訊價值與區分條件的三列題，已沿用分步追問。"));
-    if (data.joint && data.spent) output.append(note("三列已用完額度。即使只剩一式，也需核對合約原文。"));
-    if (data.active.length === 1) {
+    if (data.recheck) {
+      showRecheck({ ...session, design: "joint" }, data.recheck, meter, title);
+    } else if (data.joint && data.spent) output.append(note("三列已用完額度。即使只剩一式，也需核對合約原文。"));
+    if (data.active.length === 1 && !data.recheck) {
       const k = data.active[0];
       output.append(fields([[k + " " + rules[Number(k.slice(1)) - 1].label, "僅清單內相符，尚待核對"]]));
-    } else if (data.active.length) {
+    } else if (data.active.length > 1) {
       const weights = data.conditional_weights || data.probabilities;
       output.append(fields(data.active.map(k => [k + " " + rules[Number(k.slice(1)) - 1].label, pct(weights[k])])),
         note("比例只計原清單內的算法。剩餘不確定性為 " + bits(data.entropy_bits) + "。"));
@@ -236,7 +281,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       }
     }
     if (next) answer(output, next, replies);
-    if (data.challenge) showChallenge(data.challenge, replies);
+    if (data.challenge && !data.recheck) showChallenge(data.challenge, replies);
     if (data.compatible_alternatives && (data.status === "conflict" || data.challenge?.reply?.status === "consistent")) {
       const remaining = Object.entries(data.compatible_alternatives);
       if (remaining.length) {

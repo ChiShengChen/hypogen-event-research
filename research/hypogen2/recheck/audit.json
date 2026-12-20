@@ -1,0 +1,393 @@
+{
+  "development": {
+    "distinct_first": {
+      "old": 72,
+      "free": 72,
+      "designed": 95,
+      "random0": 78,
+      "random1": 82,
+      "random2": 78,
+      "random3": 80,
+      "random4": 81,
+      "random5": 84,
+      "random6": 77,
+      "random7": 81
+    },
+    "distinct_n": 120,
+    "distinct_wrong": 24,
+    "structure_repeats": [
+      "Q05",
+      "Q28"
+    ],
+    "novel_targets": 62,
+    "novel_in_wrong": 16,
+    "novel_recovered": 15,
+    "methods": {
+      "same_tree": 18,
+      "sum_by_rows": 4,
+      "linear_sum": 3,
+      "first_missed": 1
+    },
+    "cases": {
+      "Q03/K2": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "(PEAK(C)+SUM(POS(((A+B)-D))))",
+        "truth": "(SUM(POS(((A+B)-D)))+PEAK(C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q04/K1": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "(SUM((A*C))+PEAK((POS((B-A))*C)))",
+        "truth": "(SUM((A*C))+PEAK((POS((B-A))*C)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q05/K1": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM((GT(A,B,A)*C))",
+        "truth": "SUM(GT(A,B,(A*C)))",
+        "method": "sum_by_rows",
+        "rows": 216
+      },
+      "Q05/K3": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM(GE(A,B,(A*C)))",
+        "truth": "SUM(GE(A,B,(A*C)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q08/K1": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "(SUM((A*C))+PEAK(GT(B,A,D)))",
+        "truth": "(SUM((A*C))+PEAK(GT(B,A,D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q08/K2": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "(SUM((A*C))+GT(SUM(B),SUM(A),PEAK(D)))",
+        "truth": "(SUM((A*C))+GT(SUM(B),SUM(A),PEAK(D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q08/K3": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(((A*C)+GT(B,A,D)))",
+        "truth": "SUM(((A*C)+GT(B,A,D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q08/K4": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(((A*C)+GE(B,A,D)))",
+        "truth": "SUM(((A*C)+GE(B,A,D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q09/K3": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "(SUM((A*C))+SUM((POS((B-A))*D)))",
+        "truth": "SUM(((A*C)+(POS((B-A))*D)))",
+        "method": "linear_sum",
+        "rows": 0
+      },
+      "Q13/K1": {
+        "novel_target": false,
+        "matching_panel": 2,
+        "first": "SUM(((A+B)*MIN(C,D)))",
+        "truth": "SUM(((A+B)*MIN(C,D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q14/K1": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "(SUM((A*B))+PEAK((C+D)))",
+        "truth": "(SUM((A*B))+PEAK((C+D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q15/K3": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(GT(A,B,MIN((A*C),D)))",
+        "truth": "SUM(GT(A,B,MIN((A*C),D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q15/K4": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(GE(A,B,MIN((A*C),D)))",
+        "truth": "SUM(GE(A,B,MIN((A*C),D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q16/K2": {
+        "novel_target": true,
+        "matching_panel": 2,
+        "first": "SUM(GE(A,B,D))",
+        "truth": "SUM(GE(A,B,D))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q16/K3": {
+        "novel_target": true,
+        "matching_panel": 2,
+        "first": "SUM(MIN((GT(A,B,A)*C),D))",
+        "truth": "SUM(GT(A,B,MIN((A*C),D)))",
+        "method": "sum_by_rows",
+        "rows": 1296
+      },
+      "Q17/K3": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "MAX(SUM((POS((A-B))*C)),PEAK(D))",
+        "truth": "MAX(SUM((POS((A-B))*C)),PEAK(D))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q18/K4": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "MAX(SUM((A*B)),PEAK(C))",
+        "truth": "MAX(SUM((A*B)),PEAK(C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q19/K2": {
+        "novel_target": true,
+        "matching_panel": 3,
+        "first": "(SUM(((A+B)*C))+SUM((B*D)))",
+        "truth": "SUM((((A+B)*C)+(B*D)))",
+        "method": "linear_sum",
+        "rows": 0
+      },
+      "Q21/K1": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM(((POS((A-C))+POS((B-C)))*D))",
+        "truth": "SUM(((POS((A-C))+POS((B-C)))*D))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q23/K1": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "MAX(SUM((A+B)),PEAK(C))",
+        "truth": "MAX(SUM((A+B)),PEAK(C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q27/K1": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "MIN((PEAK(B)+SUM(A)),SUM(C))",
+        "truth": "MIN((SUM(A)+PEAK(B)),SUM(C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q27/K3": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "MIN((SUM(A)+SUM(B)),SUM(C))",
+        "truth": "MIN(SUM((A+B)),SUM(C))",
+        "method": "linear_sum",
+        "rows": 0
+      },
+      "Q27/K4": {
+        "novel_target": true,
+        "matching_panel": 2,
+        "first": "(MIN(SUM(A),SUM(C))+PEAK(B))",
+        "truth": "(SUM(MIN(A,C))+PEAK(B))",
+        "method": "first_missed",
+        "witness": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "1",
+              "C": "2"
+            },
+            {
+              "A": "2",
+              "B": "2",
+              "C": "1"
+            }
+          ],
+          "first": "5",
+          "truth": "4"
+        }
+      },
+      "Q30/K2": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM(((B*C)+(POS((A-B))*D)))",
+        "truth": "SUM(((B*C)+(POS((A-B))*D)))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q30/K3": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(MIN(((MIN(A,B)*C)+(POS((A-B))*D)),(A*C)))",
+        "truth": "SUM(MIN((A*C),((B*C)+(POS((A-B))*D))))",
+        "method": "sum_by_rows",
+        "rows": 1296
+      },
+      "Q30/K4": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM((MIN((B*C),(A*C))+(POS((A-B))*D)))",
+        "truth": "SUM(((MIN(A,B)*C)+(POS((A-B))*D)))",
+        "method": "sum_by_rows",
+        "rows": 1296
+      }
+    }
+  },
+  "new": {
+    "distinct_first": {
+      "old": 39,
+      "free": 39,
+      "designed": 41,
+      "random0": 39,
+      "random1": 39,
+      "random2": 40,
+      "random3": 39,
+      "random4": 40,
+      "random5": 39,
+      "random6": 39,
+      "random7": 39
+    },
+    "distinct_n": 56,
+    "distinct_wrong": 5,
+    "structure_repeats": [
+      "Q04",
+      "Q13"
+    ],
+    "novel_targets": 27,
+    "novel_in_wrong": 3,
+    "novel_recovered": 1,
+    "methods": {
+      "first_missed": 3,
+      "same_tree": 4,
+      "linear_sum": 1
+    },
+    "cases": {
+      "Q02/K2": {
+        "novel_target": true,
+        "matching_panel": 1,
+        "first": "SUM(MIN((A*B),((A*C)+D)))",
+        "truth": "SUM(((A*MIN(B,C))+GT(B,C,D)))",
+        "method": "first_missed",
+        "witness": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2",
+              "C": "1",
+              "D": "2"
+            }
+          ],
+          "first": "2",
+          "truth": "3"
+        }
+      },
+      "Q04/K1": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM(((POS((A-C))+POS((B-C)))*D))",
+        "truth": "SUM(((POS((A-C))+POS((B-C)))*D))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q09/K3": {
+        "novel_target": false,
+        "matching_panel": 3,
+        "first": "MAX(SUM((A+B)),SUM(C))",
+        "truth": "MAX(SUM((A+B)),PEAK(C))",
+        "method": "first_missed",
+        "witness": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "2",
+              "C": "5"
+            },
+            {
+              "A": "3",
+              "B": "2",
+              "C": "6"
+            }
+          ],
+          "first": "11",
+          "truth": "8"
+        }
+      },
+      "Q09/K4": {
+        "novel_target": true,
+        "matching_panel": 2,
+        "first": "(MAX(SUM(A),PEAK(C))+SUM(B))",
+        "truth": "(MAX(SUM(A),PEAK(C))+SUM(B))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q13/K2": {
+        "novel_target": false,
+        "matching_panel": 8,
+        "first": "GE(SUM(A),SUM(B),SUM(C))",
+        "truth": "GE(SUM(A),SUM(B),SUM(C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q13/K4": {
+        "novel_target": false,
+        "matching_panel": 1,
+        "first": "SUM(GE(A,B,C))",
+        "truth": "SUM(GE(A,B,C))",
+        "method": "same_tree",
+        "rows": 0
+      },
+      "Q16/K3": {
+        "novel_target": false,
+        "matching_panel": 7,
+        "first": "POS(SUM(((A-B)-C)))",
+        "truth": "POS(((SUM(A)-SUM(B))-SUM(C)))",
+        "method": "linear_sum",
+        "rows": 0
+      },
+      "Q16/K4": {
+        "novel_target": true,
+        "matching_panel": 4,
+        "first": "POS(((SUM(A)-SUM(B))-SUM(C)))",
+        "truth": "POS((SUM(POS((A-B)))-SUM(C)))",
+        "method": "first_missed",
+        "witness": {
+          "rows": [
+            {
+              "A": "1",
+              "B": "6",
+              "C": "1"
+            },
+            {
+              "A": "6",
+              "B": "1",
+              "C": "2"
+            }
+          ],
+          "first": "0",
+          "truth": "2"
+        }
+      }
+    }
+  }
+}

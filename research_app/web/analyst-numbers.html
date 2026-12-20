@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>分析師數字假說 · Hypogen</title>
+  <link rel="stylesheet" href="/workbench-assets/tw-earnings.css">
+  <link rel="stylesheet" href="/workbench-assets/analyst-numbers.css">
+  <script type="module" src="/workbench-assets/analyst-numbers.js"></script>
+</head>
+<body>
+  <header><div><a id="home" href="/">← Hypogen 工作台</a><span>研究回放　／　台股半導體</span></div></header>
+  <main>
+    <div class="title">
+      <div><small>H Y P O G E N　　/　　企業獲利研究</small><h1>分析師數字假說</h1></div>
+      <div class="line"><button id="download" disabled>匯出 JSON</button><button id="print">列印</button></div>
+    </div>
+    <div class="controls">
+      <label>研究公司<select id="issuer">
+        <option value="2330">台積電 2330</option><option value="2303">聯電 2303</option>
+        <option value="2408">南亞科 2408</option><option value="2454">聯發科 2454</option>
+      </select></label>
+      <div id="steps" role="group" aria-label="資料階段">
+        <button id="draft" aria-pressed="true">季初原估</button>
+        <button id="update" aria-pressed="false">查兩個月</button>
+        <button id="review" aria-pressed="false">揭示實績</button>
+      </div>
+    </div>
+    <div id="status" role="status"></div>
+    <article id="report"></article>
+    <details id="import">
+      <summary>用自己的法說資料生成假說</summary>
+      <p>從任一公司的輸入開始，替換季初事件、連續月營收、四季以上損益與來源。選填毛利率指引及月收盤價。試算只送至這個 Hypogen 服務，不會上網補數字。</p>
+      <button id="fill">載入所選公司輸入</button>
+      <textarea id="input" rows="16" aria-label="輸入資料 JSON" spellcheck="false"></textarea>
+      <button id="run">生成自訂假說</button>
+      <p id="invalid" role="alert"></p>
+    </details>
+    <footer>歷史回放使用整理後的公司公告與月收盤價，無法證明當年取得的是同一版本。四家公司屬同一產業，不能外推預測能力。金額均為新台幣百萬元，EPS 與股價為新台幣元／股。所有估值均為研究情境。</footer>
+  </main>
+</body>
+</html>

@@ -258,3 +258,32 @@ def inspect(report, body, *, compose=False):
         "example": example(fields, trees),
         "notice": "僅在目前明細上吻合，仍應核對合約原文與適用期間。搜尋有上限，不會寫入原清單。",
     }
+
+
+def remaining_difference(session, proposals):
+    """Illustrate a remaining tie after the last paid turn, without issuing a query."""
+    if len(proposals) != 2:
+        return None
+    proposal = getattr(session.context, "proposal", session.context)
+    cols = synthesis.columns(proposal.fields)
+    trees = {
+        name: live.math.parse(item["formula"], cols)
+        for name, item in zip(("first", "second"), proposals, strict=True)
+    }
+    # Both trees match every observation, so a separating bill cannot be evidence
+    # already used. Exclude previously offered historical bills even if unanswered.
+    symbols = list(cols)
+    used = {
+        tuple(sorted(tuple(_number(r[k]) for k in symbols) for r in b.rows))
+        for b in getattr(session.context, "batches", ())
+    }
+    for option in probe.active.probes(proposal, trees, session.settings.max_rows):
+        if option.rows not in used:
+            return {
+                "rows": [
+                    dict(zip(symbols, map(str, row), strict=True))
+                    for row in option.rows
+                ],
+                "amounts": list(option.outputs),
+            }
+    return None

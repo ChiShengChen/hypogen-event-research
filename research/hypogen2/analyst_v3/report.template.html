@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>Hypogen｜V3 商用試點驗收</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f38;--g:#006c5b;--sub:#527078;--border:#d8e4e1;--amber:#935211;--wash:#eef5f3}
+body{margin:0;color:var(--ink);background:#f2f6f5;font:15px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(1040px,93%);margin:auto}
+header{background:#10343c;color:white;padding:22px 0 64px}
+.flex,nav,.controls,.barlabel{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+nav{margin-bottom:36px;color:#b7d7d3;font-size:14px}
+nav b{font-size:19px;color:white}
+nav span{letter-spacing:.12em;font-size:12px}
+h1,h2,h3,p{margin:0}h1{text-wrap:balance;letter-spacing:-.033em;font-size:clamp(27px,4.6vw,43px);line-height:1.35;margin:7px 0 12px}h2{line-height:1.4;font-size:22px;margin:4px 0 12px}h3{font-size:16px;margin:6px 0 12px}
+p{margin:10px 0}header p{color:#ceebe4;max-width:750px}
+small{font-size:11px;color:var(--g);font-weight:720;letter-spacing:.14em}
+header small{color:#75e4c6}
+.paper{margin-top:-44px}
+section,.tile{background:white;padding:24px;border:1px solid var(--border);border-radius:16px;margin-bottom:16px;break-inside:avoid}
+section:first-child{box-shadow:0 9px 28px #15393609}
+.controls{border-bottom:1px solid var(--border);padding-bottom:18px}
+.control label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px}
+select,button{font:inherit;color:var(--ink);max-width:100%;padding:8px 14px;background:white;border-radius:9px;border:1px solid #bfd5ce;cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--g);border-color:var(--g)}
+button:focus-visible,select:focus-visible{outline:3px solid #64c4b0;outline-offset:2px}
+a,summary{color:var(--g);text-underline-offset:3px}summary{cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 14px}
+.tile{background:var(--wash);padding:16px;margin:0;border:0;border-radius:11px}
+.tile:first-child{background:#143f46;color:white}
+.big{font-size:clamp(26px,3.6vw,35px);font-weight:640;line-height:1.5;letter-spacing:-.04em}
+.tile:first-child .big{color:#8feacb}
+.caption,footer,details{font-size:14px;color:var(--sub)}footer{margin:26px 0 40px}
+.grid{display:grid;grid-template-columns:1.11fr 1fr;gap:16px}
+.line{margin:14px 0}.barlabel{font-size:14px}.barlabel span:last-child{font-weight:600}
+.track{height:10px;background:#e9efed;border-radius:5px;overflow:hidden;margin:5px 0}
+.track div{height:100%;border-radius:5px;background:#487b82}
+.track .p{background:#0f8b6d}.track .s{background:#8da4aa}
+.note{background:#fff4dd;color:#814d0f;border-radius:9px;padding:12px 16px;font-size:14px;margin-top:15px}
+table{border-collapse:collapse;font-size:14px;width:100%;margin:14px 0}
+td,th{text-align:right;padding:9px 7px;border-bottom:1px solid var(--border)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:13px;color:var(--sub);font-weight:500}
+.g{color:var(--g);font-weight:630}.b{color:#ab4e29;font-weight:630}
+#issuers{overflow:auto;max-height:460px}
+#issuers th{position:sticky;top:0;background:#f3f7f6}
+#demo{background:var(--wash);padding:17px 20px;border-radius:10px;margin-top:16px}
+#demo b{font-size:22px;color:var(--g)}
+details{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+details .flex{padding:7px 0}
+@media(max-width:760px){
+.grid,.tiles{grid-template-columns:1fr}.grid{gap:0}.tiles{gap:7px}
+section{padding:17px}.tile{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 15px}
+.tile div:last-child{grid-column:1/-1;font-size:13px}
+nav{margin-bottom:27px}header{padding:16px 0 53px}body{font-size:14px}h2{font-size:20px}
+td,th{padding:8px 3px;font-size:12px}#issuers table{font-size:12px}
+button,select{font-size:14px;padding:7px 11px}.big{font-size:25px}.caption,details{font-size:13px}
+}
+@media print{.paper{margin-top:10px}header{background:white;color:var(--ink);padding:0}nav,header p,.tile:first-child,.tile:first-child .big{color:var(--ink)}.grid{display:block}#issuers{max-height:none}#issuerpanel{break-inside:auto}.track div{print-color-adjust:exact}}
+</style></head>
+<body>
+<header><nav><b>Hypogen　/　研究台</b><span>V3　·　2026.12.20</span></nav>
+<main><small>COMMERCIAL PILOT　/　模型驗收</small><h1>EPS 誤差縮小，轉折仍須人審。</h1>
+<p>新增 30 家台灣公司，逐季檢查能否估算、估得多準，以及什麼情況該暫停。這批歷史資料只用來診斷，沒有解封前瞻預測。</p></main></header>
+<main class="paper"><noscript><section><h2>請以瀏覽器開啟並允許 JavaScript</h2>兩個月營收下，外部樣本 180 案只有 46 案可比較 EPS。V2 與 V3 的平均絕對誤差為 0.661 與 0.642 元。獨立篩查抓到 25 次轉折中的 8 次，另有 7 次誤報。</section></noscript>
+<section><div class="controls"><div class="control"><label for="group">比較樣本</label><select id="group"><option value="ext">新增 30 家 · 180 公司季</option><option value="base">原有 6 家 · 57 公司季</option></select></div>
+<div class="control"><label>當季可見月營收</label><div id="months"><button data-k="0">0 個月</button> <button data-k="1">1 個月</button> <button data-k="2" aria-pressed="true">2 個月</button></div></div></div>
+<div id="overview" aria-live="polite"></div></section>
+<div class="grid">
+<section><small>01　/　COVERAGE</small><h2>哪些案件能估算？</h2><div id="admission"></div></section>
+<section><small>02　/　RISK</small><h2>跨公司表現穩定嗎？</h2><div id="stability"></div></section>
+</div>
+<section><small>03　/　TURNS</small><h2>每一次轉盈或轉虧，都算進分母</h2><div id="turns"></div></section>
+<section id="issuerpanel"><div class="flex"><div><small>04　/　COMPANIES</small><h2>逐公司比較</h2></div><select id="measure" aria-label="衡量方式"><option value="eps">EPS 誤差 · 元</option><option value="gm">毛利率誤差 · 百分點</option></select></div>
+<p class="caption">按 V3 減 V2 的誤差排序，負值表示改善。空白的比較以「—」標出，不計入勝負。</p><div id="issuers"></div><p id="count" class="caption"></p>
+<details id="links"><summary>核對外部資料來源</summary><div id="sources"></div></details></section>
+<section><div class="flex"><div><small>05　/　SYNTHETIC WALKTHROUGH</small><h2>看一筆證據如何改變結論</h2></div><select id="stage" aria-label="合成範例查證步驟"><option value="0">0　只有基礎財報與月營收</option><option value="1">1　加毛利率 14.9%</option><option value="2">2　再加稅後收益 1,200 萬元</option><option value="3">3　確認出貨量季增 3%</option></select></div>
+<p class="caption">虛構公司東嶼晶材，上季 EPS −0.07 元。切換補查步驟，檢視收益與量價假說。試用服務直接以模型計算，本頁顯示事先算好的四組結果。</p><div id="demo" aria-live="polite"></div></section>
+<section><small>06　/　DECISION</small><h2>適用範圍與上線條件</h2><p>可試用分析師送件、獨立覆核與實績對帳。獨立轉折篩查只能提示複查。長期區間覆蓋、量價真值與授權資料接入仍需驗證。</p>
+<details open><summary>日期、資料口徑與限制</summary>
+<p>新增組採 2022–2025 年歷史資料，目標為 2024、2025 各年的第二至第四季。前季財報假設於季末後第二個月底可見，當季月報按第三個月 20 日截斷。未逐一驗證原始公告時點，歷史網頁可能已修訂。月報取自證交所 26 家與玩股網 4 家，季報和 EPS 取自玩股網。資料商用授權待確認。</p>
+<p>原有 57 案已在開發過程中檢視，另四個開發案分開保存。沒有將 42 筆舊回放或七家公司八項封存預測併入。各月數是相同案件的不同情境。重抽樣僅檢視固定預測在公司組合改變時的敏感性，沒有重訓模型，也無法消除共同景氣或時序偏差。</p></details></section>
+<footer>Hypogen Analyst Desk · 本頁可離線使用，只有主動點選資料來源才會開啟外部網站。僅供內部研究。</footer></main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=3)=>x==null?"—":x.toFixed(n);
+const sign=(x,n=3)=>x==null?"—":(x>0?"+":"")+fmt(x,n);
+const tile=(k,v,detail)=>`<div class="tile"><div>${k}</div><div class="big">${v}</div><div>${detail}</div></div>`;
+const trend=(x,digits=3)=>`<span class="${x<0?"g":x>0?"b":""}">${sign(x,digits)}</span>`;
+let k="2";
+function redraw(){
+  const name=$("group").value,isExt=name==="ext";
+  const panel=data.panels[name][k],a=panel.all,st=data.stability[name][k];
+  const x=a.eps_mae,y=a.gm_mae_pp,t=a.all_screen;
+  $("overview").innerHTML=`<div class="tiles">${tile("EPS 平均絕對誤差",fmt(x.v3)+" 元",`V2　${fmt(x.v2)} 元　·　${a.matched_eps_n} 案`)}
+    ${tile("毛利率平均絕對誤差",fmt(y.v3)+" pp",`V2　${fmt(y.v2)} pp　·　${a.full_n} 案`)}
+    ${tile("獨立篩查命中轉折",t.tp+" / "+t.actual,`誤報 ${t.fp} 次　·　棄判 ${t.abstain} 案`)}</div>
+    <p class="caption">誤差愈小愈好。pp 為百分點。沿用上季作基準，同組 EPS 誤差 ${fmt(x.flat)} 元，毛利率誤差 ${fmt(y.flat)} 個百分點。${k==="2"?"兩個月為主要比較。":"此為較早的觀察情境。"}</p>`;
+  const bar=(label,v,c)=>`<div class="line"><div class="barlabel"><span>${label}</span><span>${v} / ${a.n}　${fmt(100*v/a.n,1)}%</span></div><div class="track"><div class="${c}" style="width:${100*v/a.n}%"></div></div></div>`;
+  $("admission").innerHTML=bar("可檢查轉折的案件池",a.n,"s")+bar("可比毛利率",a.full_n,"")+bar("可比 EPS",a.matched_eps_n,"p")+
+  `<p>${isExt?`月季營收不符 ${a.input_gaps.monthly_reconciliation} 案，先前損益口徑不符 ${a.input_gaps.prior_statement_basis} 案。其餘仍有 ${a.full_n-a.matched_eps_n} 案缺少穩定股數。`:"原有樣本均通過財報與股數檢查。"}</p>
+  <p class="caption">可完整運算的 ${a.full_n} 案中，${a.uncertain} 案觸發加強覆核或暫停。所有案件都須由人核准。</p>`;
+  const row=(title,obj)=>`<tr><td>${title}</td><td>${trend(obj.difference)}</td><td>${obj.resampling_95.map(v=>sign(v)).join(" 至 ")}</td></tr>`;
+  const band=a.interval;
+  $("stability").innerHTML=`<table><tr><th>誤差差值</th><th>V3 − V2</th><th>95% 重抽範圍</th></tr>${row("EPS",st.eps)}${row("毛利率",st.gm)}</table>
+    <p>EPS 可比較 ${st.eps.companies} 家，${st.eps.better} 家改善、${st.eps.worse} 家退步、${st.eps.equal} 家持平。</p>
+    <p class="caption">按公司重抽 10,000 次。範圍涵蓋零時，改善方向仍有不確定性。樣本小，不能保證未來表現。</p>
+    <div class="note">EPS 經驗區間目標為 90%。可提供區間的 ${band.n} 案中，實際涵蓋 ${band.covered} 案，平均寬 ${fmt(band.mean_width,2)} 元。</div>`;
+  const turn=(label,m)=>`<tr><td>${label}</td><td>${m.scored+m.abstain}</td><td>${m.tp} / ${m.actual}</td><td>${m.fp}</td><td>${m.abstain}</td></tr>`;
+  $("turns").innerHTML=`<table><tr><th>方法</th><th>案件</th><th>命中 / 翻轉</th><th>誤報</th><th>棄判</th></tr>
+    ${turn("延續上期變化",a.prior_momentum)}${turn("獨立篩查",t)}
+    ${turn("V2 點估",a.v2_turn)}${turn("V3 點估",a.v3_point_turn)}${turn("同組獨立篩查",a.paired_screen)}</table>
+    <p>全樣本篩查抓到 ${t.to_profit} 次虧轉盈、${t.to_loss} 次盈轉虧，還有 ${t.unrecovered} 次翻轉沒抓到。</p>
+    <p class="caption">前兩列採全部案件，後三列只在可比 EPS 的案件比較。按每股盈餘至小數第二位判定正負翻轉。棄判仍列在實際翻轉分母裡，覆核提醒不算命中。</p>`;
+  const isEPS=$("measure").value==="eps",m=isEPS?"eps":"gm",stat=st[m];
+  const rows=Object.entries(panel.by_issuer).map(([c,r])=>{
+    const count=isEPS?r.matched_eps_n:r.full_n, v=isEPS?r.eps_mae:r.gm_mae_pp;
+    return {c,count,v,diff:count?v.v3-v.v2:null};
+  }).sort((a,b)=>(a.diff??Infinity)-(b.diff??Infinity)||a.c.localeCompare(b.c));
+  $("issuers").innerHTML=`<table><thead><tr><th>公司</th><th>案數</th><th>沿用上季</th><th>V2</th><th>V3</th><th>差值</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r.c} ${data.names[r.c]}</td><td>${r.count}</td><td>${fmt(r.v.flat)}</td><td>${fmt(r.v.v2)}</td><td>${fmt(r.v.v3)}</td><td>${r.diff==null?"—":trend(r.diff,4)}</td></tr>`).join("")}</tbody></table>`;
+  $("count").textContent=`可比 ${stat.companies} 家，其中 ${stat.better} 家改善，${stat.worse} 家退步，${stat.equal} 家持平。${a.issuers-stat.companies} 家沒有可比樣本。`;
+  $("links").hidden=!isExt;
+}
+function demo(){
+  const r=data.demo[$("stage").value], d=r.lead;
+  $("demo").innerHTML=`<div class="flex"><b>EPS　${fmt(r.eps)} 元</b><span>毛利率 ${fmt(r.gross,2)}%　·　損益兩平門檻 ${fmt(r.threshold,2)}%</span></div>
+    <p>${r.status==="unresolved"?"量價仍有多種解釋，目前首選為":"依附上的出貨資料推算，"}出貨量季增 ${fmt(100*(d.volume_ratio-1),2)}%，單價季增 ${fmt(100*(d.price_ratio-1),2)}%。</p>`;
+}
+$("group").onchange=$("measure").onchange=redraw;
+$("months").onclick=e=>{if(!e.target.dataset.k)return;k=e.target.dataset.k;document.querySelectorAll("#months button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));redraw()};
+$("stage").onchange=demo;
+$("sources").innerHTML=Object.entries(data.sources).map(([c,v])=>`<div class="flex"><span>${c} ${v.name}</span><div><a target="_blank" rel="noreferrer" href="${v.monthly_source}">月營收</a>　<a target="_blank" rel="noreferrer" href="${v.earnings_source}">損益表</a>　<a target="_blank" rel="noreferrer" href="${v.eps_source}">EPS</a></div></div>`).join("");
+redraw();demo();
+</script></body></html>

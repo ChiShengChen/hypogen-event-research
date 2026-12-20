@@ -1,0 +1,280 @@
+"""Standalone team pilot. Authentication and input size checks precede parsing."""
+
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import sqlite3
+from pathlib import Path
+from typing import Literal
+
+from fastapi import Depends, FastAPI, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import Field, model_validator
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from ..schema import Schema
+from . import intake
+from .examples import actual_example, example
+from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
+
+WEB = Path(__file__).resolve().parent / "web"
+ROLES = ("analyst", "reviewer", "reader")
+ALLOWED = {
+    "investor.tsmc.com",
+    "pr.tsmc.com",
+    "www.nanya.com",
+    "www.umc.com",
+    "www.mediatek.com",
+    "www.auo.com",
+    "www.mxic.com.tw",
+    "www.twse.com.tw",
+}
+
+
+class Account(Schema):
+    tenant: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,48}$")
+    name: str = Field(pattern=r"^[a-zA-Z0-9_.-]{1,64}$")
+    role: Literal["analyst", "reviewer", "reader"]
+    key_hash: str = Field(pattern=r"^[a-f0-9]{64}$", repr=False)
+    disabled: bool = Field(default=False, strict=True)
+
+
+class Settings(Schema):
+    accounts: list[Account] = Field(min_length=1, max_length=500)
+    domains: dict[str, set[str]]
+    audit_key: str = Field(pattern=r"^[a-f0-9]{64}$", repr=False)
+    hosts: list[str] = Field(
+        default_factory=lambda: ["127.0.0.1", "localhost"], min_length=1
+    )
+
+    @model_validator(mode="after")
+    def check(self):
+        if any("*" in host for host in self.hosts) or len(
+            {x.key_hash for x in self.accounts}
+        ) != len(self.accounts):
+            raise ValueError("不可使用萬用主機或重複的使用者憑證。")
+        if len({(x.tenant, x.name.casefold()) for x in self.accounts}) != len(
+            self.accounts
+        ):
+            raise ValueError("同一工作區不可重複設定同一帳號。")
+        if any(
+            x.tenant not in self.domains or "example.org" in self.domains[x.tenant]
+            for x in self.accounts
+        ):
+            raise ValueError("必須指定研究資料網域，示範網域不得用於正式資料。")
+        return self
+
+
+def initialize(folder):
+    """Provision local evaluation accounts once. Do not print bearer credentials."""
+    folder = Path(folder)
+    folder.mkdir(mode=0o700, parents=True, exist_ok=False)
+    tokens = {role: secrets.token_urlsafe(32) for role in ROLES}
+    cfg = {
+        "audit_key": secrets.token_hex(32),
+        "domains": {"pilot": sorted(ALLOWED)},
+        "accounts": [
+            {
+                "name": r,
+                "tenant": "pilot",
+                "role": r,
+                "key_hash": hashlib.sha256(token.encode()).hexdigest(),
+            }
+            for r, token in tokens.items()
+        ],
+    }
+    for file, data in (("settings.json", cfg), ("onboarding.json", tokens)):
+        with os.fdopen(
+            os.open(folder / file, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w"
+        ) as handle:
+            json.dump(data, handle, indent=2)
+
+
+def _actor(auth, settings):
+    if len(auth) != 1 or not auth[0].startswith("Bearer "):
+        raise Failure(401, "請使用工作區憑證。")
+    candidate = hashlib.sha256(auth[0][7:].encode()).hexdigest()
+    found = None
+    for a in settings.accounts:
+        if hmac.compare_digest(a.key_hash, candidate) and not a.disabled:
+            found = Actor(a.tenant, a.name, a.role)
+    if found is None:
+        raise Failure(401, "工作區憑證無效。")
+    return found
+
+
+def _user(request: Request):
+    return request.state.actor
+
+
+USER = Depends(_user)
+
+
+def _error(code, msg):
+    return JSONResponse({"detail": msg}, status_code=code)
+
+
+def create_app(config: Settings, db_path):
+    store = Ledger(db_path, bytes.fromhex(config.audit_key), config.domains)
+    app = FastAPI(
+        title="Hypogen Analyst Desk", docs_url=None, redoc_url=None, openapi_url=None
+    )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=config.hosts)
+
+    @app.middleware("http")
+    async def boundary(request, call_next):
+        try:
+            if request.url.path not in (
+                "/",
+                "/desk.js",
+                "/desk.css",
+                "/favicon.svg",
+                "/health",
+            ):
+                request.state.actor = _actor(
+                    request.headers.getlist("authorization"), config
+                )
+            if request.method not in ("GET", "POST", "HEAD"):
+                raise Failure(405, "方法不支援。")
+            if request.method == "POST":
+                size = request.headers.get("content-length", "")
+                if (
+                    not size.isdecimal()
+                    or "transfer-encoding" in request.headers
+                    or len(size) > 7
+                    or int(size) > 262144
+                ):
+                    raise Failure(413, "請使用 256 KiB 以內的 JSON 文件。")
+                if (
+                    request.headers.get("content-type", "").split(";")[0].lower()
+                    != "application/json"
+                ):
+                    raise Failure(415, "只接受 JSON。")
+            response = await call_next(request)
+        except Failure as exc:
+            response = _error(exc.code, exc.message)
+        response.headers.update(
+            {
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+                "Referrer-Policy": "no-referrer",
+                "X-Frame-Options": "DENY",
+                "Content-Security-Policy": "default-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+            }
+        )
+        return response
+
+    @app.exception_handler(Failure)
+    async def expected(request, exc):
+        return _error(exc.code, exc.message)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid(request, exc):
+        # Avoid echoing the packet, credentials or arbitrary user-controlled values.
+        issue = exc.errors()[0]
+        field = ".".join(
+            str(x)
+            for x in issue["loc"][:6]
+            if isinstance(x, (str, int)) and str(x).isascii()
+        )[:90]
+        return _error(422, "資料驗證失敗，請核對 " + field + "。" + issue["msg"][:150])
+
+    @app.exception_handler(ValueError)
+    async def invalid_numbers(request, exc):
+        return _error(422, "請核對財報、來源及口徑。" + str(exc)[:120])
+
+    @app.exception_handler(sqlite3.OperationalError)
+    async def busy(request, exc):
+        return _error(503, "儲存服務暫時無法使用，請沿用原請求識別碼重試。")
+
+    @app.get("/")
+    def home():
+        return FileResponse(WEB / "index.html")
+
+    @app.get("/desk.js")
+    def script():
+        return FileResponse(WEB / "desk.js", media_type="text/javascript")
+
+    @app.get("/desk.css")
+    def styles():
+        return FileResponse(WEB / "desk.css", media_type="text/css")
+
+    @app.get("/favicon.svg")
+    def icon():
+        return FileResponse(WEB / "favicon.svg", media_type="image/svg+xml")
+
+    @app.get("/health")
+    def health():
+        with store.transaction() as db:
+            db.execute("SELECT seq FROM journal LIMIT 1").fetchone()
+        return {"ok": True}
+
+    @app.get("/api/me")
+    def me(user=USER):
+        return {
+            "workspace": user.tenant,
+            "name": user.name,
+            "role": user.role,
+            "domains": sorted(config.domains[user.tenant]),
+        }
+
+    @app.get("/api/sample")
+    def sample():
+        return {"submission": example(), "settlement": actual_example()}
+
+    @app.get("/api/intake/template")
+    def template(user=USER):
+        require(user, "analyst")
+        return {"csv_text": intake.template()}
+
+    @app.post("/api/intake")
+    def reconcile(upload: intake.Upload, user=USER):
+        require(user, "analyst")
+        origin, data, _, proof = intake.convert(upload.csv_text)
+        draft = Submission(
+            origin=origin,
+            data=data,
+            request_id="csv-preview-only",
+            intake_csv=upload.csv_text,
+        )
+        store._inputs(user, draft)
+        return {
+            "submission": draft.model_dump(
+                mode="json", exclude={"request_id", "parent"}
+            ),
+            "audit": proof,
+        }
+
+    @app.get("/api/records")
+    def records(
+        user=USER,
+        offset: int = Query(0, ge=0),
+        limit: int = Query(50, ge=1, le=100),
+    ):
+        return store.listing(user, limit, offset)
+
+    @app.post("/api/records")
+    def create(request: Request, payload: Submission, user=USER):
+        require(user, "analyst")
+        return store.create(user, payload, request.headers.get("x-preview-digest"))
+
+    @app.post("/api/preview")
+    def preview(payload: Submission, user=USER):
+        return store.preview(user, payload)
+
+    @app.get("/api/records/{ticket}")
+    def detail(ticket: str, user=USER):
+        return store.detail(user, ticket)
+
+    @app.post("/api/records/{ticket}/decision")
+    def decide(ticket: str, payload: Decision, user=USER):
+        return store.decide(user, ticket, payload)
+
+    @app.post("/api/records/{ticket}/settlement")
+    def settle(ticket: str, payload: Settlement, user=USER):
+        return store.settle(user, ticket, payload)
+
+    return app

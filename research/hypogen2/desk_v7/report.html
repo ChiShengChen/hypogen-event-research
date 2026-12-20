@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hypogen Desk V7 ｜ 盈虧轉折</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f2f5f3;color:#14343b;font:15px/1.65 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1140px;margin:auto;padding:22px}header{background:#10323a;color:#f6f9f5;padding:26px;border-radius:16px}small{letter-spacing:2px;color:#84e2c9;font-weight:700}h1{font-size:clamp(26px,4vw,43px);margin:12px 0 2px;line-height:1.28}h2{font-size:19px;margin:0 0 12px}header p{color:#d2e6e4;margin-bottom:4px}section,article{background:white;padding:20px;margin:14px 0;border:1px solid #d9e2df;border-radius:14px;min-width:0}.controls,.cards{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cards{display:grid;grid-template-columns:repeat(3,1fr)}article{margin:0;border-top:4px solid #147b70}article b{display:block;font-size:26px}select,input,button{background:#fff;color:#133f44;padding:9px;border:1px solid #bbcfc9;border-radius:7px;font:inherit;max-width:100%}button{background:#086858;color:white;cursor:pointer}p,summary{margin:9px 0;color:#506970}summary{font-weight:bold;cursor:pointer}.scroll{overflow:auto;max-height:480px}table{width:100%;font-size:14px;border-spacing:0;white-space:nowrap;text-align:right}th,td{padding:9px 12px;border-bottom:1px solid #e2eae7}th{position:sticky;top:0;background:#e8f0ee;color:#3a5c60}td:first-child,th:first-child{text-align:left}tr.focus{background:#dcf5ec;font-weight:700}.warn{color:#a7491a}.on{color:#06725e;font-weight:bold}tr:hover{background:#f2f6f4}@media(max-width:670px){main{padding:10px}section,header,article{padding:14px}.cards{grid-template-columns:1fr}article b{display:inline;margin-left:12px;font-size:21px}article p{margin:0}label{max-width:100%}}
+</style><main>
+<header><small>HYPOGEN　/　DESK 07　　 2026 Q2 – Q3</small><h1>盈虧轉折覆核</h1><p>主測試未達升級門檻。每季覆核前 20% 時，V7 少抓 1 次轉盈、多抓 2 次轉虧，誤報增加 6 次。正式流程維持原篩查。</p></header>
+<section><div class="controls"><label>樣本　<select id="sample"><option value="main">主測試 · C + D</option><option value="C">未參與擬合 · C</option><option value="strict">嚴格查核 · 重新訓練</option><option value="observed">僅已結案 · 事後重排</option></select></label><label>每季名額　<select id="budget"><option>10</option><option selected>20</option><option>30</option></select> %</label></div><p id="info"></p></section>
+<div class="cards" id="cards"></div>
+<section><h2>同名額比較</h2><div class="scroll" id="stats"></div><p>每季依兩方向合計人數向上取整。原篩查先排已觸發者，再按 V4 距損平線的方向及距離補滿。原篩查棄判仍占名額，排除於命中和誤報之外。未結與棄判可重疊。誤報率以所有已知未翻轉案件為分母。</p><details><summary>檢查棄判與名單涵蓋量</summary><div id="more"></div></details></section>
+<section><h2>逐筆覆核</h2><div class="controls"><select aria-label="名單" id="filter"><option value="diff">兩份名單有分歧</option><option value="v7">V7 入選</option><option value="miss">V7 漏報</option><option value="fp">V7 誤報</option><option value="all">全部案件</option></select><select aria-label="季度" id="time"><option value="">兩季</option><option>2026Q2</option><option>2026Q3</option></select><select aria-label="方向" id="side"><option value="">兩方向</option><option value="to_profit">轉盈</option><option value="to_loss">轉虧</option></select><input id="search" placeholder="公司代號" aria-label="公司代號" size="9"><button id="save">匯出 CSV</button></div><p id="count"></p><div id="queue" class="scroll"></div></section>
+<section><h2>分數校準與不確定性</h2><p id="cal"></p><div id="bins" class="scroll"></div><p id="ci"></p><details><summary>資料與驗收規則</summary><p>以 D 組截至 2025Q4 的已結資料訓練 L2 邏輯迴歸。用最近四季報表、當季前兩月營收、原篩查、V4 與 V6 的損平距離估計翻轉分數。無訂單及庫存資料。前季 EPS 四捨五入為零時另列，當季為零不算翻轉。嚴格查核要求 C 組完整損益表，D 組排除券商 EPS 衝突。僅已結案重排會用到事後資訊。</p><p>主門檻要求轉盈召回提高至少 10 個百分點、轉虧召回不降、整體誤報率不增。只觀察兩季，資料缺漏集中於 C 組，原始公告時點未完全驗證。V6 研究已看過彙整結果，這是歷史回放。分數只供排序。</p></details></section>
+</main><script>
+const data=__RESULTS__, el=id=>document.getElementById(id),val=id=>el(id).value,pct=n=>n==null?'—':(100*n).toFixed(1)+'%',fraction=m=>m.tp+' / '+m.positive;
+const names={screen:'原篩查排序',v4:'V4 點估',v6:'V6 點估',union:'原篩查 ∪ V4',v7:'V7 共用模型',split:'分方向模型',no_signal:'移除篩查',no_eps:'移除點估距離',no_cost:'移除成本及調整'};
+function table(id,headers,rows){el(id).innerHTML='<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[0]===names.v7?'focus':'')+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+let csv;
+function draw(){
+const s=data[val('sample')],b=+val('budget'),m=s.stats[b],v=m.v7,o=m.screen,a=v.all,c=s.calibration;
+el('info').textContent='訓練 '+s.training+' 筆　·　可排名 '+a.n+' 筆　·　另列上季零 '+s.zero+' 筆　·　缺實績 '+(a.n-a.positive-a.negative)+' 筆　·　共覆核 '+a.picks+' 筆';
+el('cards').innerHTML=[['轉盈召回','to_profit','recall'],['轉虧召回','to_loss','recall'],['整體誤報率','all','fpr']].map(([title,k,f])=>{let d=100*(v[k][f]-o[k][f]);return '<article>'+title+'<b>'+pct(o[k][f])+' → '+pct(v[k][f])+'</b><p class="'+((f==='fpr'?d>0:d<0)?'warn':'on')+'">V7 相對原篩查 '+(d>0?'+':'')+d.toFixed(1)+' 個百分點</p></article>'}).join('');
+table('stats',['方法','轉盈','轉虧','命中','漏報','誤報','誤報率','精確率','棄判','未結'],Object.entries(m).map(([k,r])=>[names[k],fraction(r.to_profit),fraction(r.to_loss),r.all.tp,r.all.miss,r.all.fp,pct(r.all.fpr),pct(r.all.precision),r.all.abstained,r.all.pending]));
+table('more',['方法及方向','名額','含棄判的翻轉','含棄判的未翻轉','有效命中','漏報','誤報','誤報率','棄判','未結'],['screen','v7'].flatMap(k=>['to_profit','to_loss'].map(d=>{let x=m[k][d];return [names[k]+(d==='to_profit'?' · 轉盈':' · 轉虧'),x.picks,x.covered_turns,x.covered_flat,x.tp,x.miss,x.fp,pct(x.fpr),x.abstained,x.pending]})));
+el('cal').textContent='Brier 分數 '+c.brier.toFixed(4)+'　·　五組加權平均校準誤差 '+pct(c.ece)+'。僅計已結案，分組不受名額影響。';
+table('bins',['分數區間','已結案','平均分數 / 100','實際翻轉率'],c.bins.map(([j,n,p,y])=>[j*20+' – '+(j+1)*20,n,pct(p),pct(y)]));
+el('ci').textContent='固定 20% 名額與名單，按公司配對重抽 4,000 次。V7 減原篩查的 95% 區間（百分點）為 '+s.intervals.map((z,i)=>['轉盈召回','轉虧召回','誤報率'][i]+' '+(z?z.map(x=>(100*x).toFixed(1)).join(' 至 '):'—')).join('、')+'。';
+queue()}
+function queue(){
+const b=+val('budget'),take=(r,k)=>r.rank[k]<=Math.ceil(r.pool*b/100);
+let rows=data[val('sample')].rows.filter(r=>{let v=take(r,'v7'),o=take(r,'screen');return (!val('side')||r.direction===val('side'))&&(!val('time')||r.period===val('time'))&&r.code.includes(val('search').trim())&&({diff:v!==o,v7:v,miss:!v&&r.y===1,fp:v&&r.y===0,all:true})[val('filter')]}).sort((x,y)=>x.period.localeCompare(y.period)||x.rank.v7-y.rank.v7);
+el('count').textContent=rows.length+' 筆　·　✓ 代表占用名額。篩選不改變當季排名。';
+let h=['季度','代號','組別','方向','分數','V7 名次','原篩查名次','原始訊號','實績'],a=rows.map(r=>[r.period,r.code,r.g,r.direction==='to_profit'?'轉盈':'轉虧',(100*r.scores.v7).toFixed(1),...['v7','screen'].map(k=>(take(r,k)?'✓ ':'')+r.rank[k]),r.screen==null?'棄判':r.screen===r.direction?'觸發':'未觸發',r.y==null?'未結':r.y?'翻轉':'未翻轉']);
+table('queue',h,a);csv=[h,...a].map(r=>r.join(',')).join('\r\n')}
+el('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='V7-'+val('sample')+'-'+val('budget')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+for(const id of ['budget','sample'])el(id).onchange=draw;
+for(const id of ['time','filter','side','search'])el(id).oninput=queue;
+draw()
+</script></html>

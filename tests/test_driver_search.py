@@ -234,6 +234,16 @@ def test_release_reuse_and_redefinition():
     assert all(r["status"] == "overdue" for r in overdue["results"])
 
 
+def test_tw_earnings_links_to_both_workbenches(tmp_path):
+    with TestClient(create_app(Store(tmp_path / "navigation"))) as client:
+        page = client.get("/workbench/tw-earnings")
+        assert page.status_code == 200
+        assert 'id="analyst"' in page.text
+        for route in ("/workbench/analyst-numbers", "/workbench/drivers"):
+            assert f'href="{route}"' in page.text
+            assert client.get(route).status_code == 200
+
+
 def test_offline_workbench(tmp_path):
     with TestClient(create_app(Store(tmp_path / "drivers"))) as client:
         assert "/workbench/drivers" in client.get("/").text
