@@ -36,7 +36,33 @@ function download(data,name){
   const a=document.createElement("a");a.download=name+".json";a.href=url;a.click();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
+function cleanReaction(){
+  $("reaction-result").replaceChildren();
+  $("reaction-save").disabled=true;
+  $("reaction-save").onclick=null;
+}
+function resetReaction(){
+  $("reaction").open=false;$("reaction-input").value="";cleanReaction();
+}
+$("reaction-demo").onclick=()=>{
+  cleanReaction();$("reaction-input").value=pretty(sample.reaction);
+};
+$("reaction-input").oninput=cleanReaction;
+$("reaction-run").onclick=()=>run(async()=>{
+  cleanReaction();
+  const before=$("reaction-input").value,body=JSON.parse(before);
+  const report=await api("hypogen/v1/reaction",body);
+  if(!key||before!==$("reaction-input").value)return;
+  const side=report.direction===1?"跑贏":report.direction===-1?"落後":"不判方向";
+  $("reaction-result").textContent=report.code+" "+report.period+"　"+
+    (report.precision==="date"?"僅日期，敏感度測試":"已知公告時間")+"　"+
+    "相對加權指數預測為「"+side+"」。EPS 變動項 "+fmt(report.eps_signal,4)+
+    "，公告前相對對數報酬 "+fmt(report.relative_runup,4)+"，方向分數 "+fmt(report.score,4)+"。分數不代表報酬率。";
+  $("reaction-save").disabled=false;
+  $("reaction-save").onclick=()=>download(body,"Hypogen-Reaction-"+report.code+"-"+report.period);
+});
 function logout(){
+  resetReaction();
   clearDraft();key="";user=sample=current=parent=null;offset=0;requestId="";
   for(const id of ["token","payload","import","csv"]) $(id).value="";
   for(const id of ["list","report","identity","domains","workspace","request"]) $(id).replaceChildren();
@@ -89,6 +115,7 @@ async function openRecord(id,focus=false){
   render(record);if(focus)focusPanel();
 }
 function compose(packet,prior=null){
+  resetReaction();$("reaction").hidden=!!prior;
   fail();parent=prior;requestId=crypto.randomUUID();
   $("request").textContent="送件編號 "+requestId.slice(0,8);
   $("compose-title").textContent=prior?"修訂退回案件":"建立季度預測";
@@ -208,6 +235,18 @@ function horizonCard(r){
     <p>${m.band?"價格壓力範圍 "+fmt(m.band[0])+" 至 "+fmt(m.band[1])+" 元。":"含非正 EPS 情境，停算價格範圍。"} 使用 ${m.months} 個歷史月份和 ${m.peers} 家同業。</p></details>`:`<p>${labels[m.status]||"缺少估值資料。"}</p>`}
     <p class="muted">僅為情境比較，無涵蓋率保證。正式覆核與對帳仍採單季原估。</p></section>`;
 }
+function repricingCard(r){
+  const a=r.repricing_v16,b=r.multiple_v17;
+  if(!a||!b)return "";
+  const title='<h3>V16–V17　十二個月股價試算</h3>';
+  const reasons={before_fit:"基準日早於 2024 年 6 月。",short_prior:"基準月以前需至少五個月的正本益比。",
+    no_shares:"缺可用股數。",loss:"過去四季合計 EPS 非正。",forecast_loss:"預估四季合計 EPS 非正。",
+    basis:"每股口徑不可比。",no_market:"未提供月底估值資料。"};
+  if(a.status!=="research")return title+'<p>'+esc(reasons[a.status]||"缺可比資料。")+"</p>";
+  return title+'<p>'+esc(a.due)+' 到期。V16 直接估計 '+fmt(a.price)+' 元（'+fmt(a.change*100)+'%）。</p>'+
+    '<p>V17 以 EPS '+fmt(b.estimated_eps,3)+' 元乘以動態本益比 '+fmt(b.dynamic_pe)+' 倍，得到 '+fmt(b.price)+' 元（'+fmt(b.change*100)+'%）。期初本益比為 '+fmt(b.spot_pe)+' 倍。</p>'+
+    '<p class="muted">僅調整 EPS 為 '+fmt(b.eps_only)+' 元，僅調整倍數為 '+fmt(b.pe_only)+' 元。歷史回放未超越原方向判斷，維持研究用途。</p>';
+}
 function advancedCard(r){
   const g=r.stopping_v13,t=r.transmission_v14,e=r.expectation_v15;
   if(!g||!t||!e)return "";
@@ -231,7 +270,7 @@ function advancedCard(r){
     '<p>'+(t.status==="no_event"?"未附帶來源的外部事件。":"找不到兩段內可達本公司的路徑。")+'</p>')+
     '<h3>V15　市場預期差</h3>'+market+(f?'<p>'+esc(e.year)+' 年 EPS 試算 '+fmt(f.model_eps,3)+' 元，含已公告 '+fmt(f.reported_eps,3)+' 元。'+
     (e.quote?esc(e.quote.analysts)+' 位分析師共識 '+fmt(f.consensus_eps,3)+' 元，差額 '+fmt(f.gap_eps,3)+' 元。':'沒有同年度、同口徑的共識。')+'</p>':'')+
-    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p></section>';
+    '<p class="muted">價格反推是假設情境。獲利差距無法直接推論股價方向。</p>'+repricingCard(r)+'</section>';
 }
 function researchCard(r){
   const g=r.graph_v11,v=r.guard_v10,q=r.acquisition_v12;
@@ -255,7 +294,7 @@ function researchCard(r){
   const trace=q.steps.map((s,i)=>'<p><b>'+(i+1)+'　'+esc(q.target)+' '+esc(s.name)+'</b>　'+(s.answer_pct==null?"缺資料":fmt(s.answer_pct)+'%')+
     '　EPS '+fmt(s.before_eps,3)+' → '+fmt(s.after_eps,3)+' 元</p>'+
     '<details><summary>這次為何先查這項</summary>'+s.options.map(o=>esc(o.name)+'　預期淨改善 '+fmt(o.net_gain,5)+' 元').join('<br>')+'</details>').join("");
-  return '<section class="step horizon"><small>Core 1.2　/　研究試算，不改正式預測</small>'+
+  return '<section class="step horizon"><small>Core '+esc(r.core_version||"1.2")+'　/　研究試算，不改正式預測</small>'+
     '<h3>V10　估值方向</h3><p>'+guard+'</p>'+
     '<h3>V11　影響獲利的假說</h3>'+
     (cases?'<p>以最近四季推估單季 EPS '+fmt(g.eps,3)+' 元。固定營收與股數，每次只改一項比率。展開各項可查看影響路徑，正負號表示同向或反向。</p>'+cases+'<p class="muted">'+esc(g.comparison_period)+' 對照財報　'+esc(g.published_at)+'　'+esc(g.source)+'</p>':'缺股數，暫停試算。')+

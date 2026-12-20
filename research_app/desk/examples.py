@@ -209,3 +209,36 @@ def integrated_example():
         "peers": {str(1100 + i): 12 + i for i in range(6)},
     }
     return sample
+
+
+def reaction_example():
+    from datetime import date, timedelta
+
+    ts = "2025-10-22T15:30:00+08:00"
+    days = [date.fromisoformat(ts[:10]) - timedelta(days=i) for i in range(35)]
+    sessions = [d for d in days if d.weekday() < 5][:21][::-1]
+    return {
+        "kind": "hypogen.reaction.v1",
+        "code": "0001",
+        "period": "2025Q3",
+        "eps_basis": "basic",
+        "eps": 2.1,
+        "source": "https://example.org/release",
+        "published_at": ts,
+        "obtained_at": ts,
+        "as_of": ts,
+        "precision": "time",
+        "prior": {
+            "code": "0001",
+            "period": "2024Q3",
+            "eps_basis": "basic",
+            "eps": 1.8,
+            "published": "2024-10-22",
+            "source": "https://example.org/prior",
+        },
+        "market_source": "https://example.org/closes",
+        "bars": [
+            {"date": d.isoformat(), "issuer": 98 + i / 10, "taiex": 20000 + i * 5}
+            for i, d in enumerate(sessions)
+        ],
+    }

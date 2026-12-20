@@ -18,7 +18,13 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from .. import analyst_core
 from ..schema import Schema
 from . import intake
-from .examples import actual_example, example, integrated_example, strategy_example
+from .examples import (
+    actual_example,
+    example,
+    integrated_example,
+    reaction_example,
+    strategy_example,
+)
 from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
 
 WEB = Path(__file__).resolve().parent / "web"
@@ -229,6 +235,7 @@ def create_app(config: Settings, db_path):
             "settlement": actual_example(),
             "strategy": strategy_example(),
             "integrated": integrated_example(),
+            "reaction": reaction_example(),
         }
 
     @app.get("/api/intake/template")
@@ -290,6 +297,20 @@ def create_app(config: Settings, db_path):
             if market.crosscheck:
                 store._validate_source(user, origin, market.crosscheck)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(analyst_core.reaction.PATH)
+    def post_release(
+        payload: analyst_core.reaction.ReactionRequest, response: Response, user=USER
+    ):
+        require(user, "analyst")
+        origin = (
+            "example"
+            if payload.source.startswith("https://example.org/")
+            else "research"
+        )
+        for link in (payload.source, payload.prior.source, payload.market_source):
+            store._validate_source(user, origin, link)
+        return analyst_core.reaction.endpoint(payload, response)
 
     @app.post("/api/preview")
     def preview(payload: Submission, user=USER):

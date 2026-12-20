@@ -121,6 +121,7 @@ def create_app(store=None, adapter=None):
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
 
+    app.post(analyst_core.reaction.PATH, tags=["Hypogen Core"])(analyst_core.reaction.endpoint)
     app.post(analyst_core.PATH, tags=["Hypogen Core"])(analyst_core.endpoint)
     app.include_router(tw_workbench.router)
     app.include_router(driver_lab.router)

@@ -1,6 +1,6 @@
-# Hypogen Core v1.2 共用財報 API
+# Hypogen Core v1.3 共用財報 API
 
-Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V15 分開管理。
+Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V18 分開管理。
 
 ## 用合成案例驗證
 
@@ -53,9 +53,9 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `driverEvidence` | 實際採用的證據，包含原有和追加兩部分。 |
 | `research` | `rechecks` 記錄每次查證前後的 EPS 與解釋，`unused` 僅列未查的欄位名。V6 毛利率試算、V7 轉折排序與 V8 查證建議保留為研究結果。 |
 
-### Core 1.2 研究欄位
+### Core 1.3 研究欄位
 
-`research.core_version` 為 `"1.2"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
+`research.core_version` 為 `"1.3"`，原路徑與 v1 結構保留。[試驗與限制](../research/hypogen2/desk_v12/README.md) 說明為何維持原本的核准、校準、前瞻與對帳流程。
 
 | research 欄位 | 解讀 |
 | --- | --- |
@@ -66,6 +66,10 @@ print([step["field"] for step in local["research"]["rechecks"]])
 | `stopping_v13` | 本案策略、是否進入第二步及其校準公司數、估計改善與保守值。實際步驟共用 acquisition_v12，不重複消耗額度。 |
 | `transmission_v14` | 一或兩段傳導、來源、到達日及條件式營收與 EPS 變動。不可累加。 |
 | `expectation_v15` | rolling 的四季隱含門檻與 fiscal 的當年度 EPS。無市場資料仍可比較當年度共識。 |
+| `repricing_v16` | 十二個月後的情境價 price、相對期初變化 change 與到期月份 due。 |
+| `multiple_v17` | estimated_eps 乘 dynamic_pe 為聯合情境價。eps_only 與 pe_only 分別固定期初倍數與過去四季 EPS。 |
+
+V16、V17 讀取原有 pricing。只使用基準月前十一個月內至少五筆正本益比。預測的基準月需在 2024 年 6 月或之後。兩者要求股數可用、EPS 正值、每股口徑可比。缺資料時只回傳 status 與 published。詳見[回放方法及結果](../research/hypogen2/desk_v18/README.md)。
 
 V12 沿用 V7 適用範圍。限 2026Q2 起、當季前兩個月營收齊備、股數可用、上季 EPS 非零及無額外指引或營運證據的適用案件。V8 在此 API 只重用已取得的比率。若 V8 選到的比率未查，狀態為 `deferred`。V11 與 V12 用獨立四季起算，可能與原單季模型使用較長歷史的結果不同。
 
@@ -112,3 +116,22 @@ for key in ("stopping_v13", "transmission_v14", "expectation_v15"):
 python -m pytest -q tests/test_analyst_core.py tests/test_analyst_desk.py tests/test_desk_shadow.py tests/test_desk_v7.py tests/test_desk_v8.py tests/test_desk_v9.py tests/test_desk_v12.py tests/test_desk_v15.py
 python -m research_app.desk.schemas
 ```
+
+
+## 獨立的盤後端點
+
+研究服務與 Desk 都支援 `POST /api/hypogen/v1/reaction`。Desk 需要分析師權限，沿用工作區允許的來源網域。請勿把事件混入 analyst，也勿傳入案件紀錄、未來成交價或結算資料。兩個端點不互讀，盤後試算不寫入工作區。
+
+```python
+from research_app.desk.examples import reaction_example
+from research_app.desk.reaction import ReactionRequest, forecast
+
+payload = reaction_example()
+report = forecast(ReactionRequest.model_validate(payload))
+print(report["score"], report["direction"])
+```
+
+- `kind` 固定為 `hypogen.reaction.v1`。code、period、eps_basis、eps、source 表示本次公告。prior 需含同公司、同口徑、去年同期的相同欄位及 published 日期。
+- published_at、obtained_at、as_of 須為同一台北交易日的 +08:00 時間，依序不得倒置，最早須晚於 13:30，最遲不得晚於現在。precision 為 time 或 date，僅知日期時使用 23:59:59，status 為 sensitivity。
+- market_source 提供行情來源。bars 依序為截至公告當日的 21 筆 date、issuer 與 taiex，兩種收盤價皆須為正。來源須使用 HTTPS。呼叫端須核實來源、除權息及交易日完整性，試算不連線。
+- direction 為 1、−1 或 null，分別指次日開盤至第五個交易日收盤的報酬高於指數、低於指數或不判斷。score 是方向分數，不代表預期報酬或機率。估計結果固定 published=false。

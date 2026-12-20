@@ -14,11 +14,13 @@ from .desk import (
     expectation,
     horizon,
     inquiry,
+    repricing,
     shadow,
     strategy,
     transmission,
     turns,
 )
+from .desk import reaction as reaction
 from .schema import Schema
 
 PATH = "/api/hypogen/v1/analyst"
@@ -125,7 +127,7 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
         "unused": sorted(pending),
     }
     research["turn_v7"] = turns.review(current, report | research)
-    research["core_version"] = "1.2"
+    research["core_version"] = "1.3"
     options = request.research_options or transmission.Options()
     research["horizon_v9"] = horizon.review(current, report | research, request.pricing)
     research["guard_v10"] = strategy.guard(research["horizon_v9"].get("valuation"))
@@ -150,6 +152,9 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
     )
     research["expectation_v15"] = expectation.review(
         current.packet, research["horizon_v9"], options.consensus
+    )
+    research["repricing_v16"], research["multiple_v17"] = repricing.review(
+        research["horizon_v9"], request.pricing
     )
     # V8 only consumes receipts already opened, never a second budget.
     research["inquiry_v8"] = inquiry.review(

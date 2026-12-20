@@ -149,3 +149,25 @@ def test_desk_rejects_unapproved_extra_sources(desk, item):
     assert client.post(core.PATH, json=payload, headers=keys["analyst"]).status_code == 422
     assert client.post("/api/preview", json={**raw,"request_id":"advanced-sources-15"},
                        headers=keys["analyst"]).status_code == 422
+
+
+def test_reaction_separate_role_and_source_checks(research, desk):
+    from research_app.desk.examples import reaction_example
+    payload = reaction_example()
+    client, keys = desk
+    path = core.reaction.PATH
+    expected = research.post(path, json=payload)
+    assert expected.status_code == 200
+    assert expected.headers["cache-control"] == "no-store"
+    assert research.post(core.PATH, json=payload).status_code == 422
+    assert research.post(path, json=case()).status_code == 422
+    assert client.post(path, json=payload).status_code == 401
+    for role in ("reader", "reviewer"):
+        assert client.post(path, json=payload, headers=keys[role]).status_code == 403
+    client.headers.update(keys["analyst"])
+    assert client.post(path, json=payload).json() == expected.json()
+    for field in ("source", "market_source"):
+        assert client.post(path, json=payload | {field: "https://untrusted.example/x"}).status_code == 422
+    payload["prior"]["source"] = "https://untrusted.example/eps"
+    assert client.post(path, json=payload).status_code == 422
+    assert client.get("/api/records").json() == []
