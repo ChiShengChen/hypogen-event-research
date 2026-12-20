@@ -1,5 +1,6 @@
 // These local comparisons never create a paid query or call a model.
-const labels = { local: "原重建", scope: "改變結算方式", grammar: "從欄位推導" };
+const labels = { local: "原重建", scope: "改變結算方式", grammar: "從欄位推導",
+  clause: "組合計價條件", splice: "重組原式片段" };
 
 function display(parent, ui, result) {
   const { node, fields, fold, note } = ui;
@@ -7,12 +8,21 @@ function display(parent, ui, result) {
     note("檢查 " + result.programs + " 個生成算式，含保留提案共找到 " +
       result.distinct + " 種試算結果。" + (result.capped ? "已達搜尋或保留上限。" : "")),
     note(result.notice));
+  if (result.ranking) {
+    const r = result.ranking;
+    const audit = fold(parent, "查看首選依據與原版結果");
+    audit.append(note("新搜尋增加 " + r.additional + " 種不同的試算結果。排序使用過去合成公告學到的權重，分數無法解讀為正確機率。"));
+    if (r.reason) audit.append(note(r.reason));
+    if (r.previous.length) {
+      audit.append(fields(r.previous.map((f,i) => ["原版假說 " + (i+1), f])));
+    } else audit.append(note("原版沒有找到符合金額的假說。"));
+  }
   if (!result.proposals.length) {
     parent.append(node("p", "目前找不到相符假說。請核對欄位、金額及有無未列的計價條件。"));
     return;
   }
   for (const [i, item] of result.proposals.entries()) {
-    parent.append(node("p", "假說 " + (i + 1) + " · " + labels[item.origin]),
+    parent.append(node("p", (i ? "第二選擇" : "首選假說") + " · " + labels[item.origin]),
       node("strong", item.explanation),
       fields([["試算公式", item.formula], ["各批試算（元）", item.amounts.join("、")]]));
   }
@@ -29,7 +39,7 @@ export async function recover(parent, url, ui, session) {
   const card = ui.box(parent, "contrast-side");
   card.append(ui.note("正在依已取得的金額推導相容假說…"));
   try {
-    const result = await ui.request(url + "/synthesize", { session });
+    const result = await ui.request(url + "/synthesize?strategy=composition", { session });
     display(card, ui, result);
   } catch (e) { ui.error(card, e); }
 }
@@ -75,7 +85,7 @@ export function fromBills(form, url, ui, busy, readRows) {
       }
       for (const b of bills) b.amount = totals.get(b.id);
       feedback.replaceChildren(note("正在比較逐列與整期算法…"));
-      display(feedback, ui, await request(url + "/synthesize", { fields, bills }));
+      display(feedback, ui, await request(url + "/synthesize?strategy=composition", { fields, bills }));
     } catch (e) { error(feedback, e); }
     finally { busy(false); }
   });

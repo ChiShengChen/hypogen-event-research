@@ -332,8 +332,9 @@ def create_app(store=None, adapter=None):
 
     @app.post(unified_path + "/receipts/synthesize")
     def receipt_synthesize(id: str, v: int, body: receipt_induction.Evidence | receipt_induction.Recovery,
-                           db: Annotated[Store, Depends(storage)]):
-        return receipt_induction.inspect(db.revision(id, v), body)
+                           db: Annotated[Store, Depends(storage)],
+                           strategy: Literal["classic", "composition"] = "classic"):
+        return receipt_induction.inspect(db.revision(id, v), body, compose=strategy == "composition")
 
     @app.post(unified_path + "/receipts/rebuild")
     def receipt_rebuild_candidates(id: str, v: int, body: receipt_probe.Joint | receipt_rebuild.Request, db: Annotated[Store, Depends(storage)]):

@@ -3,6 +3,7 @@
 from pydantic import Field
 
 from . import contrast
+from . import receipt_composition as composition
 from . import receipt_free_rebuild as free
 from . import receipt_inquiry as live
 from . import receipt_probe as probe
@@ -99,23 +100,141 @@ def example(fields, trees):
     return min(candidates, key=lambda x: len(x["rows"]), default=None)
 
 
-def inspect(report, body):
+def _terms(t, labels):
+    """Render common row-level pricing and threshold clauses without nested brackets."""
+    if t.op != "SUM":
+        return wording(t, labels)
+
+    def phrase(x):
+        if not x.args:
+            return "「" + labels[x.op] + "」"
+        if x.op == "POS" and x.args[0].op == "-":
+            a, b = x.args[0].args
+            return f"{phrase(a)}超過{phrase(b)}的部分"
+        if x.op in ("MIN", "MAX"):
+            a, b = x.args
+            kind = "較低" if x.op == "MIN" else "較高"
+            return f"{phrase(a)}與{phrase(b)}中的{kind}值"
+        if x.op == "*" and all(n.op not in ("GE", "GT") for n in x.args):
+            a, b = x.args
+            return f"{phrase(a)}乘以{phrase(b)}"
+        if x.op in ("GE", "GT"):
+            a, b, value = x.args
+            operator = "大於或等於" if x.op == "GE" else "大於"
+            return f"若{phrase(a)}{operator}{phrase(b)}，計入{phrase(value)}，否則計零"
+        return wording(x, labels)
+
+    row = t.args[0]
+    if row.op == "+":
+        return (
+            "逐列計算以下兩項並加總。第一項為"
+            + phrase(row.args[0])
+            + "。第二項為"
+            + phrase(row.args[1])
+            + "。"
+        )
+    return "逐列計算後加總。每列按以下方式計算。" + phrase(row) + "。"
+
+
+def _reason(selected, task):
+    if len(selected) < 2:
+        return "只有一個保留的試案，其他可能的解釋仍待查證。" if selected else ""
+    first, second = (x["features"] for x in selected)
+    weights = composition.parameters()[task]
+    # Group additive contributions to the actual difference, not probabilities.
+    labels = {
+        "彙總層級與計費方式": (
+            "root_sum",
+            "root_peak",
+            "rollups",
+            "peaks",
+            "total_rate",
+        ),
+        "欄位涵蓋與重複使用": (
+            "complete",
+            "missing",
+            "reused",
+            "novel_repeat",
+            "gate_reuse",
+        ),
+        "門檻、上下限和運算項數": ("caps", "comparisons", "floor", "nodes", "product"),
+        "生成來源與原始順位": (
+            "routes",
+            "local",
+            "grammar",
+            "splice",
+            "clause",
+            "scope",
+            "first",
+            "second",
+        ),
+        "與原候選的結構相似度": (
+            "delta",
+            "near",
+            "far",
+            "total",
+            "new_ops",
+            "new_parts",
+            "excess",
+            "shared",
+            "same_root",
+        ),
+    }
+    contributions = {
+        label: sum(weights[k] * (first[k] - second[k]) for k in keys if k in weights)
+        for label, keys in labels.items()
+    }
+    if not sum(contributions.values()):
+        return "兩式分數相同，依生成時的順序顯示。"
+    return (
+        "相較第二式，首選加分最多的項目是「"
+        + max(contributions, key=contributions.get)
+        + "」。"
+    )
+
+
+def inspect(report, body, *, compose=False):
+    options = {}
     if isinstance(body, Evidence):
+        task = "fields"
         fields = body.fields
         known = observed(report, body)
-        result = synthesis.search(fields, known)
     else:
+        task = "recovery"
         game, known = free._prepare(report, body.session)
         fields = game.p.fields
         _, local = repair.propose(report, game, known)
-        result = synthesis.search(
-            fields, known, references=list(game.trees.values()), incumbents=local
-        )
+        options = {"references": list(game.trees.values()), "incumbents": local}
+    metadata = {}
+    if compose:
+        pool = composition.expand(fields, known, **options)
+        selected = composition.ranked(pool, task)
+        formulas = [x["formula"] for x in selected]
+        origins = [
+            next(
+                k
+                for k in ("local", "scope", "grammar", "clause", "splice")
+                if k in x["sources"]
+            )
+            for x in selected
+        ]
+        programs = pool.prior.programs + pool.examined
+        capped = pool.prior.truncated or pool.capped
+        distinct = len(pool.rows)
+        metadata["ranking"] = {
+            "previous": pool.prior.selected,
+            "additional": distinct - pool.previous,
+            "reason": _reason(selected, task),
+        }
+    else:
+        result = synthesis.search(fields, known, **options)
+        formulas, origins = result.selected, result.origins
+        programs, capped, distinct = result.programs, result.truncated, len(result.pool)
     cols = synthesis.columns(fields)
     names = {f.symbol: f.label for f in fields}
     trees = []
     proposals = []
-    for f, source in zip(result.selected, result.origins, strict=True):
+    for f, source in zip(formulas, origins, strict=True):
         tree = live.math.parse(f, cols)
         amounts = [live.math.evaluate(tree, r) for r, _ in known]
         if tree.unit != synthesis.MONEY or amounts != [v for _, v in known]:
@@ -125,15 +244,16 @@ def inspect(report, body):
             {
                 "formula": f,
                 "origin": source,
-                "explanation": wording(tree, names),
+                "explanation": _terms(tree, names) if compose else wording(tree, names),
                 "amounts": [live.exact(v) for v in amounts],
             }
         )
     return {
         "state": "review" if proposals else "no_fit",
-        "programs": result.programs,
-        "distinct": len(result.pool),
-        "capped": result.truncated,
+        **metadata,
+        "programs": programs,
+        "distinct": distinct,
+        "capped": capped,
         "proposals": proposals,
         "example": example(fields, trees),
         "notice": "僅在目前明細上吻合，仍應核對合約原文與適用期間。搜尋有上限，不會寫入原清單。",

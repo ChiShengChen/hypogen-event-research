@@ -1,4 +1,4 @@
-import { recover } from "./receipt-synthesis.js?v=1";
+import { recover } from "./receipt-synthesis.js?v=2";
 
 // Revised hypotheses stay separate from the frozen proposal and paid receipts.
 export async function rebuild(parent, url, ui, original, busy, prefix, meter) {
@@ -52,15 +52,17 @@ export async function rebuild(parent, url, ui, original, busy, prefix, meter) {
     const session = {...original, followup};
     const result = await request(path, session);
     meter.textContent = "已用 " + result.spent + " 點 · 剩 " + result.remaining + " 點 · 還可問 " + result.attempts_left + " 次";
-    content.replaceChildren(node("h3", "重建可能的結算條款"), note(result.notice),
-      note("本機檢查 " + result.examined + " 個算式，找到 " + result.distinct + " 種符合回覆的試算結果。最多列出兩種。"));
-    if (result.state === "no_fit") content.append(node("strong", "未找到符合金額的算式，請再核對合約或自由補提。"));
+    content.replaceChildren(node("h3", "重建可能的結算條款"));
+    await recover(content, url, ui, session);
+    const originalList = fold(content, "查看局部改寫與覆核編號");
+    originalList.append(note(result.notice), note("局部改寫檢查 " + result.examined +
+      " 個算式，留下 " + result.distinct + " 種試算結果。R 編號只供覆核，不代表新版順位。"));
     for (const [id,c] of Object.entries(result.suggestions)) {
-      content.append(fields([[id + " · 由 " + c.origin + " 改寫", c.change], ["試算公式", c.formula]]));
+      originalList.append(fields([[id + " · 由 " + c.origin + " 改寫", c.change], ["試算公式", c.formula]]));
     }
     if (result.next) {
       const q = result.next;
-      const verify = fold(content, "區分兩個新試案 · 用 " + q.cost + " 點");
+      const verify = fold(content, "區分局部改寫 R1 和 R2 · 用 " + q.cost + " 點");
       verify.append(node("p", q.question),note("這是選用的核對，不套用原選題的資訊成本門檻。"));
       const reveal = fold(verify, "回覆後再看 · 重建試算");
       reveal.append(fields(Object.entries(q.predictions).map(([k,v]) => [k, v + " 元"])));
@@ -85,8 +87,6 @@ export async function rebuild(parent, url, ui, original, busy, prefix, meter) {
           r.fits.length ? "仍相符的試案 " + r.fits.join("、") + "，請查合約原文。" : "兩個試案都不符，請回到原文查證。"));
       button(content, "修正新試案回覆", () => run(() => refresh()));
     }
-    const fits = result.reply ? result.reply.fits.length : Object.keys(result.suggestions).length;
-    if (fits < 2) await recover(content, url, ui, session);
     independent(session, ["no_fit","rejected"].includes(result.state));
   }
   content.append(note("正在本機搜尋符合已知金額的條款…"));

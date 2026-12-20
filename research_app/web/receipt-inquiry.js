@@ -1,6 +1,6 @@
-import { activeQuestions } from "./receipt-discrimination.js?v=6";
+import { activeQuestions } from "./receipt-discrimination.js?v=7";
 
-import { fromBills, recover } from "./receipt-synthesis.js?v=1";
+import { fromBills, recover } from "./receipt-synthesis.js?v=2";
 
 // The model can propose clauses. Only the stateless planner sees receipt inputs.
 const states = {
