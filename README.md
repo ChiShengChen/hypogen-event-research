@@ -2,6 +2,8 @@
 
 **一家公司接到更多訂單，這一季就會多賺錢嗎？** Hypogen 從公告提出幾種可以用資料區分的解釋，標出各自的證據、財務影響，以及什麼結果會改變判斷。研究員可以沿假說樹追問，或只改一個財務假設，查看損益差了多少。
 
+**[分析師研究台 V8 · 本機啟動](research_app/desk/README.md)** · [V5／V6 季報查核與 EPS](research/hypogen2/desk_v56/README.md) · [V7 盈虧轉折](research/hypogen2/desk_v7/README.md) · [V8 證據選查](research/hypogen2/desk_v8/README.md)。V8 在 396 筆已結歷史案件的 EPS 平均絕對誤差由 0.5036 降至 0.4924 元，改善只來自 D 組，誤報增加 2 次。研究試算不改正式預測或前瞻登錄。
+
 **[分析師研究台 V4 · 財報核對](research/hypogen2/analyst_v4/README.md)** · [匯入 CSV 與雙人覆核](research_app/desk/README.md)。修正正隆五季損益，補查歸母淨利和加權平均股數。可比較 EPS 由 46 增至 89／180 案。兩月條件下，原 46 案誤差由 0.642 增至 0.661 元，獨立篩查命中修正為 7／25。V3 舊結果僅供比對。
 
 **[分析師研究台 V3 · 更正前的歷史結果](research/hypogen2/analyst_v3/README.md)** · 分開試算、送審、核准和對帳，保留來源、量價反例及每一步的 EPS 變化。[啟動與復原手冊](research_app/desk/README.md)。新增 30 家 180 個歷史公司季，兩個月資料下只有 46 案可比 EPS，誤差從 0.661 降到 0.642 元。獨立篩查在 25 次翻轉中抓到 8 次，另有 7 次誤報，仍需人工覆核。

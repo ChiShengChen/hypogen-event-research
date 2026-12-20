@@ -227,8 +227,10 @@ def convert(text):
             raise ValueError(k + " 缺少對應月報。")
         total = sum(hist[m] for m in months)
         item["gap_m"] = item["revenue_m"] - total
-        if abs(item["gap_m"]) > max(5, 0.001 * total):
-            raise ValueError(k + " 月季營收超出容差，請核對期間與單位。")
+        item["monthly_total_m"] = total
+        item["limit_m"] = max(5, 0.001 * total)
+        if abs(item["gap_m"]) > item["limit_m"]:
+            raise ValueError(f"{k} 月季營收超出容差，月報合計 {total:,.3f}、季報 {item['revenue_m']:,.3f}、差額 {item['gap_m']:+,.3f}、容差 {item['limit_m']:,.3f} 百萬元。保留原數，請核對期間與單位。")
     try:
         request = tw.Request(
             brief=tw.Brief(target=target, event=event, history=hist),

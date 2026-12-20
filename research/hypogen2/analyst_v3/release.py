@@ -44,6 +44,11 @@ def files():
         "schemas",
         "server",
         "workflow",
+        "shadow",
+        "turns",
+        "turn_weights",
+        "inquiry",
+        "inquiry_weights",
     ):
         add(DESK / (name + ".py"))
     for name in ("index.html", "desk.css", "desk.js", "favicon.svg"):
