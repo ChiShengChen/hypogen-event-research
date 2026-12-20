@@ -21,6 +21,9 @@ def test_all_frozen_bytes_and_diagnostics():
     assert history["aggregate"]["n"] == 42
     assert history["aggregate"]["pair_hit"] == 23
     assert history["aggregate"]["direction_hit"] == 37
+    assert history["aggregate"]["always_up_hits"] == 38
+    assert history["aggregate"]["both_up_hits"] == 30
+    assert history["aggregate"]["by_actual_direction"]["down"] == {"n": 4, "hits": 2}
     assert history["known_failure"]["in_set"]
     assert history["known_failure"]["lead"] != history["known_failure"]["actual"]
 
@@ -175,7 +178,12 @@ def resolve_at(*rows, day="2027-02-01"):
 def test_pending_is_not_zero():
     report = resolve_at(day="2026-12-20")
     assert len(report["results"]) == 8
-    assert report["pairs"] == {"scheduled": 5, "n": 0, "hits": None}
+    assert report["pairs"] == {
+        "scheduled": 5,
+        "n": 0,
+        "hits": None,
+        "both_up_hits": None,
+    }
     assert all(p["errors"] is None for p in report["summary"].values())
     assert all(p["status"] == "pending" for p in report["results"])
 
@@ -187,7 +195,7 @@ def test_same_sales_different_explanation():
     report = resolve_at(row, make("mcd1"))
     assert report["summary"]["quarter_mape"]["errors"]["model"] == 0
     assert report["summary"]["monthly_mae_pp"]["n"] == 1
-    assert report["pairs"] == {"scheduled": 5, "n": 1, "hits": 0}
+    assert report["pairs"] == {"scheduled": 5, "n": 1, "hits": 0, "both_up_hits": 1}
     assert sum(x["status"] == "pending" for x in report["results"]) == 6
     assert resolve_at(make("eva1", factors_pct={"RPK": 2}))["pairs"]["n"] == 0
 

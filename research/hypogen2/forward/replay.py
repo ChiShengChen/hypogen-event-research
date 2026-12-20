@@ -75,10 +75,22 @@ def stats(rows):
         k: round(mean(abs(r[k] - r["target_pct"]) for r in valid), 4) if valid else None
         for k in ("forecast_pct", "direct_pct", "last_pct")
     }
+    by_direction = {}
+    for d, label in ((1, "up"), (0, "flat"), (-1, "down")):
+        group = [r for r in rows if sign(r["target_pct"]) == d]
+        by_direction[label] = {
+            "n": len(group),
+            "hits": sum(r["direction_hit"] for r in group),
+        }
     return {
         "n": n,
         "predicted": len(valid),
         "mae_pp": errors,
+        "always_up_hits": sum(r["target_pct"] > 0 for r in rows),
+        "both_up_hits": sum(
+            all(d == 1 for d in r["factor_actual"].values()) for r in rows
+        ),
+        "by_actual_direction": by_direction,
         **{
             k: sum(r[k] for r in rows)
             for k in (

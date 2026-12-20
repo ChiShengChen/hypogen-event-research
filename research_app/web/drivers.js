@@ -44,6 +44,7 @@ function renderRegister(data) {
   const url = "https://github.com/ChiShengChen/hypogen-event-research/blob/"+data.commit+"/research/hypogen2/forward/register.json";
   const book = group("section","",group("div","line",el("h2","前瞻預測清單"),link(url,"查看原始提交")));
   book.append(el("p","四份 12 月同店或部門收入、四份第四季合併營收。金額以新台幣百萬元表示，月度比較年增率，季度比較季增率。","muted"));
+  if (r.cases.every(c=>c.growth_pct>0)) book.append(el("p","八項總額都預測成長，方向成績將與全部看增完全相同。應優先核對估計金額、增幅與兩項因素。","note warn"));
   for (const c of r.cases) {
     const name = c.id==="eva1" ? "長榮客運" : c.id==="eva2" ? "長榮貨運" : c.issuer;
     const main = (c.unit==="TWD_m" ? money(c.value)+"　" : "")+pct(c.growth_pct);
@@ -62,7 +63,8 @@ function renderRegister(data) {
   $("history").append(group("section","",el("h2","歷史回放 · 不列入前瞻成績"),
     el("p","日本同店和長榮兩部門共 "+v.n+" 個月份。這些資料已公開，亦用於開發。"),
     group("div","metrics",metric("重建主要關係",v.found+"/"+v.n),metric("總額方向",v.direction_hit+"/"+v.n),metric("兩項因素全對",v.pair_hit+"/"+v.n)),
-    el("p","延用上期方向可答對 "+v.previous_pair_hit+" 組因素。按因素估計的平均誤差為 "+v.mae_pp.forecast_pct.toFixed(2)+" 個百分點，直接取總額年比中位數為 "+v.mae_pp.direct_pct.toFixed(2)+" 個百分點。","note warn")));
+    el("p","全部看增可答對 "+v.always_up_hits+" 案總額，兩個因素都猜升可答對 "+v.both_up_hits+" 案。實際總額下降的 "+v.by_actual_direction.down.n+" 案中，模型認出 "+v.by_actual_direction.down.hits+" 案。"),
+    el("p","沿用上期方向可答對 "+v.previous_pair_hit+" 組因素。按因素估計的平均誤差為 "+v.mae_pp.forecast_pct.toFixed(2)+" 個百分點，直接取總額年比中位數為 "+v.mae_pp.direct_pct.toFixed(2)+" 個百分點。","note warn")));
 }
 function renderTest(run) {
   const out=$("ideas"), t=run.test;

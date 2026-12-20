@@ -170,6 +170,9 @@ def resolve(batch, clock=None):
         ]
         summary[key] = {
             "n": len(reported),
+            "always_up_hits": sum(r["growth_pct"] > 0 for r in reported)
+            if reported
+            else None,
             "scheduled": sum(c["comparison"] == group for c in rows.values()),
             "hits": sum(r["direction_hit"] for r in reported) if reported else None,
             "errors": {
@@ -188,6 +191,13 @@ def resolve(batch, clock=None):
             "scheduled": sum(bool(c["expected"]) for c in rows.values()),
             "n": len(pairs),
             "hits": sum(pairs) if pairs else None,
+            "both_up_hits": sum(
+                all(d == 1 for d in r["factor_directions"].values())
+                for r in results
+                if r.get("pair_hit") is not None
+            )
+            if pairs
+            else None,
         },
         "results": results,
     }
