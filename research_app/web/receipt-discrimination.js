@@ -27,7 +27,7 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
   const jointPanel = box(form);
   jointPanel.hidden = true;
   const joint = check(jointPanel, prefix + "joint", "用一題三列檢查整期算法");
-  jointPanel.append(note("適合比較逐筆計算與整期結算。若能一次區分所有現有算法，會一次用完三點，未取得回覆也扣點。總點數與每題上限都需設為三，條件不合時會沿用分步追問。"));
+  jointPanel.append(note("適合比較逐筆計算與整期結算。若能一次區分所有現有算法，會一次用完三點，未取得回覆也扣點。總點數與每題上限都需設為三，條件不合時會沿用分步追問。若只剩一項，本機會再找一種也能算出相同金額的解讀。"));
   const options = fold(form, "追問預算、回覆機率及候選權重");
   options.append(note("修改設定會清空這組追問。回覆機率指能取得精確金額的機率，假設每次獨立。"));
   const controls = {};
@@ -87,12 +87,51 @@ export function activeQuestions(parent, url, ui, context, busy, verifyOnly = fal
       clear();
       start.hidden = true;
       const meter = render(data, replies);
+      if (data.joint && data.status === "singleton") {
+        await showRival({ ...session, design: "joint" }, meter);
+      }
       if (stress.checked && data.status === "conflict") {
         if (data.joint) session.design = "joint";
         await rebuild(output, url, ui, session, busy, prefix + "rebuild-", meter);
       }
     } catch (e) { error(issues, e); }
     finally { busy(false); }
+  }
+  async function showRival(session, meter) {
+    const card = box(output, "contrast-side");
+    meter.after(card);
+    async function search(expand) {
+      card.replaceChildren(note("正在核對清單外是否也有相同金額…"));
+      try {
+        const result = await request(url + "/rival" + (expand ? "?expand=true" : ""), session);
+        const other = result.rival;
+        if (!other) {
+          card.replaceChildren(note(result.notice));
+          if (!expand) {
+            button(card, "從欄位與原式擴大搜尋", async () => {
+              busy(true);
+              try { await search(true); }
+              finally { busy(false); }
+            });
+          }
+          return;
+        }
+        const example = other.example;
+        const p = example.predictions;
+        card.replaceChildren(node("strong", expand ? "擴大搜尋找到同額試案" : "清單外還有一種解讀也符合回覆"),
+          note("本次回覆 " + result.observed.at(-1) + " 元，兩式皆符合全部 " +
+            result.observed.length + " 筆已知金額。清單內的選擇維持不變。"),
+          fields([[result.pick + " · 清單內", result.formula], ["同額試案", other.formula]]),
+          node("p", other.explanation));
+        const compare = fold(card, "哪種明細能區分兩式？");
+        compare.append(note(result.notice), node("p", example.question),
+          fields([[result.pick + " · 試算", p.original + " 元"], ["同額試案 · 試算", p.other + " 元"]]));
+      } catch (e) {
+        card.replaceChildren(note("同額試案未完成，原本的核對結果仍保留。"));
+        error(card, e);
+      }
+    }
+    await search(false);
   }
   function answer(parent, query, replies, verify = false) {
     const name = prefix + (verify ? "check-" : "");
