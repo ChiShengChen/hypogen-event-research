@@ -4,7 +4,7 @@
 
 [逐案數據](results.json) · [題目來源與抽樣](SOURCES.md) · [評審原票](votes.json) · [選題程式](../../research_app/hypothesis_route.py) · [結案核對](../../research_app/mechanism_audit.py)
 
-延伸研究可參考[自主假說、原文查核、資訊價值與 Astra 盲評](reasoning/README.md)。 [R2 等輸入預算與新公司首選測試](reasoning_r2/README.md)另行檢查反例能否改善排序。 [R3 雙目標排序](reasoning_r3/README.md)分別估計首選命中機率與預期誤差。 [R4 假說生成](reasoning_r4/README.md)檢驗同樣六個候選能多涵蓋幾家公司。 [R5 排序與盲評](reasoning_r5/README.md)固定六個候選，測試風險預警、補查與 Astra 輔助。 [R6 機制研究與風險路由](reasoning_r6/README.md)連結季報原文、指引與產業證據，分別衡量暫緩及查證決策。
+延伸研究可參考[自主假說、原文查核、資訊價值與 Astra 盲評](reasoning/README.md)。 [R2 等輸入預算與新公司首選測試](reasoning_r2/README.md)另行檢查反例能否改善排序。 [R3 雙目標排序](reasoning_r3/README.md)分別估計首選命中機率與預期誤差。 [R4 假說生成](reasoning_r4/README.md)檢驗同樣六個候選能多涵蓋幾家公司。 [R5 排序與盲評](reasoning_r5/README.md)固定六個候選，測試風險預警、補查與 Astra 輔助。 [R6 機制研究與風險路由](reasoning_r6/README.md)連結季報原文、指引與產業證據，分別衡量暫緩及查證決策。 [R7 自主研究與開放盲評](reasoning_r7/README.md)進一步讓新證據改變假說與下一次提問。
 
 ## 如何試用
 
