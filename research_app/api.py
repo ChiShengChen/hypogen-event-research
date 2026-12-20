@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
-from . import analyst_coverage, analyst_export, analyst_note, coverage_export
+from . import analyst_coverage, analyst_export, analyst_note, coverage_export, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_questions import SuggestionRequest
@@ -120,6 +120,12 @@ def create_app(store=None, adapter=None):
     @app.get("/", include_in_schema=False)
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
+
+    app.include_router(tw_workbench.router)
+
+    @app.get("/workbench/tw-earnings", include_in_schema=False)
+    def tw_earnings_workbench():
+        return FileResponse(PACKAGE / "web" / "tw-earnings.html")
 
     @app.get("/workbench/config", include_in_schema=False)
     def workbench_config(engine=Depends(generator)):

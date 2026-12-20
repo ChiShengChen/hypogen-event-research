@@ -11,7 +11,7 @@ from pydantic import Field, model_validator
 from .schema import Schema
 from .supply_signals import FOCUS, signals
 
-Sales = Annotated[float, Field(gt=0, le=1e10, strict=True)]
+Sales = Annotated[float, Field(ge=0.000001, le=1e10, strict=True)]
 Url = Annotated[str, Field(min_length=10, max_length=2048)]
 MIN_GAIN = 0.01
 NOISE = 0.05
