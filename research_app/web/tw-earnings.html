@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>台股營收查證 · Hypogen</title>
+  <link rel="stylesheet" href="/workbench-assets/tw-earnings.css">
+  <script type="module" src="/workbench-assets/tw-earnings.js"></script>
+</head>
+<body>
+  <header><div><a href="/">← Hypogen 工作台</a><span>研究回放　/　半導體</span></div></header>
+  <main>
+    <div class="title"><div><small>2025 Q2 → Q3　 ·　歷史資料</small>
+      <h1>台股營收查證</h1></div><button id="print">列印研報</button></div>
+    <p class="muted">先看法說與前季月營收，再選擇查證和對帳。金額統一為新台幣百萬元，每查一個月計一筆。</p>
+    <div class="controls">
+      <label>公司<select id="issuer">
+        <option value="2330">台積電 2330</option><option value="2303">聯電 2303</option>
+        <option value="2408">南亞科 2408</option><option value="2454">聯發科 2454</option>
+      </select></label>
+      <label>查證方式<select id="policy">
+        <option value="active">按預期誤差降幅選月</option>
+        <option value="latest">先查第二月</option>
+      </select></label>
+      <div id="steps" role="group" aria-label="回放階段">
+        <button data-stage="draft">1 初稿</button><button data-stage="one">2 查一筆</button>
+        <button data-stage="auto">3 自動加查</button><button data-stage="review">4 季報對帳</button>
+      </div>
+    </div>
+    <div role="status" id="status"></div>
+    <article id="report"></article>
+    <details id="import"><summary>用自己的公告與月營收試算</summary>
+      <p>載入所選公司的季初資料後，可編輯公告摘要、展望、歷史營收與已查月份。輸入送至本機工作台，只驗算本次資料，沒有外部搜尋或寫入。</p>
+      <p>history 需連續 24 至 120 個月，結束於前季末。observations 可填入最多兩筆，欄位為 month、sales_m、source 和 available。僅使用當季前兩個月，來源需為 HTTPS。</p>
+      <button id="load">載入季初範例</button>
+      <textarea id="input" rows="14" spellcheck="false" aria-label="自訂 JSON"></textarea>
+      <button id="run">試算自訂資料</button>
+      <p role="alert" id="invalid"></p>
+    </details>
+    <footer>本頁把供應鏈解釋當成待驗假說。估值來自歷史季度軌跡和手動轉錄的展望。月資料使用現存歷史表，不能證明當年可即時取得同一版本。營收方向正確仍須核對量、價與匯率。</footer>
+  </main>
+</body>
+</html>
