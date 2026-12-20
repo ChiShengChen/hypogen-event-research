@@ -72,8 +72,29 @@ class AnalystResult(Schema):
     research: dict
 
 
-def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
-    """Only Desk may supply trusted, tenant-scoped feedback in process."""
+def driver_questions(report):
+    """Use the same checks for local receipts and optional document search."""
+    questions = list(report["checks"])
+    if any(q["field"] == "volume_ratio" for q in questions):
+        # When units aren't available, either independent price or unit
+        # cost constrains the same split. Keep both subject to the budget.
+        questions.extend(
+            [
+                {
+                    "field": "price_ratio",
+                    "check": "由同口徑實現單價與營收反推出貨量，核對產品組合。",
+                },
+                {
+                    "field": "unit_cost_ratio",
+                    "check": "由單位成本與預估銷貨成本反推出貨量，核對存貨口徑。",
+                },
+            ]
+        )
+    return questions
+
+
+def operating_plan(request: AnalystRequest, history=()):
+    """Pure operating forecast, before any historical research lookups."""
     pending = {e.field: e for e in request.catalog}
     current = request.operating()
     history = tuple(history)
@@ -82,22 +103,7 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
     for _ in range(request.budget):
         if report["decision"] == "blocked":
             break
-        questions = list(report["checks"])
-        if any(q["field"] == "volume_ratio" for q in questions):
-            # When units aren't available, either independent price or unit
-            # cost constrains the same split. Keep both subject to the budget.
-            questions.extend(
-                [
-                    {
-                        "field": "price_ratio",
-                        "check": "由同口徑實現單價與營收反推出貨量，核對產品組合。",
-                    },
-                    {
-                        "field": "unit_cost_ratio",
-                        "check": "由單位成本與預估銷貨成本反推出貨量，核對存貨口徑。",
-                    },
-                ]
-            )
+        questions = driver_questions(report)
         item = next((q for q in questions if q["field"] in pending), None)
         if item is None:
             break
@@ -121,6 +127,13 @@ def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
             }
         )
         report = newer
+    return current, report, steps, pending
+
+
+def analyze(request: AnalystRequest, *, history=()) -> AnalystResult:
+    """Only Desk may supply trusted, tenant-scoped feedback in process."""
+    history = tuple(history)
+    current, report, steps, pending = operating_plan(request, history)
     research = {
         "v6_shadow": shadow.compare(current, report),
         "rechecks": steps,

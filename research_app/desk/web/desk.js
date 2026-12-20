@@ -116,6 +116,7 @@ async function openRecord(id,focus=false){
 }
 function compose(packet,prior=null){
   resetReaction();$("reaction").hidden=!!prior;
+  $("audit-demo").hidden=!!prior;
   fail();parent=prior;requestId=crypto.randomUUID();
   $("request").textContent="送件編號 "+requestId.slice(0,8);
   $("compose-title").textContent=prior?"修訂退回案件":"建立季度預測";
@@ -388,7 +389,9 @@ function render(rec){
     await list(rec.id);$("content").scrollIntoView();
   })
 }
-function clearDraft(){
+function clearDraft(preserveAudit=false){
+  if(preserveAudit===true)$("audit-result").replaceChildren();
+  else clearAudit();
   $("checks").replaceChildren();
   previewDigest="";$("send").disabled=true;$("draft").replaceChildren();$("draft").hidden=true;
   try{const data=JSON.parse($("payload").value);$("budget").value=String(data.budget??2);$("policy").value=data.research_options?.stopping??"v12"}
@@ -398,15 +401,15 @@ $("payload").oninput=clearDraft;
 $("policy").onchange=()=>run(async()=>{
   const data=JSON.parse($("payload").value);
   data.research_options={...data.research_options,stopping:$("policy").value};
-  $("payload").value=pretty(data);clearDraft()
+  $("payload").value=pretty(data);clearDraft(true)
 });
 $("budget").onchange=()=>run(async()=>{
   const data=JSON.parse($("payload").value);
   data.budget=Number($("budget").value);
-  $("payload").value=pretty(data);clearDraft()
+  $("payload").value=pretty(data);clearDraft(true)
 });
 $("preview").onclick=()=>run(async()=>{
-  clearDraft();
+  clearDraft(true);
   const before=$("payload").value;
   const {report:r,preview_digest:proof}=await api("preview",{...JSON.parse(before),request_id:requestId,parent});
   if(before!==$("payload").value)throw Error("輸入已變更，請重新試算。");
@@ -424,4 +427,100 @@ $("preview").onclick=()=>run(async()=>{
   };
   $("draft").hidden=false;$("send").disabled=false;
   $("draft").scrollIntoView({block:"nearest"});
+});
+
+function clearAudit(){
+  $("audit-file").value="";$("audit-data").value="";$("audit-text").value="";
+  $("audit-item").replaceChildren();$("audit-meta").textContent="";
+  $("audit-paste").open=false;
+  $("audit-result").replaceChildren();
+}
+function auditItems(){
+  const obj=JSON.parse($("payload").value);
+  return [...(obj.data?.evidence||[]),...(obj.catalog||[])];
+}
+function auditSelection(){
+  const item=auditItems()[Number($("audit-item").value)];
+  $("audit-text").value="";
+  $("audit-meta").textContent=item?
+    item.source+" · "+item.locator+" · "+item.published+" 發布，"+item.obtained+" 取得":
+    "草稿沒有補充證據。可匯入文件並從中搜尋。";
+}
+$("audit-paste").ontoggle=()=>{
+  if(!$("audit-paste").open)return;
+  try{
+    $("audit-item").replaceChildren(...auditItems().map((item,i)=>new Option(fields[item.field]||item.field,i)));
+    auditSelection();
+  }catch{$("audit-meta").textContent="請先載入草稿或輸入有效資料。"}
+};
+$("audit-item").onchange=auditSelection;
+$("audit-add").onclick=()=>run(async()=>{
+  const item=auditItems()[Number($("audit-item").value)];
+  const text=$("audit-text").value;
+  if(!item||!text.trim())throw Error("請選取欄位並貼入原文。");
+  const {source,locator,published,obtained}=item;
+  const bundle=JSON.parse($("audit-data").value||"{}");
+  bundle.documents??=[];
+  if(!bundle.documents.some(d=>d.source===source&&d.text===text)){
+    bundle.documents.push({source,locator,published,obtained,text});
+  }
+  $("audit-data").value=pretty(bundle);
+  $("audit-text").value="";
+  $("audit-result").replaceChildren();
+  $("audit-meta").textContent="已加入 "+bundle.documents.length+" 份原文。";
+});
+$("audit-demo").onclick=()=>{
+  if(parent)return;
+  const base=structuredClone(sample.submission);
+  const [gross,below,volume]=base.catalog;
+  base.catalog=[gross];
+  $("payload").value=pretty(base);clearDraft();
+  const doc=({source,locator,published,obtained},text)=>({source,locator,published,obtained,text});
+  $("audit-data").value=pretty({
+    documents:[doc(gross,"東嶼晶材 2025Q3 預期毛利率 14.9%。")],
+    archive:[doc(below,"東嶼晶材 2025Q3 業外稅後增額為新台幣12百萬元。"),
+             doc(volume,"東嶼晶材 2025Q2 同口徑出貨量季比1.03倍。")],
+    policy:{max_queries:2,max_documents:3,max_units:5}
+  });
+};
+$("audit-data").oninput=()=>$("audit-result").replaceChildren();
+$("audit-file").onchange=()=>run(async()=>{
+  const f=$("audit-file").files[0];if(!f)return;
+  $("audit-file").value="";$("audit-result").replaceChildren();
+  if(f.size>262144)throw Error("文件超過 256 KiB。");
+  $("audit-data").value=pretty(JSON.parse(await f.text()));
+});
+const reasons={
+  wrong_period:"來源季度與目標季不符",wrong_metric:"營益率無法替代毛利率",wrong_unit:"變動百分點無法用作毛利率",ambiguous_values:"同段多個數值，請核對歸屬",
+  missing_original:"未附原文",unknown_date:"發布或取得日期不明",outside_cutoff:"日期不合",
+  date_mismatch:"日期與候選不符",changed_snapshot:"文件版本不符",not_original:"非原始揭露",
+  unbound:"請核對公司、季別、指標與單位",quote_mismatch:"引文不符",value_mismatch:"數字不符",
+  conflict:"多份文件互相矛盾",conflicting_rows:"同份文件數字衝突",negative_or_correction:"否定或更正，需人工覆核",
+  inconsistent:"財務口徑矛盾",same_value:"數值重複",existing_guidance:"已有指引",range:"超出欄位範圍",
+  precision:"精度不足",no_locator:"缺少定位"
+};
+const auditStops={core_limit:"試算次數用完",query_limit:"補查次數用完",document_limit:"文件額度用完",
+  cost_limit:"成本額度不足",incomplete:"文件超出額度，暫不採用",unresolved:"仍有待核項目",no_gap:"本輪已無待查問題",
+  low_value:"低於影響門檻",blocked:"缺少必要資料",missing:"無符合來源",matched:"已比對",review:"待核對"};
+$("audit-run").onclick=()=>run(async()=>{
+  const before=$("payload").value, text=$("audit-data").value;
+  if(!before.trim()||!text.trim())throw Error("請先載入草稿並加入原文，或載入查核範例。");
+  const {data:{packet,sector,evidence=[]},catalog=[],budget=2,pricing,query_cost,research_options}=JSON.parse(before);
+  const request={packet,sector,evidence,catalog,budget,pricing,query_cost,research_options};
+  const box=$("audit-result");
+  box.replaceChildren();
+  const r=await api("hypogen/v1/analyst/evidence",{...JSON.parse(text),request});
+  if(text!==$("audit-data").value||before!==$("payload").value||!user)return;
+  box.innerHTML=`<div class="step"><small>本機試算　/　未送審</small>
+    <h3>補查前後 EPS　${fmt(r.initial_eps,4)} → ${fmt(r.final_eps,4)} 元</h3>
+    <p>補查 ${r.usage.queries} 次，讀取 ${r.usage.documents} 份，使用 ${r.usage.units} / ${r.policy.max_units} 成本單位。${esc(auditStops[r.stop]||r.stop)}。</p>
+    ${r.searches.map(s=>`<p><b>${esc(fields[s.field])}</b> · ${esc(auditStops[s.status]||s.status)}<br>${esc(s.check)}<br>EPS ${fmt(s.before_eps,4)} → ${fmt(s.after_eps,4)}</p>`).join("")}
+    ${r.ledger.map(x=>`<div class="source"><b>${esc(fields[x.field])}</b>　<span class="pill ${x.used?"":"warn"}">${x.used?"試算採用":esc(reasons[x.reason]||"未採用")}</span>
+      <p>${esc(x.quote||x.locator||"請補原文")}</p>${esc(x.source)} ${x.line?"· 第 "+x.line+" 行":""}</div>`).join("")}
+    ${r.remaining.length?`<details><summary>仍待釐清的問題（${r.remaining.length}）</summary>${r.remaining.map(q=>`<p><b>${esc(fields[q.field])}</b>　${esc(q.check)}</p>`).join("")}</details>`:""}
+    <p class="muted">試算不含工作區校準。下載的查核紀錄含引用原文，請保留在私人端。</p>
+    <div class="actions"><button id="audit-export">下載查核紀錄</button><button id="audit-core" class="ghost">匯出已核對的試算輸入</button></div></div>`;
+  $("audit-export").onclick=()=>download(r,"Hypogen-Evidence-"+packet.code);
+  $("audit-core").onclick=()=>download(r.request,"Hypogen-Core-Checked-"+packet.code);
+  box.scrollIntoView({block:"nearest"});
 });

@@ -2,6 +2,8 @@
 
 Desk 與股鏡使用同一個 [analyze](../research_app/analyst_core.py)。研究服務提供 `POST /api/hypogen/v1/analyst`。Desk 也在相同路徑提供需要分析師憑證的無狀態試算。兩者接受相同 JSON，回傳 `schema_id = hypogen.analyst.v1`。API 版本與研究模型 V1 到 V18 分開管理。
 
+[原文查核與補查試算](analyst-evidence.md)另設選用入口。可把查核後的 request 交給本頁的財報 API 重算。
+
 ## 用合成案例驗證
 
 在專案根目錄使用 Python 3.12。研究服務只綁定本機，無須 LLM、行情金鑰或 Desk 資料庫。
