@@ -27,3 +27,18 @@
 - reaction_direction 僅提供對照。反向時先核對調查日期、其他公告與同業，不會自動翻轉交易方向。
 
 [股鏡分組檢驗](https://github.com/ChiShengChen/tw-stock-radar/blob/research/news-gap-v1/docs/news-gap.md) 沿用同一批資料，未重新選門檻。
+
+## V3　暫判市場反應機制
+
+研究服務及 Desk 皆提供 `POST /api/hypogen/v3/news-gap`，沿用 V1 輸入、Desk 分析師權限和來源限制。V1 和 V2 原端點保留。Desk 在「新增預測 → 新聞預期差」用 V3 重算，顯示暫判、研究方向、反證問題和 V1 對照。股鏡 CLI 的 v3 是新結論，report 仍是 V1。--v20 可另送出研究問題，歷史回測不呼叫模型。
+
+程式只讀截至判斷時點的 EPS 修正 R、前五日相對走勢 P 和事件反應 E。均為對數變化。修正低於 35 bp 時直接保留未判定，否則依序處理。
+
+| 工作假說 | 可觀察條件 | 研究方向 | 下一步查核 |
+|---|---|---|---|
+| 分析師落後 | P 與 R 同向且已涵蓋修正，事件反應弱於 P | 觀望 | 原始估值發布時間 |
+| 估值重估 | E 至少 35 bp 且與 R 反向 | 順勢 | 同業相對倍數與其他公告 |
+| 反應不足 | E 至少 35 bp，與 R 同向且幅度小至少 35 bp | 順勢 | 後續調查有無撤回修正 |
+| 過度反應 | E 與 R 同向且幅度大至少 35 bp | 逆勢 | 遠期指引能否解釋變動 |
+
+其餘未判定。回應含 mechanism、action、direction、reason、check 與完整 V2 diagnostic。判斷是可推翻的規則假說，無法用方向命中率證明機制正確。無交易執行。詳見[股鏡固定規則](https://github.com/ChiShengChen/tw-stock-radar/blob/86d8629ebb83ae4d9d2b1625b36e98b8860c73c6/docs/news-v3-protocol.md)。

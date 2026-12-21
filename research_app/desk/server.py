@@ -303,6 +303,12 @@ def create_app(config: Settings, db_path):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
 
+    @app.post(news_gap.MECHANISM_PATH)
+    def news_mechanism(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.mechanism_endpoint(payload, response)
+
     @app.post(news_gap.DIAGNOSTIC_PATH)
     def news_diagnostic(payload: news_gap.News, response: Response, user=USER):
         require(user, "analyst")

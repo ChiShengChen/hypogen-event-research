@@ -128,3 +128,51 @@ def diagnose(item: News):
 def diagnostic_endpoint(payload: News, response: Response):
     response.headers["Cache-Control"] = "no-store"
     return diagnose(payload)
+
+
+MECHANISM_PATH = "/api/hypogen/v3/news-gap"
+TOLERANCE = .0035
+# Label, check that could overturn the provisional mechanism.
+CHECKS = {
+    "lag": ("分析師落後市場", "若個別券商在價格啟動前已發布新估值，需撤回落後解釋。"),
+    "rerating": ("估值重估", "若同業調整後的倍數未改變，先查同日其他獲利或產業消息。"),
+    "under": ("反應不足", "若後續共識撤回本次修正，剩餘差距可能沒有獲利支撐。"),
+    "over": ("過度反應", "若新訂單或遠期指引可解釋超額變動，撤回反轉假說。"),
+    "unknown": ("未判定", "補查調查基準日、原始券商報告和同日其他公告。"),
+}
+
+
+def route(revision, runup, reaction):
+    """Return a provisional mechanism, research direction and observable rationale."""
+    r, p, e = map(abs, (revision, runup, reaction))
+    side = (reaction > 0) - (reaction < 0)
+    if r < TOLERANCE:
+        return "unknown", 0, "EPS 修正未達 35 bp"
+    if runup*revision > 0 and p >= r and e < p:
+        return "lag", 0, "事前同向變動已涵蓋修正，事件反應較弱"
+    if e < TOLERANCE:
+        return "unknown", 0, "事件反應未達 35 bp"
+    if revision*reaction < 0:
+        return "rerating", side, "獲利修正和相對價格反向，可能有其他定價因素"
+    if r-e >= TOLERANCE:
+        return "under", side, "同向反應小於獲利修正至少 35 bp"
+    if e-r >= TOLERANCE:
+        return "over", -side, "同向反應超過獲利修正至少 35 bp"
+    return "unknown", 0, "同向幅度差小於 35 bp"
+
+
+def mechanism(item: News):
+    diagnostic = diagnose(item)
+    base = diagnostic["baseline"]
+    kind, side, reason = route(base["revision"], base["runup"], base["reaction"])
+    label, check = CHECKS[kind]
+    action = "觀望" if not side else ("順勢" if side == diagnostic["reaction_direction"] else "逆勢")
+    return dict(schema_id="hypogen.news_gap.v3", mechanism=kind, label=label, action=action,
+                direction=side, reason=reason, check=check, diagnostic=diagnostic,
+                outlook={1:"五日相對跑贏", -1:"五日相對落後", 0:"不判方向"}[side],
+                research_only=True)
+
+
+def mechanism_endpoint(payload: News, response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return mechanism(payload)

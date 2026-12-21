@@ -52,11 +52,13 @@ $("gap-file").onchange=()=>run(async()=>{
 $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
-  const d=await api("hypogen/v2/news-gap",JSON.parse(raw)), r=d.baseline;
+  const m=await api("hypogen/v3/news-gap",JSON.parse(raw)), d=m.diagnostic, r=d.baseline;
   if(!key||raw!==$("gap-body").value)return;
   $("gap-out").textContent=r.code+" · "+r.fy+" 年 EPS 調整 "+fmt(100*r.revision)+
     "%，事前相對走勢 "+fmt(100*r.runup)+"%，事件反應 "+fmt(100*r.reaction)+
-    "%，剩餘差距 "+fmt(100*r.gap)+"%（對數）。"+r.reason+"。"+r.hypothesis+r.alternative+r.falsifier+
+    "%，剩餘差距 "+fmt(100*r.gap)+"%（對數）。"+
+    " V3 暫判「"+m.label+"」，"+m.action+"，"+m.outlook+"。"+m.reason+"。"+m.check+
+    " V1 對照："+r.hypothesis+
     " 修正與事件反應"+d.label+"。若全由相對本益比變化解釋，需變動 "+fmt(100*d.relative_pe_change)+"%。"+d.question;
 });
 function resetReaction(){

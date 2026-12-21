@@ -58,3 +58,35 @@ class NewsTest(unittest.TestCase):
         self.assertEqual(diag["baseline"]["direction"], 1)
         self.assertEqual(diag["reaction_direction"], -1)
         self.assertNotIn("excess", diag)
+
+    def test_mechanism_routes(self):
+        from research_app.news_gap import route
+        for values, expected in [
+            ((.05,0,.02), ("under",1)),
+            ((-.05,0,-.02), ("under",-1)),
+            ((.02,0,.05), ("over",-1)),
+            ((-.02,0,-.05), ("over",1)),
+            ((.02,0,-.05), ("rerating",-1)),
+            ((.02,.06,-.01), ("lag",0)),
+            ((.02,0,.02), ("unknown",0)),
+            ((.001,0,-.05), ("unknown",0)),
+            ((.03,0,.001), ("unknown",0)),
+        ]:
+            with self.subTest(values=values):
+                self.assertEqual(route(*values)[:2],expected)
+
+    def test_mechanism_access(self):
+        from research_app.news_gap import MECHANISM_PATH, mechanism
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"desk"
+            initialize(p)
+            config=Settings.model_validate_json((p/"settings.json").read_text())
+            keys=json.loads((p/"onboarding.json").read_text())
+            with TestClient(create_app(config,p/"db"),base_url="http://localhost") as client:
+                for role, status in (("reader",403),("analyst",200)):
+                    auth={"Authorization":"Bearer "+keys[role]}
+                    response=client.post(MECHANISM_PATH,json=self.data,headers=auth)
+                    self.assertEqual(response.status_code,status)
+                self.assertEqual(response.json(),mechanism(News(**self.data)))
+                self.assertEqual(client.post(MECHANISM_PATH,json=self.data|{"outcome":1},
+                                             headers=auth).status_code,422)
