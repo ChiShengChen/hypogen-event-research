@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -302,6 +302,13 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_v7.PATH)
+    def open_news(payload: news_v7.OpenQuestion, response: Response, user=USER):
+        for req in payload.universe:
+            check_analyst_request(req, user)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v7.prepare(payload)
 
     @app.post(news_v6.PATH)
     def news_semantic(payload: news_v6.Event, response: Response, user=USER):
