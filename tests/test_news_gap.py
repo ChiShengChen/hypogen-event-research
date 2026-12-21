@@ -58,3 +58,61 @@ class NewsTest(unittest.TestCase):
         self.assertEqual(diag["baseline"]["direction"], 1)
         self.assertEqual(diag["reaction_direction"], -1)
         self.assertNotIn("excess", diag)
+
+    def test_mechanism_routes(self):
+        from research_app.news_gap import route
+        for values, expected in [
+            ((.05,0,.02), ("under",1)),
+            ((-.05,0,-.02), ("under",-1)),
+            ((.02,0,.05), ("over",-1)),
+            ((-.02,0,-.05), ("over",1)),
+            ((.02,0,-.05), ("rerating",-1)),
+            ((.02,.06,-.01), ("lag",0)),
+            ((.02,0,.02), ("unknown",0)),
+            ((.001,0,-.05), ("unknown",0)),
+            ((.03,0,.001), ("unknown",0)),
+        ]:
+            with self.subTest(values=values):
+                self.assertEqual(route(*values)[:2],expected)
+
+    def test_mechanism_access(self):
+        from research_app.news_gap import MECHANISM_PATH, mechanism
+        with tempfile.TemporaryDirectory() as folder:
+            p=Path(folder)/"desk"
+            initialize(p)
+            config=Settings.model_validate_json((p/"settings.json").read_text())
+            keys=json.loads((p/"onboarding.json").read_text())
+            with TestClient(create_app(config,p/"db"),base_url="http://localhost") as client:
+                for role, status in (("reader",403),("analyst",200)):
+                    auth={"Authorization":"Bearer "+keys[role]}
+                    response=client.post(MECHANISM_PATH,json=self.data,headers=auth)
+                    self.assertEqual(response.status_code,status)
+                self.assertEqual(response.json(),mechanism(News(**self.data)))
+                self.assertEqual(client.post(MECHANISM_PATH,json=self.data|{"outcome":1},
+                                             headers=auth).status_code,422)
+
+    def test_v4_context(self):
+        from research_app.news_v4 import Context, rank
+        ctx=dict(news=self.data,volatility=.02,peers=0)
+        self.assertIsNone(rank(Context(**ctx))["premium"])
+        for extra in (dict(volatility=0),dict(flow=.05,flow_through="2026-10-16"),
+                      dict(peers=1,peer_pe=12,peer_through="2026-10-16"),
+                      dict(peers=3,peer_pe=12,peer_through="2026-10-17")):
+            with self.assertRaises(ValueError):
+                Context(**(ctx|extra))
+
+    def test_v5_safety_and_intervention(self):
+        from research_app.news_v5 import Request, arbitrate
+        self.data["closes"][-1]["issuer"]=101
+        ctx=dict(news=self.data,volatility=.02,peers=0,flow=.05,flow_through="2026-10-15")
+        history=[dict(key=str(50000+i),code="3456",exit="2026-10-14",kind="under",
+                      large=False,raw=-1,rule=1,excess=.045) for i in range(12)]
+        def decide(h):
+            return arbitrate(Request(context=ctx,raw=-1,history=h))
+        self.assertEqual(decide(history[:5])["action"],"cold")
+        self.assertEqual(decide(history[:8])["action"],"veto")
+        self.assertEqual(decide(history)["action"],"flip")
+        for invalid in [history[:1]*2,[history[0]|{"exit":"2026-10-15"}],
+                        [history[0]|{"code":"1234"}]]:
+            with self.assertRaises(ValueError):
+                decide(invalid)

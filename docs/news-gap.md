@@ -27,3 +27,32 @@
 - reaction_direction 僅提供對照。反向時先核對調查日期、其他公告與同業，不會自動翻轉交易方向。
 
 [股鏡分組檢驗](https://github.com/ChiShengChen/tw-stock-radar/blob/research/news-gap-v1/docs/news-gap.md) 沿用同一批資料，未重新選門檻。
+
+## V3　暫判市場反應機制
+
+研究服務及 Desk 皆提供 `POST /api/hypogen/v3/news-gap`，沿用 V1 輸入、Desk 分析師權限和來源限制。V1 和 V2 原端點保留。Desk 在「新增預測 → 新聞預期差」用 V3 重算，顯示暫判、研究方向、反證問題和 V1 對照。股鏡 CLI 的 v3 是新結論，report 仍是 V1。--v20 可另送出研究問題，歷史回測不呼叫模型。
+
+程式只讀截至判斷時點的 EPS 修正 R、前五日相對走勢 P 和事件反應 E。均為對數變化。修正低於 35 bp 時直接保留未判定，否則依序處理。
+
+| 工作假說 | 可觀察條件 | 研究方向 | 下一步查核 |
+|---|---|---|---|
+| 分析師落後 | P 與 R 同向且已涵蓋修正，事件反應弱於 P | 觀望 | 原始估值發布時間 |
+| 估值重估 | E 至少 35 bp 且與 R 反向 | 順勢 | 同業相對倍數與其他公告 |
+| 反應不足 | E 至少 35 bp，與 R 同向且幅度小至少 35 bp | 順勢 | 後續調查有無撤回修正 |
+| 過度反應 | E 與 R 同向且幅度大至少 35 bp | 逆勢 | 遠期指引能否解釋變動 |
+
+其餘未判定。回應含 mechanism、action、direction、reason、check 與完整 V2 diagnostic。判斷是可推翻的規則假說，無法用方向命中率證明機制正確。無交易執行。詳見[股鏡固定規則](https://github.com/ChiShengChen/tw-stock-radar/blob/86d8629ebb83ae4d9d2b1625b36e98b8860c73c6/docs/news-v3-protocol.md)。
+
+## V4　競爭機制評分及直接 Astra 對照
+
+`POST /api/hypogen/v4/news-gap` 在原有 news 物件外加入 volatility、flow、flow_through、peer_pe、peers、peer_through。volatility 為截至事前收盤的 20 日個股減指數日對數報酬樣本標準差。flow 是判斷日前五個交易日三大法人淨買股數除以總成交股數。peer_pe 為其他同業以判斷日收盤及新聞發布前 90 日內最後同年度 EPS 調查計算的本益比中位數，至少兩家。比例用小數。輸入應由股鏡依可得日建構，伺服器無法獨立查核來源。分析師角色及來源限制沿用 V3。
+
+規則見 [news_v4.py](../research_app/news_v4.py)。V3 暫判給兩票。反應超過或等於一倍日波動，過度反應加兩票。法人與價格反向、相對溢價與漲跌方向一致時各加一票。反之依修正方向給反應不足或重估加分。事前同向幅度已達修正時加一票給落後市場。同分或變化不足時觀望。票數是啟發式線索，沒有校準成機率。
+
+[106 筆直接 Astra 對照](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v4)以匿名資料測試。五日扣成本平均直接組 −0.155%，輔助組 −0.768%。輔助沒有顯示穩定優勢。Desk 顯示規則結果，兩組封存模型回答在股鏡，不會因試算另外呼叫 CLI。
+
+## V5　原生判斷與獨立仲裁
+
+研究服務和 Desk 使用 `POST /api/hypogen/v5/news-gap`，輸入含 context（V4）、raw（原生方向 −1、0、1）、history（已結算參照）。Desk 採原有分析師身分及來源檢查，股鏡研究頁可匯出單筆輸入。只比對仲裁結果，不再次呼叫 CLI。傳入的歷史參照須由使用者確認真實性；API 排除重複編號、同公司和未於發布日前結算的紀錄，但不連網認證。權重與條件見[仲裁函式](../research_app/news_v5.py)。
+
+一致、歷史不足、保留、撤銷、新增與翻轉分別為 agree、cold、keep、veto、add、flip。歷史分數是截尾並收縮的相對報酬估計，不能解讀成機率。V5 使用同一份原生回答，未給該模型看 V4 提示。54 筆新樣本中只出現五次撤銷，無實證支持啟用。詳見[評測](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v5)。
