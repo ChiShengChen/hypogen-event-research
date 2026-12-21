@@ -384,6 +384,11 @@ class ModelAdapter:
         return result
 
 
+def _timeout(schema, default):
+    """Uncapped briefs need longer than the fixed-field formats."""
+    return getattr(schema, "generation_timeout", None) or (180 if _long_generation(schema) else default)
+
+
 def _long_generation(schema):
     return schema in (LinkedHypotheses, LinkedAnswer, ScenarioHypotheses, TreeDraft, PerspectiveBatch,
                       Proposal, CrossReview, IndustryReview) or (isinstance(schema, type) and issubclass(schema, AutoBatch))
@@ -427,7 +432,7 @@ class Live(ModelAdapter):
                     "messages": messages,
                     **token_efficiency.cache_options(self.identity, messages, data),
                 },
-                timeout=180 if _long_generation(schema) else 30,
+                timeout=_timeout(schema, 30),
             )
             response.raise_for_status()
             body = response.json()
@@ -481,8 +486,8 @@ class Codex(ModelAdapter):
     def _call(self, schema, instruction, data, *, search=False):
         prompt = self._prompt(instruction, data, search=search)
         timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None and _long_generation(schema):
-            timeout = 180
+        if self.call_timeout is None:
+            timeout = _timeout(schema, timeout)
         try:
             with TemporaryDirectory(prefix="research-codex-") as directory:
                 workdir = Path(directory)
