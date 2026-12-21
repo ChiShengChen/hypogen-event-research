@@ -24,6 +24,10 @@ def main():
   combined=votes[0] if votes[0]==votes[1] else 'disagree'
   assert combined==r['combined']
   counts['old_correct']+=a;counts['new_correct']+=b;counts[combined]+=1
+ historical, a, b = [read(n) for n in ('archived_candidates.json', 'cand_old.json', 'cand_new.json')]
+ assert len(historical) == len(a) == len(b) == 8
+ assert all(x['id'] == y['id'] == z['id'] and y['reason'] is None and z['reason'] is None for x,y,z in zip(historical,a,b))
+ print('Historical candidate replay: 8/8 accepted by both; four prior cases')
  print(dict(counts))
  assert counts=={'old_correct':10,'new_correct':30,'new':20,'tie':10}
 if __name__=='__main__':main()

@@ -26,3 +26,7 @@ Judge usage 83,664 input tokens, of which 47,616 were cached, and 1,864 output t
 - `prompt_*.txt` contains the exact anonymized judge prompts, `reply_*.json` contains their verbatim replies and usage. `mapping.json` records the randomized version positions.
 - `results.json` records per-case correctness, independent votes, and separate disagreement status.
 - Run `python research/hypogen2/numeric_repair_blind/replay.py` from the repo root to verify totals and judge replies without new model calls.
+
+## Historical candidate replay
+
+A secondary audit reused the eight archived V18 Astra-generated candidate cards from four earlier cases, D04, D06, D10 and D12. Both code versions received the same reconstructed visible context and same frozen candidate content. `auto_questions.rejection` returned no numerical-evidence rejection for all eight cards in both versions. No language-model calls or selection reruns were made in this secondary audit. These are previously used cases, not fresh or independently representative samples. There was no observed impact on acceptance, and this cannot determine whether the generator, selector or delivered hypotheses improved. Inputs and outputs are preserved in `archived_candidates.json`, `cand_old.json` and `cand_new.json`.
