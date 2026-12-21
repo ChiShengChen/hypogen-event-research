@@ -266,14 +266,16 @@ def _structured(report, eligible):
     for item in report.get("disclosed_calculations", []):
         refs = item["evidence_ids"]
         if refs and set(refs) <= eligible:
-            value = ("約 " if item["approximate"] else "") + item["value"] + item["unit"]
-            yield (
-                item["label"],
-                value,
-                item["formula"],
-                "沿用事件指定的同單位數值，須核對輸入口徑。",
-                refs,
-            )
+            from .calculation_rounding import was_rounded
+
+            rounded = was_rounded(item)
+            value = ("約 " if item["approximate"] or rounded is not False else "") + item["value"] + item["unit"]
+            note = "沿用事件指定的同單位數值，須核對輸入口徑。"
+            if rounded is True:
+                note += "結果四捨五入至小數點後兩位。"
+            elif rounded is None:
+                note += "計算精確度未確認。"
+            yield (item["label"], value, item["formula"], note, refs)
     inputs, outputs = report.get("model_inputs"), report.get("model_outputs")
     if inputs and outputs and inputs["evidence_id"] in eligible:
         refs = [inputs["evidence_id"]]

@@ -210,7 +210,7 @@ def checked_calculation(item, sources):
                 baseline=second,
             )
             if disclosed_calculations(
-                SimpleNamespace(reported_calculations=[spec]), set(sources)
+                SimpleNamespace(reported_calculations=[spec]), sources
             ) == [item]:
                 return True
     except (ValueError, TypeError, KeyError, ArithmeticError):
@@ -538,12 +538,15 @@ def build(report, request, adapter=None):
         if len(inputs) != 2 or not refs or not checked_calculation(item, sources):
             gaps.append("一項衍生數字的來源、單位或算式無法重算，已略過。")
             continue
+        from .calculation_rounding import was_rounded
+
+        rounded = was_rounded(item)
         metrics.append(
             {
                 "label": item["label"],
                 "number": item["value"],
                 "unit": item["unit"],
-                "value": ("約 " if item["approximate"] else "")
+                "value": ("約 " if item["approximate"] or rounded is not False else "")
                 + item["value"]
                 + item["unit"],
                 "formula": item["formula"],

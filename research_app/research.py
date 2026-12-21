@@ -159,11 +159,18 @@ def document_evidence(doc):
 
 
 def disclosed_calculations(event, visible):
+    # A visible ID is not evidence that the claimed operand is in its paragraph.
+    # Use the same exact amount/unit matcher as the downstream analyst note.
+    from .analyst_note import canonical, mentioned
+
     results = []
     for calculation in event.reported_calculations:
         value, baseline = calculation.value, calculation.baseline
         refs = list(dict.fromkeys((value.evidence_id, baseline.evidence_id)))
-        if set(refs) - visible or value.unit != baseline.unit:
+        if set(refs) - visible.keys() or value.unit != baseline.unit:
+            continue
+        if any(canonical(item.value, item.unit) not in mentioned(visible[item.evidence_id]["quote"])
+               for item in (value, baseline)):
             continue
         if calculation.operation != "difference" and not baseline.value:
             continue
@@ -245,7 +252,7 @@ def build_context(event, inputs=None):
         "horizon": inputs.quarter if inputs else event.research_horizon or "依事件與可見證據識別",
         "evidence": evidence, "supply_edges": edges, "claims": claims,
         "disclosed_calculations": disclosed_calculations(
-            event, {item["id"] for item in evidence if item["kind"] == "disclosure"},
+            event, {item["id"]: item for item in evidence if item["kind"] == "disclosure"},
         ),
         "valuation": {"gaps": [
             "缺少截止時點的股價、可比基準及市場共識，無法判斷市場已反映多少。",

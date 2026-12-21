@@ -460,9 +460,15 @@ function researchQuestion(row, tied) {
     ["損益翻轉", row.profit_flip], ["查核指標", [row.scope, row.metric, row.period].join(" · ")],
     ["預定來源", row.source],
   ]));
+  if (row.business_model_review) {
+    item.append(node("p", row.business_model_review.notice, "small"));
+  }
   if (row.public_lookup) {
     const risk = row.public_lookup.risks?.length ? " 請留意：" + row.public_lookup.risks.join("、") + "可能不公開。" : "";
     item.append(node("p", row.public_lookup.notice + risk, "small"));
+    for (const p of row.public_lookup.visible_metric_candidates || []) {
+      item.append(node("p", "輸入中的指標線索（口徑及可取得性待核）：" + p.metric_label + " · " + p.excerpt + "（" + p.evidence_id + "）", "small"));
+    }
   }
   if (row.proxy) item.append(node("p", "這是代理指標，無法單獨判斷成因。", "small"));
   if (row.audit) item.append(discriminationCheck(row.audit));
