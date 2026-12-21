@@ -100,3 +100,19 @@ class NewsTest(unittest.TestCase):
                       dict(peers=3,peer_pe=12,peer_through="2026-10-17")):
             with self.assertRaises(ValueError):
                 Context(**(ctx|extra))
+
+    def test_v5_safety_and_intervention(self):
+        from research_app.news_v5 import Request, arbitrate
+        self.data["closes"][-1]["issuer"]=101
+        ctx=dict(news=self.data,volatility=.02,peers=0,flow=.05,flow_through="2026-10-15")
+        history=[dict(key=str(50000+i),code="3456",exit="2026-10-14",kind="under",
+                      large=False,raw=-1,rule=1,excess=.045) for i in range(12)]
+        def decide(h):
+            return arbitrate(Request(context=ctx,raw=-1,history=h))
+        self.assertEqual(decide(history[:5])["action"],"cold")
+        self.assertEqual(decide(history[:8])["action"],"veto")
+        self.assertEqual(decide(history)["action"],"flip")
+        for invalid in [history[:1]*2,[history[0]|{"exit":"2026-10-15"}],
+                        [history[0]|{"code":"1234"}]]:
+            with self.assertRaises(ValueError):
+                decide(invalid)

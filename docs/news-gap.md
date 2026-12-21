@@ -50,3 +50,9 @@
 規則見 [news_v4.py](../research_app/news_v4.py)。V3 暫判給兩票。反應超過或等於一倍日波動，過度反應加兩票。法人與價格反向、相對溢價與漲跌方向一致時各加一票。反之依修正方向給反應不足或重估加分。事前同向幅度已達修正時加一票給落後市場。同分或變化不足時觀望。票數是啟發式線索，沒有校準成機率。
 
 [106 筆直接 Astra 對照](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v4)以匿名資料測試。五日扣成本平均直接組 −0.155%，輔助組 −0.768%。輔助沒有顯示穩定優勢。Desk 顯示規則結果，兩組封存模型回答在股鏡，不會因試算另外呼叫 CLI。
+
+## V5　原生判斷與獨立仲裁
+
+研究服務和 Desk 使用 `POST /api/hypogen/v5/news-gap`，輸入含 context（V4）、raw（原生方向 −1、0、1）、history（已結算參照）。Desk 採原有分析師身分及來源檢查，股鏡研究頁可匯出單筆輸入。只比對仲裁結果，不再次呼叫 CLI。傳入的歷史參照須由使用者確認真實性；API 排除重複編號、同公司和未於發布日前結算的紀錄，但不連網認證。權重與條件見[仲裁函式](../research_app/news_v5.py)。
+
+一致、歷史不足、保留、撤銷、新增與翻轉分別為 agree、cold、keep、veto、add、flip。歷史分數是截尾並收縮的相對報酬估計，不能解讀成機率。V5 使用同一份原生回答，未給該模型看 V4 提示。54 筆新樣本中只出現五次撤銷，無實證支持啟用。詳見[評測](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v5)。

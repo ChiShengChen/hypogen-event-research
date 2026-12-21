@@ -53,6 +53,14 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(input.context){
+    const v=await api("hypogen/v5/news-gap",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const side=n=>n===1?"跑贏":n===-1?"落後":"觀望";
+    const reason={agree:"兩者一致",cold:"歷史不足",keep:"不足以改判",veto:"撤銷方向",flip:"翻轉方向",add:"新增方向"};
+    $("gap-out").textContent=input.context.news.code+" · V5 "+side(v.direction)+"（"+reason[v.action]+"）。原生 "+side(v.raw)+"，規則 "+side(v.rule)+"。可比歷史 "+v.n+" 筆，收縮分數分別為 "+fmt(v.raw_score*100,3)+"% 和 "+fmt(v.rule_score*100,3)+"%。";
+    return;
+  }
   const v4=input.news?await api("hypogen/v4/news-gap",input):null;
   const m=v4?v4.v3:await api("hypogen/v3/news-gap",input), d=m.diagnostic, r=d.baseline;
   if(!key||raw!==$("gap-body").value)return;
