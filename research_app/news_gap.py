@@ -95,3 +95,36 @@ def endpoint(payload: News, response: Response):
         return analyze(payload)
     except ArithmeticError as exc:
         raise HTTPException(422, "Invalid numeric range") from exc
+
+
+DIAGNOSTIC_PATH = "/api/hypogen/v2/news-gap"
+
+
+def diagnose(item: News):
+    """Separate EPS changes from revaluation. Never read outcomes here."""
+    base = analyze(item)
+    revision, reaction = base["revision"], base["reaction"]
+    sign = lambda x: (x > 0) - (x < 0)
+    agreement = sign(revision) * sign(reaction)
+    label = {1: "同向", -1: "反向", 0: "無方向"}[agreement]
+    # Change in relative P/E that would explain the entire full-window gap.
+    revaluation = math.expm1(-base["gap"])
+    event_gap = revision - reaction
+    stable = sign(event_gap) == sign(base["gap"]) != 0
+    if agreement < 0:
+        question = "核對調查涵蓋日期、同日其他公告及同業走勢，辨別分析師追價與估值重估。"
+    elif agreement > 0:
+        question = "查核最新訂單或毛利指引，判斷同向走勢能否由獲利變動支持。"
+    else:
+        question = "確認前後中位數與報價是否有足夠精度。"
+    if not stable:
+        question += "移除事前五日走勢會改變差距方向，需先確認前值日期。"
+    return dict(schema_id="hypogen.news_gap.v2", baseline=base,
+                agreement=agreement, label=label, reaction_direction=sign(reaction),
+                event_gap=event_gap, stable_sign=stable, relative_pe_change=revaluation,
+                question=question, research_only=True)
+
+
+def diagnostic_endpoint(payload: News, response: Response):
+    response.headers["Cache-Control"] = "no-store"
+    return diagnose(payload)

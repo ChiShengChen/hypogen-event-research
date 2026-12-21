@@ -123,6 +123,7 @@ def create_app(store=None, adapter=None):
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
 
+    app.post(news_gap.DIAGNOSTIC_PATH, tags=["Hypogen Core"])(news_gap.diagnostic_endpoint)
     app.post(news_gap.PATH, tags=["Hypogen Core"])(news_gap.endpoint)
     app.post(analyst_core.reaction.PATH, tags=["Hypogen Core"])(analyst_core.reaction.endpoint)
     app.post(analyst_followup.PATH, tags=["Hypogen Core"])(analyst_followup.endpoint)

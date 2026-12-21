@@ -48,3 +48,13 @@ class NewsTest(unittest.TestCase):
                     response=client.post(PATH,json=self.data,headers={"Authorization":"Bearer "+keys[role]})
                     self.assertEqual(response.status_code,status)
                 self.assertEqual(response.json(),analyze(News(**self.data)))
+
+    def test_revaluation_and_conflict(self):
+        from research_app.news_gap import diagnose
+        self.data["closes"][-1]["issuer"] = 99
+        diag = diagnose(News(**self.data))
+        self.assertEqual(diag["agreement"], -1)
+        self.assertAlmostEqual(diag["relative_pe_change"], -.10)
+        self.assertEqual(diag["baseline"]["direction"], 1)
+        self.assertEqual(diag["reaction_direction"], -1)
+        self.assertNotIn("excess", diag)
