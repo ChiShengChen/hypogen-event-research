@@ -53,6 +53,18 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(input.current && input.market){
+    const v=await api("hypogen/v6/news",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const t=v.payload, h=t.估值倍數變化與所需獲利變化百分比;
+    const words=[input.current.code+" → "+v.peer+"（待驗證）",t.假設路徑,t.注意,
+      "前案 "+(v.memory.join("、")||"尚無"),
+      "相對本益比 −5%、持平、+5% 時，所需獲利變化依序為 "+
+        ["-5","0","5"].map(k=>fmt(h[k])+"%").join("、"),
+      "固定相對倍數所需 EPS "+(t.固定相對倍數所需EPS==null?"缺少適用共識":fmt(t.固定相對倍數所需EPS,3)+" 元")];
+    $("gap-out").textContent=words.join("。");
+    return;
+  }
   if(input.context){
     const v=await api("hypogen/v5/news-gap",input);
     if(!key||raw!==$("gap-body").value)return;

@@ -56,3 +56,14 @@
 研究服務和 Desk 使用 `POST /api/hypogen/v5/news-gap`，輸入含 context（V4）、raw（原生方向 −1、0、1）、history（已結算參照）。Desk 採原有分析師身分及來源檢查，股鏡研究頁可匯出單筆輸入。只比對仲裁結果，不再次呼叫 CLI。傳入的歷史參照須由使用者確認真實性；API 排除重複編號、同公司和未於發布日前結算的紀錄，但不連網認證。權重與條件見[仲裁函式](../research_app/news_v5.py)。
 
 一致、歷史不足、保留、撤銷、新增與翻轉分別為 agree、cold、keep、veto、add、flip。歷史分數是截尾並收縮的相對報酬估計，不能解讀成機率。V5 使用同一份原生回答，未給該模型看 V4 提示。54 筆新樣本中只出現五次撤銷，無實證支持啟用。詳見[評測](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v5)。
+
+## V6 全文與歷史對讀
+
+分析員可將股鏡 `python -m stocklens.news_story` 的本機 JSON 匯入 Desk 新聞頁。程式讀取其中的 request，亦可直接向 `POST /api/hypogen/v6/news` 傳送 request，使用分析員 Bearer 憑證。此步只驗證、整理並回傳遮蔽後的研究材料，不會呼叫外部模型或送單。請把輸入輸出視為私人新聞資料。
+
+- current 包含 key、code、published（含時區）、text。previous 最多三則，只取較早且同公司最近兩則。
+- market 由股鏡按交易日曆建立。runup 是事前五日相對指數的對數變化，reaction 截至發布日期後首個交易日收盤。peer_runup、peer_reaction 同理。volatility 是事前二十日相對對數日變化的樣本標準差。均使用小數。可提供正值 eps 與 known。
+- API 檢查基本時間順序。行情真實性、前五日以前的共識、年度、報告家數及時效由股鏡檢查，自行提供 market 需另行核對。
+- 回傳三種相對估值假設下的獲利變化門檻、前文 ID、候選路徑和材料摘要雜湊。公司映射固定，無法由此確認交易對手。僅在股鏡明確選用 --cli 時才將遮蔽文本送給模型。遮蔽不保證匿名。
+
+[股鏡 V6 方法、逐案回測與限制](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-semantic-v6/research/news_v6)
