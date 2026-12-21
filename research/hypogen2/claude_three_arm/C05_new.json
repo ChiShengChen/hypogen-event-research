@@ -1,0 +1,123 @@
+{
+  "id": "C05",
+  "arm": "new",
+  "prompt_sha256": "111834420f333094df3f6905eb5b35e87fcd89914d005ab01fd1dad4e7365a13",
+  "response_sha256": "552b9f017156977d3c98b25a5c40e13a0a9441c73b37d8749dba1538d6d405bf",
+  "response_characters": 1518,
+  "packet": {
+    "event_text": "Red Robin Gourmet Burgers, Inc. Completes Refinancing to Strengthen Financial Foundation and Support First Choice Plan",
+    "target": "Red Robin Gourmet Burgers",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "$115 million, made up of a $25 million revolving line of credit and a $90 million term loan.",
+        "source": "https://www.prnewswire.com/news-releases/red-robin-gourmet-burgers-inc-completes-refinancing-to-strengthen-financial-foundation-and-support-first-choice-plan-302897830.html",
+        "published_at": "2026-10-05T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "融資成本檢驗",
+        "axis": "financing",
+        "driver": "利率、費用與本金攤還",
+        "metric": "年化現金利息加費用；年度強制攤還",
+        "scope": "公司合併債務",
+        "period": "公告後一年，對比再融資前",
+        "source": "8-K授信協議、10-Q/10-K債務附註；未揭露的利率或費用列缺口",
+        "baseline": "舊債同口徑年化成本；非市場預期",
+        "question": "新授信相較舊債，是否提高年化利息與費用？",
+        "counter_question": "若成本較高，是否換得較長到期日或較寬財務約款？",
+        "mechanism": "利差、本金與費用改變稅前利潤；攤還影響現金而非費用",
+        "rival": "基準利率變動或舊債原有重訂價也會改變利息",
+        "expected": "> 0美元：同一基準利率下，新債年化利息與費用減舊債",
+        "alternative": "≤ 0美元：同一指標、基準利率與期間",
+        "update": "下修融資後利潤假設",
+        "alternative_update": "融資成本未構成利潤拖累",
+        "profit_flip": "若其他營運利益增量低於新增利息與費用，稅前利潤轉差；增量未知",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "medium",
+        "impact": "high",
+        "score": 86,
+        "rationale": "損益影響 30、查核便利 12、直接性 20、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "再融資是否實際增加可支應First Choice Plan的流動性？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Red Robin Gourmet Burgers",
+    "horizon": "公告後一年",
+    "event_type": "債務再融資",
+    "summary": "公告揭露$115百萬授信（$25百萬循環、$90百萬定期貸款）。關鍵未知是融資成本是否上升，以及可用流動性能否支持營運計畫。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "輸入未含舊債條件、利率、費用、到期日、約款、提款及現金，無法試算損益。",
+      "缺少無再融資情境與市場共識；前後差異不等於事件因果或預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "新授信相較舊債，是否提高年化利息與費用？",
+    "mechanism": "利差、本金與費用改變稅前利潤；攤還影響現金而非費用",
+    "rival": "基準利率變動或舊債原有重訂價也會改變利息",
+    "expected": "> 0美元：同一基準利率下，新債年化利息與費用減舊債",
+    "alternative": "≤ 0美元：同一指標、基準利率與期間",
+    "check": "公司合併債務／年化現金利息加費用；年度強制攤還；8-K授信協議、10-Q/10-K債務附註；未揭露的利率或費用列缺口；公告後一年，對比再融資前"
+  },
+  "model_messages": [
+    "{\"event_type\":\"債務再融資\",\"target\":\"Red Robin Gourmet Burgers\",\"horizon\":\"公告後一年\",\"summary\":\"公告揭露$115百萬授信（$25百萬循環、$90百萬定期貸款）。關鍵未知是融資成本是否上升，以及可用流動性能否支持營運計畫。\",\"candidates\":[{\"stance\":\"融資成本檢驗\",\"axis\":\"financing\",\"driver\":\"利率、費用與本金攤還\",\"metric\":\"年化現金利息加費用；年度強制攤還\",\"scope\":\"公司合併債務\",\"period\":\"公告後一年，對比再融資前\",\"source\":\"8-K授信協議、10-Q/10-K債務附註；未揭露的利率或費用列缺口\",\"baseline\":\"舊債同口徑年化成本；非市場預期\",\"question\":\"新授信相較舊債，是否提高年化利息與費用？\",\"counter_question\":\"若成本較高，是否換得較長到期日或較寬財務約款？\",\"mechanism\":\"利差、本金與費用改變稅前利潤；攤還影響現金而非費用\",\"rival\":\"基準利率變動或舊債原有重訂價也會改變利息\",\"expected\":\"> 0美元：同一基準利率下，新債年化利息與費用減舊債\",\"alternative\":\"≤ 0美元：同一指標、基準利率與期間\",\"update\":\"下修融資後利潤假設\",\"alternative_update\":\"融資成本未構成利潤拖累\",\"profit_flip\":\"若其他營運利益增量低於新增利息與費用，稅前利潤轉差；增量未知\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"medium\",\"impact\":\"high\"},{\"stance\":\"可用流動性檢驗\",\"axis\":\"other\",\"driver\":\"額度可動用性與約款限制\",\"metric\":\"現金加循環額度可用餘額；已借款、信用狀、約款及資本支出限制\",\"scope\":\"公司合併\",\"period\":\"交割後首兩份定期報告\",\"source\":\"10-Q/10-K流動性與債務附註、授信協議\",\"baseline\":\"再融資前最近期末的同口徑可用流動性\",\"question\":\"再融資是否實際增加可支應First Choice Plan的流動性？\",\"counter_question\":\"$25百萬循環額度是否可能受借款、信用狀或約款占用，而非全可投資？\",\"mechanism\":\"可用資金影響門店投資時程；授信總額不等於新增現金\",\"rival\":\"營運現金流、資產處分或季節性亦可改變流動性；無法僅憑餘額歸因\",\"expected\":\"> 0美元：交割後可用流動性減事前基準\",\"alternative\":\"≤ 0美元：同一指標、範圍與比較期末\",\"update\":\"提高計畫資金可行性，但不直接上調營收\",\"alternative_update\":\"下調計畫加速假設，視約款檢查支出風險\",\"profit_flip\":\"投資增量利潤須高於增量融資成本；回報未揭露，暫不能判定\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"low\",\"impact\":\"medium\"}],\"gaps\":[\"輸入未含舊債條件、利率、費用、到期日、約款、提款及現金，無法試算損益。\",\"缺少無再融資情境與市場共識；前後差異不等於事件因果或預期差。\"]}"
+  ]
+}

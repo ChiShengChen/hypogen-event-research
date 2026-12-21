@@ -1,0 +1,134 @@
+{
+  "id": "C07",
+  "arm": "new",
+  "prompt_sha256": "3f4b99ef33606384225c0f25c2e57b6abafac6001f38907024aa379deb58c291",
+  "response_sha256": "2e054e8491339eb5b10ae1497b91318931255142ba5553f996794f902bb5a50b",
+  "response_characters": 1698,
+  "packet": {
+    "event_text": "ALAMO GROUP ANNOUNCES ACQUISITION OF ECON ENGINEERING",
+    "target": "Alamo Group",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "a leading UK manufacturer of roadway maintenance trucks and equipment for £120 million",
+        "source": "https://www.prnewswire.com/news-releases/alamo-group-announces-acquisition-of-econ-engineering-302921217.html",
+        "published_at": "2026-10-27T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_rendered_page"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "需求持續性",
+        "axis": "volume",
+        "driver": "汰換需求或集中交車",
+        "metric": "Econ營收、營業利益率、公開授標金額",
+        "scope": "Econ單體；授標僅作英國公部門代理",
+        "period": "收購前三個會計年度及公告後一年",
+        "source": "Companies House帳目、英國Contracts Finder及Find a Tender；授標非交車認列且未涵蓋全部客戶，缺口下不推全年營收",
+        "baseline": "收購前三年中首兩年平均營收與利益率",
+        "question": "Econ最近年度營收與利益率是否高於前兩年平均，且有後續授標支持？",
+        "counter_question": "高成長是否只是延後交車集中認列，或舊約續標？",
+        "mechanism": "持續汰換支撐產量與固定成本吸收",
+        "rival": "積壓訂單釋放或漲價推高營收，銷量未必增加",
+        "expected": "最近年度營收與利益率均 >前兩年平均，且公告後一年授標額 >前一年",
+        "alternative": "同指標至少一項 ≤各自基準",
+        "update": "提高持續性假設，仍須區分價格與銷量",
+        "alternative_update": "暫不把近期獲利視為常態",
+        "profit_flip": "常態營業利益低於資金成本加攤銷時，增益轉負；授標變化本身不能量化利潤",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "medium",
+        "score": 59,
+        "rationale": "損益影響 20、查核便利 12、直接性 8、時效 5、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "加價或提高價格"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：加價或提高價格。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "Econ經常性營業利益扣併購攤銷後，能否超過£1.2億的年度資金成本？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Alamo Group",
+    "horizon": "公告後一年",
+    "event_type": "併購",
+    "summary": "公告稱以£1.2億收購英國道路養護車輛及設備製造商Econ。關鍵未知是收購利潤能否覆蓋資金與併購成本，以及需求是否可持續；目前不能判定增益。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "僅有公告片段；交割狀態與日期、現金或舉債比例、交易是否含淨債務均待核。",
+      "Econ營收、利益、訂單及產品服務組合未揭露；帳目可得性與期間須核對。",
+      "缺事前共識與股價，預期差及估值影響未知。",
+      "無併購情境不可直接觀察；併表營收不等於有機成長，若與既有業務有重疊，替代效果待核。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "Econ最近年度營收與利益率是否高於前兩年平均，且有後續授標支持？",
+    "mechanism": "持續汰換支撐產量與固定成本吸收",
+    "rival": "積壓訂單釋放或漲價推高營收，銷量未必增加",
+    "expected": "最近年度營收與利益率均 >前兩年平均，且公告後一年授標額 >前一年",
+    "alternative": "同指標至少一項 ≤各自基準",
+    "check": "Econ單體；授標僅作英國公部門代理／Econ營收、營業利益率、公開授標金額；Companies House帳目、英國Contracts Finder及Find a Tender；授標非交車認列且未涵蓋全部客戶，缺口下不推全年營收；收購前三個會計年度及公告後一年"
+  },
+  "model_messages": [
+    "{\"event_type\":\"併購\",\"target\":\"Alamo Group\",\"horizon\":\"公告後一年\",\"summary\":\"公告稱以£1.2億收購英國道路養護車輛及設備製造商Econ。關鍵未知是收購利潤能否覆蓋資金與併購成本，以及需求是否可持續；目前不能判定增益。\",\"candidates\":[{\"stance\":\"報酬門檻\",\"axis\":\"financing\",\"driver\":\"收購利潤相對資金成本\",\"metric\":\"Econ營業利益、併購攤銷、收購融資利率\",\"scope\":\"Econ單體及收購融資，均換算年度英鎊\",\"period\":\"最近兩個會計年度；交割後首年\",\"source\":\"Companies House的Econ帳目；Alamo之10-K/10-Q併購與債務附註。單體帳目未必含集團調整，缺攤銷或利率則不能判定淨增益\",\"baseline\":\"不收購；以所用資金的利息成本或放棄利息為機會成本\",\"question\":\"Econ經常性營業利益扣併購攤銷後，能否超過£1.2億的年度資金成本？\",\"counter_question\":\"帳面獲利若來自一次性項目或交割前高峰，是否仍成立？\",\"mechanism\":\"收購利潤增加合併利益，融資與攤銷抵減\",\"rival\":\"營收併入即增加，但稅前利益可能未增\",\"expected\":\"稅前代理值：年度營業利益−攤銷−資金成本 >£0\",\"alternative\":\"同口徑年度代理值 ≤£0\",\"update\":\"暫可支持稅前增益，仍待現金流驗證\",\"alternative_update\":\"下修首年盈餘增益判斷\",\"profit_flip\":\"利益E−攤銷A−£1.2億×利率r由正轉非正；r未知，另缺交易稅務與整合成本\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"high\"},{\"stance\":\"需求持續性\",\"axis\":\"volume\",\"driver\":\"汰換需求或集中交車\",\"metric\":\"Econ營收、營業利益率、公開授標金額\",\"scope\":\"Econ單體；授標僅作英國公部門代理\",\"period\":\"收購前三個會計年度及公告後一年\",\"source\":\"Companies House帳目、英國Contracts Finder及Find a Tender；授標非交車認列且未涵蓋全部客戶，缺口下不推全年營收\",\"baseline\":\"收購前三年中首兩年平均營收與利益率\",\"question\":\"Econ最近年度營收與利益率是否高於前兩年平均，且有後續授標支持？\",\"counter_question\":\"高成長是否只是延後交車集中認列，或舊約續標？\",\"mechanism\":\"持續汰換支撐產量與固定成本吸收\",\"rival\":\"積壓訂單釋放或漲價推高營收，銷量未必增加\",\"expected\":\"最近年度營收與利益率均 >前兩年平均，且公告後一年授標額 >前一年\",\"alternative\":\"同指標至少一項 ≤各自基準\",\"update\":\"提高持續性假設，仍須區分價格與銷量\",\"alternative_update\":\"暫不把近期獲利視為常態\",\"profit_flip\":\"常態營業利益低於資金成本加攤銷時，增益轉負；授標變化本身不能量化利潤\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"medium\"}],\"gaps\":[\"僅有公告片段；交割狀態與日期、現金或舉債比例、交易是否含淨債務均待核。\",\"Econ營收、利益、訂單及產品服務組合未揭露；帳目可得性與期間須核對。\",\"缺事前共識與股價，預期差及估值影響未知。\",\"無併購情境不可直接觀察；併表營收不等於有機成長，若與既有業務有重疊，替代效果待核。\"]}"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "C02",
+  "arm": "old",
+  "prompt_sha256": "4c8183c81138388b7c9a1b927d147757deecba57f77fee2acd7c53353012ae95",
+  "response_sha256": "5274e8c640541bd18a18a0c9fca73d335b6776f8881df566e998fbb4e53e3369",
+  "response_characters": 1579,
+  "packet": {
+    "event_text": "Air Europa extends exclusive Boeing 787 nacelle maintenance agreement with RTX's Collins Aerospace",
+    "target": "RTX",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Air Europa has extended its exclusive Boeing 787 nacelle maintenance agreement with Collins Aerospace, an RTX (NYSE: RTX) business, through 2037.",
+        "source": "https://www.rtx.com/news/news-center/2026/10/28/air-europa-extends-exclusive-boeing-787-nacelle-maintenance-agreement-with-rtxs",
+        "published_at": "2026-10-28T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_rendered_page"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "續約範圍檢驗",
+        "axis": "volume",
+        "driver": "涵蓋機隊與服務範圍",
+        "metric": "協議涵蓋787架數",
+        "scope": "Air Europa短艙協議",
+        "period": "原約對續約",
+        "source": "RTX本次及先前公告、Air Europa公告",
+        "baseline": "原約涵蓋787架數與服務",
+        "question": "續約涵蓋的787架數是否高於原約？",
+        "counter_question": "會否只是延長年限，保住本來就由Collins承做的工作？",
+        "mechanism": "架數增加可擴大維修量；單純續約主要延長收入能見度。",
+        "rival": "原約本可續簽；新增架數也可能只是汰換舊機。",
+        "expected": "續約架數 > 原約架數",
+        "alternative": "續約架數 ≤ 原約架數",
+        "update": "涵蓋量上修，仍須核對汰換與服務內容，不等於利潤增加。",
+        "alternative_update": "不以架數擴張上修；年限或服務變化另查。",
+        "profit_flip": "僅當新增工作貢獻扣除讓價與成本增加後>0，利潤才優於原約；目前無法計算。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium",
+        "score": 72,
+        "rationale": "損益影響 20、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "公告後一年，Air Europa 787平均在役架數是否高於前一年？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "RTX",
+    "horizon": "公告後一年",
+    "event_type": "既有獨家維修協議續約",
+    "summary": "Air Europa與Collins的787短艙獨家維修協議延至2037年。關鍵未知是相較原約，涵蓋範圍是否擴大，以及一年內可維修機隊活動是否增加；金額、價格與成本未揭露。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "原約條款是否公開、可定位，尚待核實。",
+      "合約金額、計價方式、送修量、認列政策、毛利與成本未揭露。",
+      "無法觀察未續約情境；不能把合約全部收入視為增量。",
+      "缺市場預期，預期差未知。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "續約涵蓋的787架數是否高於原約？",
+    "mechanism": "架數增加可擴大維修量；單純續約主要延長收入能見度。",
+    "rival": "原約本可續簽；新增架數也可能只是汰換舊機。",
+    "expected": "續約架數 > 原約架數",
+    "alternative": "續約架數 ≤ 原約架數",
+    "check": "Air Europa短艙協議／協議涵蓋787架數；RTX本次及先前公告、Air Europa公告；原約對續約"
+  },
+  "model_messages": [
+    "{\"event_type\":\"既有獨家維修協議續約\",\"target\":\"RTX\",\"horizon\":\"公告後一年（2026-10-28起）\",\"summary\":\"Air Europa與Collins的787短艙獨家維修協議延至2037年。關鍵未知是相較原約，涵蓋範圍是否擴大，以及一年內可維修機隊活動是否增加；金額、價格與成本未揭露。\",\"candidates\":[\n{\"stance\":\"續約範圍檢驗\",\"axis\":\"volume\",\"driver\":\"涵蓋機隊與服務範圍\",\"metric\":\"協議涵蓋787架數\",\"scope\":\"Air Europa短艙協議\",\"period\":\"原約對續約\",\"source\":\"RTX本次及先前公告、Air Europa公告\",\"baseline\":\"原約涵蓋787架數與服務\",\"question\":\"續約涵蓋的787架數是否高於原約？\",\"counter_question\":\"會否只是延長年限，保住本來就由Collins承做的工作？\",\"mechanism\":\"架數增加可擴大維修量；單純續約主要延長收入能見度。\",\"rival\":\"原約本可續簽；新增架數也可能只是汰換舊機。\",\"expected\":\"續約架數 > 原約架數\",\"alternative\":\"續約架數 ≤ 原約架數\",\"update\":\"涵蓋量上修，仍須核對汰換與服務內容，不等於利潤增加。\",\"alternative_update\":\"不以架數擴張上修；年限或服務變化另查。\",\"profit_flip\":\"僅當新增工作貢獻扣除讓價與成本增加後>0，利潤才優於原約；目前無法計算。\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"low\",\"impact\":\"medium\"},\n{\"stance\":\"一年內需求兌現\",\"axis\":\"timing\",\"driver\":\"787機隊使用量\",\"metric\":\"Air Europa 787平均在役架數\",\"scope\":\"Air Europa 787機隊\",\"period\":\"公告後12個月對公告前12個月\",\"source\":\"Air Europa機隊揭露、民航註冊及航班紀錄；期滿核對\",\"baseline\":\"公告前12個月平均在役架數\",\"question\":\"公告後一年，Air Europa 787平均在役架數是否高於前一年？\",\"counter_question\":\"延至2037年會否主要是遠期能見度，一年內維修量並未增加？\",\"mechanism\":\"在役機隊影響潛在維修需求；認列仍取決於實際送修與合約方式。\",\"rival\":\"新機保固、機齡與維修排程可使架數和收入背離；機隊增加原本也可能發生。\",\"expected\":\"後12個月平均架數 > 前12個月\",\"alternative\":\"後12個月平均架數 ≤ 前12個月\",\"update\":\"潛在服務基礎擴大，但不歸因於續約，也不確認營收增加。\",\"alternative_update\":\"缺少機隊擴張支持，近期增量判斷保守；不排除送修增加。\",\"profit_flip\":\"維修收入增量須高於增量服務成本才增利；架數無法判定此門檻。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"low\"}],\n\"gaps\":[\"原約條款是否公開、可定位，尚待核實。\",\"合約金額、計價方式、送修量、認列政策、毛利與成本未揭露。\",\"無法觀察未續約情境；不能把合約全部收入視為增量。\",\"缺市場預期，預期差未知。\"]}\n"
+  ]
+}

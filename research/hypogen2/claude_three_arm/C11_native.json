@@ -1,0 +1,52 @@
+{
+  "id": "C11",
+  "arm": "native",
+  "prompt_sha256": "91bb348deb2de8c7c56b7ef945f5d2327ccecad3979565e319ac2a5f96f4d29c",
+  "response_sha256": "7abd57a4bd2e213aa1f0dbd190009161b381885efad1b19022602b629acdf1da",
+  "response_characters": 1267,
+  "packet": {
+    "event_text": "Dana and PACCAR Announce Formation of Joint Venture for Commercial Vehicle Axle and Driveline Manufacturing",
+    "target": "Dana Incorporated",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "will provide vertical integration and captive supply of axles and driveline systems for Kenworth and Peterbilt",
+        "source": "https://prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html",
+        "published_at": "2026-12-15T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "direct card",
+  "card": {
+    "question": "公告後一年內揭露的交易條款，是否顯示此合資讓 Dana 取得相對原有 PACCAR 業務「增量且可歸屬於 Dana」的經濟利益（更多品項、更長供應期、可接受的利潤與現金回收），抑或主要是以分享既有業務的利潤與控制權，換取客戶留存？",
+    "mechanism": "公告節錄稱合資公司將為 Kenworth 與 Peterbilt 提供車橋與傳動系統的垂直整合及自用（captive）供應。假說：PACCAR 以股權參與換取供應掌控，Dana 則取得較穩定、較廣的裝車份額，有助產能利用與投資回收。成立條件是新增份額與存續保障的價值，大於 Dana 讓渡的利潤、資產與議價力。Dana 現有對 PACCAR 的供應規模、持股比例、控制權與會計處理，提供資料均未揭露。",
+    "rival": "競爭解釋：這是防禦性安排。PACCAR 原可能自製或轉單，Dana 以合資保住既有業務，未必有增量；部分營收與利潤可能改歸合資夥伴，或因不併表而自 Dana 營收移出。「captive」也可能限制合資公司服務其他客戶。另一可能是 Dana 藉此回收資本、分攤投資，即使營收下降，資本報酬仍可能改善；故不能只憑併表營收增減下結論。",
+    "expected": "若主假說成立，應看到：合約明列 Dana 原未供應的車型、品項或更高份額；供應期長且有採購量或獨家保障；Dana 揭露增量營收或利益，且歸屬 Dana 的利潤（含權益法收益）加上所收對價，足以補償移轉的利潤與新增投資；後續指引或訂單積壓反映正面貢獻。",
+    "alternative": "若防禦性解釋成立，應看到：合資範圍主要是移轉 Dana 既有產品、廠房與 PACCAR 營收，沒有新增品項或採購保證；Dana 歸屬利潤或利潤率下降且對價不足以彌補，或須追加資本支出。若為資本回收型，則會看到明確現金對價、降債或資本支出下降，同時歸屬營收減少。條款若未揭露，只能判為尚未證實。",
+    "check": "查核：(1) 持股比例、控制權、併表或權益法；(2) 投入資產、對價、資本承諾；(3) 供應期、獨家性、最低採購量、可否供應第三方、退出或買回權；(4) Dana 對 PACCAR 原有營收與移轉額；(5) 歸屬利潤、利潤率、資本支出、自由現金流與指引變化；(6) 交割條件與時程。來源：公告全文（E1：https://prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html ），以及後續公開的 Dana 8-K、10-Q、10-K、法說會與 PACCAR 申報文件。限制：目前僅有一句節錄，缺同口徑營收、價格、市場共識與單位經濟資料，不估算損益、EPS 或預期差；一年內可能尚未交割或放量，屆時以條款與指引作初步判斷。"
+  },
+  "model_messages": [
+    "{\"question\":\"公告後一年內揭露的交易條款，是否顯示此合資讓 Dana 取得相對原有 PACCAR 業務「增量且可歸屬於 Dana」的經濟利益（更多品項、更長供應期、可接受的利潤與現金回收），抑或主要是以分享既有業務的利潤與控制權，換取客戶留存？\",\"mechanism\":\"公告節錄稱合資公司將為 Kenworth 與 Peterbilt 提供車橋與傳動系統的垂直整合及自用（captive）供應。假說：PACCAR 以股權參與換取供應掌控，Dana 則取得較穩定、較廣的裝車份額，有助產能利用與投資回收。成立條件是新增份額與存續保障的價值，大於 Dana 讓渡的利潤、資產與議價力。Dana 現有對 PACCAR 的供應規模、持股比例、控制權與會計處理，提供資料均未揭露。\",\"rival\":\"競爭解釋：這是防禦性安排。PACCAR 原可能自製或轉單，Dana 以合資保住既有業務，未必有增量；部分營收與利潤可能改歸合資夥伴，或因不併表而自 Dana 營收移出。「captive」也可能限制合資公司服務其他客戶。另一可能是 Dana 藉此回收資本、分攤投資，即使營收下降，資本報酬仍可能改善；故不能只憑併表營收增減下結論。\",\"expected\":\"若主假說成立，應看到：合約明列 Dana 原未供應的車型、品項或更高份額；供應期長且有採購量或獨家保障；Dana 揭露增量營收或利益，且歸屬 Dana 的利潤（含權益法收益）加上所收對價，足以補償移轉的利潤與新增投資；後續指引或訂單積壓反映正面貢獻。\",\"alternative\":\"若防禦性解釋成立，應看到：合資範圍主要是移轉 Dana 既有產品、廠房與 PACCAR 營收，沒有新增品項或採購保證；Dana 歸屬利潤或利潤率下降且對價不足以彌補，或須追加資本支出。若為資本回收型，則會看到明確現金對價、降債或資本支出下降，同時歸屬營收減少。條款若未揭露，只能判為尚未證實。\",\"check\":\"查核：(1) 持股比例、控制權、併表或權益法；(2) 投入資產、對價、資本承諾；(3) 供應期、獨家性、最低採購量、可否供應第三方、退出或買回權；(4) Dana 對 PACCAR 原有營收與移轉額；(5) 歸屬利潤、利潤率、資本支出、自由現金流與指引變化；(6) 交割條件與時程。來源：公告全文（E1：https://prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html ），以及後續公開的 Dana 8-K、10-Q、10-K、法說會與 PACCAR 申報文件。限制：目前僅有一句節錄，缺同口徑營收、價格、市場共識與單位經濟資料，不估算損益、EPS 或預期差；一年內可能尚未交割或放量，屆時以條款與指引作初步判斷。\"}\n"
+  ]
+}
