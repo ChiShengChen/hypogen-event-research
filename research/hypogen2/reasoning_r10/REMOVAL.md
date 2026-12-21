@@ -1,0 +1,5 @@
+# Post-hoc masked-field comparison
+
+Seeing that the largest absolute rounded marginal in the primary experiment already picked every true leader motivated this additional diagnostic. Do not pool outcomes with the original experiment or treat these as new companies. No data or model tuning. No rerolls.
+
+Use the original 40 businesses. For each batch two fresh independent agents receive the same original assisted observation packet, the exact same original initial responses as a prior analyst's handoff, then the same second wave with or without only the fitted marginal vector in the notes. Replace removed tokens with padding. Instructions are identical. Reverse the allocation across batches. Four new anonymous writers. Use only objective scoring, no further text judgments. Keep truth hidden until all responses are bound. The original rubric and numeric field validity apply. Primary descriptive comparison is multiclass Brier (removed minus present, by case). Also report top choice, modifier, intervention MAE and gain direction. No inference about unrestricted discovery or out-of-sample selection. Agent variability and post-selection remain possible.
