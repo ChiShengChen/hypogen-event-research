@@ -462,6 +462,9 @@ function researchQuestion(row, tied) {
   ]));
   if (row.business_model_review) {
     item.append(node("p", row.business_model_review.notice, "small"));
+    for (const lead of (row.business_model_review.cited_literal_leads || [])) {
+      item.append(node("p", "商業模式字面線索　" + lead.literal + "（" + lead.evidence_id + "；語境待核）", "small"));
+    }
   }
   if (row.public_lookup) {
     const risk = row.public_lookup.risks?.length ? " 請留意：" + row.public_lookup.risks.join("、") + "可能不公開。" : "";

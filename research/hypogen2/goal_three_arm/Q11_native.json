@@ -1,0 +1,62 @@
+{
+  "id": "Q11",
+  "arm": "native",
+  "packet": {
+    "event_text": "Getty Images and Shutterstock to Merge, Creating a Premier Visual Content Company",
+    "target": "Shutterstock",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "they entered into a definitive merger agreement to combine in a merger of equals transaction",
+        "source": "https://investor.shutterstock.com/static-files/3397e78d-ff27-4eec-8d46-877e974169a0#page=1",
+        "published_at": "2025-01-07T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Getty Images 與 Shutterstock 公告簽署合併協議後一年內，合併帶來的不確定性是否使 Shutterstock 既有企業客戶延後續約，以致原本可預期的授權收入也有遞延風險？",
+    "mechanism": "若客戶預期合併後授權條款或方案會調整，採購部門可能等條款明朗再簽年度合約，期間改用短期授權。即使客戶仍使用內容，Shutterstock 能提前鎖定的收入也會減少。",
+    "rival": "另一種解釋是企業客戶因自身預算收緊而縮減授權支出。即使合併條款明朗，客戶也可能降低採購額。",
+    "expected": "若合併疑慮主導，應可見到期客戶延簽或短約過渡，且公司或客戶明確將決策連結至合併後的授權條款。若疑慮在觀察期內解除，延後的合約應陸續補簽，較支持收入時點遞延的判斷。",
+    "alternative": "若預算收緊主導，客戶可能按期續約卻縮小合約金額，並在採購說明中提及預算削減。這較支持下修既有客戶的持續收入，而非預期遞延收入回補。",
+    "check": "以 E1（Shutterstock 投資人關係網站，2025 年 1 月 7 日公告）為起點。E1 僅證實雙方簽署協議。可查核來源為公告後一年內公開的 Shutterstock 財報、法說會紀錄及客戶採購公告。以同期到期的既有企業合約為分母，查核按期續約率、延簽後補簽比例，以及續約客戶按相同授權期間換算的合約金額變化，並核對公開說明所載原因。所給資料缺少上述數據與個案，無法判定何種機制主導或量化損益。"
+  },
+  "elapsed_seconds": 15.628,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13805,
+      "cached_input_tokens": 13056,
+      "output_tokens": 525
+    }
+  ],
+  "session_hashes": [
+    "2fb7954cce07b701ee71c4e781f2a828c4deee5ae9339d91c39de6d5818faf72"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Getty Images 與 Shutterstock 公告簽署合併協議後一年內，合併帶來的不確定性是否使 Shutterstock 既有企業客戶延後續約，以致原本可預期的授權收入也有遞延風險？\",\n  \"mechanism\": \"若客戶預期合併後授權條款或方案會調整，採購部門可能等條款明朗再簽年度合約，期間改用短期授權。即使客戶仍使用內容，Shutterstock 能提前鎖定的收入也會減少。\",\n  \"rival\": \"另一種解釋是企業客戶因自身預算收緊而縮減授權支出。即使合併條款明朗，客戶也可能降低採購額。\",\n  \"expected\": \"若合併疑慮主導，應可見到期客戶延簽或短約過渡，且公司或客戶明確將決策連結至合併後的授權條款。若疑慮在觀察期內解除，延後的合約應陸續補簽，較支持收入時點遞延的判斷。\",\n  \"alternative\": \"若預算收緊主導，客戶可能按期續約卻縮小合約金額，並在採購說明中提及預算削減。這較支持下修既有客戶的持續收入，而非預期遞延收入回補。\",\n  \"check\": \"以 E1（Shutterstock 投資人關係網站，2025 年 1 月 7 日公告）為起點。E1 僅證實雙方簽署協議。可查核來源為公告後一年內公開的 Shutterstock 財報、法說會紀錄及客戶採購公告。以同期到期的既有企業合約為分母，查核按期續約率、延簽後補簽比例，以及續約客戶按相同授權期間換算的合約金額變化，並核對公開說明所載原因。所給資料缺少上述數據與個案，無法判定何種機制主導或量化損益。\"\n}"
+  ],
+  "model_turn_count": 1
+}

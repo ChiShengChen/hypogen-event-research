@@ -1,0 +1,140 @@
+{
+  "id": "Q09",
+  "arm": "new",
+  "packet": {
+    "event_text": "Hims & Hers Introduces Labs",
+    "target": "Hims & Hers",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced the launch of Labs, a new way for customers to understand their overall health",
+        "source": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Introduces-Labs-a-Holistic-In-Depth-Testing-Experience-That-Puts-Customers-in-Control-of-Their-Health-and-Wellness-Journeys/default.aspx",
+        "published_at": "2025-11-13T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "先辨識公司是否直接銷售檢測",
+        "axis": "price",
+        "driver": "Labs 的收款方及是否有獨立於既有方案的檢測對價",
+        "metric": "公告日的交易安排是否包含一項由客戶向 Hims & Hers 單獨付費購買的 Labs 檢測",
+        "scope": "2025-11-13 發布時公告涵蓋的 Labs 客戶方案",
+        "period": "公告日，作為其後一年的起始條件",
+        "source": "現在核對 E1 所指 Hims & Hers 投資人關係網站的 2025-11-13 Labs 公告全文，查找同一方案的服務提供者、收款方、價款涵蓋內容及購買條件。現有節錄僅確認發布。",
+        "baseline": "無 Labs 時，客戶仍可能購買或續訂既有方案。即使查到 Labs 單價，也不能假設這些客戶原先在公司的支出為零。",
+        "question": "發布公告如何描述一筆 Labs 檢測的購買方式？客戶能否不購買既有方案，直接向 Hims & Hers 支付檢測費？",
+        "counter_question": "若公告列有檢測價格，文字能否確認公司是銷售方？由合作方收款或隨訂閱提供檢測，都可能讓客戶在公司平台上取得同一服務。",
+        "mechanism": "若公司以銷售方身分單獨收費，付費檢測可能產生直接貢獻，金額取決於實收價款、檢測履約成本及被取代的既有業務。",
+        "rival": "若檢測隨既有方案提供，公司可能透過新增訂閱或續訂受益。若合作方銷售檢測，公司是否取得對價另取決於合作條款。上述安排可以和單獨銷售並存。",
+        "expected": "有。公告明示發布時至少一項 Labs 檢測可由客戶單獨向 Hims & Hers 付費購買。",
+        "alternative": "無。公告明確界定發布時全部 Labs 方案的購買條件，且均排除由客戶單獨向 Hims & Hers 付費購買檢測。",
+        "update": "將單獨付費檢測納入首年營運分析，保留付費量、收入認列及履約成本為未知。若同時有訂閱方案，需避免重複計算。",
+        "alternative_update": "將首年研究重點移至訂閱貢獻或有明文依據的合作對價。若全文只列價格、只描述部分方案或未指明收款方，兩種判斷都暫緩。",
+        "profit_flip": "以同一客群及公告後一年計，D 為公司 Labs 收入扣除檢測變動成本後的貢獻，S 為既有業務相對無事件基準的貢獻變化（含續訂與替代），F 為新增固定成本。D＋S＞F 時公司營業利潤高於基準，D＋S＜F 時低於基準。公告的購買條件只能判斷 D 是否可能含直接銷售。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "未成交情境與內部計畫"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Hims & Hers",
+    "horizon": "公告後一年",
+    "event_type": "推出 Labs 健康檢測服務",
+    "summary": "E1 確認 Hims & Hers 宣布推出 Labs。最先值得查的是客戶能否向公司單獨購買檢測，或只能透過既有方案取得。這會改變研究重點：前者需要查實際付費量及每筆貢獻，後者需要查方案是否因此增加付費或續訂。兩種安排可並存，現有引文無法判定哪一種帶來公司淨利潤。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "缺首年實付檢測筆數、公司認列收入、履約成本與新增固定成本。即使核實公告日售價，也無法據此算出首年貢獻或判斷全年定價。",
+      "辨識續訂與替代，需要同一群客戶在同一年度的 Labs 與既有方案合計付費額及貢獻，並與同期未受推出影響、推出前付費趨勢相近的可比客群比較。輸入未提供這些分項或可定位的對照，應暫停淨增量歸因。",
+      "缺同口徑事前市場預期，無法判斷事件相對估值基準的預期差。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "發布公告如何描述一筆 Labs 檢測的購買方式？客戶能否不購買既有方案，直接向 Hims & Hers 支付檢測費？",
+    "mechanism": "若公司以銷售方身分單獨收費，付費檢測可能產生直接貢獻，金額取決於實收價款、檢測履約成本及被取代的既有業務。",
+    "rival": "若檢測隨既有方案提供，公司可能透過新增訂閱或續訂受益。若合作方銷售檢測，公司是否取得對價另取決於合作條款。上述安排可以和單獨銷售並存。",
+    "expected": "有。公告明示發布時至少一項 Labs 檢測可由客戶單獨向 Hims & Hers 付費購買。",
+    "alternative": "無。公告明確界定發布時全部 Labs 方案的購買條件，且均排除由客戶單獨向 Hims & Hers 付費購買檢測。",
+    "check": "2025-11-13 發布時公告涵蓋的 Labs 客戶方案／公告日的交易安排是否包含一項由客戶向 Hims & Hers 單獨付費購買的 Labs 檢測；現在核對 E1 所指 Hims & Hers 投資人關係網站的 2025-11-13 Labs 公告全文，查找同一方案的服務提供者、收款方、價款涵蓋內容及購買條件。現有節錄僅確認發布。；公告日，作為其後一年的起始條件"
+  },
+  "elapsed_seconds": 30.814,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16013,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1207
+    }
+  ],
+  "session_hashes": [
+    "f365415e76dd0bed73492a5f8409ae03ef7d80245d9583a2c6a051fd9ef6ee8c"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"推出 Labs 健康檢測服務\",\n  \"target\": \"Hims & Hers\",\n  \"horizon\": \"公告後一年（2025-11-13 至 2026-11-13）\",\n  \"summary\": \"E1 確認 Hims & Hers 宣布推出 Labs。最先值得查的是客戶能否向公司單獨購買檢測，或只能透過既有方案取得。這會改變研究重點：前者需要查實際付費量及每筆貢獻，後者需要查方案是否因此增加付費或續訂。兩種安排可並存，現有引文無法判定哪一種帶來公司淨利潤。\",\n  \"candidates\": [\n    {\n      \"stance\": \"先辨識公司是否直接銷售檢測\",\n      \"axis\": \"price\",\n      \"driver\": \"Labs 的收款方及是否有獨立於既有方案的檢測對價\",\n      \"metric\": \"公告日的交易安排是否包含一項由客戶向 Hims & Hers 單獨付費購買的 Labs 檢測\",\n      \"scope\": \"2025-11-13 發布時公告涵蓋的 Labs 客戶方案\",\n      \"period\": \"公告日，作為其後一年的起始條件\",\n      \"source\": \"現在核對 E1 所指 Hims & Hers 投資人關係網站的 2025-11-13 Labs 公告全文，查找同一方案的服務提供者、收款方、價款涵蓋內容及購買條件。現有節錄僅確認發布。\",\n      \"baseline\": \"無 Labs 時，客戶仍可能購買或續訂既有方案。即使查到 Labs 單價，也不能假設這些客戶原先在公司的支出為零。\",\n      \"question\": \"發布公告如何描述一筆 Labs 檢測的購買方式？客戶能否不購買既有方案，直接向 Hims & Hers 支付檢測費？\",\n      \"counter_question\": \"若公告列有檢測價格，文字能否確認公司是銷售方？由合作方收款或隨訂閱提供檢測，都可能讓客戶在公司平台上取得同一服務。\",\n      \"mechanism\": \"若公司以銷售方身分單獨收費，付費檢測可能產生直接貢獻，金額取決於實收價款、檢測履約成本及被取代的既有業務。\",\n      \"rival\": \"若檢測隨既有方案提供，公司可能透過新增訂閱或續訂受益。若合作方銷售檢測，公司是否取得對價另取決於合作條款。上述安排可以和單獨銷售並存。\",\n      \"expected\": \"有。公告明示發布時至少一項 Labs 檢測可由客戶單獨向 Hims & Hers 付費購買。\",\n      \"alternative\": \"無。公告明確界定發布時全部 Labs 方案的購買條件，且均排除由客戶單獨向 Hims & Hers 付費購買檢測。\",\n      \"update\": \"將單獨付費檢測納入首年營運分析，保留付費量、收入認列及履約成本為未知。若同時有訂閱方案，需避免重複計算。\",\n      \"alternative_update\": \"將首年研究重點移至訂閱貢獻或有明文依據的合作對價。若全文只列價格、只描述部分方案或未指明收款方，兩種判斷都暫緩。\",\n      \"profit_flip\": \"以同一客群及公告後一年計，D 為公司 Labs 收入扣除檢測變動成本後的貢獻，S 為既有業務相對無事件基準的貢獻變化（含續訂與替代），F 為新增固定成本。D＋S＞F 時公司營業利潤高於基準，D＋S＜F 時低於基準。公告的購買條件只能判斷 D 是否可能含直接銷售。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"缺首年實付檢測筆數、公司認列收入、履約成本與新增固定成本。即使核實公告日售價，也無法據此算出首年貢獻或判斷全年定價。\",\n    \"辨識續訂與替代，需要同一群客戶在同一年度的 Labs 與既有方案合計付費額及貢獻，並與同期未受推出影響、推出前付費趨勢相近的可比客群比較。輸入未提供這些分項或可定位的對照，應暫停淨增量歸因。\",\n    \"缺同口徑事前市場預期，無法判斷事件相對估值基準的預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

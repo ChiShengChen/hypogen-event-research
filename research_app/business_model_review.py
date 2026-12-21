@@ -38,11 +38,37 @@ def review(row, data):
     if not labels:
         return None
     cited = set(row.get("evidence_ids", []))
-    quotes = [r.get("quote", "") for r in data.get("evidence", []) if r.get("id") in cited]
+    sources = [r for r in data.get("evidence", [])
+               if r.get("id") in cited and r.get("synthetic") is not True
+               and r.get("kind", "disclosure") == "disclosure"]
+    quotes = [r.get("quote", "") for r in sources]
     free_mentioned = any(_FREE_QUOTE.search(q) for q in quotes if isinstance(q, str))
+    leads = []
+    for record in sources:
+        quote = record.get("quote", "")
+        if not isinstance(quote, str):
+            continue
+        cleaned = _NEGATED.sub(" ", quote)
+        for label, pattern in _PATTERNS:
+            if label not in labels:
+                continue
+            if match := pattern.search(cleaned):
+                # The quoted literal must occur in the original, not merely be
+                # created by blanking a negated span; it is not entailment.
+                literal = match.group(0)
+                if literal not in quote:
+                    continue
+                leads.append({"evidence_id": record["id"], "topic": label,
+                              "literal": literal})
+                if len(leads) == 6:
+                    break
+        if len(leads) == 6:
+            break
     notice = ("下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格："
               + "、".join(labels) + "。請核對誰付給誰、適用條款及期間；資料不足時保留未知。")
+    if leads:
+        notice += "所引用的文字中出現相關詞句，僅作檢查線索，不能單憑字面認定付費方、服務及期間相符。"
     if free_mentioned:
         notice += "引用文字提及免費或不收費；須確認免費對象、服務範圍及期間，不能推斷其他方必然付費。"
     return {"status": "conditional", "topics": labels, "notice": notice,
-            "cited_text_mentions_free": free_mentioned}
+            "cited_text_mentions_free": free_mentioned, "cited_literal_leads": leads}
