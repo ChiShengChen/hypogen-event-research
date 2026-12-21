@@ -24,7 +24,7 @@ Unit labels such as 百萬美元 and symbolic amounts such as 325×g 億歐元 a
 
 ## Validation and compatibility
 
-- A complete `pytest -q tests` run of the frozen blind-test implementation passed 4,499 tests, with 9 skipped and 288 subtests passed.
+- A complete `pytest -q tests` run initiated from the frozen blind-test implementation passed 4,499 tests, with 9 skipped and 288 subtests passed. Additional source changes occurred while it ran; it is not a full test of a single immutable version.
 - A later complete run, after additional numeric changes but before the last compatibility corrections, had 4,609 passed, 4 failed, 9 skipped, and 288 subtests passed. The failures concerned original v20 translation, original hypothesis review, V19 industry replay, and V21 replay. During this run further code changes occurred; do not treat it as a test of a single frozen final tree.
 - The four exact failing tests all passed on the final code after fixing Arabic million-unit handling, symbolic unit labels and per-unit conditional sensitivity. Final integrated focused coverage, including all four replay cases, passed 330 tests. The entire suite was not rerun after these last corrections.
 - `node --check research_app/web/app.js` and `git diff --check` passed. Historical on-disk results were not regenerated. The `test_industry.py` regression explicitly checks that one Costco candidate is removed under exact rational evidence matching while preserving other archived outcomes.
