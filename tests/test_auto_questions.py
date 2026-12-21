@@ -1,6 +1,7 @@
 """API, MCP, archive and rank tests exercise production V18 with independent responses."""
 
 from decimal import Decimal
+from fractions import Fraction
 import asyncio
 import base64
 import json
@@ -18,7 +19,7 @@ from research.adaptive_generation.v18.design import Frozen, event_for, load, pac
 from research.adaptive_generation.v18.examples import Example, replay, request, sample
 
 
-@pytest.mark.parametrize("name,n", [("costco", 4), ("asml", 3)])
+@pytest.mark.parametrize("name,n", [("costco", 3), ("asml", 3)])
 def test_no_prompt(name, n, tmp_path, monkeypatch):
     monkeypatch.setenv("RESEARCH_SEARCH_MODE", "live")
     engine = Example(name)
@@ -31,6 +32,10 @@ def test_no_prompt(name, n, tmp_path, monkeypatch):
     report = client.get(f"/reports/{created.json()['report_id']}/revisions/1").json()
     auto = report["auto_questions"]
     assert len(auto["selected"]) == len(report["perspective_questions"]) == n
+    if name == "costco":
+        # The available derived figure is rounded to -7.69%, which alone does
+        # not establish the candidate's exact -100/13% threshold.
+        assert any("首輪續約率" in x["question"] for x in auto["rejected"])
     assert not report["evidence"] and not auto["verified_sources"] and not report["hypotheses"]
     assert report["target"] == auto["target"] and "competition" not in report
     assert "來源" in report["markdown"] and auto["selected"][0]["question"] in report["markdown"]
@@ -181,7 +186,7 @@ def test_sign_boundary_is_not_an_invented_amount():
     for text in ("營收為0美元", "新增50億歐元", "銷售額$4,500", "預測成長19%"):
         assert rejection(dict(row, baseline=text), data)
     assert quantities("50億美元") != quantities("50億歐元")
-    assert quantities("−100/13%") == {(Decimal("-7.69"), "%")}
+    assert quantities("−100/13%") == {(Fraction(-100, 13), "%")}
     assert quantities("US$4,500") and quantities("$4,500")
     assert quantities("持平為0%") == set()
 

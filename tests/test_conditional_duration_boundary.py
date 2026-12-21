@@ -17,6 +17,8 @@ def row(metric='公告日至合作客戶首個可開始計費日的日數，除�
     ('公告日至合作客戶首個可開始計費日的日數，除以公告日至一週年的日數（%）', '公告至首個可計費日占公告至一週年日數的比例'),
     ('簽約日至首次交付日的天數，除以簽約日至半年後的天數（%）', '簽約至首次交付日占簽約至半年後天數的比例'),
     ('申請日至正式獲准日的日數，除以申請日至三個月後的日數（%）', '申請至正式獲准日占申請至三個月後日數的比例'),
+    ('試驗日至受試者首次完成檢查日的日數，除以試驗日至半年後的日數（%）', '試驗至首次完成檢查日占試驗至半年後日數的比例'),
+    ('施工日至設備首次開始運作日的天數，除以施工日至一年後的天數（%）', '施工至首次運作日占施工至一年後天數的比例'),
 ])
 def test_condition_is_allowed_without_observed_percent(metric, label):
     r = row(metric, label)
@@ -48,6 +50,14 @@ def test_condition_is_allowed_without_observed_percent(metric, label):
 ])
 def test_unsafe_or_ambiguous_cases_are_not_exempt(change):
     r = {**row(), **change}
+    assert a.rejection(r, _data())
+
+
+@pytest.mark.parametrize('verb', ['取消', '暫停', '撤銷', '終止', '禁止', '拒絕', '延後', '預計'])
+@pytest.mark.parametrize('subject', ['', '合作客戶'])
+def test_cannot_remove_qualifying_event(verb, subject):
+    r = row(metric=f'公告日至{subject}{verb}首個可開始計費日的日數，除以公告日至一週年的日數（%）')
+    assert not a._is_conditional_duration_boundary(r)
     assert a.rejection(r, _data())
 
 

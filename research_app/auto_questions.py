@@ -1,6 +1,7 @@
 """V18. One structured question pass over the visible event, reviewed mechanisms and accounting checks."""
 
-from decimal import Decimal, ROUND_HALF_UP, localcontext
+from decimal import Decimal
+from fractions import Fraction
 import re
 from typing import Literal
 from unicodedata import normalize
@@ -122,12 +123,19 @@ def normalize_amounts(text):
     return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalize("NFKC", text).replace("−", "-"))
 
 
-def quantities(text, *, basis=False, include_midpoints=False):
+def quantities(text, *, basis=False, include_midpoints=False, exempt_zero_boundaries=True):
     clean = normalize_amounts(text)
     # A factor of 100 in a percent conversion is not a disclosed percentage.
     if not basis:
         clean = re.sub(r"×\s*100\s*%", "", clean)
-    out = set()
+    from .chinese_percent import values as chinese_percentage_values, suffix_values as chinese_suffix_values
+
+    out = chinese_percentage_values(clean, basis=basis, include_midpoints=include_midpoints,
+                                    exempt_zero_boundaries=exempt_zero_boundaries)
+    suffix, clean = chinese_suffix_values(clean, basis=basis,
+                                          exempt_zero_boundaries=exempt_zero_boundaries,
+                                          include_midpoints=include_midpoints)
+    out.update(suffix)
 
     def capture_range(m):
         a, u, b, v = m.groups()
@@ -159,12 +167,12 @@ def quantities(text, *, basis=False, include_midpoints=False):
             if len(m[2]) > 28 or len(m[1]) > 28 or not int(m[2]):
                 out.add((value, "invalid fraction"))
                 continue
-            with localcontext() as ctx:
-                ctx.prec = 48
-                value = (value / Decimal(m[2])).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+            # Preserve exact rational equality; rounded decimals are not exact evidence.
+            value = Fraction(value) / int(m[2])
         prefix = clean[: m.start()].rstrip()
         if (
             not basis
+            and exempt_zero_boundaries
             and value == 0
             and re.search(r"(?:[<>=≤≥]|季變化率為|持平為|高於|低於|大於|小於|等於)$", prefix)
         ):
@@ -181,12 +189,51 @@ _SENSITIVITY_STEP = re.compile(
     r"(?:\d+(?:\.\d+)?)\s*(?:個百分點|百分點|基點|bps(?![a-z]))",
     re.I,
 )
+_UNIT_DELTA_SENSITIVITY = re.compile(
+    r"每(?:增加|減少|上升|下降)一(?P<currency>美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元)"
+    r"(?P<context>[^。；;！？!?]{0,60}?不變下)(?:增加|減少|上升|下降)一(?P=currency)"
+)
 _NO_EVENT_DELTA_ZERO = re.compile(
     r"((?:交易|收購|併購|事件)增量(?:稅前|稅後|營業|淨)?(?:利潤|利益|費用|收入|成本)"
     r"(?:為|等於|=)\s*)0(?:\.0+)?\s*(?:美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元|USD|EUR|TWD|JPY)",
     re.I,
 )
 
+
+_ZERO_COMPARISON = re.compile(
+    r"^\s*(?:<=|>=|!=|[<>=≤≥])\s*(?:(?:0(?:\.0+)?|零|〇)\s*(?:" + _UNIT + r")|百分之(?:零|〇|0)(?![零〇一二兩三四五六七八九十百千萬億兆點点0-9.]))", re.I
+)
+_NO_EVENT = re.compile(r"若(?:無|不進行|未進行)(?:本次|本案)?(?:交易|收購|併購|事件)")
+_ADVERSATIVE_FACT = re.compile(r"但|然而|不過|惟|事實上|實際|事實為|已(?:經)?(?:發生|認列|實現)")
+_NEUTRAL_SCENARIO = re.compile(r"(?:以|假設|假定).{0,30}(?:持平|不變).{0,18}(?:情境|假設)")
+_NEUTRAL_RATE_ZERO = re.compile(r"((?:季變化率|年變化率)(?:為|等於|=)\s*)0(?:\.0+)?\s*%")
+
+
+def _baseline_assumed_zero(text):
+    """Strip an increment zero only while an explicit no-event clause remains in scope."""
+    parts = re.split(r"([。；;！？!?])", text)
+    conditional = False
+    neutral = False
+    for i in range(0, len(parts), 2):
+        clause = parts[i]
+        if _NO_EVENT.search(clause):
+            conditional = True
+        if _NEUTRAL_SCENARIO.search(clause):
+            neutral = True
+        if conditional:
+            def remove_assumption(match):
+                # A contrast or explicit real-world statement ends the scope, including
+                # when it occurs before a later match within the same clause.
+                return match.group(0) if _ADVERSATIVE_FACT.search(clause[:match.start()]) else match.group(1) + "零"
+            parts[i] = _NO_EVENT_DELTA_ZERO.sub(remove_assumption, clause)
+        if neutral:
+            def remove_neutral(match):
+                return match.group(0) if _ADVERSATIVE_FACT.search(parts[i][:match.start()]) else match.group(1) + "零"
+            parts[i] = _NEUTRAL_RATE_ZERO.sub(remove_neutral, parts[i])
+        if _ADVERSATIVE_FACT.search(clause) or (i + 1 < len(parts) and parts[i + 1] in "。！？!?"):
+            conditional = False
+            neutral = False
+    return "".join(parts)
 
 def _candidate_amount_text(field, text):
     """Remove narrow hypothetical inputs, not observations, before evidence matching.
@@ -195,14 +242,23 @@ def _candidate_amount_text(field, text):
     the same number elsewhere is still checked. Ambiguous language remains subject
     to the normal conservative evidence check.
     """
+    if field == "metric":
+        # A trailing comma-delimited unit label is not a numeric observation.
+        text = re.sub(r"[，,]\s*(?:百萬|億|萬|千)(?:美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元)(?=\s*(?:[，,。；;]|$))", "，單位", text)
+    if field == "mechanism":
+        text = _UNIT_DELTA_SENSITIVITY.sub("單位變動的條件敏感度", text)
     if field == "profit_flip":
         clauses = re.split(r"([。；;！？!?])", text)
         for i in range(0, len(clauses), 2):
             if re.search(r"若|假設|假定|敏感度|情境", clauses[i]):
                 clauses[i] = _SENSITIVITY_STEP.sub("每單位變化", clauses[i])
         text = "".join(clauses)
-    if field == "baseline" and re.search(r"若(?:無|不進行|未進行)(?:本次|本案)?(?:交易|收購|併購|事件)", text):
-        text = _NO_EVENT_DELTA_ZERO.sub(r"\1零", text)
+    if field == "baseline":
+        text = _baseline_assumed_zero(text)
+    if field in ("expected", "alternative"):
+        # Schema outcome fields specify conditions. Only an operator-leading zero
+        # is a threshold; observations elsewhere must still have evidence.
+        text = _ZERO_COMPARISON.sub("條件的零分界", text, count=1)
     return text
 
 
@@ -212,6 +268,25 @@ _DAY_RATIO = re.compile(
     r"(?P=unit)\(%\)"
 )
 _RATIO_BOUNDARY = re.compile(r"(<=|>=|[<>≤≥])100%\(([^()]*)\)")
+_DURATION_SUBJECTS = (
+    "合作客戶", "受試者", "供應商", "使用者", "消費者", "客戶", "病患", "患者", "病人",
+    "設備", "機器", "工廠", "公司", "買方", "賣方",
+)
+
+
+def _duration_endpoint_names(endpoint):
+    """Generate only narrowly defined surface aliases, not arbitrary omissions."""
+    variants = {endpoint}
+    for subject in _DURATION_SUBJECTS:
+        if endpoint.startswith(subject) and len(endpoint) > len(subject):
+            variants.add(endpoint[len(subject):])
+    # These are explicit grammar aliases: 可開始計費 / 可計費 and
+    # 首次開始運作 / 首次運作. The action itself is always retained.
+    for variant in tuple(variants):
+        for old, new in (("可開始", "可"), ("首次開始", "首次"), ("首個開始", "首個")):
+            if old in variant:
+                variants.add(variant.replace(old, new, 1))
+    return variants
 
 
 def _is_conditional_duration_boundary(row):
@@ -240,15 +315,10 @@ def _is_conditional_duration_boundary(row):
     deadline = re.escape(definition["deadline"])
     unit = re.escape(definition["unit"][1:])
     label = re.fullmatch(origin + r"至([\u4e00-\u9fff]{4,40})占" + origin + "至" + deadline + unit + "的比例", first[2])
-    # Only permit an omitted leading context plus the generic verb 開始; an
-    # arbitrary subsequence can erase words that change the event itself.
-    if not label or not definition["end"].replace("開始", "").endswith(label[1]):
-        return False
-    # A shorter description must retain qualifiers that can reverse or change
-    # the timing of the stated event. This is still only a conservative lexical
-    # check; semantic consistency and public verifiability require separate review.
-    return not any(word in definition["end"] and word not in label[1]
-                   for word in ("未", "不", "無", "非", "前", "後", "預計", "預定", "實際", "最早", "最晚"))
+    # Exact alias matching prevents an omitted prefix from turning a cancelled,
+    # delayed or negated event into the ordinary event. This check never proves
+    # the fact occurred or that the required measurement is publicly available.
+    return bool(label and label[1] in _duration_endpoint_names(definition["end"]))
 
 
 def rejection(row, data):
@@ -257,6 +327,11 @@ def rejection(row, data):
     if bool(sources) != bool(ids) or len(set(ids)) != len(ids) or not set(ids) <= sources.keys():
         return "引文缺漏、重複或超過可見範圍"
     basis = " ".join(sources[x] for x in ids) if sources else data["event_text"]
+    from .observation_direction import has_direction_conflict
+
+    excerpts = [sources[x] for x in ids] if sources else [data["event_text"]]
+    if has_direction_conflict(row, excerpts):
+        return "數字方向與引文可能矛盾，請人工核對"
     derived = " ".join(
         c["label"] + " " + c["value"]
         for c in data["finance"]["calculations"]
@@ -269,9 +344,13 @@ def rejection(row, data):
     )
     # A range midpoint is a derived scenario, never a directly observed value.
     explicit_midpoint = bool(re.search(r"中點|中位點|midpoint", text, re.I))
-    candidate_numbers = quantities(text)
+    candidate_numbers = quantities(text, exempt_zero_boundaries=False)
     if any(unit == "invalid double sign" for _, unit in candidate_numbers):
         return "金額符號有歧義，請以單一正負號表示"
+    if any(unit in ("invalid chinese percent", "invalid chinese amount") for _, unit in candidate_numbers):
+        return "中文數字寫法不明確，請改用明確數字"
+    if any(unit == "invalid fraction" for _, unit in candidate_numbers):
+        return "分數無效或超出數字長度限制"
     if candidate_numbers - quantities(
         basis + " " + derived, basis=True, include_midpoints=explicit_midpoint
     ):
