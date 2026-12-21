@@ -1,0 +1,60 @@
+{
+  "id": "P02",
+  "arm": "native",
+  "packet": {
+    "event_text": "Unity Chosen by Toyota Motor Corporation for Its Next-Generation Human Machine Interface (HMI) to Enhance the In-Car Experience",
+    "target": "Unity Technologies",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "has been selected by Toyota Motor Corporation to develop the Graphical User Interface (GUI)",
+        "source": "https://investors.unity.com/news/news-details/2025/Unity-Chosen-by-Toyota-Motor-Corporation-for-Its-Next-Generation-Human-Machine-Interface-HMI-to-Enhance-the-In-Car-Experience/default.aspx",
+        "published_at": "2025-02-06",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Unity 獲 Toyota 選用開發圖形使用者介面（GUI）後一年內，Toyota 是否已在至少兩款量產車型上採用同一套以 Unity 開發的介面？這會影響對 Unity 車用業務的判斷：下一款車能否沿用既有開發成果，還是每款車都要重新爭取專案。",
+    "mechanism": "若 Toyota 將首款車的介面軟體作為後續車型的共同基礎，第二款車便可沿用部分開發與驗證成果。這會降低再次採用 Unity 的導入負擔，提高 Unity 在後續車型延續合作的機會。",
+    "rival": "Toyota 也可能只為特定車款委託 Unity 開發 GUI，其他車型各自選擇技術。即使首款車順利量產，這筆合作的營運意義仍可能限於單一專案。",
+    "expected": "Toyota 或 Unity 的公開文件具名指出兩款已量產車型，並明示兩者沿用同一套以 Unity 開發的介面。這才支持跨車型複用；兩款車的畫面相似不足以認定。",
+    "alternative": "若公開文件明定 Unity 的開發範圍限於首款車，且 Toyota 確認後續車型另行開發 GUI，則較支持逐案合作。若只查到首款車、未見第二款的技術說明，兩種解釋仍無法區分。",
+    "check": "以 2025-02-06 公告為起點，查核截至 2026-02-06 公開的 Toyota 車型上市資料、量產技術說明及 Unity 投資人公告。逐款核對車型名稱、量產時點、Unity 的開發角色及共用軟體的明文記載，同款車的不同配備不重複計數。所附 E1 僅證實 Toyota 選用 Unity 開發 GUI，未列車型、量產時點、授權方式或金額，故目前無法判定是否複用，也無法估算營收。"
+  },
+  "elapsed_seconds": 19.425,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 15298,
+      "cached_input_tokens": 11008,
+      "output_tokens": 529
+    }
+  ],
+  "session_hashes": [
+    "12b77c2b588c6cbbeece7829f7d494849700de0e1d10cf1901caa6630e2b777c"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Unity 獲 Toyota 選用開發圖形使用者介面（GUI）後一年內，Toyota 是否已在至少兩款量產車型上採用同一套以 Unity 開發的介面？這會影響對 Unity 車用業務的判斷：下一款車能否沿用既有開發成果，還是每款車都要重新爭取專案。\",\n  \"mechanism\": \"若 Toyota 將首款車的介面軟體作為後續車型的共同基礎，第二款車便可沿用部分開發與驗證成果。這會降低再次採用 Unity 的導入負擔，提高 Unity 在後續車型延續合作的機會。\",\n  \"rival\": \"Toyota 也可能只為特定車款委託 Unity 開發 GUI，其他車型各自選擇技術。即使首款車順利量產，這筆合作的營運意義仍可能限於單一專案。\",\n  \"expected\": \"Toyota 或 Unity 的公開文件具名指出兩款已量產車型，並明示兩者沿用同一套以 Unity 開發的介面。這才支持跨車型複用；兩款車的畫面相似不足以認定。\",\n  \"alternative\": \"若公開文件明定 Unity 的開發範圍限於首款車，且 Toyota 確認後續車型另行開發 GUI，則較支持逐案合作。若只查到首款車、未見第二款的技術說明，兩種解釋仍無法區分。\",\n  \"check\": \"以 2025-02-06 公告為起點，查核截至 2026-02-06 公開的 Toyota 車型上市資料、量產技術說明及 Unity 投資人公告。逐款核對車型名稱、量產時點、Unity 的開發角色及共用軟體的明文記載，同款車的不同配備不重複計數。所附 E1 僅證實 Toyota 選用 Unity 開發 GUI，未列車型、量產時點、授權方式或金額，故目前無法判定是否複用，也無法估算營收。\"\n}"
+  ],
+  "model_turn_count": 1
+}

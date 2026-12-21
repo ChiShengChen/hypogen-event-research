@@ -1,6 +1,11 @@
 """Pre-registered eligibility and blinded input invariants; no model calls."""
 import json
-import run_benchmark as bench
+import importlib.util
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("budgeted_blind_runner", Path(__file__).with_name("run_benchmark.py"))
+bench = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(bench)
 
 
 def card(question):

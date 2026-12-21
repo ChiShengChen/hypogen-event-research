@@ -1,0 +1,140 @@
+{
+  "id": "P03",
+  "arm": "hypogen",
+  "packet": {
+    "event_text": "Kinaxis Partners With Databricks to Accelerate AI-Powered Supply Chain Orchestration",
+    "target": "Kinaxis",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "Kinaxis Maestro™ and Databricks’ Data Intelligence Platform come together to power faster insights",
+        "source": "https://investors.kinaxis.com/news-releases/news-release-details/2025/Kinaxis-Partners-With-Databricks-to-Accelerate-AI-Powered-Supply-Chain-Orchestration/default.aspx",
+        "published_at": "2025-04-01",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "整合功能是否帶來可辨識的加價",
+        "axis": "price",
+        "driver": "若 Kinaxis 對整合功能另訂收費條件，每份啟用合約可能增加收入。客戶若只向 Databricks 支付運算費，則須另有分成條款，才能把其中一部分計入 Kinaxis 收入。",
+        "metric": "ΔP 為同一份具日期的公開報價中，啟用與不啟用整合時，客戶應付給 Kinaxis 的年度軟體費差額。兩案須採同一幣別、方案、用量、席次與合約期限。",
+        "scope": "只比較同一市場中可選擇是否啟用整合的 Maestro 客戶，排除直接付給 Databricks 的款項。",
+        "period": "公告日至 2026-04-01 期間生效的條款，以同日起算的十二個月費用比較。",
+        "source": "查 E1 所列 Kinaxis 投資人關係合作公告原文及其中直接列示的商務條款。先核對服務提供方、收款方、啟用條件與生效日，再看有無列出同口徑的兩案價格，或明文寫出啟用費差。已提供的引文只有合作描述。",
+        "baseline": "同一客戶在相同日期購買相同 Maestro 服務但不啟用整合時，應付給 Kinaxis 的年度軟體費。這只能比較功能價差，客戶原本是否會簽約仍未知。",
+        "question": "在可直接配對的 Maestro 報價中，啟用整合是否提高客戶應付給 Kinaxis 的年費？若有價差，實收並於研究期內認列的部分，須達到什麼門檻才足以提高利潤？",
+        "counter_question": "若整合已含在既有方案，或額外帳單由 Databricks 開立，公告中有何條款能將客戶增加的支出歸給 Kinaxis？",
+        "mechanism": "若客戶因啟用而多付費給 Kinaxis，且對應收入在期內認列，這筆收入可用來支付新增服務及維護成本。",
+        "rival": "整合也可能藉由改善產品體驗影響續約或擴購。加價與續約改善可以並存，公開價差本身無法區分兩者對總收入的貢獻。",
+        "expected": "> 0 元／客戶年（報價幣別）：研究期內生效的同口徑報價明示 ΔP 為正。",
+        "alternative": "≤ 0 元／客戶年（同一報價幣別）：研究期內生效的同口徑報價明示 ΔP 為零或負值。",
+        "update": "將直接加價納入收入情境，按實際採用數、折扣及認列期間調整。公開報價只能確認定價條件。",
+        "alternative_update": "對該報價取消正向加價假設，另保留續約、擴購及第三方分成的待核影響。若條款未披露，兩種價格結果均維持未知。",
+        "profit_flip": "> 0 才提高相對無合作基準的期內營業利益：在成交數及產品組合固定下，期內可歸於加價的已認列收入，減去新增服務成本及期內列支的整合維護費，須為正。公開年費不能直接代入為已認列收入。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium",
+        "score": 72,
+        "rationale": "損益影響 20、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "客戶及個案明細"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款",
+            "加價或提高價格",
+            "訂閱或持續性收費"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款、加價或提高價格、訂閱或持續性收費。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false
+        }
+      }
+    ],
+    "rejected": [],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Kinaxis",
+    "horizon": "公告後一年",
+    "event_type": "軟體平台合作公告",
+    "summary": "E1 揭露 Kinaxis Maestro 與 Databricks 平台合作，訴求是讓客戶更快取得洞察。對 Kinaxis 的損益，首要未知是客戶取得整合功能時，是否須比購買同等 Maestro 方案多付錢給 Kinaxis。即使功能包含在原價內，也可能影響續約或擴購，但現有資料不足以衡量這項效果。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 引文沒有價格、計費單位、付款條件或分成條款。完整公告是否載有可比報價仍待核；若僅寫「免費」，還須確認免費對象。",
+      "若要估計續約或擴購效果，需要同一批符合資格客戶在研究期內跨新舊方案的 Maestro 總收入，並以期初同群收入為分母，和條件可比、未受合作影響的客群比較。現有資料未指出披露這些數字的來源。原本就會續約或轉案也可產生相同觀察，故暫停因果判斷。",
+      "採用數、實收折扣、收入認列時點、增量服務成本及固定維護費均缺，無法量化利潤門檻或外推公司整體損益。",
+      "缺少公告前同口徑市場預期與估值基準，無法判斷預期差。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "在可直接配對的 Maestro 報價中，啟用整合是否提高客戶應付給 Kinaxis 的年費？若有價差，實收並於研究期內認列的部分，須達到什麼門檻才足以提高利潤？",
+    "mechanism": "若客戶因啟用而多付費給 Kinaxis，且對應收入在期內認列，這筆收入可用來支付新增服務及維護成本。",
+    "rival": "整合也可能藉由改善產品體驗影響續約或擴購。加價與續約改善可以並存，公開價差本身無法區分兩者對總收入的貢獻。",
+    "expected": "> 0 元／客戶年（報價幣別）：研究期內生效的同口徑報價明示 ΔP 為正。",
+    "alternative": "≤ 0 元／客戶年（同一報價幣別）：研究期內生效的同口徑報價明示 ΔP 為零或負值。",
+    "check": "只比較同一市場中可選擇是否啟用整合的 Maestro 客戶，排除直接付給 Databricks 的款項。／ΔP 為同一份具日期的公開報價中，啟用與不啟用整合時，客戶應付給 Kinaxis 的年度軟體費差額。兩案須採同一幣別、方案、用量、席次與合約期限。；查 E1 所列 Kinaxis 投資人關係合作公告原文及其中直接列示的商務條款。先核對服務提供方、收款方、啟用條件與生效日，再看有無列出同口徑的兩案價格，或明文寫出啟用費差。已提供的引文只有合作描述。；公告日至 2026-04-01 期間生效的條款，以同日起算的十二個月費用比較。"
+  },
+  "elapsed_seconds": 32.201,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15679,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1315
+    }
+  ],
+  "session_hashes": [
+    "ed66a9e99a347c039aa34191c1f602a1e57d1619b5afd2dde5775c08b1948377"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"軟體平台合作公告\",\n  \"target\": \"Kinaxis\",\n  \"horizon\": \"2025-04-01 公告後一年，至 2026-04-01 止\",\n  \"summary\": \"E1 揭露 Kinaxis Maestro 與 Databricks 平台合作，訴求是讓客戶更快取得洞察。對 Kinaxis 的損益，首要未知是客戶取得整合功能時，是否須比購買同等 Maestro 方案多付錢給 Kinaxis。即使功能包含在原價內，也可能影響續約或擴購，但現有資料不足以衡量這項效果。\",\n  \"candidates\": [\n    {\n      \"stance\": \"整合功能是否帶來可辨識的加價\",\n      \"axis\": \"price\",\n      \"driver\": \"若 Kinaxis 對整合功能另訂收費條件，每份啟用合約可能增加收入。客戶若只向 Databricks 支付運算費，則須另有分成條款，才能把其中一部分計入 Kinaxis 收入。\",\n      \"metric\": \"ΔP 為同一份具日期的公開報價中，啟用與不啟用整合時，客戶應付給 Kinaxis 的年度軟體費差額。兩案須採同一幣別、方案、用量、席次與合約期限。\",\n      \"scope\": \"只比較同一市場中可選擇是否啟用整合的 Maestro 客戶，排除直接付給 Databricks 的款項。\",\n      \"period\": \"公告日至 2026-04-01 期間生效的條款，以同日起算的十二個月費用比較。\",\n      \"source\": \"查 E1 所列 Kinaxis 投資人關係合作公告原文及其中直接列示的商務條款。先核對服務提供方、收款方、啟用條件與生效日，再看有無列出同口徑的兩案價格，或明文寫出啟用費差。已提供的引文只有合作描述。\",\n      \"baseline\": \"同一客戶在相同日期購買相同 Maestro 服務但不啟用整合時，應付給 Kinaxis 的年度軟體費。這只能比較功能價差，客戶原本是否會簽約仍未知。\",\n      \"question\": \"在可直接配對的 Maestro 報價中，啟用整合是否提高客戶應付給 Kinaxis 的年費？若有價差，實收並於研究期內認列的部分，須達到什麼門檻才足以提高利潤？\",\n      \"counter_question\": \"若整合已含在既有方案，或額外帳單由 Databricks 開立，公告中有何條款能將客戶增加的支出歸給 Kinaxis？\",\n      \"mechanism\": \"若客戶因啟用而多付費給 Kinaxis，且對應收入在期內認列，這筆收入可用來支付新增服務及維護成本。\",\n      \"rival\": \"整合也可能藉由改善產品體驗影響續約或擴購。加價與續約改善可以並存，公開價差本身無法區分兩者對總收入的貢獻。\",\n      \"expected\": \"> 0 元／客戶年（報價幣別）：研究期內生效的同口徑報價明示 ΔP 為正。\",\n      \"alternative\": \"≤ 0 元／客戶年（同一報價幣別）：研究期內生效的同口徑報價明示 ΔP 為零或負值。\",\n      \"update\": \"將直接加價納入收入情境，按實際採用數、折扣及認列期間調整。公開報價只能確認定價條件。\",\n      \"alternative_update\": \"對該報價取消正向加價假設，另保留續約、擴購及第三方分成的待核影響。若條款未披露，兩種價格結果均維持未知。\",\n      \"profit_flip\": \"> 0 才提高相對無合作基準的期內營業利益：在成交數及產品組合固定下，期內可歸於加價的已認列收入，減去新增服務成本及期內列支的整合維護費，須為正。公開年費不能直接代入為已認列收入。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"medium\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 引文沒有價格、計費單位、付款條件或分成條款。完整公告是否載有可比報價仍待核；若僅寫「免費」，還須確認免費對象。\",\n    \"若要估計續約或擴購效果，需要同一批符合資格客戶在研究期內跨新舊方案的 Maestro 總收入，並以期初同群收入為分母，和條件可比、未受合作影響的客群比較。現有資料未指出披露這些數字的來源。原本就會續約或轉案也可產生相同觀察，故暫停因果判斷。\",\n    \"採用數、實收折扣、收入認列時點、增量服務成本及固定維護費均缺，無法量化利潤門檻或外推公司整體損益。\",\n    \"缺少公告前同口徑市場預期與估值基準，無法判斷預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}
