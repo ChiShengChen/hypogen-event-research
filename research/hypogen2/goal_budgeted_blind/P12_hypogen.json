@@ -1,0 +1,135 @@
+{
+  "id": "P12",
+  "arm": "hypogen",
+  "packet": {
+    "event_text": "Marqeta to Power New Klarna Debit Card in the U.S.",
+    "target": "Marqeta",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "a new debit card powered by Visa Flexible Credential (VFC) that allows access to built-in flexible payment options.",
+        "source": "https://investors.marqeta.com/news-releases/news-release-details/marqeta-power-new-klarna-debit-card-us",
+        "published_at": "2025-06-12",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "同一筆交易的處理報酬可能改變",
+        "axis": "price",
+        "driver": "若 Marqeta 因提供新卡處理服務而取得報酬，付款方、計費事件及費率是否有別於原安排。",
+        "metric": "新舊安排對同一筆符合資格的美國交易所約定的處理報酬差額 Δr，單位為美元／筆。僅在付款方式、交易金額及其他計費條件可配對時比較。",
+        "scope": "Klarna 美國新卡與原本會交由 Marqeta 處理的可比交易。每種付款方式分開核對。",
+        "period": "2025-06-12 至 2026-06-11，限兩種安排的費率均可確認適用的交易日期。",
+        "source": "當下查核 Marqeta 於 2025-06-12 發布的 Klarna 美國新卡公告全文（E1）。先找服務分工、誰付給 Marqeta、何時觸發付款，再核對有無新舊費率及生效期間。所給節錄只披露產品功能。",
+        "baseline": "若沒有新卡，同一筆交易依原安排給付 Marqeta 的處理報酬。原安排及金額皆待核。",
+        "question": "若公告明示有方向 Marqeta 付費，對原本就由它處理的一筆可比交易，新安排多收的報酬能否覆蓋新增處理成本？",
+        "counter_question": "持卡人改選付款方式時，是否仍觸發相同的處理服務及相同報酬？若付款條款未披露，產品功能如何區分這兩種情境？",
+        "mechanism": "即使處理筆數持平，只要同一筆交易取得的報酬增幅高於成本增幅，該筆交易的貢獻就會增加。",
+        "rival": "新卡可能只帶來額外筆數，每筆報酬維持原水準。交易量增加也可與報酬改善並存。",
+        "expected": "> 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為正。",
+        "alternative": "≤ 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為零或負。",
+        "update": "納入既有交易提高報酬的可能貢獻，再以單筆成本差核對利潤方向。",
+        "alternative_update": "移除既有交易靠提高報酬增加利潤的假設，另看成本節省或淨新增交易。",
+        "profit_flip": "> Δc 時，Δr 才使既有交易的單筆貢獻增加；Δc 為同筆交易的新舊變動成本差（美元／筆）。若有專案固定成本，仍須由全年累計貢獻覆蓋。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false
+        }
+      }
+    ],
+    "rejected": [],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Marqeta",
+    "horizon": "公告後一年",
+    "event_type": "美國簽帳金融卡合作公告",
+    "summary": "公告標題將 Marqeta 與 Klarna 美國新卡連結，E1 明示 Visa Flexible Credential 讓持卡人可選擇付款方式。影響 Marqeta 利潤的關鍵未知，是哪些交易符合向 Marqeta 付款的條件，以及其中多少原本就會由 Marqeta 處理。持卡人切換付款方式，本身無法回答這兩題。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 指出 VFC 提供付款選擇，未交代 Marqeta 的具體服務、付款方、計費事件、新舊報酬或成本。公告的商業條款只能作為已實現單筆利潤的代理。若全文僅提及合作或收費方式，兩種報酬結果均無法判定。",
+      "交易量的首選檢驗，是比較同一群美國 Klarna 用戶在研究期間透過新舊產品交由 Marqeta 處理的總筆數，與未受新卡影響且事前趨勢可比的用戶群估出的無事件總筆數。輸入未提供兩群的事前、事後筆數，也無法定位披露這些分項的公開來源。新卡用量可同時包含舊卡移轉、自然成長及淨新增，故暫停交易量的因果判斷。",
+      "未提供期間內實際啟用日期、符合計費條件的交易筆數、單位成本差或新增固定成本，無法將單筆門檻換算為一年營業利益。亦缺同口徑事前市場預期，估值預期差未知。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "若公告明示有方向 Marqeta 付費，對原本就由它處理的一筆可比交易，新安排多收的報酬能否覆蓋新增處理成本？",
+    "mechanism": "即使處理筆數持平，只要同一筆交易取得的報酬增幅高於成本增幅，該筆交易的貢獻就會增加。",
+    "rival": "新卡可能只帶來額外筆數，每筆報酬維持原水準。交易量增加也可與報酬改善並存。",
+    "expected": "> 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為正。",
+    "alternative": "≤ 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為零或負。",
+    "check": "Klarna 美國新卡與原本會交由 Marqeta 處理的可比交易。每種付款方式分開核對。／新舊安排對同一筆符合資格的美國交易所約定的處理報酬差額 Δr，單位為美元／筆。僅在付款方式、交易金額及其他計費條件可配對時比較。；當下查核 Marqeta 於 2025-06-12 發布的 Klarna 美國新卡公告全文（E1）。先找服務分工、誰付給 Marqeta、何時觸發付款，再核對有無新舊費率及生效期間。所給節錄只披露產品功能。；2025-06-12 至 2026-06-11，限兩種安排的費率均可確認適用的交易日期。"
+  },
+  "elapsed_seconds": 30.36,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15657,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1228
+    }
+  ],
+  "session_hashes": [
+    "0f843aee904940148eb2bf183986ded9aef6ea6d5f56f090ffd8863394a8791f"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"美國簽帳金融卡合作公告\",\n  \"target\": \"Marqeta\",\n  \"horizon\": \"公告後一年（2025-06-12 至 2026-06-11）\",\n  \"summary\": \"公告標題將 Marqeta 與 Klarna 美國新卡連結，E1 明示 Visa Flexible Credential 讓持卡人可選擇付款方式。影響 Marqeta 利潤的關鍵未知，是哪些交易符合向 Marqeta 付款的條件，以及其中多少原本就會由 Marqeta 處理。持卡人切換付款方式，本身無法回答這兩題。\",\n  \"candidates\": [\n    {\n      \"stance\": \"同一筆交易的處理報酬可能改變\",\n      \"axis\": \"price\",\n      \"driver\": \"若 Marqeta 因提供新卡處理服務而取得報酬，付款方、計費事件及費率是否有別於原安排。\",\n      \"metric\": \"新舊安排對同一筆符合資格的美國交易所約定的處理報酬差額 Δr，單位為美元／筆。僅在付款方式、交易金額及其他計費條件可配對時比較。\",\n      \"scope\": \"Klarna 美國新卡與原本會交由 Marqeta 處理的可比交易。每種付款方式分開核對。\",\n      \"period\": \"2025-06-12 至 2026-06-11，限兩種安排的費率均可確認適用的交易日期。\",\n      \"source\": \"當下查核 Marqeta 於 2025-06-12 發布的 Klarna 美國新卡公告全文（E1）。先找服務分工、誰付給 Marqeta、何時觸發付款，再核對有無新舊費率及生效期間。所給節錄只披露產品功能。\",\n      \"baseline\": \"若沒有新卡，同一筆交易依原安排給付 Marqeta 的處理報酬。原安排及金額皆待核。\",\n      \"question\": \"若公告明示有方向 Marqeta 付費，對原本就由它處理的一筆可比交易，新安排多收的報酬能否覆蓋新增處理成本？\",\n      \"counter_question\": \"持卡人改選付款方式時，是否仍觸發相同的處理服務及相同報酬？若付款條款未披露，產品功能如何區分這兩種情境？\",\n      \"mechanism\": \"即使處理筆數持平，只要同一筆交易取得的報酬增幅高於成本增幅，該筆交易的貢獻就會增加。\",\n      \"rival\": \"新卡可能只帶來額外筆數，每筆報酬維持原水準。交易量增加也可與報酬改善並存。\",\n      \"expected\": \"> 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為正。\",\n      \"alternative\": \"≤ 0 美元／筆：研究期間內，同一筆可比美國交易的新舊約定處理報酬差額 Δr 為零或負。\",\n      \"update\": \"納入既有交易提高報酬的可能貢獻，再以單筆成本差核對利潤方向。\",\n      \"alternative_update\": \"移除既有交易靠提高報酬增加利潤的假設，另看成本節省或淨新增交易。\",\n      \"profit_flip\": \"> Δc 時，Δr 才使既有交易的單筆貢獻增加；Δc 為同筆交易的新舊變動成本差（美元／筆）。若有專案固定成本，仍須由全年累計貢獻覆蓋。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 指出 VFC 提供付款選擇，未交代 Marqeta 的具體服務、付款方、計費事件、新舊報酬或成本。公告的商業條款只能作為已實現單筆利潤的代理。若全文僅提及合作或收費方式，兩種報酬結果均無法判定。\",\n    \"交易量的首選檢驗，是比較同一群美國 Klarna 用戶在研究期間透過新舊產品交由 Marqeta 處理的總筆數，與未受新卡影響且事前趨勢可比的用戶群估出的無事件總筆數。輸入未提供兩群的事前、事後筆數，也無法定位披露這些分項的公開來源。新卡用量可同時包含舊卡移轉、自然成長及淨新增，故暫停交易量的因果判斷。\",\n    \"未提供期間內實際啟用日期、符合計費條件的交易筆數、單位成本差或新增固定成本，無法將單筆門檻換算為一年營業利益。亦缺同口徑事前市場預期，估值預期差未知。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

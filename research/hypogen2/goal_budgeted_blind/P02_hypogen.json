@@ -1,0 +1,143 @@
+{
+  "id": "P02",
+  "arm": "hypogen",
+  "packet": {
+    "event_text": "Unity Chosen by Toyota Motor Corporation for Its Next-Generation Human Machine Interface (HMI) to Enhance the In-Car Experience",
+    "target": "Unity Technologies",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "has been selected by Toyota Motor Corporation to develop the Graphical User Interface (GUI)",
+        "source": "https://investors.unity.com/news/news-details/2025/Unity-Chosen-by-Toyota-Motor-Corporation-for-Its-Next-Generation-Human-Machine-Interface-HMI-to-Enhance-the-In-Car-Experience/default.aspx",
+        "published_at": "2025-02-06",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "新增開發對價",
+        "axis": "price",
+        "driver": "若這次 GUI 開發需要另付費，Unity 才可能在原有客戶安排之外取得開發對價。",
+        "metric": "截至期末，公開原文明示由付款方就本案向 Unity 新增付款義務的獨立條款數（條）。同一義務只計一次。",
+        "scope": "限 Toyota 本次 GUI 開發。條款須能辨識付款方、收款方 Unity、付費條件，以及相對原安排新增的部分。",
+        "period": "2025-02-06 至 2026-02-06",
+        "source": "先核對 E1 所指的 Unity 投資人關係新聞稿全文，查找是否交代原有授權範圍及另行付費條件。這一步可核對條款文字，所給摘錄沒有金額、成本或認列期。",
+        "baseline": "無此次選用時，Toyota 原有授權或開發安排在同一年原本會帶給 Unity 的收入與成本，兩者均未知。",
+        "question": "這次選用是否觸發原安排以外的付款義務？若有，首年可認列的新增對價至少要有多少，才能抵銷新增開發與支援成本？",
+        "counter_question": "即使 Toyota 使用更多 Unity 工具，原有授權是否已涵蓋這項用途，使新增使用與原有收費可以同時成立？",
+        "mechanism": "若付款方另行向 Unity 購買開發服務，且首年達到認列條件，新增收入可抵銷該年額外投入。",
+        "rival": "既有授權可能已涵蓋 GUI 工具使用，僅額外支援服務另計費。兩種安排可並存，籠統的合作說明無法區分。",
+        "expected": "> 0 條。該新聞稿明示的本案新增付款義務條款數，以研究期末為截止點。",
+        "alternative": "= 0 條。以相同截止點完整核閱同一新聞稿後，文中可辨識的本案新增付款義務條款數為零。",
+        "update": "將另行付費列入首年損益試算，再依條款查認列期與金額。單憑條款數無法估算收入。",
+        "alternative_update": "保留原安排涵蓋與另有未公開收費兩種可能，首年收入估計暫不因選用公告調整。",
+        "profit_flip": "> ΔC 時，ΔR 才使首年營業利益高於無事件基準。ΔR 是本案與原安排相比的首年收入差額，ΔC 是同期間開發、支援及其他營業成本差額。兩者均缺數值。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "客戶及個案明細"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若合約以搭載交付作為收費及認列條件，首年是否已有可配對的交付車型，使本案有機會在期內累積足以回收前期投入的搭載量？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Unity Technologies",
+    "horizon": "公告後一年",
+    "event_type": "車用人機介面圖形使用者介面（GUI）開發選用公告",
+    "summary": "E1 確認 Toyota 選用 Unity 開發 GUI。影響 Unity 首年獲利的關鍵，是這項工作是否帶來超出 Toyota 原有授權或開發安排的對價，以及 Unity 是否能在首年認列足以覆蓋增量成本的收入。現有摘錄只確認選用，付款安排與首年損益仍待核。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 摘錄未交代付款方、授權單位、費率、驗收條件、分期方式或收入認列政策。無法判定開發費、逐車費或既有授權涵蓋的範圍。",
+      "缺少同批車型在研究期內新舊方案合計的搭載量、Unity 收入及可比未切換車型的同期基準，無法把新方案的搭載量視為公司淨新增。",
+      "缺少專案層級的開發工時、支援成本與原方案貢獻，無法量化利潤翻轉門檻。若原文或官方發布紀錄無法完整核閱，兩項代理指標均應記為未知。",
+      "缺少公告前同口徑市場預期及估值基準，無法判斷預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "這次選用是否觸發原安排以外的付款義務？若有，首年可認列的新增對價至少要有多少，才能抵銷新增開發與支援成本？",
+    "mechanism": "若付款方另行向 Unity 購買開發服務，且首年達到認列條件，新增收入可抵銷該年額外投入。",
+    "rival": "既有授權可能已涵蓋 GUI 工具使用，僅額外支援服務另計費。兩種安排可並存，籠統的合作說明無法區分。",
+    "expected": "> 0 條。該新聞稿明示的本案新增付款義務條款數，以研究期末為截止點。",
+    "alternative": "= 0 條。以相同截止點完整核閱同一新聞稿後，文中可辨識的本案新增付款義務條款數為零。",
+    "check": "限 Toyota 本次 GUI 開發。條款須能辨識付款方、收款方 Unity、付費條件，以及相對原安排新增的部分。／截至期末，公開原文明示由付款方就本案向 Unity 新增付款義務的獨立條款數（條）。同一義務只計一次。；先核對 E1 所指的 Unity 投資人關係新聞稿全文，查找是否交代原有授權範圍及另行付費條件。這一步可核對條款文字，所給摘錄沒有金額、成本或認列期。；2025-02-06 至 2026-02-06"
+  },
+  "elapsed_seconds": 45.891,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 17204,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1906
+    }
+  ],
+  "session_hashes": [
+    "072ec71869b69252e8eddd370d17e12dc96fd11dfcd56c20d09bf35f8a1191c0"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"車用人機介面圖形使用者介面（GUI）開發選用公告\",\n  \"target\": \"Unity Technologies\",\n  \"horizon\": \"2025-02-06 公告後一年，截至 2026-02-06。僅採用當時已公開的資料。\",\n  \"summary\": \"E1 確認 Toyota 選用 Unity 開發 GUI。影響 Unity 首年獲利的關鍵，是這項工作是否帶來超出 Toyota 原有授權或開發安排的對價，以及 Unity 是否能在首年認列足以覆蓋增量成本的收入。現有摘錄只確認選用，付款安排與首年損益仍待核。\",\n  \"candidates\": [\n    {\n      \"stance\": \"新增開發對價\",\n      \"axis\": \"price\",\n      \"driver\": \"若這次 GUI 開發需要另付費，Unity 才可能在原有客戶安排之外取得開發對價。\",\n      \"metric\": \"截至期末，公開原文明示由付款方就本案向 Unity 新增付款義務的獨立條款數（條）。同一義務只計一次。\",\n      \"scope\": \"限 Toyota 本次 GUI 開發。條款須能辨識付款方、收款方 Unity、付費條件，以及相對原安排新增的部分。\",\n      \"period\": \"2025-02-06 至 2026-02-06\",\n      \"source\": \"先核對 E1 所指的 Unity 投資人關係新聞稿全文，查找是否交代原有授權範圍及另行付費條件。這一步可核對條款文字，所給摘錄沒有金額、成本或認列期。\",\n      \"baseline\": \"無此次選用時，Toyota 原有授權或開發安排在同一年原本會帶給 Unity 的收入與成本，兩者均未知。\",\n      \"question\": \"這次選用是否觸發原安排以外的付款義務？若有，首年可認列的新增對價至少要有多少，才能抵銷新增開發與支援成本？\",\n      \"counter_question\": \"即使 Toyota 使用更多 Unity 工具，原有授權是否已涵蓋這項用途，使新增使用與原有收費可以同時成立？\",\n      \"mechanism\": \"若付款方另行向 Unity 購買開發服務，且首年達到認列條件，新增收入可抵銷該年額外投入。\",\n      \"rival\": \"既有授權可能已涵蓋 GUI 工具使用，僅額外支援服務另計費。兩種安排可並存，籠統的合作說明無法區分。\",\n      \"expected\": \"> 0 條。該新聞稿明示的本案新增付款義務條款數，以研究期末為截止點。\",\n      \"alternative\": \"= 0 條。以相同截止點完整核閱同一新聞稿後，文中可辨識的本案新增付款義務條款數為零。\",\n      \"update\": \"將另行付費列入首年損益試算，再依條款查認列期與金額。單憑條款數無法估算收入。\",\n      \"alternative_update\": \"保留原安排涵蓋與另有未公開收費兩種可能，首年收入估計暫不因選用公告調整。\",\n      \"profit_flip\": \"> ΔC 時，ΔR 才使首年營業利益高於無事件基準。ΔR 是本案與原安排相比的首年收入差額，ΔC 是同期間開發、支援及其他營業成本差額。兩者均缺數值。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"量產進度影響首年認列\",\n      \"axis\": \"timing\",\n      \"driver\": \"若收費取決於搭載交付，首批交付是否落在公告後一年內，會改變首年可認列收入的上限。\",\n      \"metric\": \"研究期內，Toyota 官方車款發布資料同時明示採用本案 GUI 且已開始客戶交付的車型數（款），同款跨市場只計一次。\",\n      \"scope\": \"限能明確連回 E1 所述 GUI 的 Toyota 車型。概念展示、預購及僅稱採用新一代 HMI 的車型均不足以配對。\",\n      \"period\": \"2025-02-06 至 2026-02-06\",\n      \"source\": \"核對 Toyota 全球新聞中心在研究期內發布的官方車款資料，逐款配對 GUI 身分與首次客戶交付時間。輸入未提供可配對的車款紀錄。\",\n      \"baseline\": \"比較同一批車型、同一期間採用原 GUI 或原 Unity 授權時，Unity 原可取得的收入與須負擔的成本。原方案與搭載量未知。\",\n      \"question\": \"若合約以搭載交付作為收費及認列條件，首年是否已有可配對的交付車型，使本案有機會在期內累積足以回收前期投入的搭載量？\",\n      \"counter_question\": \"若 Unity 按開發里程碑取得對價，或同一批車原已使用付費授權，首批交付時間還能解釋多少首年收入差額？\",\n      \"mechanism\": \"若每車交付才觸發認列，較晚開始交付會縮短首年可累積搭載收入的期間。\",\n      \"rival\": \"開發費與搭載費可能並存。即使觀察到交付，也無法僅憑車型數區分兩者各自的認列時點，或判斷新 GUI 取代多少原有收入。\",\n      \"expected\": \"> 0 款。研究期內 Toyota 官方車款發布資料可同時確認本案 GUI 與已開始客戶交付的車型數。\",\n      \"alternative\": \"= 0 款。完整核閱同期間、同來源資料後，可同時確認本案 GUI 與已開始客戶交付的車型數為零。\",\n      \"update\": \"首年已有符合交付條件的實例。若另能核實逐車收費，可把該車型納入首年搭載量估算。\",\n      \"alternative_update\": \"公開車款紀錄不足以支持首年搭載量估算，保留交付時點未知。開發里程碑收入仍須獨立判斷。\",\n      \"profit_flip\": \"> F 時，首年搭載貢獻 Q × m 才足以回收增量固定投入。Q 是同批車在期內實際搭載交付的輛數，m 是每輛相對原方案的收入差額扣除變動成本差額，F 是增量固定投入。此試算假設其他收入不變，車型數無法代替 Q。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 摘錄未交代付款方、授權單位、費率、驗收條件、分期方式或收入認列政策。無法判定開發費、逐車費或既有授權涵蓋的範圍。\",\n    \"缺少同批車型在研究期內新舊方案合計的搭載量、Unity 收入及可比未切換車型的同期基準，無法把新方案的搭載量視為公司淨新增。\",\n    \"缺少專案層級的開發工時、支援成本與原方案貢獻，無法量化利潤翻轉門檻。若原文或官方發布紀錄無法完整核閱，兩項代理指標均應記為未知。\",\n    \"缺少公告前同口徑市場預期及估值基準，無法判斷預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

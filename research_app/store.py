@@ -646,8 +646,15 @@ class Store:
                 f"{operand['label']} {'約' if operand['approximate'] else ''}{Decimal(operand['value']):,f} {operand['unit']}"
                 for operand in (left, right)
             )
-            relation = "≈" if item["unit"] == "%" or item["approximate"] else "="
+            from .calculation_rounding import was_rounded
+
+            rounded = was_rounded(item)
+            relation = "≈" if item["approximate"] or rounded is not False else "="
             approx = "（來源金額為約數）" if item["approximate"] else ""
+            if rounded is True:
+                approx += "（計算結果四捨五入至小數點後兩位）"
+            elif rounded is None:
+                approx += "（計算精確度未確認）"
             data["answer"] += (
                 f"\n\n{item['label']}：{numbers}；"
                 f"{item['formula']} {relation} {item['value']}{item['unit']}{approx}。"

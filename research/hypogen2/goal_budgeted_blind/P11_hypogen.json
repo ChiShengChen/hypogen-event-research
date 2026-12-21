@@ -1,0 +1,136 @@
+{
+  "id": "P11",
+  "arm": "hypogen",
+  "packet": {
+    "event_text": "BASX Powers Advanced Cooling Innovation for Applied Digital's Purpose-Built AI Data Center Campus",
+    "target": "AAON",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "BASX designed and manufactured a customized free cooling chiller system for Applied Digital's AI factory in Ellendale, North Dakota",
+        "source": "https://www.prnewswire.com/news-releases/basx-powers-advanced-cooling-innovation-for-applied-digitals-purpose-built-ai-data-center-campus-302494791.html",
+        "published_at": "2025-06-30",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "既有訂單的認列時點",
+        "axis": "timing",
+        "driver": "若設備供應合約有對價，設計製造、交付與收入認列可能落在不同期間。",
+        "metric": "公告後一年內，AAON 就該系統認列的淨收入，單位為美元。",
+        "scope": "僅限 Ellendale 園區在 E1 所述的冷水機系統，排除同一客戶的其他訂單。",
+        "period": "2025-06-30 公告後至 2026-06-30",
+        "source": "查核 AAON 在 SEC EDGAR 的 Form 10-K／10-Q，搜尋 Ellendale 或 Applied Digital，核對是否具名連結該系統、認列期間及金額。若僅有 BASX 業務營收，只能作業務層級代理。報告期間若跨越研究邊界且無分項，結果列未知。",
+        "baseline": "以未發布公告、既有合約仍依原排程履約為基準。E1 沒有提供原排程、公告前累計認列額或剩餘對價。",
+        "question": "若 AAON 對該系統享有設備對價，公告後一年有多少專案收入落入損益？其中是否有原排程落在期外、因履約時點改變而提前認列的部分？",
+        "counter_question": "即使期間內確有認列，是否按公告前已存在的訂單與排程就會認列相同金額？",
+        "mechanism": "若原定期外認列的設備收入提前，相關收入及配對成本會移入研究期間。",
+        "rival": "既有訂單照原排程認列，也可與其他資料中心專案同時推升 BASX 營收。只有業務合計時，三者無法區分。",
+        "expected": "> 0 美元｜公告後一年內 AAON 就該系統認列的淨收入。",
+        "alternative": "≤ 0 美元｜公告後一年內 AAON 就該系統認列的淨收入，須有可歸屬的明確披露。",
+        "update": "將已確認金額列入本期專案收入。只有能核對原排程的部分，才計入認列時點變動。",
+        "alternative_update": "若確認為零或淨沖回，移除本期正向設備收入假設，仍須另查本期已發生成本。",
+        "profit_flip": "令 ΔR、ΔC 分別為相對原排程移入本期的收入及配對成本，F 為額外履約費用。ΔR−ΔC−F > 0 時，本期營業利益才高於基準。只有本期認列額無法計算此差額。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "high",
+        "score": 74,
+        "rationale": "損益影響 30、查核便利 12、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "客戶及個案明細",
+            "專案或合約細項"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若該專案在期內交付，算入同一產能上的全部新舊訂單後，總毛利是否超過無該專案時可交付的訂單毛利，且差額足以吸收額外營業費用？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "AAON",
+    "horizon": "公告後一年",
+    "event_type": "客製冷卻設備專案公告",
+    "summary": "E1 確認 BASX 已為 Applied Digital 的 Ellendale 園區設計並製造客製冷水機系統。對 AAON 損益而言，關鍵是設備對價由誰支付、何時符合收入認列條件，以及這筆工作相對於原有排程多賺了多少。公告時專案可能已在執行，即使後續認列收入，也可能只是既有訂單轉為營收。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 沒有揭露簽約付款方、設備數量、售價、付款及驗收條件，也無法判定設計是否另行收費。製造完成日期與認列日期均待核。",
+      "尚未核實 AAON 定期報告是否提供專案收入、同口徑 BASX 毛利或可比產線紀錄。未提及客戶或項目時，不能將對應金額記為零。",
+      "缺公告前剩餘履約排程、原可交付訂單及配對成本，無法將專案總收入、BASX 前後期差額或毛利率變化直接換算為專案增額利潤。",
+      "缺同口徑事前市場預期與估值參數，無法判斷預期差或反推隱含 EPS。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "若 AAON 對該系統享有設備對價，公告後一年有多少專案收入落入損益？其中是否有原排程落在期外、因履約時點改變而提前認列的部分？",
+    "mechanism": "若原定期外認列的設備收入提前，相關收入及配對成本會移入研究期間。",
+    "rival": "既有訂單照原排程認列，也可與其他資料中心專案同時推升 BASX 營收。只有業務合計時，三者無法區分。",
+    "expected": "> 0 美元｜公告後一年內 AAON 就該系統認列的淨收入。",
+    "alternative": "≤ 0 美元｜公告後一年內 AAON 就該系統認列的淨收入，須有可歸屬的明確披露。",
+    "check": "僅限 Ellendale 園區在 E1 所述的冷水機系統，排除同一客戶的其他訂單。／公告後一年內，AAON 就該系統認列的淨收入，單位為美元。；查核 AAON 在 SEC EDGAR 的 Form 10-K／10-Q，搜尋 Ellendale 或 Applied Digital，核對是否具名連結該系統、認列期間及金額。若僅有 BASX 業務營收，只能作業務層級代理。報告期間若跨越研究邊界且無分項，結果列未知。；2025-06-30 公告後至 2026-06-30"
+  },
+  "elapsed_seconds": 46.831,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15677,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1999
+    }
+  ],
+  "session_hashes": [
+    "e23f5ff93a1a5cf325309bcca05b14d5cdc74acd22ff4cea5ec5cd9677173e88"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"客製冷卻設備專案公告\",\n  \"target\": \"AAON（查核焦點為 BASX）\",\n  \"horizon\": \"2025-06-30 公告後一年，至 2026-06-30\",\n  \"summary\": \"E1 確認 BASX 已為 Applied Digital 的 Ellendale 園區設計並製造客製冷水機系統。對 AAON 損益而言，關鍵是設備對價由誰支付、何時符合收入認列條件，以及這筆工作相對於原有排程多賺了多少。公告時專案可能已在執行，即使後續認列收入，也可能只是既有訂單轉為營收。\",\n  \"candidates\": [\n    {\n      \"stance\": \"既有訂單的認列時點\",\n      \"axis\": \"timing\",\n      \"driver\": \"若設備供應合約有對價，設計製造、交付與收入認列可能落在不同期間。\",\n      \"metric\": \"公告後一年內，AAON 就該系統認列的淨收入，單位為美元。\",\n      \"scope\": \"僅限 Ellendale 園區在 E1 所述的冷水機系統，排除同一客戶的其他訂單。\",\n      \"period\": \"2025-06-30 公告後至 2026-06-30\",\n      \"source\": \"查核 AAON 在 SEC EDGAR 的 Form 10-K／10-Q，搜尋 Ellendale 或 Applied Digital，核對是否具名連結該系統、認列期間及金額。若僅有 BASX 業務營收，只能作業務層級代理。報告期間若跨越研究邊界且無分項，結果列未知。\",\n      \"baseline\": \"以未發布公告、既有合約仍依原排程履約為基準。E1 沒有提供原排程、公告前累計認列額或剩餘對價。\",\n      \"question\": \"若 AAON 對該系統享有設備對價，公告後一年有多少專案收入落入損益？其中是否有原排程落在期外、因履約時點改變而提前認列的部分？\",\n      \"counter_question\": \"即使期間內確有認列，是否按公告前已存在的訂單與排程就會認列相同金額？\",\n      \"mechanism\": \"若原定期外認列的設備收入提前，相關收入及配對成本會移入研究期間。\",\n      \"rival\": \"既有訂單照原排程認列，也可與其他資料中心專案同時推升 BASX 營收。只有業務合計時，三者無法區分。\",\n      \"expected\": \"> 0 美元｜公告後一年內 AAON 就該系統認列的淨收入。\",\n      \"alternative\": \"≤ 0 美元｜公告後一年內 AAON 就該系統認列的淨收入，須有可歸屬的明確披露。\",\n      \"update\": \"將已確認金額列入本期專案收入。只有能核對原排程的部分，才計入認列時點變動。\",\n      \"alternative_update\": \"若確認為零或淨沖回，移除本期正向設備收入假設，仍須另查本期已發生成本。\",\n      \"profit_flip\": \"令 ΔR、ΔC 分別為相對原排程移入本期的收入及配對成本，F 為額外履約費用。ΔR−ΔC−F > 0 時，本期營業利益才高於基準。只有本期認列額無法計算此差額。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"客製設備占用產能的機會成本\",\n      \"axis\": \"substitution\",\n      \"driver\": \"若 Ellendale 設備與其他訂單共用受限產能，專案可有正毛利，但排擠原本可交付的工作。\",\n      \"metric\": \"同一 BASX 可替代產能範圍內，所有新舊訂單合計毛利減去無該專案時的可比毛利，單位為美元。以披露範圍最接近的 BASX 業務毛利額作代理。\",\n      \"scope\": \"BASX 承作該系統且可改承其他訂單的產能，兩側均涵蓋該範圍全部客戶。\",\n      \"period\": \"2025-06-30 公告後至 2026-06-30\",\n      \"source\": \"查核 AAON 在 SEC EDGAR 的同期定期報告中對 BASX 毛利及產能利用的說明。先核對毛利額，若只列毛利率，須有同範圍同期營收才能換算。再看是否具體指出共用產線有閒置或其他訂單遞延。現有輸入未含這些分項。\",\n      \"baseline\": \"假設沒有 Ellendale 設備工作，同一產能依當時可承作的訂單排程交付。理想比較為同期間、產品及產能條件相近且未受專案影響的產線，並核對專案前差異。上年同期毛利只能供參照。\",\n      \"question\": \"若該專案在期內交付，算入同一產能上的全部新舊訂單後，總毛利是否超過無該專案時可交付的訂單毛利，且差額足以吸收額外營業費用？\",\n      \"counter_question\": \"若 BASX 毛利增加，是否同時有其他產品提價或出貨成長，掩蓋了 Ellendale 訂單排擠其他交付的影響？\",\n      \"mechanism\": \"使用閒置產能時，新增設備的貢獻可提高整體毛利。使用滿載產能時，需扣除被延後或放棄的訂單貢獻。\",\n      \"rival\": \"同一專案可能在部分製程利用閒置工時，又在另一製程造成排擠。若只有 BASX 合計毛利而無可比產線或排程資料，暫停專案歸因。\",\n      \"expected\": \"> 0 美元｜公告後一年內，BASX 同一可替代產能全部新舊訂單合計毛利相對無專案基準的差額。\",\n      \"alternative\": \"≤ 0 美元｜公告後一年內，BASX 同一可替代產能全部新舊訂單合計毛利相對無專案基準的差額。\",\n      \"update\": \"若可建立可比基準，正差額支持提高該產能的毛利估計，幅度再扣除增額營業費用。\",\n      \"alternative_update\": \"若可確認差額為零或負值，取消專案帶動整體毛利增加的假設，即使專案本身有正毛利。\",\n      \"profit_flip\": \"令 G 為同一產能全部訂單相對無專案基準的毛利差額，F 為尚未計入毛利的新增營業費用。G > F 時營業利益高於基準，G < F 時低於基準。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"high\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 沒有揭露簽約付款方、設備數量、售價、付款及驗收條件，也無法判定設計是否另行收費。製造完成日期與認列日期均待核。\",\n    \"尚未核實 AAON 定期報告是否提供專案收入、同口徑 BASX 毛利或可比產線紀錄。未提及客戶或項目時，不能將對應金額記為零。\",\n    \"缺公告前剩餘履約排程、原可交付訂單及配對成本，無法將專案總收入、BASX 前後期差額或毛利率變化直接換算為專案增額利潤。\",\n    \"缺同口徑事前市場預期與估值參數，無法判斷預期差或反推隱含 EPS。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

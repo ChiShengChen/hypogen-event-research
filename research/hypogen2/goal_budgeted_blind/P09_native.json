@@ -1,0 +1,60 @@
+{
+  "id": "P09",
+  "arm": "native",
+  "packet": {
+    "event_text": "Church & Dwight to Acquire the Touchland® Brand for $700 million Plus Earn-out",
+    "target": "Church & Dwight",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "brand for $700 million at closing, consisting of cash and Church & Dwight restricted stock",
+        "source": "https://investors.churchdwight.com/Investors/news/news-details/2025/Church--Dwight-to-Acquire-the-Touchland-Brand-for-700-million-Plus-Earn-out/default.aspx",
+        "published_at": "2025-05-12",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Church & Dwight 收購 Touchland 後，若品牌銷售成長，公告後一年內的公開資料能否顯示，新增通路在首批鋪貨後仍有持續的終端需求？這會影響能否把新增通路的銷售納入常態營運預估。",
+    "mechanism": "若 Church & Dwight 能讓 Touchland 進入更多門市，且消費者持續購買，零售商在首批庫存售出後就有理由補貨。此時擴大通路可帶來持續收入。",
+    "rival": "新增門市的首批訂單本身就能拉高品牌出貨。若消費者購買速度偏慢，即使上架門市增加，首批鋪貨帶來的收入也可能難以延續。",
+    "expected": "支持持續需求的結果是，同一批新增門市在首批鋪貨後，每店每週終端銷量維持或上升，零售商也持續補貨。即使新增門市速度放慢，這批門市仍貢獻後續訂單。",
+    "alternative": "支持首批鋪貨解釋的結果是，品牌出貨主要集中於上架期，之後同批門市的終端銷量偏弱、庫存累積且補貨減少。此時應調低對通路擴張所帶來持續收入的預估。",
+    "check": "查核窗口為 2025 年 5 月 12 日公告後至 2026 年 5 月 12 日，營運比較以實際交割後為準。可查該期間公開的公司季報、法說會資料及零售商公告，核對交割日、新增門市數、同批門市每店每週售出件數、庫存及補貨情況。唯一已提供的來源是公司收購公告 E1，載明交割對價為 7 億美元，由現金及 Church & Dwight 限制型股票構成。現有資料缺少同口徑的品牌出貨與終端銷售數據，無法判定哪個解釋成立，也無法量化損益影響。"
+  },
+  "elapsed_seconds": 19.455,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13770,
+      "cached_input_tokens": 13056,
+      "output_tokens": 536
+    }
+  ],
+  "session_hashes": [
+    "3af494ae3c199d1a8748cce4e3185c775388adfdd58958d1513c2f8fd30050cb"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Church & Dwight 收購 Touchland 後，若品牌銷售成長，公告後一年內的公開資料能否顯示，新增通路在首批鋪貨後仍有持續的終端需求？這會影響能否把新增通路的銷售納入常態營運預估。\",\n  \"mechanism\": \"若 Church & Dwight 能讓 Touchland 進入更多門市，且消費者持續購買，零售商在首批庫存售出後就有理由補貨。此時擴大通路可帶來持續收入。\",\n  \"rival\": \"新增門市的首批訂單本身就能拉高品牌出貨。若消費者購買速度偏慢，即使上架門市增加，首批鋪貨帶來的收入也可能難以延續。\",\n  \"expected\": \"支持持續需求的結果是，同一批新增門市在首批鋪貨後，每店每週終端銷量維持或上升，零售商也持續補貨。即使新增門市速度放慢，這批門市仍貢獻後續訂單。\",\n  \"alternative\": \"支持首批鋪貨解釋的結果是，品牌出貨主要集中於上架期，之後同批門市的終端銷量偏弱、庫存累積且補貨減少。此時應調低對通路擴張所帶來持續收入的預估。\",\n  \"check\": \"查核窗口為 2025 年 5 月 12 日公告後至 2026 年 5 月 12 日，營運比較以實際交割後為準。可查該期間公開的公司季報、法說會資料及零售商公告，核對交割日、新增門市數、同批門市每店每週售出件數、庫存及補貨情況。唯一已提供的來源是公司收購公告 E1，載明交割對價為 7 億美元，由現金及 Church & Dwight 限制型股票構成。現有資料缺少同口徑的品牌出貨與終端銷售數據，無法判定哪個解釋成立，也無法量化損益影響。\"\n}"
+  ],
+  "model_turn_count": 1
+}

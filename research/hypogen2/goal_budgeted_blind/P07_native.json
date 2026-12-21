@@ -1,0 +1,60 @@
+{
+  "id": "P07",
+  "arm": "native",
+  "packet": {
+    "event_text": "Beyond Meat® Reports Fourth Quarter and Full Year 2024 Financial Results",
+    "target": "Beyond Meat",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "approved a plan to reduce the Company’s current workforce in North America and the EU by approximately 44 employees",
+        "source": "https://investors.beyondmeat.com/news-releases/news-release-details/beyond-meatr-reports-fourth-quarter-and-full-year-2024-financial/",
+        "published_at": "2025-02-26",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Beyond Meat 核准北美與歐盟約 44 人的裁員計畫後，一年內可歸因於裁員的累計人事費節省，能否超過資遣與替代人力成本，使營運成本淨下降？",
+    "mechanism": "若公司取消職位，並由既有團隊吸收工作，薪資與福利支出會隨職位撤除而持續減少。若一年內的累計節省已抵銷執行成本，可將裁員視為已實現的成本改善。",
+    "rival": "若原有工作仍需外包、加班或回聘人員完成，人事費下降可能只是支出科目轉移。即使替代成本低，資遣支出也可能使回收期超過一年。",
+    "expected": "公司揭露實際撤除職位及生效時間，後續季度持續出現可歸因於該計畫的薪資福利節省，且公告後一年累計已實現節省高於同期資遣費與新增替代人力費用。",
+    "alternative": "若外包、加班或回聘費用持續抵銷節省，應下修對經常性成本改善的判斷。若扣除替代人力費用後每季仍有節省，只因一次性資遣費尚未回收，則應延後對淨效益實現時點的判斷。",
+    "check": "以 2025 年 2 月 26 日公司財報公告（E1）為起點。查核公司公開季報、年報的重整附註與費用說明，按職位實際撤除時間，對照裁員前同一批職位的薪資福利及裁員後新增費用。統一採費用認列口徑，避免將已認列的資遣費在付款時重複扣除。E1 僅證實計畫獲准，缺少實際裁撤人數、時點及各項金額。若後續公開資料僅列整體費用或預估年化節省，一年內淨效益仍無法判定。"
+  },
+  "elapsed_seconds": 15.82,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13756,
+      "cached_input_tokens": 13056,
+      "output_tokens": 529
+    }
+  ],
+  "session_hashes": [
+    "15789f87b75597473cc00425fe90805591b997ae2f1352fca85cfe9229c96c92"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Beyond Meat 核准北美與歐盟約 44 人的裁員計畫後，一年內可歸因於裁員的累計人事費節省，能否超過資遣與替代人力成本，使營運成本淨下降？\",\n  \"mechanism\": \"若公司取消職位，並由既有團隊吸收工作，薪資與福利支出會隨職位撤除而持續減少。若一年內的累計節省已抵銷執行成本，可將裁員視為已實現的成本改善。\",\n  \"rival\": \"若原有工作仍需外包、加班或回聘人員完成，人事費下降可能只是支出科目轉移。即使替代成本低，資遣支出也可能使回收期超過一年。\",\n  \"expected\": \"公司揭露實際撤除職位及生效時間，後續季度持續出現可歸因於該計畫的薪資福利節省，且公告後一年累計已實現節省高於同期資遣費與新增替代人力費用。\",\n  \"alternative\": \"若外包、加班或回聘費用持續抵銷節省，應下修對經常性成本改善的判斷。若扣除替代人力費用後每季仍有節省，只因一次性資遣費尚未回收，則應延後對淨效益實現時點的判斷。\",\n  \"check\": \"以 2025 年 2 月 26 日公司財報公告（E1）為起點。查核公司公開季報、年報的重整附註與費用說明，按職位實際撤除時間，對照裁員前同一批職位的薪資福利及裁員後新增費用。統一採費用認列口徑，避免將已認列的資遣費在付款時重複扣除。E1 僅證實計畫獲准，缺少實際裁撤人數、時點及各項金額。若後續公開資料僅列整體費用或預估年化節省，一年內淨效益仍無法判定。\"\n}"
+  ],
+  "model_turn_count": 1
+}
