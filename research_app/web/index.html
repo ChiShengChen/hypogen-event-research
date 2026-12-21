@@ -182,12 +182,12 @@
         <fieldset id="v20-opt-in" hidden disabled>
           <label class="checkbox">
             <input type="checkbox" id="v20-search" aria-describedby="v20-search-note" autocomplete="off">
-            只在公開事件有關鍵缺口時補查
+            自動蒐集公開資料（三輪）
           </label>
-          <p class="small" id="v20-search-note">勾選後，公開事件文字可交給搜尋模型補查，限用指定來源網域。請勿提交非公開資料。</p>
+          <p class="small" id="v20-search-note">勾選後，每則公開事件都會依序搜尋公司公告、後續資料與供應鏈，約需數分鐘，並使用較多模型額度。只採用指定網域的來源，建議加上該公司的投資人網站。請勿提交非公開資料。</p>
           <div id="v20-domain-row" hidden>
             <label for="v20-domains">允許來源網域（以逗號分隔）</label>
-            <input id="v20-domains" value="sec.gov" placeholder="sec.gov, example.com" disabled required>
+            <input id="v20-domains" value="sec.gov, globenewswire.com, businesswire.com, prnewswire.com" placeholder="sec.gov, investor.example.com" disabled required>
           </div>
         </fieldset>
         <details>

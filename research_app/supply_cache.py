@@ -9,7 +9,7 @@ from .schema import Document
 
 POSITIVE_TTL = timedelta(hours=6)
 NEGATIVE_TTL = timedelta(minutes=30)
-LEASE = timedelta(minutes=5)
+LEASE = timedelta(minutes=12)  # three search rounds of up to 120 seconds each, with room to spare
 
 
 def _now():
@@ -90,7 +90,8 @@ def fetch(store, key, cutoff, loader, *, live_now=False, clock=_now):
         if len(docs) != len(loaded):
             # Unfiltered audit details could themselves mention excluded material.
             detail = {}
-        expiry = finished + (POSITIVE_TTL if docs else NEGATIVE_TTL)
+        # An incomplete collection is retried soon, like an empty one.
+        expiry = finished + (POSITIVE_TTL if docs and not detail.get("partial") else NEGATIVE_TTL)
         body = {"docs": [doc.model_dump(mode="json") for doc in docs], "detail": detail}
         payload = json.dumps(body, ensure_ascii=False, allow_nan=False)
     except AdapterError:
