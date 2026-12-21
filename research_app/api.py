@@ -18,7 +18,7 @@ from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight
+from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight, receipt_generation_v2
 from . import receipt_challenge, receipt_clarification, receipt_hybrid, settlement, settlement_math
 from . import receipt_free_rebuild, receipt_induction, receipt_probe, receipt_rebuild, receipt_recheck, receipt_rival, receipt_stress
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
@@ -317,7 +317,7 @@ def create_app(store=None, adapter=None):
     @app.post(unified_path + "/receipts/generate")
     def receipt_generate(id: str, v: int, body: receipt_inquiry.Generate,
                          db: Annotated[Store, Depends(storage)], engine: Annotated[object, Depends(generator)]):
-        return receipt_inquiry.generate(db.revision(id, v), engine)
+        return receipt_generation_v2.generate(db.revision(id, v), engine)
 
     @app.post(unified_path + "/receipts/preview")
     def receipt_preview(id: str, v: int, body: receipt_alternatives.Candidates, db: Annotated[Store, Depends(storage)]):

@@ -81,3 +81,27 @@ def test_double_sign_rejected_even_when_source_repeats_it():
     from research_app.auto_questions import rejection
     data={'evidence':[], 'finance':{'calculations':[]}, 'event_text':'金額-$-1.25'}
     assert rejection({'evidence_ids':[], 'baseline':'金額-$-1.25'},data)
+
+@pytest.mark.parametrize(('left','right'), [
+    ('SUM(A+B)','SUM(B+A)'),
+    ('SUM(MAX(A,B))','SUM(MAX(B,A))'),
+    ('SUM(A+(B+C))','SUM((C+A)+B)'),
+])
+def test_new_generation_rejects_limited_algebraic_duplicates(left,right):
+    from research_app import receipt_generation_v2 as gen, receipt_inquiry as r
+    from research_app.earnings import EarningsError
+    from unittest.mock import patch
+    symbols='ABC' if 'C' in left+right else 'AB'
+    p=r.Proposal(target='結算金額',question='如何結算兩筆費用？',source='財務明細',
+        fields=[{'symbol':s,'label':n,'unit':'元'} for s,n in zip(symbols,('甲費用','乙費用','丙費用'))],
+        rules=[{'label':'方法一','formula':left},{'label':'方法二','formula':right}])
+    report={'event_text':'甲費用、乙費用、丙費用'}
+    class Adapter:
+        def _generate(self,schema,prompt,data):return {'proposal':p.model_dump(),'gap':''}
+    with patch.object(r.mechanism_discovery,'context',return_value={'event':report['event_text'],'issuer':'甲公司','period':'2025年'}):
+        with pytest.raises(EarningsError,match='等價'):gen.generate(report,Adapter())
+
+def test_subtraction_remains_directional():
+    from research_app import mechanism_math as m, receipt_generation_v2 as gen
+    inputs={s:m.Input(symbol=s,label=s,unit='元',quote=s+s,kind='row') for s in 'AB'}
+    assert gen._key(m.parse('SUM(A-B)',inputs)) != gen._key(m.parse('SUM(B-A)',inputs))
