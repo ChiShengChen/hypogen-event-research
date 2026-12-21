@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -366,6 +366,12 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_v17_api.PATH)
+    def news_continuous_scenarios(payload: news_v17_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v17_api.forecast(payload)
 
     @app.post(news_v16_api.PATH)
     def news_accounting_scenarios(payload: news_v16_api.Request, response: Response, user=USER):
