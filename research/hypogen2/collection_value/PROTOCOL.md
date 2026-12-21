@@ -1,6 +1,6 @@
 # Does collected material improve multi-stance hypotheses?
 
-Draft of 2026-12-22, before any event was chosen or any model call made. It is frozen, with events and code hashes, before the first generation.
+Draft of 2026-12-22, before any event was chosen or any model call made. Both character limits (6,000 per packet, 3,200 per answer) were removed the same day, before any events or freeze were committed to this repository; the reason is in `../deep_brief/README.md`. A run started under the earlier limits must say so. It is frozen, with events and code hashes, before the first generation.
 
 ## Question
 
@@ -20,14 +20,14 @@ The second decides whether the collector is worth keeping. The first alone would
 | **free** | The same, plus what one agent finds when told only to collect what is useful for the task |
 
 - Search budget for `hypogen` and `free`: 7 searches and 7 page opens per event, the sum of the collector's three rounds.
-- Both packets have one format: up to 12 items with URL, publication date and a summary in the agent's own words, at most 6,000 characters in total. Longer packets are cut at item boundaries, last item first.
+- Both packets have one format: up to 12 items with URL, publication date and a summary in the agent's own words. There is no limit on their length and nothing is cut. Characters and items per packet are reported for each arm.
 - `hypogen` may use only `sec.gov`, the issuer's own domains and the three large newswires. That limit is part of the collector. `free` has none.
 - The production trigger is bypassed, because it would collect for almost no event (`FEASIBILITY.md`). Its decision is recorded.
 - The cutoff is set at the end of the collection day, for the reason given there.
 
 ## Output, the same for every arm
 
-One JSON object, at most 3,200 characters:
+One JSON object, with no limit on length. No arm is told a target length, and `../claude_three_arm/validate.py`, which enforces 3,200 characters, must not be reused unchanged. Answer length is reported for each arm:
 
 - three stances: revenue helped, revenue hurt, no material change. Each has a probability (sum 100), a cause chain that names the product, bottleneck or counterparty, the size of the effect on revenue as a range or "cannot be sized", the observation that would refute it, and source ids;
 - a forecast of the issuer's **next reported quarter: revenue growth against the year-earlier quarter**, as 10th, 50th and 90th percentiles.
@@ -60,6 +60,7 @@ Twelve announcements, one per industry slot, dated 2026-12-08 to 2026-12-22, by 
 
 ## Known weaknesses
 
+- Without length limits, packets and answers will differ in size between arms, so a preference can partly reflect length. For each pair, report how often the longer answer was preferred, next to the tally.
 - Judges come from the generator's model family and may favour answers with more detail, true or not. The error and source audits are there to catch that, and the forecast score does not depend on a judge.
 - The searching model is not the one the collector was written for, so a loss for `hypogen` is a loss for its prompts and gates under this model.
 - Search results change from day to day. All packets are saved.

@@ -108,7 +108,7 @@ def _derivation(value, kind, step, known):
     return None
 
 
-def check(card, packet):
+def check(card, packet, fields=FIELDS):
     """List findings for a card, in field order; the same figure is reported once per field."""
     rows = packet.get("evidence") or []
     named = [("標題", packet.get("event_text")), *((str(r.get("id")), r.get("quote")) for r in rows)]
@@ -119,7 +119,7 @@ def check(card, packet):
     ids = {str(r.get("id")) for r in rows}
     haystack = re.sub(r"\W+", " ", " ".join(_text(t) for t in texts)).lower()
     out = []
-    for field in FIELDS:
+    for field in fields:
         text, seen = card.get(field) or "", set()
         for shown, value, kind, step in figures(text):
             if (value, kind) in seen or any(k == kind and _same(value, v, step) for _, v, k, _ in known):
