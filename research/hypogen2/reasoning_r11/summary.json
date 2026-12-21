@@ -1,0 +1,1418 @@
+{
+  "agent_targets": 16,
+  "budgets": [
+    {
+      "assisted": {
+        "input": 15289,
+        "output": 1372,
+        "valid": 48
+      },
+      "direct": {
+        "input": 15289,
+        "output": 1506,
+        "valid": 48
+      }
+    },
+    {
+      "assisted": {
+        "input": 2673,
+        "output": 1616,
+        "valid": 48
+      },
+      "direct": {
+        "input": 2673,
+        "output": 1632,
+        "valid": 48
+      }
+    },
+    {
+      "assisted": {
+        "input": 2295,
+        "output": 5412,
+        "valid": 48
+      },
+      "direct": {
+        "input": 2295,
+        "output": 5299,
+        "valid": 48
+      }
+    }
+  ],
+  "by_design": {
+    "blocked": {
+      "assisted": 0.125,
+      "direct": 0.125
+    },
+    "detour": {
+      "assisted": 0.3125,
+      "direct": 0.375
+    },
+    "precision": {
+      "assisted": 0.625,
+      "direct": 0.625
+    },
+    "two_routes": {
+      "assisted": 0.5625,
+      "direct": 0.5625
+    }
+  },
+  "controls": [
+    2,
+    2
+  ],
+  "details": "da201d5e29a095435d66f0af299d23d97ce1bf21b6d3f33efb655bb510d7fccc",
+  "issuers": {
+    "advantage": {
+      "brier": {
+        "interval": [
+          0.0001188,
+          0.0799562
+        ],
+        "losses": 7,
+        "mean": 0.0318875,
+        "omit_best": 0.0109133,
+        "p": 1.0,
+        "ties": 1,
+        "wins": 8
+      },
+      "direction": {
+        "interval": [
+          0.0,
+          0.1875
+        ],
+        "losses": 0,
+        "mean": 0.0625,
+        "omit_best": 0.0,
+        "p": 1.0,
+        "ties": 15,
+        "wins": 1
+      },
+      "mae": {
+        "interval": [
+          -0.071875,
+          0.40625
+        ],
+        "losses": 6,
+        "mean": 0.159375,
+        "omit_best": 0.0766667,
+        "p": 0.60723876953125,
+        "ties": 1,
+        "wins": 9
+      },
+      "research": {
+        "interval": [
+          0.1875,
+          0.5625
+        ],
+        "losses": 0,
+        "mean": 0.375,
+        "omit_best": 0.3333333,
+        "p": 0.00390625,
+        "ties": 7,
+        "wins": 9
+      }
+    },
+    "assisted": {
+      "criteria": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.375,
+        1.0
+      ],
+      "judges": [
+        5.6875,
+        5.0625
+      ],
+      "mean": {
+        "brier": 0.0860188,
+        "direction": 0.875,
+        "mae": 3.3167148,
+        "research": 5.375
+      },
+      "valid": 16
+    },
+    "both_valid": 16,
+    "direct": {
+      "criteria": [
+        1.0,
+        1.0,
+        1.0,
+        0.90625,
+        0.125,
+        0.96875
+      ],
+      "judges": [
+        5.1875,
+        4.8125
+      ],
+      "mean": {
+        "brier": 0.1179062,
+        "direction": 0.8125,
+        "mae": 3.4760898,
+        "research": 5.0
+      },
+      "valid": 16
+    },
+    "n": 16,
+    "same_pair": 12
+  },
+  "judge_tokens": [
+    [
+      4594,
+      4097,
+      3555,
+      3488,
+      3656,
+      3656,
+      3201,
+      3221
+    ],
+    [
+      4690,
+      4146,
+      3660,
+      3445,
+      3169,
+      3059,
+      3610,
+      3687
+    ]
+  ],
+  "packet_tokens": [
+    [
+      7666,
+      7623,
+      7666,
+      7623
+    ],
+    [
+      1285,
+      1388,
+      1285,
+      1388
+    ],
+    [
+      1153,
+      1142,
+      1153,
+      1142
+    ]
+  ],
+  "panel": {
+    "different_estimate": 24,
+    "different_from_fixed": 53,
+    "methods": {
+      "active": {
+        "active_advantage": null,
+        "direction": 0.7719298,
+        "mae": 4.9895719
+      },
+      "carry": {
+        "active_advantage": {
+          "interval": [
+            -0.8034932,
+            2.0599317
+          ],
+          "losses": 29,
+          "mean": 0.534635,
+          "omit_best": 0.0599702,
+          "p": 1.0,
+          "ties": 0,
+          "wins": 28
+        },
+        "direction": 0.7719298,
+        "mae": 5.5242069
+      },
+      "fixed": {
+        "active_advantage": {
+          "interval": [
+            -0.0889507,
+            0.6110431
+          ],
+          "losses": 11,
+          "mean": 0.1965139,
+          "omit_best": 0.0386192,
+          "p": 0.8388197422027588,
+          "ties": 33,
+          "wins": 13
+        },
+        "direction": 0.7719298,
+        "mae": 5.1860859
+      },
+      "half": {
+        "active_advantage": {
+          "interval": [
+            -0.2736485,
+            0.5904475
+          ],
+          "losses": 14,
+          "mean": 0.1199508,
+          "omit_best": -0.0393112,
+          "p": 0.720100131817162,
+          "ties": 26,
+          "wins": 17
+        },
+        "direction": 0.7719298,
+        "mae": 5.1095227
+      },
+      "zero": {
+        "active_advantage": {
+          "interval": [
+            0.4985059,
+            2.0495865
+          ],
+          "losses": 17,
+          "mean": 1.2325763,
+          "omit_best": 1.0200673,
+          "p": 0.003201543767450382,
+          "ties": 0,
+          "wins": 40
+        },
+        "direction": 0.3157895,
+        "mae": 6.2221482
+      }
+    },
+    "n": 58,
+    "scored": 57
+  },
+  "panel_subset": {
+    "different_estimate": 7,
+    "different_from_fixed": 15,
+    "methods": {
+      "active": {
+        "active_advantage": null,
+        "direction": 0.75,
+        "mae": 5.4798609
+      },
+      "carry": {
+        "active_advantage": {
+          "interval": [
+            0.0107419,
+            7.4267736
+          ],
+          "losses": 6,
+          "mean": 3.2292456,
+          "omit_best": 1.6368044,
+          "p": 0.454498291015625,
+          "ties": 0,
+          "wins": 10
+        },
+        "direction": 0.75,
+        "mae": 8.7091066
+      },
+      "fixed": {
+        "active_advantage": {
+          "interval": [
+            -0.0803331,
+            2.0887571
+          ],
+          "losses": 2,
+          "mean": 0.7993485,
+          "omit_best": 0.2500637,
+          "p": 0.453125,
+          "ties": 9,
+          "wins": 5
+        },
+        "direction": 0.75,
+        "mae": 6.2792095
+      },
+      "half": {
+        "active_advantage": {
+          "interval": [
+            -0.0166008,
+            2.4229913
+          ],
+          "losses": 2,
+          "mean": 1.0199421,
+          "omit_best": 0.4853635,
+          "p": 0.1796875,
+          "ties": 7,
+          "wins": 7
+        },
+        "direction": 0.75,
+        "mae": 6.4998031
+      },
+      "zero": {
+        "active_advantage": {
+          "interval": [
+            -0.7613915,
+            1.3286748
+          ],
+          "losses": 6,
+          "mean": 0.3216411,
+          "omit_best": 0.0703667,
+          "p": 0.454498291015625,
+          "ties": 0,
+          "wins": 10
+        },
+        "direction": 0.3125,
+        "mae": 5.801502
+      }
+    },
+    "n": 16,
+    "scored": 16
+  },
+  "program": {
+    "by_graph": {
+      "blocked": {
+        "adaptive": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.125
+        },
+        "commit": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.125
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.0625,
+          "rate": 0.0625
+        },
+        "greedy": {
+          "both": 0.0,
+          "finite": 0.0625,
+          "rate": 0.0625
+        },
+        "hindsight": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.125
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "random": {
+          "both": 0.0,
+          "finite": 0.0075758,
+          "rate": 0.0018939
+        }
+      },
+      "detour": {
+        "adaptive": {
+          "both": 0.25,
+          "finite": 0.9375,
+          "rate": 0.4375
+        },
+        "commit": {
+          "both": 0.25,
+          "finite": 0.9375,
+          "rate": 0.4375
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.5625,
+          "rate": 0.125
+        },
+        "greedy": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.3125
+        },
+        "hindsight": {
+          "both": 0.25,
+          "finite": 0.875,
+          "rate": 0.5
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.125
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.1875
+        },
+        "random": {
+          "both": 0.0037879,
+          "finite": 0.5075758,
+          "rate": 0.1704545
+        }
+      },
+      "precision": {
+        "adaptive": {
+          "both": 0.5,
+          "finite": 1.0,
+          "rate": 0.625
+        },
+        "commit": {
+          "both": 0.5,
+          "finite": 1.0,
+          "rate": 0.625
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.375
+        },
+        "greedy": {
+          "both": 0.5,
+          "finite": 1.0,
+          "rate": 0.625
+        },
+        "hindsight": {
+          "both": 0.5,
+          "finite": 1.0,
+          "rate": 0.6875
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.25
+        },
+        "one": {
+          "both": 0.375,
+          "finite": 1.0,
+          "rate": 0.5
+        },
+        "random": {
+          "both": 0.0700758,
+          "finite": 0.5909091,
+          "rate": 0.3285985
+        }
+      },
+      "two_routes": {
+        "adaptive": {
+          "both": 0.375,
+          "finite": 1.0,
+          "rate": 0.5625
+        },
+        "commit": {
+          "both": 0.25,
+          "finite": 0.9375,
+          "rate": 0.5
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.25,
+          "rate": 0.0625
+        },
+        "greedy": {
+          "both": 0.375,
+          "finite": 1.0,
+          "rate": 0.5625
+        },
+        "hindsight": {
+          "both": 0.375,
+          "finite": 0.9375,
+          "rate": 0.625
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.375
+        },
+        "random": {
+          "both": 0.0056818,
+          "finite": 0.1818182,
+          "rate": 0.1022727
+        }
+      }
+    },
+    "by_law": {
+      "four_way": {
+        "adaptive": {
+          "both": 0.125,
+          "finite": 0.8125,
+          "rate": 0.375
+        },
+        "commit": {
+          "both": 0.125,
+          "finite": 0.8125,
+          "rate": 0.375
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.375,
+          "rate": 0.125
+        },
+        "greedy": {
+          "both": 0.125,
+          "finite": 0.5625,
+          "rate": 0.3125
+        },
+        "hindsight": {
+          "both": 0.125,
+          "finite": 0.8125,
+          "rate": 0.375
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.125,
+          "rate": 0.0
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.3125,
+          "rate": 0.125
+        },
+        "random": {
+          "both": 0.0018939,
+          "finite": 0.1979167,
+          "rate": 0.0568182
+        }
+      },
+      "saturation": {
+        "adaptive": {
+          "both": 0.375,
+          "finite": 0.875,
+          "rate": 0.5
+        },
+        "commit": {
+          "both": 0.25,
+          "finite": 0.8125,
+          "rate": 0.4375
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.25,
+          "rate": 0.125
+        },
+        "greedy": {
+          "both": 0.25,
+          "finite": 0.6875,
+          "rate": 0.4375
+        },
+        "hindsight": {
+          "both": 0.375,
+          "finite": 0.875,
+          "rate": 0.5625
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.1875,
+          "rate": 0.125
+        },
+        "one": {
+          "both": 0.125,
+          "finite": 0.5,
+          "rate": 0.375
+        },
+        "random": {
+          "both": 0.0246212,
+          "finite": 0.28125,
+          "rate": 0.1846591
+        }
+      },
+      "table": {
+        "adaptive": {
+          "both": 0.375,
+          "finite": 0.8125,
+          "rate": 0.5625
+        },
+        "commit": {
+          "both": 0.375,
+          "finite": 0.8125,
+          "rate": 0.5625
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.3125,
+          "rate": 0.1875
+        },
+        "greedy": {
+          "both": 0.375,
+          "finite": 0.625,
+          "rate": 0.5
+        },
+        "hindsight": {
+          "both": 0.375,
+          "finite": 0.8125,
+          "rate": 0.5625
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.3125,
+          "rate": 0.125
+        },
+        "one": {
+          "both": 0.25,
+          "finite": 0.5625,
+          "rate": 0.375
+        },
+        "random": {
+          "both": 0.0473485,
+          "finite": 0.3731061,
+          "rate": 0.1931818
+        }
+      },
+      "threshold": {
+        "adaptive": {
+          "both": 0.25,
+          "finite": 0.9375,
+          "rate": 0.3125
+        },
+        "commit": {
+          "both": 0.25,
+          "finite": 0.9375,
+          "rate": 0.3125
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.4375,
+          "rate": 0.1875
+        },
+        "greedy": {
+          "both": 0.125,
+          "finite": 0.6875,
+          "rate": 0.3125
+        },
+        "hindsight": {
+          "both": 0.25,
+          "finite": 0.8125,
+          "rate": 0.4375
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.375,
+          "rate": 0.125
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.625,
+          "rate": 0.1875
+        },
+        "random": {
+          "both": 0.0056818,
+          "finite": 0.4356061,
+          "rate": 0.1685606
+        }
+      }
+    },
+    "by_source": {
+      "noisy": {
+        "alert": 0.0,
+        "historical": 0.2508958,
+        "monitored": 0.2508958,
+        "suspended": 0.0,
+        "vote": 0.31
+      },
+      "persistent_break": {
+        "alert": 1.0,
+        "historical": 0.3398853,
+        "monitored": 0.1458642,
+        "suspended": 0.25,
+        "vote": 0.6
+      },
+      "silent_break": {
+        "alert": 0.0,
+        "historical": 0.6460152,
+        "monitored": 0.6460152,
+        "suspended": 0.0,
+        "vote": 0.435
+      },
+      "steady": {
+        "alert": 0.0,
+        "historical": 0.0818993,
+        "monitored": 0.0818993,
+        "suspended": 0.0,
+        "vote": 0.2
+      }
+    },
+    "changed": 2,
+    "effects_of_replanning": {
+      "improved": 1,
+      "same": 31
+    },
+    "market": {
+      "alert": 0.25,
+      "historical": 0.3296739,
+      "monitored": 0.2811686,
+      "suspended": 0.0625,
+      "vote": 0.38625
+    },
+    "n": 32,
+    "policies": {
+      "adaptive": {
+        "both": 0.28125,
+        "finite": 0.859375,
+        "rate": 0.4375
+      },
+      "commit": {
+        "both": 0.25,
+        "finite": 0.84375,
+        "rate": 0.421875
+      },
+      "fixed": {
+        "both": 0.0,
+        "finite": 0.34375,
+        "rate": 0.15625
+      },
+      "greedy": {
+        "both": 0.21875,
+        "finite": 0.640625,
+        "rate": 0.390625
+      },
+      "hindsight": {
+        "both": 0.28125,
+        "finite": 0.828125,
+        "rate": 0.484375
+      },
+      "initial": {
+        "both": 0.0,
+        "finite": 0.25,
+        "rate": 0.09375
+      },
+      "one": {
+        "both": 0.09375,
+        "finite": 0.5,
+        "rate": 0.265625
+      },
+      "random": {
+        "both": 0.0198864,
+        "finite": 0.3219697,
+        "rate": 0.1508049
+      }
+    }
+  },
+  "repeat": {
+    "by_graph": {
+      "blocked": {
+        "adaptive": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2395833
+        },
+        "commit": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2395833
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.0020833,
+          "rate": 0.0020833
+        },
+        "greedy": {
+          "both": 0.0,
+          "finite": 0.1,
+          "rate": 0.0375
+        },
+        "hindsight": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2395833
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "random": {
+          "both": 0.0,
+          "finite": 0.0075758,
+          "rate": 0.0036301
+        }
+      },
+      "detour": {
+        "adaptive": {
+          "both": 0.2708333,
+          "finite": 0.8625,
+          "rate": 0.5041667
+        },
+        "commit": {
+          "both": 0.2708333,
+          "finite": 0.8625,
+          "rate": 0.5041667
+        },
+        "fixed": {
+          "both": 0.0041667,
+          "finite": 0.50625,
+          "rate": 0.2479167
+        },
+        "greedy": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.39375
+        },
+        "hindsight": {
+          "both": 0.2708333,
+          "finite": 0.9041667,
+          "rate": 0.55625
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2166667
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2958333
+        },
+        "random": {
+          "both": 0.0041035,
+          "finite": 0.5075758,
+          "rate": 0.2553662
+        }
+      },
+      "precision": {
+        "adaptive": {
+          "both": 0.5791667,
+          "finite": 0.9979167,
+          "rate": 0.7208333
+        },
+        "commit": {
+          "both": 0.5583333,
+          "finite": 0.9979167,
+          "rate": 0.7104167
+        },
+        "fixed": {
+          "both": 0.0875,
+          "finite": 0.5895833,
+          "rate": 0.325
+        },
+        "greedy": {
+          "both": 0.5791667,
+          "finite": 1.0,
+          "rate": 0.725
+        },
+        "hindsight": {
+          "both": 0.5916667,
+          "finite": 0.9979167,
+          "rate": 0.74375
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.2270833
+        },
+        "one": {
+          "both": 0.375,
+          "finite": 0.9333333,
+          "rate": 0.5770833
+        },
+        "random": {
+          "both": 0.0718434,
+          "finite": 0.5909091,
+          "rate": 0.3214646
+        }
+      },
+      "two_routes": {
+        "adaptive": {
+          "both": 0.5208333,
+          "finite": 0.9958333,
+          "rate": 0.6833333
+        },
+        "commit": {
+          "both": 0.4708333,
+          "finite": 0.96875,
+          "rate": 0.6583333
+        },
+        "fixed": {
+          "both": 0.0,
+          "finite": 0.1916667,
+          "rate": 0.1333333
+        },
+        "greedy": {
+          "both": 0.5208333,
+          "finite": 0.9958333,
+          "rate": 0.6833333
+        },
+        "hindsight": {
+          "both": 0.5208333,
+          "finite": 0.9666667,
+          "rate": 0.7166667
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.0,
+          "rate": 0.0
+        },
+        "one": {
+          "both": 0.0,
+          "finite": 0.5,
+          "rate": 0.3708333
+        },
+        "random": {
+          "both": 0.0078914,
+          "finite": 0.1818182,
+          "rate": 0.1239899
+        }
+      }
+    },
+    "by_law": {
+      "four_way": {
+        "adaptive": {
+          "both": 0.2583333,
+          "finite": 0.8270833,
+          "rate": 0.4458333
+        },
+        "commit": {
+          "both": 0.2458333,
+          "finite": 0.825,
+          "rate": 0.4395833
+        },
+        "fixed": {
+          "both": 0.0083333,
+          "finite": 0.3145833,
+          "rate": 0.11875
+        },
+        "greedy": {
+          "both": 0.2333333,
+          "finite": 0.6354167,
+          "rate": 0.4020833
+        },
+        "hindsight": {
+          "both": 0.2625,
+          "finite": 0.8291667,
+          "rate": 0.475
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.2604167,
+          "rate": 0.0645833
+        },
+        "one": {
+          "both": 0.0458333,
+          "finite": 0.4854167,
+          "rate": 0.24375
+        },
+        "random": {
+          "both": 0.0121843,
+          "finite": 0.3308712,
+          "rate": 0.1265783
+        }
+      },
+      "saturation": {
+        "adaptive": {
+          "both": 0.3958333,
+          "finite": 0.8541667,
+          "rate": 0.5979167
+        },
+        "commit": {
+          "both": 0.3791667,
+          "finite": 0.85,
+          "rate": 0.5895833
+        },
+        "fixed": {
+          "both": 0.0291667,
+          "finite": 0.33125,
+          "rate": 0.2041667
+        },
+        "greedy": {
+          "both": 0.2916667,
+          "finite": 0.6645833,
+          "rate": 0.4916667
+        },
+        "hindsight": {
+          "both": 0.3958333,
+          "finite": 0.8541667,
+          "rate": 0.625
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.25625,
+          "rate": 0.1395833
+        },
+        "one": {
+          "both": 0.1333333,
+          "finite": 0.4916667,
+          "rate": 0.3583333
+        },
+        "random": {
+          "both": 0.0281566,
+          "finite": 0.3289773,
+          "rate": 0.2074179
+        }
+      },
+      "table": {
+        "adaptive": {
+          "both": 0.4625,
+          "finite": 0.8708333,
+          "rate": 0.6520833
+        },
+        "commit": {
+          "both": 0.4458333,
+          "finite": 0.8604167,
+          "rate": 0.64375
+        },
+        "fixed": {
+          "both": 0.025,
+          "finite": 0.33125,
+          "rate": 0.2291667
+        },
+        "greedy": {
+          "both": 0.375,
+          "finite": 0.69375,
+          "rate": 0.5666667
+        },
+        "hindsight": {
+          "both": 0.4708333,
+          "finite": 0.86875,
+          "rate": 0.675
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.2520833,
+          "rate": 0.1604167
+        },
+        "one": {
+          "both": 0.1291667,
+          "finite": 0.5145833,
+          "rate": 0.4
+        },
+        "random": {
+          "both": 0.0285985,
+          "finite": 0.3304609,
+          "rate": 0.2350379
+        }
+      },
+      "threshold": {
+        "adaptive": {
+          "both": 0.2541667,
+          "finite": 0.8041667,
+          "rate": 0.4520833
+        },
+        "commit": {
+          "both": 0.2291667,
+          "finite": 0.79375,
+          "rate": 0.4395833
+        },
+        "fixed": {
+          "both": 0.0291667,
+          "finite": 0.3125,
+          "rate": 0.15625
+        },
+        "greedy": {
+          "both": 0.2,
+          "finite": 0.6020833,
+          "rate": 0.3791667
+        },
+        "hindsight": {
+          "both": 0.2541667,
+          "finite": 0.8166667,
+          "rate": 0.48125
+        },
+        "initial": {
+          "both": 0.0,
+          "finite": 0.23125,
+          "rate": 0.0791667
+        },
+        "one": {
+          "both": 0.0666667,
+          "finite": 0.4416667,
+          "rate": 0.2416667
+        },
+        "random": {
+          "both": 0.014899,
+          "finite": 0.2975694,
+          "rate": 0.1354167
+        }
+      }
+    },
+    "by_source": {
+      "noisy": {
+        "alert": 0.0541667,
+        "historical": 0.2885199,
+        "monitored": 0.2829998,
+        "suspended": 0.0333333,
+        "vote": 0.322
+      },
+      "persistent_break": {
+        "alert": 0.9916667,
+        "historical": 0.4501159,
+        "monitored": 0.1284382,
+        "suspended": 0.2083333,
+        "vote": 0.611
+      },
+      "silent_break": {
+        "alert": 0.0166667,
+        "historical": 0.7147457,
+        "monitored": 0.7062552,
+        "suspended": 0.0166667,
+        "vote": 0.6058333
+      },
+      "steady": {
+        "alert": 0.0041667,
+        "historical": 0.0734154,
+        "monitored": 0.0743383,
+        "suspended": 0.0041667,
+        "vote": 0.1113333
+      }
+    },
+    "changed": 51,
+    "effects_of_replanning": {
+      "improved": 17,
+      "same": 943
+    },
+    "market": {
+      "alert": 0.2666667,
+      "historical": 0.3816992,
+      "monitored": 0.2980079,
+      "suspended": 0.065625,
+      "vote": 0.4125417
+    },
+    "n": 960,
+    "policies": {
+      "adaptive": {
+        "both": 0.3427083,
+        "finite": 0.8390625,
+        "rate": 0.5369792
+      },
+      "commit": {
+        "both": 0.325,
+        "finite": 0.8322917,
+        "rate": 0.528125
+      },
+      "fixed": {
+        "both": 0.0229167,
+        "finite": 0.3223958,
+        "rate": 0.1770833
+      },
+      "greedy": {
+        "both": 0.275,
+        "finite": 0.6489583,
+        "rate": 0.4598958
+      },
+      "hindsight": {
+        "both": 0.3458333,
+        "finite": 0.8421875,
+        "rate": 0.5640625
+      },
+      "initial": {
+        "both": 0.0,
+        "finite": 0.25,
+        "rate": 0.1109375
+      },
+      "one": {
+        "both": 0.09375,
+        "finite": 0.4833333,
+        "rate": 0.3109375
+      },
+      "random": {
+        "both": 0.0209596,
+        "finite": 0.3219697,
+        "rate": 0.1761127
+      }
+    }
+  },
+  "screen": {
+    "eligible": 58,
+    "short": 44
+  },
+  "seals": [
+    "b332667aed1828dd503e1e2c5748b6bc3ffb1450a4b8cccca5f9b8679cc03763",
+    "c98957622fd3fd2b8b7efda2842251d9b308e6ff1a054d3c6c9aaa822b5da1bb",
+    "6326000ba0ca13ea33dd5ee40f2a5ebe8eff85f7f616fb0801b2edb653bc4d7d",
+    "210e450c4db9044729696c752b466c269fa2ab597a4205e061d43b852eb66b4c",
+    "28d4840f9d780c5e03b16c5ddc270c22af829955f97864f06ee705717d3cb463"
+  ],
+  "simulation": {
+    "advantage": {
+      "after_one": {
+        "interval": [
+          0.0,
+          0.078125
+        ],
+        "losses": 0,
+        "mean": 0.03125,
+        "omit_best": 0.016129,
+        "p": 0.5,
+        "ties": 30,
+        "wins": 2
+      },
+      "both": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "mean": 0,
+        "omit_best": 0.0,
+        "p": 1.0,
+        "ties": 32,
+        "wins": 0
+      },
+      "brier": {
+        "interval": [
+          -0.0822125,
+          0.0228719
+        ],
+        "losses": 10,
+        "mean": -0.0247687,
+        "omit_best": -0.0369742,
+        "p": 1.0,
+        "ties": 13,
+        "wins": 9
+      },
+      "direction": {
+        "interval": [
+          -0.21875,
+          0.0
+        ],
+        "losses": 3,
+        "mean": -0.09375,
+        "omit_best": -0.0967742,
+        "p": 0.25,
+        "ties": 29,
+        "wins": 0
+      },
+      "false_certainty": {
+        "interval": [
+          -0.046875,
+          0.0
+        ],
+        "losses": 1,
+        "mean": -0.015625,
+        "omit_best": -0.016129,
+        "p": 1.0,
+        "ties": 31,
+        "wins": 0
+      },
+      "finite": {
+        "interval": [
+          -0.046875,
+          0.0
+        ],
+        "losses": 1,
+        "mean": -0.015625,
+        "omit_best": -0.016129,
+        "p": 1.0,
+        "ties": 31,
+        "wins": 0
+      },
+      "mae": {
+        "interval": [
+          -3.4296875,
+          0.0
+        ],
+        "losses": 6,
+        "mean": -1.3203125,
+        "omit_best": -1.4112903,
+        "p": 1.0,
+        "ties": 21,
+        "wins": 5
+      },
+      "rate": {
+        "interval": [
+          -0.046875,
+          0.0
+        ],
+        "losses": 1,
+        "mean": -0.015625,
+        "omit_best": -0.016129,
+        "p": 1.0,
+        "ties": 31,
+        "wins": 0
+      },
+      "research": {
+        "interval": [
+          -0.5,
+          0.03125
+        ],
+        "losses": 4,
+        "mean": -0.1875,
+        "omit_best": -0.2258065,
+        "p": 0.375,
+        "ties": 27,
+        "wins": 1
+      },
+      "status": {
+        "interval": [
+          -0.046875,
+          0.0
+        ],
+        "losses": 1,
+        "mean": -0.015625,
+        "omit_best": -0.016129,
+        "p": 1.0,
+        "ties": 31,
+        "wins": 0
+      },
+      "traffic_brier": {
+        "interval": [
+          -0.0238594,
+          0.0505625
+        ],
+        "losses": 16,
+        "mean": 0.0111031,
+        "omit_best": 5.48e-05,
+        "p": 1.0,
+        "ties": 1,
+        "wins": 15
+      }
+    },
+    "assisted": {
+      "criteria": [
+        1.0,
+        0.96875,
+        0.9375,
+        0.8125,
+        0.96875,
+        1.0
+      ],
+      "judges": [
+        5.6875,
+        5.6875
+      ],
+      "mean": {
+        "after_one": 0.25,
+        "both": 0.28125,
+        "brier": 0.1593469,
+        "direction": 0.8125,
+        "false_certainty": 0.015625,
+        "finite": 0.859375,
+        "mae": 3.7890625,
+        "rate": 0.40625,
+        "research": 5.6875,
+        "status": 0.984375,
+        "traffic_brier": 0.2640094
+      },
+      "valid": 32
+    },
+    "both_valid": 32,
+    "direct": {
+      "criteria": [
+        1.0,
+        1.0,
+        0.96875,
+        0.90625,
+        1.0,
+        1.0
+      ],
+      "judges": [
+        5.875,
+        5.875
+      ],
+      "mean": {
+        "after_one": 0.21875,
+        "both": 0.28125,
+        "brier": 0.1345781,
+        "direction": 0.90625,
+        "false_certainty": 0.0,
+        "finite": 0.875,
+        "mae": 2.46875,
+        "rate": 0.421875,
+        "research": 5.875,
+        "status": 1.0,
+        "traffic_brier": 0.2751125
+      },
+      "valid": 32
+    },
+    "n": 32,
+    "same_pair": 31
+  },
+  "targets": "d3bfd0ebb29aa77232e917e243e208de01d6d5e105b4adbe16c595985a47ede1"
+}
