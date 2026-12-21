@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -30,6 +30,14 @@ from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, 
 WEB = Path(__file__).resolve().parent / "web"
 ROLES = ("analyst", "reviewer", "reader")
 ALLOWED = {
+    "www.wantgoo.com",
+    "www.cbc.gov.tw",
+    "ieknet.iek.org.tw",
+    "www.ttet.com.tw",
+    "tw.stock.yahoo.com",
+    "money.udn.com",
+    "histock.tw",
+    "www.moneydj.com",
     "news.cnyes.com",
     "investor.tsmc.com",
     "pr.tsmc.com",
@@ -302,6 +310,15 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_v8.PATH)
+    def news_counterfactual(payload: news_v8.Request, response: Response, user=USER):
+        require(user, "analyst")
+        for obj in [*payload.panel.actors, *payload.panel.factors.values()]:
+            for url in obj.sources:
+                store._validate_source(user, "research", url)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v8.forecast(payload)
 
     @app.post(news_v7.PATH)
     def open_news(payload: news_v7.OpenQuestion, response: Response, user=USER):
