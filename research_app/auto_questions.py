@@ -4,7 +4,7 @@ from decimal import Decimal
 from fractions import Fraction
 import re
 from typing import Literal
-from unicodedata import normalize
+from unicodedata import normalize, numeric
 
 from pydantic import Field, StrictBool
 
@@ -111,17 +111,10 @@ def context(report, limit):
 
 
 # Compare quantitative literals, not date labels or fiscal quarter indices.
-# Suffix position lists Chinese currency names plus the four original ISO codes.
-# More ISO codes are recognised only as a prefix before the number (GBP 120
-# million): as a suffix a code such as AUD would also match "3 audio streams".
-_CURRENCY = (
-    r"美元|歐元|英鎊|港元|港幣|日圓|日元|人民幣|新臺幣|新台幣|加元|加幣|澳元|澳幣|瑞士法郎|瑞郎|元"
-    r"|USD|EUR|TWD|JPY"
-)
+_CURRENCY = r"美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元|USD|EUR|TWD|JPY"
 _UNIT = rf"個百分點|百分點|%|(?:百萬|億|萬|千|兆|billion|million)(?:\s*(?:{_CURRENCY}|戶|件|台))?|{_CURRENCY}|倍|bps"
 _PREFIX = re.compile(
-    r"(?<![a-z])([+-]?)(US\$|NT\$|HK\$|CA\$|AU\$|C\$|A\$|USD|EUR|GBP|TWD|JPY|HKD|CAD|AUD|CHF|[$€¥£])"
-    r"\s*([+-]?\d+(?:\.\d+)?)\s*(million|billion|億|萬)?",
+    r"(?<![a-z])([+-]?)(US\$|NT\$|USD|EUR|TWD|JPY|[$€¥£])\s*([+-]?\d+(?:\.\d+)?)\s*(million|billion|億|萬)?",
     re.I,
 )
 _AMOUNT = re.compile(r"(?<![0-9A-Za-z_./])(?<![0-9],)([+-]?\d+(?:\.\d+)?)(?:/(\d+))?(?![0-9A-Za-z_.,])\s*(" + _UNIT + ")", re.I)
@@ -142,11 +135,9 @@ def quantities(text, *, basis=False, include_midpoints=False, exempt_zero_bounda
     if not basis:
         clean = re.sub(r"×\s*100\s*%", "", clean)
     from .chinese_percent import values as chinese_percentage_values, suffix_values as chinese_suffix_values
-    from .chinese_percent import tenth_values
 
     out = chinese_percentage_values(clean, basis=basis, include_midpoints=include_midpoints,
                                     exempt_zero_boundaries=exempt_zero_boundaries)
-    out.update(tenth_values(clean))
     suffix, clean = chinese_suffix_values(clean, basis=basis,
                                           exempt_zero_boundaries=exempt_zero_boundaries,
                                           include_midpoints=include_midpoints)
@@ -250,9 +241,84 @@ def _baseline_assumed_zero(text):
             neutral = False
     return "".join(parts)
 
-_ZERO_INEQUALITY = re.compile(
-    r"^\s*(?:<=|>=|[<>≤≥])\s*(?:(?:0(?:\.0+)?|零|〇)\s*(?:" + _UNIT + r")|百分之(?:零|〇|0)(?![零〇一二兩三四五六七八九十百千萬億兆點点0-9.]))", re.I
+# ---------------------------------------------------------------------------
+# Zero as the boundary of a condition, written anywhere in a condition field.
+#
+# 「利差 > 0 個百分點」 and 「> 0 美元時…」 state a sign, not a figure. The allowance is
+# deliberately narrow and fails closed: it applies only when the field holds
+# nothing else that could be a figure. A number without a unit of its own, a
+# Chinese numeral or a ratio word would otherwise borrow the zero's unit
+# (「利差 2.1 > 0 個百分點」), and most such forms are not read by this screen at
+# all. Every other field keeps its zero and is judged exactly as before.
+ZERO_CONDITIONS = True
+_ZERO_UNIT = (
+    r"(?:個百分點|百分點|%|倍|bps"
+    r"|(?:百萬|億|萬|千|兆)?\s?(?:美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元|USD|EUR|TWD|JPY))"
 )
+_INEQUALITY = r"(?:<=|>=|[<>≤≥≦≧])"
+_ZERO_BOUNDARY = re.compile(
+    r"(?P<op>" + _INEQUALITY + r")\s*(?:0(?:\.0+)?\s?" + _ZERO_UNIT + r"|(?:US\$|NT\$|HK\$|[$€£])\s?0(?:\.0+)?)"
+    # Nothing that could extend the zero into another figure may follow.
+    r"(?!\s*(?:[0-9%‰]|[.．·・‧,，、'’]\s*[0-9]|分之|個百分點|百分點|倍|bps|成|碼"
+    r"|[A-Za-z]|[-‐‑‒–—―~∼〜至到]|/(?!股|單位|件|人|戶|噸)))",
+    re.I,
+)
+# A zero without a unit after an operator, as in 「P − C > 0。」.
+_ZERO_BARE = re.compile(
+    _INEQUALITY + r"\s*0(?=\s*(?:$|[。；;！？!?）)」』]|[，,](?!\s*[0-9])|[時則才即且或者的而並及與和]))"
+)
+_NOT_A_CONDITION = re.compile(
+    r"絕對值|[|｜]|[不非未無]\s*" + _INEQUALITY + r"|</?[A-Za-z]|[<>]\s*[^\s<>0-9]{1,12}\s*[<>]"
+    r"|(?<![<>!])=\s*(?:0|零|〇)"
+)
+# What reads as a figure although it has no numeral: ratio and multiple words.
+_FIGURE_WORD = re.compile(
+    r"[%‰倍番趴碼码○]|分之|位數|位数|腰斬|腰斩|對半|对半|翻倍"
+    r"|(?<![A-Za-z])(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty"
+    r"|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|millions?|billions?|trillions?|dozens?|half|halved"
+    r"|doubled?|twice|thrice|tripled?|quarter|thirds?|per\s?cent|percent|pct|bps|basis\s+points?"
+    r"|single-digit|double-digit|[a-z]+fold)(?![A-Za-z])",
+    re.I,
+)
+# 成, 折 and 半 are figures (三成, 八折, 一半) except inside these ordinary words.
+_PLAIN_WORD = re.compile(
+    r"成長|成本|完成|達成|形成|成立|組成|構成|成為|成交|成果|成功|成熟|成員|成效|成因|造成|促成|合成|成品|成分|成績|成就"
+    r"|折舊|折現|折讓|折耗|折算|折合|轉折|半導體|[上下前後]半年|半年度|半年報|半成品"
+)
+# Whole words that contain a numeral and state no figure the screen reads: short
+# horizons, ordinals, and the break-even wording of a flip condition. Each must
+# stand apart from any numeral, scale or unit, so that 「同一成」 or 「第三成」 is
+# not read as 同一 or 第三 with a stray 成.
+_NUMERAL_SET = "零〇一二兩三四五六七八九十百千萬億兆"
+_NUMERAL_WORD = re.compile(
+    r"(?<![" + _NUMERAL_SET + r"分第])(?:"
+    r"等於零為損益(?:兩平|分界)|損益兩平|(?<![不非未])(?:小於|低於|大於|高於)零(?=[則時即才，,。；;]|$)"
+    r"|一年內|一年|兩年|三年|五年|十二個月|六個月|三個月|一個月|一季|兩季|四季"
+    r"|第一|第二|第三|同一|單一|統一|唯一|之一|一致|一旦|一般|一定|一併|一起|一樣|一直|一些|進一步|另一|任一|每一"
+    r"|逐一|其一|萬一|一次性|兩者"
+    r")(?![" + _NUMERAL_SET + r"成倍元圓幣個分折半點角])"
+)
+
+
+def _zero_condition_field(text):
+    """Return the field with its zero boundaries removed, or None if it is not a pure condition."""
+    found = list(_ZERO_BOUNDARY.finditer(text))
+    if not found or _NOT_A_CONDITION.search(text):
+        return None
+    for m in found:
+        # The operator must stand alone: not the tail of an arrow or of another operator.
+        if text[:m.start()].rstrip()[-1:] in tuple("-‐‑‒–—―─~∼〜=<>!/＝"):
+            return None
+    up = {m["op"] in (">", ">=", "≥", "≧") for m in found}
+    rest = _ZERO_BARE.sub("", _ZERO_BOUNDARY.sub("", text))
+    if len(up) > 1 or re.search(r"[<≤≦]" if up == {True} else r"[>≥≧]", rest):
+        return None  # both directions in one field can pin the value to zero
+    # Whatever is left must hold no figure of any kind: no digit or numeral in
+    # any script (Unicode marks 三, 參, 两, ❺, ², ½ and Ⅴ as numeric), no ratio word.
+    rest = _NUMERAL_WORD.sub("", _PLAIN_WORD.sub("", rest))
+    if any(numeric(ch, None) is not None for ch in rest) or _FIGURE_WORD.search(rest) or re.search("[成折半]", rest):
+        return None
+    return _ZERO_BOUNDARY.sub("條件的零分界", text)
 
 
 def _candidate_amount_text(field, text):
@@ -275,18 +341,19 @@ def _candidate_amount_text(field, text):
         text = "".join(clauses)
     if field == "baseline":
         text = _baseline_assumed_zero(text)
+    if ZERO_CONDITIONS and field in ("expected", "alternative", "profit_flip"):
+        # Decided on the text as written, then normalised so that full-width
+        # operators (＞ ＜) are recognised. Normalising first would turn ² and Ⅴ
+        # into an ordinary digit and letter.
+        if not any(numeric(ch, None) not in (None, 0) and not ch.isascii() and normalize("NFKC", ch) != ch
+                   for ch in text):
+            pure = _zero_condition_field(normalize("NFKC", text))
+            if pure is not None:
+                text = pure
     if field in ("expected", "alternative"):
         # Schema outcome fields specify conditions. Only an operator-leading zero
         # is a threshold; observations elsewhere must still have evidence.
-        # Normalise first so that full-width operators (＞ ＝ ＜) are recognised.
-        text = _ZERO_COMPARISON.sub("條件的零分界", normalize("NFKC", text), count=1)
-    if field == "profit_flip":
-        # The flip condition is a threshold on a profit difference, so a leading
-        # strict or weak inequality against zero is its sign boundary rather than
-        # a disclosed amount. Equality is excluded: "= 0" at the head of this
-        # field would read as a statement that the difference is zero. Any other
-        # amount in the field, including a later zero, still needs evidence.
-        text = _ZERO_INEQUALITY.sub("條件的零分界", normalize("NFKC", text), count=1)
+        text = _ZERO_COMPARISON.sub("條件的零分界", text, count=1)
     return text
 
 
@@ -354,7 +421,7 @@ def rejection(row, data):
 
 
 def currency_notes(row, data):
-    """Review notices for amounts accepted by assuming a bare ``$`` means US dollars."""
+    """Review notice for a card whose amount was accepted by taking a bare ``$`` as US dollars."""
     # Selected rows carry ranking fields; check only what the model wrote.
     fields = {k: row[k] for k in Candidate.model_fields if k in row}
     if "evidence_ids" not in fields:
@@ -369,61 +436,48 @@ def currency_notes(row, data):
 
 
 def _amount_check(row, data):
-    """Return ``(rejection reason or None, amounts accepted only as assumed USD)``."""
+    """Return ``(rejection reason or None, True if an amount was accepted as assumed US dollars)``."""
     sources = {r["id"]: r["quote"] for r in data["evidence"]}
     ids = row["evidence_ids"]
     if bool(sources) != bool(ids) or len(set(ids)) != len(ids) or not set(ids) <= sources.keys():
-        return "引文缺漏、重複或超過可見範圍", []
+        return "引文缺漏、重複或超過可見範圍", False
     basis = " ".join(sources[x] for x in ids) if sources else data["event_text"]
     from .observation_direction import has_direction_conflict
 
     excerpts = [sources[x] for x in ids] if sources else [data["event_text"]]
     if has_direction_conflict(row, excerpts):
-        return "數字方向與引文可能矛盾，請人工核對", []
+        return "數字方向與引文可能矛盾，請人工核對", False
     derived = " ".join(
         c["label"] + " " + c["value"]
         for c in data["finance"]["calculations"]
         if set(c["evidence_ids"]) <= set(ids)
     )
     boundary = _is_conditional_duration_boundary(row)
+    # A cited amount restated in another scale (「146 億美元」 for "$14.6 billion") is
+    # removed here, under narrow conditions, before the literal comparison below.
+    from . import money_units
+
+    cited = [r for r in data["evidence"] if r["id"] in ids] if sources else [{"quote": data["event_text"]}]
+    restated = money_units.Restatements(cited, data, row)
     text = " ".join(
-        "條件比較的比例分界" if boundary and k in ("expected", "alternative") else _candidate_amount_text(k, v)
+        "條件比較的比例分界" if boundary and k in ("expected", "alternative")
+        else _candidate_amount_text(k, restated.remove(v))
         for k, v in row.items() if isinstance(v, str)
     )
     # A range midpoint is a derived scenario, never a directly observed value.
     explicit_midpoint = bool(re.search(r"中點|中位點|midpoint", text, re.I))
     candidate_numbers = quantities(text, exempt_zero_boundaries=False)
     if any(unit == "invalid double sign" for _, unit in candidate_numbers):
-        return "金額符號有歧義，請以單一正負號表示", []
+        return "金額符號有歧義，請以單一正負號表示", False
     if any(unit in ("invalid chinese percent", "invalid chinese amount") for _, unit in candidate_numbers):
-        return "中文數字寫法不明確，請改用明確數字", []
+        return "中文數字寫法不明確，請改用明確數字", False
     if any(unit == "invalid fraction" for _, unit in candidate_numbers):
-        return "分數無效或超出數字長度限制", []
-    unsupported = candidate_numbers - quantities(
+        return "分數無效或超出數字長度限制", False
+    if candidate_numbers - quantities(
         basis + " " + derived, basis=True, include_midpoints=explicit_midpoint
-    )
-    assumed = []
-    if unsupported:
-        # The same amount in another scale unit (14.6 billion = 146 億) is the same
-        # figure. Compare money in base units, exactly, within one currency.
-        from . import money_units
-
-        rows = [r for r in data["evidence"] if r["id"] in ids] if sources else [{"quote": data["event_text"]}]
-        contexts = [money_units.row_context(r) for r in rows]
-        cited = [
-            (quantities(r["quote"], basis=True, include_midpoints=explicit_midpoint), c)
-            for r, c in zip(rows, contexts)
-        ]
-        if derived:
-            shared = contexts[0] if contexts and len(set(contexts)) == 1 else None
-            cited.append((quantities(derived, basis=True, include_midpoints=explicit_midpoint), shared))
-        visible = " ".join([str(data.get("event_text") or ""), *(r["quote"] for r in data["evidence"])])
-        unsupported, assumed = money_units.reconcile(
-            unsupported, cited, other_dollar_visible=money_units.names_other_dollar(visible)
-        )
-    if unsupported:
-        return "金額或比例未能對應引文或試算", []
-    return None, assumed
+    ):
+        return "金額或比例未能對應引文或試算", False
+    return None, restated.assumed
 
 
 def project(row):

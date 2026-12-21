@@ -18,6 +18,6 @@ The C07 source also gives a US-dollar equivalent of the £120 million price. The
 
 ## Novelty
 
-None of the twelve issuers was used in the earlier blind pilots. A repository search finds seven of the names in other files, mostly issuer lists in the SEC forecasting datasets: Freshworks (14 files), Dana (7), PACCAR (3), First Mid (3), Alamo Group (2), Wolfspeed (1), One Liberty (1). Those files concern earlier quarters, not these announcements.
+None of the twelve issuers was a target in the four earlier blind pilots (48 events); `dedup.json` records the check. A whole-word search of the rest of the repository finds four of the issuer names in other datasets: Freshworks (11 text files, the guidance-table benchmark), Dana Incorporated (7, forecasting inputs), RTX (4, forecasting slates) and First Mid Bancshares (1, a cohort list). None of the event-specific names (Torii, Air Europa, Econ Engineering, Brakebush, X-energy, Sinclair, Nxera, the First Choice Plan, the 277,117 square feet) occurs anywhere else in the repository. An earlier judging round mentions Infineon, but for a different event (SkyWater buying Infineon's Austin fab).
 
 The events are recent but not all later than the models' knowledge. The agents used report a knowledge cutoff of October 2026 from their own system prompts. Seven events are dated 2026-09-30 to 2026-10-29 (C01, C02, C03, C05, C07, C08, C10); five are dated 2026-11-02 to 2026-12-21 (C04, C06, C09, C11, C12).
