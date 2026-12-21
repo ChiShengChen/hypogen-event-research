@@ -1,0 +1,62 @@
+{
+  "id": "Q09",
+  "arm": "native",
+  "packet": {
+    "event_text": "Hims & Hers Introduces Labs",
+    "target": "Hims & Hers",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced the launch of Labs, a new way for customers to understand their overall health",
+        "source": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Introduces-Labs-a-Holistic-In-Depth-Testing-Experience-That-Puts-Customers-in-Control-of-Their-Health-and-Wellness-Journeys/default.aspx",
+        "published_at": "2025-11-13T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "在 2025 年 11 月 13 日公告後一年內，Labs 能否讓 Hims & Hers 原有客戶持續使用其他付費服務，足以將 Labs 視為提高客戶留存的工具？",
+    "mechanism": "若檢測結果揭示需要持續追蹤的健康問題，原有客戶可能因此續用原本會停用的付費服務。這會延長客戶關係，使 Labs 的營運價值超出檢測交易本身。",
+    "rival": "原本就較常使用平台、續用意願較高的客戶，也可能較願意購買檢測。即使 Labs 使用者的留存率較高，差距也可能在檢測前就已存在。",
+    "expected": "若檢測促進續用，在原有服務、客齡及檢測前續用紀錄相近的客戶中，首次使用 Labs 者應在檢測後的續約時點呈現較高的非 Labs 服務留存率，且差距延續至後續續約時點。",
+    "alternative": "若客戶自我選擇是主因，Labs 使用者在檢測前即有較佳的續用紀錄。按既有使用情況配對後，兩組在檢測後的留存差距應明顯縮小。此時應以檢測本身的交易效益評估 Labs。",
+    "check": "查核來源為公司投資人關係網站的 Labs 公告（E1），以及涵蓋公告後一年的公開季報、股東信或法說資料。若公司披露分組數據，以首次檢測月為起點，配對同月尚未使用 Labs 的原有客戶，比較兩組檢測前後的非 Labs 服務續約率，分母均採當期到期可續約者。E1 僅證實 Labs 推出，所給資料缺少分組續約率及單位經濟數據，無法判定留存效果或估算損益。僅見檢測量或全平台留存率變動，仍無法區分兩種解釋。"
+  },
+  "elapsed_seconds": 16.331,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13822,
+      "cached_input_tokens": 13056,
+      "output_tokens": 531
+    }
+  ],
+  "session_hashes": [
+    "0f2294522bf4c7e6720423d682b0ec5f4036e85d32f7d3f7a04f85c33c484cf9"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"在 2025 年 11 月 13 日公告後一年內，Labs 能否讓 Hims & Hers 原有客戶持續使用其他付費服務，足以將 Labs 視為提高客戶留存的工具？\",\n  \"mechanism\": \"若檢測結果揭示需要持續追蹤的健康問題，原有客戶可能因此續用原本會停用的付費服務。這會延長客戶關係，使 Labs 的營運價值超出檢測交易本身。\",\n  \"rival\": \"原本就較常使用平台、續用意願較高的客戶，也可能較願意購買檢測。即使 Labs 使用者的留存率較高，差距也可能在檢測前就已存在。\",\n  \"expected\": \"若檢測促進續用，在原有服務、客齡及檢測前續用紀錄相近的客戶中，首次使用 Labs 者應在檢測後的續約時點呈現較高的非 Labs 服務留存率，且差距延續至後續續約時點。\",\n  \"alternative\": \"若客戶自我選擇是主因，Labs 使用者在檢測前即有較佳的續用紀錄。按既有使用情況配對後，兩組在檢測後的留存差距應明顯縮小。此時應以檢測本身的交易效益評估 Labs。\",\n  \"check\": \"查核來源為公司投資人關係網站的 Labs 公告（E1），以及涵蓋公告後一年的公開季報、股東信或法說資料。若公司披露分組數據，以首次檢測月為起點，配對同月尚未使用 Labs 的原有客戶，比較兩組檢測前後的非 Labs 服務續約率，分母均採當期到期可續約者。E1 僅證實 Labs 推出，所給資料缺少分組續約率及單位經濟數據，無法判定留存效果或估算損益。僅見檢測量或全平台留存率變動，仍無法區分兩種解釋。\"\n}"
+  ],
+  "model_turn_count": 1
+}

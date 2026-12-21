@@ -1,0 +1,62 @@
+{
+  "id": "Q03",
+  "arm": "native",
+  "packet": {
+    "event_text": "Crocs, Inc. Promotes Rupert Campbell to EVP and President of HEYDUDE",
+    "target": "Crocs",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "promoted Rupert Campbell to Executive Vice President and President of the HEYDUDE brand.",
+        "source": "https://investors.crocs.com/news-and-events/press-releases/press-release-details/2025/Crocs-Inc--Promotes-Rupert-Campbell-to-EVP-and-President-of-HEYDUDE-from-SVP-and-Chief-Commercial-Officer/default.aspx",
+        "published_at": "2025-11-17T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Campbell 升任 HEYDUDE 品牌總裁後一年內，若批發營收回升，能否從消費者購買與通路庫存的變化，判斷 Crocs 已可持續增加 HEYDUDE 供貨？",
+    "mechanism": "假說是 Campbell 從商務主管升任品牌總裁後，能依暢銷款式與尺碼調整配貨。若經銷商因此減少缺貨，消費者實際購買量應先改善，繼而帶動補單。",
+    "rival": "另一解釋是經銷商先前壓低庫存，現在只需補回正常水位。即使消費者購買量持平，Crocs 也可能因集中出貨而錄得批發營收成長。",
+    "expected": "若同一批經銷商的終端銷量先回升，庫存可售週數維持穩定，且首輪補貨後仍有後續訂單，則較支持需求改善，可上調對 HEYDUDE 持續出貨能力的判斷。",
+    "alternative": "若批發出貨先增、終端銷量持平，庫存可售週數回到正常水位後補單便放緩，則較支持一次性回補，應下修對後續批發成長延續性的判斷。",
+    "check": "以 Crocs 於 2025 年 11 月 17 日發布的升任公告（E1）為起點。可查核來源為 Crocs 公開季報、年報及法說逐字稿，依公告後一年內可得資料，按季比對 HEYDUDE 批發營收、出貨量，以及公司或經銷商公開披露的品牌終端銷量、庫存可售週數與補單情形。以去年同期控制季節性，並核對地區與經銷商範圍。現有資料只確認人事升任，缺少上述同口徑數值。若僅有批發營收，便無法區分兩種解釋，也無法將變化歸因於升任。"
+  },
+  "elapsed_seconds": 18.193,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13834,
+      "cached_input_tokens": 13056,
+      "output_tokens": 532
+    }
+  ],
+  "session_hashes": [
+    "6e1ad225b426587968062ab0b09e8d311759d612d2bb02441a9f8314ec0fd19c"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Campbell 升任 HEYDUDE 品牌總裁後一年內，若批發營收回升，能否從消費者購買與通路庫存的變化，判斷 Crocs 已可持續增加 HEYDUDE 供貨？\",\n  \"mechanism\": \"假說是 Campbell 從商務主管升任品牌總裁後，能依暢銷款式與尺碼調整配貨。若經銷商因此減少缺貨，消費者實際購買量應先改善，繼而帶動補單。\",\n  \"rival\": \"另一解釋是經銷商先前壓低庫存，現在只需補回正常水位。即使消費者購買量持平，Crocs 也可能因集中出貨而錄得批發營收成長。\",\n  \"expected\": \"若同一批經銷商的終端銷量先回升，庫存可售週數維持穩定，且首輪補貨後仍有後續訂單，則較支持需求改善，可上調對 HEYDUDE 持續出貨能力的判斷。\",\n  \"alternative\": \"若批發出貨先增、終端銷量持平，庫存可售週數回到正常水位後補單便放緩，則較支持一次性回補，應下修對後續批發成長延續性的判斷。\",\n  \"check\": \"以 Crocs 於 2025 年 11 月 17 日發布的升任公告（E1）為起點。可查核來源為 Crocs 公開季報、年報及法說逐字稿，依公告後一年內可得資料，按季比對 HEYDUDE 批發營收、出貨量，以及公司或經銷商公開披露的品牌終端銷量、庫存可售週數與補單情形。以去年同期控制季節性，並核對地區與經銷商範圍。現有資料只確認人事升任，缺少上述同口徑數值。若僅有批發營收，便無法區分兩種解釋，也無法將變化歸因於升任。\"\n}"
+  ],
+  "model_turn_count": 1
+}

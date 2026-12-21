@@ -1,0 +1,62 @@
+{
+  "id": "Q04",
+  "arm": "native",
+  "packet": {
+    "event_text": "Datadog Brings Observability to Data Teams by Acquiring Metaplane",
+    "target": "Datadog",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced it has acquired Metaplane, an end-to-end data observability platform",
+        "source": "https://investors.datadoghq.com/news-releases/news-release-details/datadog-brings-observability-data-teams-acquiring-metaplane/",
+        "published_at": "2025-04-23T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "在 2025 年 4 月 23 日收購公告後一年內，原已付費使用 Datadog、但未使用 Metaplane 的客戶，是否開始為資料可觀測性額外付費，形成既有客戶的擴約收入？",
+    "mechanism": "若既有客戶的資料團隊原先未向 Datadog 採購，Datadog 可透過既有客戶關係銷售 Metaplane，讓同一客戶增加採購項目與支出。",
+    "rival": "收購也可能主要帶入 Metaplane 原有客戶與合約。如此一來，即使 Datadog 名下的資料可觀測性收入增加，也可能只是承接既有業務。",
+    "expected": "若交叉銷售奏效，應可找到收購前僅向 Datadog 付費的客戶，在公告後一年內加購資料可觀測性，且合約支出因此增加。若公司另揭露這類客戶的加購金額及占比，即可進一步判斷其對擴約收入的重要性。",
+    "alternative": "若承接業務是主因，新增至 Datadog 名下的資料可觀測性收入應主要來自原 Metaplane 合約及其續約，原 Datadog 客戶首次加購的收入占比則低。這將使營運判斷偏向維繫收購所得客戶。",
+    "check": "以 Datadog 於 2025 年 4 月 23 日發布的投資人關係公告（E1）為起點。查核時可檢視涵蓋公告後一年的公司定期報告、法說逐字稿及公開客戶案例，按收購前客戶身分區分首次付費加購與原約續約，比對各類客戶數、合約增額及收入占比。單一具名加購案例只能確認機制存在。所附公告僅證實收購，缺少分群客戶數、價格及收入，現有資料無法判定哪種機制為主。"
+  },
+  "elapsed_seconds": 18.298,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13807,
+      "cached_input_tokens": 13056,
+      "output_tokens": 509
+    }
+  ],
+  "session_hashes": [
+    "9f45ef4a03c9360564969dfebcc1fe992c20d8366208dcbd62add95ff69d7f16"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"在 2025 年 4 月 23 日收購公告後一年內，原已付費使用 Datadog、但未使用 Metaplane 的客戶，是否開始為資料可觀測性額外付費，形成既有客戶的擴約收入？\",\n  \"mechanism\": \"若既有客戶的資料團隊原先未向 Datadog 採購，Datadog 可透過既有客戶關係銷售 Metaplane，讓同一客戶增加採購項目與支出。\",\n  \"rival\": \"收購也可能主要帶入 Metaplane 原有客戶與合約。如此一來，即使 Datadog 名下的資料可觀測性收入增加，也可能只是承接既有業務。\",\n  \"expected\": \"若交叉銷售奏效，應可找到收購前僅向 Datadog 付費的客戶，在公告後一年內加購資料可觀測性，且合約支出因此增加。若公司另揭露這類客戶的加購金額及占比，即可進一步判斷其對擴約收入的重要性。\",\n  \"alternative\": \"若承接業務是主因，新增至 Datadog 名下的資料可觀測性收入應主要來自原 Metaplane 合約及其續約，原 Datadog 客戶首次加購的收入占比則低。這將使營運判斷偏向維繫收購所得客戶。\",\n  \"check\": \"以 Datadog 於 2025 年 4 月 23 日發布的投資人關係公告（E1）為起點。查核時可檢視涵蓋公告後一年的公司定期報告、法說逐字稿及公開客戶案例，按收購前客戶身分區分首次付費加購與原約續約，比對各類客戶數、合約增額及收入占比。單一具名加購案例只能確認機制存在。所附公告僅證實收購，缺少分群客戶數、價格及收入，現有資料無法判定哪種機制為主。\"\n}"
+  ],
+  "model_turn_count": 1
+}

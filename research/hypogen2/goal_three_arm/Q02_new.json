@@ -1,0 +1,138 @@
+{
+  "id": "Q02",
+  "arm": "new",
+  "packet": {
+    "event_text": "Alnylam Announces FDA Approval of AMVUTTRA® (vutrisiran)",
+    "target": "Alnylam Pharmaceuticals",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Food and Drug Administration (FDA) approval of the supplemental New Drug Application (sNDA)",
+        "source": "https://investors.alnylam.com/press-release?id=04a38e19-c685-48d4-bba6-e6f7f0d3c62b",
+        "published_at": "2025-03-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "新增可用藥族群",
+        "axis": "volume",
+        "driver": "補充核准若擴大標籤所涵蓋的患者範圍，可能增加美國付費用藥量。",
+        "metric": "此次核准後，美國標籤是否涵蓋至少一類核准前不符合標籤條件的患者。",
+        "scope": "美國 AMVUTTRA，按標籤明列的適應症與患者限制比較。",
+        "period": "2025-03-20 公告所指補充核准生效時，相對於該次核准前最後有效版本。",
+        "source": "單一查核：在 FDA Drugs@FDA 的 AMVUTTRA 核准歷程定位本次補充申請，比對其核准標籤與前一有效標籤的「Indications and Usage」。輸入未附兩版標籤，須先確認文件版本及生效日。",
+        "baseline": "若沒有本次補充核准，以前一有效標籤界定原可用藥族群。這個基準能辨別標籤範圍變動，無法估算原族群本來會產生的銷量。",
+        "question": "此次核准具體新增哪一類原先不符合美國標籤條件的患者？",
+        "counter_question": "按病況及患者限制逐項比對後，新文字所指患者是否已全部包含在原標籤內？",
+        "mechanism": "若標籤新增患者類別，且患者實際取得付費治療，公司才可能從相關產品淨銷售取得額外貢獻。",
+        "rival": "補充核准可能僅修改既有族群的使用條件。即使標籤確有擴大，新增用藥與轉用公司其他產品的患者仍可能同時存在。",
+        "expected": "本次核准後的美國標籤涵蓋至少一類前一有效標籤未涵蓋的患者。",
+        "alternative": "本次核准後的美國標籤所涵蓋的患者類別全部落在前一有效標籤範圍內。",
+        "update": "將新增患者類別納入首年可服務族群，實際滲透率與公司淨增量仍待核。",
+        "alternative_update": "移除以新增患者類別為基礎的銷量假設，既有族群內用藥率變化仍屬未知。",
+        "profit_flip": "> 0 才代表相對無事件基準增加首年營業利潤。條件式為事件帶來的 AMVUTTRA 額外付費單位 × 每單位貢獻（實收淨價減單位變動成本）－被替代的公司既有產品貢獻－新增固定費用。標籤無法提供這些數值。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Alnylam Pharmaceuticals",
+    "horizon": "公告後一年",
+    "event_type": "美國 FDA 核准補充新藥申請（sNDA）",
+    "summary": "E1 確認 FDA 核准補充申請，但摘錄沒有列出核准條款。先比對核准前後的美國標籤，判斷公司是否因此能向原標籤以外的患者銷售 AMVUTTRA。即使可用藥族群擴大，首年利潤仍取決於實際付費用藥量、實收淨價、被替代的既有產品貢獻及新增成本。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 未列出實際購買方、付款條件、折讓或淨價，也沒有按美國適應症區分的付費單位、變動成本與新增固定費用。",
+      "辨別公司淨新增與產品間轉用，需要同一患者群、同一年度、同一用藥單位的 AMVUTTRA 及公司可替代產品合計量，並以核准前趨勢相近且未受此次核准影響的可比群體估算無事件基準。輸入未定位可取得這些分項及對照的公開紀錄，故即使觀察到單品銷售成長，也須暫停事件歸因。",
+      "缺少同口徑事前市場共識及可配對的財務數值，無法量化預期差或首年利潤。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "此次核准具體新增哪一類原先不符合美國標籤條件的患者？",
+    "mechanism": "若標籤新增患者類別，且患者實際取得付費治療，公司才可能從相關產品淨銷售取得額外貢獻。",
+    "rival": "補充核准可能僅修改既有族群的使用條件。即使標籤確有擴大，新增用藥與轉用公司其他產品的患者仍可能同時存在。",
+    "expected": "本次核准後的美國標籤涵蓋至少一類前一有效標籤未涵蓋的患者。",
+    "alternative": "本次核准後的美國標籤所涵蓋的患者類別全部落在前一有效標籤範圍內。",
+    "check": "美國 AMVUTTRA，按標籤明列的適應症與患者限制比較。／此次核准後，美國標籤是否涵蓋至少一類核准前不符合標籤條件的患者。；單一查核：在 FDA Drugs@FDA 的 AMVUTTRA 核准歷程定位本次補充申請，比對其核准標籤與前一有效標籤的「Indications and Usage」。輸入未附兩版標籤，須先確認文件版本及生效日。；2025-03-20 公告所指補充核准生效時，相對於該次核准前最後有效版本。"
+  },
+  "elapsed_seconds": 26.826,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16006,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1162
+    }
+  ],
+  "session_hashes": [
+    "51c68cf0012e67104c11039d38853408fe0ca22e294f03881a385f1b6c6c49e9"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"美國 FDA 核准補充新藥申請（sNDA）\",\n  \"target\": \"Alnylam Pharmaceuticals（AMVUTTRA／vutrisiran）\",\n  \"horizon\": \"公告後一年，自 2025-03-20 公告起至 2026-03-20\",\n  \"summary\": \"E1 確認 FDA 核准補充申請，但摘錄沒有列出核准條款。先比對核准前後的美國標籤，判斷公司是否因此能向原標籤以外的患者銷售 AMVUTTRA。即使可用藥族群擴大，首年利潤仍取決於實際付費用藥量、實收淨價、被替代的既有產品貢獻及新增成本。\",\n  \"candidates\": [\n    {\n      \"stance\": \"新增可用藥族群\",\n      \"axis\": \"volume\",\n      \"driver\": \"補充核准若擴大標籤所涵蓋的患者範圍，可能增加美國付費用藥量。\",\n      \"metric\": \"此次核准後，美國標籤是否涵蓋至少一類核准前不符合標籤條件的患者。\",\n      \"scope\": \"美國 AMVUTTRA，按標籤明列的適應症與患者限制比較。\",\n      \"period\": \"2025-03-20 公告所指補充核准生效時，相對於該次核准前最後有效版本。\",\n      \"source\": \"單一查核：在 FDA Drugs@FDA 的 AMVUTTRA 核准歷程定位本次補充申請，比對其核准標籤與前一有效標籤的「Indications and Usage」。輸入未附兩版標籤，須先確認文件版本及生效日。\",\n      \"baseline\": \"若沒有本次補充核准，以前一有效標籤界定原可用藥族群。這個基準能辨別標籤範圍變動，無法估算原族群本來會產生的銷量。\",\n      \"question\": \"此次核准具體新增哪一類原先不符合美國標籤條件的患者？\",\n      \"counter_question\": \"按病況及患者限制逐項比對後，新文字所指患者是否已全部包含在原標籤內？\",\n      \"mechanism\": \"若標籤新增患者類別，且患者實際取得付費治療，公司才可能從相關產品淨銷售取得額外貢獻。\",\n      \"rival\": \"補充核准可能僅修改既有族群的使用條件。即使標籤確有擴大，新增用藥與轉用公司其他產品的患者仍可能同時存在。\",\n      \"expected\": \"本次核准後的美國標籤涵蓋至少一類前一有效標籤未涵蓋的患者。\",\n      \"alternative\": \"本次核准後的美國標籤所涵蓋的患者類別全部落在前一有效標籤範圍內。\",\n      \"update\": \"將新增患者類別納入首年可服務族群，實際滲透率與公司淨增量仍待核。\",\n      \"alternative_update\": \"移除以新增患者類別為基礎的銷量假設，既有族群內用藥率變化仍屬未知。\",\n      \"profit_flip\": \"> 0 才代表相對無事件基準增加首年營業利潤。條件式為事件帶來的 AMVUTTRA 額外付費單位 × 每單位貢獻（實收淨價減單位變動成本）－被替代的公司既有產品貢獻－新增固定費用。標籤無法提供這些數值。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 未列出實際購買方、付款條件、折讓或淨價，也沒有按美國適應症區分的付費單位、變動成本與新增固定費用。\",\n    \"辨別公司淨新增與產品間轉用，需要同一患者群、同一年度、同一用藥單位的 AMVUTTRA 及公司可替代產品合計量，並以核准前趨勢相近且未受此次核准影響的可比群體估算無事件基準。輸入未定位可取得這些分項及對照的公開紀錄，故即使觀察到單品銷售成長，也須暫停事件歸因。\",\n    \"缺少同口徑事前市場共識及可配對的財務數值，無法量化預期差或首年利潤。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

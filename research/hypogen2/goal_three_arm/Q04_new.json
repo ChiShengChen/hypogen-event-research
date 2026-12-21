@@ -1,0 +1,144 @@
+{
+  "id": "Q04",
+  "arm": "new",
+  "packet": {
+    "event_text": "Datadog Brings Observability to Data Teams by Acquiring Metaplane",
+    "target": "Datadog",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced it has acquired Metaplane, an end-to-end data observability platform",
+        "source": "https://investors.datadoghq.com/news-releases/news-release-details/datadog-brings-observability-data-teams-acquiring-metaplane/",
+        "published_at": "2025-04-23T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "承接既有客戶合約",
+        "axis": "mix",
+        "driver": "若 Metaplane 在收購日已有跨越該日的付費服務合約，Datadog 可能在收購後履約時認列收入，無須先向客戶賣出新產品。",
+        "metric": "Metaplane 收購日單獨列示的合約負債金額（美元）",
+        "scope": "僅限 Datadog 承接的 Metaplane 合約負債，排除 Datadog 原有業務及其他收購。",
+        "period": "收購日餘額，用以評估公告後一年的收入來源。",
+        "source": "查 Datadog 在公告後一年內公開、涵蓋收購日的首份季度財報之企業合併附註，核對是否單列 Metaplane 的收購日合約負債及幣別。輸入僅有新聞稿摘錄，尚待核對附註。",
+        "baseline": "若未收購，Metaplane 原有合約不會因這筆交易併入 Datadog。雙方客戶原本可能向 Datadog 購買的服務仍屬無收購基準。",
+        "question": "企業合併附註是否單列 Metaplane 的收購日合約負債？若有，該餘額是多少美元？",
+        "counter_question": "若客戶按用量於服務後付款，即使收購日合約負債為零，Datadog 是否仍可能承接已有收入的客戶？",
+        "mechanism": "正餘額代表收購日已有對應的待履約義務。後續認列取決於履約時點，不能把收購日餘額全數列為首年收入或收購後新銷售。",
+        "rival": "收購價值也可能來自技術及日後的交叉銷售。這與承接既有合約可同時成立，單一日的合約負債無法衡量兩者的相對貢獻。",
+        "expected": "> 0 美元（收購日單列的 Metaplane 合約負債）。",
+        "alternative": "= 0 美元（同一收購日、同一項目明示為零）。",
+        "update": "首年收入分析應區分履行承接合約與收購後新簽約，待取得履約期間後再估認列額。",
+        "alternative_update": "移除由期初合約負債轉列收入的假設，保留既有客戶按用量付費或續約的可能。",
+        "profit_flip": "只有當首年承接合約的認列收入扣除履約成本後，超過被取代的原業務貢獻及歸屬此業務的新增整合費用，這部分業務才會使營業利益高於無收購基準。附註餘額無法單獨驗證此條件。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium",
+        "score": 72,
+        "rationale": "損益影響 20、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "依期間內有效價目，在原方案與其他用量固定時，客戶使用條款所列同一數量的資料可觀測性服務，每月須額外付給 Datadog 多少美元？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Datadog",
+    "horizon": "公告後一年",
+    "event_type": "收購資料可觀測性平台",
+    "summary": "E1 確認 Datadog 已收購 Metaplane。兩個會改變營運判斷的未知是，收購日是否已有客戶合約可帶入收入，以及 Datadog 原有客戶使用這項功能時是否會增加帳單。兩者可以並存。即使兩者皆成立，仍需估計客戶原本會支付的金額及新增成本，才能判斷首年利潤影響。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "若財報將多筆收購合併列示，或未明列合約負債，該餘額即為未知。即使單列，仍缺首年實際履約收入、後付費合約及履約成本。",
+      "若定價頁只有詢價入口、缺少期間內版本，或無法將品項對應至 Metaplane，額外收費即為未知。免費試用也不足以判斷正式合約條款。",
+      "要估公司淨新增收入，需比較同一批客戶在相同期間、同一收入口徑下的新舊服務合計，並以收購前支出趨勢相近、未受新服務影響的客群估算無收購走勢。輸入缺兩組資料，客戶自然轉入、支出替代與事件增量無法區分。",
+      "缺少收購後分項收入、服務成本、整合費用及相關攤銷，無法量化首年營業利益變化。缺少同口徑事前市場共識，亦無法判斷預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "企業合併附註是否單列 Metaplane 的收購日合約負債？若有，該餘額是多少美元？",
+    "mechanism": "正餘額代表收購日已有對應的待履約義務。後續認列取決於履約時點，不能把收購日餘額全數列為首年收入或收購後新銷售。",
+    "rival": "收購價值也可能來自技術及日後的交叉銷售。這與承接既有合約可同時成立，單一日的合約負債無法衡量兩者的相對貢獻。",
+    "expected": "> 0 美元（收購日單列的 Metaplane 合約負債）。",
+    "alternative": "= 0 美元（同一收購日、同一項目明示為零）。",
+    "check": "僅限 Datadog 承接的 Metaplane 合約負債，排除 Datadog 原有業務及其他收購。／Metaplane 收購日單獨列示的合約負債金額（美元）；查 Datadog 在公告後一年內公開、涵蓋收購日的首份季度財報之企業合併附註，核對是否單列 Metaplane 的收購日合約負債及幣別。輸入僅有新聞稿摘錄，尚待核對附註。；收購日餘額，用以評估公告後一年的收入來源。"
+  },
+  "elapsed_seconds": 46.141,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15998,
+      "cached_input_tokens": 11648,
+      "output_tokens": 2022
+    }
+  ],
+  "session_hashes": [
+    "4f9d237ce000b62a7df567108ef8cd739ab289c7244cc1cedb1afdb0f1bbb24a"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"收購資料可觀測性平台\",\n  \"target\": \"Datadog\",\n  \"horizon\": \"公告後一年（2025-04-23 至 2026-04-23）\",\n  \"summary\": \"E1 確認 Datadog 已收購 Metaplane。兩個會改變營運判斷的未知是，收購日是否已有客戶合約可帶入收入，以及 Datadog 原有客戶使用這項功能時是否會增加帳單。兩者可以並存。即使兩者皆成立，仍需估計客戶原本會支付的金額及新增成本，才能判斷首年利潤影響。\",\n  \"candidates\": [\n    {\n      \"stance\": \"承接既有客戶合約\",\n      \"axis\": \"mix\",\n      \"driver\": \"若 Metaplane 在收購日已有跨越該日的付費服務合約，Datadog 可能在收購後履約時認列收入，無須先向客戶賣出新產品。\",\n      \"metric\": \"Metaplane 收購日單獨列示的合約負債金額（美元）\",\n      \"scope\": \"僅限 Datadog 承接的 Metaplane 合約負債，排除 Datadog 原有業務及其他收購。\",\n      \"period\": \"收購日餘額，用以評估公告後一年的收入來源。\",\n      \"source\": \"查 Datadog 在公告後一年內公開、涵蓋收購日的首份季度財報之企業合併附註，核對是否單列 Metaplane 的收購日合約負債及幣別。輸入僅有新聞稿摘錄，尚待核對附註。\",\n      \"baseline\": \"若未收購，Metaplane 原有合約不會因這筆交易併入 Datadog。雙方客戶原本可能向 Datadog 購買的服務仍屬無收購基準。\",\n      \"question\": \"企業合併附註是否單列 Metaplane 的收購日合約負債？若有，該餘額是多少美元？\",\n      \"counter_question\": \"若客戶按用量於服務後付款，即使收購日合約負債為零，Datadog 是否仍可能承接已有收入的客戶？\",\n      \"mechanism\": \"正餘額代表收購日已有對應的待履約義務。後續認列取決於履約時點，不能把收購日餘額全數列為首年收入或收購後新銷售。\",\n      \"rival\": \"收購價值也可能來自技術及日後的交叉銷售。這與承接既有合約可同時成立，單一日的合約負債無法衡量兩者的相對貢獻。\",\n      \"expected\": \"> 0 美元（收購日單列的 Metaplane 合約負債）。\",\n      \"alternative\": \"= 0 美元（同一收購日、同一項目明示為零）。\",\n      \"update\": \"首年收入分析應區分履行承接合約與收購後新簽約，待取得履約期間後再估認列額。\",\n      \"alternative_update\": \"移除由期初合約負債轉列收入的假設，保留既有客戶按用量付費或續約的可能。\",\n      \"profit_flip\": \"只有當首年承接合約的認列收入扣除履約成本後，超過被取代的原業務貢獻及歸屬此業務的新增整合費用，這部分業務才會使營業利益高於無收購基準。附註餘額無法單獨驗證此條件。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"medium\"\n    },\n    {\n      \"stance\": \"向 Datadog 原有客戶加售\",\n      \"axis\": \"price\",\n      \"driver\": \"若 Datadog 對原有客戶使用 Metaplane 資料可觀測性功能設有額外收費，才有依該條款估算加售收入的依據。\",\n      \"metric\": \"同一方案、相同既有用量下，啟用並使用指定數量資料可觀測性服務所增加的公開月費（美元／帳戶／月）。\",\n      \"scope\": \"以能明確對應 Metaplane 功能的 Datadog 公開方案為限，採同一客戶資格、幣別、帳期及用量。買方為符合該方案的原有 Datadog 客戶，收款方須由條款確認。\",\n      \"period\": \"公告後一年內，以截至 2026-04-23 最近且可確認生效日的價目版本為準。\",\n      \"source\": \"查 Datadog 官方定價頁的期間內存檔。僅在同版頁面能確認對應功能、收款方、原方案涵蓋量、指定用量及加購條件時比較帳單。輸入未含該版本。\",\n      \"baseline\": \"帳單比較基準是同一方案在相同既有用量下未啟用該功能的月費。這只衡量公開條款的價差，無法代替未收購時客戶會買多少的基準。\",\n      \"question\": \"依期間內有效價目，在原方案與其他用量固定時，客戶使用條款所列同一數量的資料可觀測性服務，每月須額外付給 Datadog 多少美元？\",\n      \"counter_question\": \"若功能含在原方案額度內，平台使用量是否可增加而當月帳單仍相同？若須加價，客戶是否也可能同步縮減另一項 Datadog 服務？\",\n      \"mechanism\": \"正價差支持按公開條款加售的收入途徑。實際收入仍取決於付費用量、合約折扣及其他服務的支出變化。\",\n      \"rival\": \"功能也可能藉由提高方案吸引力促進續約。直接加售與留客可以並存，公開月費只能區分指定用量是否觸發額外收費。\",\n      \"expected\": \"> 0 美元／帳戶／月（同版方案、同一指定用量的額外公開月費）。\",\n      \"alternative\": \"= 0 美元／帳戶／月（同版方案、同一指定用量，條款明示涵蓋該用量且無額外月費）。\",\n      \"update\": \"可將額外收費列為估算情境，待取得實際付費量及折扣後才估收入。\",\n      \"alternative_update\": \"該方案指定用量的直接加售收入按零建模。超額使用、升級及續約效益各自待核。\",\n      \"profit_flip\": \"首年加售及續約帶來的額外貢獻，須超過原服務被取代的貢獻、額外服務成本與相關固定費用，營業利益才高於無收購基準。公開月費只提供其中的價格參數。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"medium\"\n    }\n  ],\n  \"gaps\": [\n    \"若財報將多筆收購合併列示，或未明列合約負債，該餘額即為未知。即使單列，仍缺首年實際履約收入、後付費合約及履約成本。\",\n    \"若定價頁只有詢價入口、缺少期間內版本，或無法將品項對應至 Metaplane，額外收費即為未知。免費試用也不足以判斷正式合約條款。\",\n    \"要估公司淨新增收入，需比較同一批客戶在相同期間、同一收入口徑下的新舊服務合計，並以收購前支出趨勢相近、未受新服務影響的客群估算無收購走勢。輸入缺兩組資料，客戶自然轉入、支出替代與事件增量無法區分。\",\n    \"缺少收購後分項收入、服務成本、整合費用及相關攤銷，無法量化首年營業利益變化。缺少同口徑事前市場共識，亦無法判斷預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

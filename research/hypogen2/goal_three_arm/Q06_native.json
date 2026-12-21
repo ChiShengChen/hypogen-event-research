@@ -1,0 +1,62 @@
+{
+  "id": "Q06",
+  "arm": "native",
+  "packet": {
+    "event_text": "WM Announces New, Modernized High-Tech Recycling and Renewable Gas Facilities across U.S.",
+    "target": "WM",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "the official grand openings for four recycling and renewable natural gas (RNG) projects across the U.S.",
+        "source": "https://investors.wm.com/news-releases/news-release-details/wm-announces-new-modernized-high-tech-recycling-and-renewable",
+        "published_at": "2025-04-02T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "WM 於 2025 年 4 月 2 日宣布四個回收及再生天然氣（RNG）專案正式開幕。公告後一年內，這批專案是否持續增加可銷售產出，足以將其視為新增供給，或主要是既有產能的現代化更新？",
+    "mechanism": "若回收設施升級後能從每噸進料分選出更多可售材料，或 RNG 設施能將原先未商品化的氣體轉為可交付燃氣，即使進料量或氣源供應持平，WM 仍可增加可售產出。",
+    "rival": "正式開幕可能涵蓋既有設備的替換。若新設備主要承接舊設備的處理量，營運效益可能體現在減少停機或降低處理成本，新增供給有限。",
+    "expected": "與投運前同期相比，回收專案每噸進料的可售材料量提高，且可售總噸數持續增加。RNG 專案則在扣除被替代設施原有交付量後，仍於多個申報期錄得新增交付量。",
+    "alternative": "若新線產量增加、被替代舊線產量同步下降，而同一服務範圍的可售總量大致持平，即支持設備更新的解釋。若停機時數或單位處理成本亦下降，應從營運效率評估效益。",
+    "check": "以 WM 投資人關係網站的開幕公告（E1）辨識專案，再查 WM 公開季報、年報或設施主管機關的公開營運申報。逐案核對實際投運日、舊線退役時間及公告後一年內的實績，與投運前同期按相同設施範圍比較。回收以進料噸數及可售材料噸數核算，RNG 以同一能源單位的實際交付量比較，兩類分列。現有摘錄僅證實四案正式開幕，缺少產量、交付量及成本基準，無法判定哪種解釋成立或估算損益。"
+  },
+  "elapsed_seconds": 17.892,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13807,
+      "cached_input_tokens": 13056,
+      "output_tokens": 544
+    }
+  ],
+  "session_hashes": [
+    "196b1d09af6ca10e1e84b4359b305b9b278e4f840b9fe82195d9cffe24eb308c"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"WM 於 2025 年 4 月 2 日宣布四個回收及再生天然氣（RNG）專案正式開幕。公告後一年內，這批專案是否持續增加可銷售產出，足以將其視為新增供給，或主要是既有產能的現代化更新？\",\n  \"mechanism\": \"若回收設施升級後能從每噸進料分選出更多可售材料，或 RNG 設施能將原先未商品化的氣體轉為可交付燃氣，即使進料量或氣源供應持平，WM 仍可增加可售產出。\",\n  \"rival\": \"正式開幕可能涵蓋既有設備的替換。若新設備主要承接舊設備的處理量，營運效益可能體現在減少停機或降低處理成本，新增供給有限。\",\n  \"expected\": \"與投運前同期相比，回收專案每噸進料的可售材料量提高，且可售總噸數持續增加。RNG 專案則在扣除被替代設施原有交付量後，仍於多個申報期錄得新增交付量。\",\n  \"alternative\": \"若新線產量增加、被替代舊線產量同步下降，而同一服務範圍的可售總量大致持平，即支持設備更新的解釋。若停機時數或單位處理成本亦下降，應從營運效率評估效益。\",\n  \"check\": \"以 WM 投資人關係網站的開幕公告（E1）辨識專案，再查 WM 公開季報、年報或設施主管機關的公開營運申報。逐案核對實際投運日、舊線退役時間及公告後一年內的實績，與投運前同期按相同設施範圍比較。回收以進料噸數及可售材料噸數核算，RNG 以同一能源單位的實際交付量比較，兩類分列。現有摘錄僅證實四案正式開幕，缺少產量、交付量及成本基準，無法判定哪種解釋成立或估算損益。\"\n}"
+  ],
+  "model_turn_count": 1
+}

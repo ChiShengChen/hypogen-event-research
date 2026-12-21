@@ -1,0 +1,93 @@
+{
+  "id": "Q09",
+  "arm": "old",
+  "packet": {
+    "event_text": "Hims & Hers Introduces Labs",
+    "target": "Hims & Hers",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced the launch of Labs, a new way for customers to understand their overall health",
+        "source": "https://investors.hims.com/news/news-details/2025/Hims--Hers-Introduces-Labs-a-Holistic-In-Depth-Testing-Experience-That-Puts-Customers-in-Control-of-Their-Health-and-Wellness-Journeys/default.aspx",
+        "published_at": "2025-11-13T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "公告條款能否確認既有客戶每次取得指定檢測須額外向公司付多少錢？若該筆款項由公司收取，扣除折讓及轉付金額後，每次可保留收入須超過多少履約成本，才值得把檢測本身列為利潤來源？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Hims & Hers",
+    "horizon": "公告後一年",
+    "event_type": "健康檢測服務發布",
+    "summary": "E1 證實 Hims & Hers 宣布推出 Labs。首要未知是客戶取得檢測是否須額外付款、款項付給誰，以及公司每完成一次檢測可保留多少收入。即使有獨立收費，首年獲利仍取決於履約成本、原有業務被取代的程度，以及客戶原本就會發生的消費。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 節錄未列檢測執行方、收款方、定價或分成。若全文僅列套裝價格或僅寫免費而未指明適用對象，兩個價格結果均無法判定。公告日價格也無法代表全年實收。",
+      "輸入缺少首年完成檢測次數、公司可保留收入、單次履約成本與新增固定成本，無法量化首年直接利潤。",
+      "辨識淨新增需要同一批符合資格客戶在首年內的 Labs 與原業務合計貢獻，以及同期可比、未受 Labs 影響群體按相同口徑計算的每位客戶貢獻與事件前基準。輸入未定位到這些分組的公開來源，故即使觀察到 Labs 使用或整體消費增加，也須暫停增量歸因。",
+      "缺少事件前同口徑市場共識及可比估值資料，無法判斷預期差。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 34.616,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15730,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1430
+    }
+  ],
+  "session_hashes": [
+    "68f558e47750b6cc2059804c767f2afb46c781c835bd3dfb8b1d677c71e758bf"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"健康檢測服務發布\",\n  \"target\": \"Hims & Hers\",\n  \"horizon\": \"公告後一年，2025-11-13 起至 2026-11-13 週年日前\",\n  \"summary\": \"E1 證實 Hims & Hers 宣布推出 Labs。首要未知是客戶取得檢測是否須額外付款、款項付給誰，以及公司每完成一次檢測可保留多少收入。即使有獨立收費，首年獲利仍取決於履約成本、原有業務被取代的程度，以及客戶原本就會發生的消費。\",\n  \"candidates\": [\n    {\n      \"stance\": \"檢驗獨立收費能否支應檢測成本\",\n      \"axis\": \"price\",\n      \"driver\": \"若客戶須向 Hims & Hers 加付檢測費，且公司可保留的金額足以支付新增履約成本，Labs 可直接貢獻利潤。\",\n      \"metric\": \"客戶在既有方案費用之外，每次取得同一項 Labs 檢測時須向 Hims & Hers 支付的公開標價（美元／次）。限可單次計價且收款方明確的條款。\",\n      \"scope\": \"同一既有客戶方案、同一檢測項目與付款資格。套裝總價若無法拆出單次加價，則指標未知。\",\n      \"period\": \"公告日 2025-11-13 當時的收費條款，用於檢驗首年損益假設的起點。\",\n      \"source\": \"當下回查 E1 所指的 Hims & Hers 投資人關係網站 Labs 發布公告全文，一次核對付款人、收款方、單次加價及適用方案。已提供的節錄僅披露發布，全文是否載有上述條款待核。\",\n      \"baseline\": \"無 Labs 時，同一客戶依原方案消費，向公司支付原方案費用。單次加價只衡量取得檢測的額外付款義務。首年利潤基準仍須保留這群客戶原本會帶來的業務貢獻。\",\n      \"question\": \"公告條款能否確認既有客戶每次取得指定檢測須額外向公司付多少錢？若該筆款項由公司收取，扣除折讓及轉付金額後，每次可保留收入須超過多少履約成本，才值得把檢測本身列為利潤來源？\",\n      \"counter_question\": \"若方案含檢測或由第三方收款，公告是否另列第三方付給公司的條件？即使查到客戶加價，還缺哪些成本與原業務流失資料才能判斷首年利潤？\",\n      \"mechanism\": \"單次額外付款提供直接收入的可能。公司可保留收入與每次新增履約成本之差，決定多完成一次檢測對利潤的直接影響。\",\n      \"rival\": \"Labs 也可能透過既有方案的續留或後續消費影響獲利。獨立收費與續留改善可以並存，公告價格無法區分續留改善、既有消費轉移及客戶原本就會續留。\",\n      \"expected\": \"＞0 美元／次。公告日條款明示該方案客戶取得指定檢測須額外向 Hims & Hers 付款。\",\n      \"alternative\": \"＝0 美元／次。公告日條款明示該方案客戶取得同一指定檢測無須額外向 Hims & Hers 付款。\",\n      \"update\": \"在首年模型中納入客戶單次付費的條件情境。公開標價只能確立付款門檻，仍須取得實收、轉付與履約成本才能判斷單次貢獻。\",\n      \"alternative_update\": \"將該方案、該項檢測的客戶單次加付款設為零。若公司負擔檢測成本，須由可驗證的第三方付款或其他業務淨貢獻彌補。條款沉默時維持未知。\",\n      \"profit_flip\": \"設 Q 為首年完成次數，r 為公司每次可保留收入，c 為同口徑新增履約成本，F 為首年新增固定成本，ΔG 為同群客戶其他業務相對無 Labs 基準的貢獻差額。相對基準獲利改善的門檻為 Q×(r−c)+ΔG＞F。每次成本增加 1 美元，其他條件固定時，首年利潤少 Q 美元。各參數均待核。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 節錄未列檢測執行方、收款方、定價或分成。若全文僅列套裝價格或僅寫免費而未指明適用對象，兩個價格結果均無法判定。公告日價格也無法代表全年實收。\",\n    \"輸入缺少首年完成檢測次數、公司可保留收入、單次履約成本與新增固定成本，無法量化首年直接利潤。\",\n    \"辨識淨新增需要同一批符合資格客戶在首年內的 Labs 與原業務合計貢獻，以及同期可比、未受 Labs 影響群體按相同口徑計算的每位客戶貢獻與事件前基準。輸入未定位到這些分組的公開來源，故即使觀察到 Labs 使用或整體消費增加，也須暫停增量歸因。\",\n    \"缺少事件前同口徑市場共識及可比估值資料，無法判斷預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}
