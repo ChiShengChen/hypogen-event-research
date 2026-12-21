@@ -132,6 +132,8 @@ def check(card, packet, fields=FIELDS):
             if "E" + n not in ids:
                 out.append({"field": field, "kind": "citation", "text": "E" + n})
         for q in _QUOTED.findall(_text(text)):
+            if re.search(r"[\u4e00-\u9fff]", q):
+                continue  # a Chinese phrase that opens with a name, not a quotation from an English source
             if re.sub(r"\W+", " ", q).strip().lower() not in haystack:
                 out.append({"field": field, "kind": "quotation", "text": q[:120]})
     return out
