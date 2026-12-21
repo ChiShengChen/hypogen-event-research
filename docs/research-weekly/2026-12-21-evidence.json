@@ -1,0 +1,1070 @@
+{
+  "schema_version": 1,
+  "report_date": "2026-12-21",
+  "timezone": "Asia/Taipei",
+  "title": "Hypogen 研究證據週報 #01：公開證據核對版",
+  "original_cutoff": {
+    "commit": "c49041f0972f4d8aacbf698d2333a476c4d1322d",
+    "merged_pr": 208,
+    "merged_at": "2026-12-21T09:06:37+08:00"
+  },
+  "supplement_cutoff": {
+    "commit": "0b89fd06d613e1ce4f1d583c9856620499917609",
+    "merged_pr": 209,
+    "merged_at": "2026-12-21T09:33:16+08:00"
+  },
+  "provenance": {
+    "original_result_truncated": true,
+    "retrieved_excerpt_characters": 12000,
+    "transformation": "Source-checked Markdown reconstruction, not a verbatim complete transcript. R11 is a separately labeled later addendum.",
+    "new_model_calls": 0,
+    "new_experiments_run": false,
+    "private_replay_read": false,
+    "verification_scope": "Public documentation and aggregate consistency; not an independent rerun of private raw trials."
+  },
+  "sources": {
+    "r10_summary": {
+      "path": "research/hypogen2/reasoning_r10/summary.json",
+      "commit": "c49041f0972f4d8aacbf698d2333a476c4d1322d",
+      "blob_sha": "c970a1530fc4a26945e2a973c4618b1d4c9aecdf",
+      "url": "https://github.com/ChiShengChen/hypogen-event-research/blob/c49041f0972f4d8aacbf698d2333a476c4d1322d/research/hypogen2/reasoning_r10/summary.json"
+    },
+    "r10_removal": {
+      "path": "research/hypogen2/reasoning_r10/removal.json",
+      "commit": "c49041f0972f4d8aacbf698d2333a476c4d1322d",
+      "blob_sha": "b606fba00eefe7fc8a7df36e3c34330a1b55e97a",
+      "url": "https://github.com/ChiShengChen/hypogen-event-research/blob/c49041f0972f4d8aacbf698d2333a476c4d1322d/research/hypogen2/reasoning_r10/removal.json"
+    },
+    "composition_results": {
+      "path": "research/hypogen2/composition/results.json",
+      "commit": "c49041f0972f4d8aacbf698d2333a476c4d1322d",
+      "blob_sha": "9de667164a94cf6667b5ec656a65d85382619cb4",
+      "url": "https://github.com/ChiShengChen/hypogen-event-research/blob/c49041f0972f4d8aacbf698d2333a476c4d1322d/research/hypogen2/composition/results.json"
+    },
+    "discovery_results": {
+      "path": "docs/experiments/hypothesis-discovery-v1/v1-pilot-results.json",
+      "commit": "c49041f0972f4d8aacbf698d2333a476c4d1322d",
+      "blob_sha": "b078475a7916f738fadf7ef82ab7d7d18f36c83e",
+      "url": "https://github.com/ChiShengChen/hypogen-event-research/blob/c49041f0972f4d8aacbf698d2333a476c4d1322d/docs/experiments/hypothesis-discovery-v1/v1-pilot-results.json"
+    },
+    "r11_summary": {
+      "path": "research/hypogen2/reasoning_r11/summary.json",
+      "commit": "0b89fd06d613e1ce4f1d583c9856620499917609",
+      "blob_sha": "155bab9665c0decede8ae7d0cf3c5aa53a6368c6",
+      "url": "https://github.com/ChiShengChen/hypogen-event-research/blob/0b89fd06d613e1ce4f1d583c9856620499917609/research/hypogen2/reasoning_r11/summary.json"
+    }
+  },
+  "results": {
+    "discovery_v1": {
+      "source": "discovery_results",
+      "source_fields": [
+        "totals",
+        "execution",
+        "pilot_gate",
+        "formal_success"
+      ],
+      "evidence_type": "historical_development_llm_pilot",
+      "experiment_date": "2026-12-04",
+      "independent_cases": 6,
+      "judges": 2,
+      "requested_model": "gpt-6.2-astra",
+      "output_limit": {
+        "value": 8500,
+        "unit": "JSON_bytes"
+      },
+      "pilot_gate": false,
+      "formal_success": false,
+      "means": {
+        "direct": {
+          "Q": 12,
+          "D": 7.75,
+          "distinct_mechanisms": 3
+        },
+        "reflection": {
+          "Q": 11.916666666666666,
+          "D": 7.083333333333333,
+          "distinct_mechanisms": 3
+        },
+        "diverse": {
+          "Q": 11.916666666666666,
+          "D": 7.666666666666667,
+          "distinct_mechanisms": 3
+        },
+        "hypogen": {
+          "Q": 11.333333333333334,
+          "D": 7.75,
+          "distinct_mechanisms": 2.6666666666666665
+        }
+      },
+      "actual_provider_tokens": null,
+      "provider_model_snapshot": null,
+      "actual_total_compute_matched": false
+    },
+    "r10_main": {
+      "source": "r10_summary",
+      "source_fields": [
+        "final",
+        "first",
+        "budgets"
+      ],
+      "evidence_type": "synthetic_llm_comparison",
+      "companies": 40,
+      "resampling_unit": "company",
+      "direct": {
+        "valid": 40,
+        "hit": 0.9,
+        "brier": 0.15523,
+        "mae": 3.75,
+        "link": 0.85,
+        "direction": 0.875,
+        "gain": 0.114585,
+        "rubric": 4.725
+      },
+      "assisted": {
+        "valid": 40,
+        "hit": 1,
+        "brier": 0.023275,
+        "mae": 1.5625,
+        "link": 0.95,
+        "direction": 0.85,
+        "gain": 0.1332575,
+        "rubric": 4.8625
+      },
+      "metric_definitions": {
+        "hit": "Forced top-1 main cause accuracy, proportion",
+        "brier": "Multiclass main-cause Brier loss",
+        "mae": "Policy-effect MAE in profit points, averaged across two traffic states per company",
+        "link": "Strongest interaction or constant-effect hit rate across all 40 cases, including 10 constant-effect cases",
+        "direction": "Deployment-profit direction accuracy, proportion",
+        "gain": "Deployment-profit probability Brier loss",
+        "rubric": "Mean research rubric score out of 6"
+      },
+      "paired_effects": {
+        "brier": {
+          "interval": [
+            0.053905,
+            0.23093
+          ],
+          "losses": 2,
+          "mean": 0.131955,
+          "omit_best": 0.1037641,
+          "p": 2.841261448338628e-09,
+          "ties": 1,
+          "wins": 37
+        },
+        "clone": {
+          "interval": [
+            -0.05,
+            0.15
+          ],
+          "losses": 1,
+          "mean": 0.05,
+          "omit_best": 0.025641,
+          "p": 0.625,
+          "ties": 36,
+          "wins": 3
+        },
+        "direction": {
+          "interval": [
+            -0.125,
+            0.075
+          ],
+          "losses": 3,
+          "mean": -0.025,
+          "omit_best": -0.0512821,
+          "p": 1,
+          "ties": 35,
+          "wins": 2
+        },
+        "gain": {
+          "interval": [
+            -0.102875,
+            0.0620375
+          ],
+          "losses": 10,
+          "mean": -0.0186725,
+          "omit_best": -0.039641,
+          "p": 0.6776394844055176,
+          "ties": 17,
+          "wins": 13
+        },
+        "hit": {
+          "interval": [
+            0.025,
+            0.2
+          ],
+          "losses": 0,
+          "mean": 0.1,
+          "omit_best": 0.0769231,
+          "p": 0.125,
+          "ties": 36,
+          "wins": 4
+        },
+        "link": {
+          "interval": [
+            0.025,
+            0.2
+          ],
+          "losses": 0,
+          "mean": 0.1,
+          "omit_best": 0.0769231,
+          "p": 0.125,
+          "ties": 36,
+          "wins": 4
+        },
+        "mae": {
+          "interval": [
+            0.3625,
+            4.4125
+          ],
+          "losses": 4,
+          "mean": 2.1875,
+          "omit_best": 1.474359,
+          "p": 0.0009105205535888672,
+          "ties": 15,
+          "wins": 21
+        },
+        "rubric": {
+          "interval": [
+            -0.125,
+            0.3875
+          ],
+          "losses": 10,
+          "mean": 0.1375,
+          "omit_best": 0.0897436,
+          "p": 0.24778856337070465,
+          "ties": 13,
+          "wins": 17
+        },
+        "traffic": {
+          "interval": [
+            -0.007535,
+            0.01227
+          ],
+          "losses": 18,
+          "mean": 0.0020425,
+          "omit_best": -0.0007769,
+          "p": 0.7283324808813632,
+          "ties": 7,
+          "wins": 15
+        },
+        "variable": {
+          "interval": [
+            -0.0089625,
+            0.00266
+          ],
+          "losses": 1,
+          "mean": -0.00162,
+          "omit_best": -0.0021744,
+          "p": 0.00014495849609375,
+          "ties": 22,
+          "wins": 17
+        }
+      },
+      "budgets": [
+        {
+          "assisted": {
+            "input": 9426,
+            "output": 2124,
+            "valid": 40
+          },
+          "direct": {
+            "input": 9426,
+            "output": 2119,
+            "valid": 40
+          }
+        },
+        {
+          "assisted": {
+            "input": 8079,
+            "output": 5168,
+            "valid": 40
+          },
+          "direct": {
+            "input": 8079,
+            "output": 4563,
+            "valid": 40
+          }
+        }
+      ],
+      "limitations": [
+        "Computed effect hint suffices to select all 40 main causes.",
+        "Visible input and output caps matched; actual output, hidden reasoning and program cost not matched.",
+        "No independent reconstruction from private per-case replies and ballots in this report."
+      ]
+    },
+    "r10_hint_removal": {
+      "source": "r10_removal",
+      "source_fields": [
+        "present",
+        "removed",
+        "effects",
+        "budgets"
+      ],
+      "evidence_type": "post_hoc_llm_diagnostic_reusing_cases",
+      "companies": 40,
+      "adds_independent_cases": false,
+      "present": {
+        "brier": 0.00965,
+        "direction": 0.9,
+        "gain": 0.0880725,
+        "hit": 1,
+        "link": 0.975,
+        "mae": 0.425,
+        "traffic": 0.2041025
+      },
+      "removed": {
+        "brier": 0.042095,
+        "direction": 0.85,
+        "gain": 0.1295275,
+        "hit": 0.95,
+        "link": 0.95,
+        "mae": 1.9875,
+        "traffic": 0.204145
+      },
+      "effects": {
+        "brier": {
+          "interval": [
+            0.004445,
+            0.074315
+          ],
+          "losses": 5,
+          "mean": 0.032445,
+          "omit_best": 0.0155128,
+          "p": 0.00032491423189640045,
+          "ties": 10,
+          "wins": 25
+        },
+        "direction": {
+          "interval": [
+            0,
+            0.125
+          ],
+          "losses": 0,
+          "mean": 0.05,
+          "omit_best": 0.025641,
+          "p": 0.5,
+          "ties": 38,
+          "wins": 2
+        },
+        "gain": {
+          "interval": [
+            -0.002355,
+            0.10893
+          ],
+          "losses": 8,
+          "mean": 0.041455,
+          "omit_best": 0.0178205,
+          "p": 1,
+          "ties": 24,
+          "wins": 8
+        },
+        "hit": {
+          "interval": [
+            0,
+            0.125
+          ],
+          "losses": 0,
+          "mean": 0.05,
+          "omit_best": 0.025641,
+          "p": 0.5,
+          "ties": 38,
+          "wins": 2
+        },
+        "link": {
+          "interval": [
+            0,
+            0.075
+          ],
+          "losses": 0,
+          "mean": 0.025,
+          "omit_best": 0,
+          "p": 1,
+          "ties": 39,
+          "wins": 1
+        },
+        "mae": {
+          "interval": [
+            0.425,
+            3.0125
+          ],
+          "losses": 1,
+          "mean": 1.5625,
+          "omit_best": 1.1410256,
+          "p": 2.09808349609375e-05,
+          "ties": 19,
+          "wins": 20
+        },
+        "traffic": {
+          "interval": [
+            -0.002985,
+            0.0037875
+          ],
+          "losses": 10,
+          "mean": 4.25e-05,
+          "omit_best": -0.0011231,
+          "p": 0.09228515625,
+          "ties": 27,
+          "wins": 3
+        }
+      },
+      "budgets": {
+        "present": {
+          "input": 19765,
+          "output": 5246,
+          "valid": 40
+        },
+        "removed": {
+          "input": 19765,
+          "output": 5090,
+          "valid": 40
+        }
+      },
+      "limitations": [
+        "Fresh agents reuse common original assisted first-stage handoff; only the second-stage average-effect vector is removed.",
+        "Not comparable as an independent trial against the original direct arm."
+      ],
+      "mae_unit": "profit_points"
+    },
+    "r10_misspecification": {
+      "source": "r10_summary",
+      "source_fields": [
+        "post_hoc_stress"
+      ],
+      "evidence_type": "program_only_post_hoc_stress",
+      "scenarios": 400,
+      "effect_contrasts": 800,
+      "interaction": "6 * A * B * C * Z; three policy switches and traffic",
+      "results": {
+        "four_way": {
+          "design_only": {
+            "ambiguous": 4,
+            "nonpositive": 20,
+            "positive": 26,
+            "unbounded": 750
+          },
+          "direction": 0.72875,
+          "flagged": 378,
+          "mae": 11.2122637,
+          "n": 400,
+          "unflagged_mae": 10.7264383
+        },
+        "original": {
+          "design_only": {
+            "ambiguous": 3,
+            "nonpositive": 20,
+            "positive": 27,
+            "unbounded": 750
+          },
+          "direction": 0.99125,
+          "flagged": 14,
+          "mae": 0.8623656,
+          "n": 400,
+          "unflagged_mae": 0.7962184
+        }
+      },
+      "adds_llm_trials": false,
+      "mae_unit": "profit_points"
+    },
+    "composition": {
+      "source": "composition_results",
+      "source_fields": [
+        "fresh.recovery",
+        "fresh.fields"
+      ],
+      "evidence_type": "synthetic_bounded_grammar_generation_and_ranking",
+      "announcements": 32,
+      "scenarios": 128,
+      "resampling_unit": "announcement",
+      "primary_comparison": "fresh.recovery.combined versus fresh.recovery.previous",
+      "recovery": {
+        "n": 128,
+        "previous": {
+          "first": 67,
+          "two": 84,
+          "blank": 3,
+          "submitted": 214
+        },
+        "rerank": {
+          "first": 73,
+          "two": 84,
+          "blank": 3,
+          "submitted": 214
+        },
+        "fill": {
+          "first": 69,
+          "two": 87,
+          "blank": 1,
+          "submitted": 229
+        },
+        "combined": {
+          "first": 77,
+          "two": 92,
+          "blank": 1,
+          "submitted": 229
+        },
+        "old_hit": 88,
+        "expanded_hit": 101,
+        "previous_size": 1599,
+        "extra_size": 504,
+        "scanned": 32545,
+        "capped": 0,
+        "new_pool": 13,
+        "new_first": 5,
+        "new_two": 8,
+        "gained": 12,
+        "lost": 2,
+        "paired": {
+          "higher": 11,
+          "lower": 2,
+          "equal": 19,
+          "pp": 7.8125,
+          "interval_pp": [
+            2.3438,
+            13.2812
+          ],
+          "sign_p": 0.0224609375
+        },
+        "bills": 128,
+        "rows": 384,
+        "state": {
+          "conflict": 102,
+          "wrong": 26
+        },
+        "control": {
+          "correct": 126,
+          "unresolved": 2
+        }
+      },
+      "fields": {
+        "n": 128,
+        "previous": {
+          "first": 50,
+          "two": 59,
+          "blank": 34,
+          "submitted": 151
+        },
+        "rerank": {
+          "first": 54,
+          "two": 58,
+          "blank": 34,
+          "submitted": 151
+        },
+        "fill": {
+          "first": 61,
+          "two": 75,
+          "blank": 12,
+          "submitted": 202
+        },
+        "combined": {
+          "first": 69,
+          "two": 84,
+          "blank": 12,
+          "submitted": 202
+        },
+        "old_hit": 68,
+        "expanded_hit": 100,
+        "previous_size": 661,
+        "extra_size": 254,
+        "scanned": 29698,
+        "capped": 0,
+        "new_pool": 32,
+        "new_first": 18,
+        "new_two": 28,
+        "gained": 21,
+        "lost": 2,
+        "paired": {
+          "higher": 17,
+          "lower": 1,
+          "equal": 14,
+          "pp": 14.8438,
+          "interval_pp": [
+            8.5938,
+            21.875
+          ],
+          "sign_p": 0.00014495849609375
+        },
+        "bills": 256,
+        "rows": 640
+      },
+      "limitations": [
+        "Primary confidence interval and p-value do not test combined versus rerank.",
+        "Extra formula-search compute is not matched.",
+        "An out-of-pool solution is relative to the implemented bounded old generator."
+      ]
+    },
+    "r11_agents": {
+      "source": "r11_summary",
+      "source_fields": [
+        "simulation",
+        "budgets"
+      ],
+      "evidence_type": "synthetic_llm_experiment_selection",
+      "companies": 32,
+      "deployment_contrasts": 64,
+      "resampling_unit": "company",
+      "metric": "Evidence-supported direction coverage from selected measurements, not generic prediction accuracy",
+      "direct": {
+        "after_one": 0.21875,
+        "both": 0.28125,
+        "brier": 0.1345781,
+        "direction": 0.90625,
+        "false_certainty": 0,
+        "finite": 0.875,
+        "mae": 2.46875,
+        "rate": 0.421875,
+        "research": 5.875,
+        "status": 1,
+        "traffic_brier": 0.2751125
+      },
+      "assisted": {
+        "after_one": 0.25,
+        "both": 0.28125,
+        "brier": 0.1593469,
+        "direction": 0.8125,
+        "false_certainty": 0.015625,
+        "finite": 0.859375,
+        "mae": 3.7890625,
+        "rate": 0.40625,
+        "research": 5.6875,
+        "status": 0.984375,
+        "traffic_brier": 0.2640094
+      },
+      "paired_advantage": {
+        "after_one": {
+          "interval": [
+            0,
+            0.078125
+          ],
+          "losses": 0,
+          "mean": 0.03125,
+          "omit_best": 0.016129,
+          "p": 0.5,
+          "ties": 30,
+          "wins": 2
+        },
+        "both": {
+          "interval": [
+            0,
+            0
+          ],
+          "losses": 0,
+          "mean": 0,
+          "omit_best": 0,
+          "p": 1,
+          "ties": 32,
+          "wins": 0
+        },
+        "brier": {
+          "interval": [
+            -0.0822125,
+            0.0228719
+          ],
+          "losses": 10,
+          "mean": -0.0247687,
+          "omit_best": -0.0369742,
+          "p": 1,
+          "ties": 13,
+          "wins": 9
+        },
+        "direction": {
+          "interval": [
+            -0.21875,
+            0
+          ],
+          "losses": 3,
+          "mean": -0.09375,
+          "omit_best": -0.0967742,
+          "p": 0.25,
+          "ties": 29,
+          "wins": 0
+        },
+        "false_certainty": {
+          "interval": [
+            -0.046875,
+            0
+          ],
+          "losses": 1,
+          "mean": -0.015625,
+          "omit_best": -0.016129,
+          "p": 1,
+          "ties": 31,
+          "wins": 0
+        },
+        "finite": {
+          "interval": [
+            -0.046875,
+            0
+          ],
+          "losses": 1,
+          "mean": -0.015625,
+          "omit_best": -0.016129,
+          "p": 1,
+          "ties": 31,
+          "wins": 0
+        },
+        "mae": {
+          "interval": [
+            -3.4296875,
+            0
+          ],
+          "losses": 6,
+          "mean": -1.3203125,
+          "omit_best": -1.4112903,
+          "p": 1,
+          "ties": 21,
+          "wins": 5
+        },
+        "rate": {
+          "interval": [
+            -0.046875,
+            0
+          ],
+          "losses": 1,
+          "mean": -0.015625,
+          "omit_best": -0.016129,
+          "p": 1,
+          "ties": 31,
+          "wins": 0
+        },
+        "research": {
+          "interval": [
+            -0.5,
+            0.03125
+          ],
+          "losses": 4,
+          "mean": -0.1875,
+          "omit_best": -0.2258065,
+          "p": 0.375,
+          "ties": 27,
+          "wins": 1
+        },
+        "status": {
+          "interval": [
+            -0.046875,
+            0
+          ],
+          "losses": 1,
+          "mean": -0.015625,
+          "omit_best": -0.016129,
+          "p": 1,
+          "ties": 31,
+          "wins": 0
+        },
+        "traffic_brier": {
+          "interval": [
+            -0.0238594,
+            0.0505625
+          ],
+          "losses": 16,
+          "mean": 0.0111031,
+          "omit_best": 5.48e-05,
+          "p": 1,
+          "ties": 1,
+          "wins": 15
+        }
+      },
+      "same_measurement_pair_companies": 31,
+      "budgets": [
+        {
+          "assisted": {
+            "input": 15289,
+            "output": 1372,
+            "valid": 48
+          },
+          "direct": {
+            "input": 15289,
+            "output": 1506,
+            "valid": 48
+          }
+        },
+        {
+          "assisted": {
+            "input": 2673,
+            "output": 1616,
+            "valid": 48
+          },
+          "direct": {
+            "input": 2673,
+            "output": 1632,
+            "valid": 48
+          }
+        },
+        {
+          "assisted": {
+            "input": 2295,
+            "output": 5412,
+            "valid": 48
+          },
+          "direct": {
+            "input": 2295,
+            "output": 5299,
+            "valid": 48
+          }
+        }
+      ]
+    },
+    "r11_program": {
+      "source": "r11_summary",
+      "source_fields": [
+        "repeat.policies",
+        "repeat.by_source"
+      ],
+      "evidence_type": "program_only_synthetic_replay",
+      "companies": 960,
+      "deployment_contrasts": 1920,
+      "policies": {
+        "adaptive": {
+          "both": 0.3427083,
+          "finite": 0.8390625,
+          "rate": 0.5369792
+        },
+        "commit": {
+          "both": 0.325,
+          "finite": 0.8322917,
+          "rate": 0.528125
+        },
+        "fixed": {
+          "both": 0.0229167,
+          "finite": 0.3223958,
+          "rate": 0.1770833
+        },
+        "greedy": {
+          "both": 0.275,
+          "finite": 0.6489583,
+          "rate": 0.4598958
+        },
+        "hindsight": {
+          "both": 0.3458333,
+          "finite": 0.8421875,
+          "rate": 0.5640625
+        },
+        "initial": {
+          "both": 0,
+          "finite": 0.25,
+          "rate": 0.1109375
+        },
+        "one": {
+          "both": 0.09375,
+          "finite": 0.4833333,
+          "rate": 0.3109375
+        },
+        "random": {
+          "both": 0.0209596,
+          "finite": 0.3219697,
+          "rate": 0.1761127
+        }
+      },
+      "source_shift": {
+        "noisy": {
+          "alert": 0.0541667,
+          "historical": 0.2885199,
+          "monitored": 0.2829998,
+          "suspended": 0.0333333,
+          "vote": 0.322
+        },
+        "persistent_break": {
+          "alert": 0.9916667,
+          "historical": 0.4501159,
+          "monitored": 0.1284382,
+          "suspended": 0.2083333,
+          "vote": 0.611
+        },
+        "silent_break": {
+          "alert": 0.0166667,
+          "historical": 0.7147457,
+          "monitored": 0.7062552,
+          "suspended": 0.0166667,
+          "vote": 0.6058333
+        },
+        "steady": {
+          "alert": 0.0041667,
+          "historical": 0.0734154,
+          "monitored": 0.0743383,
+          "suspended": 0.0041667,
+          "vote": 0.1113333
+        }
+      },
+      "adds_llm_trials": false
+    },
+    "r11_real_agents": {
+      "source": "r11_summary",
+      "source_fields": [
+        "issuers"
+      ],
+      "evidence_type": "historical_company_llm_blind_review",
+      "companies": 16,
+      "direct": {
+        "brier": 0.1179062,
+        "direction": 0.8125,
+        "mae": 3.4760898,
+        "research": 5
+      },
+      "assisted": {
+        "brier": 0.0860188,
+        "direction": 0.875,
+        "mae": 3.3167148,
+        "research": 5.375
+      },
+      "paired_advantage": {
+        "brier": {
+          "interval": [
+            0.0001188,
+            0.0799562
+          ],
+          "losses": 7,
+          "mean": 0.0318875,
+          "omit_best": 0.0109133,
+          "p": 1,
+          "ties": 1,
+          "wins": 8
+        },
+        "direction": {
+          "interval": [
+            0,
+            0.1875
+          ],
+          "losses": 0,
+          "mean": 0.0625,
+          "omit_best": 0,
+          "p": 1,
+          "ties": 15,
+          "wins": 1
+        },
+        "mae": {
+          "interval": [
+            -0.071875,
+            0.40625
+          ],
+          "losses": 6,
+          "mean": 0.159375,
+          "omit_best": 0.0766667,
+          "p": 0.60723876953125,
+          "ties": 1,
+          "wins": 9
+        },
+        "research": {
+          "interval": [
+            0.1875,
+            0.5625
+          ],
+          "losses": 0,
+          "mean": 0.375,
+          "omit_best": 0.3333333,
+          "p": 0.00390625,
+          "ties": 7,
+          "wins": 9
+        }
+      },
+      "mae_unit": "percentage_points_of_operating_margin_change"
+    },
+    "r11_real_program": {
+      "source": "r11_summary",
+      "source_fields": [
+        "panel"
+      ],
+      "evidence_type": "historical_company_program_replay",
+      "input_eligible": 58,
+      "scored": 57,
+      "includes_16_llm_cases": true,
+      "methods": {
+        "active": {
+          "active_advantage": null,
+          "direction": 0.7719298,
+          "mae": 4.9895719
+        },
+        "carry": {
+          "active_advantage": {
+            "interval": [
+              -0.8034932,
+              2.0599317
+            ],
+            "losses": 29,
+            "mean": 0.534635,
+            "omit_best": 0.0599702,
+            "p": 1,
+            "ties": 0,
+            "wins": 28
+          },
+          "direction": 0.7719298,
+          "mae": 5.5242069
+        },
+        "fixed": {
+          "active_advantage": {
+            "interval": [
+              -0.0889507,
+              0.6110431
+            ],
+            "losses": 11,
+            "mean": 0.1965139,
+            "omit_best": 0.0386192,
+            "p": 0.8388197422027588,
+            "ties": 33,
+            "wins": 13
+          },
+          "direction": 0.7719298,
+          "mae": 5.1860859
+        },
+        "half": {
+          "active_advantage": {
+            "interval": [
+              -0.2736485,
+              0.5904475
+            ],
+            "losses": 14,
+            "mean": 0.1199508,
+            "omit_best": -0.0393112,
+            "p": 0.720100131817162,
+            "ties": 26,
+            "wins": 17
+          },
+          "direction": 0.7719298,
+          "mae": 5.1095227
+        },
+        "zero": {
+          "active_advantage": {
+            "interval": [
+              0.4985059,
+              2.0495865
+            ],
+            "losses": 17,
+            "mean": 1.2325763,
+            "omit_best": 1.0200673,
+            "p": 0.003201543767450382,
+            "ties": 0,
+            "wins": 40
+          },
+          "direction": 0.3157895,
+          "mae": 6.2221482
+        }
+      },
+      "mae_unit": "percentage_points_of_operating_margin_change"
+    }
+  },
+  "priorities": [
+    {
+      "id": "P1",
+      "status": "proposed_not_run",
+      "question": "Separate tool, planner, and agent contributions",
+      "suggested_pilot_companies": 32,
+      "formal_power_calculation_done": false
+    },
+    {
+      "id": "P2",
+      "status": "proposed_not_run",
+      "question": "Generate hypotheses and experiments beyond old candidate pools",
+      "suggested_pilot_cases_range": [
+        16,
+        24
+      ],
+      "formal_power_calculation_done": false
+    },
+    {
+      "id": "P3",
+      "status": "proposed_not_run",
+      "question": "Control false certainty under model and measurement misspecification",
+      "initial_execution": "program-only development and confirmation sweeps",
+      "formal_power_calculation_done": false
+    }
+  ]
+}
