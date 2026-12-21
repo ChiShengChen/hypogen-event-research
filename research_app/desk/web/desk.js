@@ -53,6 +53,12 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(Array.isArray(input.filings) && Array.isArray(input.scenarios)){
+    const info=await api("hypogen/v12/scenarios",input);
+    if(!key||raw!==$("gap-body").value)return;
+    $("gap-out").textContent=["V12　下季營收期望 "+fmt(info.mean)+"，相對指引 "+fmt(info.gap)+"，高於指引機率 "+fmt(info.above*100,1)+"%。",...info.paths.map(x=>fmt(x.probability*100,1)+"%　"+fmt(x.sales)+"　"+x.reason)].join("\n");
+    return;
+  }
   if(Array.isArray(input.scenarios) && Array.isArray(input.history)){
     const info=await api("hypogen/v11/scenarios",input);
     if(!key||raw!==$("gap-body").value)return;
