@@ -196,6 +196,19 @@ def create_app(store=None, adapter=None):
             return db.create(event, selected, live_now=True, baseline_event_at=payload.baseline_event_at)
         return db.create(event, selected, baseline_event_at=payload.baseline_event_at)
 
+    @app.post("/events/deep")
+    def deep_create(payload: AutoInput, engine=Depends(generator)):
+        """One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored."""
+        from . import deep_brief
+        from .research import build_context
+        try:
+            if not hasattr(engine, "_generate"):
+                raise ValueError("長篇假說需要 codex 或 live 模式。")
+            event = to_event(payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        return deep_brief.generate(build_context(event), engine)
+
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,
                db=Depends(storage), engine=Depends(generator)):
