@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from . import analyst_followup
-from . import news_gap
+from . import news_gap, news_v4
 from . import analyst_core, analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
@@ -123,6 +123,7 @@ def create_app(store=None, adapter=None):
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
 
+    app.post(news_v4.PATH, tags=["Hypogen Core"])(news_v4.rank)
     app.post(news_gap.MECHANISM_PATH, tags=["Hypogen Core"])(news_gap.mechanism_endpoint)
     app.post(news_gap.DIAGNOSTIC_PATH, tags=["Hypogen Core"])(news_gap.diagnostic_endpoint)
     app.post(news_gap.PATH, tags=["Hypogen Core"])(news_gap.endpoint)
