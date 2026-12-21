@@ -210,7 +210,6 @@ _RULES = (
         "air_yield",
         r"客運(?:單位收益|收益率)|每\s*(?:收益旅客英里|rpm|英里|里程)\s*(?:客運)?(?:收入|收益)|passenger yield",
     ),
-    ("cargo", r"貨運|貨物|貨載|貨郵|貨運噸|cargo|freight"),
     (
         "air_volume",
         r"客運量|收益旅客英里|付費旅客里程|載客里程|\brpms?\b|revenue passenger miles?",
@@ -250,6 +249,7 @@ _RULES = (
         "volume",
         r"銷量|銷售量|出貨量|出貨台數|認列量|交貨量|銷貨量|sales volume|unit sales",
     ),
+    ("cargo", r"(?:貨運|貨載|貨郵|cargo|freight).{0,8}(?:載運量|運量|噸|量|volume|tonnage)"),
 )
 
 

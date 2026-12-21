@@ -129,7 +129,7 @@ def unsupported(case, sources, context, extra=()):
 
 def has_threshold(text, value, unit):
     text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text.replace("−", "-").replace("％", "%"))
-    for match in re.finditer(r"(?<![\d.])([+-]?\d+(?:\.\d+)?)(?!\d|\.\d)\s*(%?)", text):
+    for match in re.finditer(r"(?<![\d.A-Za-z,])([+-]?\d+(?:\.\d+)?)(?![\d,]|\.\d|[eE][+-]?\d)\s*(%?)", text):
         if Decimal(match[1]) == Decimal(value) and (unit == "%") == (match[2] == "%"):
             return True
     return False
@@ -151,8 +151,8 @@ OPPOSITE = {"gt": "le", "lt": "ge", "eq": "ne", "le": "gt", "ge": "lt"}
 def comparison(text, rule):
     signs = {v: k for k, phrases in COMPARATORS.items() for v in phrases}
     tokens = "|".join(re.escape(v) for v in sorted(signs, key=len, reverse=True))
-    clean = text.replace("−", "-").replace("％", "%")
-    pattern = r"(" + tokens + r")\s*([+-]?\d+(?:\.\d+)?)(?!\d|\.\d)\s*(%?)"
+    clean = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text.replace("−", "-").replace("％", "%"))
+    pattern = r"(" + tokens + r")\s*([+-]?\d+(?:\.\d+)?)(?![\d,]|\.\d|[eE][+-]?\d)\s*(%?)"
     values = list(re.finditer(pattern, clean))
     if len(values) != 1:
         return None

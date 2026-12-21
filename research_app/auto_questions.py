@@ -105,13 +105,10 @@ _PREFIX = re.compile(
     r"(?<![a-z])([+-]?)(US\$|NT\$|USD|EUR|TWD|JPY|[$€¥£])\s*([+-]?\d+(?:\.\d+)?)\s*(million|billion|億|萬)?",
     re.I,
 )
-_AMOUNT = re.compile(r"(?<![\d./])([+-]?\d+(?:\.\d+)?)(?:/(\d+))?\s*(" + _UNIT + ")", re.I)
+_AMOUNT = re.compile(r"(?<![0-9A-Za-z_./])(?<![0-9],)([+-]?\d+(?:\.\d+)?)(?:/(\d+))?(?![0-9A-Za-z_.,])\s*(" + _UNIT + ")", re.I)
 _RANGE = re.compile(
-    r"(?<![\d.])(\d+(?:\.\d+)?)\s*("
-    + _UNIT
-    + r")?\s*(?:至|到|–|~|to)\s*(\d+(?:\.\d+)?)\s*("
-    + _UNIT
-    + ")",
+    r"(?<![0-9A-Za-z_./])(?<![0-9],)([+-]?\d+(?:\.\d+)?)\s*(" + _UNIT + r")?\s*"
+    r"(?:至|到|–|~|to|-)\s*([+-]?\d+(?:\.\d+)?)\s*(" + _UNIT + r")",
     re.I,
 )
 
@@ -120,16 +117,37 @@ def normalize_amounts(text):
     return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", normalize("NFKC", text).replace("−", "-"))
 
 
-def quantities(text, *, basis=False):
+def quantities(text, *, basis=False, include_midpoints=False):
     clean = normalize_amounts(text)
     # A factor of 100 in a percent conversion is not a disclosed percentage.
     if not basis:
         clean = re.sub(r"×\s*100\s*%", "", clean)
     out = set()
+
+    def capture_range(m):
+        a, u, b, v = m.groups()
+        if u and u.lower() != v.lower():
+            return m.group(0)  # Different units need manual review.
+        first, second = Decimal(a), Decimal(b)
+        prefix = clean[:m.start()].rstrip()
+        if re.search(r"(?:季減少?|年減少?|下滑|下降|降低|下跌|年降|季降|減少|跌幅)(?:了|約)?$", prefix):
+            if not a.startswith(("-", "+")):
+                first = -first
+            if not b.startswith(("-", "+")):
+                second = -second
+        out.update({(first, v.lower()), (second, v.lower())})
+        if basis and include_midpoints:
+            out.add(((first + second) / 2, v.lower()))
+        return " " * len(m.group(0))
+
+    clean = _RANGE.sub(capture_range, clean)
     for m in _PREFIX.finditer(clean):
         sign, symbol, amount, scale = m.groups()
         value = Decimal(amount) * (-1 if sign == "-" else 1)
-        out.add((value, symbol.lower() + (scale or "").lower()))
+        unit = symbol.lower() + (scale or "").lower()
+        if sign and amount.startswith(("+", "-")):
+            unit = "invalid double sign"
+        out.add((value, unit))
     for m in _AMOUNT.finditer(clean):
         value = Decimal(m[1])
         if m[2]:
@@ -147,13 +165,9 @@ def quantities(text, *, basis=False):
         ):
             # Zero is a valid sign boundary. A statement about observed zero profit still needs support.
             continue
-        if value > 0 and re.search(r"(?:季減|年減|下滑|下降|降低)$", prefix):
+        if value > 0 and re.search(r"(?:季減少?|年減少?|下滑|下降|降低|下跌|年降|季降|減少|跌幅)(?:了|約)?$", prefix):
             value = -value
         out.add((value, m[3].lower()))
-    if basis:
-        for a, u, b, v in _RANGE.findall(clean):
-            if not u or u.lower() == v.lower():
-                out.update({(Decimal(a), v.lower()), ((Decimal(a) + Decimal(b)) / 2, v.lower())})
     return out
 
 
@@ -169,7 +183,14 @@ def rejection(row, data):
         if set(c["evidence_ids"]) <= set(ids)
     )
     text = " ".join(v for v in row.values() if isinstance(v, str))
-    if quantities(text) - quantities(basis + " " + derived, basis=True):
+    # A range midpoint is a derived scenario, never a directly observed value.
+    explicit_midpoint = bool(re.search(r"中點|中位點|midpoint", text, re.I))
+    candidate_numbers = quantities(text)
+    if any(unit == "invalid double sign" for _, unit in candidate_numbers):
+        return "金額符號有歧義，請以單一正負號表示"
+    if candidate_numbers - quantities(
+        basis + " " + derived, basis=True, include_midpoints=explicit_midpoint
+    ):
         return "金額或比例未能對應引文或試算"
     return None
 
