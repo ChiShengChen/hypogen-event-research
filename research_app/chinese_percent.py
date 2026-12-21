@@ -116,13 +116,41 @@ def values(text, *, basis=False, include_midpoints=False, exempt_zero_boundaries
             result.add((a, "%"))
     return result
 
+# 「一成」「三成五」「兩成半」「3.5成」 are tenths, i.e. percentages. 成 is also
+# part of many ordinary words (成本、成長、成為、完成), so a tenth is recognised only
+# when a lone numeral precedes it and a boundary or a quantity word follows.
+_TENTH = re.compile(
+    r"(?<![0-9.零〇一二兩三四五六七八九十百千萬亿億兆第])"
+    r"(?P<num>\d+(?:\.\d+)?|[一二兩三四五六七八九十])\s*成(?P<tail>半|[一二三四五六七八九])?"
+    r"(?=$|[\s，,。；;、！？!?）)」』：:／/]|以上|以下|以內|左右|上下|出頭|多|餘|至|到|或|和|與|及|的)"
+)
+
+
+def tenth_values(text):
+    """Return percentages written as tenths (成). 減少一成 is −10%."""
+    result = set()
+    for m in _TENTH.finditer(text):
+        base = _parse_numeral(m["num"])
+        if base is None:
+            continue
+        value = base * 10
+        if m["tail"] == "半":
+            value += 5
+        elif m["tail"]:
+            value += _DIGIT[m["tail"]]
+        if _FALL.search(text[:m.start()].rstrip()):
+            value = -value
+        result.add((value, "%"))
+    return result
+
+
 # The legacy Arabic parser must not see half of a range such as 五%-10%:
 # otherwise it interprets the separator before 10 as a negative sign. Scan
 # both ends here, then blank the full mixed range before the legacy scan.
 _SUFFIX_NUMBER = rf"(?P<sign>{_SIGN})(?P<number>[{_CHARS}]+)\s*%"
 _SUFFIX_PERCENT = re.compile(_SUFFIX_NUMBER)
 _CHINESE_DIGIT = re.compile(r"[零〇一二兩三四五六七八九十百千萬亿億兆點点]")
-_SUFFIX_CURRENCY = re.compile(rf"(?P<sign>{_SIGN})(?P<number>[{_CHARS}]+)\s*(?P<unit>美元|歐元|港元|日圓|人民幣|新臺幣|新台幣|元|USD|EUR|TWD|JPY)", re.I)
+_SUFFIX_CURRENCY = re.compile(rf"(?P<sign>{_SIGN})(?P<number>[{_CHARS}]+)\s*(?P<unit>美元|歐元|英鎊|港元|港幣|日圓|日元|人民幣|新臺幣|新台幣|加元|加幣|澳元|澳幣|瑞士法郎|瑞郎|元|USD|EUR|TWD|JPY)", re.I)
 _SEPARATOR = re.compile(r"\s*(?:至|到|~|–|—|-)\s*")
 
 

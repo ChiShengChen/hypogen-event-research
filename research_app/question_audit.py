@@ -47,6 +47,42 @@ PUBLIC_LOOKUP_PROMPT = """
 選題要優先使用具名公開來源可能提供、與事件直接相關且可區分主要競爭機制的觀察，說明指標、口徑、時點與來源。先核對目前輸入是否真的包含每個所需變數；只因來源是公告、法說或合約，不代表其公開了個別客戶交易、項目毛利、逐筆成本或未發生情境的計畫。缺項時不要假裝已可計算結果：優先改問能在公開公告、產品資訊、公開紀錄或財報觀察的相關代理指標，說明它無法排除的混淆；若連代理都無法定位，清楚列待核或等待，不用「公開可查」保證。避免把門市上線、客戶存在、服務發布等本身當成足以證明營收增量或利潤的答案。主問及兩種觀察結果要和預定查核所能提供的資料對齊：若查核只能取得日期或活動量，不能同時要求算出未揭露的成本、貢獻或回本；先問可觀察且有助區分機制的指標，成本或利潤的條件門檻保留為後續待查，不得把代理值當作已完成的財務驗證。若連能區分解釋的指標都無法定位，明確保留缺口，不以事件是否發生冒充財務結論。來源仍必須實際核對才能確認可取得。"""
 
 
+CHECK_DESIGN_PROMPT = """
+查核設計要同時可查又有鑑別力。主問必須仍是營運或財務判斷，例如需求是否淨增、供給何時實際增加、成本能否回收；不要把主問寫成只查某個日期、數量或條款是否存在，那是 metric 與 source 的工作。所選觀察須出自具名且通常會公開的紀錄，例如申報文件的固定附註或欄位、主管機關的核准文件或標籤、公開招標與授標紀錄、公司公開的價目或條款、交易完成公告，而且在兩種解釋下會得到不同結果。只能確認事件是否發生、完成日、經過日數、設計產能或品項數量的指標，不足以單獨回答營收、需求或利潤的主問；可把它當第一步，再搭配一項能區分新增與替代、續約或移轉的公開觀察，例如前後期文件對照、新舊合計、新增扣除退出。metric 可列至多三項需要一起比較的觀察，scope 與 period 要對齊。若公開紀錄通常只揭露其中一部分，在 source 寫明缺哪一項，以及缺了之後哪個判斷無法下。"""
+
+# An observable that only records that the event happened, when, or how many
+# items it covers. It can be looked up, but by itself it does not answer a
+# question about revenue, demand or profit. Lexical review cue only.
+_OCCURRENCE_ONLY = re.compile(
+    r"日數|天數|生效日|完成日|交割日|上線日|啟用日|開業日|是否(?:已)?(?:完成|生效|上線|交割|取得|簽署|開始)"
+    r"|設計產能|型號數|課程數|語言組合數|品項數|門市數|據點數|場站數"
+)
+_COMPARISON_DESIGN = re.compile(
+    r"前後|新舊|合計|扣除|對照|可比|同批|同一(?:批|群|客群|地區|期間)|未導入|未受影響|淨新增|淨增|較(?:上年|去年|前期|公告前)"
+)
+
+
+def thin_observable(row):
+    """True when the lookup records only occurrence, timing or item counts.
+
+    The cue fires only if the metric and scope name no comparison (before/after,
+    old plus new, net of retirements, a comparable group). It cannot tell whether
+    a richer public observation exists, and a match is not a finding that the
+    check is useless: a date can be the deciding fact for a timing question.
+    """
+    metric = str(row.get("metric") or "")
+    design = metric + " " + str(row.get("scope") or "")
+    return bool(_OCCURRENCE_ONLY.search(metric) and not _COMPARISON_DESIGN.search(design))
+
+
+def thin_observable_notes(row):
+    if not thin_observable(row):
+        return []
+    return [f"「{row.get('question', '此問題')}」的查核指標只確認事件是否發生、時點或數量，"
+            "單憑它無法判斷營收、需求或利潤的變化；請搭配能區分新增與替代的公開觀察。"
+            "字面檢查可能誤判，不能據此認定查核無用。"]
+
+
 def public_lookup_review(row):
     """Identify possible data-access gaps without claiming that data is private.
 

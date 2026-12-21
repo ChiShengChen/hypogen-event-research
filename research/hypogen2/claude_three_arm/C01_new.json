@@ -1,0 +1,125 @@
+{
+  "id": "C01",
+  "arm": "new",
+  "prompt_sha256": "afb6ed88d4703e221cf837e8d045b3da8bf54a5d4d5b0d4b25216a8b62b799af",
+  "response_sha256": "8c322120da0f84afdecb3022f5aa9250b6df603156ccfe4998b9659f30cdea58",
+  "response_characters": 1670,
+  "packet": {
+    "event_text": "Infineon and Wolfspeed Expand and Extend Long-Term Silicon Carbide Wafer Supply Agreement to Include 200 mm",
+    "target": "Wolfspeed",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The expanded agreement adds 200 mm silicon carbide wafers to the existing 150 mm supply",
+        "source": "https://www.wolfspeed.com/company/news-events/news/infineon-and-wolfspeed-expand-and-extend-long-term-silicon-carbide-wafer-supply-agreement-to-include-200-mm/",
+        "published_at": "2026-10-15T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "放量成本待證",
+        "axis": "unit_cost",
+        "driver": "200mm 良率與產能利用",
+        "metric": "GAAP 毛利率、產能閒置／啟動成本、200mm 出貨說明",
+        "scope": "Wolfspeed 公司或材料部門，前後同口徑",
+        "period": "公告後四季，對比公告前四季",
+        "source": "10-Q/10-K 附註與 MD&A、法說；本約毛利、良率成本可能缺",
+        "baseline": "公告前四季同口徑毛利率與閒置／啟動成本",
+        "question": "200mm 放量能否吸收固定成本，使毛利率改善？",
+        "counter_question": "若良率或利用率不足，出貨增加是否反而拖累利潤？",
+        "mechanism": "良片增加可攤薄固定成本；低良率抵銷尺寸效益。",
+        "rival": "減損、會計基礎改變、定價或其他產品也會改變毛利率。",
+        "expected": "後四季毛利率>前四季，且閒置／啟動成本<前四季",
+        "alternative": "後四季毛利率≤前四季，且閒置／啟動成本≥前四季",
+        "update": "成本吸收假設較可信，但非本約獨立效果",
+        "alternative_update": "下修一年內獲利改善假設",
+        "profit_flip": "每良片售價−變動成本×良片量>新增固定成本才獲利；參數待核",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "high",
+        "score": 69,
+        "rationale": "損益影響 30、查核便利 12、直接性 8、時效 5、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "公告後材料營收是否增加，且公司將其歸因於 200mm 增量而非尺寸轉換？",
+        "reason": "同分超出顯示上限"
+      }
+    ],
+    "top_tied": true,
+    "cutoff_tied": true,
+    "target": "Wolfspeed",
+    "horizon": "公告後一年",
+    "event_type": "供應協議擴大／延長（標題所示）",
+    "summary": "原文片段僅示協議在 150mm 外加入 200mm；淨增量、價格、交付時點與毛利均未知。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "引文未揭露承諾量、價格、年限、起交日、客戶驗證、預付款或罰則。",
+      "缺市場共識與可配對財務數值，無法判斷預期差或試算敏感度。",
+      "混合變化（如營收增但 150mm 同減）時暫不判因果。",
+      "名額邊界有同分問題，未展示者不代表較差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "200mm 放量能否吸收固定成本，使毛利率改善？",
+    "mechanism": "良片增加可攤薄固定成本；低良率抵銷尺寸效益。",
+    "rival": "減損、會計基礎改變、定價或其他產品也會改變毛利率。",
+    "expected": "後四季毛利率>前四季，且閒置／啟動成本<前四季",
+    "alternative": "後四季毛利率≤前四季，且閒置／啟動成本≥前四季",
+    "check": "Wolfspeed 公司或材料部門，前後同口徑／GAAP 毛利率、產能閒置／啟動成本、200mm 出貨說明；10-Q/10-K 附註與 MD&A、法說；本約毛利、良率成本可能缺；公告後四季，對比公告前四季"
+  },
+  "model_messages": [
+    "{\"event_type\":\"供應協議擴大／延長（標題所示）\",\"target\":\"Wolfspeed\",\"horizon\":\"公告後一年\",\"summary\":\"原文片段僅示協議在 150mm 外加入 200mm；淨增量、價格、交付時點與毛利均未知。\",\"candidates\":[{\"stance\":\"淨增需求待證\",\"axis\":\"substitution\",\"driver\":\"200mm 是新增量或取代 150mm\",\"metric\":\"Wolfspeed 材料營收、150/200mm 出貨說明、長約承諾量變動\",\"scope\":\"Wolfspeed 材料業務；Infineon 個別量若未揭露不可推定\",\"period\":\"公告後一年，對比公告前四季\",\"source\":\"Wolfspeed 10-Q/10-K、法說、公告；個別客戶分尺寸量價可能未公開\",\"baseline\":\"公告前四季材料營收；無協議情境不可觀察\",\"question\":\"公告後材料營收是否增加，且公司將其歸因於 200mm 增量而非尺寸轉換？\",\"counter_question\":\"若 200mm 只接替 150mm，甚至單價下滑，擴約前提是否仍成立？\",\"mechanism\":\"新增片量可增營收；尺寸移轉只改變組合。\",\"rival\":\"總額變動來自其他客戶、降價或景氣；可與轉換並存。\",\"expected\":\"後四季材料營收>前四季，且揭露 200mm 增量、150mm 未等量減少\",\"alternative\":\"後四季材料營收≤前四季，且揭露 200mm 出貨主要替代 150mm\",\"update\":\"上修淨增可能；仍不能全歸因本約\",\"alternative_update\":\"下修增量假設，視為移轉或防守續約\",\"profit_flip\":\"若新增毛利>被替代毛利損失與增支才轉正；資料缺則不判定\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"high\"},{\"stance\":\"放量成本待證\",\"axis\":\"unit_cost\",\"driver\":\"200mm 良率與產能利用\",\"metric\":\"GAAP 毛利率、產能閒置／啟動成本、200mm 出貨說明\",\"scope\":\"Wolfspeed 公司或材料部門，前後同口徑\",\"period\":\"公告後四季，對比公告前四季\",\"source\":\"10-Q/10-K 附註與 MD&A、法說；本約毛利、良率成本可能缺\",\"baseline\":\"公告前四季同口徑毛利率與閒置／啟動成本\",\"question\":\"200mm 放量能否吸收固定成本，使毛利率改善？\",\"counter_question\":\"若良率或利用率不足，出貨增加是否反而拖累利潤？\",\"mechanism\":\"良片增加可攤薄固定成本；低良率抵銷尺寸效益。\",\"rival\":\"減損、會計基礎改變、定價或其他產品也會改變毛利率。\",\"expected\":\"後四季毛利率>前四季，且閒置／啟動成本<前四季\",\"alternative\":\"後四季毛利率≤前四季，且閒置／啟動成本≥前四季\",\"update\":\"成本吸收假設較可信，但非本約獨立效果\",\"alternative_update\":\"下修一年內獲利改善假設\",\"profit_flip\":\"每良片售價−變動成本×良片量>新增固定成本才獲利；參數待核\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"high\"}],\"gaps\":[\"引文未揭露承諾量、價格、年限、起交日、客戶驗證、預付款或罰則。\",\"缺市場共識與可配對財務數值，無法判斷預期差或試算敏感度。\",\"混合變化（如營收增但 150mm 同減）時暫不判因果。\"]}"
+  ]
+}

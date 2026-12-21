@@ -1,0 +1,126 @@
+{
+  "id": "C07",
+  "arm": "old",
+  "prompt_sha256": "45a527f759e9a0ec26dad441f6a1205080c31ca880be281962a1324aa33a689c",
+  "response_sha256": "95d950224e679ee2e03959c5413fb03deb258b061ff2de855a93e60fbeb9bd91",
+  "response_characters": 1560,
+  "packet": {
+    "event_text": "ALAMO GROUP ANNOUNCES ACQUISITION OF ECON ENGINEERING",
+    "target": "Alamo Group",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "a leading UK manufacturer of roadway maintenance trucks and equipment for £120 million",
+        "source": "https://www.prnewswire.com/news-releases/alamo-group-announces-acquisition-of-econ-engineering-302921217.html",
+        "published_at": "2026-10-27T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_rendered_page"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "獲利基期檢驗",
+        "axis": "volume",
+        "driver": "收購前營收與利潤的持續性",
+        "metric": "最近年度營業利益率−前三年平均",
+        "scope": "Econ法人或集團，同一合併口徑",
+        "period": "收購前最近四個會計年度",
+        "source": "英國Companies House的Econ年報（可得性待核）",
+        "baseline": "前三個會計年度平均",
+        "question": "Econ收購前最近年度的利潤率是否高於前三年，顯示估值所依基期可能偏高？",
+        "counter_question": "較高利潤率是否反映持久改善，而非短期交車或需求高峰？",
+        "mechanism": "若高利潤率回落，併購後獲利會低於以近期表現推算的水準。",
+        "rival": "產品組合或成本改善可持續；單看年報可能無法與高峰區分。",
+        "expected": "≤ 0個百分點；最近年度相對前三年平均",
+        "alternative": "> 0個百分點；最近年度相對前三年平均",
+        "update": "未見利潤率基期墊高，仍須查營收與訂單",
+        "alternative_update": "增加正常化獲利檢查，查交車、訂單與成本原因",
+        "profit_flip": "正常化營業利益若不足支應攤銷及資金利息，增厚判斷翻轉。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "medium",
+        "score": 64,
+        "rationale": "損益影響 20、查核便利 12、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）；主問所需資料的查核描述待補（字面檢查）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "併入後Econ營業利益扣除收購攤銷，能否覆蓋1.2億英鎊對價的資金成本？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Alamo Group",
+    "horizon": "公告後一年",
+    "event_type": "併購",
+    "summary": "公告揭露以1.2億英鎊收購英國道路養護車輛與設備商Econ。關鍵未知是獲利能否覆蓋資金成本，以及收購前獲利是否可持續。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "輸入僅有公告片段，交割狀態與日期、付款及融資方式待核。",
+      "缺Econ營收、利潤、現金流、訂單及收購攤銷。",
+      "缺同口徑市場共識，預期差未知。",
+      "客戶重疊、交叉銷售與成本綜效未揭露，不能視為增量。",
+      "「Econ收購前最近年度的利潤率是否高於前三年，顯示估值所依基期可能偏高？」涉及利潤或貢獻，查核步驟未明示如何取得；先補具名來源、口徑及時間。字面檢查可能漏掉同義表達，不能據此判定資料不存在。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "Econ收購前最近年度的利潤率是否高於前三年，顯示估值所依基期可能偏高？",
+    "mechanism": "若高利潤率回落，併購後獲利會低於以近期表現推算的水準。",
+    "rival": "產品組合或成本改善可持續；單看年報可能無法與高峰區分。",
+    "expected": "≤ 0個百分點；最近年度相對前三年平均",
+    "alternative": "> 0個百分點；最近年度相對前三年平均",
+    "check": "Econ法人或集團，同一合併口徑／最近年度營業利益率−前三年平均；英國Companies House的Econ年報（可得性待核）；收購前最近四個會計年度"
+  },
+  "model_messages": [
+    "{\"event_type\":\"併購\",\"target\":\"Alamo Group\",\"horizon\":\"公告後一年\",\"summary\":\"公告揭露以1.2億英鎊收購英國道路養護車輛與設備商Econ。關鍵未知是獲利能否覆蓋資金成本，以及收購前獲利是否可持續。\",\"candidates\":[\n{\"stance\":\"收購報酬檢驗\",\"axis\":\"financing\",\"driver\":\"被收購獲利相對資金成本\",\"metric\":\"Econ營業利益−收購攤銷−資金利息\",\"scope\":\"Econ併入部分\",\"period\":\"交割後至2027-10的已揭露期間\",\"source\":\"Alamo的10-Q、10-K與法說\",\"baseline\":\"無收購；資金未動用，以融資利率或放棄利息估算\",\"question\":\"併入後Econ營業利益扣除收購攤銷，能否覆蓋1.2億英鎊對價的資金成本？\",\"counter_question\":\"合併營收增加，是否仍可能因攤銷、利息或一次性費用而未增利？\",\"mechanism\":\"併入獲利須超過融資或自有資金成本，才增加稅前利益。\",\"rival\":\"存貨公允價值調整暫壓獲利，與本業偏弱可能並存。\",\"expected\":\"> 0；同期淨貢獻，排除一次性交易費用\",\"alternative\":\"≤ 0；同期淨貢獻，排除一次性交易費用\",\"update\":\"支持收購增厚稅前利益\",\"alternative_update\":\"下修增厚判斷，再拆分暫時會計影響與本業\",\"profit_flip\":\"營業利益−攤銷低於資金利息即轉負；缺分項時無法判定。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"medium\",\"impact\":\"high\"},\n{\"stance\":\"獲利基期檢驗\",\"axis\":\"volume\",\"driver\":\"收購前營收與利潤的持續性\",\"metric\":\"最近年度營業利益率−前三年平均\",\"scope\":\"Econ法人或集團，同一合併口徑\",\"period\":\"收購前最近四個會計年度\",\"source\":\"英國Companies House的Econ年報（可得性待核）\",\"baseline\":\"前三個會計年度平均\",\"question\":\"Econ收購前最近年度的利潤率是否高於前三年，顯示估值所依基期可能偏高？\",\"counter_question\":\"較高利潤率是否反映持久改善，而非短期交車或需求高峰？\",\"mechanism\":\"若高利潤率回落，併購後獲利會低於以近期表現推算的水準。\",\"rival\":\"產品組合或成本改善可持續；單看年報可能無法與高峰區分。\",\"expected\":\"≤ 0個百分點；最近年度相對前三年平均\",\"alternative\":\"> 0個百分點；最近年度相對前三年平均\",\"update\":\"未見利潤率基期墊高，仍須查營收與訂單\",\"alternative_update\":\"增加正常化獲利檢查，查交車、訂單與成本原因\",\"profit_flip\":\"正常化營業利益若不足支應攤銷及資金利息，增厚判斷翻轉。\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"medium\"}],\n\"gaps\":[\"輸入僅有公告片段，交割狀態與日期、付款及融資方式待核。\",\"缺Econ營收、利潤、現金流、訂單及收購攤銷。\",\"缺同口徑市場共識，預期差未知。\",\"客戶重疊、交叉銷售與成本綜效未揭露，不能視為增量。\"]}\n"
+  ]
+}

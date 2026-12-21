@@ -1,0 +1,91 @@
+{
+  "id": "C10",
+  "arm": "old",
+  "prompt_sha256": "5780fd5abcf49cce39615b36e1262e3292b88e72fd80a369dfa8b9cd1917d18c",
+  "response_sha256": "26471fcebc29302491ae17dd6f9bb4872754aa9fb4df89dca97d40277dec367a",
+  "response_characters": 2177,
+  "packet": {
+    "event_text": "Hormel Foods Announces Definitive Agreement To Acquire Brakebush, A Leading Value-Added Chicken Company",
+    "target": "Hormel Foods",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The purchase price is approximately $1.055 billion",
+        "source": "https://www.prnewswire.com/news-releases/hormel-foods-announces-definitive-agreement-to-acquire-brakebush-a-leading-value-added-chicken-company-302893854.html",
+        "published_at": "2026-09-30T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_rendered_page"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "10.55 億美元收購價相對 Brakebush 交易前 EBITDA（不含綜效），倍數是否 ≤10 倍？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "交割後可歸屬 Brakebush 的年化稅後營業利益，是否高於收購的稅後資金成本？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "原料雞肉上漲期間，Brakebush 或所屬部門利益率年變動是否仍 ≥0？",
+        "reason": "引文缺漏、重複或超過可見範圍"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Hormel Foods",
+    "horizon": "公告後一年",
+    "event_type": "併購協議",
+    "summary": "僅知收購價約 10.55 億美元。關鍵未知為被收購業務獨立獲利、資金成本與雞肉利差；交割狀態亦待核，以下以交易完成為條件。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "未提供營收、EBITDA、利益率、付款方式與交割狀態。",
+      "缺市場共識與可比倍數，預期差未知。",
+      "無法由現有資料分辨 Brakebush 銷售與 Hormel 既有業務是否重疊；合併新增營收不等於淨增量。",
+      "併購後可能不單獨分拆，部門數字會混入其他業務。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 3,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "model_messages": [
+    "{\"event_type\":\"併購協議\",\"target\":\"Hormel Foods\",\"horizon\":\"公告後一年\",\"summary\":\"僅知收購價約 10.55 億美元。關鍵未知為被收購業務獨立獲利、資金成本與雞肉利差；交割狀態亦待核，以下以交易完成為條件。\",\"candidates\":[{\"stance\":\"收購價需要獲利支撐\",\"axis\":\"expectations\",\"driver\":\"Brakebush 獲利能力\",\"metric\":\"收購價／年度 EBITDA\",\"scope\":\"Brakebush 獨立業務\",\"period\":\"交易前最近十二個月\",\"source\":\"Hormel 公告全文、8-K、法說\",\"baseline\":\"可比雞肉加工併購倍數（待取得）\",\"question\":\"10.55 億美元收購價相對 Brakebush 交易前 EBITDA（不含綜效），倍數是否 ≤10 倍？\",\"counter_question\":\"該 EBITDA 是否含尚未實現的綜效或稅務利益？\",\"mechanism\":\"價格固定時，獨立獲利越低，回收越依賴成長與綜效。\",\"rival\":\"低當期獲利可能來自擴產爬坡。\",\"expected\":\"≤10 倍（未含綜效）\",\"alternative\":\"> 10 倍（未含綜效）\",\"update\":\"估值對綜效依賴較低。\",\"alternative_update\":\"提高對成長與綜效兌現的要求。\",\"profit_flip\":\"稅後營業利益＜10.55 億美元×資金成本 r 時，未創造經濟利潤；10 倍僅為篩選線，非市場共識。\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\"},{\"stance\":\"融資可能吃掉併購貢獻\",\"axis\":\"financing\",\"driver\":\"付款資金與利率\",\"metric\":\"併購稅後營業利益－增量稅後資金成本\",\"scope\":\"Hormel 合併層級\",\"period\":\"交割後至公告後一年\",\"source\":\"8-K、10-Q、債券發行文件\",\"baseline\":\"不收購時保留現金的利息與原負債\",\"question\":\"交割後可歸屬 Brakebush 的年化稅後營業利益，是否高於收購的稅後資金成本？\",\"counter_question\":\"即使 EPS 增加，是否只因使用低收益現金或排除攤銷與整合費？\",\"mechanism\":\"舉債利息或放棄的現金收益抵減併購獲利。\",\"rival\":\"整合費可使首年偏低，但長期仍可能有回報。\",\"expected\":\"差額 > 0\",\"alternative\":\"差額 ≤ 0\",\"update\":\"首年營運貢獻可覆蓋資金成本。\",\"alternative_update\":\"下修首年盈餘貢獻；另查是否屬暫時費用。\",\"profit_flip\":\"EBIT×(1−稅率)＜10.55 億美元×稅後資金成本時轉負；未揭露分項則無法判定。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"medium\",\"impact\":\"medium\"},{\"stance\":\"雞肉利差決定獲利品質\",\"axis\":\"unit_cost\",\"driver\":\"雞肉原料成本與售價轉嫁\",\"metric\":\"被收購業務營業利益率變動（百分點）\",\"scope\":\"Brakebush 產品；未分拆則以所屬部門代理\",\"period\":\"交割後各季對上年同期\",\"source\":\"10-Q、法說、公開雞肉價格\",\"baseline\":\"交易前同季利益率（待取得）\",\"question\":\"原料雞肉上漲期間，Brakebush 或所屬部門利益率年變動是否仍 ≥0？\",\"counter_question\":\"利益率持穩是否來自產品組合或其他業務，而非成本轉嫁？\",\"mechanism\":\"加值產品若能轉嫁成本，利差較穩；定價滯後則壓縮。\",\"rival\":\"銷量、組合、產能利用率也會改變利益率，可並存。\",\"expected\":\"≥0 百分點\",\"alternative\":\"<0 百分點\",\"update\":\"不否定轉嫁能力，但不能單獨證明。\",\"alternative_update\":\"下修獲利穩定性並拆查價格、銷量與成本。\",\"profit_flip\":\"每磅售價增幅＜每磅總成本增幅且銷量不變時，單位利潤下降。\",\"action\":\"wait\",\"evidence_ids\":[],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"medium\"}],\"gaps\":[\"未提供營收、EBITDA、利益率、付款方式與交割狀態。\",\"缺市場共識與可比倍數，預期差未知。\",\"無法由現有資料分辨 Brakebush 銷售與 Hormel 既有業務是否重疊；合併新增營收不等於淨增量。\",\"併購後可能不單獨分拆，部門數字會混入其他業務。\"]}"
+  ]
+}

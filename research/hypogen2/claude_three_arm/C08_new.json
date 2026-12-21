@@ -1,0 +1,138 @@
+{
+  "id": "C08",
+  "arm": "new",
+  "prompt_sha256": "cd5a43a0b0d0f6f7a9c963d090760e7da52cd4262b420751a525e62bf6145c8f",
+  "response_sha256": "7af09f40647c2b33d3e20935c685d6e32d6030bcc6646c41f2ac23d1b5542fc8",
+  "response_characters": 2359,
+  "packet": {
+    "event_text": "Freshworks to Extend Freshservice into AI and Software Spend Governance with Agreement to Acquire Torii",
+    "target": "Freshworks",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "has signed a definitive agreement to acquire Torii",
+        "source": "https://www.globenewswire.com/news-release/2026/10/12/3378824/0/en/freshworks-to-extend-freshservice-into-ai-and-software-spend-governance-with-agreement-to-acquire-torii.html",
+        "published_at": "2026-10-12T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "收費方式檢驗",
+        "axis": "price",
+        "driver": "獨立加購或併入既有方案",
+        "metric": "治理功能的收費方式、方案層級與標價",
+        "scope": "Freshservice 與 Torii 產品",
+        "period": "交割前後至公告後一年",
+        "source": "官方價目頁、產品條款、法說；標價不代表成交價或購買量",
+        "baseline": "交割前 Torii 與 Freshservice 各自價目；是否公開待核",
+        "question": "交割後支出治理能力是否在 Freshservice 上另行收費？",
+        "counter_question": "若併入既有方案，能否改以漲價或升級回收？",
+        "mechanism": "若客戶為新增能力另付費，才有直接提高單客收入的路徑。",
+        "rival": "併售可能用於留客；另列標價也可能只是沿用 Torii 原收費。",
+        "expected": "Freshservice 客戶適用的治理加購標價 > 0",
+        "alternative": "Freshservice 客戶適用的治理加購標價 = 0（明示免費內含）",
+        "update": "保留加售假設，續查淨新增購買。",
+        "alternative_update": "移除直接加購收入，改查升級與續約。",
+        "profit_flip": "新增付費收入×毛利率 > 增量服務與銷售成本；缺成交量不可算。",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium",
+        "score": 67,
+        "rationale": "損益影響 20、查核便利 20、直接性 8、時效 5、引文 10、條件區分 4（文字條件待核）；主問所需資料的查核描述待補（字面檢查）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款",
+            "加價或提高價格"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款、加價或提高價格。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "剔除 Torii 併表收入後，Freshworks 營收年增率是否高於交割前？",
+        "reason": "超出顯示上限"
+      },
+      {
+        "question": "管理層是否量化 Torii 使營業利益率下降，幅度多大？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Freshworks",
+    "horizon": "公告後一年",
+    "event_type": "併購協議",
+    "summary": "僅知已簽約收購 Torii。關鍵未知：能否帶來超出兩家原業務的淨新增收入，以及整合成本會否抵銷毛利。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "僅有簽約片段；交割狀態、對價與融資待核。",
+      "無 Torii 收入、客戶重疊、成本及市場共識，無法估算損益或預期差。",
+      "「交割後支出治理能力是否在 Freshservice 上另行收費？」涉及價格或收費，查核步驟未明示如何取得；先補具名來源、口徑及時間。字面檢查可能漏掉同義表達，不能據此判定資料不存在。"
+    ],
+    "candidate_count": 3,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "交割後支出治理能力是否在 Freshservice 上另行收費？",
+    "mechanism": "若客戶為新增能力另付費，才有直接提高單客收入的路徑。",
+    "rival": "併售可能用於留客；另列標價也可能只是沿用 Torii 原收費。",
+    "expected": "Freshservice 客戶適用的治理加購標價 > 0",
+    "alternative": "Freshservice 客戶適用的治理加購標價 = 0（明示免費內含）",
+    "check": "Freshservice 與 Torii 產品／治理功能的收費方式、方案層級與標價；官方價目頁、產品條款、法說；標價不代表成交價或購買量；交割前後至公告後一年"
+  },
+  "model_messages": [
+    "{\"event_type\":\"併購協議\",\"target\":\"Freshworks\",\"horizon\":\"公告後一年\",\"summary\":\"僅知已簽約收購 Torii。關鍵未知：能否帶來超出兩家原業務的淨新增收入，以及整合成本會否抵銷毛利。\",\"candidates\":[\n{\"stance\":\"淨新增需求檢驗\",\"axis\":\"volume\",\"driver\":\"交叉銷售與原有收入併表\",\"metric\":\"併購收入貢獻；剔除併購的營收年增率；Torii 併購前收入\",\"scope\":\"Freshworks 合併營收\",\"period\":\"交割前四季與交割後至2027年底前已披露季度\",\"source\":\"Freshworks 10-Q/10-K 併購附註、財報與法說；可能不揭露 Torii 併購前收入或交叉銷售\",\"baseline\":\"交割前剔除匯率的營收年增率；無併購情境不可觀察\",\"question\":\"剔除 Torii 併表收入後，Freshworks 營收年增率是否高於交割前？\",\"counter_question\":\"總營收增加是否只是併入 Torii 原客戶收入？\",\"mechanism\":\"向 Freshservice 客戶加售支出治理，才可能增加併表以外收入。\",\"rival\":\"原有業務趨勢、漲價或匯率也可提高增速；可與交叉銷售並存。\",\"expected\":\"剔除併購及匯率後年增率 > 交割前同口徑值\",\"alternative\":\"剔除併購及匯率後年增率 ≤ 交割前同口徑值\",\"update\":\"有機加速的可能性提高，仍不能單獨歸因 Torii。\",\"alternative_update\":\"合併層面未見加速，不上修有機成長；不排除小額交叉銷售。\",\"profit_flip\":\"淨新增收入×毛利率 > 增量營業費用才增益；缺分項不可計算。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"medium\"},\n{\"stance\":\"整合成本檢驗\",\"axis\":\"fixed_cost\",\"driver\":\"併購後研發、銷售與整合支出\",\"metric\":\"非 GAAP 營業利益率指引；管理層量化的 Torii 利潤率影響；併購費用\",\"scope\":\"Freshworks 合併公司\",\"period\":\"公告前指引至交割後首個年度指引\",\"source\":\"公告、財報、10-Q/10-K；可能不單列 Torii 成本\",\"baseline\":\"公告前同口徑利潤率指引或實績\",\"question\":\"管理層是否量化 Torii 使營業利益率下降，幅度多大？\",\"counter_question\":\"利潤率變動是否主要來自原業務費用或一次性併購費用？\",\"mechanism\":\"收入認列若落後新增人員與整合支出，短期利潤率受壓。\",\"rival\":\"原業務效率可抵銷稀釋；合併利潤率無法分離兩者。\",\"expected\":\"披露的 Torii 非 GAAP 利潤率影響 < 0 個百分點\",\"alternative\":\"披露的 Torii 非 GAAP 利潤率影響 ≥ 0 個百分點\",\"update\":\"營運估值假設納入短期稀釋，再查持續時間。\",\"alternative_update\":\"不設額外稀釋；仍另查 GAAP 併購費用。\",\"profit_flip\":\"增量毛利－增量營業費用 < 0 時稀釋；未披露則不判定。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"medium\"},\n{\"stance\":\"收費方式檢驗\",\"axis\":\"price\",\"driver\":\"獨立加購或併入既有方案\",\"metric\":\"治理功能的收費方式、方案層級與標價\",\"scope\":\"Freshservice 與 Torii 產品\",\"period\":\"交割前後至公告後一年\",\"source\":\"官方價目頁、產品條款、法說；標價不代表成交價或購買量\",\"baseline\":\"交割前 Torii 與 Freshservice 各自價目；是否公開待核\",\"question\":\"交割後支出治理能力是否在 Freshservice 上另行收費？\",\"counter_question\":\"若併入既有方案，能否改以漲價或升級回收？\",\"mechanism\":\"若客戶為新增能力另付費，才有直接提高單客收入的路徑。\",\"rival\":\"併售可能用於留客；另列標價也可能只是沿用 Torii 原收費。\",\"expected\":\"Freshservice 客戶適用的治理加購標價 > 0\",\"alternative\":\"Freshservice 客戶適用的治理加購標價 = 0（明示免費內含）\",\"update\":\"保留加售假設，續查淨新增購買。\",\"alternative_update\":\"移除直接加購收入，改查升級與續約。\",\"profit_flip\":\"新增付費收入×毛利率 > 增量服務與銷售成本；缺成交量不可算。\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"low\",\"impact\":\"medium\"}],\n\"gaps\":[\"僅有簽約片段；交割狀態、對價與融資待核。\",\"無 Torii 收入、客戶重疊、成本及市場共識，無法估算損益或預期差。\"]}\n"
+  ]
+}
