@@ -33,7 +33,7 @@ def build(data):
 
     e = tiktoken.get_encoding("o200k_base")
     p, labels = {}, []
-    for i in range(11, 13):
+    for i in range(12, 13):
         order = sorted(data)
         random.Random(2000 + i).shuffle(order)
         for offset in range(0, 24, 6):
@@ -70,7 +70,7 @@ def build(data):
                 dict(symbol=t, i=i, pos=pos, keys=keys, n=n)
                 for pos, t in enumerate(group)
             )
-    assert len(labels) == 48 and len(p) == 8
+    assert len(labels) == 24 and len(p) == 4
     return p, labels
 
 
