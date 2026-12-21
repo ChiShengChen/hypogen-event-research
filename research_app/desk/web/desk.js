@@ -53,6 +53,34 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(Array.isArray(input.firms) && input.as_of){
+    const info=await api("hypogen/v10/outlook",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out"), money=n=>fmt(n/100)+" 億元";
+    view.textContent=info.target+" · "+info.question+"　"+(info.measure||"");
+    for(const c of info.cards){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.name+"　原估 "+money(c.history.baseline)+(c.point_m!=null?
+        " → "+money(c.point_m):c.status==="watch"?"　間接受惠待驗證":"　資料不足以量化");
+      item.append(title);
+      const line=text=>{if(text){const p=document.createElement("p");p.textContent=text;item.append(p)}};
+      line(c.link);
+      line(c.basis);
+      if(c.point_m!=null)line("因子變化 "+fmt(c.driver_pct)+"%　事件影響 "+money(c.increment_m)+"。");
+      if(c.status==="watch")line("營收增加 1% 所需淨增額 "+money(c.hurdle_m)+"，實際受惠程度待驗證。");
+      if(c.expectation){
+        const e=c.expectation;
+        line("同季外部預估 "+money(e.published_m)+"，原先就差 "+money(e.preexisting_m)+
+          (e.gap_m==null?"":"，事件後差 "+money(e.gap_m))+"。尚不清楚外部預估已反映多少。");
+      }
+      if(c.market)line("截至 "+c.market.close+"，假設股價營收比固定，近二十日及五日相對股價反推 "+
+        money(c.market.implied_m)+"、"+money(c.market.alternate_m)+"。僅供敏感度分析。");
+      line(c.rival);
+      line(c.check);
+      view.append(item);
+    }
+    return;
+  }
   if(input.factor && Array.isArray(input.candidates) && input.observed){
     const info=await api("hypogen/v9/event",input);
     if(!key||raw!==$("gap-body").value)return;

@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -49,6 +49,25 @@ ALLOWED = {
     "www.twse.com.tw",
 }
 
+
+V10_DEMO_SOURCES = {
+    "tw.stock.yahoo.com",
+    "dimerco.com",
+    "www.iata.org",
+    "anuenews.cnyes.com",
+    "financialfilings.com",
+    "gfemobile.cnyes.com",
+    "github.com",
+    "histock.tw",
+    "money.udn.com",
+    "news.cnyes.com",
+    "toalpha.tw",
+    "webassets2.starlux-airlines.com",
+    "www.evaair.com",
+    "www.mediatek.com",
+    "www.trendforce.com",
+    "www.wantgoo.com",
+}
 
 V9_DEMO_SOURCES = {
     "blog.jesselin.com",
@@ -94,6 +113,7 @@ class Account(Schema):
 class Settings(Schema):
     accounts: list[Account] = Field(min_length=1, max_length=500)
     domains: dict[str, set[str]]
+    v10_domains: dict[str, set[str]] = Field(default_factory=dict)
     v9_domains: dict[str, set[str]] = Field(default_factory=dict)
     audit_key: str = Field(pattern=r"^[a-f0-9]{64}$", repr=False)
     hosts: list[str] = Field(
@@ -126,6 +146,7 @@ def initialize(folder):
     cfg = {
         "audit_key": secrets.token_hex(32),
         "domains": {"pilot": sorted(ALLOWED)},
+        "v10_domains": {"pilot": sorted(V10_DEMO_SOURCES - ALLOWED)},
         "v9_domains": {"pilot": sorted(V9_DEMO_SOURCES - ALLOWED)},
         "accounts": [
             {
@@ -345,6 +366,15 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_v10.PATH)
+    def news_outlook(payload: news_v10.Request, response: Response, user=USER):
+        require(user, "analyst")
+        allowed = config.domains[user.tenant] | config.v10_domains.get(user.tenant, set())
+        for url in news_v10.sources(payload):
+            check_url(url, allowed)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v10.forecast(payload)
 
     @app.post(news_v9.PATH)
     def news_autonomous(payload: news_v9.Request, response: Response, user=USER):
