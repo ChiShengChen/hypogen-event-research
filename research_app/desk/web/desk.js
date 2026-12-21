@@ -53,6 +53,26 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(input.panel && input.driver){
+    const info=await api("hypogen/v8/event",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · 截至 "+info.as_of+"，比較 "+info.target+" 同季兩種情境。僅供研究。";
+    for(const c of info.cards){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.thesis;
+      const detail=document.createElement("p");
+      const unit=c.primary==="margin"?"%":c.primary==="revenue"?" 百萬元":c.details.unit;
+      detail.textContent=info.last_reported+" 已公告 "+c.details.account+" "+fmt(c.actual[c.primary])+unit+"。其他可能原因包括 "+c.rival+" 查證方式為 "+c.check;
+      item.append(title,detail);view.append(item);
+    }
+    for(const m of info.missing){
+      const p=document.createElement("p");
+      p.textContent=(m.actor||"待補資料")+" · "+m.reason;
+      view.append(p);
+    }
+    return;
+  }
   if(input.question && Array.isArray(input.universe)){
     const info=await api("hypogen/v7/open",input);
     if(!key||raw!==$("gap-body").value)return;
