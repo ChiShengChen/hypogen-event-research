@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -25,7 +25,7 @@ from .examples import (
     reaction_example,
     strategy_example,
 )
-from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
+from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, check_url, require
 
 WEB = Path(__file__).resolve().parent / "web"
 ROLES = ("analyst", "reviewer", "reader")
@@ -50,6 +50,39 @@ ALLOWED = {
 }
 
 
+V9_DEMO_SOURCES = {
+    "blog.jesselin.com",
+    "focustaiwan.tw",
+    "strapi-assets.tigerairtw.com",
+    "webassets2.starlux-airlines.com",
+    "www.esunsec.com.tw",
+    "www.pocket.tw",
+    "6ix.com",
+    "anuenews.cnyes.com",
+    "blog.fugle.tw",
+    "cms-externalcontent-prod.s3.ap-northeast-1.amazonaws.com",
+    "ec.ltn.com.tw",
+    "financialfilings.com",
+    "finmoconf.diveinvest.net",
+    "gfe-desktop.cnyes.com",
+    "manuals.plus",
+    "news.cnyes.com",
+    "stockanalysis.com",
+    "udn.com",
+    "www.cna.com.tw",
+    "www.evaair.com",
+    "www.largan.com.tw",
+    "www.marketscreener.com",
+    "www.mediatek.com",
+    "www.moneydj.com",
+    "www.nanya.com",
+    "www.quantatw.com",
+    "www.roic.ai",
+    "www.winbond.com",
+    "www.wiwynn.com",
+}
+
+
 class Account(Schema):
     tenant: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,48}$")
     name: str = Field(pattern=r"^[a-zA-Z0-9_.-]{1,64}$")
@@ -61,6 +94,7 @@ class Account(Schema):
 class Settings(Schema):
     accounts: list[Account] = Field(min_length=1, max_length=500)
     domains: dict[str, set[str]]
+    v9_domains: dict[str, set[str]] = Field(default_factory=dict)
     audit_key: str = Field(pattern=r"^[a-f0-9]{64}$", repr=False)
     hosts: list[str] = Field(
         default_factory=lambda: ["127.0.0.1", "localhost"], min_length=1
@@ -92,6 +126,7 @@ def initialize(folder):
     cfg = {
         "audit_key": secrets.token_hex(32),
         "domains": {"pilot": sorted(ALLOWED)},
+        "v9_domains": {"pilot": sorted(V9_DEMO_SOURCES - ALLOWED)},
         "accounts": [
             {
                 "name": r,
@@ -310,6 +345,15 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_v9.PATH)
+    def news_autonomous(payload: news_v9.Request, response: Response, user=USER):
+        require(user, "analyst")
+        allowed = config.domains[user.tenant] | config.v9_domains.get(user.tenant, set())
+        for url in news_v9.sources(payload):
+            check_url(url, allowed)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v9.forecast(payload)
 
     @app.post(news_v8.PATH)
     def news_counterfactual(payload: news_v8.Request, response: Response, user=USER):
