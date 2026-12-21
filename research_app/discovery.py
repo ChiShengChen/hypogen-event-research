@@ -33,7 +33,16 @@ def source_key(url):
 
 
 def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
-            supply_focus=None, live_now=False):
+            supply_focus=None, live_now=False, linkages=True, keep_partial=False):
+    """Run the search rounds and admit sources through the domain, URL and date gates.
+
+    ``live_now`` moves the cutoff to the moment each result is retrieved. Without it a cutoff
+    set at input time excludes everything found afterwards. ``linkages=False`` keeps the plain
+    follow-up instruction even for engines that support business linkages. ``keep_partial``
+    keeps sources already admitted when a later round fails.
+    """
+    if live_now and event.search_mode != "live":
+        raise ValueError("浮動截止時間僅限公開即時事件")
     if not callable(getattr(adapter, "search", None)):
         raise AdapterError("自動搜尋需要 RESEARCH_MODE=codex")
     context = {
@@ -79,7 +88,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                          "Search separately for the upstream, downstream and alternatives angles. Use up to "
                          "three search queries and three page opens in this round."),
     ]
-    linkage = getattr(adapter, "supports_business_linkages", False) and question is None
+    linkage = linkages and getattr(adapter, "supports_business_linkages", False) and question is None
     intake = {}
     if linkage:
         name, task = tasks[1]
@@ -157,6 +166,9 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
         try:
             result, trace = adapter.search(SearchPass, instruction + task, search_context)
         except AdapterError:
+            if keep_partial and sources:
+                log.append(dict(stage=stage, status="failed", web_actions=0, accepted=0, accepted_evidence_ids=[]))
+                break
             if stage != "industry_checks":
                 raise
             # This supplementary round must not discard earlier admitted sources.
@@ -186,7 +198,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
             replay = event.search_mode == "historical_replay"
             obtained = day_end if replay else retrieved_at
             published = day_end if replay else min(day_end, retrieved_at)
-            deadline = retrieved_at if supply_focus and live_now else cutoff
+            deadline = retrieved_at if live_now else cutoff
             if obtained > deadline or candidate.published_on > retrieved_at.date():
                 counts["after_cutoff"] += 1
                 continue

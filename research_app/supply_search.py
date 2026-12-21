@@ -1,14 +1,36 @@
-"""V20 public evidence gate. No autonomous browsing, scheduled polling or implicit permission."""
+"""V20 public evidence collection. No scheduled polling or implicit permission.
+
+When a caller opts public text in by naming source domains, every event gets the three
+rounds of ``discovery.collect``: the issuer's release, a follow-up, and the supply chain.
+Earlier versions searched only when a keyword rule found a gap, which happened in 0 of 72
+real headlines (research/hypogen2/collection_value). ``RESEARCH_V20_COLLECTION=gap`` restores
+that rule.
+"""
 
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import os
 import re
 
 from . import supply_signals
+from .adapters import AdapterError
 from .discovery import collect
 
-POLICY = 1
+
+
+def mode():
+    value = os.getenv("RESEARCH_V20_COLLECTION", "rounds").strip().lower()
+    if value not in ("rounds", "gap"):
+        raise AdapterError("RESEARCH_V20_COLLECTION must be rounds or gap")
+    return value
+
+
+def policy():
+    """Part of the cache and report keys, so the two ways of collecting never share results."""
+    return {"gap": 1, "rounds": 2}[mode()]
+
+
 MESSAGES = {
     "off": "未啟用公開補查。僅分析本次輸入與截止前可見資料。",
     "history": "歷史回放只讀當時可見的輸入文件，不啟動網路搜尋。",
@@ -21,6 +43,8 @@ MESSAGES = {
     "negative_hit": "相同條件近期沒有合格新來源，暫緩重查。",
     "in_flight": "相同補查仍在執行，本次未重複搜尋。稍後可再建稿。",
     "searched": "已針對一項關鍵缺口補查。來源是可回查的摘要，關係與因果仍需核對。",
+    "collected": "已依序蒐集公司公告、後續資料與供應鏈來源。來源是可回查的摘要，關係與因果仍需核對。",
+    "partial": "蒐集中途失敗，只採用已完成輪次的來源，其餘缺口仍待查。",
     "empty": "本次補查未取得合格新來源，資料不足不能視為反證。",
     "failed": "補查未完成。保留原始資料及研究問題，不將錯誤當成沒有證據。",
 }
@@ -98,12 +122,14 @@ def plan(event):
 
 
 def enrich(store, event, adapter, *, live_now=False):
-    """One targeted round at most. Only a fresh public text request has a moving cutoff."""
+    """Collect for an opted-in live event. Only a fresh public text request has a moving cutoff."""
     from .supply_cache import fetch
 
     choice = plan(event)
-    if choice["status"] != "gap":
+    rounds = mode() == "rounds"
+    if choice["status"] in ("off", "history") or (not rounds and choice["status"] != "gap"):
         return event, choice
+    # Under "rounds" the rule only suggests what to check first; it no longer decides.
     focus = choice["focus"]
     if not callable(getattr(adapter, "search", None)):
         return event, audit("unavailable", focus)
@@ -117,7 +143,7 @@ def enrich(store, event, adapter, *, live_now=False):
     ]
     query = event.model_copy(update={"search_domains": domains, "documents": visible})
     context = {
-        "policy": POLICY,
+        "policy": policy(),
         "adapter": adapter.identity,
         "event": event.event_text,
         "target": event.research_target,
@@ -129,6 +155,15 @@ def enrich(store, event, adapter, *, live_now=False):
     cache_key = sha256(json.dumps(context, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
     def lookup():
+        if rounds:
+            # The plain follow-up instruction is the one that was tested.
+            docs, detail = collect(query, adapter, live_now=live_now, linkages=False, keep_partial=True)
+            log = detail["rounds"]
+            return docs, {
+                "rounds": log,
+                "web_actions": sum(r["web_actions"] for r in log),
+                "partial": any(r.get("status") == "failed" for r in log),
+            }
         docs, detail = collect(query, adapter, supply_focus=focus, live_now=live_now)
         return docs, detail["rounds"][0]
 
@@ -142,12 +177,20 @@ def enrich(store, event, adapter, *, live_now=False):
         event = event.model_copy(update={"as_of": datetime.now(timezone.utc)})
     if docs:
         event = event.model_copy(update={"documents": [*event.documents, *docs]})
-    return event, audit(
+    fresh = bool(meta["calls"])
+    if rounds and fresh and detail.get("rounds"):
+        meta["calls"] = len(detail["rounds"])
+    extra = {}
+    if rounds:
+        extra = {"rounds": detail.get("rounds", []), "partial": bool(detail.get("partial"))}
+        if docs and (fresh or extra["partial"]):
+            extra["reason"] = MESSAGES["partial" if extra["partial"] else "collected"]
+    return event, {**audit(
         status,
         focus,
         **meta,
-        web_actions=detail.get("web_actions", 0) if meta["calls"] else 0,
+        web_actions=detail.get("web_actions", 0) if fresh else 0,
         accepted=len(docs),
         source_ids=[f"{d.id}:{p}" for d in docs for p in d.paragraphs],
         domains=domains,
-    )
+    ), **extra}

@@ -829,7 +829,7 @@ Terra 先生成同一份原稿，三種覆核各再呼叫一次。本次公告�
 
 ## 主動產生多立場研究問題
 
-[V20](research/adaptive_generation/v20/README.md) 在工作台或 `POST /events/auto?generation=v20` 直接接收事件。保留 V19 的問題檢查，另找供應關係、瓶頸、替代路線和獲利條件。預設不補查。公開文字可在 Codex 模式指定 `public_domains`。只有出現優先缺口且沒有可用快取時才補查，最多一輪。同一條件下成功結果可沿用 6 小時，空結果保留 30 分鐘。既有報告追問與 V20 歷史回放不啟動搜尋。
+[V20](research/adaptive_generation/v20/README.md) 在工作台或 `POST /events/auto?generation=v20` 直接接收事件。保留 V19 的問題檢查，另找供應關係、瓶頸、替代路線和獲利條件。預設不補查。公開文字可在 Codex 模式指定 `public_domains`。指定後，每則事件都會依序蒐集公司公告、後續資料與供應鏈，共三輪，不再由關鍵字決定是否啟動（[測試結果](research/hypogen2/collection_value/RESULTS.md)）。設定 `RESEARCH_V20_COLLECTION=gap` 可恢復舊規則。同一條件下成功結果可沿用 6 小時，空結果或中途失敗保留 30 分鐘。既有報告追問與 V20 歷史回放不啟動搜尋。
 
 [V19](research/adaptive_generation/v19/README.md) 在相同入口增加競爭解釋檢查。用 `POST /events/auto?generation=v19` 或工作台選 V19 即可。若同一觀察仍符合兩個解釋，會標示缺少的對照資料。有空位時列為探索線索，留給研究員繼續追查。
 

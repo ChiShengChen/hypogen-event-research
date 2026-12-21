@@ -192,6 +192,12 @@ def lines(block, cite):
         search["reason"],
         f"建稿補查 {search['calls']} 輪，記錄 {search['web_actions']} 項網頁動作，採用 {search['accepted']} 份補充來源。",
     ]
+    names = {"initial": "公司公告", "follow_up": "後續與更正", "supply_chain": "供應鏈與競爭者"}
+    if search.get("rounds"):
+        out.append("- 各輪採用　" + "、".join(
+            f"{names.get(r['stage'], r['stage'])} {'失敗' if r.get('status') == 'failed' else r['accepted']}"
+            for r in search["rounds"]
+        ))
     if search["focus"]:
         out.append("- 查核重點　" + search["focus"])
     for sig in block["signals"]:

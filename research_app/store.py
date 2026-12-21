@@ -127,7 +127,7 @@ class Store:
         active_key = f"v{active.get('version', 22)}" if active else "v22"
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
-            from .supply_search import POLICY, enrich
+            from .supply_search import policy, enrich
 
         if live_now and (not supply_mode or event.search_mode != "live" or event.documents):
             raise ValueError("浮動截止時間僅用於 V20 公開文字補查")
@@ -162,7 +162,7 @@ class Store:
             **({"memory": memory.cache_key(event.research_target)} if memory else {}),
             **({"v25_mode": v25} if v25 != "off" else {}),
             **({active_key: active} if active else {}),
-            **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
+            **({"supply_policy": policy(), "live_now": live_now} if supply_mode else {}),
             **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
                 "explicit_event": baseline_event_at is not None} if candidates or baseline_event_at else {}),
             "event": payload, "adapter": adapter.identity, "formula_version": FORMULA_VERSION,
