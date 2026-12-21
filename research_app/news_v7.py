@@ -4,6 +4,7 @@ from statistics import median
 from pydantic import Field, model_validator
 from . import analyst_core, hypothesis_generation as generation, reasoning_lab
 from .causal_research import bridge
+from .reasoning_rank import options
 from .research_loop import seeds
 from .news_gap import Closed
 
@@ -33,6 +34,39 @@ def level(q):
 def compact(f):
     return [round(f[k],5) if f[k] is not None else None
             for k in ("revenue_m","gross_pct","operating_m","eps")]
+
+
+def challenge(packet, point, known, ratios):
+    """Independent R4 audit. Two-year quarterly revenue comes from historical monthly sums.
+    Never fit or transfer USD coefficients. Rule counts are not posterior probabilities.
+    """
+    past=packet.sales.brief.past
+    if len(past)<27 or len(packet.quarters)<5 or len(packet.sales.observations)!=2:
+        return None
+    prior,last,season=[level(packet.quarters[i]) for i in (-5,-1,-4)]
+    if any(row["C"]<=0 for row in (prior,last,season)):
+        return None
+    ctx=dict(last=last,legacy=options(prior,last,season),
+             comparables=(prior,season,{"R":sum(past[-27:-24])},{"R":sum(past[-24:-21])}))
+    # The old and older inputs contribute only the historical revenue ratio.
+    paths=generation.compositions(ctx,point)
+    feasible={k:v for k,v in paths.items() if v["R"]>=known}
+    lo,hi=[known*(1+r) for r in (min(ratios),max(ratios))]
+    typical={k:v for k,v in feasible.items() if lo<=v["R"]<=hi}
+    pool={k:v for k,v in typical.items() if abs(v["O"]-point["O"])>1e-6}
+    rival=None
+    if pool:
+        # Prefer a reversal against last quarter at the same revenue.
+        def rank(k):
+            x=pool[k]
+            return ((x["O"]-last["O"])*(point["O"]-last["O"])<0,
+                    -abs(x["R"]-point["R"]),abs(x["O"]-point["O"]))
+        name=max(pool,key=rank)
+        pair={"analyst":point,name:pool[name]}
+        rival=dict(rule=name,forecast=pool[name],
+                   question=generation.discriminator("analyst",pair,last["R"]))
+    return dict(generated=len(paths),above_reported=len(feasible),historical_range=[lo,hi],
+                within_range=len(typical),rival=rival)
 
 
 def explore(request):
@@ -81,7 +115,7 @@ def explore(request):
                 months_seen=len(obs),reported_m=partial,completion_ratio=median(ratios),
                 completion_n=len(ratios),alternate_last_month_m=end,
                 remaining_m=rev-partial,drivers=ideas,bridge=bridge(last,now),
-                worlds=worlds,forecasts=forecasts,discriminator=test,next_question=next_question,
+                challenge=challenge(p,now,partial,ratios),worlds=worlds,forecasts=forecasts,discriminator=test,next_question=next_question,
                 claims=report.annual["hypotheses"],checks=cur["checks"],
                 inquiry=report.research["inquiry_v8"],steps=report.research["rechecks"],
                 sources=sorted({q.source for q in p.quarters}|set(p.history_sources.values())|

@@ -67,3 +67,15 @@
 - 回傳三種相對估值假設下的獲利變化門檻、前文 ID、候選路徑和材料摘要雜湊。公司映射固定，無法由此確認交易對手。僅在股鏡明確選用 --cli 時才將遮蔽文本送給模型。遮蔽不保證匿名。
 
 [股鏡 V6 方法、逐案回測與限制](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-semantic-v6/research/news_v6)
+
+## V7 開放問題與跨公司試算
+
+`POST /api/hypogen/v7/open` 接受 question 和 universe。前者可以只有問題或新聞全文，不用填公司代碼。後者是資料服務提供的同期 AnalystRequest 陣列，2 到 60 家，不允許重複公司和混用研究截止日。Desk 沿用分析員權限、來源白名單與請求大小上限。先對整批驗證才運算。資料由股鏡的歷史面板或使用者自己的同口徑來源提供，API 不查網路、不下單。
+
+[股鏡使用方式、原答與回測](https://github.com/ChiShengChen/tw-stock-radar/tree/research/open-news-v7/research/news_v7)。將股鏡 --request-only 的 JSON 匯入 Desk，點「分析問題與預期差」。Desk 展示每家公司的數字與查證條件。自然語言選擇與解釋由股鏡明確指定 --cli 後執行。未啟用模型時，API 對相同財報算出相同的基準試算，問題文字本身不會憑空改變財務參數。
+
+- 既有 analyst_core.analyze 串接 V1 多情境、V2 成本與量價拆解、V3 單季點估、證據查詢與 Desk 檢查。point、v2、previous 的順序為營收百萬元、毛利率百分數、營業利益百萬元、EPS 元。維持原有決策狀態。V1 同營收反例採 V1 自身的費用與稅後假設，不能視為 V3 只改毛利率的等式。
+- causal_research.bridge 分解前季至預估季的營利差，research_loop.seeds 建立量、價、成本、組合及費用的可推翻解釋。這是對預估的競爭性詮釋，缺數量與單價時無法分離兩者。
+- reasoning_lab.reason 枚舉營收、成本率和費用組合，找反例與下一個資訊需求。hypothesis_generation.discriminator 和 question 給出區分試算的中點及等權分割。沒有把未公告季報當作可回答的問題。
+- 額外 challenge 採 R4 compositions，以台幣歷史月營收重建兩年同期倍率，使用 Analyst 點估作中心。先剔除低於已公告合計的路徑，再比較過去末月比例全距內的競爭假說。範圍與個數不代表信賴區間或機率。此項是封卷後新增的獨立稽核，未向這輪 CLI 提供，也沒有更改首選。
+- 這裡重用既有研究函式，未套用限定美國申報日期的完整 research_loop.investigate 或以美元公司訓練的選模權重。完整提問、外部取證與確認合約仍需要額外來源。

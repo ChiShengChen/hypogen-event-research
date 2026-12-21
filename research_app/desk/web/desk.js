@@ -53,6 +53,22 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(input.question && Array.isArray(input.universe)){
+    const info=await api("hypogen/v7/open",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · "+info.candidates[0].as_of+" 截止，以下為情境試算，非查證結論";
+    for(const c of info.candidates){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.name+" · "+c.target+" · 營收 "+fmt(c.point[0])+" 百萬 · EPS "+fmt(c.point[3])+" 元";
+      const detail=document.createElement("span");
+      detail.textContent="毛利率 "+fmt(c.point[1])+"%，營業利益 "+fmt(c.point[2])+" 百萬。已公告 "+c.months_seen+" 個月，尚需 "+fmt(c.remaining_m)+" 百萬。"+
+        (c.alternate_last_month_m==null?"":"依過去 "+c.completion_n+" 季末月比例推估 "+fmt(c.alternate_last_month_m)+" 百萬。")+
+        (c.checks[0]?.check||"")+" "+(c.worlds?.counterexample?.test||"");
+      item.append(title,detail);view.append(item);
+    }
+    return;
+  }
   if(input.current && input.market){
     const v=await api("hypogen/v6/news",input);
     if(!key||raw!==$("gap-body").value)return;
