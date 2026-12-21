@@ -32,8 +32,8 @@ def baseline(hist, guide):
     )
 
 
-def validate(rows, multi):
-    if not isinstance(rows, list) or len(rows) != (3 if multi else 1):
+def validate(rows, multi, *, count=None):
+    if not isinstance(rows, list) or len(rows) != (count if count is not None else (3 if multi else 1)):
         raise ValueError("scenario count")
     for r in rows:
         if not isinstance(r, list) or len(r) != 5:
