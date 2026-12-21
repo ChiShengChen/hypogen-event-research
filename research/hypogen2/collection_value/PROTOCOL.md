@@ -1,6 +1,6 @@
 # Does collected material improve multi-stance hypotheses?
 
-Draft of 2026-12-22, before any event was chosen or any model call made. It is frozen, with events and code hashes, before the first generation.
+Drafted 2026-12-22 before any event was chosen; frozen with events and code hashes before the first collection. Collection and writing agents get their task as a file, as in `../native_first`. One agent runs the collector's three rounds for an event, so it knows its earlier rounds directly; the collector's gates are applied afterwards to its saved answers. One event was replaced before the freeze: the first software pick had a base quarter that only an aggregator reported, and might have reported after March.
 
 ## Question
 
