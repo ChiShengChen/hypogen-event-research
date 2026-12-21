@@ -105,3 +105,20 @@ def test_subtraction_remains_directional():
     from research_app import mechanism_math as m, receipt_generation_v2 as gen
     inputs={s:m.Input(symbol=s,label=s,unit='元',quote=s+s,kind='row') for s in 'AB'}
     assert gen._key(m.parse('SUM(A-B)',inputs)) != gen._key(m.parse('SUM(B-A)',inputs))
+
+def test_core_endpoint_rejects_equivalent_generation(tmp_path):
+    from fastapi.testclient import TestClient
+    from test_unified import Model
+    from test_receipt_inquiry import EVENT, REPORT, P
+    from research_app.adapters import Fixture
+    from research_app.api import create_app
+    from research_app.schema import Event
+    from research_app.store import Store
+    db=Store(tmp_path/'db')
+    rid=db.create(Event(event_text=EVENT,research_target=REPORT['target'],
+                        research_horizon=REPORT['horizon'],as_of='2025-01-01T00:00:00Z'),Fixture())['report_id']
+    duplicate={**P,'rules':[P['rules'][0],{'label':'交換次序','formula':'SUM(B+A)'}]}
+    with TestClient(create_app(db,Model({'proposal':duplicate,'gap':''}))) as client:
+        res=client.post(f'/reports/{rid}/revisions/1/forecast-translation/unified/receipts/generate',json={})
+        assert res.status_code==422
+        assert '等價' in res.json()['detail']
