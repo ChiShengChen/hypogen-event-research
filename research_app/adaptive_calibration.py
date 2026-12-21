@@ -238,9 +238,11 @@ def summary(store, rid, rev):
     groups = defaultdict(list)
     for case in cases:
         duplicate = case.source in sources or case.metric in metrics
-        sources.add(case.source)
-        metrics.add(case.metric)
         if not duplicate:
+            # Only included observations may reserve a source or metric. Otherwise
+            # an excluded duplicate can transitively suppress an independent row.
+            sources.add(case.source)
+            metrics.add(case.metric)
             rows.append(case)
             groups[case.route].append(case)
     result = _report(rows)

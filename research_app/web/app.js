@@ -451,7 +451,7 @@ function researchQuestion(row, tied) {
   const head = node("div", null, "auto-head");
   head.append(node("span", (tied ? "並列 " : "") + "第 " + row.rank + " 順位", "auto-rank"),
     node("span", row.stance + " · " + (axisLabels[row.axis] || row.axis), "auto-stance"),
-    node("span", row.action === "ask" ? "現在可查" : "等待揭露",
+    node("span", row.action === "ask" ? "擬立即查核" : "擬等待揭露",
       row.action === "ask" ? "badge" : "badge auto-wait"));
   item.append(head, node("h3", row.question));
   if (!row.audit) item.append(node("p", row.mechanism));
@@ -460,6 +460,10 @@ function researchQuestion(row, tied) {
     ["損益翻轉", row.profit_flip], ["查核指標", [row.scope, row.metric, row.period].join(" · ")],
     ["預定來源", row.source],
   ]));
+  if (row.public_lookup) {
+    const risk = row.public_lookup.risks?.length ? " 請留意：" + row.public_lookup.risks.join("、") + "可能不公開。" : "";
+    item.append(node("p", row.public_lookup.notice + risk, "small"));
+  }
   if (row.proxy) item.append(node("p", "這是代理指標，無法單獨判斷成因。", "small"));
   if (row.audit) item.append(discriminationCheck(row.audit));
   const contrast = node("details");
@@ -1433,8 +1437,8 @@ function renderReport(report, initialNote) {
     metric("增量營業利益", numberText(outputs.incremental_operating_profit, true), inputs.currency),
     metric("認列批量", numberText(inputs.lots), `批 · 損益兩平 ${numberText(outputs.break_even_lots)} 批`),
   ] : auto ? [
-    metric("研究問題", auto.selected.length, "題 · 依可查性與機制篩選"),
-    metric("現在可查", auto.selected.filter(row => row.action === "ask").length, "題"),
+    metric("研究問題", auto.selected.length, "題 · 模型評估機制與查核"),
+    metric("擬立即查核", auto.selected.filter(row => row.action === "ask").length, "題 · 可查性待核"),
     metric("財務試算", auto.finance.calculations.length, "項 · 依輸入資料"),
   ] : [
     metric("供應鏈公司", report.assessment?.supply_chain?.length || 0, "家"),

@@ -78,6 +78,32 @@ def _counts(text):
     }
 
 
+# Only a comparison explicitly framed as a hypothetical falsifier is exempt.
+# The numeric matcher handles all other fields as observed claims, including
+# equals-zero and language such as "the actual result".
+_SUPPLY_ZERO_COMPARISON = re.compile(
+    r"(?:<=|>=|!=|[<>=≤≥]|高於|低於|大於|小於|等於|不超過|超過)\s*(?:0(?:\.0+)?\s*(?:" + auto_questions._UNIT + r")|百分之零)", re.I
+)
+_SUPPLY_CONDITIONAL = re.compile(r"若|如果|假設|假定|倘若")
+_SUPPLY_FACT = re.compile(r"實際|事實|上季|去年|歷史|已(?:經)?(?:發生|認列|實現)|但|然而|不過")
+
+
+def _conditional_flip_text(text):
+    """Strip zero from explicit hypothetical comparisons, never observed facts."""
+    parts = re.split(r"([。；;！？!?])", text)
+    for i in range(0, len(parts), 2):
+        clause = parts[i]
+        def replace_bound(match):
+            prefix = clause[:match.start()]
+            if not prefix.strip():
+                return "假設的零比較界線"
+            condition = list(_SUPPLY_CONDITIONAL.finditer(prefix))
+            if not condition or _SUPPLY_FACT.search(prefix[condition[-1].end():]):
+                return match.group(0)
+            return "假設的零比較界線"
+        parts[i] = _SUPPLY_ZERO_COMPARISON.sub(replace_bound, clause)
+    return "".join(parts)
+
 def screen(row, data):
     refs = row["evidence_ids"]
     quotes = {e["id"]: e["quote"] for e in data["evidence"]}
@@ -97,10 +123,17 @@ def screen(row, data):
     for c in data["supply"]["capacity"]:
         if bool(c["evidence_ids"]) == bool(refs) and set(c["evidence_ids"]) <= set(refs):
             base += " " + c["formula"] + f' 缺口 {c["unmet"]} {c["unit"]}'
-    text = " ".join(v for v in row.values() if isinstance(v, str))
-    candidate_numbers = auto_questions.quantities(text)
+    text = " ".join(_conditional_flip_text(v) if key == "flip" else v
+                    for key, v in row.items() if isinstance(v, str))
+    candidate_numbers = auto_questions.quantities(text, exempt_zero_boundaries=False)
     if any(unit == "invalid double sign" for _, unit in candidate_numbers):
         return "金額符號有歧義"
+    if any(unit == "invalid fraction" for _, unit in candidate_numbers):
+        return "分數無效或超出數字長度限制"
+    if any(unit == "invalid chinese amount" for _, unit in candidate_numbers):
+        return "中文金額寫法不明確，請改用明確數字"
+    if any(unit == "invalid chinese percent" for _, unit in candidate_numbers):
+        return "中文百分比寫法不明確，請改用明確數字"
     if candidate_numbers - auto_questions.quantities(base, basis=True):
         return "金額或比率缺乏對照"
     if _counts(text) - _counts(base):
