@@ -89,3 +89,69 @@ def test_endpoint_returns_the_whole_brief_and_refuses_the_offline_fixture(tmp_pa
     assert got.status_code == 200 and got.json()["brief"]["thesis"] == LONG
     assert got.json()["verified_sources"] is False
     assert TestClient(create_app(object(), LinkedFixture())).post("/events/deep", json=body).status_code == 422
+
+
+class Searching(Saved):
+    """Three rounds of one admissible source each, then the saved brief."""
+
+    def __init__(self, raw, fail_from=99):
+        super().__init__(raw)
+        self.rounds, self.fail_from = 0, fail_from
+
+    def search(self, schema, instruction, context):
+        from research_app.adapters import AdapterError
+
+        self.rounds += 1
+        if self.rounds >= self.fail_from:
+            raise AdapterError("offline")
+        url = f"https://issuer.test/{self.rounds}"
+        rows = [dict(url=url, published_on="2026-12-01", summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
+        return schema(sources=rows, gaps=[]), [{"results": [{"url": url}]}]
+
+
+def collected(tmp_path, engine, **extra):
+    from fastapi.testclient import TestClient
+    from research_app.api import create_app
+    from research_app.store import Store
+
+    body = {"text": "Acme Announces Supply Partnership", "public_domains": ["issuer.test"], **extra}
+    return TestClient(create_app(Store(tmp_path / "deep.db"), engine)).post("/events/deep", json=body)
+
+
+def test_collected_sources_reach_the_brief_under_citable_ids(tmp_path):
+    engine = Searching(brief(facts="訂單金額 2.5 億美元 [E2]。", gaps="見 [E9]。"))
+    got = collected(tmp_path, engine).json()
+    assert [e["id"] for e in engine.data["evidence"]] == ["E1", "E2", "E3"]
+    assert got["verified_sources"] and got["search"]["accepted"] == 3 and got["search"]["calls"] == 3
+    assert [s["source"] for s in got["sources"]] == [f"https://issuer.test/{n}" for n in (1, 2, 3)]
+    assert [(x["kind"], x["text"]) for x in got["audit"]["open"]] == [("citation", "E9")]
+    assert got["audit"]["unused_evidence"] == ["E1", "E3"]
+    assert "[E2] https://issuer.test/2（2026-12-01，搜尋摘要，須回查原文）" in got["markdown"]
+
+
+def test_a_failed_search_still_gives_a_brief_and_says_so(tmp_path):
+    got = collected(tmp_path, Searching(brief(), fail_from=1))
+    assert got.status_code == 200 and got.json()["search"]["status"] == "failed" and not got.json()["verified_sources"]
+    assert "補查未完成" in got.json()["markdown"]
+
+
+def test_an_engine_without_search_says_the_material_is_missing(tmp_path):
+    got = collected(tmp_path, Saved(brief())).json()
+    assert got["search"]["status"] == "unavailable" and got["brief"]["thesis"]
+
+
+def test_nothing_is_searched_without_domains_and_industry_is_refused_with_them(tmp_path):
+    engine = Searching(brief())
+    assert collected(tmp_path, engine, public_domains=[]).json()["search"] is None and engine.rounds == 0
+    assert collected(tmp_path, engine, industry=True).status_code == 422 and engine.rounds == 0
+
+
+def test_calling_something_an_inference_does_not_account_for_its_figures():
+    audit = db.generate(report(), Saved(brief(thesis="【推論】合約金額 77 億美元，所以需求已確定。")))["audit"]
+    assert [x["text"] for x in audit["open"]] == ["77 億美元"] and "【推論】" in db.PROMPT
+
+
+def test_a_quoted_chinese_phrase_is_not_taken_for_an_english_quotation():
+    text = "解釋「Acme 稼動不足，以優惠條件換客戶出資」與「Acme signed a ten-year supply deal」。"
+    audit = db.generate(report(), Saved(brief(rivals=text)))["audit"]
+    assert [(x["kind"], x["text"]) for x in audit["open"]] == [("quotation", "Acme signed a ten-year supply deal")]

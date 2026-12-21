@@ -198,16 +198,26 @@ def create_app(store=None, adapter=None):
 
     @app.post("/events/deep")
     def deep_create(payload: AutoInput, engine=Depends(generator)):
-        """One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored."""
+        """One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored.
+
+        With ``public_domains`` the public text is first sent through the three collection rounds.
+        """
         from . import deep_brief
         from .research import build_context
         try:
             if not hasattr(engine, "_generate"):
                 raise ValueError("長篇假說需要 codex 或 live 模式。")
+            if payload.industry and payload.public_domains:
+                raise ValueError("長篇假說的資料蒐集已含供應鏈，不需另開產業關係選項。")
             event = to_event(payload)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
-        return deep_brief.generate(build_context(event), engine)
+        search = None
+        if payload.public_domains:
+            from .supply_search import enrich
+            # A failed or unavailable search still leaves a brief; its status is in the answer.
+            event, search = enrich(storage(), event, engine, live_now=True)
+        return deep_brief.generate(build_context(event), engine, search=search)
 
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,
