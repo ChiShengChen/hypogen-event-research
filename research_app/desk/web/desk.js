@@ -53,6 +53,30 @@ $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
   const input=JSON.parse(raw);
+  if(input.factor && Array.isArray(input.candidates) && input.observed){
+    const info=await api("hypogen/v9/event",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · "+info.as_of+" 截止。"+info.convention;
+    if(!info.cards.length)view.textContent+=" "+info.text;
+    for(const c of info.cards){
+      const item=document.createElement("details"),title=document.createElement("summary");
+      const body=document.createElement("p"),lines=c.thesis.split("\n");
+      title.textContent=lines.slice(0,2).join("　");
+      body.textContent=lines.slice(2).join(" ");
+      item.append(title,body);
+      for(const r of c.transmission||[]){
+        const row=document.createElement("div");
+        row.textContent="影響 "+r.affected_pct+"%　"+c.metric+" "+[...new Set(r.range_m.map(x=>fmt(x/100)))].join(" 至 ")+" 億元";
+        item.append(row);
+      }
+      const sources=document.createElement("p");
+      sources.textContent="查證來源　"+[...new Set(Object.values(c.evidence).flat().map(r=>new URL(r.url).hostname))].join("、");
+      item.append(sources);
+      view.append(item);
+    }
+    return;
+  }
   if(input.panel && input.driver){
     const info=await api("hypogen/v8/event",input);
     if(!key||raw!==$("gap-body").value)return;
