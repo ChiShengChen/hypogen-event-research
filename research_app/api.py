@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from . import analyst_followup
-from . import news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api
+from . import news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api, news_v19_api
 from . import analyst_core, analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
@@ -125,6 +125,7 @@ def create_app(store=None, adapter=None):
 
     app.post(news_v17_api.PATH, tags=["Hypogen Core"])(news_v17_api.forecast)
     app.post(news_v18_api.PATH, tags=["Hypogen Core"])(news_v18_api.forecast)
+    app.post(news_v19_api.PATH, tags=["Hypogen Core"])(news_v19_api.forecast)
     app.post(news_v16_api.PATH, tags=["Hypogen Core"])(news_v16_api.forecast)
     app.post(news_v15_api.PATH, tags=["Hypogen Core"])(news_v15_api.forecast)
     app.post(news_v14_api.PATH, tags=["Hypogen Core"])(news_v14_api.forecast)
