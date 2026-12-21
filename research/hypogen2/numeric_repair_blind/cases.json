@@ -1,0 +1,292 @@
+[
+  {
+    "id": "T01",
+    "family": "threshold",
+    "input": {
+      "text": "營收高於1,000億元",
+      "value": "1000"
+    },
+    "truth": "gt"
+  },
+  {
+    "id": "T02",
+    "family": "threshold",
+    "input": {
+      "text": "營收高於1,000億元",
+      "value": "1"
+    },
+    "truth": null
+  },
+  {
+    "id": "T03",
+    "family": "threshold",
+    "input": {
+      "text": "毛利低於 12,500 元",
+      "value": "12500"
+    },
+    "truth": "lt"
+  },
+  {
+    "id": "T04",
+    "family": "threshold",
+    "input": {
+      "text": "營收不低於 1,250 元",
+      "value": "1250"
+    },
+    "truth": "ge"
+  },
+  {
+    "id": "T05",
+    "family": "threshold",
+    "input": {
+      "text": "營收高於1,00元",
+      "value": "1"
+    },
+    "truth": null
+  },
+  {
+    "id": "T06",
+    "family": "threshold",
+    "input": {
+      "text": "營收高於100元",
+      "value": "100"
+    },
+    "truth": "gt"
+  },
+  {
+    "id": "T07",
+    "family": "percent",
+    "input": {
+      "text": "成長5%-10%"
+    },
+    "truth": [
+      "10",
+      "5"
+    ]
+  },
+  {
+    "id": "T08",
+    "family": "percent",
+    "input": {
+      "text": "年減5%至10%"
+    },
+    "truth": [
+      "-10",
+      "-5"
+    ]
+  },
+  {
+    "id": "T09",
+    "family": "percent",
+    "input": {
+      "text": "營收下跌2%-8%"
+    },
+    "truth": [
+      "-2",
+      "-8"
+    ]
+  },
+  {
+    "id": "T10",
+    "family": "percent",
+    "input": {
+      "text": "營收變化-5%至+10%"
+    },
+    "truth": [
+      "-5",
+      "10"
+    ]
+  },
+  {
+    "id": "T11",
+    "family": "percent",
+    "input": {
+      "text": "營收增長1e3%"
+    },
+    "truth": []
+  },
+  {
+    "id": "T12",
+    "family": "percent",
+    "input": {
+      "text": "營收成長15%"
+    },
+    "truth": [
+      "15"
+    ]
+  },
+  {
+    "id": "T13",
+    "family": "signed",
+    "input": {
+      "text": "-EUR 1,200",
+      "value": "1200"
+    },
+    "truth": [
+      false,
+      true
+    ]
+  },
+  {
+    "id": "T14",
+    "family": "signed",
+    "input": {
+      "text": "-JPY 1,200",
+      "value": "1200"
+    },
+    "truth": [
+      false,
+      true
+    ]
+  },
+  {
+    "id": "T15",
+    "family": "signed",
+    "input": {
+      "text": "-韓元1,200",
+      "value": "1200"
+    },
+    "truth": [
+      false,
+      true
+    ]
+  },
+  {
+    "id": "T16",
+    "family": "signed",
+    "input": {
+      "text": "-港元1,200",
+      "value": "1200"
+    },
+    "truth": [
+      false,
+      true
+    ]
+  },
+  {
+    "id": "T17",
+    "family": "signed",
+    "input": {
+      "text": "成長5%-10%",
+      "value": "10"
+    },
+    "truth": [
+      false,
+      false
+    ]
+  },
+  {
+    "id": "T18",
+    "family": "signed",
+    "input": {
+      "text": "USD 1,200",
+      "value": "1200"
+    },
+    "truth": [
+      true,
+      false
+    ]
+  },
+  {
+    "id": "T19",
+    "family": "routing",
+    "input": {
+      "text": "客運量增加是否足以抵銷貨運下滑？"
+    },
+    "truth": "客運量"
+  },
+  {
+    "id": "T20",
+    "family": "routing",
+    "input": {
+      "text": "貨物稅下降銷量增加嗎？"
+    },
+    "truth": "銷量"
+  },
+  {
+    "id": "T21",
+    "family": "routing",
+    "input": {
+      "text": "燃油成本上升是否由貨運附加費轉嫁？"
+    },
+    "truth": "燃油費用"
+  },
+  {
+    "id": "T22",
+    "family": "routing",
+    "input": {
+      "text": "本季貨運載運量是否增加？"
+    },
+    "truth": null
+  },
+  {
+    "id": "T23",
+    "family": "routing",
+    "input": {
+      "text": "載運量增加多少？"
+    },
+    "truth": null
+  },
+  {
+    "id": "T24",
+    "family": "routing",
+    "input": {
+      "text": "客運量增加多少？"
+    },
+    "truth": "客運量"
+  },
+  {
+    "id": "T25",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為3–5小時。",
+      "value": "5"
+    },
+    "truth": false
+  },
+  {
+    "id": "T26",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為3—5小時。",
+      "value": "5"
+    },
+    "truth": false
+  },
+  {
+    "id": "T27",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為3～5小時。",
+      "value": "5"
+    },
+    "truth": false
+  },
+  {
+    "id": "T28",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為3或5小時。",
+      "value": "5"
+    },
+    "truth": false
+  },
+  {
+    "id": "T29",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為三小時至五小時。",
+      "value": "5"
+    },
+    "truth": false
+  },
+  {
+    "id": "T30",
+    "family": "duration",
+    "input": {
+      "text": "使用期限為五小時。",
+      "value": "5"
+    },
+    "truth": true
+  }
+]

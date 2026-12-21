@@ -1,0 +1,934 @@
+[
+  {
+    "id": "D04-0",
+    "row": {
+      "stance": "續訂提價",
+      "axis": "timing",
+      "driver": "美國舊戶換價時點。公告費率可代理應收，折扣與退款會使實收偏離。",
+      "metric": "續訂月費較公告前變動（美元）",
+      "scope": "美國Individual直訂舊戶",
+      "period": "2024年9月對5月",
+      "source": "Spotify美國官網調價說明及存檔",
+      "baseline": "未調價則按5月費率續訂",
+      "question": "舊戶到9月已須多付嗎？",
+      "counter_question": "新價會否只適用新客？",
+      "mechanism": "舊戶換價",
+      "rival": "舊價保留",
+      "expected": ">0美元",
+      "alternative": "≤0美元",
+      "update": "上修舊戶當季增收",
+      "alternative_update": "剔除9月舊戶溢價",
+      "profit_flip": "相對舊價，已換價留戶月數×每月實收增額＞流失戶原貢獻毛利＋新增成本才增利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "low",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Spotify 營運判斷的假說。",
+      "target": "Spotify",
+      "as_of": "2024-06-03T23:59:59+00:00",
+      "horizon": "2024-11-30",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-prices-in-the-us/",
+          "quote": "Spotify 公布美國 Premium 訂閱新月費，Individual 11.99 美元、Duo 16.99、Family 19.99、Student 5.99。公告適用範圍為美國。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2024-06-03T23:59:59+00:00",
+          "obtained_at": "2024-06-03T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "新價轉入當季認列收入有限，單戶成本穩定下毛利延續",
+          "baseline": "維持舊價時均價延續首季水準",
+          "prediction": "全球均價按披露精度與首季持平",
+          "falsifier": "同口徑全球均價較首季升或降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "美國加價被其他市場均價下降抵銷。",
+          "discriminator": "看美國每戶實收，低覆蓋時近乎持平，抵銷時上升。",
+          "flip": "較舊價，續訂增收＝流失毛利與增支則損益持平。",
+          "check_now": "核對適用地區，公告未列美國戶數權重。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "月費按期認列，增收超過新增成本則毛利增",
+          "baseline": "美國沿用舊價",
+          "prediction": "全球固定匯率每戶月收入＞上年同季",
+          "falsifier": "同口徑每戶月收入持平或年減",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "其他市場轉向高價方案。",
+          "discriminator": "看美國同方案續訂實收，新價傳導則升，海外組合說則平。",
+          "flip": "較舊價，留戶增收＞流失毛利與增支才增利。",
+          "check_now": "核對美國各方案新月費，缺舊價及換價比。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D04-1",
+    "row": {
+      "stance": "付費成長承壓",
+      "axis": "volume",
+      "driver": "以全球淨增戶代理美國續訂流失，海外拉新及促銷也會改變淨增戶。",
+      "metric": "季淨增戶數年差（萬戶）",
+      "scope": "全球Premium",
+      "period": "2024第三季對上年同季",
+      "source": "Spotify第三季股東信訂戶表",
+      "baseline": "舊價下淨增戶延續去年同期",
+      "question": "換價後付費戶淨增會放慢嗎？",
+      "counter_question": "新客能否補足流失？",
+      "mechanism": "退訂拖慢淨增",
+      "rival": "拉新補足缺口",
+      "expected": "<0萬戶",
+      "alternative": "≥0萬戶",
+      "update": "下修付費戶基數",
+      "alternative_update": "保留原戶數成長假設",
+      "profit_flip": "相對舊價，少掉的付費戶月數×原每戶月貢獻＞留戶增收扣新增成本則減利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "low",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Spotify 營運判斷的假說。",
+      "target": "Spotify",
+      "as_of": "2024-06-03T23:59:59+00:00",
+      "horizon": "2024-11-30",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://newsroom.spotify.com/2024-06-03/adjusting-spotify-premium-prices-in-the-us/",
+          "quote": "Spotify 公布美國 Premium 訂閱新月費，Individual 11.99 美元、Duo 16.99、Family 19.99、Student 5.99。公告適用範圍為美國。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2024-06-03T23:59:59+00:00",
+          "obtained_at": "2024-06-03T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "新價轉入當季認列收入有限，單戶成本穩定下毛利延續",
+          "baseline": "維持舊價時均價延續首季水準",
+          "prediction": "全球均價按披露精度與首季持平",
+          "falsifier": "同口徑全球均價較首季升或降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "美國加價被其他市場均價下降抵銷。",
+          "discriminator": "看美國每戶實收，低覆蓋時近乎持平，抵銷時上升。",
+          "flip": "較舊價，續訂增收＝流失毛利與增支則損益持平。",
+          "check_now": "核對適用地區，公告未列美國戶數權重。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "月費按期認列，增收超過新增成本則毛利增",
+          "baseline": "美國沿用舊價",
+          "prediction": "全球固定匯率每戶月收入＞上年同季",
+          "falsifier": "同口徑每戶月收入持平或年減",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "其他市場轉向高價方案。",
+          "discriminator": "看美國同方案續訂實收，新價傳導則升，海外組合說則平。",
+          "flip": "較舊價，留戶增收＞流失毛利與增支才增利。",
+          "check_now": "核對美國各方案新月費，缺舊價及換價比。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D06-0",
+    "row": {
+      "stance": "升級增收",
+      "axis": "mix",
+      "driver": "以季訂閱收入除以期初末平均付費戶，代理升級變現。地域組合、匯率與原方案調價也會推動均收。",
+      "metric": "每戶季訂閱收入年差（美元）",
+      "scope": "全球平均付費戶",
+      "period": "2023第二季對上年同季",
+      "source": "Duolingo第二季股東信",
+      "baseline": "未推Max則每戶收入年比持平",
+      "question": "升級溢價能拉高已認列均收嗎？",
+      "counter_question": "訂閱增收會否全靠戶數？",
+      "mechanism": "高價層占比提高",
+      "rival": "原價擴戶",
+      "expected": ">0美元",
+      "alternative": "≤0美元",
+      "update": "提高每戶變現假設",
+      "alternative_update": "暫不計整體均收增益",
+      "profit_flip": "相對舊方案，升級戶數×當季每戶已認列差價＞新增AI與其他服務成本才增利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "low",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Duolingo 營運判斷的假說。",
+      "target": "Duolingo",
+      "as_of": "2023-03-14T23:59:59+00:00",
+      "horizon": "2023-09-10",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://investors.duolingo.com/news-releases/news-release-details/duolingo-max-shows-future-ai-education",
+          "quote": "Duolingo 推出較高價的 Max 訂閱層級，首波在美國等部分市場的 iOS 提供。功能包括 AI 解釋答錯原因及角色對話練習。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2023-03-14T23:59:59+00:00",
+          "obtained_at": "2023-03-14T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "低占比升級差額分期認列，對整體每戶收入影響有限",
+          "baseline": "未推出時每戶訂閱收入年比持平",
+          "prediction": "每戶訂閱營收取至美分年比持平",
+          "falsifier": "同算法及精度下年比升或降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "大量升級被低價市場新增戶稀釋。",
+          "discriminator": "看首波市場Max付費占比，原說低，稀釋說高。",
+          "flip": "較未推出，認列溢價＝增量成本則持平，低於則減利。",
+          "check_now": "核對首波限區及平台，覆蓋範圍不等於採用率。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "高頻互動拉低整體毛利率",
+          "baseline": "無Max則延續原毛利率",
+          "prediction": "合併毛利率低於上年同期",
+          "falsifier": "同口徑毛利率持平或上升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "原方案的服務成本上升。",
+          "discriminator": "看未上線市場每戶服務成本，Max說持平，原方案說上升。",
+          "flip": "較無Max，新增推論費＞同期認列溢價則減利。",
+          "check_now": "查對話及解題功能，缺使用量、費率與列帳科目。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "升級差價按期認列並帶來增量毛利",
+          "baseline": "舊戶續用原方案",
+          "prediction": "全球每付費戶季訂閱收入＞上年同季",
+          "falsifier": "同口徑每戶收入持平或年減",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "較高單價市場的付費戶占比上升。",
+          "discriminator": "看首波市場同平台舊客均收，升級則升，地域重配則平。",
+          "flip": "較未推出，認列溢價＞新增AI及服務成本則增利。",
+          "check_now": "核對高價層及首波平台，公告未列升級率。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "高價差額按期認列，拉高每戶訂閱收入",
+          "baseline": "未推則原方案組合延續",
+          "prediction": "全球每付費戶季訂閱收入年增",
+          "falsifier": "同口徑每戶季收入年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "原方案實收價格提高。",
+          "discriminator": "看原方案同市場實收，純升級時持平，原方案調價時上升。",
+          "flip": "較未推出，升級增收＞新增服務成本才增利。",
+          "check_now": "核對首波市場與平台，缺付費戶分布及價差。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D06-1",
+    "row": {
+      "stance": "互動成本上升",
+      "axis": "unit_cost",
+      "driver": "季營收成本除以季平均月活用戶，代理服務強度。原方案成本、平台抽成與付費滲透率均會混淆。",
+      "metric": "每月活用戶季營收成本年差（美元）",
+      "scope": "全球合併",
+      "period": "2023第二季對上年同季",
+      "source": "Duolingo第二季財報營運數據",
+      "baseline": "未推Max則成本隨月活同比例變動",
+      "question": "AI對話與解題會推高單戶成本嗎？",
+      "counter_question": "成本增加僅因用戶變多嗎？",
+      "mechanism": "互動增加推論費",
+      "rival": "用戶規模擴張",
+      "expected": ">0美元",
+      "alternative": "≤0美元",
+      "update": "上修單戶服務成本",
+      "alternative_update": "維持原單戶成本預算",
+      "profit_flip": "相對未推出，新增互動次數×每次推論費＋其他增支＞當季已認列溢價及新增付費貢獻則減利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "medium",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Duolingo 營運判斷的假說。",
+      "target": "Duolingo",
+      "as_of": "2023-03-14T23:59:59+00:00",
+      "horizon": "2023-09-10",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://investors.duolingo.com/news-releases/news-release-details/duolingo-max-shows-future-ai-education",
+          "quote": "Duolingo 推出較高價的 Max 訂閱層級，首波在美國等部分市場的 iOS 提供。功能包括 AI 解釋答錯原因及角色對話練習。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2023-03-14T23:59:59+00:00",
+          "obtained_at": "2023-03-14T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "低占比升級差額分期認列，對整體每戶收入影響有限",
+          "baseline": "未推出時每戶訂閱收入年比持平",
+          "prediction": "每戶訂閱營收取至美分年比持平",
+          "falsifier": "同算法及精度下年比升或降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "大量升級被低價市場新增戶稀釋。",
+          "discriminator": "看首波市場Max付費占比，原說低，稀釋說高。",
+          "flip": "較未推出，認列溢價＝增量成本則持平，低於則減利。",
+          "check_now": "核對首波限區及平台，覆蓋範圍不等於採用率。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "高頻互動拉低整體毛利率",
+          "baseline": "無Max則延續原毛利率",
+          "prediction": "合併毛利率低於上年同期",
+          "falsifier": "同口徑毛利率持平或上升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "原方案的服務成本上升。",
+          "discriminator": "看未上線市場每戶服務成本，Max說持平，原方案說上升。",
+          "flip": "較無Max，新增推論費＞同期認列溢價則減利。",
+          "check_now": "查對話及解題功能，缺使用量、費率與列帳科目。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "升級差價按期認列並帶來增量毛利",
+          "baseline": "舊戶續用原方案",
+          "prediction": "全球每付費戶季訂閱收入＞上年同季",
+          "falsifier": "同口徑每戶收入持平或年減",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "較高單價市場的付費戶占比上升。",
+          "discriminator": "看首波市場同平台舊客均收，升級則升，地域重配則平。",
+          "flip": "較未推出，認列溢價＞新增AI及服務成本則增利。",
+          "check_now": "核對高價層及首波平台，公告未列升級率。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "高價差額按期認列，拉高每戶訂閱收入",
+          "baseline": "未推則原方案組合延續",
+          "prediction": "全球每付費戶季訂閱收入年增",
+          "falsifier": "同口徑每戶季收入年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "原方案實收價格提高。",
+          "discriminator": "看原方案同市場實收，純升級時持平，原方案調價時上升。",
+          "flip": "較未推出，升級增收＞新增服務成本才增利。",
+          "check_now": "核對首波市場與平台，缺付費戶分布及價差。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D10-0",
+    "row": {
+      "stance": "通路去庫",
+      "axis": "volume",
+      "driver": "經銷端新機庫存變化代理出貨與零售落差，單一機型可能受季節備貨與跨區調撥影響。",
+      "metric": "季末經銷新機庫存季差（台）",
+      "scope": "北美大型拖拉機",
+      "period": "FY25第二季末對首季末",
+      "source": "Deere第二季業績簡報通路資料",
+      "baseline": "按零售補貨則庫存不變",
+      "question": "經銷商仍以庫存滿足零售嗎？",
+      "counter_question": "少訂貨是否全因終端需求弱？",
+      "mechanism": "出貨低於零售",
+      "rival": "需求弱但同步補貨",
+      "expected": "<0台",
+      "alternative": "≥0台",
+      "update": "計入額外去庫拖累",
+      "alternative_update": "移除該機型去庫折減",
+      "profit_flip": "相對按零售補貨，少出貨台數×每台原貢獻毛利＞可省費用與組合增益則減利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "medium",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Deere 營運判斷的假說。",
+      "target": "Deere",
+      "as_of": "2025-02-13T23:59:59+00:00",
+      "horizon": "2025-08-12",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://www.deere.com/assets/pdfs/common/news/deere-1q25-earnings-release.pdf#page=1",
+          "quote": "Deere 第一季淨利 8.69 億美元，去年同期為 17.51 億。公司持續調整新舊設備通路庫存；生產與精準農業部門營業利益從 10.45 億降至 3.38 億，出貨量及組合的負面影響最大。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2025-02-13T23:59:59+00:00",
+          "obtained_at": "2025-02-13T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "出貨減少及組合不利持續壓低部門毛利",
+          "baseline": "無新增調整時延續首季年減趨勢",
+          "prediction": "該部門營業利益較上年同期下降",
+          "falsifier": "同部門同季營業利益年比持平或上升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "售價走低使營益縮水。",
+          "discriminator": "看部門量與組合貢獻，去庫則負，純降價則持平。",
+          "flip": "較按終端需求補貨，少出貨毛利＞可省費用則減利。",
+          "check_now": "核對首季部門營益降幅及量與組合排序。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "出貨減少使生產與精準農業部門貢獻毛利流失",
+          "baseline": "不去庫存則按終端銷量補貨",
+          "prediction": "該部門量與組合年變動貢獻為負",
+          "falsifier": "同口徑貢獻為零或正",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "終端需求轉弱，經銷商同步少訂。",
+          "discriminator": "看經銷庫存，主動去庫則降，按需求補貨則平。",
+          "flip": "較按終端銷量補貨，少出貨毛利＞組合增益及節費則減利。",
+          "check_now": "核對通路調整與部門量組拖累，缺終端銷量。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "補貨增加認列銷量，回補部門營業利益",
+          "baseline": "首季出貨拖累延續",
+          "prediction": "次季年變動貢獻高於首季同口徑值",
+          "falsifier": "次季同口徑貢獻持平或更低",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "高毛利機型占比提高。",
+          "discriminator": "看同部門出貨量年減幅，補貨則收窄，純組合改善則不變。",
+          "flip": "較持續去庫，補貨貢獻毛利＞新增費用才增利。",
+          "check_now": "查首季部門營益及最大拖累項，缺量與組合分額。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "出貨回穩縮小營益年減額",
+          "baseline": "原去庫速度延續，拖累不減",
+          "prediction": "該部門量與組合年比貢獻額高於首季",
+          "falsifier": "同部門年比貢獻額較首季持平或更低",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "零售需求回升而去庫速度未變。",
+          "discriminator": "看通路庫存減幅，去庫放緩則縮小，純需求回升則持平。",
+          "flip": "較原去庫速度，少減出貨所保毛利＞新增費用則增利。",
+          "check_now": "查首季庫存調整說明，未列去庫速度及貢獻金額。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D10-1",
+    "row": {
+      "stance": "售價承壓",
+      "axis": "price",
+      "driver": "分離實現售價對部門營業利益的貢獻，避免把量與組合變動當作價格變動。",
+      "metric": "實現售價對營益年變動貢獻（百萬美元）",
+      "scope": "生產與精準農業部門",
+      "period": "FY25第二季對上年同季",
+      "source": "Deere第二季部門營益變動表",
+      "baseline": "無額外讓價則同品售價年比持平",
+      "question": "去庫期間是否還有降價損失？",
+      "counter_question": "拖累會否只在量與機型組合？",
+      "mechanism": "讓價侵蝕毛利",
+      "rival": "量組拖累而價格守穩",
+      "expected": "<0百萬美元",
+      "alternative": "≥0百萬美元",
+      "update": "下修每台實現售價",
+      "alternative_update": "撤除降價損失假設",
+      "profit_flip": "相對維持原價，讓價促成的新增出貨貢獻＞原可售台數×單台折讓＋新增費用才增利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": false,
+      "effort": "low",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 Deere 營運判斷的假說。",
+      "target": "Deere",
+      "as_of": "2025-02-13T23:59:59+00:00",
+      "horizon": "2025-08-12",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://www.deere.com/assets/pdfs/common/news/deere-1q25-earnings-release.pdf#page=1",
+          "quote": "Deere 第一季淨利 8.69 億美元，去年同期為 17.51 億。公司持續調整新舊設備通路庫存；生產與精準農業部門營業利益從 10.45 億降至 3.38 億，出貨量及組合的負面影響最大。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2025-02-13T23:59:59+00:00",
+          "obtained_at": "2025-02-13T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "出貨減少及組合不利持續壓低部門毛利",
+          "baseline": "無新增調整時延續首季年減趨勢",
+          "prediction": "該部門營業利益較上年同期下降",
+          "falsifier": "同部門同季營業利益年比持平或上升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "售價走低使營益縮水。",
+          "discriminator": "看部門量與組合貢獻，去庫則負，純降價則持平。",
+          "flip": "較按終端需求補貨，少出貨毛利＞可省費用則減利。",
+          "check_now": "核對首季部門營益降幅及量與組合排序。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "出貨減少使生產與精準農業部門貢獻毛利流失",
+          "baseline": "不去庫存則按終端銷量補貨",
+          "prediction": "該部門量與組合年變動貢獻為負",
+          "falsifier": "同口徑貢獻為零或正",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "終端需求轉弱，經銷商同步少訂。",
+          "discriminator": "看經銷庫存，主動去庫則降，按需求補貨則平。",
+          "flip": "較按終端銷量補貨，少出貨毛利＞組合增益及節費則減利。",
+          "check_now": "核對通路調整與部門量組拖累，缺終端銷量。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "補貨增加認列銷量，回補部門營業利益",
+          "baseline": "首季出貨拖累延續",
+          "prediction": "次季年變動貢獻高於首季同口徑值",
+          "falsifier": "次季同口徑貢獻持平或更低",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "高毛利機型占比提高。",
+          "discriminator": "看同部門出貨量年減幅，補貨則收窄，純組合改善則不變。",
+          "flip": "較持續去庫，補貨貢獻毛利＞新增費用才增利。",
+          "check_now": "查首季部門營益及最大拖累項，缺量與組合分額。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "出貨回穩縮小營益年減額",
+          "baseline": "原去庫速度延續，拖累不減",
+          "prediction": "該部門量與組合年比貢獻額高於首季",
+          "falsifier": "同部門年比貢獻額較首季持平或更低",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "零售需求回升而去庫速度未變。",
+          "discriminator": "看通路庫存減幅，去庫放緩則縮小，純需求回升則持平。",
+          "flip": "較原去庫速度，少減出貨所保毛利＞新增費用則增利。",
+          "check_now": "查首季庫存調整說明，未列去庫速度及貢獻金額。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D12-0",
+    "row": {
+      "stance": "增件攤薄固定費",
+      "axis": "fixed_cost",
+      "driver": "以同類出口日均件量代理網路利用率，航線重配與運能擴張會改變固定成本分攤。",
+      "metric": "日均件量年差（千件／日）",
+      "scope": "Federal Express國際出口優先件",
+      "period": "FY25第四季對上年同季",
+      "source": "FedEx第四季營運統計表",
+      "baseline": "件量與運能不變則單件固定費持平",
+      "question": "同類出口件能否增量分攤固定費？",
+      "counter_question": "改善是否只靠每件多收？",
+      "mechanism": "既有運能增件",
+      "rival": "純收益率改善",
+      "expected": ">0千件／日",
+      "alternative": "≤0千件／日",
+      "update": "提高運能利用率假設",
+      "alternative_update": "剔除該類增件效益",
+      "profit_flip": "相對件量不增，新增件數×每件收入扣變動費後的貢獻＞新增班次及其他固定費才增利。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "low",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 FedEx 營運判斷的假說。",
+      "target": "FedEx",
+      "as_of": "2025-03-20T23:59:59+00:00",
+      "horizon": "2025-09-16",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://newsroom.fedex.com/newsroom/global-english/fedex-reports-third-quarter-diluted-eps-of-3-76-and-adjusted-diluted-eps-of-4-51",
+          "quote": "FedEx FY25 Q3 公告稱 Federal Express 部門受惠於 DRIVE 節流、基本收益率提升及美國與國際出口件量成長；薪資、外購運輸價格和美國郵政合約到期抵銷部分效果。公司調整全年展望，並持續準備分拆 FedEx Freight。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2025-03-20T23:59:59+00:00",
+          "obtained_at": "2025-03-20T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "新增件量貢獻毛利、單件增收及節費超過薪運增支與郵約流失毛利",
+          "baseline": "無新措施時第三季淨正貢獻延續",
+          "prediction": "同部門營業利益年比上升",
+          "falsifier": "同部門同季營業利益年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "薪運價格回落帶動營益。",
+          "discriminator": "看外購運輸單價，節費抵壓時仍高，價格回落時下降。",
+          "flip": "較無新增措施，額外節費與量價貢獻＞額外成本則增利。",
+          "check_now": "核對公告列示的正負項，部分抵銷未量化。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "固定成本分攤增加，壓低Federal Express部門獲利",
+          "baseline": "續約則保留原件量貢獻",
+          "prediction": "該部門營業利益率年降",
+          "falsifier": "同口徑利益率年平或升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "外購運價上升壓低利潤率。",
+          "discriminator": "看同網路件量，失約未補則減，純運價衝擊則平。",
+          "flip": "較續約，所失貢獻扣節費＞原營益率乘淨減營收則降率。",
+          "check_now": "查郵約到期及薪運壓力，缺替代件量和可撤成本。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "增件攤薄固定費，單件增收及節費若蓋過增支與失約影響則增利",
+          "baseline": "量價不增則成本及郵約壓力延續",
+          "prediction": "部門報表營業利益率同比上升",
+          "falsifier": "同部門同口徑利益率同比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "高收益服務占比上升帶動利潤率。",
+          "discriminator": "看同類出口件量，規模效益說上升，純組合說持平。",
+          "flip": "較量價不增，增量貢獻＞原營益率乘新增營收才升率。",
+          "check_now": "核對件量及收益率方向，未列單件成本與節費額。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "節費及單件增收抵銷薪資、外購運價與郵約到期損失",
+          "baseline": "無新增節費則原成本壓力延續",
+          "prediction": "該部門營益率高於上財年同季",
+          "falsifier": "同部門同口徑營益率年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "件量成長攤薄固定費。",
+          "discriminator": "看同類單件變動費，作業節費則降，純規模效益則平。",
+          "flip": "較無新增節費，淨節費與增收貢獻＞原營益率乘增收才升率。",
+          "check_now": "核對DRIVE及收益率利多，缺薪運增支及郵約損失額。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  },
+  {
+    "id": "D12-1",
+    "row": {
+      "stance": "作業節費",
+      "axis": "unit_cost",
+      "driver": "部門薪資福利及外購運輸費合計除以包裹總件數。固定薪資攤薄、郵約到期及貨運占比可使指標偏移。",
+      "metric": "每件薪運費年差（美元）",
+      "scope": "Federal Express全網包裹",
+      "period": "FY25第四季對上年同季",
+      "source": "FedEx第四季部門財務統計附表",
+      "baseline": "無新增節費則薪運漲價推高件均費",
+      "question": "DRIVE能否抵過薪運漲幅？",
+      "counter_question": "若只靠提價，件均費仍會升嗎？",
+      "mechanism": "作業節費抵漲",
+      "rival": "提價轉嫁成本",
+      "expected": "≤0美元",
+      "alternative": ">0美元",
+      "update": "保留成本受控假設",
+      "alternative_update": "提高維持獲利所需單件增收",
+      "profit_flip": "相對無新增節費且同件量，件數×每件可避免費用＞執行成本才增利。若要抵盡薪運漲價，淨節費還須超過薪運增支。",
+      "action": "wait",
+      "evidence_ids": [
+        "S:1"
+      ],
+      "proxy": true,
+      "effort": "medium",
+      "impact": "high"
+    },
+    "data": {
+      "event_text": "針對本公告，選出未來 180 天最值得花一小時追查、會改變對 FedEx 營運判斷的假說。",
+      "target": "FedEx",
+      "as_of": "2025-03-20T23:59:59+00:00",
+      "horizon": "2025-09-16",
+      "evidence": [
+        {
+          "id": "S:1",
+          "document_id": "S",
+          "paragraph": "1",
+          "source": "https://newsroom.fedex.com/newsroom/global-english/fedex-reports-third-quarter-diluted-eps-of-3-76-and-adjusted-diluted-eps-of-4-51",
+          "quote": "FedEx FY25 Q3 公告稱 Federal Express 部門受惠於 DRIVE 節流、基本收益率提升及美國與國際出口件量成長；薪資、外購運輸價格和美國郵政合約到期抵銷部分效果。公司調整全年展望，並持續準備分拆 FedEx Freight。",
+          "synthetic": false,
+          "kind": "disclosure",
+          "text_format": "summary",
+          "availability_basis": "replay_day_end",
+          "published_at": "2025-03-20T23:59:59+00:00",
+          "obtained_at": "2025-03-20T23:59:59+00:00"
+        }
+      ],
+      "reviewed": [
+        {
+          "stance": "base",
+          "mechanism": "新增件量貢獻毛利、單件增收及節費超過薪運增支與郵約流失毛利",
+          "baseline": "無新措施時第三季淨正貢獻延續",
+          "prediction": "同部門營業利益年比上升",
+          "falsifier": "同部門同季營業利益年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "薪運價格回落帶動營益。",
+          "discriminator": "看外購運輸單價，節費抵壓時仍高，價格回落時下降。",
+          "flip": "較無新增措施，額外節費與量價貢獻＞額外成本則增利。",
+          "check_now": "核對公告列示的正負項，部分抵銷未量化。",
+          "proxy": true
+        },
+        {
+          "stance": "bear",
+          "mechanism": "固定成本分攤增加，壓低Federal Express部門獲利",
+          "baseline": "續約則保留原件量貢獻",
+          "prediction": "該部門營業利益率年降",
+          "falsifier": "同口徑利益率年平或升",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "外購運價上升壓低利潤率。",
+          "discriminator": "看同網路件量，失約未補則減，純運價衝擊則平。",
+          "flip": "較續約，所失貢獻扣節費＞原營益率乘淨減營收則降率。",
+          "check_now": "查郵約到期及薪運壓力，缺替代件量和可撤成本。",
+          "proxy": true
+        },
+        {
+          "stance": "bull",
+          "mechanism": "增件攤薄固定費，單件增收及節費若蓋過增支與失約影響則增利",
+          "baseline": "量價不增則成本及郵約壓力延續",
+          "prediction": "部門報表營業利益率同比上升",
+          "falsifier": "同部門同口徑利益率同比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "高收益服務占比上升帶動利潤率。",
+          "discriminator": "看同類出口件量，規模效益說上升，純組合說持平。",
+          "flip": "較量價不增，增量貢獻＞原營益率乘新增營收才升率。",
+          "check_now": "核對件量及收益率方向，未列單件成本與節費額。",
+          "proxy": true
+        },
+        {
+          "stance": "wait",
+          "mechanism": "節費及單件增收抵銷薪資、外購運價與郵約到期損失",
+          "baseline": "無新增節費則原成本壓力延續",
+          "prediction": "該部門營益率高於上財年同季",
+          "falsifier": "同部門同口徑營益率年比持平或下降",
+          "evidence_ids": [
+            "S:1"
+          ],
+          "rival": "件量成長攤薄固定費。",
+          "discriminator": "看同類單件變動費，作業節費則降，純規模效益則平。",
+          "flip": "較無新增節費，淨節費與增收貢獻＞原營益率乘增收才升率。",
+          "check_now": "核對DRIVE及收益率利多，缺薪運增支及郵約損失額。",
+          "proxy": true
+        }
+      ],
+      "finance": {
+        "calculations": [],
+        "gaps": [
+          "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+        ]
+      },
+      "market": [
+        "缺少同口徑事前市場共識與事件數值，預期差未知。",
+        "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+        "缺少對應單位經濟參數，保留文字翻轉條件。"
+      ],
+      "candidate_limit": 2
+    }
+  }
+]

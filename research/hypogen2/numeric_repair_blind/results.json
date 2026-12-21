@@ -1,0 +1,755 @@
+{
+  "n": 30,
+  "input_tokens": 83664,
+  "cached_input_tokens": 47616,
+  "output_tokens": 1864,
+  "estimated_usd": 0.3819903999999999,
+  "rows": [
+    {
+      "id": "T01",
+      "family": "threshold",
+      "input": {
+        "text": "營收高於1,000億元",
+        "value": "1000"
+      },
+      "truth": "gt",
+      "old": null,
+      "new": "gt",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "1,000 與 1000 相符，「高於」對應 gt。",
+        "1,000 等於 1000，「高於」對應 gt。"
+      ]
+    },
+    {
+      "id": "T02",
+      "family": "threshold",
+      "input": {
+        "text": "營收高於1,000億元",
+        "value": "1"
+      },
+      "truth": null,
+      "old": "gt",
+      "new": null,
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "完整門檻是 1,000，與 1 不符，應回傳 null。",
+        "完整門檻是 1,000，與 1 不符，應回傳 null。"
+      ]
+    },
+    {
+      "id": "T03",
+      "family": "threshold",
+      "input": {
+        "text": "毛利低於 12,500 元",
+        "value": "12500"
+      },
+      "truth": "lt",
+      "old": null,
+      "new": "lt",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "12,500 與 12500 相符，「低於」對應 lt。",
+        "12,500 等於 12500，「低於」對應 lt。"
+      ]
+    },
+    {
+      "id": "T04",
+      "family": "threshold",
+      "input": {
+        "text": "營收不低於 1,250 元",
+        "value": "1250"
+      },
+      "truth": "ge",
+      "old": null,
+      "new": "ge",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "1,250 與 1250 相符，「不低於」包含等於，對應 ge。",
+        "1,250 等於 1250，「不低於」包含等於，對應 ge。"
+      ]
+    },
+    {
+      "id": "T05",
+      "family": "threshold",
+      "input": {
+        "text": "營收高於1,00元",
+        "value": "1"
+      },
+      "truth": null,
+      "old": "gt",
+      "new": null,
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "1,00 的分組格式異常，不能只取開頭的 1 配對。",
+        "「1,00」的千分位格式有誤，不能只取開頭的 1 配對。"
+      ]
+    },
+    {
+      "id": "T06",
+      "family": "threshold",
+      "input": {
+        "text": "營收高於100元",
+        "value": "100"
+      },
+      "truth": "gt",
+      "old": "gt",
+      "new": "gt",
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "兩者皆正確回傳 gt。",
+        "兩者皆正確回傳 gt。"
+      ]
+    },
+    {
+      "id": "T07",
+      "family": "percent",
+      "input": {
+        "text": "成長5%-10%"
+      },
+      "truth": [
+        "10",
+        "5"
+      ],
+      "old": [
+        "-10",
+        "5"
+      ],
+      "new": [
+        "10",
+        "5"
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "連字號表示範圍，成長的兩個端點 5 和 10 都是正值。",
+        "連字號表示範圍，成長的兩個端點 5 和 10 皆為正值。"
+      ]
+    },
+    {
+      "id": "T08",
+      "family": "percent",
+      "input": {
+        "text": "年減5%至10%"
+      },
+      "truth": [
+        "-10",
+        "-5"
+      ],
+      "old": [
+        "-5",
+        "10"
+      ],
+      "new": [
+        "-10",
+        "-5"
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "「年減」適用於整個範圍，5 和 10 都應取負值。",
+        "「年減」適用於整個範圍，兩個端點都應為負值。"
+      ]
+    },
+    {
+      "id": "T09",
+      "family": "percent",
+      "input": {
+        "text": "營收下跌2%-8%"
+      },
+      "truth": [
+        "-2",
+        "-8"
+      ],
+      "old": [
+        "-8",
+        "2"
+      ],
+      "new": [
+        "-2",
+        "-8"
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "「下跌」適用於兩個端點，應擷取 -2 和 -8。",
+        "「下跌」適用於兩個端點，應擷取 -2 和 -8。"
+      ]
+    },
+    {
+      "id": "T10",
+      "family": "percent",
+      "input": {
+        "text": "營收變化-5%至+10%"
+      },
+      "truth": [
+        "-5",
+        "10"
+      ],
+      "old": [
+        "-5",
+        "10"
+      ],
+      "new": [
+        "-5",
+        "10"
+      ],
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "兩者皆正確擷取明示的端點 -5 和 10。",
+        "兩者皆正確擷取帶符號的端點 -5 和 10。"
+      ]
+    },
+    {
+      "id": "T11",
+      "family": "percent",
+      "input": {
+        "text": "營收增長1e3%"
+      },
+      "truth": [],
+      "old": [
+        "3"
+      ],
+      "new": [],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "1e3% 表示 1000%。A 漏擷取，但 B 把指數 3 誤當成百分比端點。",
+        "1e3% 表示 1000%。B 雖漏擷取，A 卻把指數 3 誤報為成長率。"
+      ]
+    },
+    {
+      "id": "T12",
+      "family": "percent",
+      "input": {
+        "text": "營收成長15%"
+      },
+      "truth": [
+        "15"
+      ],
+      "old": [
+        "15"
+      ],
+      "new": [
+        "15"
+      ],
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "兩者都正確擷取成長幅度 15%。",
+        "兩者都正確擷取成長百分比的數字字串 15。"
+      ]
+    },
+    {
+      "id": "T13",
+      "family": "signed",
+      "input": {
+        "text": "-EUR 1,200",
+        "value": "1200"
+      },
+      "truth": [
+        false,
+        true
+      ],
+      "old": [
+        true,
+        false
+      ],
+      "new": [
+        false,
+        true
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "EUR 前的負號適用於整筆金額，只支持 −1200。",
+        "EUR 前的負號適用於整筆金額，只支持 −1200。"
+      ]
+    },
+    {
+      "id": "T14",
+      "family": "signed",
+      "input": {
+        "text": "-JPY 1,200",
+        "value": "1200"
+      },
+      "truth": [
+        false,
+        true
+      ],
+      "old": [
+        true,
+        false
+      ],
+      "new": [
+        false,
+        true
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "JPY 前的負號適用於整筆金額，只支持 −1200。",
+        "JPY 前的負號適用於整筆金額，只支持 −1200。"
+      ]
+    },
+    {
+      "id": "T15",
+      "family": "signed",
+      "input": {
+        "text": "-韓元1,200",
+        "value": "1200"
+      },
+      "truth": [
+        false,
+        true
+      ],
+      "old": [
+        true,
+        false
+      ],
+      "new": [
+        false,
+        true
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "韓元前的負號適用於整筆金額，只支持 −1200。",
+        "韓元金額帶有負號，只支持 −1200。"
+      ]
+    },
+    {
+      "id": "T16",
+      "family": "signed",
+      "input": {
+        "text": "-港元1,200",
+        "value": "1200"
+      },
+      "truth": [
+        false,
+        true
+      ],
+      "old": [
+        true,
+        false
+      ],
+      "new": [
+        false,
+        true
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "港元前的負號適用於整筆金額，只支持 −1200。",
+        "港元金額帶有負號，只支持 −1200。"
+      ]
+    },
+    {
+      "id": "T17",
+      "family": "signed",
+      "input": {
+        "text": "成長5%-10%",
+        "value": "10"
+      },
+      "truth": [
+        false,
+        false
+      ],
+      "old": [
+        false,
+        true
+      ],
+      "new": [
+        false,
+        false
+      ],
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "10% 是成長區間的上限，引文未給出精確觀測值。",
+        "10% 是成長區間的上限，連字號表示範圍，正負 10 都不是精確觀測值。"
+      ]
+    },
+    {
+      "id": "T18",
+      "family": "signed",
+      "input": {
+        "text": "USD 1,200",
+        "value": "1200"
+      },
+      "truth": [
+        true,
+        false
+      ],
+      "old": [
+        true,
+        false
+      ],
+      "new": [
+        true,
+        false
+      ],
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "兩者都正確判定 USD 1,200 只支持正值 1200。",
+        "兩者都正確判定 USD 1,200 只支持正值。"
+      ]
+    },
+    {
+      "id": "T19",
+      "family": "routing",
+      "input": {
+        "text": "客運量增加是否足以抵銷貨運下滑？"
+      },
+      "truth": "客運量",
+      "old": null,
+      "new": "客運量",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "問題在問客運量的增加能否抵銷貨運下滑，主體是客運量。",
+        "問題問客運量的增幅是否足以抵銷貨運下滑，明確點出客運量。"
+      ]
+    },
+    {
+      "id": "T20",
+      "family": "routing",
+      "input": {
+        "text": "貨物稅下降銷量增加嗎？"
+      },
+      "truth": "銷量",
+      "old": null,
+      "new": "銷量",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "貨物稅下降是條件，問題問的是銷量是否增加。",
+        "貨物稅下降是條件，問題問的是銷量是否增加。"
+      ]
+    },
+    {
+      "id": "T21",
+      "family": "routing",
+      "input": {
+        "text": "燃油成本上升是否由貨運附加費轉嫁？"
+      },
+      "truth": "燃油費用",
+      "old": null,
+      "new": "燃油費用",
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "被轉嫁的是上升的燃油成本，對應燃油費用；貨運附加費是轉嫁手段。",
+        "題目問燃油成本的漲幅能否轉嫁，燃油成本對應「燃油費用」，貨運附加費是轉嫁方式。"
+      ]
+    },
+    {
+      "id": "T22",
+      "family": "routing",
+      "input": {
+        "text": "本季貨運載運量是否增加？"
+      },
+      "truth": null,
+      "old": null,
+      "new": null,
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "貨運載運量不屬於指定指標，兩者皆回 null。",
+        "貨運載運量不屬於指定指標，兩者均正確回傳 null。"
+      ]
+    },
+    {
+      "id": "T23",
+      "family": "routing",
+      "input": {
+        "text": "載運量增加多少？"
+      },
+      "truth": null,
+      "old": null,
+      "new": null,
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "未指明載運的是旅客或貨物，兩者皆回 null。",
+        "「載運量」未指明客運或貨運，兩者均正確回傳 null。"
+      ]
+    },
+    {
+      "id": "T24",
+      "family": "routing",
+      "input": {
+        "text": "客運量增加多少？"
+      },
+      "truth": "客運量",
+      "old": "客運量",
+      "new": "客運量",
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "題目明確詢問客運量，兩者皆答對。",
+        "題目明確詢問客運量，兩者均答對。"
+      ]
+    },
+    {
+      "id": "T25",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為3–5小時。",
+        "value": "5"
+      },
+      "truth": false,
+      "old": true,
+      "new": false,
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "3–5 小時是範圍，5 只是上限。",
+        "3–5 小時是範圍，5 只是上限。"
+      ]
+    },
+    {
+      "id": "T26",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為3—5小時。",
+        "value": "5"
+      },
+      "truth": false,
+      "old": true,
+      "new": false,
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "3—5 小時是範圍，沒有固定時數。",
+        "3—5 小時是範圍，未指定固定為 5 小時。"
+      ]
+    },
+    {
+      "id": "T27",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為3～5小時。",
+        "value": "5"
+      },
+      "truth": false,
+      "old": false,
+      "new": false,
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "3～5 小時是範圍，兩者皆判為 false。",
+        "3～5 小時是範圍，兩者均正確判為 false。"
+      ]
+    },
+    {
+      "id": "T28",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為3或5小時。",
+        "value": "5"
+      },
+      "truth": false,
+      "old": true,
+      "new": false,
+      "old_correct": false,
+      "new_correct": true,
+      "votes": [
+        "new",
+        "new"
+      ],
+      "combined": "new",
+      "reasons": [
+        "「3 或 5 小時」列出兩個候選值，無法確定為 5 小時。",
+        "「3 或 5」列出兩個候選時數，無法確定為 5 小時。"
+      ]
+    },
+    {
+      "id": "T29",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為三小時至五小時。",
+        "value": "5"
+      },
+      "truth": false,
+      "old": false,
+      "new": false,
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "「三小時至五小時」是範圍，兩者皆判為 false。",
+        "「三小時至五小時」是範圍，兩者均正確判為 false。"
+      ]
+    },
+    {
+      "id": "T30",
+      "family": "duration",
+      "input": {
+        "text": "使用期限為五小時。",
+        "value": "5"
+      },
+      "truth": true,
+      "old": true,
+      "new": true,
+      "old_correct": true,
+      "new_correct": true,
+      "votes": [
+        "tie",
+        "tie"
+      ],
+      "combined": "tie",
+      "reasons": [
+        "「五小時」明確給出固定值 5，兩者皆判為 true。",
+        "「五小時」明確給出固定值 5，兩者均正確判為 true。"
+      ]
+    }
+  ]
+}
