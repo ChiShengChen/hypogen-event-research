@@ -68,3 +68,29 @@ def test_real_compile_surfaces_review_without_rejection():
     assert q['business_model_review']['status'] == 'conditional'
     assert project(q)['business_model_review'] == q['business_model_review']
     assert '商業模式假設' in '\n'.join(lines(result))
+
+
+def test_cited_literal_is_only_a_lead_not_assumed_support():
+    source = {'id': 'E1', 'quote': '是否收費仍待協商。', 'kind': 'disclosure', 'synthetic': False}
+    result = review(row(mechanism='向客戶收取服務費', evidence_ids=['E1']), d([source]))
+    assert result['status'] == 'conditional'
+    assert result['cited_literal_leads'] == [
+        {'evidence_id': 'E1', 'topic': '直接收費或付款', 'literal': '收費'}
+    ]
+    assert '不能單憑字面認定' in result['notice']
+
+
+def test_untargeted_negated_or_synthetic_fee_text_is_not_a_lead():
+    source = {'id': 'E1', 'quote': '不向乘客收費。', 'kind': 'disclosure', 'synthetic': False}
+    synthetic = {'id': 'E2', 'quote': '乘客須付費。', 'kind': 'disclosure', 'synthetic': True}
+    result = review(row(mechanism='向乘客收取服務費', evidence_ids=['E1', 'E2']), d([source, synthetic]))
+    assert result['cited_literal_leads'] == []
+    assert result['cited_text_mentions_free'] is True
+    assert result['status'] == 'conditional'
+
+
+def test_normalizing_negated_text_never_creates_a_false_literal_excerpt():
+    source = {'id': 'E1', 'quote': '收取不向用戶支付費用服務費', 'kind': 'disclosure', 'synthetic': False}
+    result = review(row(mechanism='向客戶收取服務費', evidence_ids=['E1']), d([source]))
+    for item in result['cited_literal_leads']:
+        assert item['literal'] in source['quote']

@@ -177,6 +177,8 @@ def select(rows, limit=6):
     """
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 6:
         raise ValueError("問題上限須為 1 至 6")
+    from .question_audit import missing_lookup_components
+
     selected, rejected, pool = [], [], []
     seen, axes, drivers = set(), set(), set()
     top_tied = cutoff_tied = False
@@ -230,8 +232,11 @@ def select(rows, limit=6):
             # first. This cannot verify access or establish factual correctness.
             i = min(range(len(tier)), key=lambda j: (tier[j]["axis"] in axes,
                                                      _key(tier[j]["driver"]) in drivers,
-                                                     _unreferenced_lookup_risk(tier[j])))
+                                                     _unreferenced_lookup_risk(tier[j]),
+                                                     bool(missing_lookup_components(tier[j]))))
             item = tier.pop(i)
+            if missing_lookup_components(item):
+                item["rationale"] += "；主問所需資料的查核描述待補（字面檢查）"
             if _unreferenced_lookup_risk(item):
                 item["rationale"] += "；查核可能需細項或反事實資料，是否公開仍須核實"
             if len(selected) == limit:

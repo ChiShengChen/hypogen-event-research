@@ -44,7 +44,7 @@ _PUBLIC_RISK = (
 )
 
 PUBLIC_LOOKUP_PROMPT = """
-選題要優先使用具名公開來源可能提供、與事件直接相關且可區分主要競爭機制的觀察，說明指標、口徑、時點與來源。先核對目前輸入是否真的包含每個所需變數；只因來源是公告、法說或合約，不代表其公開了個別客戶交易、項目毛利、逐筆成本或未發生情境的計畫。缺項時不要假裝已可計算結果：優先改問能在公開公告、產品資訊、公開紀錄或財報觀察的相關代理指標，說明它無法排除的混淆；若連代理都無法定位，清楚列待核或等待，不用「公開可查」保證。避免把門市上線、客戶存在、服務發布等本身當成足以證明營收增量或利潤的答案。來源仍必須實際核對才能確認可取得。"""
+選題要優先使用具名公開來源可能提供、與事件直接相關且可區分主要競爭機制的觀察，說明指標、口徑、時點與來源。先核對目前輸入是否真的包含每個所需變數；只因來源是公告、法說或合約，不代表其公開了個別客戶交易、項目毛利、逐筆成本或未發生情境的計畫。缺項時不要假裝已可計算結果：優先改問能在公開公告、產品資訊、公開紀錄或財報觀察的相關代理指標，說明它無法排除的混淆；若連代理都無法定位，清楚列待核或等待，不用「公開可查」保證。避免把門市上線、客戶存在、服務發布等本身當成足以證明營收增量或利潤的答案。主問及兩種觀察結果要和預定查核所能提供的資料對齊：若查核只能取得日期或活動量，不能同時要求算出未揭露的成本、貢獻或回本；先問可觀察且有助區分機制的指標，成本或利潤的條件門檻保留為後續待查，不得把代理值當作已完成的財務驗證。若連能區分解釋的指標都無法定位，明確保留缺口，不以事件是否發生冒充財務結論。來源仍必須實際核對才能確認可取得。"""
 
 
 def public_lookup_review(row):
@@ -59,3 +59,44 @@ def public_lookup_review(row):
     risks = [name for name, pattern in _PUBLIC_RISK if pattern.search(text)]
     return {"status": "unverified", "risks": risks,
             "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。"}
+
+# Detect a missing *description* of a major ingredient needed by the literal
+# main question. This is not a source-availability or semantic-completeness
+# verifier. Narrow category patterns intentionally leave many questions unknown.
+_LOOKUP_COMPONENTS = (
+    ('成本或費用', re.compile(r'成本|開辦費|營業費用|營運費用|投入費用|重組費用|costs?|expenses?|opex', re.I)),
+    ('利潤或貢獻', re.compile(r'毛利|利潤|營業利益|貢獻(?:須|需|要|多高|利潤|金額|額)|單位貢獻|稅前獲利|gross\s+profit|operating\s+income|contribution\s+(?:margin|profit)', re.I)),
+    ('價格或收費', re.compile(r'售價|單價|報價|價差|運費|價格|收費|費率|price|fee|shipping', re.I)),
+    ('營收或收入', re.compile(r'營收|營業收入|營業額|合作收入|銷售收入|銷售額|revenue|sales\s+(?:income|amount)', re.I)),
+)
+_UNAVAILABLE_PHRASES = re.compile(
+    r"未披露|未揭露|未公開|不公開|不可得|不能取得|無法取得|無資料|缺少|缺乏|若缺|如果缺|沒有披露",
+    re.I,
+)
+
+
+def missing_lookup_components(row):
+    """Find components named in the question but not in its lookup description.
+
+    Negative/missing-data wording does not count as an acquisition plan. A
+    detected mention merely suppresses a warning; it never verifies the source,
+    actual availability, comparable scope, period or computation. Conversely,
+    absence may reflect synonyms or an implicit method and is not proof the
+    information is unavailable. Use only as a low-confidence ranking signal.
+    """
+    question = str(row.get('question') or '')
+    source = str(row.get('source') or '')
+    # Strip clauses that merely acknowledge non-disclosure, without erasing a
+    # separate positive source phrase after a full stop or semicolon.
+    described = ' '.join(clause for clause in re.split(r'[，,。；;！？!?]', source)
+                         if not _UNAVAILABLE_PHRASES.search(clause))
+    return [name for name, pattern in _LOOKUP_COMPONENTS
+            if pattern.search(question) and not pattern.search(described)]
+
+
+def lookup_component_notes(row):
+    missing = missing_lookup_components(row)
+    if not missing:
+        return []
+    return [f"「{row.get('question', '此問題')}」涉及{'、'.join(missing)}，查核步驟未明示如何取得；"
+            "先補具名來源、口徑及時間。字面檢查可能漏掉同義表達，不能據此判定資料不存在。"]
