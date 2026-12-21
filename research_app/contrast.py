@@ -130,7 +130,7 @@ _NUMBER = re.compile(
     r"(?<![0-9])(?<![0-9][.,])(?<![0-9][eE])(?<![0-9][eE][+-])"
     r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?![0-9]|[.,][0-9]|[eE][+-]?[0-9])"
 )
-_CURRENCY = re.compile(r"(?:NT\$|US\$|USD|TWD|[$¥€£])\s*$", re.IGNORECASE)
+_CURRENCY = re.compile(r"(?:NT\$|US\$|USD|TWD|新台幣|新臺幣|台幣|臺幣|美元|美金|人民幣|港幣|歐元|日圓|英鎊|[$¥€£])\s*$", re.IGNORECASE)
 
 
 def quoted(text, value):
