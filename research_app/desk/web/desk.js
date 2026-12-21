@@ -52,9 +52,14 @@ $("gap-file").onchange=()=>run(async()=>{
 $("gap-body").oninput=()=>{$("gap-out").textContent=""};
 $("gap-run").onclick=()=>run(async()=>{
   const raw=$("gap-body").value;
-  const m=await api("hypogen/v3/news-gap",JSON.parse(raw)), d=m.diagnostic, r=d.baseline;
+  const input=JSON.parse(raw);
+  const v4=input.news?await api("hypogen/v4/news-gap",input):null;
+  const m=v4?v4.v3:await api("hypogen/v3/news-gap",input), d=m.diagnostic, r=d.baseline;
   if(!key||raw!==$("gap-body").value)return;
-  $("gap-out").textContent=r.code+" · "+r.fy+" 年 EPS 調整 "+fmt(100*r.revision)+
+  const context=v4?"V4 "+v4.label+" · "+({1:"跑贏",0:"觀望","-1":"落後"})[v4.direction]+
+    " ｜ 事件反應 "+fmt(v4.z)+" 倍日波動，法人淨買占比 "+(input.flow==null?"缺資料":fmt(100*input.flow)+"%")+
+    "，同業本益比溢價 "+(v4.premium==null?"缺資料":fmt(100*v4.premium)+"%")+"。"+v4.check+"　":"";
+  $("gap-out").textContent=context+r.code+" · "+r.fy+" 年 EPS 調整 "+fmt(100*r.revision)+
     "%，事前相對走勢 "+fmt(100*r.runup)+"%，事件反應 "+fmt(100*r.reaction)+
     "%，剩餘差距 "+fmt(100*r.gap)+"%（對數）。"+
     " V3 暫判「"+m.label+"」，"+m.action+"，"+m.outlook+"。"+m.reason+"。"+m.check+

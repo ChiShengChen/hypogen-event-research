@@ -42,3 +42,11 @@
 | 過度反應 | E 與 R 同向且幅度大至少 35 bp | 逆勢 | 遠期指引能否解釋變動 |
 
 其餘未判定。回應含 mechanism、action、direction、reason、check 與完整 V2 diagnostic。判斷是可推翻的規則假說，無法用方向命中率證明機制正確。無交易執行。詳見[股鏡固定規則](https://github.com/ChiShengChen/tw-stock-radar/blob/86d8629ebb83ae4d9d2b1625b36e98b8860c73c6/docs/news-v3-protocol.md)。
+
+## V4　競爭機制評分及直接 Astra 對照
+
+`POST /api/hypogen/v4/news-gap` 在原有 news 物件外加入 volatility、flow、flow_through、peer_pe、peers、peer_through。volatility 為截至事前收盤的 20 日個股減指數日對數報酬樣本標準差。flow 是判斷日前五個交易日三大法人淨買股數除以總成交股數。peer_pe 為其他同業以判斷日收盤及新聞發布前 90 日內最後同年度 EPS 調查計算的本益比中位數，至少兩家。比例用小數。輸入應由股鏡依可得日建構，伺服器無法獨立查核來源。分析師角色及來源限制沿用 V3。
+
+規則見 [news_v4.py](../research_app/news_v4.py)。V3 暫判給兩票。反應超過或等於一倍日波動，過度反應加兩票。法人與價格反向、相對溢價與漲跌方向一致時各加一票。反之依修正方向給反應不足或重估加分。事前同向幅度已達修正時加一票給落後市場。同分或變化不足時觀望。票數是啟發式線索，沒有校準成機率。
+
+[106 筆直接 Astra 對照](https://github.com/ChiShengChen/tw-stock-radar/tree/research/news-mechanisms-v3/research/news_v4)以匿名資料測試。五日扣成本平均直接組 −0.155%，輔助組 −0.768%。輔助沒有顯示穩定優勢。Desk 顯示規則結果，兩組封存模型回答在股鏡，不會因試算另外呼叫 CLI。

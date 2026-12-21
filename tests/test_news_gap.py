@@ -90,3 +90,13 @@ class NewsTest(unittest.TestCase):
                 self.assertEqual(response.json(),mechanism(News(**self.data)))
                 self.assertEqual(client.post(MECHANISM_PATH,json=self.data|{"outcome":1},
                                              headers=auth).status_code,422)
+
+    def test_v4_context(self):
+        from research_app.news_v4 import Context, rank
+        ctx=dict(news=self.data,volatility=.02,peers=0)
+        self.assertIsNone(rank(Context(**ctx))["premium"])
+        for extra in (dict(volatility=0),dict(flow=.05,flow_through="2026-10-16"),
+                      dict(peers=1,peer_pe=12,peer_through="2026-10-16"),
+                      dict(peers=3,peer_pe=12,peer_through="2026-10-17")):
+            with self.assertRaises(ValueError):
+                Context(**(ctx|extra))
