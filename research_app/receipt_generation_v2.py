@@ -3,26 +3,52 @@ from . import contrast, receipt_inquiry
 from .earnings import EarningsError
 
 
+def _add_terms(terms):
+    """Canonicalize exact signed sums without expanding nonlinear expressions."""
+    coefficients = {}
+    for key, coefficient in terms:
+        if key[0] == "ADD":
+            for part, inner in key[1]:
+                coefficients[part] = coefficients.get(part, 0) + coefficient * inner
+        elif key[0] != "ZERO":
+            coefficients[key] = coefficients.get(key, 0) + coefficient
+    items = tuple(sorted((key, count) for key, count in coefficients.items() if count))
+    if not items:
+        return ("ZERO",)
+    if len(items) == 1 and items[0][1] == 1:
+        return items[0][0]
+    return ("ADD", items)
+
+
 def _key(expr):
-    """Only commutative and associative identities with no domain assumptions."""
+    """Conservative exact identities; never infer equivalence from sample rows.
+
+    Apply linearity only to SUM. Nonlinear functions keep their structure;
+    subtraction is represented by signed coefficients, preserving its direction.
+    """
     if not expr.args:
-        return expr.op, ()
-    children = []
-    for arg in expr.args:
-        key = _key(arg)
-        if expr.op in ('+', '*') and key[0] == expr.op:
-            children.extend(key[1])
-        else:
-            children.append(key)
-    if expr.op == 'SUM' and children[0][0] in ('+', '-'):
-        op, terms = children[0]
-        distributed = [('SUM', (term,)) for term in terms]
-        if op == '+':
-            distributed.sort()
-        return op, tuple(distributed)
-    if expr.op in ('+', '*', 'MIN', 'MAX'):
-        children.sort()
-    return expr.op, tuple(children)
+        return ("VAR", expr.op)
+    children = tuple(_key(arg) for arg in expr.args)
+    if expr.op in ("+", "-"):
+        return _add_terms(((children[0], 1), (children[1], 1 if expr.op == "+" else -1)))
+    if expr.op == "SUM":
+        child = children[0]
+        if child[0] == "ZERO":
+            return child
+        if child[0] == "ADD":
+            return _add_terms((("SUM", term), count) for term, count in child[1])
+        return ("SUM", child)
+    if expr.op == "*":
+        factors = []
+        for child in children:
+            if child[0] == "MUL":
+                factors.extend(child[1])
+            else:
+                factors.append(child)
+        return ("MUL", tuple(sorted(factors)))
+    if expr.op in ("MIN", "MAX"):
+        children = tuple(sorted(children))
+    return (expr.op, children)
 
 
 def generate(report, adapter):
