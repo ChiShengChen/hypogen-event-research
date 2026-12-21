@@ -85,6 +85,8 @@ def test_double_sign_rejected_even_when_source_repeats_it():
 @pytest.mark.parametrize(('left','right'), [
     ('SUM(A+B)','SUM(B+A)'),
     ('SUM(MAX(A,B))','SUM(MAX(B,A))'),
+    ('SUM(A+B)','SUM(A)+SUM(B)'),
+    ('SUM(A-B)','SUM(A)-SUM(B)'),
     ('SUM(A+(B+C))','SUM((C+A)+B)'),
 ])
 def test_new_generation_rejects_limited_algebraic_duplicates(left,right):
@@ -122,3 +124,29 @@ def test_core_endpoint_rejects_equivalent_generation(tmp_path):
         res=client.post(f'/reports/{rid}/revisions/1/forecast-translation/unified/receipts/generate',json={})
         assert res.status_code==422
         assert '等價' in res.json()['detail']
+
+@pytest.mark.parametrize('quote', ['-EUR 1,200','-港元 1,200','-HK$1,200','-NTD 1,200','-RMB 1,200','-JPY 1,200','-韓元 1,200'])
+def test_more_currency_signs(quote):
+    from research_app.contrast import quoted
+    assert quoted(quote,D('-1200'))
+    assert not quoted(quote,D('1200'))
+
+@pytest.mark.parametrize(('quote','n'), [('成長5%-10%',10),('區間3-5',5),('成長-10%至-5%',-5)])
+def test_range_endpoints_are_not_exact_observations(quote,n):
+    from research_app.contrast import quoted
+    assert not quoted(quote,D(n))
+    assert not quoted(quote,D(-n))
+
+@pytest.mark.parametrize(('question','prefix'), [('客運量增加是否足以抵銷貨運下滑？','客運量'),('貨物稅調降後銷量是否增加？','銷量'),('燃油成本上升是否由貨運附加費轉嫁？','燃油費用')])
+def test_cargo_word_does_not_hide_specific_metrics(question,prefix):
+    from research_app.contrast_local import propose
+    assert propose({'question':question})['metric'].startswith(prefix)
+
+@pytest.mark.parametrize('span',['3–5小時','3—5小時','3～5小時','3或5小時','約3、5小時'])
+def test_duration_separators_not_fixed_values(span):
+    from research_app.quantity_proofs import _anchors,_spellings,prove
+    event='使用期限為'+span+'。'
+    assert _anchors(event,list(_spellings('5'))) is None
+    card={'event':event,'scope':'甲公司','period':'2025Q1'}
+    fields={'metric':'滿5小時合格率差','baseline':'原期','alternative_metric':'延遲率','unit':'元','clue':'使用期限'}
+    assert prove(card,fields) is None

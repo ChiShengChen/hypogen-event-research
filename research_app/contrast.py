@@ -130,13 +130,30 @@ _NUMBER = re.compile(
     r"(?<![0-9])(?<![0-9][.,])(?<![0-9][eE])(?<![0-9][eE][+-])"
     r"(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?(?![0-9]|[.,][0-9]|[eE][+-]?[0-9])"
 )
-_CURRENCY = re.compile(r"(?:NT\$|US\$|USD|TWD|新台幣|新臺幣|台幣|臺幣|美元|美金|人民幣|港幣|歐元|日圓|英鎊|[$¥€£])\s*$", re.IGNORECASE)
+_CURRENCY = re.compile(
+    r"(?:[A-Za-z]{2,6}\$?|[$¥€£]|[\u3400-\u9fff]{1,6}(?:幣|元))\s*$",
+    re.IGNORECASE,
+)
+_RANGE = re.compile(
+    r"(?<![0-9.])([+-]?\d+(?:\.\d+)?)\s*(%?)\s*"
+    r"(?:-|–|—|~|～|至|到)\s*([+-]?\d+(?:\.\d+)?)\s*(%?)"
+)
 
 
 def quoted(text, value):
     """Check sign and magnitude in a quoted fixed-point amount or supplied calculation."""
     plain = normalize("NFKC", text).replace("−", "-")
+    intervals = []
+    for interval in _RANGE.finditer(plain):
+        prefix = plain[max(0, interval.start()-12):interval.start()]
+        suffix = plain[interval.end():interval.end()+12]
+        if not re.match(r"\s*=", suffix) and (
+            interval[2] or interval[4] or re.search(r"範圍|區間|介於|從|約", prefix)
+        ):
+            intervals.append(interval.span())
     for match in _NUMBER.finditer(plain):
+        if any(a <= match.start() < b for a, b in intervals):
+            continue
         before = _CURRENCY.sub("", plain[: match.start()].rstrip()).rstrip()
         if before.endswith("."):
             continue  # ambiguous leading decimal, require an explicit zero

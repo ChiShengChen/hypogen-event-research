@@ -64,8 +64,8 @@ def _clean(left, right):
         _BAD_LEFT.search(left)
         or re.search(r"\d,\s*$", left)
         or _BAD_RIGHT.match(right)
-        or re.match(r"[-−~～至到]\s*[0-9零〇一二兩三四五六七八九十百千]", right)
-        or re.search(r"[0-9零〇一二兩三四五六七八九十百千](?:小時|分鐘|天)?\s*[-−~～至到]$", left)
+        or re.match(r"[-−–—‐‑~～〜至到或、]\s*[0-9零〇一二兩三四五六七八九十百千]", right)
+        or re.search(r"[0-9零〇一二兩三四五六七八九十百千](?:小時|分鐘|天)?\s*[-−–—‐‑~～〜至到或、]$", left)
     )
 
 
@@ -230,7 +230,7 @@ def _facts(event):
     # unrelated counts, codes or timestamps are not evidence for a coefficient.
     # Range endpoints are not independently observed exact durations.
     number = r"[0-9零〇一二兩三四五六七八九十百千]+"
-    duration_range = rf"{number}\s*(?:小時|分鐘|天)?\s*[-−~～至到]\s*{number}\s*(?:小時|分鐘|天)"
+    duration_range = rf"{number}\s*(?:小時|分鐘|天)?\s*[-−–—‐‑~～〜至到或、]\s*{number}\s*(?:小時|分鐘|天)"
     exact_only = re.sub(duration_range, "；", normalize("NFKC", event))
     return {
         v for v in _typed(exact_only) if not re.fullmatch(r"[+-]?[0-9]+(?:\.[0-9]+)?", v)
