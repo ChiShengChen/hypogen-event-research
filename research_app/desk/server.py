@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -367,6 +367,12 @@ def create_app(config: Settings, db_path):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
 
+    @app.post(news_v14_api.PATH)
+    def news_hybrid_distribution(payload: news_v14_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v14_api.forecast(payload)
+
     @app.post(news_v13.PATH)
     def news_generated_distribution(payload: news_v13.Request, response: Response, user=USER):
         require(user, "analyst")
@@ -497,3 +503,4 @@ def create_app(config: Settings, db_path):
         return store.settle(user, ticket, payload)
 
     return app
+
