@@ -63,9 +63,10 @@ def verified():
 
 def loss(d, y):
     # CDF integral plus independent weighted energy identity in one sorted pass.
-    x0 = mass = moment = score = absolute = spread = 0.0
+    mass = moment = score = absolute = spread = 0.0
+    x0 = min(0.0, y, *(x for _, x in d))  # Gross margins may be negative.
     for p, x in sorted(d, key=lambda t: t[1]):
-        if not (isfinite(x) and x > 0 and 0 <= p <= 1):
+        if not (isfinite(x) and 0 <= p <= 1):
             raise ValueError("support")
         score += mass**2 * max(0, min(x, y) - x0) + (1 - mass) ** 2 * max(
             0, x - max(x0, y)

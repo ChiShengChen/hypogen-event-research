@@ -134,3 +134,8 @@ class V19(TestCase):
                     )
                     self.assertEqual(r.status_code, status)
                 self.assertEqual(r.headers["cache-control"], "no-store")
+
+    def test_signed_margin(self):
+        for d in [[(0.4, -2), (0.6, 3)], [(1.0, 5)]]:
+            for actual in (-10, -1, 0, 10):
+                self.assertAlmostEqual(loss(d, actual), crps(d, actual))
