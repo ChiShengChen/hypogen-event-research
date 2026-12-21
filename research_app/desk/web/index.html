@@ -38,10 +38,10 @@
 <div class="actions"><button id="example" class="ghost">載入合成範例</button><button class="ghost" id="valuation">載入 V9 估值範例</button><button class="ghost" id="strategy">載入 V12 查證範例</button><button class="ghost" id="integrated">載入 V13–V22 整合範例</button><label class="button ghost">匯入 JSON<input id="import" type="file" accept="application/json,.json" hidden></label><button id="template" class="ghost">下載範本</button></div>
 <details class="intake" id="gap">
 <summary>新聞預期差 · 五日相對假說</summary>
-<p>從股鏡匯入新聞輸入。V6 支援本機 news_story 產出的完整 JSON，核對歷史與估值，不會呼叫模型。僅供研究，既有工作區需允許 news.cnyes.com。試算不會新增送審紀錄。</p>
+<p>V7 可匯入股鏡 news_v7 --request-only 的問題與全體公司資料，展開各公司的試算、反例與查證條件。V6 支援本機 news_story 產出的完整 JSON，核對歷史與估值，不會呼叫模型。僅供研究，既有工作區需允許 news.cnyes.com。試算不會新增送審紀錄。</p>
 <label>匯入股鏡 JSON<input id="gap-file" type="file" accept=".json"></label>
 <textarea id="gap-body" aria-label="新聞與截止時行情" rows="6" spellcheck="false"></textarea>
-<button id="gap-run">重算預期差</button>
+<button id="gap-run">分析問題與預期差</button>
 <p id="gap-out" aria-live="polite"></p>
 </details>
 <details class="intake" id="reaction">
