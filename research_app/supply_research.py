@@ -98,7 +98,10 @@ def screen(row, data):
         if bool(c["evidence_ids"]) == bool(refs) and set(c["evidence_ids"]) <= set(refs):
             base += " " + c["formula"] + f' 缺口 {c["unmet"]} {c["unit"]}'
     text = " ".join(v for v in row.values() if isinstance(v, str))
-    if auto_questions.quantities(text) - auto_questions.quantities(base, basis=True):
+    candidate_numbers = auto_questions.quantities(text)
+    if any(unit == "invalid double sign" for _, unit in candidate_numbers):
+        return "金額符號有歧義"
+    if candidate_numbers - auto_questions.quantities(base, basis=True):
         return "金額或比率缺乏對照"
     if _counts(text) - _counts(base):
         return "交付數量缺乏對照"

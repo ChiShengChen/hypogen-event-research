@@ -1,0 +1,83 @@
+from decimal import Decimal as D
+from types import SimpleNamespace
+import pytest
+from research_app.auto_questions import quantities
+from research_app.competing import comparison, has_threshold
+
+@pytest.mark.parametrize('s', ['營收高於1,000億元','營收高於 1,000 億元','營收高於1,000.25億元'])
+def test_comparison_uses_complete_thousands(s):
+    expected='1000.25' if '.25' in s else '1000'
+    assert comparison(s,SimpleNamespace(threshold=D(expected),unit='億元'))=='gt'
+    assert comparison(s,SimpleNamespace(threshold=D('1'),unit='億元')) is None
+
+@pytest.mark.parametrize('s', ['營收高於1,00億元','營收高於1,0000億元','營收高於1e3億元'])
+def test_incomplete_threshold_never_matches(s):
+    assert comparison(s,SimpleNamespace(threshold=D('1'),unit='億元')) is None
+    assert not has_threshold(s,'1','億元')
+
+@pytest.mark.parametrize('s', ['營收成長5%-10%','營收成長5%至10%','營收成長5至10%','營收成長5%～10%'])
+def test_growth_ranges_are_positive(s):
+    assert quantities(s)=={(D(5),'%'),(D(10),'%')}
+    assert (D('-10'),'%') not in quantities(s,basis=True)
+
+@pytest.mark.parametrize('s', ['營收年減5%至10%','營收年減5%-10%','營收下滑5%～10%','營收下降5至10%'])
+def test_decline_sign_applies_to_both_endpoints(s):
+    assert quantities(s)=={(D(-5),'%'),(D(-10),'%')}
+    assert (D(10),'%') not in quantities(s,basis=True)
+    assert (D('-7.5'),'%') not in quantities(s,basis=True)
+
+def test_signed_ranges_are_respected():
+    assert quantities('營收變化-5%至-10%')=={(D(-5),'%'),(D(-10),'%')}
+    assert quantities('營收變化-5%至+10%')=={(D(-5),'%'),(D(10),'%')}
+    assert quantities('營收成長10%')=={(D(10),'%')}
+    assert quantities('營收年減10%')=={(D(-10),'%')}
+
+def test_common_and_mismatched_units():
+    assert quantities('預估介於1,000至2,000萬元')=={(D(1000),'萬元'),(D(2000),'萬元')}
+    assert (D(1500),'萬元') not in quantities('預估介於1,000美元至2,000萬元', basis=True)
+
+@pytest.mark.parametrize('s', ['營收下跌5%-10%','營收年降5%-10%','營收年減少5%-10%'])
+def test_additional_decline_language(s):
+    assert quantities(s)=={(D(-5),'%'),(D(-10),'%')}
+
+@pytest.mark.parametrize('s', ['增長1e3%','增長1,00%'])
+def test_malformed_amount_is_not_partially_extracted(s):
+    assert not quantities(s)
+
+def test_double_sign_cannot_ground_positive_dollar_amount():
+    assert (D('1.25'),'$') not in quantities('金額-$-1.25')
+    assert (D('-1.25'),'$') in quantities('金額-$1.25')
+    assert (D('-1.25'),'$') in quantities('金額$-1.25')
+
+def test_range_midpoint_is_not_an_observed_fact():
+    assert (D('7.5'),'%') not in quantities('營收成長5%至10%', basis=True)
+
+def test_question_evidence_validation_preserves_range_direction():
+    from research_app.auto_questions import rejection
+    base={'evidence':[], 'finance':{'calculations':[]}}
+    for event,expected,rejected in [
+        ('營收成長5%-10%','預測成長10%','預測成長11%'),
+        ('營收年減5%至10%','預測年減10%','預測年增10%'),
+    ]:
+        data={**base,'event_text':event}
+        assert rejection({'evidence_ids':[], 'baseline':expected},data) is None
+        assert rejection({'evidence_ids':[], 'baseline':rejected},data)
+
+def test_midpoint_requires_explicit_description():
+    from research_app.auto_questions import rejection
+    d={'evidence':[], 'finance':{'calculations':[]},'event_text':'營收展望300至350億歐元'}
+    assert rejection({'evidence_ids':[], 'baseline':'營收為325億歐元'},d)
+    assert not rejection({'evidence_ids':[], 'baseline':'展望中點為325億歐元'},d)
+
+
+def test_exponent_suffix_is_not_an_independent_threshold():
+    assert not has_threshold('增量1e3%','3','%')
+    assert not has_threshold('增量1E-3%','-3','%')
+
+def test_exponent_cannot_become_range_endpoint():
+    assert (D('3'),'%') not in quantities('增長1e3%-10%')
+
+def test_double_sign_rejected_even_when_source_repeats_it():
+    from research_app.auto_questions import rejection
+    data={'evidence':[], 'finance':{'calculations':[]}, 'event_text':'金額-$-1.25'}
+    assert rejection({'evidence_ids':[], 'baseline':'金額-$-1.25'},data)
