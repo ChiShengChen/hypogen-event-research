@@ -6,7 +6,7 @@ import pytest
 
 from research_app import auto_questions as aq
 from research_app.auto_select import select
-from research_app.question_audit import CHECK_DESIGN_PROMPT, thin_observable, thin_observable_notes
+from research_app.question_audit import thin_observable, thin_observable_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -66,8 +66,3 @@ def test_thin_observable_only_breaks_ties_and_never_rejects():
     strong_thin = dict(thin, effort="low", impact="high")
     weak_rich = dict(rich, impact="low")
     assert select([strong_thin, weak_rich], 1)["selected"][0]["question"] == thin["question"]
-
-
-def test_check_design_guidance_is_part_of_the_generation_prompt():
-    assert CHECK_DESIGN_PROMPT.strip() in aq.PROMPT
-    assert "主問必須仍是營運或財務判斷" in aq.PROMPT

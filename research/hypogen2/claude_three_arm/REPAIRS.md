@@ -10,7 +10,7 @@ Three problems were carried over from the earlier pilots: P05 (a zero threshold 
 
 `main`'s number parser and literal comparison are unchanged. What the two rules do not recognise is judged as before. `ZERO_CONDITIONS`, `RESTATE_AMOUNTS` and `ASSUME_USD_FOR_BARE_DOLLAR` switch them off.
 
-**Checkability.** `CHECK_DESIGN_PROMPT` asks for a publicly recorded observation that differs between the explanations. `thin_observable` marks checks that only record an occurrence, a date or a count, loses ties to other candidates, and adds a notice. It does not reject. Nobody verified that the proposed sources exist, and in the blind test this prompt did not improve the preference result (`RESULTS.md`).
+**Checkability.** `thin_observable` marks checks that only record an occurrence, a date or a count, loses ties to other candidates, and adds a notice. It does not reject. Nobody verified that the proposed sources exist. The measured commit also added generation guidance, `CHECK_DESIGN_PROMPT`, asking for a publicly recorded observation that differs between the explanations. It did not improve the preference result (`RESULTS.md`) and was removed after the run, so the generation prompt is `main`'s again.
 
 ## Review history
 

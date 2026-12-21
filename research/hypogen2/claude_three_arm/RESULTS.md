@@ -63,7 +63,7 @@ Of the two numeric fixes prepared from the earlier pilots, the amount match chan
 
 ## After the run
 
-The measured commit is not the final state of this branch. Three rounds of independent review found that its amount matching, and later versions of both numeric rules, accepted figures that the evidence does not support. Both rules were rebuilt to fail closed; `REPAIRS.md` gives the account. The generation prompt is unchanged, so the difference lies in screening only, and `post_run_replay.json` records it for the 24 saved Hypogen responses:
+The measured commit is not the final state of this branch. Three rounds of independent review found that its amount matching, and later versions of both numeric rules, accepted figures that the evidence does not support. Both rules were rebuilt to fail closed; `REPAIRS.md` gives the account. The check-design guidance in the branch's prompt was removed as well, so the final generation prompt is `main`'s. The branch-prompt rows below describe responses to the removed prompt. No response was regenerated; the replay shows the effect of screening only, and `post_run_replay.json` records it for the 24 saved Hypogen responses:
 
 | Responses written under | Cards at the measured state | Cards under the final code | Same card as judged |
 |---|---|---|---|
