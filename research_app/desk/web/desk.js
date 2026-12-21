@@ -41,7 +41,26 @@ function cleanReaction(){
   $("reaction-save").disabled=true;
   $("reaction-save").onclick=null;
 }
+$("gap-file").onchange=()=>run(async()=>{
+  const file=$("gap-file").files[0];
+  if(!file||file.size>262144)throw Error("請選擇 256 KiB 以內的股鏡輸入");
+  const data=JSON.parse(await file.text());
+  if(!key)return;
+  $("gap-body").value=pretty(data.request||data);
+  $("gap-out").textContent="";
+});
+$("gap-body").oninput=()=>{$("gap-out").textContent=""};
+$("gap-run").onclick=()=>run(async()=>{
+  const raw=$("gap-body").value;
+  const d=await api("hypogen/v2/news-gap",JSON.parse(raw)), r=d.baseline;
+  if(!key||raw!==$("gap-body").value)return;
+  $("gap-out").textContent=r.code+" · "+r.fy+" 年 EPS 調整 "+fmt(100*r.revision)+
+    "%，事前相對走勢 "+fmt(100*r.runup)+"%，事件反應 "+fmt(100*r.reaction)+
+    "%，剩餘差距 "+fmt(100*r.gap)+"%（對數）。"+r.reason+"。"+r.hypothesis+r.alternative+r.falsifier+
+    " 修正與事件反應"+d.label+"。若全由相對本益比變化解釋，需變動 "+fmt(100*d.relative_pe_change)+"%。"+d.question;
+});
 function resetReaction(){
+  $("gap").open=false;$("gap-body").value=$("gap-file").value=$("gap-out").textContent="";
   $("reaction").open=false;$("reaction-input").value="";cleanReaction();
 }
 $("reaction-demo").onclick=()=>{

@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup
+from .. import analyst_core, analyst_followup, news_gap
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -30,6 +30,7 @@ from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, 
 WEB = Path(__file__).resolve().parent / "web"
 ROLES = ("analyst", "reviewer", "reader")
 ALLOWED = {
+    "news.cnyes.com",
     "investor.tsmc.com",
     "pr.tsmc.com",
     "www.nanya.com",
@@ -301,6 +302,18 @@ def create_app(config: Settings, db_path):
     def core(payload: analyst_core.AnalystRequest, response: Response, user=USER):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
+
+    @app.post(news_gap.DIAGNOSTIC_PATH)
+    def news_diagnostic(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.diagnostic_endpoint(payload, response)
+
+    @app.post(news_gap.PATH)
+    def news(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.endpoint(payload, response)
 
     @app.post(analyst_core.reaction.PATH)
     def post_release(
