@@ -1,5 +1,6 @@
 import pytest
 
+from research_app import discovery
 from research_app.adapters import AdapterError, Fixture
 from research_app.api import apply_search_defaults
 from research_app.schema import Answer, CompanyExposure, Event, PublicCheck, Question
@@ -227,3 +228,57 @@ def test_unsuccessful_question_search_returns_original_without_revision(tmp_path
     assert "child_revision" not in result
     with store.connection() as db:
         assert db.execute("SELECT count(*) FROM revisions").fetchone()[0] == 1
+
+
+class Undated:
+    """One page with a date, one without that states its period, one that states neither."""
+
+    def search(self, schema, instruction, context):
+        self.schema, self.instruction = schema, instruction
+        rows = [("https://issuer.example/q3", "2024-10-15", None, "第三季營收 9 億元。"),
+                ("https://issuer.example/annual", None, "2023 年度", "全年營收 30 億元。"),
+                ("https://issuer.example/about", None, None, "年產能 2 萬噸。")]
+        keep = [r for r in rows if r[1]] if schema is discovery.SearchPass else rows
+        extra = (lambda covers: {}) if schema is discovery.SearchPass else (lambda covers: {"covers": covers})
+        found = [dict(url=u, published_on=day, summary=text, **extra(covers)) for u, day, covers, text in keep]
+        return schema.model_validate({"sources": found, "gaps": []}), [{"results": [{"url": r[0]} for r in rows]}]
+
+
+def live():
+    return Event.model_validate({"event_text": "公司公告", "as_of": "2024-10-20T00:00:00Z", "search_mode": "live", "search_domains": ["issuer.example"]})
+
+
+def test_an_undated_official_document_is_admitted_with_its_period(tmp_path):
+    engine = Undated()
+    docs, detail = discovery.collect(live(), engine, question="全年營收？", live_now=True, undated=True)
+    assert [(d.source[-6:], d.availability_basis) for d in docs] == [("ple/q3", "search_observed"), ("annual", "search_undated")]
+    assert docs[1].paragraphs["summary"] == "〔文件未標示發布日期，內容期間：2023 年度〕全年營收 30 億元。"
+    assert docs[1].published_at == docs[1].obtained_at
+    # A page that states neither a date nor a period cannot be placed in time.
+    assert detail["rounds"][0]["accepted"] == 2 and detail["rounds"][0]["undated"] == 1
+    assert engine.schema is discovery.OpenSearchPass and discovery.UNDATED in engine.instruction and "no cover date" not in engine.instruction
+
+
+def test_a_later_round_may_add_to_an_undated_report_but_not_repeat_it():
+    class Rounds:
+        texts = iter(["全年營收 30 億元。", "全年營收 30 億元。", "前兩大供應商占進貨 80%。"])
+
+        def search(self, schema, instruction, context):
+            url = "https://issuer.example/annual"
+            rows = [dict(url=url, published_on=None, covers="2023 年度", summary=next(self.texts))]
+            rows += [dict(url="https://issuer.example/q3", published_on="2024-10-15", covers=None, summary=f"第三季，第 {len(context['accepted_urls'])} 次。")]
+            return schema.model_validate({"sources": rows, "gaps": []}), [{"results": [{"url": r["url"]} for r in rows]}]
+
+    docs, detail = discovery.collect(live(), Rounds(), linkages=False, live_now=True, undated=True)
+    assert [d.paragraphs["summary"].split("〕")[-1] for d in docs] == ["全年營收 30 億元。", "第三季，第 0 次。", "前兩大供應商占進貨 80%。"]
+    assert len({d.id for d in docs}) == 3 and [r["duplicate"] for r in detail["rounds"]] == [0, 2, 1]
+
+
+def test_every_other_collection_still_asks_for_a_date(tmp_path):
+    engine = Undated()
+    docs, detail = discovery.collect(live(), engine, question="全年營收？", live_now=True)
+    assert len(docs) == 1 and "undated" not in detail["rounds"][0]
+    assert engine.schema is discovery.SearchPass and discovery.DATED in engine.instruction and "no cover date" in engine.instruction
+    for source, kwargs in ((live(), {}), (event(), {})):
+        with pytest.raises(ValueError, match="僅限公開即時事件"):
+            discovery.collect(source, engine, undated=True, **kwargs)

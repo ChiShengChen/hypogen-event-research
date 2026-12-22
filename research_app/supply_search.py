@@ -121,8 +121,11 @@ def plan(event):
     return audit("quiet")
 
 
-def enrich(store, event, adapter, *, live_now=False):
-    """Collect for an opted-in live event. Only a fresh public text request has a moving cutoff."""
+def enrich(store, event, adapter, *, live_now=False, undated=False):
+    """Collect for an opted-in live event. Only a fresh public text request has a moving cutoff.
+
+    ``undated`` lets the three rounds bring back official documents without a publication date.
+    """
     from .supply_cache import fetch
 
     choice = plan(event)
@@ -151,13 +154,14 @@ def enrich(store, event, adapter, *, live_now=False):
         "domains": domains,
         "focus": focus,
         "documents": [d.model_dump(mode="json") for d in visible],
+        **({"undated": True} if undated else {}),
     }
     cache_key = sha256(json.dumps(context, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
     def lookup():
         if rounds:
             # The plain follow-up instruction is the one that was tested.
-            docs, detail = collect(query, adapter, live_now=live_now, linkages=False, keep_partial=True)
+            docs, detail = collect(query, adapter, live_now=live_now, linkages=False, keep_partial=True, undated=undated)
             log = detail["rounds"]
             return docs, {
                 "rounds": log,

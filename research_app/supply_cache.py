@@ -26,7 +26,7 @@ def _eligible(doc, limit):
     return (
         doc.kind == "disclosure"
         and not doc.synthetic
-        and doc.availability_basis == "search_observed"
+        and doc.availability_basis in ("search_observed", "search_undated")
         and max(doc.obtained_at, doc.published_at) <= limit
     )
 

@@ -687,6 +687,8 @@ def render(report):
             timing = f'提供者共識快照時點 {item["published_at"]}。實際匯入時點另存於報告版本。'
         elif basis == "search_observed":
             timing = f'公開日期（依搜尋摘要）{item["published_at"][:10]}，搜尋取得 {item["obtained_at"]}。'
+        elif basis == "search_undated":
+            timing = f'文件未標示發布日期，搜尋取得 {item["obtained_at"]}。'
         else:
             timing = f'公開 {item["published_at"]}，取得 {item["obtained_at"]}。'
         lines.extend([
