@@ -28,7 +28,7 @@ Difference in the share delivered: +0.2 points, 95% interval −5.5 to +5.2, res
 
 ## What does not
 
-**The new version brings the writer a third fewer figures.** Without the two events whose searches failed it is 220 against 317. The instruction calls a related page worth nothing when it does not settle the question, and the searcher then often leaves it out:
+**The new version brings the writer a third fewer figures.** Without the two events whose searches failed it is 220 against 317. A gap of that size between two equal versions would come up about once in seven times with ten events, so the cases below say more than the total. The instruction calls a related page worth nothing when it does not settle the question, and the searcher then often leaves it out:
 
 - R02 競國: both versions read the same exchange page. The old one reported the pre-tax profit of three quarters from it, and both judges chose the old brief for the calculation built on that. The new one listed no source for that question.
 - R08 Hyundai Rotem: the old one brought last year's revenue and operating profit from the company's summary page. They answered no question, but they let the writer say how small the order is. The new one brought nothing.
@@ -49,4 +49,4 @@ One agent reported that it went over the budget of page opens on two of six ques
 
 ## Cost
 
-117 agent calls, six restarts included: 3 for the events, 6 for collecting, 12 drafts, 6 for the questions, 30 for searches, 19 rewrites, 8 for judging, 12 for reading the questions, 8 for the passages, 10 for opening pages again, 3 for verifying. Before that, 17 calls went into the rehearsal.
+117 agent calls, six restarts included: 3 for the events, 6 for collecting, 12 drafts, 6 for the questions, 30 for searches, 19 rewrites, 8 for judging, 12 for reading the questions, 8 for the passages, 10 for opening pages again, 3 for verifying. Before that, 19 calls went into the rehearsal.
