@@ -203,7 +203,8 @@ def create_app(store=None, adapter=None):
 
         With ``public_domains`` the public text is first sent through the three collection rounds.
         With a ``ticker``, or one printed in a public text, the issuer's latest SEC report adds revenue
-        by product and segment. Neither step can stop the brief.
+        by product and segment. With ``public_domains`` the draft's own gaps are then searched for and the
+        brief is written again, unless ``refine`` is false. None of these steps can stop the brief.
         """
         from . import deep_brief, product_revenue
         from .research import build_context
@@ -225,7 +226,11 @@ def create_app(store=None, adapter=None):
             ticker = product_revenue.find_ticker(payload.text or " ".join(t for d in event.documents for t in d.paragraphs.values()))
         if ticker or payload.public_domains:
             event, filings = product_revenue.enrich(event, ticker, product_revenue.reader(), live=payload.as_of is None)
-        return deep_brief.generate(build_context(event), engine, search=search, filings=filings)
+        out = deep_brief.generate(build_context(event), engine, search=search, filings=filings)
+        if payload.refine:
+            from .brief_refine import refine
+            out = refine(event, out, engine)
+        return out
 
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,

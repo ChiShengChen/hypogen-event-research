@@ -23,6 +23,73 @@ onsemi 這一季的毛利率跳升，是需求帶動的產能利用率改善，�
 【計算】若表中的（27）代表淨收益，稅前約 436.9 百萬美元；EPS 中點 0.94 美元 × 397 百萬股 ＝ 373.2 百萬美元，隱含稅率約 14.6% [E19][E20]。
 【計算】第三季稅率為 84.9 ÷ 399.3 ＝ 21.3% [E9][E10][E11]。若第四季維持這個稅率，EPS 約 0.87 美元，低於指引下緣。
 
+## 劇本推估
+
+以下數字含假設，不是公司揭露。結果與範圍由程式依算式計算；範圍是所有假設同時取上下限時的最小與最大值。
+
+- 共用假設　S2、S3 影響最大的都是「減量毛利率」，它錯了會一起錯。先查：上一輪衰退期各季的營收與毛利
+
+### 【劇本推估 S1】減損壓低折舊後，每季毛利率被墊高的幅度
+
+**0.358 個百分點（0.143 至 0.956）**
+
+算式　(A − B − C) × D ÷ 100 ÷ L ÷ 4 ÷ R × 100
+
+有揭露依據的輸入
+
+- A　前九個月重組與減損　375.1 百萬美元。[E8]「$375.1 million in nine months 2026」
+- B　其中第二季　41.2 百萬美元。[E8]「$41.2 million in Q2 2026」
+- C　其中第三季　4.6 百萬美元。[E8]「$4.6 million in Q3 2026」
+- R　第三季營收　1,722.3 百萬美元。[E1]「$1,722.3 million in Q3 2026」
+
+假設的輸入
+
+- D　第一季減損中屬於可折舊設備的比例　60%（30 至 100）。理由：這一項還含遣散費與無形資產，比例未揭露；高值是全部都算設備。　要查：10-Q 重組與減損附註的分項
+- L　剩餘折舊年限　8 年（5 至 10）。理由：一般設備年限的粗估。　要查：10-Q 或年報的折舊政策與減損附註
+
+影響最大的假設　D 第一季減損中屬於可折舊設備的比例。只動它，結果為 0.179 至 0.597 個百分點。
+
+怎麼解讀　【自訂門檻】超過 1 個百分點，才足以把折舊下降提為毛利率跳升的主因；取同期 GAAP 毛利率年增 3.5 個百分點的約三成。連高值都不到這條線。
+
+### 【劇本推估 S2】營收退回第二季水準時，季毛利減少的金額
+
+**83.2 百萬美元（59.4 至 89.1）**
+
+算式　(A − B) × M ÷ 100
+
+有揭露依據的輸入
+
+- A　第三季營收　1,722.3 百萬美元。[E1]「$1,722.3 million in Q3 2026」
+- B　第二季營收　1,603.5 百萬美元。[E1]「$1,603.5 million in Q2 2026」
+
+假設的輸入
+
+- M　減量毛利率　70%（50 至 75）。理由：取自本季非 GAAP 增量毛利率約七成，假設槓桿上下對稱。　要查：上一輪衰退期各季的營收與毛利
+
+影響最大的假設　M 減量毛利率。只動它，結果為 59.4 至 89.1 百萬美元。
+
+怎麼解讀　約占第三季毛利的一成。金額不大，但足以吃掉一季的改善。
+
+### 【劇本推估 S3】同一情況下的季毛利率
+
+**39.3%（38.9 至 40.8）**
+
+算式　(A × G ÷ 100 − (A − B) × M ÷ 100) ÷ B × 100
+
+有揭露依據的輸入
+
+- A　第三季營收　1,722.3 百萬美元。[E1]「$1,722.3 million in Q3 2026」
+- B　第二季營收　1,603.5 百萬美元。[E1]「$1,603.5 million in Q2 2026」
+- G　第三季 GAAP 毛利率　41.4%。[E5]「41.4% in Q3 2026」
+
+假設的輸入
+
+- M　減量毛利率　70%（50 至 75）。理由：同 【劇本推估 S2】。　要查：同 【劇本推估 S2】
+
+影響最大的假設　M 減量毛利率。只動它，結果為 38.9 至 40.8%。
+
+怎麼解讀　若實際退回第二季營收時毛利率仍守在 41%，代表改善不靠利用率，劇本三的傳導不成立。
+
 ## 主假說
 
 主假說：毛利率改善大部分是真的，來自利用率與產品組合，但市場容易高估它的延續性，因為同一季還疊加了兩個與需求無關的助力。
@@ -74,7 +141,8 @@ onsemi 這一季的毛利率跳升，是需求帶動的產能利用率改善，�
 
 **劇本**　先前的資產減損壓低了折舊，存貨又吸收部分固定成本，毛利率先跳升、後走平。需求沒有惡化，只是改善的來源用完了。
 
-**財務路徑**　【計算】2026 年前九個月重組減損共 375.1 百萬美元，扣掉第二、三季後，第一季約 329.3 百萬美元 [E8]。【自訂門檻】若全部是可折舊設備、剩餘年限八年，每季少提約 10.3 百萬美元，約當毛利率 0.6 個百分點。取八年是一般設備年限的粗估，實際要看附註。
+**財務路徑**　【計算】2026 年前九個月重組減損共 375.1 百萬美元，扣掉第二、三季後，第一季約 329.3 百萬美元 [E8]。
+之後每季少提的折舊，約墊高毛利率 0.36 個百分點 【劇本推估 S1】。
 
 **支持的觀察**　10-Q 顯示折舊明顯低於去年同期；存貨增速高於銷貨成本；毛利率連兩季持平。
 
@@ -84,7 +152,7 @@ onsemi 這一季的毛利率跳升，是需求帶動的產能利用率改善，�
 
 **劇本**　客戶與通路因擔心缺料或漲價提前拉貨，出貨高於終端消化。兩到三季後訂單回落，投片下修，固定成本反向壓回毛利率。
 
-**財務路徑**　同一個槓桿會倒過來走。【自訂門檻】若營收回到第二季的 1,603.5 百萬美元，且減量毛利率也是 70%，季毛利會減少約 83.2 百萬美元，毛利率降到約 39.3%。70% 取自本季非 GAAP 增量毛利率，假設槓桿對稱。
+**財務路徑**　同一個槓桿會倒過來走。營收若回到第二季的 1,603.5 百萬美元 [E1]，季毛利減少約 83 百萬美元 【劇本推估 S2】，毛利率降到約 39.3% 【劇本推估 S3】。
 
 **支持的觀察**　通路庫存週數上升；PSG 季增轉負但 AI 說法不變；公司存貨天數由第三季約 187 天再往上。
 
@@ -126,4 +194,28 @@ onsemi 這一季的毛利率跳升，是需求帶動的產能利用率改善，�
 
 ## 程式核對
 
-未標示來源、需要人工看一眼的項目 0 個；作者已標示的計算、背景或門檻 49 個。核對只看數字與引用，看不出標籤或期間是否配錯，也不代表背景屬實。
+正文的數字：在證據裡找得到 19 個，劇本推估 2 個，作者標示為計算、背景或門檻 45 個，沒有標示來源 0 個。核對只看數字與引用，看不出指標或期間是否配錯，也不代表背景屬實。
+
+
+## 資料來源
+
+- [E1] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E2] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E3] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E4] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E5] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E6] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E7] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E8] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E9] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E10] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E11] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E12] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E13] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E14] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E15] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E16] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E17] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E18] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E19] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）
+- [E20] https://investor.onsemi.com/news-releases/news-release-details/onsemi-reports-third-quarter-2026-results（2026-11-02）

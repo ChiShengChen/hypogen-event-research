@@ -1,5 +1,5 @@
 """Render the onsemi example through deep_brief. The text was written by Claude Opus 5.6 in a chat session on
-2026-12-22 with the page open. It shows the format and the audit. It is not a blind-test output."""
+2026-12-22 with the page open; the estimates were added the same day. It shows the format and the audit. It is not a blind-test output."""
 from pathlib import Path
 import json, sys
 
@@ -47,6 +47,35 @@ BRIEF = {
 【計算】取各項中點：營收 1,765 百萬美元 × 毛利率 42.4% ＝ 毛利 748.4 百萬美元，減營業費用 338.5 百萬美元，得營業利益 409.9 百萬美元 [E16][E17][E18]。
 【計算】若表中的（27）代表淨收益，稅前約 436.9 百萬美元；EPS 中點 0.94 美元 × 397 百萬股 ＝ 373.2 百萬美元，隱含稅率約 14.6% [E19][E20]。
 【計算】第三季稅率為 84.9 ÷ 399.3 ＝ 21.3% [E9][E10][E11]。若第四季維持這個稅率，EPS 約 0.87 美元，低於指引下緣。""",
+"estimates": [
+ {"name": "減損壓低折舊後，每季毛利率被墊高的幅度", "unit": "個百分點", "formula": "(A-B-C)*D/100/L/4/R*100",
+  "disclosed": [
+   {"key": "A", "name": "前九個月重組與減損", "value": 375.1, "unit": "百萬美元", "evidence_id": "E8", "quote": "$375.1 million in nine months 2026"},
+   {"key": "B", "name": "其中第二季", "value": 41.2, "unit": "百萬美元", "evidence_id": "E8", "quote": "$41.2 million in Q2 2026"},
+   {"key": "C", "name": "其中第三季", "value": 4.6, "unit": "百萬美元", "evidence_id": "E8", "quote": "$4.6 million in Q3 2026"},
+   {"key": "R", "name": "第三季營收", "value": 1722.3, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,722.3 million in Q3 2026"}],
+  "assumed": [
+   {"key": "D", "name": "第一季減損中屬於可折舊設備的比例", "low": 30, "mid": 60, "high": 100, "unit": "%",
+    "reason": "這一項還含遣散費與無形資產，比例未揭露；高值是全部都算設備。", "replace_with": "10-Q 重組與減損附註的分項"},
+   {"key": "L", "name": "剩餘折舊年限", "low": 10, "mid": 8, "high": 5, "unit": "年",
+    "reason": "一般設備年限的粗估。", "replace_with": "10-Q 或年報的折舊政策與減損附註"}],
+  "meaning": "【自訂門檻】超過 1 個百分點，才足以把折舊下降提為毛利率跳升的主因；取同期 GAAP 毛利率年增 3.5 個百分點的約三成。連高值都不到這條線。"},
+ {"name": "營收退回第二季水準時，季毛利減少的金額", "unit": "百萬美元", "formula": "(A-B)*M/100",
+  "disclosed": [
+   {"key": "A", "name": "第三季營收", "value": 1722.3, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,722.3 million in Q3 2026"},
+   {"key": "B", "name": "第二季營收", "value": 1603.5, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,603.5 million in Q2 2026"}],
+  "assumed": [
+   {"key": "M", "name": "減量毛利率", "low": 50, "mid": 70, "high": 75, "unit": "%",
+    "reason": "取自本季非 GAAP 增量毛利率約七成，假設槓桿上下對稱。", "replace_with": "上一輪衰退期各季的營收與毛利"}],
+  "meaning": "約占第三季毛利的一成。金額不大，但足以吃掉一季的改善。"},
+ {"name": "同一情況下的季毛利率", "unit": "%", "formula": "(A*G/100-(A-B)*M/100)/B*100",
+  "disclosed": [
+   {"key": "A", "name": "第三季營收", "value": 1722.3, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,722.3 million in Q3 2026"},
+   {"key": "B", "name": "第二季營收", "value": 1603.5, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,603.5 million in Q2 2026"},
+   {"key": "G", "name": "第三季 GAAP 毛利率", "value": 41.4, "unit": "%", "evidence_id": "E5", "quote": "41.4% in Q3 2026"}],
+  "assumed": [
+   {"key": "M", "name": "減量毛利率", "low": 50, "mid": 70, "high": 75, "unit": "%", "reason": "同 S2。", "replace_with": "同 S2"}],
+  "meaning": "若實際退回第二季營收時毛利率仍守在 41%，代表改善不靠利用率，劇本三的傳導不成立。"}],
 "thesis": """主假說：毛利率改善大部分是真的，來自利用率與產品組合，但市場容易高估它的延續性，因為同一季還疊加了兩個與需求無關的助力。
 
 理由有三。第一，非 GAAP 口徑下增量毛利率仍約七成，一次性項目解釋不了。第二，PSG 與 AMG 同時季增，較像共用產線的利用率回升，而非單一產品漲價。第三，存貨金額仍在增加、資本支出仍在下降，所以固定成本被攤薄的同時，也可能有一部分暫時停在存貨裡 [E13][E14]。
@@ -79,11 +108,11 @@ BRIEF = {
   "confirms": "公司揭露利用率上升；存貨天數下降；兩個部門都季增；經營現金流與淨利同步。",
   "refutes": "營收續增但毛利率停在 41.4% 附近，代表攤薄已到頂 [E17]。"},
  {"name": "劇本二　會計助力見頂", "story": "先前的資產減損壓低了折舊，存貨又吸收部分固定成本，毛利率先跳升、後走平。需求沒有惡化，只是改善的來源用完了。",
-  "financial_path": "【計算】2026 年前九個月重組減損共 375.1 百萬美元，扣掉第二、三季後，第一季約 329.3 百萬美元 [E8]。【自訂門檻】若全部是可折舊設備、剩餘年限八年，每季少提約 10.3 百萬美元，約當毛利率 0.6 個百分點。取八年是一般設備年限的粗估，實際要看附註。",
+  "financial_path": "【計算】2026 年前九個月重組減損共 375.1 百萬美元，扣掉第二、三季後，第一季約 329.3 百萬美元 [E8]。\n之後每季少提的折舊，約墊高毛利率 0.36 個百分點 [S1]。",
   "confirms": "10-Q 顯示折舊明顯低於去年同期；存貨增速高於銷貨成本；毛利率連兩季持平。",
   "refutes": "折舊與去年相近，或減損多為商譽、無形資產與遣散費，那就與毛利率無關。"},
  {"name": "劇本三　補庫存回吐", "story": "客戶與通路因擔心缺料或漲價提前拉貨，出貨高於終端消化。兩到三季後訂單回落，投片下修，固定成本反向壓回毛利率。",
-  "financial_path": "同一個槓桿會倒過來走。【自訂門檻】若營收回到第二季的 1,603.5 百萬美元，且減量毛利率也是 70%，季毛利會減少約 83.2 百萬美元，毛利率降到約 39.3%。70% 取自本季非 GAAP 增量毛利率，假設槓桿對稱。",
+  "financial_path": "同一個槓桿會倒過來走。營收若回到第二季的 1,603.5 百萬美元 [E1]，季毛利減少約 83 百萬美元 [S2]，毛利率降到約 39.3% [S3]。",
   "confirms": "通路庫存週數上升；PSG 季增轉負但 AI 說法不變；公司存貨天數由第三季約 187 天再往上。",
   "refutes": "通路週數持平或下降，且車用與工業終端銷售同步成長。"},
  {"name": "劇本四　本業達標，EPS 仍失手", "story": "營收與毛利率都在指引內，但稅率或業外收入不如預期。股價反應的是 EPS，研究結論卻可能是對的。",
