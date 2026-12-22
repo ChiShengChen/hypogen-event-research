@@ -129,7 +129,7 @@ def sources(packet):
     return [{k: row.get(k) for k in keys} for row in packet["evidence"]]
 
 
-def markdown(brief, checked, cited=(), search=None, filings=None):
+def markdown(brief, checked, cited=(), search=None, filings=None, refinement=None):
     out = ["# 深度假說", ""]
     if search:
         out += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
@@ -137,6 +137,12 @@ def markdown(brief, checked, cited=(), search=None, filings=None):
         read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
         out += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
+    if refinement:
+        out += [f"缺口補查　{refinement['reason']}", ""]
+        for row in refinement["questions"]:
+            result = f"找到 {len(row['sources'])} 筆" if row["sources"] else "搜尋失敗" if row["status"] == "failed" else "沒有找到"
+            out.append(f"- {row['question']}（{result}）")
+        out += [""] * bool(refinement["questions"])
     for key, title in SECTIONS:
         out += [f"## {title}", "", brief[key], ""]
         if key == "bottleneck":
@@ -162,13 +168,33 @@ def markdown(brief, checked, cited=(), search=None, filings=None):
     return "\n".join(out).rstrip() + "\n"
 
 
-def generate(report, adapter, *, search=None, filings=None):
-    """Write one brief from the cutoff-safe report context. A finding never removes text."""
+def packet_for(report):
+    """``(packet, data)``: what the check compares against, and what the model is given."""
     packet = auto_questions.context(numbered(report), 1)
     # Selection hints for the short format; they would pull the brief back to one metric.
-    data = {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
-    brief = adapter._generate(DeepBrief, PROMPT, data).model_dump()
+    return packet, {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
+
+
+def present(out, *, refinement):
+    """The same brief with the outcome of a second pass written at the top."""
+    out = {**out, "refinement": refinement}
+    return {**out, "markdown": markdown(out["brief"], out["audit"], out["sources"], out["search"], out["filings"], refinement)}
+
+
+def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=(), refinement=None):
+    """Write one brief from the cutoff-safe report context. A finding never removes text.
+
+    With ``draft`` the model rewrites it; ``new_ids`` are the documents added since.
+    """
+    packet, data = packet_for(report)
+    instruction = PROMPT
+    if draft is not None:
+        from .brief_refine import REVISE_PROMPT
+
+        fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
+        instruction, data = PROMPT + REVISE_PROMPT, {**data, "draft": draft, "new_evidence_ids": fresh}
+    brief = adapter._generate(DeepBrief, instruction, data).model_dump()
     checked, cited = audit(brief, packet), sources(packet)
     return {"brief": brief, "audit": checked, "verified_sources": bool(packet["evidence"]),
-            "sources": cited, "search": search, "filings": filings, "adapter": getattr(adapter, "identity", {}),
-            "markdown": markdown(brief, checked, cited, search, filings)}
+            "sources": cited, "search": search, "filings": filings, "refinement": refinement, "adapter": getattr(adapter, "identity", {}),
+            "markdown": markdown(brief, checked, cited, search, filings, refinement)}
