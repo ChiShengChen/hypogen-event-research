@@ -7,7 +7,7 @@ that fails is shown with the assumptions, whatever the model called it.
 from __future__ import annotations
 
 import ast
-from itertools import product
+from itertools import combinations, product
 from math import isfinite
 import re
 
@@ -184,6 +184,37 @@ def compute(rows, packet):
     """Work out every estimate, in order: the first is ``S1``. An input may also come from the announcement itself."""
     quotes = {ANNOUNCEMENT: packet.get("event_text")} | {str(r["id"]): r.get("quote") for r in packet.get("evidence", ())}
     return [_one(n, row, quotes) for n, row in enumerate(rows, 1)]
+
+
+def crossing(row, level):
+    """How the result gets from the middle to the far side of ``level``: ``[(ends, needed)]``, the smallest groups of
+    assumptions that manage it. ``ends`` says to which end each goes, ``needed`` how far each has to go while the
+    others of its group are at theirs. Groups of more than four are not listed."""
+    try:
+        tree = _parse(row["formula"])
+        middle = {r["key"]: r["value"] for r in (*row["disclosed"], *row["unverified"])} | {r["key"]: r["mid"] for r in row["assumed"]}
+        ends = {r["key"]: (r["low"], r["high"]) for r in row["assumed"] if r["low"] != r["high"]}
+        way, found = 1 if _value(tree, middle) < level else -1, []
+
+        def past(case):
+            return (_value(tree, middle | case) - level) * way
+
+        for keys in (keys for size in (1, 2, 3, 4) for keys in combinations(ends, size)):
+            if any(set(group) <= set(keys) for group, _ in found):
+                continue
+            best, needed = max((dict(zip(keys, corner)) for corner in product(*(ends[k] for k in keys))), key=past), {}
+            if past(best) <= 0:
+                continue
+            for key in keys:
+                short, far = middle[key], best[key]
+                for _ in range(60):
+                    half = (short + far) / 2
+                    short, far = (short, half) if past(best | {key: half}) > 0 else (half, far)
+                needed[key] = far
+            found.append((best, needed))
+        return found
+    except (_Problem, OverflowError):
+        return []
 
 
 def show(value, digits=10):

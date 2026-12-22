@@ -42,8 +42,8 @@ def look(engine):
     return out, pr.check(db.packet_for(report())[0], out, engine)
 
 
-def fix(id, text, problem="條件與數字不符。"):
-    return dict(id=id, problem=problem, text=text)
+def fix(id, text, problem="條件與數字不符。", needs=()):
+    return dict(id=id, needs=list(needs), problem=problem, text=text)
 
 
 def test_a_sentence_whose_condition_does_not_fit_its_number_is_corrected():
@@ -54,6 +54,9 @@ def test_a_sentence_whose_condition_does_not_fit_its_number_is_corrected():
     given = data["estimates"][0]
     assert given["only_this_moves"] == {"B": {"低": "6", "高": "21"}, "D": {"低": "3", "高": "24"}}
     assert given["result"] == {"mid": "18", "lowest": {"value": "-9", "when": {"B": "30", "D": "2"}}, "highest": {"value": "27", "when": {"B": "42.5", "D": "3.75"}}}
+    # 120 × 30% − 90 ÷ 2.5 = 0 and 120 × 37.5% − 90 ÷ 2 = 0: the lowest result needs both ends, a loss does not.
+    assert given["lines"] == ["轉負：沒有一項能單獨做到；D=2 時 B 到 37.5 就轉負，B=30 時 D 到 2.5 就轉負",
+                              "低於 10 百萬美元：單動 B 到 33.3 就過；單動 D 到 2.37 就過"]
     assert after["brief"]["thesis"] == "【推論】先看產能。\n" + FIXED and before["brief"]["thesis"].endswith(WRONG)
     assert after["proofread"]["corrections"] == [{"where": "主假說", "before": WRONG, "after": FIXED, "problem": "27 要兩個假設同時取高值。"}]
     # 21 is what the margin does alone, so the program does not take it for a misquoted result.
@@ -69,12 +72,29 @@ def test_a_sentence_whose_condition_does_not_fit_its_number_is_corrected():
     ("利潤率達高值時約 21 百萬美元 [S1]。", "少了標籤。", "更正少了標籤 【推論】"),
     ("【推論】利潤率達高值時約 21 百萬美元 [S7]。", "編號。", "更正引用了不存在的推估 S7"),
     ("【推論】利潤率達高值時約 21 百萬美元 [E9]。", "編號。", "更正裡的「E9」查不到來源"),
+    ("【推論】折舊年限在低值時，利潤率低於 37.5% 就轉負 [S1]。", "轉負不必等到 30%。", None),
+    ("【推論】約為每年 4,000 萬美元。", "單季 10 百萬美元要年化，10×4＝40 百萬美元。", None),
+    ("【推論】約 13,954 億元，即 1 兆 3,954 億元。", "27,907÷2＝13,953.5。", None),
+    ("【推論】每 1 美元投資帶來 3 倍營收，約 27 百萬美元 [S1]。", "9×3＝27，倍數為 27÷9＝3。", None),
+    ("【推論】每 6.4 美元投資帶來 3 倍營收，約 27 百萬美元 [S1]。", "9×3＝27，倍數為 27÷9＝3。", "更正裡的「6.4 美元」查不到來源"),
+    ("【推論】利潤率達高值時約 21 百萬美元 [S1]，另有 USD500 million。", "少算一筆。", "更正裡的「USD500 million」查不到來源"),
 ])
 def test_a_correction_nobody_can_trace_is_pointed_out_and_not_used(text, problem, refused):
     _, after = look(Reader(brief(thesis=WRONG, estimates=[margin()]), [fix("T1", text, problem)]))
     assert after["brief"]["thesis"] == (WRONG if refused else text)
     assert [r["refused"] for r in after["proofread"]["refused"]] == ([refused] if refused else [])
     assert (f"- 可能有誤，沒有改　主假說：{problem}（{refused}）" in after["markdown"]) is bool(refused)
+
+
+def test_corrections_that_belong_together_are_used_together_or_not_at_all():
+    limit, reading = "【自訂門檻】超過 27 百萬美元才重算。", "【推論】所有假設都在高值才碰得到。"
+    old = dict(thesis=limit + "\n【推論】約 18 百萬美元 [S1]。\n【推論】7 百萬美元要查。", estimates=[margin(meaning=reading)])
+    linked = fix("T4", "【推論】碰不到。", needs=["T1"]), fix("T2", "【推論】中值約 18 百萬美元 [S1]。", needs=["T3"]), fix("T3", "【推論】7 百萬美元待查。", needs=["T9", "T3"])
+    _, after = look(Reader(brief(**old), [fix("T1", "【自訂門檻】超過 28.5 百萬美元才重算。"), *linked]))
+    assert after["brief"]["thesis"] == limit + "\n【推論】中值約 18 百萬美元 [S1]。\n【推論】7 百萬美元待查。" and after["estimates"][0]["meaning"] == reading
+    assert [r["refused"] for r in after["proofread"]["refused"]] == ["更正裡的「28.5 百萬美元」查不到來源", "要和「主假說」一起改，而那段沒有改成"]
+    _, after = look(Reader(brief(**old), [fix("T1", "【自訂門檻】超過 7×4＝28 百萬美元才重算。"), *linked]))
+    assert after["estimates"][0]["meaning"] == "【推論】碰不到。" and not after["proofread"]["refused"]
 
 
 def test_a_correction_must_keep_the_evidence_it_rests_on():
@@ -128,6 +148,7 @@ def test_a_failed_look_leaves_the_brief_and_a_brief_without_figures_is_not_sent(
 @pytest.mark.parametrize("text, values", [
     ("年化應為 16.46×4/3×1%≈0.22億元", [16.46 * 4 / 3 / 100]), ("（Q3 486.7 億元×4，[E6]）", [1946.8]), ("12.17÷年化獲利3.66≈3.3倍", [12.17 / 3.66]),
     ("85.5−(−23)＝108.5", [108.5]), ("−455.9−5.4+507.5＝46.2", [46.2]), ("12,535×2.2÷10000−12,535×3×60÷1000000", [12535 * 2.2 / 1e4 - 12535 * 180 / 1e6]),
+    ("700 × 0.6至0.83 = 420至581萬", [420, 581]), ("6,401×4=25,604億 [E1] 的 5%（約 1,280億）", [25604, 1280.2]), ("由 2.07 倍降到 1.9 倍", []),
     ("只有 0.22 億元", []), ("2027 年營收 250×20%＝50", [50]), ("((3+4", [7]), ("×5÷", []), ("1÷0", []), ("", []),
 ])
 def test_calculations_written_out_in_a_text_are_worked_out(text, values):

@@ -221,3 +221,22 @@ def test_every_field_is_required_as_strict_output_schemas_demand():
     schema = db.DeepBrief.model_json_schema()
     for part in (schema, *schema["$defs"].values()):
         assert set(part["required"]) == set(part["properties"]) and part["additionalProperties"] is False
+
+
+def test_what_it_takes_to_cross_a_line():
+    def row(formula, *assumed):
+        return es.compute([dict(name="甲", unit="萬元", formula=formula, meaning="", disclosed=[],
+                                assumed=[dict(key=k, name=k, low=low, mid=mid, high=high, unit="", reason="慣例", replace_with="") for k, low, mid, high in assumed])], {})[0]
+
+    def ways(row, level):
+        return [(ends, {k: round(v, 3) for k, v in needed.items()}) for ends, needed in es.crossing(row, level)]
+
+    # The lowest result needs every assumption at its worst; a loss needs two of them.
+    profit = row("A*B-C-D", ("A", 5, 10, 12), ("B", 2, 4, 5), ("C", 8, 10, 16), ("D", 3, 5, 6))
+    assert profit["result"] == {"low": -12, "mid": 25, "high": 49}
+    assert ways(profit, 0) == [({"A": 5, "B": 2}, {"A": 7.5, "B": 3}), ({"A": 5, "C": 16}, {"A": 5.25, "C": 15}), ({"B": 2, "C": 16}, {"B": 2.1, "C": 15})]
+    # One is enough here, and a larger group is listed only if no part of it manages alone.
+    assert ways(profit, 12) == [({"A": 5}, {"A": 6.75}), ({"B": 2}, {"B": 2.7})]
+    assert ways(profit, 48) == [({"A": 12, "B": 5, "C": 8, "D": 3}, {"A": 11.8, "B": 4.917, "C": 9, "D": 4})] and ways(profit, 60) == []
+    assert ways(row("min(A,B)", ("A", 1, 5, 9), ("B", 6, 6, 6)), 2) == [({"A": 1}, {"A": 2})]
+    assert es.crossing(row("A*Z", ("A", 1, 2, 3)), 1) == []
