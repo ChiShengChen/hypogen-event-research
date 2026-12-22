@@ -24,7 +24,7 @@ from . import receipt_challenge, receipt_clarification, receipt_hybrid, settleme
 from . import receipt_free_rebuild, receipt_induction, receipt_probe, receipt_rebuild, receipt_recheck, receipt_rival, receipt_stress
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
-from .auto_intake import AutoInput, to_event
+from .auto_intake import AutoInput, DeepInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -198,12 +198,14 @@ def create_app(store=None, adapter=None):
         return db.create(event, selected, baseline_event_at=payload.baseline_event_at)
 
     @app.post("/events/deep")
-    def deep_create(payload: AutoInput, engine=Depends(generator)):
+    def deep_create(payload: DeepInput, engine=Depends(generator)):
         """One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored.
 
         With ``public_domains`` the public text is first sent through the three collection rounds.
+        With a ``ticker``, or one printed in a public text, the issuer's latest SEC report adds revenue
+        by product and segment. Neither step can stop the brief.
         """
-        from . import deep_brief
+        from . import deep_brief, product_revenue
         from .research import build_context
         try:
             if not hasattr(engine, "_generate"):
@@ -218,7 +220,12 @@ def create_app(store=None, adapter=None):
             from .supply_search import enrich
             # A failed or unavailable search still leaves a brief; its status is in the answer.
             event, search = enrich(storage(), event, engine, live_now=True)
-        return deep_brief.generate(build_context(event), engine, search=search)
+        ticker, filings = payload.ticker, None
+        if not ticker and (payload.public_domains or payload.url):
+            ticker = product_revenue.find_ticker(payload.text or " ".join(t for d in event.documents for t in d.paragraphs.values()))
+        if ticker or payload.public_domains:
+            event, filings = product_revenue.enrich(event, ticker, product_revenue.reader(), live=payload.as_of is None)
+        return deep_brief.generate(build_context(event), engine, search=search, filings=filings)
 
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,

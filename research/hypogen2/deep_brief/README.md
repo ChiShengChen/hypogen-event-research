@@ -65,3 +65,22 @@ curl -X POST localhost:8000/events/deep -H 'Content-Type: application/json' \
 ## 指示改寫測試（2026-12-22）
 
 試過「先拆量、價、成本」加上「有標示的推估」，並刪去部分舊規則。12 個新事件盲評，新版 5 勝、舊版 4 勝、3 案未定；新版多 1 筆會影響結論的算術錯誤。未達事先訂的門檻，指示維持原樣。[結果](../deep_brief_split/RESULTS.md)
+
+## 財報的產品與部門營收（2026-12-22 加入）
+
+長篇假說要能算出「事件影響多少營收」，得先知道受影響的產品占多少。程式會讀公司最近一份 SEC 財報的 XBRL 標記，把各產品與部門的營收、占比、年增率算好，放進證據。
+
+```bash
+export SEC_USER_AGENT="機構名稱 你的信箱"
+python -m research_app.product_revenue NVDA          # 只印出表格，先確認資料
+curl -X POST localhost:8000/events/deep -H 'Content-Type: application/json' \
+  -d '{"text":"公告標題或內文","ticker":"NVDA"}'
+```
+
+- 給 `ticker` 就會讀。指定了 `public_domains` 或用公開網址建立事件時，若內文只寫了一個美股代號（例如 `(Nasdaq: NVTS)`），會自動採用。
+- 只有代號會送到 SEC。沒有設定 `SEC_USER_AGENT` 就不連線。
+- 先讀最近一份季報或年報；季報沒有產品表時，再補最近一份年報。只採用截止時間前已被 SEC 受理的財報。
+- 占比與年增率由程式計算。各項相加大於總營收時會註明有上下層，不可相加；沖銷項不列。
+- 失敗不會擋住寫稿，結果開頭會寫明原因。「沒有標記」不等於公司沒有揭露。
+- 只涵蓋向 SEC 申報 XBRL 的公司，包括申報 20-F 的外國公司。台股公司若沒有在美國申報，讀不到。
+- 名稱用公司自己的標籤，沒有翻譯；沒有標籤檔時用標記的英文字拆開。
