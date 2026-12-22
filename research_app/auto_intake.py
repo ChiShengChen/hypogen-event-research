@@ -69,13 +69,15 @@ class DeepInput(AutoInput):
     """A long brief may also name the issuer, so its latest SEC report can be read."""
 
     ticker: Ticker | None = None
-    # Search again for the draft's own gaps and rewrite. Costs up to five more model calls.
-    refine: bool = Field(default=False, strict=True)
+    # Search again for the draft's own gaps and rewrite, up to five more model calls. Left out, it follows ``public_domains``.
+    refine: bool | None = Field(default=None, strict=True)
 
     @model_validator(mode="after")
     def refine_is_public(self):
         if self.refine and not self.public_domains:
             raise ValueError("補查重寫需要指定可查的公開網域。")
+        if self.refine is None:
+            self.refine = bool(self.public_domains)
         return self
 
 

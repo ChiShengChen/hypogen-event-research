@@ -36,7 +36,7 @@ class Refining(Searching):
 
 
 def ask(tmp_path, engine, **extra):
-    body = {"text": "Acme Announces Supply Partnership", "public_domains": ["issuer.test"], "refine": True, **extra}
+    body = {"text": "Acme Announces Supply Partnership", "public_domains": ["issuer.test"], **extra}
     return TestClient(create_app(Store(tmp_path / "r.db"), engine)).post("/events/deep", json=body)
 
 
@@ -84,8 +84,9 @@ def test_the_draft_survives_every_dead_end(tmp_path):
     assert got["refinement"]["status"] == "failed" and got["brief"]["thesis"] == "初稿 [E2]"
 
 
-def test_it_is_off_by_default_and_needs_public_domains(tmp_path):
+def test_it_follows_the_public_domains_and_can_be_turned_off(tmp_path):
     engine = Refining([])
-    got = ask(tmp_path, engine, refine=False).json()
-    assert got["refinement"] is None and [n for n, _, _ in engine.prompts] == ["DeepBrief"]
-    assert ask(tmp_path, engine, public_domains=[]).status_code == 422
+    assert ask(tmp_path, engine, refine=False).json()["refinement"] is None
+    assert ask(tmp_path, engine, public_domains=[]).json()["refinement"] is None
+    assert [n for n, _, _ in engine.prompts] == ["DeepBrief", "DeepBrief"]
+    assert ask(tmp_path, engine, public_domains=[], refine=True).status_code == 422

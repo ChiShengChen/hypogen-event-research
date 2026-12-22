@@ -4,7 +4,9 @@ Why this exists: the fixed-field formats ask for 22 short fields per candidate,
 and ``auto_questions.rejection`` drops a whole candidate when one figure is not
 in the cited excerpt. Written that way, a deeper answer is a riskier answer.
 Here the model writes a few long sections, labels what is not disclosed, and
-``native_check`` lists the figures a reader should look at.
+``native_check`` lists the figures a reader should look at. A size that needs an
+assumption goes into ``estimates``: the program works it out and shows it apart
+from the disclosed figures.
 
 There is no limit on length. The only structural demands are the sections and
 at least two scenarios.
@@ -16,7 +18,8 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from . import auto_questions, native_check
+from . import auto_questions, estimates, native_check
+from .estimates import Estimate
 from .schema import Nonempty, Schema
 
 # 【推論】 is left out on purpose: calling a sentence an inference does not account for a figure in it.
@@ -39,6 +42,7 @@ class DeepBrief(Schema):
     generation_timeout: ClassVar[int] = 600
     question: Nonempty
     facts: Nonempty
+    estimates: list[Estimate]
     thesis: Nonempty
     transmission: Nonempty
     bottleneck: Nonempty
@@ -53,6 +57,7 @@ PROMPT = """你是公司基本面與產業鏈研究員，使用繁體中文，�
 每一段都要能分辨來源。標籤放在敘述前面，涵蓋到該行行尾；換行後要重新標示：
 ・已揭露的事實，後面加證據編號，例如 [E3]。text_format 為 summary 的證據是搜尋摘要，不是原文，不可加引號當成引文。
 ・由已揭露數字算出的值，標【計算】並寫出算式。
+・要靠假設才能算出的量級，後面加推估編號，例如 [S1]，算式與輸入寫在 estimates。它不是揭露，不可寫成已揭露或標【計算】。
 ・資料以外的產業常識或公司背景，標【背景，待查】。可以使用，這是找出供應鏈與瓶頸所需；不可寫成已證實，也不可寫入截止時點之後的事。
 ・自己設定的數值門檻，標【自訂門檻】並說明為何取這個值。沒有數值的判斷不是門檻。
 ・你的判斷、假說與取捨，標【推論】，並寫出依據哪些證據或計算。【推論】裡的數字仍須有證據編號或算式。
@@ -60,10 +65,15 @@ PROMPT = """你是公司基本面與產業鏈研究員，使用繁體中文，�
 各欄要求：
 question：一個答案會改變營運或估值判斷的問題。
 facts：先把資料裡能算的都算出來，例如增量毛利率、費用變化、各部門對增量的貢獻、指引隱含的季變化。指出哪個計算結果出乎意料。
+estimates：事件影響多少營收、毛利或現金流，資料沒有的數字用假設補上，把量級估出來。先估最能改變判斷的，最多五個，依序就是 S1、S2……。真的無法估就留空，並在 gaps 說明缺什麼。
+　disclosed 只放證據裡印著的數字。value 與 unit 照 quote 的寫法，unit 用中文，例如 萬美元、%、美元/日；quote 照抄那份證據裡含這個數字的一小段。
+　assumed 放證據沒有的數字：低、中、高三個值（定值就填一樣的）、為何這樣取，以及 replace_with 寫哪份文件的哪個數字能取代它。
+　formula 只用代號（A、B、C……）、四則運算與括號，例如 (A-B)*C/10000。百分比自己除以 100。除了單位換算，算式裡不可出現沒列成輸入的數字。
+　結果與範圍由程式計算；正文引用時只寫約略的中間值，編號加方括號，例如 約 300 萬美元 [S1]。meaning 寫結果高於或低於多少會改變哪個判斷。
 thesis：主假說，並說明它為何比其他解釋更能說明上述意外之處。
 transmission：從事件到營收、毛利、營業利益與現金流，逐步寫出每一步的條件、時間落差與會斷在哪裡。
 bottleneck：往上游與下游各看至少兩層。寫出最先耗盡的環節、誰有替代能力、認證或擴產要多久、誰拿走利潤。未上市公司也要列。
-scenarios：至少兩個機制不同的劇本，不是同一變數的正反兩面。每個都要有財務路徑、支持與推翻的觀察。
+scenarios：至少兩個機制不同的劇本，不是同一變數的正反兩面。每個都要有財務路徑、支持與推翻的觀察。財務路徑有量級時引用推估編號。
 rivals：能產生同樣數字的其他解釋，逐一說明目前資料能否排除，以及用哪個觀察排除。
 decisive_checks：依序列出要查什麼、去哪裡查、何時會有、看到什麼結果就改判。先查最便宜且最能排除一種解釋的。
 gaps：缺了哪些資料，補上後哪個結論可能翻轉。"""
@@ -93,26 +103,61 @@ def _labels_near(text, shown):
     return tuple(label for label in LABELS if label in found)
 
 
+def _calculated(parts):
+    """Figures on lines labelled 【計算】. Worked out once, they may be used again without the label."""
+    mark, found = LABELS[-1], set()
+    for text in parts.values():
+        for line in native_check._text(text).split("\n"):
+            at = line.rfind(mark)
+            if at >= 0:
+                found |= {(value, kind) for _, value, kind, _ in native_check.figures(line[at:])}
+    return found
+
+
 def _coincidence(item):
     """A ratio of two unrelated disclosures. With twenty excerpts nearly any percentage has one."""
     ids = set(re.findall(r"（([^（）]+)）", item.get("matches", "")))
     return len(ids) > 1 and item["text"].rstrip().endswith(("%", "點", "倍", "x"))
 
 
-def audit(brief, packet):
-    """Annotate figures and citations. ``open`` items need a reader; ``labelled`` ones the author marked."""
+def audit(brief, packet, worked=()):
+    """Annotate figures and citations, and never change them.
+
+    ``open`` items need a reader. ``labelled`` ones the author marked. ``estimated`` ones come from
+    an estimate the text cites. ``disclosed`` counts the figures found in the evidence.
+    """
     parts = dict(_pieces(brief))
-    rows = []
+    calculated = _calculated(parts)
+    groups, figures = {"open": [], "labelled": [], "estimated": []}, 0
     for item in native_check.check(parts, packet, tuple(parts)):
-        labels = _labels_near(parts[item["field"]], item["text"]) if item["kind"] in ("figure", "derived") else ()
-        if _coincidence(item):
-            item = {k: v for k, v in item.items() if k != "matches"} | {"kind": "untraced"}
-        rows.append({**item, "labels": list(labels)})
-    known = {str(r["id"]) for r in packet.get("evidence", [])}
-    used = set(re.findall(r"\[(E\d{1,2})\]", " ".join(parts.values())))
+        if item["kind"] in ("figure", "derived"):
+            figures += 1
+            text = parts[item["field"]]
+            status, ids = estimates.trace(text, item["text"], worked)
+            labels = list(_labels_near(text, item["text"]))
+            if not labels and any((value, kind) in calculated for _, value, kind, _ in native_check.figures(item["text"])):
+                labels = [LABELS[-1]]
+            if status == "matched":
+                groups["estimated"].append({"field": item["field"], "text": item["text"], "estimates": ids})
+                continue
+            if labels:
+                groups["labelled"].append({**item, "labels": labels})
+                continue
+            if status:
+                item = {"field": item["field"], "kind": status, "text": item["text"], "estimates": ids}
+            elif _coincidence(item):
+                item = {k: v for k, v in item.items() if k != "matches"} | {"kind": "untraced"}
+        groups["open"].append(item)
+    own = " ".join(" ".join([r["meaning"], *(a["reason"] for a in r["assumed"])]) for r in worked)
+    groups["open"] += [r for r in native_check.check({"estimates": own}, packet, ("estimates",)) if r["kind"] == "citation"]
+    everything, known = " ".join([*parts.values(), own]), {str(r["id"]) for r in packet.get("evidence", [])}
+    groups["open"] += [{"field": "estimates", "kind": "no_estimate", "text": i}
+                       for i in dict.fromkeys(re.findall(r"\[(S\d{1,2})\]", everything)) if i not in {r["id"] for r in worked}]
+    used = set(re.findall(r"\[(E\d{1,2})\]", everything)) | {d["evidence_id"].strip("[] ") for r in worked for d in r["disclosed"]}
+    shown = sum(len({(value, kind) for _, value, kind, _ in native_check.figures(text)}) for text in parts.values())
     return {
-        "open": [r for r in rows if not r["labels"]],
-        "labelled": [r for r in rows if r["labels"]],
+        **groups,
+        "disclosed": shown - figures,
         "unused_evidence": sorted(known - used, key=lambda x: (len(x), x)),
         "characters": sum(map(len, parts.values())),
     }
@@ -129,43 +174,60 @@ def sources(packet):
     return [{k: row.get(k) for k in keys} for row in packet["evidence"]]
 
 
-def markdown(brief, checked, cited=(), search=None, filings=None, refinement=None):
-    out = ["# 深度假說", ""]
+def _finding(row, worked):
+    if row["kind"] == "untraced":
+        return f"[{row['field']}] 「{row['text']}」沒有標示來源，請補上算式或標籤。"
+    if row["kind"] == "no_estimate":
+        return f"沒有 {row['text']} 這個推估。請改正編號。"
+    if row["kind"] in ("differs", "unmarked"):
+        results = "、".join(f"{r['id']} {estimates.outcome(r)}" for r in worked if r["id"] in row["estimates"])
+        return f"[{row['field']}] 「{row['text']}」" + (f"寫成推估的結果，但程式算出 {results}，請更正。" if row["kind"] == "differs"
+                                                     else f"是推估 {results} 的結果，這裡沒有標示，會被當成已揭露。")
+    return native_check.report([row])[0]
+
+
+def markdown(out):
+    """The brief as one page. ``out`` is what ``generate`` returns."""
+    brief, checked, worked, search, filings, refinement = (out[k] for k in ("brief", "audit", "estimates", "search", "filings", "refinement"))
+    page = ["# 深度假說", ""]
     if search:
-        out += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
+        page += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
     if filings:
         read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
-        out += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
+        page += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
     if refinement:
-        out += [f"缺口補查　{refinement['reason']}", ""]
+        page += [f"缺口補查　{refinement['reason']}", ""]
         for row in refinement["questions"]:
             result = f"找到 {len(row['sources'])} 筆" if row["sources"] else "搜尋失敗" if row["status"] == "failed" else "沒有找到"
-            out.append(f"- {row['question']}（{result}）")
-        out += [""] * bool(refinement["questions"])
+            page.append(f"- {row['question']}（{result}）")
+        page += [""] * bool(refinement["questions"])
     for key, title in SECTIONS:
-        out += [f"## {title}", "", brief[key], ""]
+        page += [f"## {title}", "", estimates.mark(brief[key], worked), ""]
+        if key == "facts" and worked:
+            page += ["## 劇本推估", "", "以下數字含假設，不是公司揭露。結果與範圍由程式依算式計算；範圍是所有假設同時取上下限時的最小與最大值。", "",
+                     *estimates.markdown(worked)]
         if key == "bottleneck":
-            out += ["## 多情境劇本", ""]
+            page += ["## 多情境劇本", ""]
             for row in brief["scenarios"]:
-                out += [f"### {row['name']}", ""]
+                page += [f"### {row['name']}", ""]
                 for name, label in SCENARIO:
-                    out += [f"**{label}**　{row[name]}", ""]
-    out += ["## 程式核對", "",
-            f"未標示來源、需要人工看一眼的項目 {len(checked['open'])} 個；作者已標示的計算、背景或門檻 "
-            f"{len(checked['labelled'])} 個。核對只看數字與引用，看不出標籤或期間是否配錯，也不代表背景屬實。", ""]
-    for row in checked["open"]:
-        out.append("- " + (f"[{row['field']}] 「{row['text']}」沒有標示來源，請補上算式或標籤。" if row["kind"] == "untraced"
-                           else native_check.report([row])[0]))
+                    page += [f"**{label}**　{estimates.mark(row[name], worked)}", ""]
+    loose = sum(r["kind"] in ("figure", "derived", "untraced", "differs", "unmarked") for r in checked["open"])
+    page += ["## 程式核對", "",
+             f"正文的數字：在證據裡找得到 {checked['disclosed']} 個，{estimates.TAG} {len(checked['estimated'])} 個，"
+             f"作者標示為計算、背景或門檻 {len(checked['labelled'])} 個，沒有標示來源 {loose} 個。"
+             "核對只看數字與引用，看不出指標或期間是否配錯，也不代表背景屬實。", ""]
+    page += [f"- {_finding(row, worked)}" for row in checked["open"]]
     if checked["unused_evidence"]:
-        out.append("- 沒有用到的證據　" + "、".join(checked["unused_evidence"]))
-    if cited:
-        out += ["", "## 資料來源", ""]
-        for row in cited:
+        page.append("- 沒有用到的證據　" + "、".join(checked["unused_evidence"]))
+    if out["sources"]:
+        page += ["", "## 資料來源", ""]
+        for row in out["sources"]:
             note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else (
                 "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else "")
-            out.append(f"- [{row['id']}] {row['source']}（{(row['published_at'] or '')[:10]}{note}）")
-    return "\n".join(out).rstrip() + "\n"
+            page.append(f"- [{row['id']}] {row['source']}（{(row['published_at'] or '')[:10]}{note}）")
+    return "\n".join(page).rstrip() + "\n"
 
 
 def packet_for(report):
@@ -178,7 +240,7 @@ def packet_for(report):
 def present(out, *, refinement):
     """The same brief with the outcome of a second pass written at the top."""
     out = {**out, "refinement": refinement}
-    return {**out, "markdown": markdown(out["brief"], out["audit"], out["sources"], out["search"], out["filings"], refinement)}
+    return {**out, "markdown": markdown(out)}
 
 
 def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=(), refinement=None):
@@ -192,9 +254,10 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
         from .brief_refine import REVISE_PROMPT
 
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
-        instruction, data = PROMPT + REVISE_PROMPT, {**data, "draft": draft, "new_evidence_ids": fresh}
+        instruction += REVISE_PROMPT
+        data = {**data, "draft": draft, "draft_estimates": estimates.compute(draft["estimates"], packet), "new_evidence_ids": fresh}
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
-    checked, cited = audit(brief, packet), sources(packet)
-    return {"brief": brief, "audit": checked, "verified_sources": bool(packet["evidence"]),
-            "sources": cited, "search": search, "filings": filings, "refinement": refinement, "adapter": getattr(adapter, "identity", {}),
-            "markdown": markdown(brief, checked, cited, search, filings, refinement)}
+    worked = estimates.compute(brief["estimates"], packet)
+    out = {"brief": brief, "estimates": worked, "audit": audit(brief, packet, worked), "verified_sources": bool(packet["evidence"]),
+           "sources": sources(packet), "search": search, "filings": filings, "refinement": refinement, "adapter": getattr(adapter, "identity", {})}
+    return {**out, "markdown": markdown(out)}

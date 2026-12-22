@@ -5,7 +5,7 @@ LONG = "產能利用率上升會攤薄固定成本，但要先確認庫存沒有
 
 def brief(**over):
     row = dict(name="劇本", story="甲", financial_path="乙", confirms="丙", refutes="丁")
-    return {**{k: "內容" for k, _ in db.SECTIONS}, "scenarios": [row, dict(row, name="劇本二")], **over}
+    return {**{k: "內容" for k, _ in db.SECTIONS}, "estimates": [], "scenarios": [row, dict(row, name="劇本二")], **over}
 
 
 def report():
@@ -114,7 +114,7 @@ def collected(tmp_path, engine, **extra):
     from research_app.api import create_app
     from research_app.store import Store
 
-    body = {"text": "Acme Announces Supply Partnership", "public_domains": ["issuer.test"], **extra}
+    body = {"text": "Acme Announces Supply Partnership", "public_domains": ["issuer.test"], "refine": False, **extra}
     return TestClient(create_app(Store(tmp_path / "deep.db"), engine)).post("/events/deep", json=body)
 
 
