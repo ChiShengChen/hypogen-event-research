@@ -239,9 +239,10 @@ class Undated:
                 ("https://issuer.example/annual", None, "2023 年度", "全年營收 30 億元。"),
                 ("https://issuer.example/about", None, None, "年產能 2 萬噸。")]
         keep = [r for r in rows if r[1]] if schema is discovery.SearchPass else rows
-        extra = (lambda covers: {}) if schema is discovery.SearchPass else (lambda covers: {"covers": covers})
+        reading, said = ({"read": True}, {"answer": None, "complete": False}) if schema is discovery.AnswerSearchPass else ({}, {})
+        extra = (lambda covers: {}) if schema is discovery.SearchPass else (lambda covers: {"covers": covers} | reading)
         found = [dict(url=u, published_on=day, summary=text, **extra(covers)) for u, day, covers, text in keep]
-        return schema.model_validate({"sources": found, "gaps": []}), [{"results": [{"url": r[0]} for r in rows]}]
+        return schema.model_validate({"sources": found, "gaps": [], **said}), [{"results": [{"url": r[0]} for r in rows]}]
 
 
 def live():
@@ -256,7 +257,7 @@ def test_an_undated_official_document_is_admitted_with_its_period(tmp_path):
     assert docs[1].published_at == docs[1].obtained_at
     # A page that states neither a date nor a period cannot be placed in time.
     assert detail["rounds"][0]["accepted"] == 2 and detail["rounds"][0]["undated"] == 1
-    assert engine.schema is discovery.OpenSearchPass and discovery.UNDATED in engine.instruction and "no cover date" not in engine.instruction
+    assert engine.schema is discovery.AnswerSearchPass and discovery.UNDATED in engine.instruction and "no cover date" not in engine.instruction
 
 
 def test_a_later_round_may_add_to_an_undated_report_but_not_repeat_it():
@@ -282,3 +283,43 @@ def test_every_other_collection_still_asks_for_a_date(tmp_path):
     for source, kwargs in ((live(), {}), (event(), {})):
         with pytest.raises(ValueError, match="僅限公開即時事件"):
             discovery.collect(source, engine, undated=True, **kwargs)
+
+
+class Tool:
+    """One answer to a question, with the record of the search tool that goes with it."""
+
+    def __init__(self, rows, trace):
+        self.rows, self.trace = rows, trace
+
+    def search(self, schema, instruction, context):
+        self.instruction = instruction
+        asked = schema is discovery.AnswerSearchPass
+        plain = dict(published_on="2024-10-15", summary="營收 9 億元。") | (dict(covers=None, read=True) if asked else {})
+        rows = [plain | {k: v for k, v in row.items() if asked or k != "read"} for row in self.rows]
+        return schema.model_validate({"sources": rows, "gaps": [], **(dict(answer="9 億元", complete=True) if asked else {})}), self.trace
+
+
+def hit(name, **extra):
+    return {"url": f"https://issuer.example/{name}", **extra}
+
+
+def test_a_question_keeps_what_was_read_apart_from_what_is_only_known_to_exist():
+    engine = Tool([hit("q3"), hit("list", read=False, summary="財報下載頁")], [{"results": [hit("q3"), hit("list")]}])
+    docs, detail = discovery.collect(live(), engine, question="營收？", live_now=True, undated=True)
+    log = detail["rounds"][0]
+    assert [d.source for d in docs] == [hit("q3")["url"]] and log["unread"] == [{"url": hit("list")["url"], "what": "財報下載頁"}]
+    assert (log["accepted"], log["answer"], log["complete"]) == (1, "9 億元", True)
+    assert discovery.ANSWER in engine.instruction and "three page opens" in engine.instruction
+
+
+def test_an_address_that_only_gave_an_error_is_not_evidence():
+    failed, opened = [{"results": [hit("q3", error={"status": 403})]}], [{"action": {"type": "open_page", **hit("q3")}}]
+    question = dict(question="營收？", live_now=True, undated=True)
+    for trace, plain, asked in ((failed, 0, 0), (opened, 0, 1), ([{"results": [hit("q3")]}, *failed], 1, 1), ([{"results": None}], 0, 0)):
+        # Only a question may follow a link from a listing page to an address that no search returned.
+        assert len(discovery.collect(live(), Tool([hit("q3")], trace), question="營收？", live_now=True)[0]) == plain
+        assert len(discovery.collect(live(), Tool([hit("q3")], trace), **question)[0]) == asked
+    # A file that would not open may still be named as a place to look, but not one the tool never met.
+    for trace, named in ((failed, 1), ([{"results": [hit("other")]}], 0)):
+        docs, detail = discovery.collect(live(), Tool([hit("q3", read=False)], trace), **question)
+        assert docs == [] and len(detail["rounds"][0]["unread"]) == named

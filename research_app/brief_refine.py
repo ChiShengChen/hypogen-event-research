@@ -5,6 +5,9 @@ on. The draft does know. This asks for the few open points that would change the
 public document should settle, looks each one up once, and has the whole brief rewritten with what
 was found. Nothing found means the draft stands.
 
+A question counts as answered only when a document was read and says something that settles it. A
+listing page, or a file that would not open, is shown as a place to look and never as evidence.
+
 The questions come from two sides: what the draft needs to size the event, and which published fact
 would most likely prove it wrong. Two sets of questions seldom lead to the same pages.
 """
@@ -55,6 +58,11 @@ REVISE_PROMPT = """
 draft_estimates 是程式對初稿推估的計算結果與問題。正文和它不同時以它為準，並重新想結論是否仍成立；新證據已揭露的數字要取代原本的假設。
 寫「未揭露」或「缺少」之前，先確認 evidence 裡真的沒有。"""
 
+# Added only when a search met such a document.
+UNREAD = """
+
+unread 列的是已知存在、但這次沒有讀到內容的文件。它們不是證據：不可引用，也不可推測內容。它們可能載有的事寫「沒有讀到」，不可寫成公司未揭露；值得查的，在 decisive_checks 寫明要打開哪一份。"""
+
 
 class _Keep:
     """``collect`` drops the searcher's own list of what it could not find; the reader needs it."""
@@ -83,7 +91,10 @@ def ask(draft, engine):
 
 
 def look_up(event, questions, engine, *, live_now):
-    """One bounded search per question. Returns new documents and what happened to each question."""
+    """One bounded search per question. Returns new documents and what happened to each question.
+
+    An earlier cutoff allows only dated documents; there, any admitted document counts as found.
+    """
     known_ids = {doc.id for doc in event.documents}
     known_text = {text.strip() for doc in event.documents for text in doc.paragraphs.values()}
     known_urls = {source_key(doc.source) for doc in event.documents}
@@ -91,11 +102,11 @@ def look_up(event, questions, engine, *, live_now):
     blank = event.model_copy(update={"documents": [], "industry": False})
     docs, log = [], []
     for side, gap in questions:
-        row, searcher = {"side": side, **gap.model_dump(), "status": "not_found", "sources": [], "missing": []}, _Keep(engine)
+        row, searcher = {"side": side, **gap.model_dump(), "status": "not_found", "answer": None, "sources": [], "unread": [], "missing": []}, _Keep(engine)
         log.append(row)
         try:
-            found, _ = collect(blank, searcher, question=gap.question, unanswered=[f"{gap.source} · {gap.period} · {gap.metric}"],
-                               live_now=live_now, linkages=False, undated=live_now)
+            found, detail = collect(blank, searcher, question=gap.question, unanswered=[f"{gap.source} · {gap.period} · {gap.metric}"],
+                                    live_now=live_now, linkages=False, undated=live_now)
         except AdapterError as exc:
             row.update(status="failed", problem=str(exc))
             continue
@@ -112,7 +123,11 @@ def look_up(event, questions, engine, *, live_now):
             docs.append(doc.model_copy(update={"id": name}))
             published_on = None if doc.availability_basis == "search_undated" else doc.published_at.date().isoformat()
             row["sources"].append({"url": doc.source, "published_on": published_on, "reread": source_key(doc.source) in known_urls})
-        if row["sources"]:
+        said = detail["rounds"][-1]
+        row["unread"] = said.get("unread", [])
+        if live_now and found and said["answer"]:
+            row.update(status="found" if said["complete"] else "partly", answer=said["answer"])
+        elif not live_now and row["sources"]:
             row["status"] = "found"
     return docs, log
 
