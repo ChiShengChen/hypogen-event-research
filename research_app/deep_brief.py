@@ -125,14 +125,18 @@ def numbered(report):
 
 
 def sources(packet):
-    keys = ("id", "source", "published_at", "text_format")
+    keys = ("id", "source", "published_at", "text_format", "availability_basis")
     return [{k: row.get(k) for k in keys} for row in packet["evidence"]]
 
 
-def markdown(brief, checked, cited=(), search=None):
+def markdown(brief, checked, cited=(), search=None, filings=None):
     out = ["# 深度假說", ""]
     if search:
         out += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
+    if filings:
+        read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
+        detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
+        out += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
     for key, title in SECTIONS:
         out += [f"## {title}", "", brief[key], ""]
         if key == "bottleneck":
@@ -152,12 +156,13 @@ def markdown(brief, checked, cited=(), search=None):
     if cited:
         out += ["", "## 資料來源", ""]
         for row in cited:
-            note = "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else ""
+            note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else (
+                "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else "")
             out.append(f"- [{row['id']}] {row['source']}（{(row['published_at'] or '')[:10]}{note}）")
     return "\n".join(out).rstrip() + "\n"
 
 
-def generate(report, adapter, *, search=None):
+def generate(report, adapter, *, search=None, filings=None):
     """Write one brief from the cutoff-safe report context. A finding never removes text."""
     packet = auto_questions.context(numbered(report), 1)
     # Selection hints for the short format; they would pull the brief back to one metric.
@@ -165,5 +170,5 @@ def generate(report, adapter, *, search=None):
     brief = adapter._generate(DeepBrief, PROMPT, data).model_dump()
     checked, cited = audit(brief, packet), sources(packet)
     return {"brief": brief, "audit": checked, "verified_sources": bool(packet["evidence"]),
-            "sources": cited, "search": search, "adapter": getattr(adapter, "identity", {}),
-            "markdown": markdown(brief, checked, cited, search)}
+            "sources": cited, "search": search, "filings": filings, "adapter": getattr(adapter, "identity", {}),
+            "markdown": markdown(brief, checked, cited, search, filings)}

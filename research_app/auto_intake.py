@@ -32,6 +32,7 @@ HOSTS = frozenset("""
 """.split())
 
 
+Ticker = Annotated[str, Field(pattern=r"^[A-Za-z]{1,5}(?:[.\-][A-Za-z])?$")]
 PublicDomain = Annotated[
     str, Field(pattern=r"^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$", max_length=253)
 ]
@@ -62,6 +63,12 @@ class AutoInput(Schema):
         if self.url and self.as_of is not None:
             raise ValueError("即時讀取網址以實際取得時間為準。歷史回放請提供當時的文字或 PDF。")
         return self
+
+
+class DeepInput(AutoInput):
+    """A long brief may also name the issuer, so its latest SEC report can be read."""
+
+    ticker: Ticker | None = None
 
 
 def _location(url):

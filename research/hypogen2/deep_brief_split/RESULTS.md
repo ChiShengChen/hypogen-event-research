@@ -41,5 +41,5 @@ The auditors listed 14 errors. The verifier confirmed all 14; five repeat the ot
 ## What follows
 
 - Product code is unchanged. The tested text is kept in `new_prompt.txt`; to rerun, check out `172cd9c`, whose `deep_brief.py` contains it.
-- Rewording instructions has now failed to give a clear gain, while supplying material did so twice (12 to 0 in `../collection_value` and in `../followup_value`). The next effort should go into data: revenue by product from filing notes, and the knowledge graph.
+- Rewording instructions has now failed to give a clear gain, while supplying material did so twice (12 to 0 in `../collection_value` and in `../followup_value`). The next effort should go into data, starting with revenue by product from filings.
 - If estimates are tried again: add the label to the old text without cutting anything, and have a program evaluate the formulas so that one assumption cannot take two values in one line.
