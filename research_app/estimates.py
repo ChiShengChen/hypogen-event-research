@@ -20,10 +20,7 @@ TAG = "劇本推估"
 CITED = re.compile(r"(?:(?=\[)|(?<![A-Za-z0-9&-]))\[?(S\d{1,2})(?![A-Za-z0-9])\]?")
 _SCALES = native_check._SCALES
 _SCALE = re.compile(native_check._SCALE, re.I)
-_PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)" + native_check._CLOSED + r"\s?-?(" + _SCALE.pattern + ")?", re.I)
 _WRITTEN = re.compile(r"[零〇一二兩三四五六七八九十百千]+")  # 「兩套」, 「三億」, 「四成」
-# 「15 至 20 億」, 「10,306 對 6,367 千美元」 and "$1.5 to $1.7 billion" print the scale once.
-_UPPER = re.compile(r"\s*(?:至|到|對|與|和|、|~|-|to|and|vs\.?)\s*[^\d\s]{0,4}\s?\d+(?:\.\d+)?\s?-?(" + _SCALE.pattern + ")", re.I)
 ANNOUNCEMENT = "公告"
 # Unit conversions and calendar lengths. Any other number in a formula is an input nobody listed.
 _PLAIN = {float(10 ** n) for n in range(13)} | {0.01, 0.1, 2.0, 3.0, 4.0, 7.0, 12.0, 24.0, 52.0, 360.0, 365.0, 366.0}
@@ -76,14 +73,14 @@ def _doubt(row, quotes):
     if not re.search(rf"(?<!\d){re.escape(_plain_text(row['quote']))}(?!\d)", _plain_text(source)):
         return f"{row['evidence_id']} 裡沒有這段文字"
     scale, value = _SCALE.search(row["unit"].split("/")[0]), abs(row["value"])
-    heading = native_check.table_scale(source) if scale else None
     places = len(f"{value:.10f}".rstrip("0").partition(".")[2])
     factor, text, seen = _SCALES[scale.group().lower()] if scale else 1, native_check._text(row["quote"]), False
-    for m in _PRINTED.finditer(text):
-        seen |= float(m[1]) == value
-        upper = _UPPER.match(text, m.end(1))
-        word = m[2] or (upper and upper[1])
-        printed = float(m[1]) * (_SCALES[word.lower()] if word else heading or 1)
+    at, heading = native_check._text(source).find(text), native_check.table_scale(source)
+    # Read in place, since the scale may stand outside the quote.
+    numbers = [n for n in native_check.amounts(source) if at <= n[0] < at + len(text)] if at >= 0 else native_check.amounts(row["quote"])
+    for _, digits, own, pair, shared in numbers:
+        seen |= float(digits) == value
+        printed = float(digits) * (own or pair or (scale and (shared or heading)) or 1)
         # Rounded as shown, and by no more than 1%.
         if abs(printed - value * factor) <= min(10 ** -places * factor / 2, printed / 100) * 1.000001:
             return None

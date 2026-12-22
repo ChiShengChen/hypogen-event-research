@@ -76,6 +76,19 @@ def test_the_unit_has_to_agree_with_the_scale_printed(value, unit, quote, eviden
     ("ZSW 訂購兩套叢集式 MBE 412", "訂購兩套叢集式 MBE 412", 3, "套", "沒有這個數字"),
     ("新病人市占約四成", "市占約四成", 40, "%", None),
     ("投資三億歐元", "投資三億歐元", 3, "億歐元", None),
+    ("借款及公司債合計約 3 兆 8,670 億韓元", "合計約 3 兆 8,670 億", 38670, "億韓元", None),
+    ("營收 1兆4,903億韓元", "營收 1兆4,903億韓元", 4903, "億韓元", None),  # models split it into two inputs
+    ("採購義務 840,406 千美元：1 年內 151,602、1–3 年 578,285。", "1–3 年 578,285", 578285, "千美元", None),
+    ("採購義務 840,406 千美元：1 年內 151,602、1–3 年 578,285。", "1–3 年 578,285", 578285, "百萬美元", "單位對不上"),
+    ("採購義務 840,406 千美元：1 年內 151,602。流出 4,559", "流出 4,559", 4559, "千美元", "單位對不上"),  # another sentence
+    ("기가비스, 540억 원 규모 공급계약", "540억 원", 540, "億韓元", None),
+    ("기가비스, 540억 원 규모 공급계약", "540억 원", 540, "萬韓元", "單位對不上"),
+    ("2020年營業利益736百万円", "營業利益736百万円", 7.36, "億日圓", None),
+    ("單位 crore 盧比：營業收入 4,350.53", "營業收入 4,350.53", 4350.53, "crore盧比", None),
+    ("Order worth Rs 284.17 crore", "Rs 284.17 crore", 284.17, "千萬盧比", None),
+    ("印度廠年產 45 KTA", "年產 45 KTA", 45, "千噸", None),
+    ("印度廠年產 45 KTA", "年產 45 KTA", 0.045, "千噸", "沒有這個數字"),
+    ("設計產量 5.6 Mtpa", "設計產量 5.6 Mtpa", 5.6, "百萬噸/年", None),
 ])
 def test_a_scale_printed_once_covers_the_figures_it_belongs_to(source, quote, value, unit, doubt):
     got = es.compute([row(disclosed=[known("A", value, unit, quote)], formula="A*C")], {"evidence": [{"id": "E1", "quote": source}]})[0]
