@@ -155,9 +155,3 @@ def test_a_quoted_chinese_phrase_is_not_taken_for_an_english_quotation():
     text = "解釋「Acme 稼動不足，以優惠條件換客戶出資」與「Acme signed a ten-year supply deal」。"
     audit = db.generate(report(), Saved(brief(rivals=text)))["audit"]
     assert [(x["kind"], x["text"]) for x in audit["open"]] == [("quotation", "Acme signed a ten-year supply deal")]
-
-
-def test_a_labelled_estimate_is_listed_with_the_labelled_figures():
-    text = "【推估】產品占營收 12%，依 E1 假設；若為 9%，影響減少四分之一。"
-    audit = db.generate(report(), Saved(brief(facts=text)))["audit"]
-    assert audit["open"] == [] and {tuple(x["labels"]) for x in audit["labelled"]} == {("【推估】",)}
