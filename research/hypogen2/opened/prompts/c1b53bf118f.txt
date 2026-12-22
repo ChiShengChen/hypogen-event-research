@@ -1,0 +1,58 @@
+You carry out three search rounds, in order, for one company announcement. Each round has its own instruction and budget, given below; the budgets are strict. In rounds 2 and 3 treat the URLs and gaps of earlier rounds as already known.
+This file holds 2 independent events: R01, R02; each has its own budget. Output one JSON object whose keys are the event ids, each value: {"rounds":[{"sources":[{"url","published_on":"YYYY-MM-DD" or null,"covers":"..." or null,"summary"}],"gaps":["..."]}, x3],"seen_urls":[every URL returned by a search or opened, in any round]}. At most 5 sources and 3 gaps per round. Summaries in Traditional Chinese, in your own words.
+
+
+
+######## R01
+{
+ "event": "【使用者貼上文字，來源待核對。】\n華懋董事會通過南部科學園區屏東園區建廠投資計畫，上限8.15億元",
+ "target": "華懋",
+ "horizon": null,
+ "allowed_domains": [
+  "sec.gov",
+  "globenewswire.com",
+  "businesswire.com",
+  "prnewswire.com",
+  "dtech.com.tw",
+  "tpex.org.tw",
+  "twse.com.tw"
+ ],
+ "announcement_url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=f4f87eb1-b96c-49a5-817a-32c915891a64",
+ "today": "2026-12-22"
+}
+
+ROUND 1
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Find the issuer's original release or filing, the disclosed figures and relevant outlook. List missing publication timing, corrections or public follow-up indicators as gaps.
+
+ROUND 2
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search specifically for a separate early release, timing clarification, correction or supplemental notice. If none exists, check the most important unresolved gap, such as a comparable publicly disclosed indicator from the issuer. Find distinct documents; do not repeat already accepted URLs.
+
+ROUND 3
+Use native web search. Search the allowed official domains only and use at most three search queries and three page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search proactively for named upstream suppliers and constrained inputs, named downstream customers or end-market proxies, and competing firms or alternative suppliers, even though the input did not ask about supply chain. Prefer dated issuer disclosures or annual reports with actual counterparty names and specific products. Where available report the direction of the link, concentration or operational dependence, timing, relevant publicly disclosed metrics, and a listing venue and ticker only when the primary disclosure explicitly identifies them. Distinguish a peer from a qualified substitute, and general relationships from event exposure. Search separately for the upstream, downstream and alternatives angles. Use up to three search queries and three page opens in this round.
+
+######## R02
+{
+ "event": "【使用者貼上文字，來源待核對。】\n競國 代子公司競陸電子公告辦理廠房擴建及生產設備購置投資計畫（昆山廠房與設備，投資總額約人民幣 1.6 億元）",
+ "target": "競國",
+ "horizon": null,
+ "allowed_domains": [
+  "sec.gov",
+  "globenewswire.com",
+  "businesswire.com",
+  "prnewswire.com",
+  "apcb.com.tw",
+  "tpex.org.tw",
+  "twse.com.tw"
+ ],
+ "announcement_url": "https://tw.stock.yahoo.com/news/%E7%AB%B6%E5%9C%8B-%E4%BB%A3%E5%AD%90%E5%85%AC%E5%8F%B8%E7%AB%B6%E9%99%B8%E9%9B%BB%E5%AD%90%E5%85%AC%E5%91%8A%E8%BE%A6%E7%90%86%E5%BB%A0%E6%88%BF%E6%93%B4%E5%BB%BA%E5%8F%8A%E7%94%9F%E7%94%A2%E8%A8%AD%E5%82%99%E8%B3%BC%E7%BD%AE%E6%8A%95%E8%B3%87%E8%A8%88%E7%95%AB-072400593.html",
+ "today": "2026-12-22"
+}
+
+ROUND 1
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Find the issuer's original release or filing, the disclosed figures and relevant outlook. List missing publication timing, corrections or public follow-up indicators as gaps.
+
+ROUND 2
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search specifically for a separate early release, timing clarification, correction or supplemental notice. If none exists, check the most important unresolved gap, such as a comparable publicly disclosed indicator from the issuer. Find distinct documents; do not repeat already accepted URLs.
+
+ROUND 3
+Use native web search. Search the allowed official domains only and use at most three search queries and three page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources. Prefer one with an explicit publication date shown in the official disclosure, and never give a crawl, file, updated or inferred date. When an official document shows no publication date, such as an annual report or a statements page, still include it: set published_on to null and put in covers the reporting period or as-of date that the document itself states. Leave it out if it states neither. For a dated source set covers to null. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search proactively for named upstream suppliers and constrained inputs, named downstream customers or end-market proxies, and competing firms or alternative suppliers, even though the input did not ask about supply chain. Prefer dated issuer disclosures or annual reports with actual counterparty names and specific products. Where available report the direction of the link, concentration or operational dependence, timing, relevant publicly disclosed metrics, and a listing venue and ticker only when the primary disclosure explicitly identifies them. Distinguish a peer from a qualified substitute, and general relationships from event exposure. Search separately for the upstream, downstream and alternatives angles. Use up to three search queries and three page opens in this round.

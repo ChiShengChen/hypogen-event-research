@@ -1,0 +1,259 @@
+你是獨立查核員。每件有一個研究問題，以及兩次搜尋 A、B 各自帶回的文件摘要，可能是空的。
+先把問題拆成它要的每一項數字或事實，寫在 asked，一項一個，最多十項。再分別看 A、B：摘要真的寫出，或能用摘要裡的數字直接算出的是哪幾項，列出項號，從 1 起。
+公司、指標和期間要和問題相符才算。只說有這份文件、沒有讀到或頁面沒有載明，都不算；文件明白寫出公司對那一項保密或不揭露，算。問題裡已經寫出的數字不算。
+不要猜系統身分，也不比較文件多寡。
+只輸出 JSON 陣列，每件 {"id":"...","asked":["..."],"A":[1,3],"B":[]}。
+
+
+######## q389fd4
+公告：DuPont to Acquire Nelipak® Healthcare Packaging (US$1.625 billion; target sales about US$550 million)（DuPont，2026-12-21）
+問題：DuPont 揭露的 Nelipak 2026 年調整後 EBITDA 橋接、資本支出（或現金轉換率）與近年利潤率各是多少？
+
+=== A ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "DuPont 公告以 16.25 億美元現金收購 Nelipak（另有慣例交易調整），約為 2026 年預估調整後 EBITDA 的 15 倍，計入預期常態成本綜效約 12 倍；2026 年備考營收約 5.5 億美元。由倍數推算，2026 年預估調整後 EBITDA 約 1.08 億美元，占營收約 19.7%。新聞稿未列 EBITDA 加回項目、資本支出、現金轉換率或歷史利潤率，並指向投資人網站的補充簡報。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "DuPont 宣布以 16.25 億美元現金（依慣例調整）向 Kohlberg 收購 Nelipak；對價約為 2026 年預估調整後 EBITDA 的 15 倍，計入預期常態成本綜效後約 12 倍。2026 年備考營收約 5.5 億美元，預期 2027 年延續中高個位數的強勁成長。新聞稿未列 EBITDA 金額、加回項目、資本支出、現金轉換率或利潤率。依倍數自行反推（非公司揭露），2026 年調整後 EBITDA 約 1.08 億美元、利潤率約 20%。"
+ }
+]
+
+######## qa7c2b6
+公告：ファンコミュニケーションズ、EC支援2社を子会社化、取得総額6億7100万円（FAN Communications（ファンコミュニケーションズ），2026-12-18）
+問題：FAN Communications 2026年12月18日決議取得的 Wacworks 與 Qハックジャパン，最近三期各自的營收、營業利益、淨資產是多少，各自取得價額、持股比例與交割日為何？
+
+=== A ===
+[
+ {
+  "document": "https://www.fancs.com/news/047614482198/",
+  "summary": "FAN Communications 官網公告：公司就取得 Wacworks 與 Qハックジャパン股份（子公司化）發布通知（董事會決議日 2026年12月18日）。網頁本身僅指向附件 PDF，未列出兩社近三期營收、營業利益、淨資產，也未列取得價額、持股比例或交割日。該 PDF 存放於允許網域以外，本次未開啟。"
+ }
+]
+
+=== B ===
+[]
+
+######## qbea677
+公告：リニカル、欧米など３社から総額４１億５６００万円の大口受注、受注残高は約１９１億円に（Linical（リニカル），2026-12-21）
+問題：Linical 2026年3月末、2026年6月末與9月末的受注殘高各是多少，期間的取消或減額金額多大？
+
+=== A ===
+[]
+
+=== B ===
+[
+ {
+  "document": "https://www.release.tdnet.info/inbs/140120260814521283.pdf",
+  "summary": "本次未能讀取內文（TDnet 依 robots 規則拒絕開啟，或僅由搜尋取得標題），以下僅依標題：Linical 2027年3月期第1四半期決算補充說明資料，2026年8月14日發表。受注殘高等數值未確認。"
+ },
+ {
+  "document": "https://www.release.tdnet.info/inbs/140120261116581324.pdf",
+  "summary": "本次未能讀取內文（TDnet 依 robots 規則拒絕開啟，或僅由搜尋取得標題），以下僅依標題：2027年3月期第2四半期（中間期）決算短信（日本基準、連結），日期2026年11月16日。營收、損益、財務比率等數值未確認。"
+ }
+]
+
+######## q11ab19
+公告：Frequency Electronics Announces Approximately $19 Million Award Supporting Next-Generation Space Architectures（Frequency Electronics，2026-12-16）
+問題：Frequency Electronics 約 1,900 萬美元合約中，已撥款與未行使選項各多少？履約期間多長？是否已計入 10 月 31 日約 1.23 億美元積壓？
+
+=== A ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/16/3423156/7746/en/frequency-electronics-announces-approximately-19-million-award-supporting-next-generation-space-architectures.html",
+  "summary": "公告約 1,900 萬美元的美國政府關鍵太空計畫合約，屬擴散型衛星計畫，並提及後續量產機會；公告未列已撥款與選項金額、履約期間，也未提是否計入積壓。"
+ },
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526006053/feim10q103126.htm",
+  "summary": "〔文件未標示發布日期，內容期間：積壓基準日 2026-10-31〕10-Q：2026-10-31 合併「已撥款」積壓約 1.23 億美元（2026-04-30 約 1.11 億），其中約 67% 預計 12 個月內實現；所讀內容未提及這筆約 1,900 萬美元合約。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/16/3423156/7746/en/frequency-electronics-announces-approximately-19-million-award-supporting-next-generation-space-architectures.html",
+  "summary": "公司公告取得約 1,900 萬美元美國政府合約，支援一項擴散型衛星太空計畫，並提及後續量產機會。公告擷取內容未載明已撥款金額、選項金額、履約期間，也未說明是否計入積壓。"
+ },
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526006053/feim10q103126.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-10-31 的三個月與六個月；資產負債表比較基期為 2026-04-30〕10-Q 揭露 2026-10-31 已撥款積壓約 1.23 億美元（2026-04-30 約 1.11 億美元），其中約 67% 預計未來 12 個月內實現。已讀取內容未提及這筆約 1,900 萬美元合約是否在內。"
+ }
+]
+
+######## qdf36ee
+公告：惠特追加無塵室及設備預算2.63億元 總預算達15.63億元（惠特，2026-12-18）
+問題：惠特2026年9月30日的現金、借款、未動用授信、合約負債與資本承諾各是多少？2026年是否辦理增資、可轉債或新聯貸？
+
+=== A ===
+[
+ {
+  "document": "https://zh-tw.fittech.com.tw/pdf/560301/202503_6706_AI1_20251120_171736%20%20%E7%AC%AC%E4%B8%89%E5%AD%A3.pdf",
+  "summary": "〔文件未標示發布日期，內容期間：2025年第三季及1至9月合併財報（基準日2025-09-30，含2024年同期）〕此為一年前基準，非2026/9/30數字。2025/9/30現金及約當現金1,385,215千元；短期借款30,000千元、長期借款1,858,840千元（含一年內到期236,924千元）、可轉債帳面478,568千元；流動合約負債582,364千元；未動用授信為無擔保431,355千元、擔保397,070千元；已簽約未認列的不動產廠房設備及工程款約408,895千元。"
+ },
+ {
+  "document": "https://www.twse.com.tw/pdf/ch/6706_ch.pdf",
+  "summary": "〔文件未標示發布日期，內容期間：文件產製日期2026-12-22〕證交所資料表列實收資本額785,494,330元，2026年前三季累計稅前淨損265,342千元；所列近期重大訊息含2026/10/13收到泰創工程仲裁通知、11/06及12/18無塵室投資相關決議。未提供現金、借款或募資資料。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://zh-tw.fittech.com.tw/pdf/560301/202503_6706_AI1_20251120_171736%20%20%E7%AC%AC%E4%B8%89%E5%AD%A3.pdf",
+  "summary": "〔文件未標示發布日期，內容期間：截至2025年9月30日〕惠特合併財報截至2025年9月30日（新台幣仟元）：現金及約當現金1,385,215；短期借款30,000；長期借款（含一年內到期236,924）1,858,840；未動用授信合計828,425；流動合約負債582,364；已簽約未認列的不動產、廠房及設備合約約408,895。此為2025年數字，非2026年9月30日。"
+ }
+]
+
+######## q51a2f3
+公告：DuPont to Acquire Nelipak® Healthcare Packaging (US$1.625 billion; target sales about US$550 million)（DuPont，2026-12-21）
+問題：DuPont 在 2026 年 9 月 30 日之後可動用的現金還剩多少：已宣布未執行的庫藏股、短期債務、分割與出售相關收付款、PFAS 等和解付款的金額與時點為何？
+
+=== A ===
+[
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-09-30 的第三季與前九個月〕2026-09-30 現金及約當現金 16.52 億美元、受限現金 0.07 億美元、短期借款 0、長期債務 30.94 億美元。前九個月回購現金支出 6.11 億美元、股利 2.43 億美元、出售業務淨收款 11.59 億美元。已發行普通股 132,610,823 股，第三季稀釋加權平均股數 1.351 億股。"
+ },
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-reports-third-quarter-2026-results-302927030.html",
+  "summary": "第三季完成 2.5 億美元加速回購，並大致完成 1 億美元公開市場回購；公司擬於 2026 年第四季再回購 2.5 億美元。Aramids 出售案於 2026-04-01 交割，稅前現金約 12 億美元（可調整），另取得 3 億美元應收票據及估值 3.25 億美元的 Arclin 股權。"
+ },
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000031/dd-20260331.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-03-31 的第一季〕截至 2026-03-31：MOU 託管款由 Chemours 每年 0.5 億美元、DuPont 與 Corteva 合計每年 0.5 億美元存入至 2028 年（可遞延）；2028 年底不足 7 億美元時，自 2029-09-30 起分年補足。MOU 補償負債 1.62 億美元（流動 0.49 億）。紐澤西和解合計 25 年付 8.75 億美元，DuPont 淨現值份額 1.86 億美元（流動 0.66 億、非流動 1.20 億）；首期於法院登錄同意令後 30 天內、且不早於 2026-01-31。另有附條件的 1.065 億美元 NJ 託管出資，以及與 Corteva 分擔的 4.75 億美元準備基金。董事會 2025 年 11 月授權最高 20 億美元回購；年底前預計再提撥退休金約 0.43 億美元。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/1666700/000166670026000058/exhibit991enrschedules-3q26.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-09-30 的第三季及前九個月〕2026 年 9 月 30 日：現金及約當現金 16.52 億美元、受限現金 700 萬、短期借款 0、長期債務 30.94 億。前九個月持續營業現金流 10.42 億、資本支出 2.49 億、出售事業淨得款 11.59 億（Aramids）、庫藏股及遠期合約 6.11 億、股利 2.43 億。另持有 Aramids 應收票據本金 3 億與估值 3.25 億的股權，兩者非即時現金。本附件未列 PFAS 和解付款金額或時點。"
+ },
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-reports-third-quarter-2026-results-302927030.html",
+  "summary": "第三季完成 2.5 億美元加速買回，約 1 億美元公開市場買回大致完成；公司擬於 2026 年第四季再買回 2.5 億美元（9 月 30 日時尚未執行）。第三季營業現金流 4.10 億、交易調整後自由現金流 3.41 億（轉換率 121%）。已發行股數 132,610,823 股；第三季加權稀釋股數 1.351 億股。Aramids 於 4 月 1 日完成出售，稅前現金約 12 億美元（可調整）。"
+ }
+]
+
+######## q3c60cf
+公告：Lleida.net firma contratos por valor de 1,42 millones de euros con la Administración Pública de Colombia（Lleida.net，2026-12-21）
+問題：Lleida.net 2025 年與 2026 年間公告過哪些哥倫比亞公部門合約？各案金額、服務年度為何，是否與本次 142 萬歐元重疊？
+
+=== A ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/21/3424871/0/es/lleida-net-firma-contratos-por-valor-de-1-42-millones-de-euros-con-la-administraci%C3%B3n-p%C3%BAblica-de-colombia.html",
+  "summary": "2026 年簽約約 142 萬歐元：DIMAR 85.7 萬、財政部 45.1 萬（均至 2028 年）、UGPP 11.6 萬；其中約 94.5 萬屬 2027–2028 年服務。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2025/02/12/3024739/0/en/Lleida-net-signed-contracts-worth-672-000-euros-in-Colombia-and-Peru-in-the-last-quarter-of-2024.html",
+  "summary": "公告 2024 年第四季於哥倫比亞與秘魯合計簽約 67.2 萬歐元；哥國客戶含 DIMAR、UGPP、ANLA、波哥大財政局等公私單位。未列各案金額、服務年度或兩國拆分，故無法判定與本次是否重疊。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2024/11/12/2978697/0/es/Lleida-net-firma-dos-nuevos-contratos-con-el-gobierno-colombiano-por-valor-de-665-000-euros.html",
+  "summary": "早於查詢區間，列作重疊參照：財政部 44.3 萬歐元（一年，至 2025 年 10 月）與私人保全監理署 22.2 萬歐元。財政部該約期間早於本次所稱的 2027–2028 年服務。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2025/02/12/3024739/0/en/Lleida-net-signed-contracts-worth-672-000-euros-in-Colombia-and-Peru-in-the-last-quarter-of-2024.html",
+  "summary": "2024 年第 4 季在哥倫比亞與秘魯簽約合計 67.2 萬歐元（未分國別與案別）。哥倫比亞公部門客戶含 ANLA、團結經濟監理局、波哥大市財政局、DIMAR、家庭補助監理局與 UGPP；未揭露服務年度。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/21/3424871/0/es/lleida-net-firma-contratos-por-valor-de-1-42-millones-de-euros-con-la-administraci%C3%B3n-p%C3%BAblica-de-colombia.html",
+  "summary": "2026 年簽約三案合計約 142 萬歐元：DIMAR 85.7 萬（BPM）、財政部 45.1 萬（BPM）、UGPP 11.6 萬歐元（電子機關服務）。DIMAR 與財政部合作延續至 2028 年，約 94.5 萬歐元屬 2027–2028 年服務；未提及與其他公告的重疊。"
+ },
+ {
+  "document": "https://investors.lleida.net/docs/en/20260804_HRelev.pdf",
+  "summary": "〔文件未標示發布日期，內容期間：2026 年第 2 季及上半年（截至 2026-06-30）〕2026 年第 2 季與上半年未經查核營收公告，未提及哥倫比亞公部門合約或哥倫比亞營收。文件內日期標示不一致。"
+ }
+]
+
+######## qa41127
+公告：DuPont to Acquire Nelipak® Healthcare Packaging (US$1.625 billion; target sales about US$550 million)（DuPont，2026-12-21）
+問題：Nelipak 約 5.5 億美元的 2026 年備考營收中，Technipaq 等併購貢獻多少？併購前 2025 年的營收與有機成長率是多少？
+
+=== A ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "Nelipak 2026 年備考營收約 5.5 億美元；公司稱歷史上維持中個位數成長，2027 年預期延續中高個位數的強勁成長。未拆分併購貢獻，也未列 2025 年營收或有機成長率。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/11/10/3399618/0/en/nelipak-healthcare-packaging-acquires-technipaq-inc.html",
+  "summary": "Nelipak 宣布收購 Technipaq（伊利諾州，軟性可滅菌包裝，Tyvek 授權加工商），近 200 名員工加入；公告當時 Nelipak 逾 1,800 名員工、16 個據點。未揭露對價或營收。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2025/12/08/3201821/0/en/Nelipak-Acquires-Merrill-s-Packaging.html",
+  "summary": "Nelipak 宣布收購熱成型包裝商 Merrill's Packaging（加州 Burlingame 與哥斯大黎加 Alajuela 廠）；當時 Nelipak 逾 1,600 名員工、14 個據點。未揭露對價或營收。因此 2025 至 2026 年的成長可能含併購因素（推論）。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "Nelipak 2026 年備考營收預計約 5.5 億美元，2027 年預期強勁的中個位數成長；逾 1,800 名員工、16 個據點。公告未拆分併購貢獻，也未列 2025 年營收或有機成長率。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/11/10/3399618/0/en/nelipak-healthcare-packaging-acquires-technipaq-inc.html",
+  "summary": "Nelipak 宣布併購 Technipaq：伊利諾州軟性無菌包裝業者，近 200 名員工，在 Crystal Lake 與 Cary 設廠，並為 DuPont Tyvek 授權加工商。公告未揭露營收、價格或成長率。"
+ }
+]
+
+######## q1fd04c
+公告：リニカル、欧米など３社から総額４１億５６００万円の大口受注、受注残高は約１９１億円に（Linical（リニカル），2026-12-21）
+問題：Linical 2026年9月末的現金及存款、有息負債、自有資本比率與營業現金流是多少，是否有財務限制條款或繼續企業疑慮註記？
+
+=== A ===
+[]
+
+=== B ===
+[
+ {
+  "document": "https://www2.jpx.co.jp/disc/21830/140120250604580787.pdf",
+  "summary": "僅為歷史基期：自有資本比率2021年3月期37.4%、2022年3月期41.6%、2023年3月期43.4%、2024年3月期44.4%、2025年3月期43.2%。擷取內容未揭露現金、有息負債或營業現金流。"
+ }
+]
+
+######## qa1c84c
+公告：Frequency Electronics Announces Approximately $19 Million Award Supporting Next-Generation Space Architectures（Frequency Electronics，2026-12-16）
+問題：Frequency Electronics 目前流通股數是多少？2027 財年內是否增發股票或啟用 ATM，逾 8,300 萬美元現金及有價證券的來源與擴產資本支出計畫為何？
+
+=== A ===
+[
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526006053/feim10q103126.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-10-31 的三個月與六個月；資產負債表比較基期為 2026-04-30〕封面：2026-12-09 流通股數 11,274,628 股。2026-10-31 現金 18,345 千美元、有價證券 64,955 千美元，合計約 8,330 萬美元（4/30 為 160 萬美元）。上半年公開發行淨收款 72,850 千美元（另列發行成本 617 千美元）、營業現金流 12,389 千美元、固定資產購置 1,444 千美元（去年同期 1,389 千美元）、購入有價證券 64,952 千美元、買回庫藏股 1,270 千美元。7/30 發行中公司出售 1,086,957 股，8/3 承銷商選擇權 260,869 股獲行使。已讀取內容未見具體擴產資本支出金額。"
+ },
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526003167/feim424b5072826.htm",
+  "summary": "招股補充書（註冊號 333-297549）：共發行 1,739,131 股，每股 57.50 美元，其中公司新股 1,086,957 股、股東出售 652,174 股，另有 260,869 股超額配售權。募得款項用於成長機會，包括資本支出、營運資金及一般公司用途，未列具體擴產計畫。發行前（4/30）流通 9,868,867 股。已讀取部分未見 ATM。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526006053/feim10q103126.htm",
+  "summary": "〔文件未標示發布日期，內容期間：截至 2026-10-31 的六個月；股數基準日 2026-12-09〕10-Q：2026-12-09 流通股數 11,274,628 股。2026-07-30 完成公開發行，公司出售 1,086,957 股（每股 57.50 美元，淨額約 5,810 萬美元），承銷商選擇權 260,869 股於 8 月行使（淨額約 1,410 萬）；現金流量表列發行淨額 7,285.0 萬美元。2026-10-31 現金 1,834.5 萬、有價證券 6,495.5 萬。上半年營業現金流 1,238.9 萬、固定資產購置 144.4 萬（去年同期 138.9 萬）。募資用於一般公司用途與未來成長投資。所讀內容未見 ATM。"
+ },
+ {
+  "document": "https://www.sec.gov/Archives/edgar/data/39020/000118518526003154/feim424b5072726.htm",
+  "summary": "初步招股補充文件：擬發行 1 億美元普通股，公司部分 6,250 萬、售股股東 3,750 萬；公司所得用途包括資本支出、營運資金與一般公司用途。擷取內容未列擴產計畫或資本支出金額，也未見 ATM（僅讀到文件前段）。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/09/3418708/7746/en/frequency-electronics-inc-announces-second-quarter-of-fiscal-year-2027-financial-results.html",
+  "summary": "財報新聞稿：現金及有價證券逾 8,300 萬美元、無負債；7 月股票發行後，季初行使超額配售募得 1,410 萬美元。未列擴產資本支出金額。"
+ }
+]

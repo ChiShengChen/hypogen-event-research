@@ -1,0 +1,234 @@
+你是獨立查核員。每件有一個研究問題，以及兩次搜尋 A、B 各自帶回的文件摘要，可能是空的。
+先把問題拆成它要的每一項數字或事實，寫在 asked，一項一個，最多十項。再分別看 A、B：摘要真的寫出，或能用摘要裡的數字直接算出的是哪幾項，列出項號，從 1 起。
+公司、指標和期間要和問題相符才算。只說有這份文件、沒有讀到或頁面沒有載明，都不算；文件明白寫出公司對那一項保密或不揭露，算。問題裡已經寫出的數字不算。
+不要猜系統身分，也不比較文件多寡。
+只輸出 JSON 陣列，每件 {"id":"...","asked":["..."],"A":[1,3],"B":[]}。
+
+
+######## qe0d62e
+公告：Lleida.net firma contratos por valor de 1,42 millones de euros con la Administración Pública de Colombia（Lleida.net，2026-12-21）
+問題：Lleida.net 的 BPM／流程自動化業務在 2025 年與 2026 年前三季的營收與毛利是多少？相較前一年同期增減多少？
+
+=== A ===
+[
+ {
+  "document": "https://investors.lleida.net/docs/en/20261102_HRelev.pdf",
+  "summary": "產品線未單列 BPM。全公司 2026 前九個月營收 1,390.0 萬歐元（-4%），毛利 762.7 萬、毛利率 54.87%（去年同期 813.0 萬、55.96%）；第三季營收 466.6 萬（+6%），毛利 255.4 萬（54.74%）。Contracting 線前九個月 241.5 萬（-13%），該線不等同 BPM。"
+ },
+ {
+  "document": "https://investors.lleida.net/docs/en/2025_audit.pdf",
+  "summary": "2025 年查核財報：營收按 Contracting、Notification、Other SaaS、SMS、ICX Wholesale 五線揭露，無 BPM 獨立營收或毛利；「BPM 平台自動化」僅列為開發中專案之一，未列個別金額。全公司 2025 營收 1,932.3 萬歐元（2024 年 1,905.9 萬）。"
+ },
+ {
+  "document": "https://investors.lleida.net/docs/en/20260804_HRelev.pdf",
+  "summary": "2026 上半年公告：產品線同樣未列 BPM；Contracting 160.6 萬歐元（-18%），全公司毛利 507.4 萬、毛利率 54.95%（去年同期 56.57%）。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/21/3424871/0/es/lleida-net-firma-contratos-por-valor-de-1-42-millones-de-euros-con-la-administraci%C3%B3n-p%C3%BAblica-de-colombia.html",
+  "summary": "本次公告顯示 BPM 與流程自動化合約：DIMAR 85.7 萬歐元、財政部 45.1 萬歐元，服務至 2028 年；這是合約金額，不是 2025 或 2026 年已認列的 BPM 營收。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://investors.lleida.net/docs/en/20261102_HRelev.pdf",
+  "summary": "2026 年第 3 季營收公告按產品線列示，沒有 BPM／流程自動化項目。集團營收 2026 年前三季 1,390.0 萬歐元（年減 4%），毛利 762.7 萬歐元（54.87%；2025 年同期 813.0 萬歐元、55.96%）；未提供各產品線毛利。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/02/19/3240787/0/en/Lleida-net-records-its-best-ever-EBITDA-and-pre-tax-profit-in-2025.html",
+  "summary": "2025 年業績公告：估計集團營收 1,932 萬歐元（年增 1%），毛利 1,061 萬歐元，毛利率 54.92%（2024 年 53.44%）；列出認證通知、簡訊、簽約等產品線營收，未列 BPM，也無產品線毛利。"
+ }
+]
+
+######## q26143f
+公告：ファンコミュニケーションズ、EC支援2社を子会社化、取得総額6億7100万円（FAN Communications（ファンコミュニケーションズ），2026-12-18）
+問題：FAN Communications 2026年9月末的現金及存款、有價證券、有息負債，以及今年前三季的股利與庫藏股支出是多少？
+
+=== A ===
+[
+ {
+  "document": "https://www.fancs.com/news/423630902/",
+  "summary": "公司公告：2026年2月9日董事會決議的庫藏股取得已實施完畢並結束。網頁未列取得股數與金額，明細在附件 PDF（允許網域以外，未開啟）。"
+ },
+ {
+  "document": "https://www.fancs.com/news/34105347862",
+  "summary": "2026年12月期第3四半期決算短信的官網公告；2026年9月末資產負債表與股東資本資訊應查此附件，但網頁本身無數值，PDF 位於允許網域以外，未開啟。"
+ }
+]
+
+=== B ===
+[]
+
+######## qc7d821
+公告：[공시] 현대로템 단일판매ㆍ공급계약체결（철도차량 약 5,542억 원, 최근 매출액의 9.5%）（Hyundai Rotem（현대로템），2026-12-18）
+問題：現代Rotem 2026年第3季末全公司的合約負債、合約資產、存貨、淨現金與前三季營業現金流是多少，相對2025年末如何變化？
+
+=== A ===
+[
+ {
+  "document": "https://www.hyundai-rotem.co.kr/ko/invest/finance/summary/content.do",
+  "summary": "〔文件未標示發布日期，內容期間：2021至2025會計年度合併摘要（頁面僅標年度）〕官網合併財務摘要僅提供年度數字。2025年度末：流動資產71,630億韓元、總資產93,180億韓元、總負債62,768億韓元、權益30,412億韓元；2025年度營收58,390億韓元、營業利益10,056億韓元。頁面未列合約負債、合約資產、存貨、淨現金或營業現金流，也沒有2026年第3季資料。"
+ }
+]
+
+=== B ===
+[]
+
+######## q523388
+公告：皇普 代子公司公告取得桃園市楊梅區草湳坡段草湳坡小段19地號之工程承攬合約（合約總價約新台幣 14.8 億元，含稅）（皇普，2026-12-18）
+問題：皇普或其子公司是否曾公告取得楊梅草湳坡小段19地號土地、合建或預售該案？交易主體、金額與日期為何？
+
+=== A ===
+[
+ {
+  "document": "https://crowell.com.tw/hotCase_detail.php?MT_id=site2017121815303582&Tb_index=case2018022313135514",
+  "summary": "〔文件未標示發布日期，內容期間：個案頁標示年份2020〕官網「皇普鉑苑」個案頁：基地位於桃園市楊梅區四維二路，建設公司為皇普建設，營造為安興營造，地上15層、地下3層，頁面標示年份2020。未載地號、取得金額或總銷，無法確認其基地是否即草湳坡小段19地號。"
+ },
+ {
+  "document": "https://crowell.com.tw/about2.php?MT_id=site2017121510572424",
+  "summary": "〔文件未標示發布日期，內容期間：公司沿革，所列事件至2026年〕公司沿革記載2019年推出楊梅鉑苑（與個案頁標示的2020年不同）。沿革未提及草湳坡小段19地號的土地取得、合建或預售交易主體、金額與日期。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://crowell.com.tw/about2.php?MT_id=site2017121510572424",
+  "summary": "〔文件未標示發布日期，內容期間：公司沿革至2026年〕皇普官網沿革記載2019年推出楊梅區皇普鉑苑案，2026年收購築遠營造；未提及草湳坡小段19地號的土地取得、合建或預售。"
+ }
+]
+
+######## q64dea8
+公告：リニカル、欧米など３社から総額４１億５６００万円の大口受注、受注残高は約１９１億円に（Linical（リニカル），2026-12-21）
+問題：Linical 的受注殘高定義為何（是否含內示或未簽約案件、代墊費用），換算外幣受注所用匯率，以及匯率變動對最近殘高增減的影響額是多少？
+
+=== A ===
+[
+ {
+  "document": "https://www2.jpx.co.jp/disc/21830/140120250604580787.pdf",
+  "summary": "Linical 2025年3月期決算說明會資料：受注殘高指已簽約受託業務之受注金額餘額，代表今後約1至5年發生的營收，作為業績預測依據。受注殘高合計：2024年3月末121.88億日圓、2025年3月末117.37億日圓、2025年5月15日115.53億日圓。未見換算匯率或匯率對殘高影響額的說明。"
+ },
+ {
+  "document": "https://www2.jpx.co.jp/disc/21830/140120200525423886.pdf",
+  "summary": "Linical 2020年3月期決算短信：受注殘高定義為已簽約但尚未認列營收的受託業務金額，涵蓋約1至5年。2019年3月末162.82億日圓、2020年3月末199.00億日圓、2020年5月25日時點195.34億日圓。未揭示換算匯率或匯率對殘高的影響額。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www2.jpx.co.jp/disc/21830/140120250604580787.pdf",
+  "summary": "說明會資料將受注殘高定義為已簽約受託業務之受注金額餘額，並說明其代表約1至5年的預期營收。所列合計（依地區數字加總核算）：2024年3月末約121.9億円、2025年3月末約117.4億円、2025年5月15日約115.5億円。擷取內容未載明適用匯率、匯率影響額或代墊費用處理。"
+ }
+]
+
+######## qe7d061
+公告：DuPont to Acquire Nelipak® Healthcare Packaging (US$1.625 billion; target sales about US$550 million)（DuPont，2026-12-21）
+問題：DuPont 對 Nelipak 成本綜效約 0.27 億美元（由倍數反推）揭露的金額、分年實現時程與一次性整合成本是多少？是否另含營收綜效或投入資本報酬目標？
+
+=== A ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "公告僅以倍數呈現成本綜效：2026 年預估調整後 EBITDA 約 15 倍，計入預期常態成本綜效後約 12 倍；未列綜效金額、分年實現時程、一次性整合成本、營收綜效或投入資本報酬目標。依 16.25 億美元反推（非公司揭露），綜效約 0.27 億美元。另稱交易使可觸及市場擴大逾 20%，此非營收綜效金額。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.prnewswire.com/news-releases/dupont-to-acquire-nelipak-healthcare-packaging-302972350.html",
+  "summary": "公告僅以倍數呈現綜效：收購價約為 2026 年預估調整後 EBITDA 的 15 倍，計入預期常態成本綜效後約 12 倍。內文未列綜效金額、分年時程、整合成本、營收綜效或投入資本報酬目標。"
+ }
+]
+
+######## q14843d
+公告：Lleida.net firma contratos por valor de 1,42 millones de euros con la Administración Pública de Colombia（Lleida.net，2026-12-21）
+問題：Lleida.net 2025 年與 2026 年前三季的哥倫比亞營收是多少、占集團比重多少？去年同期為何？
+
+=== A ===
+[
+ {
+  "document": "https://investors.lleida.net/docs/en/20261102_HRelev.pdf",
+  "summary": "2026 年第 3 季營收公告：集團營收 2026 年前三季 1,390.0 萬歐元（2025 年同期 1,452.8 萬歐元）；僅揭露第 3 季國際占 50.09%、西班牙占 49.91%，未列哥倫比亞營收或占比。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://investors.lleida.net/docs/en/2025_audit.pdf",
+  "summary": "2025 年經查核財報：集團營收 1,932.3 萬歐元（2024 年 1,905.9 萬）。地區附註僅分本國 952.5 萬（49.19%）、歐盟 251.1 萬（12.99%）、其他地區 728.7 萬（37.71%）；2024 年依序為 870.6 萬、220.1 萬、815.3 萬。所讀段落未單列哥倫比亞營收。"
+ },
+ {
+  "document": "https://investors.lleida.net/docs/en/20261102_HRelev.pdf",
+  "summary": "2026 年第三季公告：前九個月營收 1,390.0 萬歐元（2025 年同期 1,452.8 萬，-4%）；第三季 466.6 萬（去年同期 439.4 萬，+6%）。地區僅列第三季國際 50.09%、西班牙 49.91%，沒有哥倫比亞數字。"
+ }
+]
+
+######## qcb5c89
+公告：競國 代子公司競陸電子公告辦理廠房擴建及生產設備購置投資計畫（昆山廠房與設備，投資總額約人民幣 1.6 億元）（競國，2026-12-11）
+問題：競陸電子占競國合併營收與營業利益的比重多少？競國合併及競陸的營收、毛利率、折舊、營業現金流與去年同期相比如何？
+
+=== A ===
+[]
+
+=== B ===
+[
+ {
+  "document": "https://www.twse.com.tw/pdf/ch/6108_ch.pdf",
+  "summary": "〔文件未標示發布日期，內容期間：證交所個股資料頁，頁面標示產製日期2026-12-22；月營收至2026年11月，損益資料至2026年前三季〕僅有母公司層級數據。月營收加總顯示，2026年前三季合併營收約41.42億元，2025年同期約31.52億元，年增31.4%。同頁前三季繼續營業單位稅前淨利：2026年348,748千元、2025年為虧損130,037千元；每股盈餘分別為2.21元與-0.91元。2025全年稅前虧損187,562千元、每股-0.88元。欄位期間依表頭順序判讀，版面有錯位風險。頁面未提供競陸占比、毛利率、營業利益、折舊或現金流。"
+ }
+]
+
+######## qc741fc
+公告：Lleida.net firma contratos por valor de 1,42 millones de euros con la Administración Pública de Colombia（Lleida.net，2026-12-21）
+問題：Lleida.net 本次三案（DIMAR、財政與公共信貸部、UGPP）之前，同機關同標的的合約年化金額是多少？本次屬續約、擴充範圍還是全新系統？
+
+=== A ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/21/3424871/0/es/lleida-net-firma-contratos-por-valor-de-1-42-millones-de-euros-con-la-administraci%C3%B3n-p%C3%BAblica-de-colombia.html",
+  "summary": "發行人公告：2026 年在哥倫比亞簽三案，合計約 142 萬歐元：DIMAR 85.7 萬歐元（BPM 流程管理與自動化）、財政與公共信貸部 45.1 萬歐元（BPM 服務）、UGPP 11.6 萬歐元（電子機關服務）。DIMAR 與財政部兩案為續約並擴大既有合作，延續至 2028 年；公告未說明 UGPP 是否為續約。約 94.5 萬歐元屬 2027–2028 年服務。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2024/11/12/2978697/0/es/Lleida-net-firma-dos-nuevos-contratos-con-el-gobierno-colombiano-por-valor-de-665-000-euros.html",
+  "summary": "發行人公告兩件續約案合計 66.5 萬歐元，其中財政與公共信貸部 44.3 萬歐元，期間一年至 2025 年 10 月，屬 PKI SaaS 產品線，涵蓋數位身分、數位憑證與以 BPM 為基礎的流程自動化，可再續約。另一案為私人保全監理局 22.2 萬歐元。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2025/02/12/3024739/0/en/Lleida-net-signed-contracts-worth-672-000-euros-in-Colombia-and-Peru-in-the-last-quarter-of-2024.html",
+  "summary": "發行人公告 2024 年第 4 季在哥倫比亞與秘魯簽約合計 67.2 萬歐元，哥倫比亞客戶名單含 DIMAR 與 UGPP，未揭露各案金額、服務內容與期間。"
+ }
+]
+
+=== B ===
+[
+ {
+  "document": "https://www.globenewswire.com/news-release/2026/12/21/3424871/0/es/lleida-net-firma-contratos-por-valor-de-1-42-millones-de-euros-con-la-administraci%C3%B3n-p%C3%BAblica-de-colombia.html",
+  "summary": "本次公告：2026 年簽下約 142 萬歐元。DIMAR 85.7 萬歐元（BPM 與流程自動化）、財政與公共信貸部 45.1 萬歐元（BPM），兩案均為既有關係的續約並擴充，服務至 2028 年；UGPP 11.6 萬歐元（電子化機關入口 sede electrónica），稱為新決標，未說明是否續約。起始日與分年金額未揭露。"
+ },
+ {
+  "document": "https://www.globenewswire.com/news-release/2024/11/12/2978697/0/es/Lleida-net-firma-dos-nuevos-contratos-con-el-gobierno-colombiano-por-valor-de-665-000-euros.html",
+  "summary": "前期公告：財政與公共信貸部續約 44.3 萬歐元，期間一年、至 2025 年 10 月，內容為 PKI SaaS（含數位身分、憑證及 BPM 流程自動化）。可作該部約每年 44.3 萬歐元的參照；同案另含私人保全監理署 22.2 萬歐元。公告以歐元計，未列披索。"
+ }
+]
+
+######## q488b01
+公告：リニカル、欧米など３社から総額４１億５６００万円の大口受注、受注残高は約１９１億円に（Linical（リニカル），2026-12-21）
+問題：Linical「欧米など3社から総額41億5600万円の大口受注、受注残高約191億円」的原公告是哪一天發布，191億日圓是否已含本次訂單，三案的受注合約期間與試驗階段為何？
+
+=== A ===
+[
+ {
+  "document": "https://www.linical.com/investors/ir-library/ir-calendar",
+  "summary": "〔文件未標示發布日期，內容期間：IR 行事曆所列2018年至2026年活動〕公司官網 IR 行事曆，列有歷年決算發表與股東會日期；2026年為2月13日（第3四半期）、5月15日（全年）、8月14日（第1四半期）、11月16日（第2四半期）。擷取內容中沒有大口受注公告的日期。"
+ },
+ {
+  "document": "https://www.release.tdnet.info/inbs/140120260522545181.pdf",
+  "summary": "本次未能讀取內文（TDnet 依 robots 規則拒絕開啟，或僅由搜尋取得標題），以下僅依標題：Linical 於2026年5月22日發表的2026年3月期決算補充說明資料，標明為受注殘高資訊更新版。殘高數值與大口受注是否列入均未確認。"
+ }
+]
+
+=== B ===
+[]
