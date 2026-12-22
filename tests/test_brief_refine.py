@@ -13,16 +13,17 @@ GAP = dict(question="甲公司封裝營收占比是多少？", source="10-Q 附�
 class Refining(Searching):
     """The collector's three rounds, then one search per question. ``pages`` are ``(url, summary)`` or an error."""
 
-    def __init__(self, pages, plan=(GAP,)):
+    def __init__(self, pages, plan=(GAP,), challenge=()):
         super().__init__(brief(thesis="初稿 [E2]"))
-        self.pages, self.plan, self.prompts = list(pages), list(plan), []
+        self.pages, self.plan, self.challenge, self.prompts = list(pages), plan, challenge, []
 
     def _generate(self, schema, instruction, data):
         self.prompts.append((schema.__name__, instruction, data))
         if schema is br.GapPlan:
-            if isinstance(self.plan, Exception):
-                raise self.plan
-            return schema(questions=self.plan)
+            plan = self.challenge if instruction == br.CHALLENGE_PROMPT else self.plan
+            if isinstance(plan, Exception):
+                raise plan
+            return schema(questions=plan)
         return schema.model_validate(brief(thesis="第二稿 [E5]") if "draft" in data else self.raw)
 
     def search(self, schema, instruction, context):
@@ -45,8 +46,8 @@ def test_gaps_are_searched_and_the_whole_brief_is_rewritten(tmp_path):
     got = ask(tmp_path, engine).json()
     assert got["brief"]["thesis"] == "第二稿 [E5]" and got["refinement"]["status"] == "rewritten"
     kinds = [name for name, _, _ in engine.prompts]
-    assert kinds == ["DeepBrief", "GapPlan", "DeepBrief"]
-    _, instruction, data = engine.prompts[2]
+    assert kinds == ["DeepBrief", "GapPlan", "GapPlan", "DeepBrief"]
+    _, instruction, data = engine.prompts[-1]
     assert instruction == db.PROMPT + br.REVISE_PROMPT and data["draft"]["thesis"] == "初稿 [E2]"
     quotes = {r["id"]: r["quote"] for r in data["evidence"]}
     # Earlier evidence keeps its numbers, so the draft's citations still point at the same text.
@@ -74,13 +75,32 @@ def test_one_failed_question_does_not_lose_the_others(tmp_path):
     assert got["refinement"]["status"] == "rewritten" and "（搜尋失敗）" in got["markdown"]
 
 
+def test_the_other_side_asks_too_and_does_not_repeat_what_is_already_asked(tmp_path):
+    doubt = GAP | {"question": "甲公司封裝線目前的稼動率？"}
+    engine = Refining([[("https://issuer.test/8", "封裝占營收 12%。")], [("https://issuer.test/9", "封裝線稼動率 76%。")]], challenge=[doubt])
+    got = ask(tmp_path, engine).json()
+    plans = [(instruction, data) for name, instruction, data in engine.prompts if name == "GapPlan"]
+    assert [p[0] for p in plans] == [br.PLAN_PROMPT, br.CHALLENGE_PROMPT] and plans[1][1]["asked"] == [GAP["question"]]
+    assert [(q["side"], q["status"]) for q in got["refinement"]["questions"]] == [("size", "found"), ("challenge", "found")]
+    quotes = {r["id"]: r["quote"] for r in engine.prompts[-1][2]["evidence"]}
+    assert [quotes[i] for i in engine.prompts[-1][2]["new_evidence_ids"]] == ["封裝占營收 12%。", "封裝線稼動率 76%。"]
+    assert "- 反方查核　甲公司封裝線目前的稼動率？（找到 1 筆）" in got["markdown"]
+
+
+def test_either_side_alone_is_enough_to_go_on(tmp_path):
+    page, late = [("https://issuer.test/9", "封裝線稼動率 76%。")], AdapterError("逾時")
+    for plan, challenge, side in (([GAP], late, "size"), ([], [GAP], "challenge"), (late, [GAP], "challenge")):
+        got = ask(tmp_path, Refining([page], plan=plan, challenge=challenge)).json()
+        assert got["refinement"]["status"] == "rewritten" and [q["side"] for q in got["refinement"]["questions"]] == [side]
+    got = ask(tmp_path, Refining([], plan=[], challenge=late)).json()
+    assert got["refinement"]["status"] == "failed" and got["refinement"]["problem"] == "逾時"
+
+
 def test_the_draft_survives_every_dead_end(tmp_path):
     for engine, status in ((Refining([], plan=[]), "nothing_to_ask"), (Refining([AdapterError("逾時")]), "failed"), (Refining([[]]), "nothing_found")):
         got = ask(tmp_path, engine).json()
         assert got["refinement"]["status"] == status and got["brief"]["thesis"] == "初稿 [E2]"
-    broken = Refining([])
-    broken.plan = AdapterError("模型回應無法解析")
-    got = ask(tmp_path, broken).json()
+    got = ask(tmp_path, Refining([], plan=AdapterError("模型回應無法解析"))).json()
     assert got["refinement"]["status"] == "failed" and got["brief"]["thesis"] == "初稿 [E2]"
 
 

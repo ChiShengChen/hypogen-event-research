@@ -69,7 +69,7 @@ class DeepInput(AutoInput):
     """A long brief may also name the issuer, so its latest SEC report can be read."""
 
     ticker: Ticker | None = None
-    # Search again for the draft's own gaps and rewrite, up to five more model calls. Left out, it follows ``public_domains``.
+    # Search again for the draft's own gaps and rewrite, up to nine more model calls. Left out, it follows ``public_domains``.
     refine: bool | None = Field(default=None, strict=True)
 
     @model_validator(mode="after")
