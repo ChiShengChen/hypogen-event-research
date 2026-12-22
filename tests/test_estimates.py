@@ -89,7 +89,7 @@ def test_estimates_that_stand_or_fall_with_one_assumption_are_pointed_out():
     page = "\n".join(es.markdown(rows))
     assert "S1、S2 影響最大的都是「假設 C」，它錯了會一起錯。先查：10-Q 附註" in page
     near = es.compute([row(threshold=150), row(threshold=160)], PACKET)
-    assert "它錯了會一起錯。到 336 天 時 S1 翻案，到 358 天 時 S2 翻案。先查" in "\n".join(es.markdown(near))
+    assert "它錯了會一起錯。到 336 天時 S1 翻案，到 358 天時 S2 翻案。先查" in "\n".join(es.markdown(near))
 
 
 @pytest.mark.parametrize("formula, problem", [
@@ -135,7 +135,7 @@ def test_the_program_works_back_to_what_would_change_the_conclusion():
     # D has to use a smaller share of the room its author gave it, so it is checked first.
     assert [t["key"] for t in got["verdict"]["turns"]] == ["D", "C"]
     page = "\n".join(es.markdown([got]))
-    assert "**到 83.2% 就翻案。**" in page and "**到 324 天 就翻案。**" in page
+    assert "**到 83.2%就翻案。**" in page and "**到 324 天就翻案。**" in page
     assert "還不能下定論。中間值高於門檻：足以推動財測上修。　但 D、C 各自在假設範圍內就會翻案：不影響財測。　先查 D。" in page
 
 

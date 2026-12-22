@@ -338,7 +338,7 @@ def _guess(r, turns, settled, rows):
     if settled or low == high:
         flips = ""
     elif turn and turn["inside"]:
-        flips = f"**到 {_unit(show(turn['value'], 3), r['unit'])} 就翻案。**"
+        flips = f"**到 {_unit(show(turn['value'], 3), r['unit'])}就翻案。**"
     else:
         flips = "在這個範圍內單靠它翻不了案。"
     return _input(r, _span(low, r["mid"], high, r["unit"]), flips + f"理由：{mark(r['reason'], rows)}"
@@ -355,7 +355,7 @@ def _reading(row):
         return f"所有假設同時取上下限，結果都{side}門檻，結論不受這些假設影響：{now}"
     inside = [t["key"] for t in verdict["turns"] if t["inside"]]
     if inside:
-        return f"還不能下定論。中間值{side}門檻：{now}　但 {'、'.join(inside)} 各自在假設範圍內就會翻案：{other}　先查 {inside[0]}。"
+        return f"還不能下定論。中間值{side}門檻：{now}　但 {'、'.join(inside)} {'各自' * (len(inside) > 1)}在假設範圍內就會翻案：{other}　先查 {inside[0]}。"
     return f"中間值{side}門檻：{now}　單獨變動一個假設翻不了案，要幾個同時偏向{opposite}門檻的一邊才會：{other}"
 
 
@@ -363,7 +363,7 @@ def markdown(rows):
     """One block per estimate. Inputs with a source and assumptions are listed apart."""
     out = []
     for top, group in shared(rows):
-        flips = [f"到 {_unit(show(t['value'], 3), top['unit'])} 時 {r['id']} 翻案" for r in group for t in r["verdict"]["turns"]
+        flips = [f"到 {_unit(show(t['value'], 3), top['unit'])}時 {r['id']} 翻案" for r in group for t in r["verdict"]["turns"]
                  if t["inside"] and r["verdict"]["status"] != "settled" and t["key"] == r["most_sensitive"]]
         out.append(f"- 共用假設　{'、'.join(r['id'] for r in group)} 影響最大的都是「{top['name']}」，它錯了會一起錯。" + ("，".join(flips) + "。") * bool(flips)
                    + f"先查：{top['replace_with']}" * bool(top["replace_with"]))
