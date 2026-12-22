@@ -220,15 +220,16 @@ def _is_result(row, shown):
 def trace(text, shown, rows):
     """How a figure in the prose relates to the estimates: ``(status, ids)``.
 
-    ``matched`` when a clause showing it cites an estimate that gives it, ``differs`` when an estimate
-    is cited right after it and gives something else, ``unmarked`` when it equals a result and no
-    clause says so, else ``None``.
+    ``matched`` when a clause showing it cites an estimate that gives it, or works it out from one in
+    sight (「600÷109＝5.5 倍」), ``differs`` when an estimate is cited right after it and gives something
+    else, ``unmarked`` when it equals a result and no clause says so, else ``None``.
     """
     by_id, claimed, figure = {r["id"]: r for r in rows}, [], r"(?<![\d.])" + re.escape(shown)
     for clause in re.split(r"[\n。;!?]", native_check._text(text)):
         clause = re.sub(r"\s+", " ", clause)
         if re.search(figure, clause):
-            hits = [i for i in dict.fromkeys(CITED.findall(clause)) if i in by_id and _gives(by_id[i], shown)]
+            cited = [i for i in dict.fromkeys(CITED.findall(clause)) if i in by_id]
+            hits = cited if re.search(r"=\s?約?\s?" + figure, clause) else [i for i in cited if _gives(by_id[i], shown)]
             if hits:
                 return "matched", hits
             claimed += [i for i in re.findall(figure + r"\D{0,8}?(S\d{1,2})(?!\d)", clause) if i in by_id]

@@ -118,6 +118,11 @@ def test_an_estimate_passed_off_as_a_fact_or_misquoted_is_listed():
     assert "程式算出 S1 156 萬美元（143 至 163）" in out["markdown"] and "[S4]" in out["markdown"]
 
 
+def test_a_figure_worked_out_from_an_estimate_in_sight_counts_as_an_estimate():
+    audit = written("兩年合計約 156×2＝312 萬美元 [S1]。")["audit"]
+    assert [x["text"] for x in audit["estimated"]] == ["312 萬美元"] and not audit["open"]
+
+
 def test_estimates_stand_apart_from_the_disclosed_section_and_are_left_out_when_there_are_none():
     page = written("內容")["markdown"]
     assert page.index("## 已揭露的事實與計算") < page.index("## 劇本推估") < page.index("## 主假說")
