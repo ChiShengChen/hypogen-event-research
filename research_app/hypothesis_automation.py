@@ -16,13 +16,15 @@ from .store import MissingReport, encode
 logger = logging.getLogger(__name__)
 # The lease is renewed between calls and exceeds the default model call timeouts.
 LEASE_SECONDS = 300
+# Follow-ups reuse the saved evidence, and each round adds up to eight model calls.
+MAX_ROUNDS = 3
 DEFAULT_QUESTION = "依所選節點的研究目標，展開機制各異且可用公開資料區分的多立場劇本。"
 
 
 class AutomationRequest(Schema):
     request_id: str = Field(pattern=r"^[A-Za-z0-9_-]{12,80}$")
     parent_id: str = Field(min_length=1, max_length=80)
-    rounds: int = Field(default=1, ge=0, strict=True)
+    rounds: int = Field(default=1, ge=0, le=MAX_ROUNDS, strict=True)
     question: str = Field(default="", max_length=2400)
 
 

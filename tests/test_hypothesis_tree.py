@@ -241,6 +241,7 @@ def test_automation_follows_each_scenario_and_keeps_waiting_branch_history(tmp_p
         assert len(adapter.suggestions) == 4
         assert client.post(url + "/automation", json=request | {"rounds": 1}).status_code == 409
         assert client.post(url + "/automation", json=request | {"rounds": -1}).status_code == 422
+        assert client.post(url + "/automation", json=request | {"rounds": 4}).status_code == 422
         assert client.post(url + "/automation", json=request | {"parent_id": "unknown"}).status_code == 404
     with TestClient(create_app(Store(store.path), adapter)) as reloaded:
         assert reloaded.get(url + "/automation", params={"run_id": request["request_id"]}).json()["automation"] == saved

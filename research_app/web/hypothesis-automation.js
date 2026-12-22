@@ -1,3 +1,5 @@
+// Matches MAX_ROUNDS in hypothesis_automation.py.
+const MAX_ROUNDS = 3;
 const runLabels = {
   running: "自動追問執行中", completed: "自動追問已完成",
   partial: "自動追問已結束，有分支失敗", failed: "自動追問失敗", interrupted: "自動追問中斷",
@@ -22,6 +24,7 @@ export function createHypothesisAutomation({ request, node, fields, url, current
   const rounds = node("input");
   rounds.type = "number";
   rounds.min = "0";
+  rounds.max = String(MAX_ROUNDS);
   rounds.step = "1";
   rounds.required = true;
   rounds.value = "1";
@@ -58,8 +61,8 @@ export function createHypothesisAutomation({ request, node, fields, url, current
     const selected = currentNode();
     parent.textContent = selected ? `起始節點　${selected.title}` : "請選擇假說樹的研究節點。";
     const number = rounds.valueAsNumber;
-    const valid = Number.isSafeInteger(number) && number >= 0;
-    budget.textContent = valid ? `設為 0 輪會只展開劇本。至多 ${(1n + 8n * BigInt(number)).toString()} 次模型呼叫。` : "請輸入 0 或正整數。";
+    const valid = Number.isSafeInteger(number) && number >= 0 && number <= MAX_ROUNDS;
+    budget.textContent = valid ? `設為 0 輪會只展開劇本。至多 ${(1n + 8n * BigInt(number)).toString()} 次模型呼叫。` : `請輸入 0 到 ${MAX_ROUNDS} 的整數。`;
     submit.disabled = !selected || !valid || starting || active?.status === "running";
   }
 
@@ -139,7 +142,7 @@ export function createHypothesisAutomation({ request, node, fields, url, current
       if (attempt !== sequence || !element.isConnected) return;
       if (automation) await syncTree(automation);
       if (attempt !== sequence || !element.isConnected) return;
-      if (!active && automation && !roundsEdited) rounds.value = automation.settings.rounds;
+      if (!active && automation && !roundsEdited) rounds.value = Math.min(automation.settings.rounds, MAX_ROUNDS);
       if (active?.updated_at !== automation?.updated_at || active?.status !== automation?.status) showRecord(automation);
       active = automation;
       if (active?.run_id === currentRequest?.id) currentRequest = null;
