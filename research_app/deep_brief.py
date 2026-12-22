@@ -135,7 +135,8 @@ def markdown(brief, checked, cited=(), search=None, filings=None):
         out += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
     if filings:
         read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
-        out += [f"財報營收拆分　{filings['reason']}" + (f"（{filings['ticker']}，{read}）" if read else ""), ""]
+        detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
+        out += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
     for key, title in SECTIONS:
         out += [f"## {title}", "", brief[key], ""]
         if key == "bottleneck":

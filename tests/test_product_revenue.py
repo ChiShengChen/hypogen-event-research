@@ -168,3 +168,16 @@ def test_long_brief_receives_the_table_and_reports_it(monkeypatch):
     plain = client.post("/events/deep", json={"text": "Apple Inc. (Nasdaq: AAPL) update"}).json()
     assert plain["filings"] is None and sec.asked == []
     assert client.post("/events/deep", json={"text": "x", "ticker": "../etc"}).status_code == 422
+
+
+def test_a_refused_download_says_who_refused_it():
+    from urllib.error import HTTPError, URLError
+
+    def stop(exc):
+        def get(url):
+            raise exc
+        return pr.enrich(event(), "AAPL", get, live=True)[1]["problem"]
+
+    refused = stop(HTTPError("https://www.sec.gov/files/company_tickers.json", 403, "Forbidden", {}, None))
+    assert "SEC 拒絕連線" in refused and "HTTP 403" in refused and "company_tickers.json" in refused
+    assert "防火牆" in stop(URLError("timed out")) and "timed out" in stop(URLError("timed out"))

@@ -10,6 +10,7 @@ from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 import json
 import re
+from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
 
 from .schema import Document
@@ -317,6 +318,16 @@ def _file(name):
     return name
 
 
+def problem(exc):
+    """What stopped the download, in words an analyst can act on."""
+    if isinstance(exc, HTTPError):
+        cause = "SEC 拒絕連線，請確認 SEC_USER_AGENT 有機構名稱與信箱，或稍後再試" if exc.code in (403, 429) else "SEC 沒有回傳檔案"
+        return f"{cause}（HTTP {exc.code}，{exc.url}）"
+    if isinstance(exc, OSError):
+        return f"連不到 SEC，可能被網路、防火牆或沙箱擋住（{getattr(exc, 'reason', None) or exc}）"
+    return f"檔案內容無法解析（{type(exc).__name__}）"
+
+
 def enrich(event, ticker, get, *, live):
     """Add the breakdown to an event. Any failure leaves the event as it was, with the reason."""
     def result(status, **extra):
@@ -330,8 +341,8 @@ def enrich(event, ticker, get, *, live):
         rows = lookup(ticker, event.as_of.astimezone(timezone.utc), get, live=live)
     except Unavailable as exc:
         return event, result(str(exc))
-    except (OSError, ValueError, KeyError, TypeError, ET.ParseError):
-        return event, result("failed")
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
+        return event, result("failed", problem=problem(exc))
     known = {d.id for d in event.documents}
     docs = [doc for doc, _ in rows if doc.id not in known]
     return event.model_copy(update={"documents": [*event.documents, *docs]}), result(
@@ -362,6 +373,8 @@ def main():
         rows = lookup(args.ticker, datetime.now(timezone.utc), get, live=True)
     except Unavailable as exc:
         raise SystemExit(REASONS[str(exc)])
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError) as exc:
+        raise SystemExit(problem(exc))
     for doc, _ in rows:
         print(doc.source, *doc.paragraphs.values(), sep="\n\n", end="\n\n")
 
