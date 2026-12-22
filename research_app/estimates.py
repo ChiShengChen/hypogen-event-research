@@ -17,12 +17,12 @@ from .schema import Nonempty, Schema
 TAG = "劇本推估"
 # Models write both [S1] and a bare S1.
 CITED = re.compile(r"(?:(?=\[)|(?<![A-Za-z0-9&-]))\[?(S\d{1,2})(?![A-Za-z0-9])\]?")
-_SCALES = {"十億": 1e9, **native_check._SCALES}
-_SCALE = re.compile("十億|" + native_check._SCALE, re.I)
+_SCALES = native_check._SCALES
+_SCALE = re.compile(native_check._SCALE, re.I)
 _PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s?-?(" + _SCALE.pattern + ")?", re.I)
-# 「15 至 20 億」 and "$1.5 to $1.7 billion" print the scale once.
-_UPPER = re.compile(r"\s*(?:至|到|~|-|to|and)\s*[^\d\s]{0,4}\s?\d+(?:\.\d+)?\s?-?(" + _SCALE.pattern + ")", re.I)
-_TABLE = re.compile(r"in (thousand|million|billion)s", re.I)
+# 「15 至 20 億」, 「10,306 對 6,367 千美元」 and "$1.5 to $1.7 billion" print the scale once.
+_UPPER = re.compile(r"\s*(?:至|到|對|與|和|、|~|-|to|and|vs\.?)\s*[^\d\s]{0,4}\s?\d+(?:\.\d+)?\s?-?(" + _SCALE.pattern + ")", re.I)
+ANNOUNCEMENT = "公告"
 # Unit conversions and calendar lengths. Any other number in a formula is an input nobody listed.
 _PLAIN = {float(10 ** n) for n in range(13)} | {0.01, 0.1, 2.0, 3.0, 4.0, 7.0, 12.0, 24.0, 52.0, 360.0, 365.0, 366.0}
 _LIMIT = 10
@@ -70,20 +70,22 @@ def _doubt(row, quotes):
     """Why this input cannot be called disclosed, or ``None``."""
     source = quotes.get(row["evidence_id"].strip("[] "))
     if source is None:
-        return f"沒有 {row['evidence_id']} 這份證據"
+        return f"沒有 {row['evidence_id']} 這份證據" if row["evidence_id"] else "沒有寫明是哪份證據"
     if not re.search(rf"(?<!\d){re.escape(_plain_text(row['quote']))}(?!\d)", _plain_text(source)):
         return f"{row['evidence_id']} 裡沒有這段文字"
-    scale, heading, value = _SCALE.search(row["unit"].split("/")[0]), _TABLE.search(source), abs(row["value"])
+    scale, value = _SCALE.search(row["unit"].split("/")[0]), abs(row["value"])
+    heading = native_check.table_scale(source) if scale else None
     places = len(f"{value:.10f}".rstrip("0").partition(".")[2])
-    factor, text = _SCALES[scale.group().lower()] if scale else 1, native_check._text(row["quote"])
+    factor, text, seen = _SCALES[scale.group().lower()] if scale else 1, native_check._text(row["quote"]), False
     for m in _PRINTED.finditer(text):
+        seen |= float(m[1]) == value
         upper = _UPPER.match(text, m.end(1))
-        word = m[2] or (upper[1] if upper else heading[1] if heading and scale else None)
-        printed = float(m[1]) * (_SCALES[word.lower()] if word else 1)
+        word = m[2] or (upper and upper[1])
+        printed = float(m[1]) * (_SCALES[word.lower()] if word else heading or 1)
         # Rounded as shown, and by no more than 1%.
         if abs(printed - value * factor) <= min(10 ** -places * factor / 2, printed / 100) * 1.000001:
             return None
-    return "引文裡沒有這個數字"
+    return "引文裡這個數字的單位對不上" if seen else "引文裡沒有這個數字"
 
 
 def _parse(formula):
@@ -128,13 +130,13 @@ def _compute(tree, fixed, assumed, problems):
         raise _Problem(f"假設超過 {_LIMIT} 個，無法列出範圍")
     cases = [middle, *(middle | dict(zip(ends, corner)) for corner in product(*ends.values()))]
     reached = [_value(tree, case) for case in cases]
-    if not all(map(isfinite, reached)):
+    alone = {key: sorted(_value(tree, middle | {key: end}) for end in pair) for key, pair in ends.items()}
+    if not all(map(isfinite, [*reached, *(v for pair in alone.values() for v in pair)])):
         raise _Problem("結果大到無法計算")
     divisors = [n.right for n in ast.walk(tree) if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div)]
     if any(len({_value(d, case) > 0 for case in cases}) > 1 for d in divisors):
         problems.append("除數在假設範圍內會經過零，範圍不可靠")
     problems += [f"{r['key']} 的中間值不在低與高之間" for r in assumed if not min(r["low"], r["high"]) <= r["mid"] <= max(r["low"], r["high"])]
-    alone = {key: sorted(_value(tree, middle | {key: end}) for end in pair) for key, pair in ends.items()}
     top = max(alone, key=lambda key: alone[key][1] - alone[key][0], default=None)
     return ({"low": min(reached), "mid": reached[0], "high": max(reached)},
             {"key": top, "low": alone[top][0], "high": alone[top][1]} if top else None)
@@ -165,14 +167,15 @@ def _one(number, row, quotes):
     problems += [f"{r['key']} 沒有寫為何這樣假設" for r in row["assumed"] if not r["reason"]]
     if not row["assumed"] and not unverified:
         problems.append("沒有任何假設，這是計算，不是推估")
-    return {"id": f"S{number}", "name": row["name"], "unit": row["unit"], "result": result, "formula": row["formula"],
+    name = re.sub(r"^\[?S\d{1,2}\]?\s*[：:、.]?\s*", "", row["name"]) or row["name"]  # Models often number the name themselves.
+    return {"id": f"S{number}", "name": name, "unit": row["unit"], "result": result, "formula": row["formula"],
             "disclosed": disclosed, "assumed": row["assumed"], "unverified": unverified, "most_sensitive": top,
             "meaning": row["meaning"], "problems": problems}
 
 
 def compute(rows, packet):
-    """Work out every estimate, in order: the first is ``S1``."""
-    quotes = {str(r["id"]): r.get("quote") for r in packet.get("evidence", ())}
+    """Work out every estimate, in order: the first is ``S1``. An input may also come from the announcement itself."""
+    quotes = {ANNOUNCEMENT: packet.get("event_text")} | {str(r["id"]): r.get("quote") for r in packet.get("evidence", ())}
     return [_one(n, row, quotes) for n, row in enumerate(rows, 1)]
 
 
@@ -198,38 +201,49 @@ def outcome(row):
 
 
 def _figures(*pairs):
-    return [(v, kind) for number, unit in pairs for _, v, kind, _ in native_check.figures(f"{abs(number):.10f}{unit}")]
+    return [(v, kind, number < 0) for number, unit in pairs for _, v, kind, _ in native_check.figures(f"{abs(number):.10f}{unit}")]
+
+
+def _close(shown, known, allowed):
+    """``shown`` prints one of ``known``. A loss may be written without its sign, never a gain with one."""
+    minus = re.search(r"-\s?\d", shown)
+    return any(kind == k and (negative or not minus) and abs(value - v) <= allowed(step * 0.500001, 0.05 * v)
+               for _, value, kind, step in native_check.figures(shown) for v, k, negative in known)
 
 
 def _gives(row, shown):
     """The estimate has this figure as a result or an input. Prose rounds, so 5% is allowed."""
     result, inputs = row["result"] or {}, [*row["disclosed"], *row["unverified"]]
-    known = _figures(*((v, row["unit"]) for v in result.values()), *((r["value"], r["unit"]) for r in inputs),
-                     *((r[k], r["unit"]) for r in row["assumed"] for k in ("low", "mid", "high")))
-    return any(kind == k and abs(value - v) <= max(step * 0.500001, 0.05 * v)
-               for _, value, kind, step in native_check.figures(shown) for v, k in known)
+    return _close(shown, _figures(*((v, row["unit"]) for v in result.values()), *((r["value"], r["unit"]) for r in inputs),
+                                  *((r[k], r["unit"]) for r in row["assumed"] for k in ("low", "mid", "high"))), max)
 
 
 def _is_result(row, shown):
     """The figure is the estimate's middle result at the precision shown, and near it."""
-    known = _figures((row["result"]["mid"], row["unit"])) if row["result"] else []
-    return any(kind == k and abs(value - v) <= min(step * 0.500001, 0.05 * v)
-               for _, value, kind, step in native_check.figures(shown) for v, k in known)
+    return bool(row["result"]) and _close(shown, _figures((row["result"]["mid"], row["unit"])), min)
+
+
+def _starts_from(row, working):
+    """The working to the left of an equals sign uses this estimate's result, as in 「600÷109＝5.5 倍」."""
+    numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", working)]
+    return any(v and abs(n - abs(v)) <= 0.05 * abs(v) for v in (row["result"] or {}).values() for n in numbers)
 
 
 def trace(text, shown, rows):
     """How a figure in the prose relates to the estimates: ``(status, ids)``.
 
-    ``matched`` when a clause showing it cites an estimate that gives it, or works it out from one in
-    sight (「600÷109＝5.5 倍」), ``differs`` when an estimate is cited right after it and gives something
-    else, ``unmarked`` when it equals a result and no clause says so, else ``None``.
+    ``matched`` when the text beside it cites an estimate that gives it or that it is worked out from,
+    ``differs`` when an estimate is cited right after it and gives something else, ``unmarked`` when it
+    equals a result and nothing says so, else ``None``.
     """
     by_id, claimed, figure = {r["id"]: r for r in rows}, [], r"(?<![\d.])" + re.escape(shown)
-    for clause in re.split(r"[\n。;!?]", native_check._text(text)):
-        clause = re.sub(r"\s+", " ", clause)
-        if re.search(figure, clause):
-            cited = [i for i in dict.fromkeys(CITED.findall(clause)) if i in by_id]
-            hits = cited if re.search(r"=\s?約?\s?" + figure, clause) else [i for i in cited if _gives(by_id[i], shown)]
+    for line in native_check._text(text).split("\n"):
+        for clause in re.split(r"[。;!?]", re.sub(r"\s+", " ", line)):
+            if not re.search(figure, clause):
+                continue
+            near, working = [i for i in dict.fromkeys(CITED.findall(clause)) if i in by_id], re.search(r"([^=]*)=\s?約?\s?" + figure, clause)
+            hits = ([i for i in near if _gives(by_id[i], shown)] or [i for i in near if working and _starts_from(by_id[i], working[1])]
+                    or [i for i in dict.fromkeys(CITED.findall(line)) if i in by_id and _is_result(by_id[i], shown)])
             if hits:
                 return "matched", hits
             claimed += [i for i in re.findall(figure + r"\D{0,8}?(S\d{1,2})(?!\d)", clause) if i in by_id]
@@ -237,6 +251,16 @@ def trace(text, shown, rows):
         return "differs", list(dict.fromkeys(claimed))
     same = [r["id"] for r in rows if _is_result(r, shown)]
     return ("unmarked", same) if same else (None, [])
+
+
+def shared(rows):
+    """Assumptions that decide two or more estimates: ``(ids, assumption)``. If one is wrong, all of those are."""
+    groups = {}
+    for row in rows:
+        if row["most_sensitive"]:
+            top = next(r for r in row["assumed"] if r["key"] == row["most_sensitive"]["key"])
+            groups.setdefault((top["name"], top["low"], top["mid"], top["high"]), ([], top))[0].append(row["id"])
+    return [group for group in groups.values() if len(group[0]) > 1]
 
 
 def mark(text, rows):
@@ -257,7 +281,9 @@ def _input(row, amount, note):
 
 def markdown(rows):
     """One block per estimate. Inputs with a source and assumptions are listed apart."""
-    out = []
+    out = [f"- 共用假設　{'、'.join(ids)} 影響最大的都是「{top['name']}」，它錯了會一起錯。" + f"先查：{top['replace_with']}" * bool(top["replace_with"])
+           for ids, top in shared(rows)]
+    out += [""] * bool(out)
     for row in rows:
         out += [f"### 【{TAG} {row['id']}】{row['name']}", "", f"**{outcome(row)}**", "", f"算式　{_formula(row['formula'])}", ""]
         if row["disclosed"]:

@@ -26,10 +26,10 @@ from unicodedata import normalize
 
 FIELDS = ("question", "mechanism", "rival", "expected", "alternative", "check")
 _SCALES = {"trillion": 1e12, "billion": 1e9, "million": 1e6, "thousand": 1e3, "bn": 1e9, "mn": 1e6, "tn": 1e12,
-           "b": 1e9, "m": 1e6, "k": 1e3, "兆": 1e12, "億": 1e8, "千萬": 1e7, "百萬": 1e6, "萬": 1e4, "千": 1e3}
+           "b": 1e9, "m": 1e6, "k": 1e3, "兆": 1e12, "億": 1e8, "千萬": 1e7, "十億": 1e9, "百萬": 1e6, "萬": 1e4, "千": 1e3}
 _CURRENCY = r"(?:US\$|NT\$|HK\$|CA\$|C\$|A\$|[$€£¥]|USD|EUR|GBP)"
 _NAME = r"(?:美元|美金|歐元|英鎊|加元|日圓|港元|人民幣|新臺幣|新台幣|元|dollars?|USD|EUR|GBP)"
-_SCALE = r"(?:trillion|billion|million|thousand|bn|mn|tn|[BMK](?![A-Za-z])|兆|億|千萬|百萬|萬|千(?!分))"
+_SCALE = r"(?:trillion|billion|million|thousand|bn|mn|tn|[BMK](?![A-Za-z])|兆|十億|億|千萬|百萬|萬|千(?!分))"
 _FIGURE = re.compile(
     r"(?<![A-Za-z0-9.,/\-])(?P<cur>" + _CURRENCY + r")?\s?(?P<sign>[-+])?(?P<num>\d+(?:\.\d+)?)\s?-?"
     r"(?P<scale>" + _SCALE + r")?\s?"
@@ -38,6 +38,9 @@ _FIGURE = re.compile(
 # Links and filing forms (10-K, 8-K, 20-F) are not figures.
 _NOISE = re.compile(r"https?://[^\s）)，。；」]+|(?<![0-9A-Za-z])(?:10|8|6|20|40)-?[KQF](?:/A)?(?![A-Za-z0-9])")
 _CALENDAR = re.compile(r"\s*(?:年|月|日|季|週|周|天|個月|小時|Q[1-4]|H[12]|分鐘|days?|weeks?|months?|years?|quarters?|hours?)", re.I)
+# A table prints its scale once, in the heading: "(in millions)", 「（千美元）」, 「單位：百萬元」.
+_TABLE = re.compile(r"in (thousand|million|billion)s|(?:\(|單位:?\s*)(十億|百萬|億|萬|千)[^\d\s()]{0,5}(?=[\s),;]|$)", re.I)
+_BARE = re.compile(r"(?<![A-Za-z0-9.,/\-])\d+(?:\.\d+)?(?![\d%])")
 _EVIDENCE_ID = re.compile(r"(?<![A-Za-z0-9])E(\d{1,2})(?![A-Za-z0-9])")
 _QUOTED = re.compile(r"[「『“\"]([A-Za-z][^「」『』“”\"]{14,}?)[」』”\"]")
 
@@ -68,6 +71,12 @@ def figures(text):
             step = 10 ** -places * _SCALES.get(scale, 1) * (0.01 if "基點" in unit or "basis" in unit or unit == "bps" else 1)
             out.append((m.group(0).strip(), value, kind, step))
     return out
+
+
+def table_scale(text):
+    """The scale a table heading gives to the bare numbers below it, or ``None``."""
+    heading = _TABLE.search(_text(text))
+    return _SCALES[(heading[1] or heading[2]).lower()] if heading else None
 
 
 def _same(a, b, step):
@@ -114,6 +123,7 @@ def check(card, packet, fields=FIELDS):
     named = [("標題", packet.get("event_text")), *((str(r.get("id")), r.get("quote")) for r in rows)]
     texts = [t for _, t in named]
     known = [(s, v, k, name) for name, t in named for s, v, k, _ in figures(t)]
+    known += [(n, float(n) * scale, "amount", name) for name, t in named if (scale := table_scale(t)) for n in _BARE.findall(_text(t)) if float(n)]
     for c in packet.get("finance", {}).get("calculations", ()):
         known += [(s, v, k, "試算") for s, v, k, _ in figures(" ".join(str(x) for x in c.values()))]
     ids = {str(r.get("id")) for r in rows}

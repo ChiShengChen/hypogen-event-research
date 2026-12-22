@@ -35,6 +35,13 @@ def test_unsupported_items_are_listed(text, kind):
     assert [k for k, _ in found(text)] == [kind]
 
 
+@pytest.mark.parametrize("quote", ["第三季 10-Q（千美元）：應收帳款淨額 9,467 對 4,796", "(In thousands) Accounts receivable 9,467 4,796", "單位：千元 應收帳款 9,467"])
+def test_numbers_under_a_table_heading_carry_its_scale(quote):
+    packet = {"evidence": [{"id": "E1", "quote": quote}]}
+    assert nc.check({"check": "應收帳款 946.7 萬美元"}, packet) == []
+    assert [f["kind"] for f in nc.check({"check": "應收帳款 9,467 萬美元"}, packet)] == ["figure"]
+
+
 def test_findings_become_instructions_and_nothing_is_edited():
     card = {"mechanism": "毛利率 42.1%", "check": "見 E9"}
     before = dict(card)

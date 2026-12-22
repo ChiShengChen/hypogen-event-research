@@ -63,10 +63,29 @@ def test_the_unit_has_to_agree_with_the_scale_printed(value, unit, quote, eviden
     assert bool(got["disclosed"]) is fine
 
 
-def test_a_scale_printed_once_covers_both_ends_of_a_range():
-    packet = {"evidence": [{"id": "E1", "quote": "預計營收 15 至 20 億美元"}]}
-    got = es.compute([row(disclosed=[known("A", 15, "億美元", "營收 15 至 20 億美元")], formula="A*C")], packet)[0]
-    assert got["disclosed"] and not got["unverified"]
+@pytest.mark.parametrize("source, quote, value, unit, doubt", [
+    ("預計營收 15 至 20 億美元", "營收 15 至 20 億美元", 15, "億美元", None),
+    ("第三季營收 10,306 對 6,367 千美元", "營收 10,306 對 6,367 千美元", 10306, "千美元", None),
+    ("比較 2026-09-30 與 2025-12-31（千美元）：應收帳款淨額 9,467 對 4,796", "應收帳款淨額 9,467 對 4,796", 9467, "千美元", None),
+    ("單位：百萬元 營收 1,204.5", "營收 1,204.5", 12.045, "億元", None),
+    ("第三季營收 10,306 對 6,367 千美元", "營收 10,306 對 6,367 千美元", 10306, "百萬美元", "單位對不上"),
+])
+def test_a_scale_printed_once_covers_the_figures_it_belongs_to(source, quote, value, unit, doubt):
+    got = es.compute([row(disclosed=[known("A", value, unit, quote)], formula="A*C")], {"evidence": [{"id": "E1", "quote": source}]})[0]
+    assert [doubt in u["problem"] for u in got["unverified"]] == ([True] if doubt else []) and len(got["disclosed"]) == (doubt is None)
+
+
+def test_a_figure_may_come_from_the_announcement_itself():
+    packet = {"event_text": "甲公司取得 9.5 億美元合約", "evidence": []}
+    got = es.compute([row(disclosed=[known("A", 9.5, "億美元", "取得 9.5 億美元合約", "公告")], formula="A*C")], packet)[0]
+    assert got["disclosed"] and "[公告]「取得 9.5 億美元合約」" in "\n".join(es.markdown([got]))
+
+
+def test_estimates_that_stand_or_fall_with_one_assumption_are_pointed_out():
+    rows = es.compute([row(), row(name="同一期間的毛利", formula="(A-B)*C*M/100/10000", assumed=[guess("C", 320, 350, 365), guess("M", 39, 40, 41, "%")]),
+                       row(assumed=[guess("C", 100, 200, 300)])], PACKET)
+    assert [ids for ids, _ in es.shared(rows)] == [["S1", "S2"]]
+    assert "S1、S2 影響最大的都是「假設 C」，它錯了會一起錯。先查：10-Q 附註" in "\n".join(es.markdown(rows))
 
 
 @pytest.mark.parametrize("formula, problem", [
@@ -76,6 +95,16 @@ def test_a_broken_formula_is_reported_and_costs_nothing_else(formula, problem):
     got = one(formula=formula)
     assert got["result"] is None and any(problem in p for p in got["problems"])
     assert es.outcome(got) == "無法計算" and "程式提醒" in "\n".join(es.markdown([got]))
+
+
+def test_a_number_the_model_put_in_the_name_is_not_shown_twice():
+    assert [one(name=n)["name"] for n in ("S1：年營收", "[S1] 年營收", "S1", "SK 海力士營收")] == ["年營收", "年營收", "S1", "SK 海力士營收"]
+
+
+def test_an_answer_that_cannot_be_sent_as_json_is_never_returned():
+    # Each end alone overflows although the corners, taken together, do not.
+    got = one(formula="C*D", disclosed=[], assumed=[guess("C", 1e-10, 1e200, 1e-9), guess("D", 1e200, 1e-10, 1e201)])
+    assert got["result"] is None and "大到無法計算" in got["problems"][0]
 
 
 def test_common_ways_of_writing_a_formula_are_read():
@@ -119,8 +148,17 @@ def test_an_estimate_passed_off_as_a_fact_or_misquoted_is_listed():
 
 
 def test_a_figure_worked_out_from_an_estimate_in_sight_counts_as_an_estimate():
-    audit = written("兩年合計約 156×2＝312 萬美元 [S1]。")["audit"]
-    assert [x["text"] for x in audit["estimated"]] == ["312 萬美元"] and not audit["open"]
+    audit = written("兩年合計約 156×2＝312 萬美元 [S1]。\n一年約 156 萬美元；其餘不變 [S1]。")["audit"]
+    assert [x["text"] for x in audit["estimated"]] == ["312 萬美元", "156 萬美元"] and not audit["open"]
+
+
+def test_an_end_of_the_range_worked_out_in_the_text_is_not_taken_for_the_estimate():
+    loss = row(name="單季 EBITDA", unit="萬元", formula="A*B", disclosed=[], assumed=[guess("A", 20, 30, 40, "萬噸"), guess("B", -50, 80, 200, "元/噸")])
+    audit = written("單季若落在 S1 低端（約 −50×20＝−1,000 萬元）[S1]，消耗加快。", loss)["audit"]
+    assert not audit["estimated"] and [x["text"] for x in audit["open"]] == ["-1000 萬元"]
+    # A gain in the estimate is not a loss in the text, but a loss may be written without its sign.
+    assert not written("單季虧損 −2,400 萬元 [S1]。", loss)["audit"]["estimated"]
+    assert written("單季虧損 2,000 萬元 [S1]。", loss)["audit"]["estimated"]
 
 
 def test_estimates_stand_apart_from_the_disclosed_section_and_are_left_out_when_there_are_none():
