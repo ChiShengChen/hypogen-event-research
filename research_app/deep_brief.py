@@ -19,6 +19,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from . import auto_questions, estimates, native_check
+from .discovery import source_key
 from .estimates import Estimate
 from .schema import Nonempty, Schema
 
@@ -197,6 +198,24 @@ def _finding(row, worked):
     return native_check.report([row])[0]
 
 
+RESULTS = {"found": "查到", "partly": "查到一部分", "not_found": "沒有查到", "failed": "搜尋失敗"}
+
+
+def _tally(questions):
+    counts = [f"{label} {n} 題" for status, label in RESULTS.items() if (n := sum(row["status"] == status for row in questions))]
+    return f"共 {len(questions)} 題：{'、'.join(counts)}。明細在文末。" if questions else ""
+
+
+def _searched(questions):
+    """What came of each question of the second search, and where to look for what was not read."""
+    for row in questions:
+        read = f"，讀了 {len(row['sources'])} 份" * bool(row["sources"])
+        yield f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{RESULTS[row['status']]}{read}）"
+        if row["answer"]:
+            yield f"  - {row['answer']}"
+        yield from (f"  - 沒有讀到內容，可自行打開　{doc['url']}　{doc['what']}" for doc in row["unread"])
+
+
 def markdown(out):
     """The brief as one page. ``out`` is what ``generate`` returns."""
     brief, checked, worked, search, filings, refinement = (out[k] for k in ("brief", "audit", "estimates", "search", "filings", "refinement"))
@@ -208,11 +227,7 @@ def markdown(out):
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
         page += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
     if refinement:
-        page += [f"缺口補查　{refinement['reason']}", ""]
-        for row in refinement["questions"]:
-            result = f"找到 {len(row['sources'])} 筆" if row["sources"] else "搜尋失敗" if row["status"] == "failed" else "沒有找到"
-            page.append(f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{result}）")
-        page += [""] * bool(refinement["questions"])
+        page += [f"缺口補查　{refinement['reason']}{_tally(refinement['questions'])}", ""]
     proof = out.get("proofread")
     if proof:
         counts = [f"共 {proof['passages']} 段"] + [f"改了 {len(proof['corrections'])} 段"] * bool(proof["corrections"])
@@ -240,6 +255,8 @@ def markdown(out):
     if proof:
         page += [f"- 最後核對改過　{row['where']}：{row['problem']}" for row in proof["corrections"]]
         page += [f"- 可能有誤，沒有改　{row['where']}：{row['problem']}（{row['refused']}）" for row in proof["refused"]]
+    if refinement and refinement["questions"]:
+        page += ["", "## 補查紀錄", "", *_searched(refinement["questions"])]
     if out["sources"]:
         page += ["", "## 資料來源", ""]
         for row in out["sources"]:
@@ -258,6 +275,16 @@ def packet_for(report):
     return packet, {**data, "evidence": [_as_shown(row) for row in packet["evidence"]]}
 
 
+def _unread(refinement, packet):
+    """Documents the second search met but could not read, each once, for the writer to name and not to cite."""
+    have, found = {source_key(row["source"]) for row in packet["evidence"]}, {}
+    for row in (refinement or {}).get("questions", ()):
+        for doc in row.get("unread", ()):
+            if (key := source_key(doc["url"])) not in have:
+                found.setdefault(key, {**doc, "question": row["question"]})
+    return list(found.values())
+
+
 def present(out, **outcome):
     """The same brief with the outcome of a later pass written at the top."""
     out = {**out, **outcome}
@@ -272,12 +299,15 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
     packet, data = packet_for(report)
     instruction = PROMPT
     if draft is not None:
-        from .brief_refine import REVISE_PROMPT
+        from .brief_refine import REVISE_PROMPT, UNREAD
 
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
         instruction += REVISE_PROMPT
         results = [{k: v for k, v in row.items() if k not in ("alone", "corners")} for row in estimates.compute(draft["estimates"], packet)]
         data = {**data, "draft": draft, "draft_estimates": results, "new_evidence_ids": fresh}
+        if unread := _unread(refinement, packet):
+            instruction += UNREAD
+            data["unread"] = unread
     if any(row.get("availability_basis") == "search_undated" for row in packet["evidence"]):
         instruction += UNDATED
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()

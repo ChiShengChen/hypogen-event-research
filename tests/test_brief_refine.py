@@ -10,10 +10,16 @@ from test_deep_brief import Searching, brief
 GAP = dict(question="甲公司封裝營收占比是多少？", source="10-Q 附註", metric="封裝營收", period="2026 年第三季", changes="決定影響大小")
 
 
-class Refining(Searching):
-    """The collector's three rounds, then one search per question.
+def page(url, text, covers=None, read=True):
+    return dict(url=url, published_on=None if covers else "2026-12-01", covers=covers, summary=text, read=read)
 
-    ``pages`` are ``(url, summary)``, with a period as third item when the page shows no date, or an error.
+
+class Refining(Searching):
+    """The collector's three rounds, then the searches for the questions.
+
+    ``pages`` holds one entry per search: an error, or rows of ``(url, summary)`` with a period as third item when the
+    page shows no date. Rows of ``page`` may be unread. What was read settles the question, unless the entry is
+    ``(rows, answer, complete)``.
     """
 
     def __init__(self, pages, plan=(GAP,), challenge=()):
@@ -32,12 +38,13 @@ class Refining(Searching):
     def search(self, schema, instruction, context):
         if "question" not in context:
             return super().search(schema, instruction, context)
-        page = self.pages.pop(0)
-        if isinstance(page, Exception):
-            raise page
-        rows = [dict(url=u, published_on=None if covers else "2026-12-01", covers=covers[0] if covers else None, summary=t)
-                for u, t, *covers in page]
-        return schema(sources=rows, gaps=["未揭露客戶別"]), [{"results": [{"url": row["url"]} for row in rows]}]
+        found = self.pages.pop(0)
+        if isinstance(found, Exception):
+            raise found
+        found, *said = found if isinstance(found, tuple) else (found,)
+        rows = [row if isinstance(row, dict) else page(*row) for row in found]
+        answer, complete = said or (rows[0]["summary"] if rows and rows[0]["read"] else None, True)
+        return schema(sources=rows, gaps=["未揭露客戶別"], answer=answer, complete=complete), [{"results": [{"url": row["url"]} for row in rows]}]
 
 
 def ask(tmp_path, engine, **extra):
@@ -58,7 +65,8 @@ def test_gaps_are_searched_and_the_whole_brief_is_rewritten(tmp_path):
     assert quotes[data["new_evidence_ids"][0]] == "封裝占營收 12%。" and len(data["new_evidence_ids"]) == 1
     first = {r["id"]: r["quote"] for r in engine.prompts[0][2]["evidence"]}
     assert all(quotes[k] == v for k, v in first.items())
-    assert "缺口補查　已針對初稿的關鍵缺口補查" in got["markdown"] and "（找到 1 筆）" in got["markdown"]
+    assert "缺口補查　已針對初稿的關鍵缺口補查，並用新資料重寫。共 1 題：查到 1 題。明細在文末。" in got["markdown"]
+    assert got["markdown"].index("## 程式核對") < got["markdown"].index("## 補查紀錄") < got["markdown"].index("## 資料來源") and "（查到，讀了 1 份）\n  - 封裝占營收 12%。" in got["markdown"]
 
 
 def test_a_filing_already_cited_can_be_read_again_but_repeats_do_not_count(tmp_path):
@@ -88,7 +96,7 @@ def test_the_other_side_asks_too_and_does_not_repeat_what_is_already_asked(tmp_p
     assert [(q["side"], q["status"]) for q in got["refinement"]["questions"]] == [("size", "found"), ("challenge", "found")]
     quotes = {r["id"]: r["quote"] for r in engine.prompts[-1][2]["evidence"]}
     assert [quotes[i] for i in engine.prompts[-1][2]["new_evidence_ids"]] == ["封裝占營收 12%。", "封裝線稼動率 76%。"]
-    assert "- 反方查核　甲公司封裝線目前的稼動率？（找到 1 筆）" in got["markdown"]
+    assert "- 反方查核　甲公司封裝線目前的稼動率？（查到，讀了 1 份）\n  - 封裝線稼動率 76%。" in got["markdown"]
 
 
 def test_either_side_alone_is_enough_to_go_on(tmp_path):
@@ -112,6 +120,47 @@ def test_a_page_without_a_date_is_used_and_never_shown_as_current(tmp_path):
     assert all(r["published_at"] for r in data["evidence"] if r is not row)
     assert f"[{row['id']}] https://issuer.test/annual（日期不明，搜尋摘要，須回查原文）" in got["markdown"]
     assert next(s for s in got["sources"] if s["id"] == row["id"])["published_at"] is None
+
+
+def test_a_listing_page_or_a_file_that_would_not_open_is_no_answer(tmp_path):
+    listing, report = "https://issuer.test/reports", "https://issuer.test/q3.pdf"
+    engine = Refining([[page(listing, "財報下載頁", read=False), page(report, "第三季財報", read=False)]])
+    got = ask(tmp_path, engine).json()
+    row = got["refinement"]["questions"][0]
+    assert got["refinement"]["status"] == "nothing_found" and got["brief"]["thesis"] == "初稿 [E2]"
+    assert (row["status"], row["answer"], row["sources"]) == ("not_found", None, [])
+    assert row["unread"] == [{"url": listing, "what": "財報下載頁"}, {"url": report, "what": "第三季財報"}]
+    assert not {listing, report} & {s["source"] for s in got["sources"]}
+    assert "（沒有查到）" in got["markdown"] and f"  - 沒有讀到內容，可自行打開　{listing}　財報下載頁" in got["markdown"]
+
+
+def test_part_of_an_answer_and_a_related_page_are_told_apart(tmp_path):
+    pages = [([("https://issuer.test/10q", "封裝占營收 12%。")], "占 12%", False), ([("https://issuer.test/deck", "簡報只談產品。")], None, False)]
+    got = ask(tmp_path, Refining(pages, plan=[GAP, GAP | {"question": "去年同期？"}])).json()
+    part, none = got["refinement"]["questions"]
+    assert (part["status"], part["answer"], len(part["sources"])) == ("partly", "占 12%", 1)
+    # What was read is evidence even when it does not settle the question.
+    assert (none["status"], none["answer"], len(none["sources"])) == ("not_found", None, 1) and got["refinement"]["status"] == "rewritten"
+    assert "共 2 題：查到一部分 1 題、沒有查到 1 題。" in got["markdown"]
+    assert "（查到一部分，讀了 1 份）\n  - 占 12%" in got["markdown"] and "- 去年同期？（沒有查到，讀了 1 份）" in got["markdown"]
+
+
+def test_an_answer_without_a_document_that_was_read_does_not_count(tmp_path):
+    claimed = ([page("https://issuer.test/q3.pdf", "第三季財報", read=False), ("https://other.test/x", "網域外")], "占 12%", True)
+    row = ask(tmp_path, Refining([claimed])).json()["refinement"]["questions"][0]
+    assert (row["status"], row["answer"], row["sources"]) == ("not_found", None, [])
+
+
+def test_the_writer_hears_of_unread_files_apart_from_the_evidence(tmp_path):
+    report, annual = "https://issuer.test/q3.pdf", "https://issuer.test/fy.pdf"
+    pages = [[page(report, "第三季財報", read=False), page(annual, "年報", read=False)], [(report, "封裝占營收 12%。")]]
+    engine = Refining(pages, plan=[GAP, GAP | {"question": "去年同期？"}])
+    got = ask(tmp_path, engine).json()
+    _, instruction, data = engine.prompts[-1]
+    # The report was read for the other question, so only the annual report is still unread.
+    assert data["unread"] == [{"url": annual, "what": "年報", "question": GAP["question"]}]
+    assert instruction == db.PROMPT + br.REVISE_PROMPT + br.UNREAD
+    assert not any(annual in r["source"] for r in data["evidence"]) and got["refinement"]["status"] == "rewritten"
 
 
 def test_the_draft_survives_every_dead_end(tmp_path):
