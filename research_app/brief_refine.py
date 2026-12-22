@@ -7,6 +7,7 @@ was found. Nothing found means the draft stands.
 """
 
 from datetime import datetime, timezone
+from typing import ClassVar
 
 from pydantic import Field
 
@@ -26,6 +27,7 @@ class Gap(Schema):
 
 
 class GapPlan(Schema):
+    generation_timeout: ClassVar[int] = 180  # It reads the evidence and a whole draft.
     questions: list[Gap] = Field(max_length=MAX_QUESTIONS)
 
 

@@ -66,9 +66,10 @@ def test_scenarios_are_checked_and_short_format_hints_are_not_sent():
 def test_uncapped_schema_gets_a_longer_timeout_and_others_keep_theirs():
     from research_app.adapters import _timeout
     from research_app.auto_questions import AutoBatch
+    from research_app.brief_refine import GapPlan
     from research_app.schema import Schema
 
-    assert (_timeout(db.DeepBrief, 30), _timeout(AutoBatch, 30), _timeout(Schema, 30)) == (600, 180, 30)
+    assert [_timeout(s, 30) for s in (db.DeepBrief, GapPlan, AutoBatch, Schema)] == [600, 180, 180, 30]
 
 
 def test_a_chance_ratio_of_unrelated_excerpts_is_not_offered_as_the_calculation():
