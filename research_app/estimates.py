@@ -127,27 +127,30 @@ def _value(node, values):
 
 
 def _compute(tree, fixed, assumed, problems):
-    """The result, its range, and the one assumption that moves it most."""
+    """The result with its range, the assumption that moves it most, what each does while the others stay in the
+    middle, and which of their ends meet in the lowest and the highest result."""
     middle = {**fixed, **{r["key"]: r["mid"] for r in assumed}}
     ends = {r["key"]: (r["low"], r["high"]) for r in assumed if r["low"] != r["high"]}
     if len(ends) > _LIMIT:
         raise _Problem(f"假設超過 {_LIMIT} 個，無法列出範圍")
-    cases = [middle, *(middle | dict(zip(ends, corner)) for corner in product(*ends.values()))]
+    corners = [dict(zip(ends, corner)) for corner in product(*ends.values())]
+    cases = [middle, *(middle | corner for corner in corners)]
     reached = [_value(tree, case) for case in cases]
-    alone = {key: sorted(_value(tree, middle | {key: end}) for end in pair) for key, pair in ends.items()}
+    alone = {key: tuple(_value(tree, middle | {key: end}) for end in pair) for key, pair in ends.items()}
     if not all(map(isfinite, [*reached, *(v for pair in alone.values() for v in pair)])):
         raise _Problem("結果大到無法計算")
     divisors = [n.right for n in ast.walk(tree) if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Div)]
     if any(len({_value(d, case) > 0 for case in cases}) > 1 for d in divisors):
         problems.append("除數在假設範圍內會經過零，範圍不可靠")
     problems += [f"{r['key']} 的中間值不在低與高之間" for r in assumed if not min(r["low"], r["high"]) <= r["mid"] <= max(r["low"], r["high"])]
-    top = max(alone, key=lambda key: alone[key][1] - alone[key][0], default=None)
+    top = max(alone, key=lambda key: abs(alone[key][1] - alone[key][0]), default=None)
     return ({"low": min(reached), "mid": reached[0], "high": max(reached)},
-            {"key": top, "low": alone[top][0], "high": alone[top][1]} if top else None)
+            {"key": top, "low": min(alone[top]), "high": max(alone[top])} if top else None, alone,
+            {end: corners[reached[1:].index(pick(reached[1:]))] for end, pick in (("low", min), ("high", max))})
 
 
 def _one(number, row, quotes):
-    problems, result, top = [], None, None
+    problems, result, top, alone, corners = [], None, None, {}, {"low": {}, "high": {}}
     disclosed, unverified = [], []
     for item in row["disclosed"]:
         doubt = _doubt(item, quotes)
@@ -165,7 +168,7 @@ def _one(number, row, quotes):
             problems.append("算式裡有沒列成輸入的數字 " + "、".join(show(n) for n in hidden))
         if set(keys) - used:
             problems.append("列了但沒用到的輸入 " + "、".join(sorted(set(keys) - used)))
-        result, top = _compute(tree, {r["key"]: r["value"] for r in row["disclosed"]}, row["assumed"], problems)
+        result, top, alone, corners = _compute(tree, {r["key"]: r["value"] for r in row["disclosed"]}, row["assumed"], problems)
     except (_Problem, OverflowError, RecursionError) as exc:
         problems.append(str(exc) if isinstance(exc, _Problem) else "算式無法計算")
     problems += [f"{r['key']} 沒有寫為何這樣假設" for r in row["assumed"] if not r["reason"]]
@@ -173,7 +176,7 @@ def _one(number, row, quotes):
         problems.append("沒有任何假設，這是計算，不是推估")
     name = re.sub(r"^\[?S\d{1,2}\]?\s*[：:、.]?\s*", "", row["name"]) or row["name"]  # Models often number the name themselves.
     return {"id": f"S{number}", "name": name, "unit": row["unit"], "result": result, "formula": row["formula"],
-            "disclosed": disclosed, "assumed": row["assumed"], "unverified": unverified, "most_sensitive": top,
+            "disclosed": disclosed, "assumed": row["assumed"], "unverified": unverified, "most_sensitive": top, "alone": alone, "corners": corners,
             "meaning": row["meaning"], "problems": problems}
 
 
@@ -205,7 +208,14 @@ def outcome(row):
 
 
 def _figures(*pairs):
-    return [(v, kind, number < 0) for number, unit in pairs for _, v, kind, _ in native_check.figures(f"{abs(number):.10f}{unit}")]
+    """``(value, kind, negative)``. The unit is in the model's words, such as 「新台幣億元」 or 「噸/年」."""
+    out = []
+    for number, unit in pairs:
+        unit, points = unit.split("/")[0], re.search(r"基點|basis|bps", unit, re.I)
+        kind = "%" if points or re.search(r"%|百分|percent", unit, re.I) else "x" if re.match(r"\s*(?:倍|x$|times)", unit, re.I) else "amount"
+        scale = _SCALE.search(unit) if kind == "amount" else None
+        out.append((abs(number) * (_SCALES[scale[0].lower()] if scale else 0.01 if points else 1), kind, number < 0))
+    return out
 
 
 def _close(shown, known, allowed):
@@ -216,10 +226,14 @@ def _close(shown, known, allowed):
 
 
 def _gives(row, shown):
-    """The estimate has this figure as a result or an input. Prose rounds, so 5% is allowed."""
-    result, inputs = row["result"] or {}, [*row["disclosed"], *row["unverified"]]
-    return _close(shown, _figures(*((v, row["unit"]) for v in result.values()), *((r["value"], r["unit"]) for r in inputs),
+    """The estimate has this figure as a result, alone or with every assumption at its end, or as an input. Prose rounds, so 5% is allowed."""
+    return _close(shown, _figures(*_reached(row), *((r["value"], r["unit"]) for r in (*row["disclosed"], *row["unverified"])),
                                   *((r[k], r["unit"]) for r in row["assumed"] for k in ("low", "mid", "high"))), max)
+
+
+def _reached(row):
+    """Every value the estimate comes to: the middle, both ends, and with one assumption moved."""
+    return [(v, row["unit"]) for v in [*(row["result"] or {}).values(), *(v for pair in row["alone"].values() for v in pair)]]
 
 
 def _is_result(row, shown):
@@ -247,7 +261,7 @@ def trace(text, shown, rows):
                 continue
             near, working = [i for i in dict.fromkeys(CITED.findall(clause)) if i in by_id], re.search(r"([^=]*)=\s?約?\s?" + figure, clause)
             hits = ([i for i in near if _gives(by_id[i], shown)] or [i for i in near if working and _starts_from(by_id[i], working[1])]
-                    or [i for i in dict.fromkeys(CITED.findall(line)) if i in by_id and _is_result(by_id[i], shown)])
+                    or [i for i in dict.fromkeys(CITED.findall(line)) if i in by_id and _close(shown, _figures(*_reached(by_id[i])), min)])
             if hits:
                 return "matched", hits
             claimed += [i for i in re.findall(figure + r"\D{0,8}?(S\d{1,2})(?!\d)", clause) if i in by_id]
@@ -301,8 +315,10 @@ def markdown(rows):
             out += [_input(r, _span(*[r["value"]] * 3, r["unit"]), f"模型寫成已揭露，但{r['problem']}，所以列在這裡。") for r in row["unverified"]] + [""]
         top = row["most_sensitive"]
         if top:
-            name = next(r["name"] for r in row["assumed"] if r["key"] == top["key"])
-            out += [f"影響最大的假設　{top['key']} {name}。只動它，結果為 {show(top['low'], 3)} 至 {_unit(show(top['high'], 3), row['unit'])}。", ""]
+            names = {r["key"]: r["name"] for r in row["assumed"]}
+            each = [f"{key} {names[key]}，{show(min(row['alone'][key]), 3)} 至 {_unit(show(max(row['alone'][key]), 3), row['unit'])}"
+                    for key in sorted(row["alone"], key=lambda key: key != top["key"])]
+            out += [f"影響最大的假設　{each[0]}（只動它時的結果）。" + ("其他假設單獨變動：" + "；".join(each[1:]) + "。") * (len(each) > 1), ""]
         out += [f"怎麼解讀　{mark(row['meaning'], rows)}", ""]
         out += [f"- 程式提醒　{p}。" for p in row["problems"]] + [""] * bool(row["problems"])
     return out

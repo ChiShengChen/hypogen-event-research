@@ -34,6 +34,23 @@ def test_the_program_works_out_the_result_the_range_and_the_assumption_that_matt
     assert es.outcome(got) == "141 萬美元（71.4 至 163）"
 
 
+def test_each_assumption_alone_and_the_ends_that_meet_in_the_extremes_are_kept():
+    got = one(formula="(A-B)*C*D/100/10000", assumed=[guess("C", 320, 350, 365), guess("D", 50, 90, 100, "%"), guess("F", 1, 1, 1)])
+    assert got["alone"] == {"C": pytest.approx((4465 * 320 * .9 / 1e4, 4465 * 365 * .9 / 1e4)), "D": pytest.approx((4465 * 350 * .5 / 1e4, 4465 * 350 / 1e4))}
+    assert got["corners"] == {"low": {"C": 320, "D": 50}, "high": {"C": 365, "D": 100}}
+    assert "影響最大的假設　D 假設 D，78.1 至 156 萬美元（只動它時的結果）。其他假設單獨變動：C 假設 C，129 至 147 萬美元。" in "\n".join(es.markdown([got]))
+    # An assumption that lowers the result as it rises: its low end belongs to the highest result.
+    assert one(formula="A/C", assumed=[guess("C", 2, 4, 5)])["corners"] == {"low": {"C": 5}, "high": {"C": 2}}
+    assert one(formula="(A-B")["alone"] == {}
+
+
+@pytest.mark.parametrize("unit, value, shown", [("新台幣億元", 48, "48 億元"), ("噸/年", 8350, "8 千噸"), ("億美元/年", 5.8, "5.8 億美元"), ("倍", 3.3, "3.3 倍"), ("%", 12, "12%"), ("基點", 31, "31 基點")])
+def test_a_result_is_recognised_whatever_words_its_unit_has(unit, value, shown):
+    got = es.compute([row(unit=unit, formula="C", disclosed=[], assumed=[guess("C", value, value, value)])], PACKET)
+    assert es.trace(f"規模約 {shown} [S1]。", shown.replace(" 千噸", " 千").replace(" 億元", " 億元"), got) == ("matched", ["S1"])
+    assert es.trace(f"規模約 {shown} [S1]。", shown, es.compute([row(unit=unit, formula="C", disclosed=[], assumed=[guess("C", value * 3, value * 3, value * 3)])], PACKET))[0] != "matched"
+
+
 def test_an_input_is_disclosed_only_if_its_quote_and_number_are_in_the_evidence():
     cases = {
         "ok": known("A", 18240, "美元/日", "rate of $18,240"),
