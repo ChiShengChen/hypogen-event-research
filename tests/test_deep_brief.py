@@ -93,11 +93,11 @@ def test_endpoint_returns_the_whole_brief_and_refuses_the_offline_fixture(tmp_pa
 
 
 class Searching(Saved):
-    """Three rounds of one admissible source each, then the saved brief."""
+    """Three rounds of one admissible source each, then the saved brief. ``unread`` holds rows added to the first round."""
 
-    def __init__(self, raw, fail_from=99):
+    def __init__(self, raw, fail_from=99, unread=()):
         super().__init__(raw)
-        self.rounds, self.fail_from = 0, fail_from
+        self.rounds, self.fail_from, self.unread = 0, fail_from, list(unread)
 
     def search(self, schema, instruction, context):
         from research_app.adapters import AdapterError
@@ -106,8 +106,9 @@ class Searching(Saved):
         if self.rounds >= self.fail_from:
             raise AdapterError("offline")
         url = f"https://issuer.test/{self.rounds}"
-        rows = [dict(url=url, published_on="2026-12-01", covers=None, summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
-        return schema(sources=rows, gaps=[]), [{"results": [{"url": url}]}]
+        rows = [dict(url=url, published_on="2026-12-01", covers=None, read=True, headline=None, summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
+        rows += self.unread if self.rounds == 1 else []
+        return schema(sources=rows, gaps=[]), [{"results": [{"url": row["url"]} for row in rows]}]
 
 
 def collected(tmp_path, engine, **extra):
@@ -144,6 +145,26 @@ def test_an_undated_document_from_the_first_rounds_survives_the_cache(tmp_path):
     for got in (first, again):
         assert [s["availability_basis"] for s in got["sources"]] == ["search_undated", "search_observed", "search_observed"]
         assert "[E1] https://issuer.test/1（日期不明，搜尋摘要，須回查原文）" in got["markdown"]
+
+
+def test_files_that_the_first_rounds_could_not_read_are_no_evidence(tmp_path):
+    from research_app.deep_brief import PROMPT, TITLED, UNREAD
+
+    plain = dict(published_on="2026-11-20", covers=None, read=False, headline=None)
+    report = plain | dict(url="https://issuer.test/q3.pdf", summary="第三季財報")
+    news = plain | dict(url="https://issuer.test/news", summary="新廠新聞稿", headline="新廠預計 2029 年完工，投資 220 億元")
+    engine = Searching(brief(facts="標題稱新廠預計 2029 年完工，投資 220 億元 [E2]。"), unread=[report, news])
+    first, again = collected(tmp_path, engine).json(), collected(tmp_path, engine).json()
+    assert again["search"]["status"] == "hit" and engine.instruction == PROMPT + UNREAD + TITLED
+    # The title of the news states a fact, so it may be cited; the report is only a place to look.
+    assert engine.data["evidence"][1]["quote"] == "〔只讀到標題〕新廠預計 2029 年完工，投資 220 億元"
+    assert engine.data["unread"] == [{"url": report["url"], "what": "第三季財報"}]
+    for got in (first, again):
+        page = got["markdown"]
+        assert [s["title_only"] for s in got["sources"]] == [False, True, False, False] and not got["audit"]["open"]
+        assert "採用 4 份；2 份沒有讀到內容）" in page and "[E2] https://issuer.test/news（2026-11-20，只讀到標題，須打開全文）" in page
+        listed = page.split("## 沒有讀到內容的文件")[1].split("## 資料來源")[0]
+        assert f"- {report['url']}　第三季財報\n- {news['url']}　新廠新聞稿　標題稱：{news['headline']}\n" in listed
 
 
 def test_a_failed_search_still_gives_a_brief_and_says_so(tmp_path):

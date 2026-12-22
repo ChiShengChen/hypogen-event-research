@@ -19,7 +19,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from . import auto_questions, estimates, native_check
-from .discovery import source_key
+from .discovery import TITLE_ONLY, source_key
 from .estimates import Estimate
 from .schema import Nonempty, Schema
 
@@ -84,6 +84,15 @@ gaps：缺了哪些資料，補上後哪個結論可能翻轉。"""
 UNDATED = """
 
 有些證據的開頭寫著「文件未標示發布日期，內容期間：……」。它只代表那段期間；引用時寫出期間，不可說成最新或現況。同一指標另有較近期的證據時，以較近的為準。"""
+
+TITLED = """
+
+有些證據標著「只讀到標題」。標題寫明的事是公司自己說的，可以引用，寫成「標題稱……」；全文沒有讀到，不可推測標題以外的內容，也不可因此說公司未揭露。"""
+
+# Added only when a search met such a document.
+UNREAD = """
+
+unread 列的是已知存在、但這次沒有讀到內容的文件。它們不是證據：不可引用，也不可推測內容。它們可能載有的事寫「沒有讀到」，不可寫成公司未揭露；值得查的，在 decisive_checks 寫明要打開哪一份。"""
 
 
 def _pieces(brief):
@@ -183,7 +192,7 @@ def _as_shown(row):
 
 def sources(packet):
     keys = ("id", "source", "published_at", "text_format", "availability_basis")
-    return [{k: row.get(k) for k in keys} for row in map(_as_shown, packet["evidence"])]
+    return [{k: row.get(k) for k in keys} | {"title_only": TITLE_ONLY in row["quote"]} for row in map(_as_shown, packet["evidence"])]
 
 
 def _finding(row, worked):
@@ -206,22 +215,34 @@ def _tally(questions):
     return f"共 {len(questions)} 題：{'、'.join(counts)}。明細在文末。" if questions else ""
 
 
+def _unread(search, refinement, have):
+    """Files that a search met but could not read, each once, except those whose address is in ``have``."""
+    found = {}
+    first = [doc for row in (search or {}).get("rounds", ()) for doc in row.get("unread", ())]
+    asked = [{**doc, "question": row["question"]} for row in (refinement or {}).get("questions", ()) for doc in row["unread"]]
+    for doc in first + asked:
+        if (key := source_key(doc["url"])) not in have:
+            found.setdefault(key, doc)
+    return list(found.values())
+
+
 def _searched(questions):
-    """What came of each question of the second search, and where to look for what was not read."""
+    """What came of each question of the second search."""
     for row in questions:
-        read = f"，讀了 {len(row['sources'])} 份" * bool(row["sources"])
-        yield f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{RESULTS[row['status']]}{read}）"
+        count = sum(not doc["title_only"] for doc in row["sources"])
+        yield f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{RESULTS[row['status']]}{f'，讀了 {count} 份' * bool(count)}）"
         if row["answer"]:
             yield f"  - {row['answer']}"
-        yield from (f"  - 沒有讀到內容，可自行打開　{doc['url']}　{doc['what']}" for doc in row["unread"])
 
 
 def markdown(out):
     """The brief as one page. ``out`` is what ``generate`` returns."""
     brief, checked, worked, search, filings, refinement = (out[k] for k in ("brief", "audit", "estimates", "search", "filings", "refinement"))
+    was_read = {source_key(row["source"]) for row in out["sources"] if not row["title_only"]}
     page = ["# 深度假說", ""]
     if search:
-        page += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份）", ""]
+        missed = len(_unread(search, None, was_read))
+        page += [f"資料蒐集　{search['reason']}（{search['calls']} 輪，採用 {search['accepted']} 份{f'；{missed} 份沒有讀到內容' * bool(missed)}）", ""]
     if filings:
         read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
@@ -257,10 +278,12 @@ def markdown(out):
         page += [f"- 可能有誤，沒有改　{row['where']}：{row['problem']}（{row['refused']}）" for row in proof["refused"]]
     if refinement and refinement["questions"]:
         page += ["", "## 補查紀錄", "", *_searched(refinement["questions"])]
+    if files := _unread(search, refinement, was_read):
+        page += ["", "## 沒有讀到內容的文件", "", "搜尋時遇到、但沒有讀到全文，可自行打開。", "", *(f"- {doc['url']}　{doc['what']}" for doc in files)]
     if out["sources"]:
         page += ["", "## 資料來源", ""]
         for row in out["sources"]:
-            note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else (
+            note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else "，只讀到標題，須打開全文" if row["title_only"] else (
                 "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else "")
             day = "日期不明" if row["availability_basis"] == "search_undated" else (row["published_at"] or "")[:10]
             page.append(f"- [{row['id']}] {row['source']}（{day}{note}）")
@@ -273,16 +296,6 @@ def packet_for(report):
     # Selection hints for the short format; they would pull the brief back to one metric.
     data = {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
     return packet, {**data, "evidence": [_as_shown(row) for row in packet["evidence"]]}
-
-
-def _unread(refinement, packet):
-    """Documents the second search met but could not read, each once, for the writer to name and not to cite."""
-    have, found = {source_key(row["source"]) for row in packet["evidence"]}, {}
-    for row in (refinement or {}).get("questions", ()):
-        for doc in row.get("unread", ()):
-            if (key := source_key(doc["url"])) not in have:
-                found.setdefault(key, {**doc, "question": row["question"]})
-    return list(found.values())
 
 
 def present(out, **outcome):
@@ -299,17 +312,19 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
     packet, data = packet_for(report)
     instruction = PROMPT
     if draft is not None:
-        from .brief_refine import REVISE_PROMPT, UNREAD
+        from .brief_refine import REVISE_PROMPT
 
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
         instruction += REVISE_PROMPT
         results = [{k: v for k, v in row.items() if k not in ("alone", "corners")} for row in estimates.compute(draft["estimates"], packet)]
         data = {**data, "draft": draft, "draft_estimates": results, "new_evidence_ids": fresh}
-        if unread := _unread(refinement, packet):
-            instruction += UNREAD
-            data["unread"] = unread
+    if unread := _unread(search, refinement, {source_key(row["source"]) for row in packet["evidence"]}):
+        instruction += UNREAD
+        data["unread"] = unread
     if any(row.get("availability_basis") == "search_undated" for row in packet["evidence"]):
         instruction += UNDATED
+    if any(TITLE_ONLY in row["quote"] for row in packet["evidence"]):
+        instruction += TITLED
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
     worked = estimates.compute(brief["estimates"], packet)
     out = {"brief": brief, "estimates": worked, "audit": audit(brief, packet, worked), "verified_sources": bool(packet["evidence"]),

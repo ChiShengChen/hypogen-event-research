@@ -25,19 +25,16 @@ class SearchPass(Schema):
 class OpenCandidate(Candidate):
     published_on: date | None
     covers: Nonempty | None  # The reporting period or as-of date that a document without a publication date states.
+    read: bool  # False when only its title, or a page that links to it, was seen.
+    headline: Nonempty | None  # A fact that the title of an unread document itself states.
 
 
 class OpenSearchPass(SearchPass):
     sources: list[OpenCandidate] = Field(max_length=5)
 
 
-class ReadCandidate(OpenCandidate):
-    read: bool  # False when only its title, or a page that links to it, was seen.
-
-
-class AnswerSearchPass(SearchPass):
-    sources: list[ReadCandidate] = Field(max_length=5)
-    answer: Nonempty | None  # What the sources it read say to the question; None when they give nothing it asks for.
+class AnswerSearchPass(OpenSearchPass):
+    answer: Nonempty | None  # What the sources say to the question; None when they give nothing it asks for.
     complete: bool  # Whether that is everything the question asks for.
 
 
@@ -48,18 +45,24 @@ UNDATED = ("Include only authoritative primary sources. Prefer one with an expli
            "shows no publication date, such as an annual report or a statements page, still include it: set "
            "published_on to null and put in covers the reporting period or as-of date that the document itself "
            "states. Leave it out if it states neither. For a dated source set covers to null. ")
-ANSWER = ("Answer from the document itself. A listing, news index or notice page that only links to a document is the way "
-          "to it and not a source: open the linked file. If the file cannot be opened, look for the same figures in another "
-          "official document. For every source set read to true only if you saw the text that its summary reports, on the "
-          "page or file itself or in the excerpt the search returned. If a document would probably settle the question but "
-          "you could not read it, still list it with read false, and let its summary say only what it is and which period "
-          "it covers. Never state or guess what an unread document says. Also list what you read that settles nothing but "
+READING = ("A listing, news index or notice page that only links to a document is the way to it and not a source: open the "
+           "linked file. If the file cannot be opened, look for the same figures in another official document. For every "
+           "source set read to true only if you saw the text that its summary reports, on the page or file itself or in the "
+           "excerpt the search returned. If a document would probably settle an open point but you could not read it, still "
+           "list it with read false, and let its summary say only what it is and which period it covers. Never state or guess "
+           "what an unread document says. If its title itself states a fact about the business, such as an amount, a completion "
+           "year or a decision taken, put that fact in headline, in Traditional Chinese, as the title states it and with its "
+           "date. A title that only names the subject, such as second quarter results or a notice regarding a large order, "
+           "states none. Set headline to null then, and for every source you read. When the document's own address is unknown "
+           "or outside the allowed domains, give the page that shows its title. ")
+ANSWER = ("Answer from the document itself. " + READING + "Also list what you read that settles nothing but "
           "has figures the writer can measure the event against, such as the whole company's revenue, profit, cash or debt, "
           "or an earlier period, and put those figures in its summary. In answer give the figures and facts the question "
-          "asks for that the read sources state, or that follow from their figures by simple arithmetic, with units and "
-          "periods, and nothing else; the summaries must carry them too. What the question already says, a base for "
+          "asks for that the read sources or a headline state, or that follow from their figures by simple arithmetic, with "
+          "units and periods, and nothing else; the summaries must carry them too. What the question already says, a base for "
           "comparison alone, or a note that something was not found is no answer. Set answer to null when there is none, "
           "however closely the pages are related. Set complete to true only if everything the question asks for is there. ")
+TITLE_ONLY = "〔只讀到標題〕"  # Opens the text of a document of which only the title was seen.
 
 
 def source_key(url):
@@ -102,9 +105,10 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
     documents that show no publication date but state the period they cover. Nothing proves when
     those became public, so an earlier cutoff may not use them.
 
-    An ``undated`` search for a ``question`` also separates what was read from what is only known to
-    exist: a listing page or a file that would not open is no evidence. It goes to ``unread`` in the
-    round's log, next to ``answer``, what the admitted documents say to the question, and ``complete``.
+    An ``undated`` search also separates what was read from what is only known to exist: a listing
+    page or a file that would not open goes to ``unread`` in the round's log. It is evidence only for
+    a fact that its title states, and its text then opens with ``TITLE_ONLY``. For a ``question`` the
+    log also has ``answer``, what the admitted documents say to it, and ``complete``.
     """
     if live_now and event.search_mode != "live":
         raise ValueError("浮動截止時間僅限公開即時事件")
@@ -123,7 +127,6 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
     def allowed(key):
         return key is not None and any(key[0] == domain or key[0].endswith("." + domain) for domain in domains)
 
-    answering = undated and question is not None
     sources = []
     log = []
     seen = {key for doc in event.documents if (key := source_key(doc.source))}
@@ -185,9 +188,6 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                      "that links to that exact document and search both URLs. Mention that provenance "
                      "in the summary. ")
                   + "Do not use hindsight or later results to answer an earlier cutoff.")]
-        if answering:
-            name, task = tasks[0]
-            tasks[0] = (name, f"{task} {ANSWER}")
         if getattr(adapter, "supports_business_linkages", False):
             name, task = tasks[0]
             tasks[0] = (name, task + " If the gap is about a linked business, find evidence for the precise "
@@ -205,13 +205,15 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
         from .industry import SEARCH
 
         tasks.append(("industry_checks", SEARCH))
+    if undated:
+        tasks = [(name, f"{task} {READING if question is None else ANSWER}") for name, task in tasks]
     gaps = []
     supplemented = set()
     for stage, task in tasks:
         instruction = shared if stage != "supply_chain" else shared.replace(
             "at most two search queries and two page opens per round", "at most three search queries and three page opens per round"
         )
-        if answering:  # A listing page takes one of the opens.
+        if undated:  # A listing page takes one of the opens.
             instruction = instruction.replace("two page opens per round", "three page opens per round")
         previous_summaries = []
         if stage == "follow_up" and linkage:
@@ -238,7 +240,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                if stage == "follow_up" and linkage else {}),
         }
         try:
-            form = AnswerSearchPass if answering else OpenSearchPass if undated else SearchPass
+            form = SearchPass if not undated else OpenSearchPass if question is None else AnswerSearchPass
             result, trace = adapter.search(form, instruction + task, search_context)
         except AdapterError:
             if keep_partial and sources:
@@ -250,29 +252,28 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
             log.append(dict(stage=stage, status="failed", web_actions=0, accepted=0, accepted_evidence_ids=[]))
             continue
         retrieved_at = datetime.now(timezone.utc)
-        observed, named = _addresses(trace, opened=answering)
-        counts = {"accepted": 0, "duplicate": 0, "unverified_url": 0, "after_cutoff": 0, **({"undated": 0} if undated else {}),
-                  **({"unread": 0} if answering else {})}
+        observed, named = _addresses(trace, opened=undated)
+        counts = {"accepted": 0, "duplicate": 0, "unverified_url": 0, "after_cutoff": 0, **({"undated": 0} if undated else {})}
         accepted_ids, unread = [], []
         for candidate in result.sources:
             key, read = source_key(candidate.url), getattr(candidate, "read", True)
             if key not in (observed if read else named) or not allowed(key):
                 counts["unverified_url"] += 1
                 continue
+            summary, replay = candidate.summary, event.search_mode == "historical_replay"
             if not read:
-                counts["unread"] += 1
-                unread.append({"url": candidate.url, "what": candidate.summary})
-                continue
+                unread.append({"url": candidate.url, "what": summary + f"　標題稱：{candidate.headline}" * bool(candidate.headline)})
+                if not candidate.headline:
+                    continue
+                summary = TITLE_ONLY + candidate.headline
             original = intake.get(key) if stage == "follow_up" and linkage else None
             supplement = (original is not None and key not in supplemented
                           and candidate.published_on == original.published_at.date()
                           and candidate.summary not in original.paragraphs.values())
-            summary, replay = candidate.summary, event.search_mode == "historical_replay"
-            again = False
             if candidate.published_on is None and candidate.covers:
                 summary = f"〔文件未標示發布日期，內容期間：{candidate.covers}〕{summary}"
-                # Mostly annual reports, and one summary seldom covers all of one: a later round may add to it.
-                again = all(summary != doc.paragraphs["summary"] for doc in sources)
+            # An annual report or a news list: one summary seldom covers all of it, so another may add to it.
+            again = (candidate.published_on is None or not read) and all(summary != doc.paragraphs["summary"] for doc in sources)
             if key in seen and not supplement and not again:
                 counts["duplicate"] += 1
                 continue
@@ -306,5 +307,6 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
             counts["accepted"] += 1
         gaps = result.gaps
         log.append({"stage": stage, "web_actions": len(trace), **counts, "accepted_evidence_ids": accepted_ids,
-                    **({"unread": unread, "answer": result.answer, "complete": result.complete} if answering else {})})
+                    **({"unread": unread} if undated else {}),
+                    **({"answer": result.answer, "complete": result.complete} if undated and question is not None else {})})
     return sources, {"version": DISCOVERY_VERSION, "mode": event.search_mode, "rounds": log}
