@@ -12,6 +12,7 @@ from math import isfinite
 import re
 
 from . import native_check
+from .chinese_percent import _parse_numeral
 from .schema import Nonempty, Schema
 
 TAG = "劇本推估"
@@ -19,7 +20,8 @@ TAG = "劇本推估"
 CITED = re.compile(r"(?:(?=\[)|(?<![A-Za-z0-9&-]))\[?(S\d{1,2})(?![A-Za-z0-9])\]?")
 _SCALES = native_check._SCALES
 _SCALE = re.compile(native_check._SCALE, re.I)
-_PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s?-?(" + _SCALE.pattern + ")?", re.I)
+_PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)" + native_check._CLOSED + r"\s?-?(" + _SCALE.pattern + ")?", re.I)
+_WRITTEN = re.compile(r"[零〇一二兩三四五六七八九十百千]+")  # 「兩套」, 「三億」, 「四成」
 # 「15 至 20 億」, 「10,306 對 6,367 千美元」 and "$1.5 to $1.7 billion" print the scale once.
 _UPPER = re.compile(r"\s*(?:至|到|對|與|和|、|~|-|to|and|vs\.?)\s*[^\d\s]{0,4}\s?\d+(?:\.\d+)?\s?-?(" + _SCALE.pattern + ")", re.I)
 ANNOUNCEMENT = "公告"
@@ -84,6 +86,11 @@ def _doubt(row, quotes):
         printed = float(m[1]) * (_SCALES[word.lower()] if word else heading or 1)
         # Rounded as shown, and by no more than 1%.
         if abs(printed - value * factor) <= min(10 ** -places * factor / 2, printed / 100) * 1.000001:
+            return None
+    for m in _WRITTEN.finditer(text):
+        number, after = _parse_numeral(m[0]), _SCALE.match(text, m.end())
+        tenths = 10 if text[m.end():m.end() + 1] == "成" and row["unit"].startswith("%") else 1
+        if number is not None and float(number) * tenths * (_SCALES[after[0].lower()] if after else 1) == value * factor:
             return None
     return "引文裡這個數字的單位對不上" if seen else "引文裡沒有這個數字"
 

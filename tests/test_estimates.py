@@ -69,6 +69,13 @@ def test_the_unit_has_to_agree_with_the_scale_printed(value, unit, quote, eviden
     ("比較 2026-09-30 與 2025-12-31（千美元）：應收帳款淨額 9,467 對 4,796", "應收帳款淨額 9,467 對 4,796", 9467, "千美元", None),
     ("單位：百萬元 營收 1,204.5", "營收 1,204.5", 12.045, "億元", None),
     ("第三季營收 10,306 對 6,367 千美元", "營收 10,306 對 6,367 千美元", 10306, "百萬美元", "單位對不上"),
+    ("上半年 10-Q（截至6月30日，千美元）：營業淨流出3,638", "營業淨流出3,638", 3638, "千美元", None),
+    ("第3季公告（單位千美元）。營業活動淨流出4,559", "營業活動淨流出4,559", 455.9, "萬美元", None),
+    ("業外收支指引 net: ($27) million", "net: ($27) million", 27, "百萬美元", None),
+    ("ZSW 訂購兩套叢集式 MBE 412", "訂購兩套叢集式 MBE 412", 2, "套", None),
+    ("ZSW 訂購兩套叢集式 MBE 412", "訂購兩套叢集式 MBE 412", 3, "套", "沒有這個數字"),
+    ("新病人市占約四成", "市占約四成", 40, "%", None),
+    ("投資三億歐元", "投資三億歐元", 3, "億歐元", None),
 ])
 def test_a_scale_printed_once_covers_the_figures_it_belongs_to(source, quote, value, unit, doubt):
     got = es.compute([row(disclosed=[known("A", value, unit, quote)], formula="A*C")], {"evidence": [{"id": "E1", "quote": source}]})[0]

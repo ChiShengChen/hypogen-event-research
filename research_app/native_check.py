@@ -30,16 +30,17 @@ _SCALES = {"trillion": 1e12, "billion": 1e9, "million": 1e6, "thousand": 1e3, "b
 _CURRENCY = r"(?:US\$|NT\$|HK\$|CA\$|C\$|A\$|[$€£¥]|USD|EUR|GBP)"
 _NAME = r"(?:美元|美金|歐元|英鎊|加元|日圓|港元|人民幣|新臺幣|新台幣|元|dollars?|USD|EUR|GBP)"
 _SCALE = r"(?:trillion|billion|million|thousand|bn|mn|tn|[BMK](?![A-Za-z])|兆|十億|億|千萬|百萬|萬|千(?!分))"
+_CLOSED = r"(?:\)(?=\s?" + _SCALE + "))?"  # "($27) million", a loss as accountants write it
 _FIGURE = re.compile(
-    r"(?<![A-Za-z0-9.,/\-])(?P<cur>" + _CURRENCY + r")?\s?(?P<sign>[-+])?(?P<num>\d+(?:\.\d+)?)\s?-?"
+    r"(?<![A-Za-z0-9.,/\-])(?P<cur>" + _CURRENCY + r")?\s?(?P<sign>[-+])?(?P<num>\d+(?:\.\d+)?)" + _CLOSED + r"\s?-?"
     r"(?P<scale>" + _SCALE + r")?\s?"
     r"(?P<unit>個百分點|百分點|個基點|基點|percentage\s+points?|basis\s+points?|bps|%|percent|倍|times|x(?![A-Za-z])|"
     + _NAME + r")?", re.I)
 # Links and filing forms (10-K, 8-K, 20-F) are not figures.
 _NOISE = re.compile(r"https?://[^\s）)，。；」]+|(?<![0-9A-Za-z])(?:10|8|6|20|40)-?[KQF](?:/A)?(?![A-Za-z0-9])")
 _CALENDAR = re.compile(r"\s*(?:年|月|日|季|週|周|天|個月|小時|Q[1-4]|H[12]|分鐘|days?|weeks?|months?|years?|quarters?|hours?)", re.I)
-# A table prints its scale once, in the heading: "(in millions)", 「（千美元）」, 「單位：百萬元」.
-_TABLE = re.compile(r"in (thousand|million|billion)s|(?:\(|單位:?\s*)(十億|百萬|億|萬|千)[^\d\s()]{0,5}(?=[\s),;]|$)", re.I)
+# A table prints its scale once, in the heading: "(in millions)", 「（千美元）」, 「（截至 6 月 30 日，千美元）」, 「單位：百萬元」.
+_TABLE = re.compile(r"in (thousand|million|billion)s|(?:\((?:[^()]{0,40}[,、;])?|單位[為是:]?)\s*(十億|百萬|億|萬|千)[^\d\s(),、;]{0,5}(?=[\s),、;]|$)", re.I)
 _BARE = re.compile(r"(?<![A-Za-z0-9.,/\-])\d+(?:\.\d+)?(?![\d%])")
 _EVIDENCE_ID = re.compile(r"(?<![A-Za-z0-9])E(\d{1,2})(?![A-Za-z0-9])")
 _QUOTED = re.compile(r"[「『“\"]([A-Za-z][^「」『』“”\"]{14,}?)[」』”\"]")
