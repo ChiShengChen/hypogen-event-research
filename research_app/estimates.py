@@ -23,7 +23,7 @@ TAG = "劇本推估"
 CITED = re.compile(r"(?:(?=\[)|(?<![A-Za-z0-9&-]))\[?(S\d{1,2})(?![A-Za-z0-9])\]?")
 _SCALES = native_check._SCALES
 _SCALE = re.compile(native_check._SCALE, re.I)
-_PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s?-?(" + _SCALE.pattern + ")?", re.I)
+_PRINTED = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)" + native_check._CLOSED + r"\s?-?(" + _SCALE.pattern + ")?", re.I)
 # 「15 至 20 億」, 「10,306 對 6,367 千美元」 and "$1.5 to $1.7 billion" print the scale once.
 _UPPER = re.compile(r"\s*(?:至|到|對|與|和|、|~|-|to|and|vs\.?)\s*[^\d\s]{0,4}\s?\d+(?:\.\d+)?\s?-?(" + _SCALE.pattern + ")", re.I)
 ANNOUNCEMENT = "公告"

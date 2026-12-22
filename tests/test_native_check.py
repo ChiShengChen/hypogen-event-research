@@ -69,3 +69,9 @@ def test_a_derived_change_names_the_same_excerpt_first_and_its_direction():
 def test_midpoint_of_a_range_is_a_calculation():
     packet = {"evidence": [{"id": "E1", "quote": "Outlook: $44.0 million to $52.0 million in Q4 2026"}]}
     assert nc.check({"expected": "中點 4,800 萬美元"}, packet)[0]["kind"] == "derived"
+
+
+def test_a_loss_in_brackets_keeps_its_scale():
+    packet = {"evidence": [{"id": "E1", "quote": "Other income and expense outlook, net: ($27) million"}]}
+    assert nc.check({"check": "業外 2,700 萬美元"}, packet) == []
+    assert [f["kind"] for f in nc.check({"check": "業外 27 美元"}, packet)] == ["figure"]

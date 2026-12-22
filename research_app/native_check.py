@@ -30,8 +30,9 @@ _SCALES = {"trillion": 1e12, "billion": 1e9, "million": 1e6, "thousand": 1e3, "b
 _CURRENCY = r"(?:US\$|NT\$|HK\$|CA\$|C\$|A\$|[$€£¥]|USD|EUR|GBP)"
 _NAME = r"(?:美元|美金|歐元|英鎊|加元|日圓|港元|人民幣|新臺幣|新台幣|元|dollars?|USD|EUR|GBP)"
 _SCALE = r"(?:trillion|billion|million|thousand|bn|mn|tn|[BMK](?![A-Za-z])|兆|十億|億|千萬|百萬|萬|千(?!分))"
+_CLOSED = r"(?:\)(?=\s?" + _SCALE + "))?"  # "($27) million", a loss as accountants write it
 _FIGURE = re.compile(
-    r"(?<![A-Za-z0-9.,/\-])(?P<cur>" + _CURRENCY + r")?\s?(?P<sign>[-+])?(?P<num>\d+(?:\.\d+)?)\s?-?"
+    r"(?<![A-Za-z0-9.,/\-])(?P<cur>" + _CURRENCY + r")?\s?(?P<sign>[-+])?(?P<num>\d+(?:\.\d+)?)" + _CLOSED + r"\s?-?"
     r"(?P<scale>" + _SCALE + r")?\s?"
     r"(?P<unit>個百分點|百分點|個基點|基點|percentage\s+points?|basis\s+points?|bps|%|percent|倍|times|x(?![A-Za-z])|"
     + _NAME + r")?", re.I)

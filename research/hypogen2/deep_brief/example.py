@@ -59,7 +59,8 @@ BRIEF = {
     "reason": "這一項還含遣散費與無形資產，比例未揭露；高值是全部都算設備。", "replace_with": "10-Q 重組與減損附註的分項"},
    {"key": "L", "name": "剩餘折舊年限", "low": 10, "mid": 8, "high": 5, "unit": "年",
     "reason": "一般設備年限的粗估。", "replace_with": "10-Q 或年報的折舊政策與減損附註"}],
-  "meaning": "【自訂門檻】超過 1 個百分點，才足以把折舊下降提為毛利率跳升的主因；取同期 GAAP 毛利率年增 3.5 個百分點的約三成。連高值都不到這條線。"},
+  "threshold": 1, "threshold_basis": "同期 GAAP 毛利率年增 3.5 個百分點 [E5] 的約三成。不到這個比例，就不算主因。",
+  "if_above": "折舊下降足以列為毛利率跳升的主因。", "if_below": "折舊只是配角，主因仍是利用率與產品組合。"},
  {"name": "營收退回第二季水準時，季毛利減少的金額", "unit": "百萬美元", "formula": "(A-B)*M/100",
   "disclosed": [
    {"key": "A", "name": "第三季營收", "value": 1722.3, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,722.3 million in Q3 2026"},
@@ -67,7 +68,8 @@ BRIEF = {
   "assumed": [
    {"key": "M", "name": "減量毛利率", "low": 50, "mid": 70, "high": 75, "unit": "%",
     "reason": "取自本季非 GAAP 增量毛利率約七成，假設槓桿上下對稱。", "replace_with": "上一輪衰退期各季的營收與毛利"}],
-  "meaning": "約占第三季毛利的一成。金額不大，但足以吃掉一季的改善。"},
+  "threshold": 35.3, "threshold_basis": "第四季毛利率指引上下緣差 2.0 個百分點 [E17]，乘上營收指引中點 1,765 百萬美元 [E16]。",
+  "if_above": "一次補庫存回吐，就足以讓毛利跌出指引的寬度。", "if_below": "回吐的影響還在指引寬度之內。"},
  {"name": "同一情況下的季毛利率", "unit": "%", "formula": "(A*G/100-(A-B)*M/100)/B*100",
   "disclosed": [
    {"key": "A", "name": "第三季營收", "value": 1722.3, "unit": "百萬美元", "evidence_id": "E1", "quote": "$1,722.3 million in Q3 2026"},
@@ -75,7 +77,23 @@ BRIEF = {
    {"key": "G", "name": "第三季 GAAP 毛利率", "value": 41.4, "unit": "%", "evidence_id": "E5", "quote": "41.4% in Q3 2026"}],
   "assumed": [
    {"key": "M", "name": "減量毛利率", "low": 50, "mid": 70, "high": 75, "unit": "%", "reason": "同 S2。", "replace_with": "同 S2"}],
-  "meaning": "若實際退回第二季營收時毛利率仍守在 41%，代表改善不靠利用率，劇本三的傳導不成立。"}],
+  "threshold": 41.4, "threshold_basis": "第四季 GAAP 毛利率指引下緣 [E17]。",
+  "if_above": "改善不靠利用率，劇本三的傳導不成立。", "if_below": "營收一退回第二季水準，毛利率就守不住指引下緣。"},
+ {"name": "第四季 EPS 隨稅率變動的水準", "unit": "美元", "formula": "((A+B)/2*(C+D)/2/100-(F+G)/2+I)*(1-T/100)/N",
+  "disclosed": [
+   {"key": "A", "name": "營收指引下緣", "value": 1715, "unit": "百萬美元", "evidence_id": "E16", "quote": "$1,715 million to $1,815 million in Q4 2026"},
+   {"key": "B", "name": "營收指引上緣", "value": 1815, "unit": "百萬美元", "evidence_id": "E16", "quote": "$1,715 million to $1,815 million in Q4 2026"},
+   {"key": "C", "name": "毛利率指引下緣", "value": 41.4, "unit": "%", "evidence_id": "E17", "quote": "41.4% to 43.4% in Q4 2026"},
+   {"key": "D", "name": "毛利率指引上緣", "value": 43.4, "unit": "%", "evidence_id": "E17", "quote": "41.4% to 43.4% in Q4 2026"},
+   {"key": "F", "name": "營業費用指引下緣", "value": 331, "unit": "百萬美元", "evidence_id": "E18", "quote": "$331 million to $346 million in Q4 2026"},
+   {"key": "G", "name": "營業費用指引上緣", "value": 346, "unit": "百萬美元", "evidence_id": "E18", "quote": "$331 million to $346 million in Q4 2026"},
+   {"key": "I", "name": "業外淨收益指引", "value": 27, "unit": "百萬美元", "evidence_id": "E19", "quote": "($27) million in Q4 2026"},
+   {"key": "N", "name": "稀釋股數", "value": 397, "unit": "百萬股", "evidence_id": "E20", "quote": "diluted shares 397 million"}],
+  "assumed": [
+   {"key": "T", "name": "第四季稅率", "low": 14.6, "mid": 18, "high": 21.3, "unit": "%",
+    "reason": "低值是指引隱含的稅率，高值是第三季實際稅率，見上一節的計算。", "replace_with": "法說逐字稿或向投資人關係詢問的第四季稅率"}],
+  "threshold": 0.88, "threshold_basis": "第四季 GAAP EPS 指引下緣 [E20]。",
+  "if_above": "EPS 仍在指引範圍內。", "if_below": "本業達標，EPS 仍跌破指引下緣。"}],
 "thesis": """主假說：毛利率改善大部分是真的，來自利用率與產品組合，但市場容易高估它的延續性，因為同一季還疊加了兩個與需求無關的助力。
 
 理由有三。第一，非 GAAP 口徑下增量毛利率仍約七成，一次性項目解釋不了。第二，PSG 與 AMG 同時季增，較像共用產線的利用率回升，而非單一產品漲價。第三，存貨金額仍在增加、資本支出仍在下降，所以固定成本被攤薄的同時，也可能有一部分暫時停在存貨裡 [E13][E14]。
@@ -116,7 +134,7 @@ BRIEF = {
   "confirms": "通路庫存週數上升；PSG 季增轉負但 AI 說法不變；公司存貨天數由第三季約 187 天再往上。",
   "refutes": "通路週數持平或下降，且車用與工業終端銷售同步成長。"},
  {"name": "劇本四　本業達標，EPS 仍失手", "story": "營收與毛利率都在指引內，但稅率或業外收入不如預期。股價反應的是 EPS，研究結論卻可能是對的。",
-  "financial_path": "【計算】稅率由 14.6% 回到 21.3%，EPS 中點由 0.94 美元降到約 0.87 美元，差約 0.07 美元。",
+  "financial_path": "【計算】稅率由 14.6% 回到 21.3%，EPS 中點由 0.94 美元降到約 0.87 美元，差約 0.07 美元。\n稅率到約 20% 就跌破指引下緣 [S4]。",
   "confirms": "法說或 10-Q 說明第四季有一次性稅務利益。",
   "refutes": "公司說明全年有效稅率本來就接近第四季的隱含值，第三季才是偏高的一季。"}],
 "rivals": """**去年低基期。**已大致排除。非 GAAP 毛利率去年同期為 38.0%，與 GAAP 的 37.9% 幾乎相同 [E5][E6]。
