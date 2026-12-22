@@ -3,6 +3,10 @@
 The model names the inputs and writes a formula; the arithmetic is done here. An input counts as
 disclosed only when the passage quoted for it is in the cited evidence and prints that number. One
 that fails is shown with the assumptions, whatever the model called it.
+
+A middle value built on a guess says little. Each estimate therefore names the result at which the
+conclusion would change, and the program works backwards: how far each assumption has to move, alone,
+to get there.
 """
 from __future__ import annotations
 
@@ -55,7 +59,10 @@ class Estimate(Schema):
     disclosed: list[Disclosed]
     assumed: list[Assumed]
     formula: Nonempty
-    meaning: str
+    threshold: float
+    threshold_basis: str
+    if_above: str
+    if_below: str
 
 
 class _Problem(ValueError):
@@ -122,8 +129,40 @@ def _value(node, values):
     raise _Problem("算式只能用代號、四則運算、min 與 max")
 
 
-def _compute(tree, fixed, assumed, problems):
-    """The result, its range, and the one assumption that moves it most."""
+def _turn(result, low, high, target):
+    """The value of one assumption at which ``result`` reaches ``target``, or ``None``.
+
+    Exact when the result is linear in the assumption or in its reciprocal; otherwise searched for
+    between ``low`` and ``high``.
+    """
+    a, b = result(low), result(high)
+
+    def reaches(x):
+        try:
+            return abs(result(x) - target) <= 1e-7 * max(abs(a), abs(b), abs(target))
+        except (_Problem, OverflowError):
+            return False
+
+    if a == b:
+        return None
+    share = (target - a) / (b - a)
+    guesses = [low + share * (high - low)]
+    if low * high > 0 and 1 / low + share * (1 / high - 1 / low):
+        guesses.append(1 / (1 / low + share * (1 / high - 1 / low)))
+    if (a - target) * (b - target) < 0:
+        near, far = low, high
+        for _ in range(80):
+            x = (near + far) / 2
+            try:
+                near, far = (x, far) if (result(x) - target) * (a - target) > 0 else (near, x)
+            except (_Problem, OverflowError):
+                break
+        guesses.append(near)
+    return next(filter(reaches, guesses), None)
+
+
+def _compute(tree, fixed, assumed, threshold, problems):
+    """The result, its range, the assumption that moves it most, and what it takes to cross the threshold."""
     middle = {**fixed, **{r["key"]: r["mid"] for r in assumed}}
     ends = {r["key"]: (r["low"], r["high"]) for r in assumed if r["low"] != r["high"]}
     if len(ends) > _LIMIT:
@@ -137,13 +176,22 @@ def _compute(tree, fixed, assumed, problems):
     if any(len({_value(d, case) > 0 for case in cases}) > 1 for d in divisors):
         problems.append("除數在假設範圍內會經過零，範圍不可靠")
     problems += [f"{r['key']} 的中間值不在低與高之間" for r in assumed if not min(r["low"], r["high"]) <= r["mid"] <= max(r["low"], r["high"])]
-    top = max(alone, key=lambda key: alone[key][1] - alone[key][0], default=None)
-    return ({"low": min(reached), "mid": reached[0], "high": max(reached)},
-            {"key": top, "low": alone[top][0], "high": alone[top][1]} if top else None)
+    result, turns = {"low": min(reached), "mid": reached[0], "high": max(reached)}, []
+    for key, pair in ends.items():
+        value = _turn(lambda x, key=key: _value(tree, middle | {key: x}), *map(float, pair), threshold)
+        if value is not None and isfinite(value):
+            turns.append({"key": key, "value": value, "inside": min(pair) <= value <= max(pair)})
+    # The one that has to move least, as a share of the distance its author allowed, comes first.
+    room = {t["key"]: abs(t["value"] - middle[t["key"]]) / (max(abs(end - middle[t["key"]]) for end in ends[t["key"]]) or 1) for t in turns}
+    turns.sort(key=lambda t: (not t["inside"], room[t["key"]]))
+    settled = not result["low"] <= threshold <= result["high"]
+    return result, max(alone, key=lambda key: alone[key][1] - alone[key][0], default=None), {
+        "side": "above" if result["mid"] >= threshold else "below",
+        "status": "settled" if settled else "open" if any(t["inside"] for t in turns) else "joint", "turns": turns}
 
 
 def _one(number, row, quotes):
-    problems, result, top = [], None, None
+    problems, result, top, verdict = [], None, None, None
     disclosed, unverified = [], []
     for item in row["disclosed"]:
         doubt = _doubt(item, quotes)
@@ -161,16 +209,18 @@ def _one(number, row, quotes):
             problems.append("算式裡有沒列成輸入的數字 " + "、".join(show(n) for n in hidden))
         if set(keys) - used:
             problems.append("列了但沒用到的輸入 " + "、".join(sorted(set(keys) - used)))
-        result, top = _compute(tree, {r["key"]: r["value"] for r in row["disclosed"]}, row["assumed"], problems)
+        result, top, verdict = _compute(tree, {r["key"]: r["value"] for r in row["disclosed"]}, row["assumed"], row["threshold"], problems)
     except (_Problem, OverflowError, RecursionError) as exc:
         problems.append(str(exc) if isinstance(exc, _Problem) else "算式無法計算")
     problems += [f"{r['key']} 沒有寫為何這樣假設" for r in row["assumed"] if not r["reason"]]
+    if not row["threshold_basis"]:
+        problems.append("門檻沒有寫依據")
     if not row["assumed"] and not unverified:
         problems.append("沒有任何假設，這是計算，不是推估")
     name = re.sub(r"^\[?S\d{1,2}\]?\s*[：:、.]?\s*", "", row["name"]) or row["name"]  # Models often number the name themselves.
     return {"id": f"S{number}", "name": name, "unit": row["unit"], "result": result, "formula": row["formula"],
             "disclosed": disclosed, "assumed": row["assumed"], "unverified": unverified, "most_sensitive": top,
-            "meaning": row["meaning"], "problems": problems}
+            **{k: row[k] for k in ("threshold", "threshold_basis", "if_above", "if_below")}, "verdict": verdict, "problems": problems}
 
 
 def compute(rows, packet):
@@ -212,9 +262,11 @@ def _close(shown, known, allowed):
 
 
 def _gives(row, shown):
-    """The estimate has this figure as a result or an input. Prose rounds, so 5% is allowed."""
-    result, inputs = row["result"] or {}, [*row["disclosed"], *row["unverified"]]
-    return _close(shown, _figures(*((v, row["unit"]) for v in result.values()), *((r["value"], r["unit"]) for r in inputs),
+    """The estimate has this figure as a result, threshold, turning point or input. Prose rounds, so 5% is allowed."""
+    units = {r["key"]: r["unit"] for r in row["assumed"]}
+    return _close(shown, _figures(*((v, row["unit"]) for v in [row["threshold"], *(row["result"] or {}).values()]),
+                                  *((t["value"], units[t["key"]]) for t in (row["verdict"] or {"turns": ()})["turns"]),
+                                  *((r["value"], r["unit"]) for r in (*row["disclosed"], *row["unverified"])),
                                   *((r[k], r["unit"]) for r in row["assumed"] for k in ("low", "mid", "high"))), max)
 
 
@@ -254,13 +306,13 @@ def trace(text, shown, rows):
 
 
 def shared(rows):
-    """Assumptions that decide two or more estimates: ``(ids, assumption)``. If one is wrong, all of those are."""
+    """Assumptions that decide two or more estimates: ``(assumption, estimates)``. If one is wrong, all of those are."""
     groups = {}
     for row in rows:
         if row["most_sensitive"]:
-            top = next(r for r in row["assumed"] if r["key"] == row["most_sensitive"]["key"])
-            groups.setdefault((top["name"], top["low"], top["mid"], top["high"]), ([], top))[0].append(row["id"])
-    return [group for group in groups.values() if len(group[0]) > 1]
+            top = next(r for r in row["assumed"] if r["key"] == row["most_sensitive"])
+            groups.setdefault((top["name"], top["low"], top["mid"], top["high"]), (top, []))[1].append(row)
+    return [group for group in groups.values() if len(group[1]) > 1]
 
 
 def mark(text, rows):
@@ -279,26 +331,55 @@ def _input(row, amount, note):
     return f"- {row['key']}　{row['name']}　{amount}。{note}"
 
 
+def _guess(r, turns, settled, rows):
+    """One assumption: its range, how far it has to go to change the conclusion, why, and what would replace it."""
+    low, high = sorted((r["low"], r["high"]))
+    turn = turns.get(r["key"])
+    if settled or low == high:
+        flips = ""
+    elif turn and turn["inside"]:
+        flips = f"**到 {_unit(show(turn['value'], 3), r['unit'])} 就翻案。**"
+    else:
+        flips = "在這個範圍內單靠它翻不了案。"
+    return _input(r, _span(low, r["mid"], high, r["unit"]), flips + f"理由：{mark(r['reason'], rows)}"
+                  + f"　要查：{mark(r['replace_with'], rows)}" * bool(r["replace_with"]))
+
+
+def _reading(row):
+    """What the estimate allows a reader to conclude."""
+    verdict, now, other = row["verdict"], row["if_below"], row["if_above"]
+    side, opposite = "低於", "高於"
+    if verdict["side"] == "above":
+        side, opposite, now, other = opposite, side, other, now
+    if verdict["status"] == "settled":
+        return f"所有假設同時取上下限，結果都{side}門檻，結論不受這些假設影響：{now}"
+    inside = [t["key"] for t in verdict["turns"] if t["inside"]]
+    if inside:
+        return f"還不能下定論。中間值{side}門檻：{now}　但 {'、'.join(inside)} 各自在假設範圍內就會翻案：{other}　先查 {inside[0]}。"
+    return f"中間值{side}門檻：{now}　單獨變動一個假設翻不了案，要幾個同時偏向{opposite}門檻的一邊才會：{other}"
+
+
 def markdown(rows):
     """One block per estimate. Inputs with a source and assumptions are listed apart."""
-    out = [f"- 共用假設　{'、'.join(ids)} 影響最大的都是「{top['name']}」，它錯了會一起錯。" + f"先查：{top['replace_with']}" * bool(top["replace_with"])
-           for ids, top in shared(rows)]
+    out = []
+    for top, group in shared(rows):
+        flips = [f"到 {_unit(show(t['value'], 3), top['unit'])} 時 {r['id']} 翻案" for r in group for t in r["verdict"]["turns"]
+                 if t["inside"] and r["verdict"]["status"] != "settled" and t["key"] == r["most_sensitive"]]
+        out.append(f"- 共用假設　{'、'.join(r['id'] for r in group)} 影響最大的都是「{top['name']}」，它錯了會一起錯。" + ("，".join(flips) + "。") * bool(flips)
+                   + f"先查：{top['replace_with']}" * bool(top["replace_with"]))
     out += [""] * bool(out)
     for row in rows:
+        verdict = row["verdict"] or {"turns": [], "status": None}
         out += [f"### 【{TAG} {row['id']}】{row['name']}", "", f"**{outcome(row)}**", "", f"算式　{_formula(row['formula'])}", ""]
         if row["disclosed"]:
             out += ["有揭露依據的輸入", ""]
             out += [_input(r, _span(*[r["value"]] * 3, r["unit"]), f"[{r['evidence_id'].strip('[] ')}]「{r['quote']}」") for r in row["disclosed"]] + [""]
         if row["assumed"] or row["unverified"]:
             out += ["假設的輸入", ""]
-            for r in row["assumed"]:
-                low, high = sorted((r["low"], r["high"]))
-                out.append(_input(r, _span(low, r["mid"], high, r["unit"]), f"理由：{mark(r['reason'], rows)}" + f"　要查：{mark(r['replace_with'], rows)}" * bool(r["replace_with"])))
+            out += [_guess(r, {t["key"]: t for t in verdict["turns"]}, verdict["status"] in ("settled", None), rows) for r in row["assumed"]]
             out += [_input(r, _span(*[r["value"]] * 3, r["unit"]), f"模型寫成已揭露，但{r['problem']}，所以列在這裡。") for r in row["unverified"]] + [""]
-        top = row["most_sensitive"]
-        if top:
-            name = next(r["name"] for r in row["assumed"] if r["key"] == top["key"])
-            out += [f"影響最大的假設　{top['key']} {name}。只動它，結果為 {show(top['low'], 3)} 至 {_unit(show(top['high'], 3), row['unit'])}。", ""]
-        out += [f"怎麼解讀　{mark(row['meaning'], rows)}", ""]
+        out += [f"門檻　{_unit(show(row['threshold']), row['unit'])}。{mark(row['threshold_basis'], rows)}", ""]
+        if row["verdict"]:
+            out += [f"判讀　{mark(_reading(row), rows)}", ""]
         out += [f"- 程式提醒　{p}。" for p in row["problems"]] + [""] * bool(row["problems"])
     return out

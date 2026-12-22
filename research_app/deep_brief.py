@@ -65,11 +65,13 @@ PROMPT = """你是公司基本面與產業鏈研究員，使用繁體中文，�
 各欄要求：
 question：一個答案會改變營運或估值判斷的問題。
 facts：先把資料裡能算的都算出來，例如增量毛利率、費用變化、各部門對增量的貢獻、指引隱含的季變化。指出哪個計算結果出乎意料。
-estimates：事件影響多少營收、毛利或現金流，資料沒有的數字用假設補上，把量級估出來。先估最能改變判斷的，最多五個，依序就是 S1、S2……。真的無法估就留空，並在 gaps 說明缺什麼。
+estimates：事件影響多少營收、毛利或現金流，資料沒有的數字用假設補上，把量級估出來。先估最能改變判斷的，最多五個，依序就是 S1、S2……。真的無法估就留空，並在 gaps 說明缺什麼。同一個沒有依據的假設不要撐起三個以上的推估，換一條路徑算。
 　disclosed 只放證據裡印著的數字。value 與 unit 照 quote 的寫法，unit 用中文，例如 萬美元、%、美元/日；quote 照抄那份證據裡含這個數字的一小段。數字來自公告本文時，evidence_id 填「公告」。
 　assumed 放證據沒有的數字：低、中、高三個值（定值就填一樣的）、為何這樣取，以及 replace_with 寫哪份文件的哪個數字能取代它。
 　formula 只用代號（A、B、C……）、四則運算與括號，例如 (A-B)*C/10000。百分比自己除以 100。除了單位換算，算式裡不可出現沒列成輸入的數字。
-　結果與範圍由程式計算；正文引用時只寫約略的中間值，編號加方括號，例如 約 300 萬美元 [S1]。meaning 寫結果高於或低於多少會改變哪個判斷。
+　threshold 寫結果到多少會改變判斷，單位同結果；threshold_basis 寫這條線的依據，優先用已揭露的數字，例如財測上下限的差、回收投資所需的金額。if_above 與 if_below 各用一句話寫結果高於或低於它時的結論。
+　結果、範圍與翻案點由程式計算；翻案點是單一假設要到多少，結果才會跨過 threshold。正文引用時只寫約略的中間值，編號加方括號，例如 約 300 萬美元 [S1]。
+　假設沒有依據時，中間值不能當結論。正文寫成條件句，例如「市占在兩成以內，主假說成立」，並把在合理範圍內就會翻案的假設列為先查。
 thesis：主假說，並說明它為何比其他解釋更能說明上述意外之處。
 transmission：從事件到營收、毛利、營業利益與現金流，逐步寫出每一步的條件、時間落差與會斷在哪裡。
 bottleneck：往上游與下游各看至少兩層。寫出最先耗盡的環節、誰有替代能力、認證或擴產要多久、誰拿走利潤。未上市公司也要列。
@@ -148,7 +150,7 @@ def audit(brief, packet, worked=()):
             elif _coincidence(item):
                 item = {k: v for k, v in item.items() if k != "matches"} | {"kind": "untraced"}
         groups["open"].append(item)
-    own = " ".join(" ".join([r["meaning"], *(a["reason"] for a in r["assumed"])]) for r in worked)
+    own = " ".join(" ".join([r["threshold_basis"], r["if_above"], r["if_below"], *(a["reason"] for a in r["assumed"])]) for r in worked)
     groups["open"] += [r for r in native_check.check({"estimates": own}, packet, ("estimates",)) if r["kind"] == "citation"]
     everything, known = " ".join([*parts.values(), own]), {str(r["id"]) for r in packet.get("evidence", [])}
     groups["open"] += [{"field": "estimates", "kind": "no_estimate", "text": i}
@@ -205,7 +207,8 @@ def markdown(out):
     for key, title in SECTIONS:
         page += [f"## {title}", "", estimates.mark(brief[key], worked), ""]
         if key == "facts" and worked:
-            page += ["## 劇本推估", "", "以下數字含假設，不是公司揭露。結果與範圍由程式依算式計算；範圍是所有假設同時取上下限時的最小與最大值。", "",
+            page += ["## 劇本推估", "", "以下數字含假設，不是公司揭露。結果與範圍由程式依算式計算；範圍是所有假設同時取上下限時的最小與最大值。",
+                     "翻案是指其他假設取中間值時，單一假設要到多少，結果才會跨過門檻。", "",
                      *estimates.markdown(worked)]
         if key == "bottleneck":
             page += ["## 多情境劇本", ""]
@@ -237,6 +240,11 @@ def packet_for(report):
     return packet, {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
 
 
+def draft_of(brief, worked):
+    """A finished brief as the next step sees it: its estimates come with the program's results."""
+    return {"draft": {k: v for k, v in brief.items() if k != "estimates"}, "draft_estimates": worked}
+
+
 def present(out, *, refinement):
     """The same brief with the outcome of a second pass written at the top."""
     out = {**out, "refinement": refinement}
@@ -255,7 +263,7 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
 
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
         instruction += REVISE_PROMPT
-        data = {**data, "draft": draft, "draft_estimates": estimates.compute(draft["estimates"], packet), "new_evidence_ids": fresh}
+        data = {**data, **draft_of(draft, estimates.compute(draft["estimates"], packet)), "new_evidence_ids": fresh}
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
     worked = estimates.compute(brief["estimates"], packet)
     out = {"brief": brief, "estimates": worked, "audit": audit(brief, packet, worked), "verified_sources": bool(packet["evidence"]),

@@ -17,7 +17,8 @@ def guess(key, low, mid, high, unit="天"):
 
 
 def row(**over):
-    base = dict(name="新租約增加的營收", unit="萬美元", formula="(A-B)*C/10000", meaning="低於 100 萬美元就不影響判斷。",
+    base = dict(name="新租約增加的營收", unit="萬美元", formula="(A-B)*C/10000",
+                threshold=100, threshold_basis="公司財測上下限的差。", if_above="足以推動財測上修。", if_below="不影響財測。",
                 disclosed=[known("A", 18240, "美元/日", "a daily charter rate of $18,240"), known("B", 13775, "美元/日", "up from $13,775")],
                 assumed=[guess("C", 320, 350, 365)])
     return es.Estimate.model_validate({**base, **over}).model_dump()
@@ -30,7 +31,7 @@ def one(**over):
 def test_the_program_works_out_the_result_the_range_and_the_assumption_that_matters_most():
     got = one(formula="(A-B)*C*D/100/10000", assumed=[guess("C", 320, 350, 365), guess("D", 50, 90, 100, "%")])
     assert got["result"] == pytest.approx({"low": 4465 * 320 * .5 / 1e4, "mid": 4465 * 350 * .9 / 1e4, "high": 4465 * 365 / 1e4})
-    assert got["most_sensitive"]["key"] == "D" and not got["problems"]
+    assert got["most_sensitive"] == "D" and not got["problems"]
     assert es.outcome(got) == "141 萬美元（71.4 至 163）"
 
 
@@ -84,8 +85,11 @@ def test_a_figure_may_come_from_the_announcement_itself():
 def test_estimates_that_stand_or_fall_with_one_assumption_are_pointed_out():
     rows = es.compute([row(), row(name="同一期間的毛利", formula="(A-B)*C*M/100/10000", assumed=[guess("C", 320, 350, 365), guess("M", 39, 40, 41, "%")]),
                        row(assumed=[guess("C", 100, 200, 300)])], PACKET)
-    assert [ids for ids, _ in es.shared(rows)] == [["S1", "S2"]]
-    assert "S1、S2 影響最大的都是「假設 C」，它錯了會一起錯。先查：10-Q 附註" in "\n".join(es.markdown(rows))
+    assert [[r["id"] for r in group] for _, group in es.shared(rows)] == [["S1", "S2"]]
+    page = "\n".join(es.markdown(rows))
+    assert "S1、S2 影響最大的都是「假設 C」，它錯了會一起錯。先查：10-Q 附註" in page
+    near = es.compute([row(threshold=150), row(threshold=160)], PACKET)
+    assert "它錯了會一起錯。到 336 天 時 S1 翻案，到 358 天 時 S2 翻案。先查" in "\n".join(es.markdown(near))
 
 
 @pytest.mark.parametrize("formula, problem", [
@@ -122,6 +126,41 @@ def test_numbers_hidden_in_a_formula_and_unused_or_missing_assumptions_are_point
     assert not one(assumed=[guess("C", 365, 350, 320)])["problems"]  # worst case first is only a different order
 
 
+def test_the_program_works_back_to_what_would_change_the_conclusion():
+    got = one(formula="(A-B)*C*D/100/10000", threshold=130, assumed=[guess("C", 320, 350, 365), guess("D", 50, 90, 100, "%"), guess("E", 1, 1, 1)])
+    turns = {t["key"]: t for t in got["verdict"]["turns"]}
+    # 4,465 a day: 130 needs 323.5 days at 90%, or 83.2% of 350 days. Either is within its range.
+    assert turns["C"]["value"] == pytest.approx(130e4 / 4465 / .9) and turns["D"]["value"] == pytest.approx(130e4 / 4465 / 350 * 100)
+    assert (got["verdict"]["side"], got["verdict"]["status"]) == ("above", "open")
+    # D has to use a smaller share of the room its author gave it, so it is checked first.
+    assert [t["key"] for t in got["verdict"]["turns"]] == ["D", "C"]
+    page = "\n".join(es.markdown([got]))
+    assert "**到 83.2% 就翻案。**" in page and "**到 324 天 就翻案。**" in page
+    assert "還不能下定論。中間值高於門檻：足以推動財測上修。　但 D、C 各自在假設範圍內就會翻案：不影響財測。　先查 D。" in page
+
+
+def test_a_conclusion_no_assumption_can_change_is_called_settled():
+    got = one(threshold=1000)
+    assert got["verdict"]["status"] == "settled" and got["verdict"]["side"] == "below"
+    page = "\n".join(es.markdown([got]))
+    assert "結果都低於門檻，結論不受這些假設影響：不影響財測。" in page and "翻案。**" not in page
+
+
+def test_a_change_that_needs_several_assumptions_at_once_is_told_apart():
+    got = one(formula="(A-B)*C*D/100/10000", threshold=160, assumed=[guess("C", 340, 350, 360), guess("D", 80, 90, 100, "%")])
+    assert got["verdict"]["status"] == "joint" and not any(t["inside"] for t in got["verdict"]["turns"])
+    page = "\n".join(es.markdown([got]))
+    assert page.count("在這個範圍內單靠它翻不了案。") == 2 and "要幾個同時偏向高於門檻的一邊才會：足以推動財測上修。" in page
+
+
+@pytest.mark.parametrize("formula, low, mid, high, target, value", [
+    ("C*2", 1, 2, 5, 7, 3.5), ("100/C", 10, 20, 50, 4, 25), ("100/C+1", 50, 20, 10, 6, 20), ("(C-1)/(C+1)", 1, 3, 9, 0.6, 4),
+    ("max(C,5)", 1, 6, 9, 7, 7), ("C*2", 1, 2, 5, 40, 20), ("C*0", 1, 2, 3, 7, None), ("max(C,5)", 1, 2, 9, 4, None)])
+def test_turning_points_hold_for_the_usual_shapes(formula, low, mid, high, target, value):
+    turns = one(formula=formula, disclosed=[], threshold=target, assumed=[guess("C", low, mid, high)])["verdict"]["turns"]
+    assert [t["value"] for t in turns] == ([] if value is None else [pytest.approx(value)])
+
+
 def written(text, estimate=None, **over):
     rep = report()
     rep["evidence"][0]["quote"] = QUOTE
@@ -150,6 +189,12 @@ def test_an_estimate_passed_off_as_a_fact_or_misquoted_is_listed():
 def test_a_figure_worked_out_from_an_estimate_in_sight_counts_as_an_estimate():
     audit = written("兩年合計約 156×2＝312 萬美元 [S1]。\n一年約 156 萬美元；其餘不變 [S1]。")["audit"]
     assert [x["text"] for x in audit["estimated"]] == ["312 萬美元", "156 萬美元"] and not audit["open"]
+
+
+def test_the_threshold_and_the_turning_points_may_be_quoted():
+    audit = written("門檻是 100 萬美元；日租價差要縮到 2,857 美元才翻案 [S1]。\n門檻為 100 萬美元 [S1]。",
+                    row(formula="C*D/10000", disclosed=[], assumed=[guess("C", 350, 350, 350), guess("D", 2000, 4000, 5000, "美元/日")]))["audit"]
+    assert [x["text"] for x in audit["estimated"]] == ["100 萬美元", "2857 美元"] and not audit["open"]
 
 
 def test_an_end_of_the_range_worked_out_in_the_text_is_not_taken_for_the_estimate():
