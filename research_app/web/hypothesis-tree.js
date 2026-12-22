@@ -1,5 +1,6 @@
 import { createHypothesisCanvas } from "./hypothesis-canvas.js?v=20261124-2";
 import { inputComposer, inputDetail, inputLabels, inputPayload } from "./hypothesis-inputs.js";
+import { createHypothesisAutomation } from "./hypothesis-automation.js";
 
 const expandedByRevision = new Map();
 const selectionByRevision = new Map();
@@ -96,8 +97,38 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
     },
   });
   canvases.set(body, graph);
+  const automation = enabled ? createHypothesisAutomation({
+    request, node, fields, url, currentNode: () => nodes.find(item => item.id === selected),
+    select(id) {
+      const byId = new Map(nodes.map(item => [item.id, item]));
+      for (let item = byId.get(id); item; item = byId.get(item.parent_id)) expanded.add(item.id);
+      select(id);
+      detail.querySelector("h2")?.focus({ preventScroll: true });
+      detail.scrollIntoView({ block: "start" });
+    },
+    async syncTree(run) {
+      const known = new Set(nodes.map(item => item.id));
+      const groups = [run.fanout_id, ...run.branches.flatMap(branch => branch.steps.map(step => step.group_id))]
+        .filter(id => id && !known.has(id));
+      if (!groups.length) return;
+      const { nodes: saved } = await request(url);
+      if (!panel.isConnected) return;
+      mergeNodes(saved);
+      const byId = new Map(nodes.map(item => [item.id, item]));
+      for (const id of groups) {
+        for (let item = byId.get(id); item; item = byId.get(item.parent_id)) expanded.add(item.id);
+      }
+      redraw();
+    },
+  }) : null;
   grid.append(graph.element, detail);
   panel.replaceChildren(grid);
+  if (automation) panel.prepend(automation.element);
+
+  function mergeNodes(incoming) {
+    const known = new Set(nodes.map(item => item.id));
+    nodes.push(...incoming.filter(item => !known.has(item.id)));
+  }
 
   function redraw(focusId = null) {
     const allNodes = visibleNodes();
@@ -105,6 +136,7 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
     if (!byId.has(selected)) selected = "root";
     graph.update(allNodes, expanded, selected, focusId);
     renderDetail(byId.get(selected), allNodes.filter(item => item.parent_id === selected), byId);
+    automation?.updateControls();
   }
 
   function revealInput(id) {
@@ -318,7 +350,7 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
       }
       if (result) {
         drafts.delete(item.id);
-        nodes.push(...result.nodes);
+        mergeNodes(result.nodes);
         for (let ancestor = item; ancestor; ancestor = byId.get(ancestor.parent_id)) expanded.add(ancestor.id);
         expanded.add(result.selected_id);
         selected = result.selected_id;
@@ -328,4 +360,5 @@ function mountHypothesisTree(body, panel, { request, node, fields, evidenceLinks
     });
   }
   redraw();
+  automation?.refresh();
 }
