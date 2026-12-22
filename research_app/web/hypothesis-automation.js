@@ -6,10 +6,10 @@ const runLabels = {
 };
 const branchLabels = {
   active: "進行中", limit: "達到設定輪數", wait: "等待披露", stop: "保留未決",
-  no_hypothesis: "缺少可採用的假說", error: "分支失敗",
+  no_hypothesis: "缺少可採用的假說", no_source: "沒有找到新資料", error: "分支失敗",
 };
 const stepLabels = {
-  ...branchLabels, suggesting: "正在出題", answering: "正在生成假說", generated: "已生成後續假說",
+  ...branchLabels, suggesting: "正在出題", searching: "正在找資料", answering: "正在生成假說", generated: "已生成後續假說",
 };
 
 export function createHypothesisAutomation({ request, node, fields, url, currentNode, select, syncTree }) {
@@ -35,10 +35,23 @@ export function createHypothesisAutomation({ request, node, fields, url, current
   focus.placeholder = "沿用所選節點的研究目標";
   focusLabel.append(focus);
   options.append(roundLabel, focusLabel);
+  const searchLabel = node("label", null, "automation-search");
+  const search = node("input");
+  search.type = "checkbox";
+  searchLabel.append(search, " 每次追問先搜尋公開資料");
+  const searchFields = node("div");
+  searchFields.hidden = true;
+  const domainLabel = node("label", "可查的網域（1 至 8 個，用逗號分隔）");
+  const domains = node("input");
+  domains.placeholder = "sec.gov, investors.example.com";
+  domains.autocomplete = "off";
+  domainLabel.append(domains);
+  searchFields.append(domainLabel, node("p", "會把事件文字和追問交給 Codex 搜尋，機密內容請勿開啟。" +
+    "只採用報告截止時間前發布的來源，找不到新資料時該支會停止。", "form-note"));
   const budget = node("p", "", "form-note");
   const submit = node("button", "開始自動研究", "button primary");
   submit.type = "submit";
-  form.append(parent, options, budget, submit);
+  form.append(parent, options, searchLabel, searchFields, budget, submit);
   configuration.append(form);
   const status = node("p", "", "form-note automation-status");
   status.setAttribute("role", "status");
@@ -54,16 +67,29 @@ export function createHypothesisAutomation({ request, node, fields, url, current
   let starting = false;
   let currentRequest = null;
   let roundsEdited = false;
+  let domainsEdited = false;
   let sequence = 0;
   let timer;
+
+  function chosenDomains() {
+    if (!search.checked) return [];
+    const list = domains.value.split(/[,，]/).map(value => value.trim().toLowerCase()).filter(Boolean);
+    const valid = list.length && list.length <= 8 &&
+      list.every(value => /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(value));
+    return valid ? [...new Set(list)].sort() : null;
+  }
 
   function updateControls() {
     const selected = currentNode();
     parent.textContent = selected ? `起始節點　${selected.title}` : "請選擇假說樹的研究節點。";
     const number = rounds.valueAsNumber;
     const valid = Number.isSafeInteger(number) && number >= 0 && number <= MAX_ROUNDS;
-    budget.textContent = valid ? `設為 0 輪會只展開劇本。至多 ${(1n + 8n * BigInt(number)).toString()} 次模型呼叫。` : `請輸入 0 到 ${MAX_ROUNDS} 的整數。`;
-    submit.disabled = !selected || !valid || starting || active?.status === "running";
+    const allowed = chosenDomains();
+    searchFields.hidden = !search.checked;
+    budget.textContent = !valid ? `請輸入 0 到 ${MAX_ROUNDS} 的整數。` : !allowed ? "請填寫 1 至 8 個有效網域，例如 sec.gov，不含網址路徑。" :
+      `設為 0 輪會只展開劇本。至多 ${1 + 8 * number + (search.checked ? 4 * number : 0)} 次模型呼叫` +
+      (search.checked && number ? `，其中 ${4 * number} 次會上網搜尋。` : "。");
+    submit.disabled = !selected || !valid || !allowed || starting || active?.status === "running";
   }
 
   function nodeLink(label, id) {
@@ -97,6 +123,21 @@ export function createHypothesisAutomation({ request, node, fields, url, current
         entry.append(list);
       }
       if (step.citations?.length) entry.append(fields([["引文", step.citations.map(row => row.id).join("、")]]));
+    }
+    if (step.search?.sources.length) {
+      const list = node("ul");
+      for (const source of step.search.sources) {
+        const link = node("a", source.url);
+        link.href = source.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        const item = node("li");
+        item.append(link, ` · ${source.available_on}`);
+        list.append(item);
+      }
+      const cited = step.search.cited_ids;
+      entry.append(node("p", `找到 ${step.search.sources.length} 筆新資料` +
+        (cited ? `，新假說引用其中 ${cited.length} 筆。` : "。"), "form-note"), list);
     }
     for (const gap of step.gaps || []) entry.append(node("p", gap, "form-note"));
     if (step.error) entry.append(node("p", step.error, "form-note error-text"));
@@ -138,8 +179,9 @@ export function createHypothesisAutomation({ request, node, fields, url, current
     if (!element.isConnected || starting) return;
     const attempt = ++sequence;
     try {
-      const { automation } = await request(endpoint);
+      const { automation, search_domains: known } = await request(endpoint);
       if (attempt !== sequence || !element.isConnected) return;
+      if (!domainsEdited && known?.length) domains.value = known.join(", ");
       if (automation) await syncTree(automation);
       if (attempt !== sequence || !element.isConnected) return;
       if (!active && automation && !roundsEdited) rounds.value = Math.min(automation.settings.rounds, MAX_ROUNDS);
@@ -162,6 +204,8 @@ export function createHypothesisAutomation({ request, node, fields, url, current
     const number = rounds.valueAsNumber;
     if (!selected || submit.disabled || !Number.isSafeInteger(number) || number < 0) return;
     const settings = { parent_id: selected.id, rounds: number, question: focus.value.trim() };
+    const allowed = chosenDomains();
+    if (allowed?.length) settings.public_domains = allowed;
     const key = JSON.stringify(settings);
     if (currentRequest?.key !== key) {
       const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -192,6 +236,11 @@ export function createHypothesisAutomation({ request, node, fields, url, current
   });
   rounds.addEventListener("input", () => {
     roundsEdited = true;
+    updateControls();
+  });
+  search.addEventListener("change", updateControls);
+  domains.addEventListener("input", () => {
+    domainsEdited = true;
     updateControls();
   });
   return { element, updateControls, refresh };
