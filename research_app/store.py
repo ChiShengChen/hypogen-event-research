@@ -272,6 +272,12 @@ class Store:
             payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
         return Event.model_validate_json(payload)
 
+    def search_domains(self, report_id):
+        """Domains the analyst already allowed for this event, offered as a default only."""
+        with self.connection() as db:
+            payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
+        return json.loads(payload).get("search_domains", [])
+
     def _hypothesis_nodes(self, report, connection=None):
         if connection is None:
             with self.connection() as db:
@@ -330,7 +336,7 @@ class Store:
             self._insert_hypothesis_nodes(db, report_id, revision, nodes)
         return {"nodes": nodes, "selected_id": nodes[0]["id"]}
 
-    def _draft_hypothesis_branch(self, report, path, query, adapter):
+    def _draft_hypothesis_branch(self, report, path, query, adapter, found=()):
         generate = getattr(adapter, "branch_hypotheses", None)
         if not callable(generate):
             raise AdapterError("產生假說分支需要 Codex CLI 或模型 API 模式")
@@ -343,7 +349,7 @@ class Store:
             except AdapterError:
                 # The user may continue with the parent and other available inputs.
                 findings = {}
-        inputs = prepare_inputs(query, report["as_of"], findings)
+        inputs = [*prepare_inputs(query, report["as_of"], findings), *found]
         context = branch_context(report, path, query, inputs)
         draft = generate(context)
         return result_nodes(report, path, query, draft, context, company_key, inputs)

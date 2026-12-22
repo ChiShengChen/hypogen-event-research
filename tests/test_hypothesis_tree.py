@@ -4,7 +4,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from research_app.adapters import ScenarioCodex
+from research_app.adapters import AdapterError, ScenarioCodex
 from research_app.api import create_app
 from research_app.hypothesis_automation import AutomationRequest, execute_run, start_run
 from research_app.hypothesis_questions import QuestionDraft
@@ -216,7 +216,7 @@ def test_automation_follows_each_scenario_and_keeps_waiting_branch_history(tmp_p
     url = "/reports/test/revisions/1/hypothesis-tree"
     request = {"request_id": "automatic-run-one", "parent_id": "root", "rounds": 2, "question": "解釋收入差額"}
     with TestClient(create_app(store, adapter)) as client:
-        assert client.get(url + "/automation").json() == {"automation": None}
+        assert client.get(url + "/automation").json() == {"automation": None, "search_domains": []}
         run = client.post(url + "/automation", json=request)
         assert run.status_code == 202, run.text
         saved = client.get(url + "/automation").json()["automation"]
@@ -278,3 +278,114 @@ def test_expired_automation_cannot_append_nodes_and_zero_rounds_only_fans_out(tm
         assert [context["mode"] for context in adapter.contexts] == ["fanout"]
         assert len(result["branches"]) == 2
         assert all(branch["status"] == "limit" and not branch["steps"] for branch in result["branches"])
+
+
+class Searcher(BranchRecorder):
+    """Asks every round; ``pages`` holds one search result per call."""
+
+    def __init__(self, report, pages):
+        super().__init__(report)
+        self.pages, self.searches = list(pages), []
+
+    def _generate(self, schema, instruction, context):
+        draft = super()._generate(schema, instruction, context)
+        found = [row["id"] for row in context["evidence"] if row["id"].startswith("input:")]
+        if found:
+            draft.hypotheses[0].evidence_ids = found[:1]
+        return draft
+
+    def suggest_question(self, context):
+        return QuestionDraft(
+            action="ask", question=f"第 {len(self.searches)} 次查什麼？", parent_question="營收差額來自何處？",
+            rationale="區分驗收遞延與需求減弱。", evidence_ids=["asml-q3:guidance"],
+            check={"source": "公司財報", "metric": "同批設備驗收", "period": "2024 年第三季"},
+            expectations=[{"explanation": "遞延", "expected": "改至下季", "update": "收入移後"},
+                          {"explanation": "下修", "expected": "訂單取消", "update": "下修營收"}])
+
+    def search(self, schema, instruction, data):
+        self.searches.append(data)
+        sources = self.pages.pop(0)
+        if isinstance(sources, Exception):
+            raise sources
+        trace = [{"results": [{"url": url} for url, _, _ in sources if "unseen" not in url]}]
+        return schema(sources=[{"url": url, "published_on": day, "summary": text} for url, day, text in sources],
+                      gaps=["公司未揭露逐台驗收時間。"]), trace
+
+
+def searching_run(tmp_path, pages, rounds=1, **settings):
+    report = json.loads(Path("docs/guidance-table/scenario-draft.json").read_text())
+    store = Store(tmp_path / "search.sqlite")
+    with store.connection() as db:
+        db.execute("INSERT INTO runs VALUES ('test', 'run', 'key', ?)", (json.dumps({"search_domains": ["asml.com"]}),))
+        db.execute("INSERT INTO revisions VALUES ('test', 1, NULL, ?)", (encode(report),))
+    adapter = Searcher(report, pages)
+    url = "/reports/test/revisions/1/hypothesis-tree"
+    with TestClient(create_app(store, adapter)) as client:
+        started = client.post(url + "/automation", json={
+            "request_id": "searching-run", "parent_id": "root", "rounds": rounds, **settings})
+        body = client.get(url + "/automation").json()
+        assert body["search_domains"] == ["asml.com"]
+        return report, adapter, started, body["automation"], client.get(url).json()["nodes"]
+
+
+def test_followup_search_feeds_only_eligible_sources_to_the_branch(tmp_path):
+    good = ("https://www.asml.com/news/a", "2024-10-10", "第三季有兩台設備驗收改至第四季。")
+    report, adapter, started, run, nodes = searching_run(tmp_path, [
+        [good, ("https://www.asml.com/news/late", "2024-10-16", "截止後的消息"),
+         ("https://www.asml.com/unseen", "2024-10-01", "工具沒有回傳的網址"),
+         ("https://example.com/x", "2024-10-01", "不在指定網域")],
+        [("https://www.asml.com/news/late", "2025-01-29", "事後結果")],
+        [good],
+    ], rounds=2, public_domains=["ASML.com"])
+    assert started.status_code == 202
+    assert run["settings"]["public_domains"] == ["asml.com"]
+    bull, bear = run["branches"]
+    assert [step["status"] for step in bull["steps"]] == ["generated", "no_source"]
+    found = bull["steps"][0]["search"]
+    assert [item["url"] for item in found["sources"]] == [good[0]]
+    assert found["after_cutoff"] == 1 and found["unverified_url"] == 2
+    assert found["cited_ids"] == found["source_ids"]
+    # The found text reaches the model as evidence and stays on the tree for later rounds.
+    drafted = adapter.contexts[1]["evidence"]
+    assert [row["quote"] for row in drafted if row["id"] in found["source_ids"]] == [good[2]]
+    group = next(node for node in nodes if node["id"] == bull["steps"][0]["group_id"])
+    assert group["inputs"][0]["kind"] == "search" and group["inputs"][0]["available_on"] == "2024-10-10"
+    # The second round finds only what the branch already has, so it stops and names the missing item.
+    assert bull["status"] == "no_source" and bull["steps"][1]["search"]["repeated"] == 1
+    assert "同批設備驗收" in bull["steps"][1]["gaps"][0] and "公司未揭露逐台驗收時間。" in bull["steps"][1]["gaps"]
+    # Hindsight never reaches a branch, and an empty search generates nothing.
+    assert bear["status"] == "no_source" and "晚於報告截止時間" in bear["steps"][0]["gaps"][1]
+    assert not bear["steps"][0].get("group_id")
+    assert [context["mode"] for context in adapter.contexts] == ["fanout", "followup"]
+    assert len(adapter.searches) == 3 and run["status"] == "completed"
+    assert all(data["as_of"] == report["as_of"] for data in adapter.searches)
+    assert adapter.searches[0]["unanswered_gaps"] == ["公司財報 · 2024 年第三季 · 同批設備驗收"]
+
+
+def test_followup_search_rereads_a_cited_filing_and_isolates_failures(tmp_path):
+    report = json.loads(Path("docs/guidance-table/scenario-draft.json").read_text())
+    filing = report["evidence"][0]["source"]
+    _, _, _, run, nodes = searching_run(tmp_path, [
+        [(filing, "2024-10-15", "同一份公告另列已驗收與未驗收設備。")], AdapterError("Codex CLI 請求逾時"),
+    ], public_domains=["sec.gov"])
+    bull, bear = run["branches"]
+    assert bull["steps"][0]["status"] == "generated"
+    group = next(node for node in nodes if node["id"] == bull["steps"][0]["group_id"])
+    assert "補充已引用過的同一份來源" in group["inputs"][0]["note"]
+    assert bear["status"] == "error" and bear["steps"][0]["error"] == "Codex CLI 請求逾時"
+    assert run["status"] == "partial"
+
+
+def test_followup_search_is_off_without_domains_and_needs_a_search_engine(tmp_path):
+    _, adapter, _, run, _ = searching_run(tmp_path, [])
+    assert adapter.searches == [] and "public_domains" not in run["settings"]
+    assert all(step["status"] == "generated" and "search" not in step
+               for branch in run["branches"] for step in branch["steps"])
+    adapter.search = None
+    store = Store(tmp_path / "search.sqlite")
+    url = "/reports/test/revisions/1/hypothesis-tree/automation"
+    payload = {"request_id": "another-search", "parent_id": "root", "public_domains": ["asml.com"]}
+    with TestClient(create_app(store, adapter)) as client:
+        refused = client.post(url, json=payload)
+        assert refused.status_code >= 400 and "Codex CLI" in refused.text
+        assert client.post(url, json=payload | {"public_domains": ["https://asml.com/x"]}).status_code == 422

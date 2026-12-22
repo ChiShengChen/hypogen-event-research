@@ -8,7 +8,9 @@ from time import time
 from pydantic import Field, ValidationError
 
 from .adapters import AdapterError
-from .hypothesis_tree import TreeQuestion, branch_path
+from .auto_intake import PublicDomain
+from .followup_search import explain_empty, search_followup
+from .hypothesis_tree import TreeQuestion, branch_path, selected_context
 from .schema import Schema
 from .store import MissingReport, encode
 
@@ -16,7 +18,7 @@ from .store import MissingReport, encode
 logger = logging.getLogger(__name__)
 # The lease is renewed between calls and exceeds the default model call timeouts.
 LEASE_SECONDS = 300
-# Follow-ups reuse the saved evidence, and each round adds up to eight model calls.
+# Each round adds up to eight model calls, or twelve when follow-ups also search.
 MAX_ROUNDS = 3
 DEFAULT_QUESTION = "依所選節點的研究目標，展開機制各異且可用公開資料區分的多立場劇本。"
 
@@ -26,6 +28,8 @@ class AutomationRequest(Schema):
     parent_id: str = Field(min_length=1, max_length=80)
     rounds: int = Field(default=1, ge=0, le=MAX_ROUNDS, strict=True)
     question: str = Field(default="", max_length=2400)
+    # Naming domains is what permits a search; without them follow-ups use the saved evidence only.
+    public_domains: list[PublicDomain] = Field(default_factory=list, max_length=8)
 
 
 class AutomationConflict(Exception):
@@ -80,6 +84,11 @@ def start_run(store, report_id, revision, query, adapter):
         raise AdapterError("自動展開與追問需要 Codex CLI 或模型 API 模式")
 
     settings = query.model_dump(exclude={"request_id"})
+    settings["public_domains"] = sorted({domain.lower() for domain in query.public_domains})
+    if not settings["public_domains"]:
+        del settings["public_domains"]
+    elif not callable(getattr(adapter, "search", None)):
+        raise AdapterError("追問時搜尋公開資料需要 Codex CLI 模式")
     with store.connection() as db:
         db.execute("BEGIN IMMEDIATE")
         existing = db.execute(
@@ -124,10 +133,10 @@ def save_progress(store, state, nodes=()):
             store._insert_hypothesis_nodes(db, state["report_id"], state["revision"], nodes)
 
 
-def draft_branch(store, report, adapter, parent_id, mode, question):
+def draft_branch(store, report, adapter, parent_id, mode, question, found=()):
     path = branch_path(store._hypothesis_nodes(report), parent_id)
     query = TreeQuestion(parent_id=parent_id, mode=mode, question=question)
-    return store._draft_hypothesis_branch(report, path, query, adapter)
+    return store._draft_hypothesis_branch(report, path, query, adapter, found)
 
 
 def follow_branch(store, report, adapter, state, branch, number):
@@ -144,9 +153,24 @@ def follow_branch(store, report, adapter, state, branch, number):
             save_progress(store, state)
             return
 
+        found = []
+        if domains := state["settings"].get("public_domains"):
+            step["status"] = "searching"
+            save_progress(store, state)
+            context = selected_context(report, branch_path(store._hypothesis_nodes(report), parent_id))
+            found, step["search"] = search_followup(adapter, report, suggestion, domains, context["evidence"])
+            if not found:
+                step["status"] = branch["status"] = "no_source"
+                step["gaps"] = explain_empty(step["search"], suggestion)
+                save_progress(store, state)
+                return
+
         step["status"] = "answering"
         save_progress(store, state)
-        group, *children = draft_branch(store, report, adapter, parent_id, "followup", suggestion["question"])
+        group, *children = draft_branch(store, report, adapter, parent_id, "followup", suggestion["question"], found)
+        if found:
+            cited = {ref for item in children for ref in item["case"]["evidence_ids"]}
+            step["search"]["cited_ids"] = [row["id"] for row in found if row["id"] in cited]
         step.update(group_id=group["id"], gaps=group["gaps"], hypothesis_ids=[item["id"] for item in children])
         if children:
             branch["node_id"] = step["continuation_id"] = children[0]["id"]

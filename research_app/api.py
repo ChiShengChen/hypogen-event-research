@@ -310,7 +310,7 @@ def create_app(store=None, adapter=None):
     @app.get("/reports/{id}/revisions/{v}/hypothesis-tree/automation")
     def get_hypothesis_automation(id: str, v: int, run_id: str | None = Query(default=None, max_length=80),
                                   db=Depends(storage)):
-        return {"automation": get_run(db, id, v, run_id)}
+        return {"automation": get_run(db, id, v, run_id), "search_domains": db.search_domains(id)}
 
     @app.post("/reports/{id}/revisions/{v}/hypothesis-tree/automation", status_code=202)
     def start_hypothesis_automation(id: str, v: int, body: AutomationRequest, background: BackgroundTasks,
