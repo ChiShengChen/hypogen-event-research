@@ -95,7 +95,7 @@ def look_up(event, questions, engine, *, live_now):
         log.append(row)
         try:
             found, _ = collect(blank, searcher, question=gap.question, unanswered=[f"{gap.source} · {gap.period} · {gap.metric}"],
-                               live_now=live_now, linkages=False)
+                               live_now=live_now, linkages=False, undated=live_now)
         except AdapterError as exc:
             row.update(status="failed", problem=str(exc))
             continue
@@ -110,8 +110,8 @@ def look_up(event, questions, engine, *, live_now):
             known_ids.add(name)
             known_text.add(text)
             docs.append(doc.model_copy(update={"id": name}))
-            row["sources"].append({"url": doc.source, "published_on": doc.published_at.date().isoformat(),
-                                   "reread": source_key(doc.source) in known_urls})
+            published_on = None if doc.availability_basis == "search_undated" else doc.published_at.date().isoformat()
+            row["sources"].append({"url": doc.source, "published_on": published_on, "reread": source_key(doc.source) in known_urls})
         if row["sources"]:
             row["status"] = "found"
     return docs, log

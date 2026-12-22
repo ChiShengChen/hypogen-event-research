@@ -22,6 +22,24 @@ class SearchPass(Schema):
     gaps: list[Nonempty] = Field(max_length=3)
 
 
+class OpenCandidate(Candidate):
+    published_on: date | None
+    covers: Nonempty | None  # The reporting period or as-of date that a document without a publication date states.
+
+
+class OpenSearchPass(SearchPass):
+    sources: list[OpenCandidate] = Field(max_length=5)
+
+
+DATED = ("Include only authoritative primary sources with an explicit publication date shown in the "
+         "official disclosure. Do not use crawl, file, updated or inferred dates. ")
+UNDATED = ("Include only authoritative primary sources. Prefer one with an explicit publication date shown in the "
+           "official disclosure, and never give a crawl, file, updated or inferred date. When an official document "
+           "shows no publication date, such as an annual report or a statements page, still include it: set "
+           "published_on to null and put in covers the reporting period or as-of date that the document itself "
+           "states. Leave it out if it states neither. For a dated source set covers to null. ")
+
+
 def source_key(url):
     try:
         parts = urlsplit(url)
@@ -33,16 +51,20 @@ def source_key(url):
 
 
 def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
-            supply_focus=None, live_now=False, linkages=True, keep_partial=False):
+            supply_focus=None, live_now=False, linkages=True, keep_partial=False, undated=False):
     """Run the search rounds and admit sources through the domain, URL and date gates.
 
     ``live_now`` moves the cutoff to the moment each result is retrieved. Without it a cutoff
     set at input time excludes everything found afterwards. ``linkages=False`` keeps the plain
     follow-up instruction even for engines that support business linkages. ``keep_partial``
-    keeps sources already admitted when a later round fails.
+    keeps sources already admitted when a later round fails. ``undated`` also admits official
+    documents that show no publication date but state the period they cover. Nothing proves when
+    those became public, so an earlier cutoff may not use them.
     """
     if live_now and event.search_mode != "live":
         raise ValueError("浮動截止時間僅限公開即時事件")
+    if undated and not live_now:
+        raise ValueError("沒有發布日期的文件僅限公開即時事件")
     if not callable(getattr(adapter, "search", None)):
         raise AdapterError("自動搜尋需要 RESEARCH_MODE=codex")
     context = {
@@ -65,8 +87,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
     shared = (
         "Use native web search. Search the allowed official domains only and use at most two search "
         "queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. "
-        "Include only authoritative primary sources with an explicit publication date shown in the "
-        "official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents "
+        + (UNDATED if undated else DATED) + "Prefer documents "
         "public on or before the cutoff date. Summarize in Traditional Chinese, including any "
         "disclosed public metrics and their periods; avoid verbatim copying. "
     )
@@ -113,9 +134,11 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                   "Find a new primary source that directly resolves the explicit research question or "
                   "one of its unresolved gaps. Look for archived investor calendars, prior releases, "
                   "and contemporaneous attachments when the question is about a scheduled date. "
-                  "For a document with no cover date, use the issuer's dated publication announcement "
-                  "that links to that exact document and search both URLs. Mention that provenance "
-                  "in the summary. Do not use hindsight or later results to answer an earlier cutoff.")]
+                  + ("" if undated else
+                     "For a document with no cover date, use the issuer's dated publication announcement "
+                     "that links to that exact document and search both URLs. Mention that provenance "
+                     "in the summary. ")
+                  + "Do not use hindsight or later results to answer an earlier cutoff.")]
         if getattr(adapter, "supports_business_linkages", False):
             name, task = tasks[0]
             tasks[0] = (name, task + " If the gap is about a linked business, find evidence for the precise "
@@ -164,7 +187,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                if stage == "follow_up" and linkage else {}),
         }
         try:
-            result, trace = adapter.search(SearchPass, instruction + task, search_context)
+            result, trace = adapter.search(OpenSearchPass if undated else SearchPass, instruction + task, search_context)
         except AdapterError:
             if keep_partial and sources:
                 log.append(dict(stage=stage, status="failed", web_actions=0, accepted=0, accepted_evidence_ids=[]))
@@ -179,7 +202,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
             key for item in trace for hit in item.get("results", [])
             if (key := source_key(hit.get("url", "")))
         }
-        counts = {"accepted": 0, "duplicate": 0, "unverified_url": 0, "after_cutoff": 0}
+        counts = {"accepted": 0, "duplicate": 0, "unverified_url": 0, "after_cutoff": 0, **({"undated": 0} if undated else {})}
         accepted_ids = []
         for candidate in result.sources:
             key = source_key(candidate.url)
@@ -190,25 +213,36 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
             supplement = (original is not None and key not in supplemented
                           and candidate.published_on == original.published_at.date()
                           and candidate.summary not in original.paragraphs.values())
-            if key in seen and not supplement:
+            summary, replay = candidate.summary, event.search_mode == "historical_replay"
+            again = False
+            if candidate.published_on is None and candidate.covers:
+                summary = f"〔文件未標示發布日期，內容期間：{candidate.covers}〕{summary}"
+                # Mostly annual reports, and one summary seldom covers all of one: a later round may add to it.
+                again = all(summary != doc.paragraphs["summary"] for doc in sources)
+            if key in seen and not supplement and not again:
                 counts["duplicate"] += 1
                 continue
-            # A date-only disclosure is considered available at the end of its UTC calendar date.
-            day_end = datetime.combine(candidate.published_on, time(23, 59, 59), timezone.utc)
-            replay = event.search_mode == "historical_replay"
-            obtained = day_end if replay else retrieved_at
-            published = day_end if replay else min(day_end, retrieved_at)
-            deadline = retrieved_at if live_now else cutoff
-            if obtained > deadline or candidate.published_on > retrieved_at.date():
-                counts["after_cutoff"] += 1
-                continue
+            if candidate.published_on is None:
+                if not candidate.covers:
+                    counts["undated"] += 1  # Neither a date nor a period: nobody can tell how old it is.
+                    continue
+                obtained = published = retrieved_at
+            else:
+                # A date-only disclosure is considered available at the end of its UTC calendar date.
+                day_end = datetime.combine(candidate.published_on, time(23, 59, 59), timezone.utc)
+                obtained = day_end if replay else retrieved_at
+                published = day_end if replay else min(day_end, retrieved_at)
+                deadline = retrieved_at if live_now else cutoff
+                if obtained > deadline or candidate.published_on > retrieved_at.date():
+                    counts["after_cutoff"] += 1
+                    continue
             doc_id = "web-" + hashlib.sha256(candidate.url.encode()).hexdigest()[:16]
             while doc_id in used_ids:
                 doc_id += "-web"
             sources.append(Document(
                 id=doc_id, source=candidate.url, kind="disclosure", text_format="summary",
-                availability_basis="replay_day_end" if replay else "search_observed",
-                published_at=published, obtained_at=obtained, paragraphs={"summary": candidate.summary},
+                availability_basis="search_undated" if candidate.published_on is None else "replay_day_end" if replay else "search_observed",
+                published_at=published, obtained_at=obtained, paragraphs={"summary": summary},
             ))
             seen.add(key)
             if supplement:

@@ -42,6 +42,20 @@ def test_numbers_under_a_table_heading_carry_its_scale(quote):
     assert [f["kind"] for f in nc.check({"check": "應收帳款 9,467 萬美元"}, packet)] == ["figure"]
 
 
+ELSEWHERE = {"evidence": [{"id": "E1", "quote": "營業淨流出 1,585.0 對 1,766.5 億元；存貨 8,338,045（2025 年底 3,350,889）。2020年營業利益736百万円。"
+                                                "採購義務 840,406 千美元：1 年內 151,602、1–3 年 578,285。借款 3 兆 8,670 億韓元。"}]}
+
+
+@pytest.mark.parametrize("text", ["流出 1,585 億元", "存貨 834 萬美元", "營業利益 7.36 億日圓", "1 年內 1.516 億美元", "借款 38,670 億韓元", "借款 3 兆 8,670 億韓元"])
+def test_a_figure_is_found_when_its_unit_is_printed_elsewhere_or_in_another_script(text):
+    assert nc.check({"check": text}, ELSEWHERE) == []
+
+
+@pytest.mark.parametrize("text", ["流出 1,585 萬元", "存貨 834 億美元", "營業利益 736 億日圓", "1 年內 1.516 萬美元", "借款 8,670 億韓元", "借款 3 兆韓元"])
+def test_the_same_digits_in_the_wrong_unit_or_half_of_a_number_are_listed(text):
+    assert len(nc.check({"check": text}, ELSEWHERE)) == 1
+
+
 def test_findings_become_instructions_and_nothing_is_edited():
     card = {"mechanism": "毛利率 42.1%", "check": "見 E9"}
     before = dict(card)

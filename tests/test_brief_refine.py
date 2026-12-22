@@ -11,7 +11,10 @@ GAP = dict(question="甲公司封裝營收占比是多少？", source="10-Q 附�
 
 
 class Refining(Searching):
-    """The collector's three rounds, then one search per question. ``pages`` are ``(url, summary)`` or an error."""
+    """The collector's three rounds, then one search per question.
+
+    ``pages`` are ``(url, summary)``, with a period as third item when the page shows no date, or an error.
+    """
 
     def __init__(self, pages, plan=(GAP,), challenge=()):
         super().__init__(brief(thesis="初稿 [E2]"))
@@ -32,8 +35,9 @@ class Refining(Searching):
         page = self.pages.pop(0)
         if isinstance(page, Exception):
             raise page
-        rows = [dict(url=u, published_on="2026-12-01", summary=t) for u, t in page]
-        return schema(sources=rows, gaps=["未揭露客戶別"]), [{"results": [{"url": u} for u, _ in page]}]
+        rows = [dict(url=u, published_on=None if covers else "2026-12-01", covers=covers[0] if covers else None, summary=t)
+                for u, t, *covers in page]
+        return schema(sources=rows, gaps=["未揭露客戶別"]), [{"results": [{"url": row["url"]} for row in rows]}]
 
 
 def ask(tmp_path, engine, **extra):
@@ -94,6 +98,20 @@ def test_either_side_alone_is_enough_to_go_on(tmp_path):
         assert got["refinement"]["status"] == "rewritten" and [q["side"] for q in got["refinement"]["questions"]] == [side]
     got = ask(tmp_path, Refining([], plan=[], challenge=late)).json()
     assert got["refinement"]["status"] == "failed" and got["refinement"]["problem"] == "逾時"
+
+
+def test_a_page_without_a_date_is_used_and_never_shown_as_current(tmp_path):
+    engine = Refining([[("https://issuer.test/annual", "營收 80 億元，現金 21 億元。", "2025 年度")]])
+    got = ask(tmp_path, engine).json()
+    assert got["refinement"]["questions"][0]["sources"] == [{"url": "https://issuer.test/annual", "published_on": None, "reread": False}]
+    assert engine.prompts[0][1] == db.PROMPT  # The first three pages are dated.
+    _, instruction, data = engine.prompts[-1]
+    assert instruction == db.PROMPT + br.REVISE_PROMPT + db.UNDATED
+    row = next(r for r in data["evidence"] if r["id"] == data["new_evidence_ids"][0])
+    assert row["quote"] == "〔文件未標示發布日期，內容期間：2025 年度〕營收 80 億元，現金 21 億元。" and row["published_at"] is None
+    assert all(r["published_at"] for r in data["evidence"] if r is not row)
+    assert f"[{row['id']}] https://issuer.test/annual（日期不明，搜尋摘要，須回查原文）" in got["markdown"]
+    assert next(s for s in got["sources"] if s["id"] == row["id"])["published_at"] is None
 
 
 def test_the_draft_survives_every_dead_end(tmp_path):

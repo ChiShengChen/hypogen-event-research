@@ -79,6 +79,12 @@ decisive_checks：依序列出要查什麼、去哪裡查、何時會有、看�
 gaps：缺了哪些資料，補上後哪個結論可能翻轉。"""
 
 
+# Added only when such a document is among the evidence.
+UNDATED = """
+
+有些證據的開頭寫著「文件未標示發布日期，內容期間：……」。它只代表那段期間；引用時寫出期間，不可說成最新或現況。同一指標另有較近期的證據時，以較近的為準。"""
+
+
 def _pieces(brief):
     """Yield ``(path, text)`` for every section, in reading order."""
     for key, _ in SECTIONS:
@@ -169,9 +175,14 @@ def numbered(report):
     return {**report, "evidence": rows}
 
 
+def _as_shown(row):
+    """The time a search returned a document is not its publication date."""
+    return {**row, "published_at": None} if row.get("availability_basis") == "search_undated" else row
+
+
 def sources(packet):
     keys = ("id", "source", "published_at", "text_format", "availability_basis")
-    return [{k: row.get(k) for k in keys} for row in packet["evidence"]]
+    return [{k: row.get(k) for k in keys} for row in map(_as_shown, packet["evidence"])]
 
 
 def _finding(row, worked):
@@ -226,7 +237,8 @@ def markdown(out):
         for row in out["sources"]:
             note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else (
                 "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else "")
-            page.append(f"- [{row['id']}] {row['source']}（{(row['published_at'] or '')[:10]}{note}）")
+            day = "日期不明" if row["availability_basis"] == "search_undated" else (row["published_at"] or "")[:10]
+            page.append(f"- [{row['id']}] {row['source']}（{day}{note}）")
     return "\n".join(page).rstrip() + "\n"
 
 
@@ -234,7 +246,8 @@ def packet_for(report):
     """``(packet, data)``: what the check compares against, and what the model is given."""
     packet = auto_questions.context(numbered(report), 1)
     # Selection hints for the short format; they would pull the brief back to one metric.
-    return packet, {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
+    data = {k: v for k, v in packet.items() if k not in ("candidate_limit", "visible_metric_candidates", "reviewed")}
+    return packet, {**data, "evidence": [_as_shown(row) for row in packet["evidence"]]}
 
 
 def present(out, *, refinement):
@@ -256,6 +269,8 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
         instruction += REVISE_PROMPT
         data = {**data, "draft": draft, "draft_estimates": estimates.compute(draft["estimates"], packet), "new_evidence_ids": fresh}
+    if any(row.get("availability_basis") == "search_undated" for row in packet["evidence"]):
+        instruction += UNDATED
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
     worked = estimates.compute(brief["estimates"], packet)
     out = {"brief": brief, "estimates": worked, "audit": audit(brief, packet, worked), "verified_sources": bool(packet["evidence"]),

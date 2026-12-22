@@ -220,7 +220,7 @@ def create_app(store=None, adapter=None):
         if payload.public_domains:
             from .supply_search import enrich
             # A failed or unavailable search still leaves a brief; its status is in the answer.
-            event, search = enrich(storage(), event, engine, live_now=True)
+            event, search = enrich(storage(), event, engine, live_now=True, undated=True)
         ticker, filings = payload.ticker, None
         if not ticker and (payload.public_domains or payload.url):
             ticker = product_revenue.find_ticker(payload.text or " ".join(t for d in event.documents for t in d.paragraphs.values()))

@@ -106,7 +106,7 @@ class Searching(Saved):
         if self.rounds >= self.fail_from:
             raise AdapterError("offline")
         url = f"https://issuer.test/{self.rounds}"
-        rows = [dict(url=url, published_on="2026-12-01", summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
+        rows = [dict(url=url, published_on="2026-12-01", covers=None, summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
         return schema(sources=rows, gaps=[]), [{"results": [{"url": url}]}]
 
 
@@ -128,6 +128,22 @@ def test_collected_sources_reach_the_brief_under_citable_ids(tmp_path):
     assert [(x["kind"], x["text"]) for x in got["audit"]["open"]] == [("citation", "E9")]
     assert got["audit"]["unused_evidence"] == ["E1", "E3"]
     assert "[E2] https://issuer.test/2（2026-12-01，搜尋摘要，須回查原文）" in got["markdown"]
+
+
+def test_an_undated_document_from_the_first_rounds_survives_the_cache(tmp_path):
+    class Annual(Searching):
+        def search(self, schema, instruction, context):
+            found, trace = super().search(schema, instruction, context)
+            if self.rounds == 1:
+                found.sources[0].published_on, found.sources[0].covers = None, "2025 年度"
+            return found, trace
+
+    engine = Annual(brief())
+    first, again = collected(tmp_path, engine).json(), collected(tmp_path, engine).json()
+    assert engine.rounds == 3 and again["search"]["status"] == "hit"
+    for got in (first, again):
+        assert [s["availability_basis"] for s in got["sources"]] == ["search_undated", "search_observed", "search_observed"]
+        assert "[E1] https://issuer.test/1（日期不明，搜尋摘要，須回查原文）" in got["markdown"]
 
 
 def test_a_failed_search_still_gives_a_brief_and_says_so(tmp_path):
