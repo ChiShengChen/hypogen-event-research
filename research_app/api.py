@@ -204,7 +204,8 @@ def create_app(store=None, adapter=None):
         With ``public_domains`` the public text is first sent through the three collection rounds.
         With a ``ticker``, or one printed in a public text, the issuer's latest SEC report adds revenue
         by product and segment. With ``public_domains`` the draft's own gaps are then searched for and the
-        brief is written again, unless ``refine`` is false. None of these steps can stop the brief.
+        brief is written again. Last, every passage with a figure is checked against the evidence and the
+        worked-out estimates. ``refine: false`` skips both. None of these steps can stop the brief.
         """
         from . import deep_brief, product_revenue
         from .research import build_context

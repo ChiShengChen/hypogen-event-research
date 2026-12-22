@@ -122,11 +122,15 @@ def refine(event, out, engine, *, live_now=True):
 
     ``out`` is what ``deep_brief.generate`` returned for ``event``.
     """
-    from . import deep_brief
+    from . import deep_brief, proofread
     from .research import build_context
 
+    def settle(source, brief):
+        """The last look at its figures, against the evidence it was written from."""
+        return proofread.check(deep_brief.packet_for(build_context(source))[0], brief, engine)
+
     def keep(status, **extra):
-        return deep_brief.present(out, refinement={"status": status, "reason": REASONS[status], "questions": [], **extra})
+        return settle(event, deep_brief.present(out, refinement={"status": status, "reason": REASONS[status], "questions": [], **extra}))
 
     if not callable(getattr(engine, "search", None)):
         return keep("unavailable")
@@ -139,12 +143,13 @@ def refine(event, out, engine, *, live_now=True):
             broken = all(row["status"] == "failed" for row in log)
             return keep("failed" if broken else "nothing_found", questions=log)
         cutoff = {"as_of": datetime.now(timezone.utc)} if live_now else {}
-        event = event.model_copy(update={"documents": [*event.documents, *docs], **cutoff})
-        return deep_brief.generate(build_context(event), engine, search=out["search"], filings=out["filings"], draft=out["brief"],
-                                   new_ids={doc.id for doc in docs}, refinement={"status": "rewritten", "reason": REASONS["rewritten"], "questions": log})
+        later = event.model_copy(update={"documents": [*event.documents, *docs], **cutoff})
+        written = deep_brief.generate(build_context(later), engine, search=out["search"], filings=out["filings"], draft=out["brief"],
+                                      new_ids={doc.id for doc in docs}, refinement={"status": "rewritten", "reason": REASONS["rewritten"], "questions": log})
     except AdapterError as exc:
         # The draft is already complete; a failed second pass must not cost the reader the first.
         return keep("failed", problem=str(exc))
+    return settle(later, written)
 
 
 REASONS = {

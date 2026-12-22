@@ -213,6 +213,11 @@ def markdown(out):
             result = f"找到 {len(row['sources'])} 筆" if row["sources"] else "搜尋失敗" if row["status"] == "failed" else "沒有找到"
             page.append(f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{result}）")
         page += [""] * bool(refinement["questions"])
+    proof = out.get("proofread")
+    if proof:
+        counts = [f"共 {proof['passages']} 段"] + [f"改了 {len(proof['corrections'])} 段"] * bool(proof["corrections"])
+        counts += [f"補好 {'、'.join(proof['completed'])}"] * bool(proof["completed"])
+        page += [f"最後核對　{proof['reason']}（{'，'.join(counts)}）", ""]
     for key, title in SECTIONS:
         page += [f"## {title}", "", estimates.mark(brief[key], worked), ""]
         if key == "facts" and worked:
@@ -232,6 +237,9 @@ def markdown(out):
     page += [f"- {_finding(row, worked)}" for row in checked["open"]]
     if checked["unused_evidence"]:
         page.append("- 沒有用到的證據　" + "、".join(checked["unused_evidence"]))
+    if proof:
+        page += [f"- 最後核對改過　{row['where']}：{row['problem']}" for row in proof["corrections"]]
+        page += [f"- 可能有誤，沒有改　{row['where']}：{row['problem']}（{row['refused']}）" for row in proof["refused"]]
     if out["sources"]:
         page += ["", "## 資料來源", ""]
         for row in out["sources"]:
@@ -250,9 +258,9 @@ def packet_for(report):
     return packet, {**data, "evidence": [_as_shown(row) for row in packet["evidence"]]}
 
 
-def present(out, *, refinement):
-    """The same brief with the outcome of a second pass written at the top."""
-    out = {**out, "refinement": refinement}
+def present(out, **outcome):
+    """The same brief with the outcome of a later pass written at the top."""
+    out = {**out, **outcome}
     return {**out, "markdown": markdown(out)}
 
 
@@ -268,7 +276,8 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
 
         fresh = [new["id"] for old, new in zip(report["evidence"], numbered(report)["evidence"], strict=True) if old["document_id"] in new_ids]
         instruction += REVISE_PROMPT
-        data = {**data, "draft": draft, "draft_estimates": estimates.compute(draft["estimates"], packet), "new_evidence_ids": fresh}
+        results = [{k: v for k, v in row.items() if k not in ("alone", "corners")} for row in estimates.compute(draft["estimates"], packet)]
+        data = {**data, "draft": draft, "draft_estimates": results, "new_evidence_ids": fresh}
     if any(row.get("availability_basis") == "search_undated" for row in packet["evidence"]):
         instruction += UNDATED
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
