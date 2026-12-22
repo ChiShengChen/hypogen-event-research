@@ -200,7 +200,7 @@ def markdown(out):
         page += [f"缺口補查　{refinement['reason']}", ""]
         for row in refinement["questions"]:
             result = f"找到 {len(row['sources'])} 筆" if row["sources"] else "搜尋失敗" if row["status"] == "failed" else "沒有找到"
-            page.append(f"- {row['question']}（{result}）")
+            page.append(f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{result}）")
         page += [""] * bool(refinement["questions"])
     for key, title in SECTIONS:
         page += [f"## {title}", "", estimates.mark(brief[key], worked), ""]
