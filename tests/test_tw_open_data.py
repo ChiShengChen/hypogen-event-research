@@ -1,4 +1,4 @@
-"""Monthly revenue and share counts from the Taiwanese open data tables."""
+"""Revenue, margins, earnings and share counts from the Taiwanese open data tables."""
 from datetime import datetime, timezone
 import ssl
 
@@ -18,6 +18,12 @@ SALES = {"2330": ("半導體業", 561906541, 586890319, 343613802, 5047523834, 3
          "9958": ("鋼鐵工業", 1234600, 0, 1000000, 9876000, 11000000, "依工程進度認列, 本月交貨較多。")}
 
 
+# TSMC's official row for the first nine months of 2026. The company reported a gross margin of 66.8% and 78.75 元 per share.
+TSMC = {"營業收入": 3898726974, "營業毛利（毛損）淨額": 2603984766, "營業費用": 309424177, "營業利益（損失）": 2302013957, "營業外收入及支出": 159254586,
+        "稅前淨利（淨損）": 2461268543, "所得稅費用（利益）": 418345489, "本期淨利（淨損）": 2042923054, "淨利（淨損）歸屬於母公司業主": 2042106112, "基本每股盈餘（元）": "78.75"}
+SHORT = ("營業收入", "營業利益", "營業外收入及支出", "稅後淨利", "基本每股盈餘(元)")
+
+
 def rows(head, lines):
     """As the site writes them: a byte order mark, a bare header and every value in quotes."""
     return ("\ufeff" + "\r\n".join([head, *(",".join(f'"{v}"' for v in line) for line in lines)])).encode()
@@ -32,14 +38,30 @@ def revenue(**sales):
                                for code, (kind, now, last, before, total, earlier, note) in sales.items()])
 
 
+def statement(quarter="3", **companies):
+    """The income statement of ordinary companies, whose column names have full-width brackets."""
+    return rows(",".join(["出表日期", "年度", "季別", "公司代號", "公司名稱", *TSMC]),
+                [("1151222", "115", quarter, code[-4:], "x", *(figures.get(name, "") for name in TSMC)) for code, figures in companies.items()])
+
+
+def summary(**companies):
+    return rows(",".join(["出表日期", "年度", "季別", "公司代號", "公司名稱", "產業別", *SHORT]), [("1151117", "115", "3", code[-4:], "x", *row) for code, row in companies.items()])
+
+
+def margins(quarter="3", **companies):
+    return rows(",".join(["出表日期", "年度", "季別", "公司代號", tw.GROSS_MARGIN]), [("1151223", "115", quarter, code[-4:], margin) for code, margin in companies.items()])
+
+
 class Site:
-    """The six tables as files; a missing one cannot be reached."""
+    """The tables as files; a missing one cannot be reached."""
 
     def __init__(self, **changes):
         self.asked = []
         self.files = {"t187ap03_L": profiles(*LISTED), "t187ap05_L": revenue(**SALES), "t187ap05_O": revenue(**{"5314": ("半導體業", 24500, 23000, 0, 3045, 2000, "")}),
                       "t187ap03_O": profiles(("5314", "世紀民生科技股份有限公司", "世紀*", "MYSON", 45000000, "新台幣                  0.5000元")),
-                      "t187ap03_R": profiles(("7907", "錸恩帕斯科技股份有限公司", "錸恩帕斯", "LPST", 30000000)), "t187ap05_R": revenue(), **changes}
+                      "t187ap03_R": profiles(("7907", "錸恩帕斯科技股份有限公司", "錸恩帕斯", "LPST", 30000000)), "t187ap05_R": revenue(),
+                      "t187ap06_L_ci": statement(**{"2330": TSMC}), "t187ap06_O_ci": statement(), "t187ap06_U_ci": statement(),
+                      **{f"{name}_{market}": make() for name, make in (("t187ap14", summary), ("t187ap17", margins)) for market in "LO"}, **changes}
 
     def __call__(self, url):
         self.asked.append(url)
@@ -58,13 +80,57 @@ def look(text="公告", ticker=None, proposed=(), live=True, **changes):
     return [next(iter(doc.paragraphs.values())) for doc in added.documents], audit
 
 
-def test_the_paragraph_agrees_with_what_the_company_reported():
-    (text,), audit = look(ticker="2330")
+def test_the_paragraphs_agree_with_what_the_company_reported():
+    (text, report), audit = look(ticker="2330")
     assert text.startswith("台積電（2330，上市，半導體業）2026 年 11 月營收 5,619.07 億元，月減 4.3%，年增 63.5%。")
     assert "2026 年 1 至 11 月累計 50,475.24 億元，年增 45.3%，平均每月 4,588.66 億元。" in text
     assert "已發行普通股 259.33 億股，每股面額新台幣 10 元。以此計算，稅後淨利每變動 10 億元，每股盈餘約變動 0.0386 元" in text
     assert "公司說明" not in text and "2026-12-17 出表" in text
-    assert audit == {"status": "added", "reason": tw.REASONS["added"], "companies": [{"code": "2330", "name": "台積電", "market": "上市", "month": "2026-11"}]}
+    assert audit == {"status": "added", "reason": tw.REASONS["added"], "companies": [{"code": "2330", "name": "台積電", "market": "上市", "month": "2026-11", "period": "2026 年前三季"}]}
+    assert report.startswith("台積電（2330，上市，半導體業）2026 年前三季損益，年初到 9 月底的累計數：營業收入 38,987.27 億元，營業毛利 26,039.85 億元（毛利率 66.8%），")
+    assert "營業利益 23,020.14 億元（營業利益率 59.0%），營業外收支 1,592.55 億元（占營收 4.1%），" in report
+    assert "所得稅占稅前淨利 17.0%，歸屬母公司淨利 20,421.06 億元（占營收 52.4%），基本每股盈餘 78.75 元。" in report
+    assert "最近兩個月平均每月營收 5,743.98 億元，比前三季的月均 4,331.92 億元高 32.6%。" in report
+    assert "這份資料沒有單季，也沒有去年同期的數字。資料來自公開資訊觀測站的綜合損益表，2026-12-22 出表" in report
+
+
+def test_a_report_only_says_what_it_has():
+    built = {"營業收入": 1000000, "營業毛利（毛損）淨額": 200000, "稅前淨利（淨損）": -50000, "所得稅費用（利益）": -1000, "本期淨利（淨損）": 100000, "淨利（淨損）歸屬於母公司業主": 60000, "基本每股盈餘（元）": "-0.38"}
+    def report(quarter="3", figures=built, **sales): return look(ticker="9958", t187ap06_L_ci=statement(quarter, **{"9958": figures}), **sales)[0][1]
+    text = report()
+    assert "稅後淨利有 40.0% 屬於子公司的其他股東" in text and "稅前淨利 -5,000 萬元（占營收 -5.0%）" in text and "基本每股盈餘 -0.38 元" in text
+    assert "所得稅" not in text and "營業費用" not in text
+    # A statement without subsidiaries leaves the parent's share empty.
+    assert "稅後淨利 1.00 億元（占營收 10.0%）" in report(figures=built | {"淨利（淨損）歸屬於母公司業主": ""})
+    first = report("1")
+    assert "2026 年第一季損益：" in first and "這份資料沒有去年同期的數字" in first and "累計數" not in first
+    # One month after the report there is only that month to compare, and before its end there is none.
+    october = {"t187ap05_L": revenue(**SALES).replace(b"11511", b"11510")}
+    assert "之後一個月的營收 12.35 億元，比前三季的月均 1.11 億元高" in report(**october) and "月均" not in report("4")
+
+
+def test_companies_outside_the_full_statement_come_from_the_short_tables():
+    bank = {"2891": ("金融保險業", 4974714, "--", "--", 1513324, "0.77")}
+    listed = profiles(*LISTED, ("2891", "中國信託金融控股股份有限公司", "中信金", "CTBC HOLDING", 19600000000))
+    (_, text), audit = look(ticker="2891", t187ap03_L=listed, t187ap14_L=summary(**bank))
+    assert "淨收益 49.75 億元，稅後淨利 15.13 億元（占營收 30.4%），基本每股盈餘 0.77 元。" in text and "毛利" not in text and "月均" not in text
+    assert "每股盈餘統計，2026-11-17 出表" in text and audit["companies"][0]["period"] == "2026 年前三季"
+    # The same tables stand in when the site refuses the full statement, and then nothing is missing.
+    test_firm = {"5314": ("半導體業", 13853941, 4333580, 114416, 3553593, "7.49")}
+    (_, text), audit = look(ticker="5314", t187ap06_O_ci=b"<html>FOR SECURITY REASONS</html>", t187ap14_O=summary(**test_firm), t187ap17_O=margins(**{"5314": "41.67"}))
+    assert "營業毛利 57.73 億元（毛利率 41.7%），營業利益 43.34 億元（營業利益率 31.3%）" in text and "稅前淨利 44.48 億元" in text and "problem" not in audit
+    assert "每股盈餘統計與營益分析表，2026-12-23 出表" in text
+    # A margin of another quarter is not mixed in.
+    (_, text), _ = look(ticker="5314", t187ap14_O=summary(**test_firm), t187ap17_O=margins("2", **{"5314": "41.67"}))
+    assert "毛利" not in text and "每股盈餘統計，2026-11-17 出表" in text
+
+
+def test_the_reader_learns_why_an_emerging_company_has_no_report():
+    (text,), audit = look("股票代號：7907")
+    assert "最近一期損益表沒有這家公司；興櫃公司只須公布半年報與年報。" in text and audit["companies"][0]["period"] is None and "problem" not in audit
+    # Not when the table could not be read.
+    (text,), audit = look("股票代號：7907", t187ap06_U_ci=None)
+    assert "興櫃公司只須" not in text and "no route" in audit["problem"]
 
 
 def test_small_and_missing_figures_are_not_forced_into_a_comparison():
@@ -105,7 +171,7 @@ def test_nothing_is_downloaded_without_a_sign_of_a_taiwanese_company():
     assert tw.enrich(event("Apple Inc. (Nasdaq: AAPL) update, up 12% in 2026"), "AAPL", [], site, live=True)[1] is None and site.asked == []
     # Whole tables are fetched, so no address carries the company.
     tw.enrich(event(), "2330", [], site, live=True)
-    assert [url.removeprefix(tw.SITE) for url in site.asked] == ["t187ap03_L.csv", "t187ap03_O.csv", "t187ap03_R.csv", "t187ap05_L.csv"]
+    assert [url.removeprefix(tw.SITE) for url in site.asked] == ["t187ap03_L.csv", "t187ap03_O.csv", "t187ap03_R.csv", "t187ap05_L.csv", "t187ap06_L_ci.csv"]
 
 
 def test_a_past_event_never_uses_the_latest_tables():
@@ -127,8 +193,11 @@ def test_every_failure_leaves_the_event_alone_and_says_why():
 
 
 def test_shares_alone_are_better_than_nothing():
-    (text,), audit = look(ticker="2330", t187ap05_L=None)
+    (text,), audit = look(ticker="2330", t187ap05_L=None, t187ap06_L_ci=None)
     assert text.startswith("台積電（2330，上市）已發行普通股") and audit["companies"][0]["month"] is None and "no route" in audit["problem"]
+    # Without the sales of the month the report still stands, only the comparison goes.
+    (_, report), audit = look(ticker="2330", t187ap05_L=None)
+    assert "毛利率 66.8%" in report and "月均" not in report and "no route" in audit["problem"]
     # An unrelated table that failed is not the reader's business.
     assert "problem" not in look(ticker="2330", t187ap03_R=None)[1]
 
@@ -151,8 +220,8 @@ def test_a_long_brief_gets_the_figures_of_the_company_and_of_those_the_search_na
     monkeypatch.setattr(tw, "reader", lambda: site)
     client = TestClient(create_app(object(), engine))
     got = client.post("/events/deep", json={"text": "擴產公告", "ticker": "2330.TW"}).json()
-    assert [row["quote"][:12] for row in engine.data["evidence"]] == ["台積電（2330，上市，"] and got["filings"] is None
-    assert "台灣月營收與股數　已從公開資訊觀測站加入月營收與已發行股數。（台積電 2330，營收到 2026-11）" in got["markdown"]
+    assert [row["quote"][:12] for row in engine.data["evidence"]] == ["台積電（2330，上市，"] * 2 and got["filings"] is None
+    assert "台灣公司公開資料　已從公開資訊觀測站加入月營收、股數與最近一期損益。（台積電 2330，營收到 2026-11，損益到 2026 年前三季）" in got["markdown"]
     assert "程式讀取公開資料表" in got["markdown"] and "財報營收拆分" not in got["markdown"]
     # A private text is never the reason for a download, and a malformed code is refused.
     site.asked.clear()
