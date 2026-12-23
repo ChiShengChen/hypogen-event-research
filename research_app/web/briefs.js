@@ -200,7 +200,7 @@ function check(row) {
   return el("li", "", el("b", "", row.what), el("br"),
     el("small", "", row.settled_on ? row.settled_on + " 查到" : row.status === "lost" ? "查了幾次都查不到"
       : row.not_seen_on ? `${row.not_seen_on} 還沒看到發生，${row.next_try} 再確認一次` : `${row.next_try} 查，${row.where}`), ...result, el("ul", "", ...branches),
-    el("details", "", el("summary", "", "假說原句"), ...[...new Set(row.branches.map(branch => branch.quote.replace(/^\s*[-*+]\s+|^[\s|]+|[\s|]+$/g, "").replace(/\s*\|\s*/g, "　")))].filter(Boolean).map(quote => el("p", "muted", ...inline(quote)))));
+    el("details", "", el("summary", "", "假說原句"), ...[...new Set(row.branches.map(branch => (branch.quote || "").replace(/^\s*[-*+]\s+|^[\s|]+|[\s|]+$/g, "").replace(/\s*\|\s*/g, "　")))].filter(Boolean).map(quote => el("p", "muted", ...inline(quote)))));
 }
 function checks(row) {
   const state = row.checks, box = el("details", "checks");
