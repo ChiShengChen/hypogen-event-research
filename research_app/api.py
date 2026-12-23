@@ -11,7 +11,7 @@ from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from . import analyst_followup
 from . import news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api, news_v19_api
-from . import analyst_core, analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
+from . import analyst_core, analyst_coverage, analyst_export, analyst_note, briefs, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_automation import AutomationConflict, AutomationRequest, execute_run, get_run, start_run
@@ -197,10 +197,31 @@ def create_app(store=None, adapter=None):
             return db.create(event, selected, live_now=True, baseline_event_at=payload.baseline_event_at)
         return db.create(event, selected, baseline_event_at=payload.baseline_event_at)
 
-    @app.post("/events/deep")
-    def deep_create(payload: DeepInput, engine=Depends(generator)):
-        """One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored.
+    @app.get("/workbench/briefs", include_in_schema=False)
+    def briefs_workbench():
+        return FileResponse(PACKAGE / "web" / "briefs.html")
 
+    @app.post("/briefs", status_code=202)
+    def start_brief(payload: briefs.BriefInput, background: BackgroundTasks, db=Depends(storage), engine=Depends(generator)):
+        """Ask for one long brief on a live event. It is written in the background and saved."""
+        row, new = briefs.start(db, payload, engine)
+        if new:
+            background.add_task(briefs.run, db, row["id"], engine)
+        return row
+
+    @app.get("/briefs")
+    def list_briefs(limit: int = Query(default=100, ge=1, le=500), db=Depends(storage)):
+        return {"briefs": briefs.listing(db, limit)}
+
+    @app.get("/briefs/{id}")
+    def read_brief(id: str, db=Depends(storage)):
+        return briefs.read(db, id)
+
+    @app.post("/events/deep", deprecated=True)
+    def deep_create(payload: DeepInput, engine=Depends(generator)):
+        """The older pipeline, kept for comparison. ``POST /briefs`` won all twelve events of a blind test against it.
+
+        One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored.
         With ``public_domains`` the public text is first sent through the three collection rounds.
         With a ``ticker``, or one printed in a public text, the issuer's latest SEC report adds revenue
         by product and segment. For Taiwanese companies, found by their code or by the collection, the
