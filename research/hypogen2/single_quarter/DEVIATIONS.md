@@ -36,3 +36,8 @@ Several searchers met pages whose opening waited for a permission that nobody ga
 ## 2026-12-23 19:14, 大眾控 (X10) has one brief for both versions
 
 Not a departure, but better known before the result. In X10 the planner itself asked for the third quarter alone, and that search named the same three reports as the fixed question; none of them could be opened. So the fixed question added nothing, the rewriting call is the same in both versions, and so is the brief. Together with X11 the versions can differ in ten of the twelve events.
+
+## 2026-12-23 19:30, the last four passage checks
+
+- The account reached its weekly limit just when the last four of the eight checks had started; none had read more than its task file. The user told the session to go on, requests were accepted again, and the same four agents went on from where they had stopped.
+- One of them (`a407409d8b6`) listed the work folder once before it read its rules, which forbid that. It saw names and sizes of files, opened none of them, and reported it. The names do not tell the versions apart. The answer is kept.
