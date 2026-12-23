@@ -24,3 +24,4 @@ Y09 artec (`oec501c7140`), Y10 Serstech (`o66e4a8604f`) and Y11 Core & Main (`o4
 - Choosing the events: two of the choosers went over their search budget (Europe, slot 3, and over-the-counter Taiwan, slot 2). Neither of those two picks is among the twelve events.
 - 21:05, the last check of one event (`lde528cccba`) also ran `cat` on the format file of its own task, with the output thrown away. The file holds the schema and no other answer.
 - 21:03 to 21:05: all twelve briefs of the pipeline are final, nothing was left out. The judges start only after this file, `briefs.json` and `private.json` are on GitHub.
+- 21:15, one of the eight readers (`z7ca3f12f82`) listed the first fifty or so entries of the work folder, names and sizes only, before it had read its task, which forbids that. The names are hashes and say nothing about the arms. It opened no other file.
