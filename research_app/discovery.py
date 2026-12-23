@@ -75,6 +75,9 @@ ANSWER = ("Answer from the document itself. " + READING + "Also list what you re
           "units and periods, and nothing else; the summaries must carry them too. What the question already says, a base for "
           "comparison alone, or a note that something was not found is no answer. Set answer to null when there is none, "
           "however closely the pages are related. Set complete to true only if everything the question asks for is there. ")
+KNOWN = ("known_documents lists what an earlier search found, each with the start of a summary that seldom covers all of it. When "
+         "one of them probably holds the answer, such as the latest quarterly or annual report of the company, open it again before "
+         "you search, and summarize what it says about this question. ")
 TITLE_ONLY = "〔只讀到標題〕"  # Opens the text of a document of which only the title was seen.
 
 
@@ -107,7 +110,7 @@ def _addresses(trace, *, opened):
     return shown, named
 
 
-def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
+def collect(event, adapter, *, question=None, unanswered=(), known=(), parent_evidence=(),
             supply_focus=None, live_now=False, linkages=True, keep_partial=False, undated=False):
     """Run the search rounds and admit sources through the domain, URL and date gates.
 
@@ -121,7 +124,8 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
     An ``undated`` search also separates what was read from what is only known to exist: a listing
     page or a file that would not open goes to ``unread`` in the round's log. It is evidence only for
     a fact that its title states, and its text then opens with ``TITLE_ONLY``. For a ``question`` the
-    log also has ``answer``, what the admitted documents say to it, and ``complete``. Without one it has
+    log also has ``answer``, what the admitted documents say to it, and ``complete``; ``known`` are rows of
+    ``{"url", "summary"}`` that the searcher may open again. Without a question the log has
     ``taiwan_companies``, the Taiwanese companies that the event concerns.
     """
     if live_now and event.search_mode != "live":
@@ -192,6 +196,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
         context.update({
             "question": question, "unanswered_gaps": list(unanswered),
             "existing_urls": sorted({item["source"] for item in parent_evidence if allowed(source_key(item["source"]))}),
+            **({"known_documents": listed} if (listed := [row for row in known if allowed(source_key(row["url"]))]) else {}),
         })
         tasks = [("question_follow_up",
                   "Find a new primary source that directly resolves the explicit research question or "
@@ -220,7 +225,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
 
         tasks.append(("industry_checks", SEARCH))
     if undated:
-        tasks = [(name, f"{task} {READING + TAIWAN if question is None else ANSWER}") for name, task in tasks]
+        tasks = [(name, f"{task} {READING + TAIWAN if question is None else ANSWER + KNOWN * ('known_documents' in context)}") for name, task in tasks]
     gaps = []
     supplemented = set()
     for stage, task in tasks:

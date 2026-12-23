@@ -133,6 +133,23 @@ def test_the_reader_learns_why_an_emerging_company_has_no_report():
     assert "興櫃公司只須" not in text and "no route" in audit["problem"]
 
 
+@pytest.mark.parametrize("period, wanted, instead", [
+    ("2026 年第一季", "2025 年第四季、2025 年第一季", None),
+    ("2026 年上半年", "2026 年第二季、2026 年第一季、2025 年第二季", "2026 年第一季"),
+    ("2026 年前三季", "2026 年第三季、2026 年第二季、2025 年第三季", "2026 年上半年"),
+    ("2026 年全年", "2026 年第四季、2026 年第三季、2025 年第四季", "2026 年前三季")])
+def test_what_the_tables_leave_open_is_the_latest_quarter_alone(period, wanted, instead):
+    rows = [{"code": "2330", "name": "台積電", "period": period}, {"code": "2303", "name": "聯電", "period": period}]
+    asked = tw.quarter_alone({"companies": rows})
+    assert asked["period"] == wanted and asked["question"].startswith("台積電（2330）") and "聯電" not in asked["question"]
+    assert (f"改找 {instead}的累計數，兩者相減就是單季。" in asked["question"]) if instead else "累計" not in asked["question"]
+
+
+def test_nothing_is_asked_without_a_report_of_the_first_company():
+    without, other = {"code": "7907", "name": "樂意", "period": None}, {"code": "2303", "name": "聯電", "period": "2026 年前三季"}
+    assert [tw.quarter_alone(audit) for audit in (None, {"companies": []}, {"companies": [without, other]})] == [None] * 3
+
+
 def test_small_and_missing_figures_are_not_forced_into_a_comparison():
     (text,), _ = look(ticker="9958.TW")
     assert "11 月營收 12.35 億元，年增 23.5%。" in text  # Nothing was sold the month before, so there is no monthly change.

@@ -2,10 +2,13 @@ from fastapi.testclient import TestClient
 
 from research_app import brief_refine as br
 from research_app import deep_brief as db
+from research_app import tw_open_data
 from research_app.adapters import AdapterError
 from research_app.api import create_app
+from research_app.discovery import KNOWN
 from research_app.store import Store
 from test_deep_brief import Searching, brief
+from test_tw_open_data import Site
 
 GAP = dict(question="甲公司封裝營收占比是多少？", source="10-Q 附註", metric="封裝營收", period="2026 年第三季", changes="決定影響大小")
 
@@ -24,7 +27,7 @@ class Refining(Searching):
 
     def __init__(self, pages, plan=(GAP,), challenge=()):
         super().__init__(brief(thesis="初稿 [E2]"))
-        self.pages, self.plan, self.challenge, self.prompts = list(pages), plan, challenge, []
+        self.pages, self.plan, self.challenge, self.prompts, self.lookups = list(pages), plan, challenge, [], []
 
     def _generate(self, schema, instruction, data):
         self.prompts.append((schema.__name__, instruction, data))
@@ -38,6 +41,7 @@ class Refining(Searching):
     def search(self, schema, instruction, context):
         if "question" not in context:
             return super().search(schema, instruction, context)
+        self.lookups.append((instruction, context))
         found = self.pages.pop(0)
         if isinstance(found, Exception):
             raise found
@@ -97,6 +101,23 @@ def test_the_other_side_asks_too_and_does_not_repeat_what_is_already_asked(tmp_p
     quotes = {r["id"]: r["quote"] for r in engine.prompts[-1][2]["evidence"]}
     assert [quotes[i] for i in engine.prompts[-1][2]["new_evidence_ids"]] == ["封裝占營收 12%。", "封裝線稼動率 76%。"]
     assert "- 反方查核　甲公司封裝線目前的稼動率？（查到，讀了 1 份）\n  - 封裝線稼動率 76%。" in got["markdown"]
+
+
+def test_the_latest_quarter_of_a_taiwanese_company_is_always_looked_up(tmp_path, monkeypatch):
+    monkeypatch.setattr(tw_open_data, "reader", Site)
+    report, planned = [("https://issuer.test/q3", "第三季營收 1.2 兆元，毛利率 67%。", "2026 年第三季")], [("https://issuer.test/9", "封裝占營收 12%。")]
+    engine = Refining([planned, report])
+    got = ask(tmp_path, engine, ticker="2330").json()
+    first, last = got["refinement"]["questions"]
+    assert (first["side"], last["side"], last["status"]) == ("size", "quarter", "found") and last["question"].startswith("台積電（2330）2026 年第三季單季")
+    assert "- 固定追問　台積電（2330）" in got["markdown"] and engine.prompts[-1][2]["evidence"][-1]["quote"].endswith("毛利率 67%。")
+    # Only this question comes with the files at hand, the official tables left out. The planner is not told of it.
+    (plain, before), (instruction, context) = engine.lookups
+    assert "known_documents" not in before and instruction == plain + KNOWN
+    assert [row["url"] for row in context["known_documents"]] == [f"https://issuer.test/{n}" for n in (1, 2, 3)]
+    assert all("單季" not in str(data.get("asked")) for name, _, data in engine.prompts if name == "GapPlan")
+    alone = ask(tmp_path, Refining([report], plan=[]), ticker="2330").json()
+    assert alone["refinement"]["status"] == "rewritten" and [q["side"] for q in alone["refinement"]["questions"]] == ["quarter"]
 
 
 def test_either_side_alone_is_enough_to_go_on(tmp_path):
