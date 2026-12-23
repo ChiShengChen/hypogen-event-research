@@ -155,7 +155,7 @@ def refine(event, out, engine, *, live_now=True):
             return keep("failed" if broken else "nothing_found", questions=log)
         cutoff = {"as_of": datetime.now(timezone.utc)} if live_now else {}
         later = event.model_copy(update={"documents": [*event.documents, *docs], **cutoff})
-        written = deep_brief.generate(build_context(later), engine, search=out["search"], filings=out["filings"], draft=out["brief"],
+        written = deep_brief.generate(build_context(later), engine, search=out["search"], filings=out["filings"], taiwan=out["taiwan"], draft=out["brief"],
                                       new_ids={doc.id for doc in docs}, refinement={"status": "rewritten", "reason": REASONS["rewritten"], "questions": log})
     except AdapterError as exc:
         # The draft is already complete; a failed second pass must not cost the reader the first.

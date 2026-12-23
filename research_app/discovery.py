@@ -33,6 +33,15 @@ class OpenSearchPass(SearchPass):
     sources: list[OpenCandidate] = Field(max_length=5)
 
 
+class TaiwanCompany(Schema):
+    code: Nonempty
+    name: Nonempty
+
+
+class FirstSearchPass(OpenSearchPass):
+    taiwan_companies: list[TaiwanCompany] = Field(max_length=4)  # Whose official figures ``tw_open_data`` looks up.
+
+
 class AnswerSearchPass(OpenSearchPass):
     answer: Nonempty | None  # What the sources say to the question; None when they give nothing it asks for.
     complete: bool  # Whether that is everything the question asks for.
@@ -55,6 +64,10 @@ READING = ("A listing, news index or notice page that only links to a document i
            "date. A title that only names the subject, such as second quarter results or a notice regarding a large order, "
            "states none. Set headline to null then, and for every source you read. When the document's own address is unknown "
            "or outside the allowed domains, give the page that shows its title. ")
+TAIWAN = ("In taiwan_companies list up to four companies whose shares trade in Taiwan, whether listed, over the counter or on "
+          "the emerging board, and whose revenue or costs this event would change, the announcing company first, each with its "
+          "four-digit stock code and its short Chinese name. A program looks up their monthly revenue and share count, so "
+          "do not search for a code alone, and give only codes you saw or are sure of. Leave the list empty when there are none. ")
 ANSWER = ("Answer from the document itself. " + READING + "Also list what you read that settles nothing but "
           "has figures the writer can measure the event against, such as the whole company's revenue, profit, cash or debt, "
           "or an earlier period, and put those figures in its summary. In answer give the figures and facts the question "
@@ -108,7 +121,8 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
     An ``undated`` search also separates what was read from what is only known to exist: a listing
     page or a file that would not open goes to ``unread`` in the round's log. It is evidence only for
     a fact that its title states, and its text then opens with ``TITLE_ONLY``. For a ``question`` the
-    log also has ``answer``, what the admitted documents say to it, and ``complete``.
+    log also has ``answer``, what the admitted documents say to it, and ``complete``. Without one it has
+    ``taiwan_companies``, the Taiwanese companies that the event concerns.
     """
     if live_now and event.search_mode != "live":
         raise ValueError("浮動截止時間僅限公開即時事件")
@@ -206,7 +220,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
 
         tasks.append(("industry_checks", SEARCH))
     if undated:
-        tasks = [(name, f"{task} {READING if question is None else ANSWER}") for name, task in tasks]
+        tasks = [(name, f"{task} {READING + TAIWAN if question is None else ANSWER}") for name, task in tasks]
     gaps = []
     supplemented = set()
     for stage, task in tasks:
@@ -240,7 +254,7 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
                if stage == "follow_up" and linkage else {}),
         }
         try:
-            form = SearchPass if not undated else OpenSearchPass if question is None else AnswerSearchPass
+            form = SearchPass if not undated else FirstSearchPass if question is None else AnswerSearchPass
             result, trace = adapter.search(form, instruction + task, search_context)
         except AdapterError:
             if keep_partial and sources:
@@ -308,5 +322,6 @@ def collect(event, adapter, *, question=None, unanswered=(), parent_evidence=(),
         gaps = result.gaps
         log.append({"stage": stage, "web_actions": len(trace), **counts, "accepted_evidence_ids": accepted_ids,
                     **({"unread": unread} if undated else {}),
-                    **({"answer": result.answer, "complete": result.complete} if undated and question is not None else {})})
+                    **({} if not undated else {"answer": result.answer, "complete": result.complete} if question is not None else
+                       {"taiwan_companies": [row.model_dump() for row in result.taiwan_companies]})})
     return sources, {"version": DISCOVERY_VERSION, "mode": event.search_mode, "rounds": log}
