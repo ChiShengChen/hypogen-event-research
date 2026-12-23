@@ -248,9 +248,10 @@ def markdown(out):
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
         page += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
     if taiwan := out.get("taiwan"):
-        rows = [f"{r['name']} {r['code']}，" + (f"營收到 {r['month']}" if r["month"] else "沒有取得月營收") for r in taiwan["companies"]]
+        rows = [f"{r['name']} {r['code']}，" + (f"營收到 {r['month']}" if r["month"] else "沒有取得月營收") + "，"
+                + (f"損益到 {r['period']}" if r["period"] else "沒有最近一期損益") for r in taiwan["companies"]]
         detail = "；".join(rows + ([taiwan["problem"]] if "problem" in taiwan else []))
-        page += [f"台灣月營收與股數　{taiwan['reason']}" + (f"（{detail}）" if detail else ""), ""]
+        page += [f"台灣公司公開資料　{taiwan['reason']}" + (f"（{detail}）" if detail else ""), ""]
     if refinement:
         page += [f"缺口補查　{refinement['reason']}{_tally(refinement['questions'])}", ""]
     proof = out.get("proofread")
