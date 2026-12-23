@@ -5,7 +5,9 @@ const DOUBTS = {
   no_source: "引用了，但沒有列出來源：",
   not_searched: "來源網址沒有出現在這次的搜尋紀錄，請先打開確認：",
 };
-let timer, sources = new Map();
+const OUTCOMES = { supports: "支持主假說", against: "不利主假說", other: "看法要調整", none: "沒碰到門檻", unsure: "待確認", lost: "查不到", waiting: "還沒到期" };
+const SIGNS = { ">=": "≥", ">": ">", "<=": "≤", "<": "<" };
+let timer, shown, sources = new Map();
 
 function el(tag, cls, ...children) {
   const node = document.createElement(tag);
@@ -134,11 +136,33 @@ async function ask(request) {
   location.hash = row.id;
 }
 
+const counted = (count, keys) => keys.filter(key => count[key]).map(key => OUTCOMES[key] + " " + count[key]).join("、");
+function progress(count) {
+  const known = counted(count, ["supports", "against", "other", "none", "unsure", "lost"]);
+  const next = count.next && (known ? "" : `${count.waiting} 個查核點`) + `${known ? "、" : "，"}下一個 ${count.next.on}`;
+  return known + (next || "") || "沒有可以對答案的查核點";
+}
+function totals(briefs) {
+  const noted = briefs.filter(row => row.checks), sum = {};
+  for (const { checks } of noted) for (const key in OUTCOMES) sum[key] = (sum[key] || 0) + checks[key];
+  const next = noted.filter(row => row.checks.next).sort((a, b) => a.checks.next.on < b.checks.next.on ? -1 : 1).slice(0, 5);
+  if (!counted(sum, Object.keys(OUTCOMES))) return [];
+  return [el("h2", "", "對答案"), el("p", "", counted(sum, ["supports", "against", "other", "none"]) || "還沒有到期的查核點。"),
+    ...(counted(sum, ["unsure", "lost"]) ? [el("p", "muted", counted(sum, ["unsure", "lost"]))] : []),
+    ...(next.length ? [el("p", "muted", "接下來"), el("ul", "next", ...next.map(row => {
+      const node = el("a", "", row.checks.next.what);
+      node.href = "#" + row.id;
+      return el("li", "", el("small", "", row.checks.next.on + "　"), node);
+    }))] : [])];
+}
+
 async function home() {
   const { briefs } = await call("/briefs");
+  $("totals").replaceChildren(...totals(briefs));
   $("list").replaceChildren(...briefs.map(row => {
     const node = el("a", "", el("strong", "", row.title),
-      el("small", "", time(row.created_at) + "　"), el("small", row.status, STATUS[row.status] + (row.status === "running" ? "，" + minutes(row.created_at) : "")));
+      el("small", "", time(row.created_at) + "　"), el("small", row.status, STATUS[row.status] + (row.status === "running" ? "，" + minutes(row.created_at) : "")),
+      ...(row.checks ? [el("small", "", "　" + progress(row.checks))] : []));
     node.href = "#" + row.id;
     return el("li", "", node);
   }));
@@ -165,9 +189,48 @@ function given(row) {
   return el("details", "", el("summary", "", "你給的公告"), ...(text ? [el("p", "", text)] : []),
     ...(url ? [el("p", "", link(url, url))] : []), ...(ticker ? [el("p", "", "股票代號 " + ticker)] : []));
 }
+function check(row) {
+  const amount = value => value.toLocaleString("en-US", { maximumFractionDigits: 4 }) + (row.unit.startsWith("%") ? "" : " ") + row.unit;
+  const branches = row.branches.map(branch => el("li", branch.met ? "met" : "",
+    row.unit !== "是否" ? SIGNS[branch.op] + " " + amount(branch.value) : branch.op.startsWith(">") ? "發生" : "沒發生", "：", el("span", branch.effect, OUTCOMES[branch.effect]),
+    branch.then && !branch.then.includes(OUTCOMES[branch.effect]) ? "，" + branch.then : ""));
+  const result = row.settled_on ? [el("p", "", "實際 ", el("b", "", row.unit !== "是否" ? amount(row.value) : row.value ? "發生" : "沒發生"), "，",
+    el("b", row.doubts.length ? "unsure" : row.status, OUTCOMES[row.status]), "。" + row.said + "　", row.url ? link(row.url, host(row.url) + " ↗") : ""),
+    ...row.doubts.map(doubt => el("p", "note", "待確認：" + doubt + "。"))] : [];
+  return el("li", "", el("b", "", row.what), el("br"),
+    el("small", "", row.settled_on ? row.settled_on + " 查到" : row.status === "lost" ? "查了幾次都查不到"
+      : row.not_seen_on ? `${row.not_seen_on} 還沒看到發生，${row.next_try} 再確認一次` : `${row.next_try} 查，${row.where}`), ...result, el("ul", "", ...branches),
+    el("details", "", el("summary", "", "假說原句"), ...[...new Set(row.branches.map(branch => (branch.quote || "").replace(/^\s*[-*+]\s+|^[\s|]+|[\s|]+$/g, "").replace(/\s*\|\s*/g, "　")))].filter(Boolean).map(quote => el("p", "muted", ...inline(quote)))));
+}
+function checks(row) {
+  const state = row.checks, box = el("details", "checks");
+  const now = new Date().toLocaleDateString("sv-SE"), due = state?.checks.some(one => one.status === "waiting" && one.next_try <= now);
+  const go = text => button(text, async event => {
+    event.target.disabled = true;
+    try { await call(`/briefs/${row.id}/checks`, {}); setTimeout(show, 1000); } catch (error) { $("status").textContent = error.message; event.target.disabled = false; }
+  });
+  const words = !state ? "還沒整理查核點" : state.doing === "noting" ? "正在整理查核點……" : state.doing ? "正在查到期的數字……" : progress(count(state));
+  box.append(el("summary", "", "對答案：" + words));
+  if (state?.error) box.append(el("p", "note", "沒有做完：" + state.error));
+  if (!state?.doing && (!state?.checks.length || due)) box.append(el("div", "tools", go(due ? "現在查到期的數字" : "整理查核點")));
+  if (state?.checks.length) box.append(el("p", "muted", "門檻是從假說整理出來的，偶爾會整理錯，可以點「假說原句」核對。到期後由模型上網查實際數字，支不支持由程式比大小。"), el("ul", "", ...[...state.checks].sort((a, b) => Boolean(b.settled_on) - Boolean(a.settled_on)).map(check)));
+  return box;
+}
+function count(state) {
+  const sum = Object.fromEntries(Object.keys(OUTCOMES).map(key => [key, 0]));
+  for (const one of state.checks) sum[one.doubts?.length ? "unsure" : one.status]++;
+  const next = state.checks.filter(one => one.status === "waiting").map(one => one.next_try).sort()[0];
+  return { ...sum, next: next && { on: next } };
+}
 async function brief(id) {
   const row = await call("/briefs/" + id);
   if (location.hash.slice(1) !== id) return false;
+  if (shown === id) {  // Only what is still going on is drawn again, so that the reader keeps the place.
+    const old = document.querySelector(".checks"), box = checks(row);
+    box.open = old.open;
+    old.replaceWith(box);
+    return Boolean(row.checks?.doing);
+  }
   document.title = row.title + " · Hypogen";
   if (row.status !== "done") {
     $("brief").replaceChildren(el("h1", "", row.title), row.status === "running"
@@ -184,14 +247,15 @@ async function brief(id) {
     .map(([key, words]) => el("p", "note", words, ...row.doubts[key].map(cite)));
   $("brief").replaceChildren(title || el("h1", "", row.title), el("p", "muted", meta),
     el("div", "tools", button("下載 Markdown", () => save(row)), again(row)), ...doubts,
-    ...row.notes.map(note => el("p", "muted", note)),
+    ...row.notes.map(note => el("p", "muted", note)), checks(row),
     el("details", "toc", el("summary", "", "目錄"), el("ol", "", ...parts.map(part =>
       el("li", "", button(part.textContent, () => part.scrollIntoView({ behavior: "smooth" })))))),
     text,
     el("h2", "", `資料來源（${sources.size}）`), el("ul", "sources", ...[...row.official, ...row.sources].map(source => el("li", "", ...described(source)))),
     ...(row.unread.length ? [el("h2", "", "沒有讀到內容的文件"), el("ul", "sources", ...row.unread.map(file => el("li", "", link(file.url, host(file.url) + " ↗"), el("p", "", file.what))))] : []),
     given(row));
-  return false;
+  shown = id;
+  return Boolean(row.checks?.doing);
 }
 
 async function show() {
@@ -228,6 +292,7 @@ $("peek-close").addEventListener("click", unpeek);
 addEventListener("keydown", event => { if (event.key === "Escape") unpeek(); });
 addEventListener("hashchange", () => {
   unpeek();
+  shown = null;
   $("brief").replaceChildren();
   document.title = "長篇假說 · Hypogen";
   scrollTo(0, 0);

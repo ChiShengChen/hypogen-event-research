@@ -35,11 +35,22 @@ form .go{margin-top:14px}
 #list a:hover strong{text-decoration:underline;text-underline-offset:3px}
 #list strong{display:block;line-height:1.5}
 .running{color:#8a5a00}
-.failed,.interrupted{color:#a22532}
+.failed,.interrupted,.against{color:#a22532}
+.supports{color:#17634d}
+.unsure,.other{color:#8a5a00}
+.next{list-style:none;padding:0}
+.next li{margin-top:4px}
 
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 #brief details{margin-top:16px;border:1px solid #dce3db;border-radius:12px;background:#fff;padding:10px 16px}
 summary{cursor:pointer;font-weight:650;font-size:.95rem}
+.checks>ul{list-style:none;padding:0}
+.checks>ul>li{border-top:1px solid #e6ece6;margin-top:12px;padding-top:12px}
+.checks ul ul{padding-left:1.2em;font-size:.94rem;margin-top:6px}
+.checks .met{font-weight:650}
+.checks .met::marker{content:"✓ "}
+#brief .checks details{margin-top:6px;border:0;padding:0}
+.checks details summary{font-weight:400;font-size:.88rem;color:#5b6b62}
 .toc ol{list-style:none;padding:0;margin-top:6px}
 .toc button{border:0;background:none;padding:5px 0;text-align:left;color:#17634d}
 .text{margin-top:22px}

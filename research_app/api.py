@@ -1,7 +1,9 @@
 import os
+from contextlib import asynccontextmanager
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
+from threading import Event as Signal, Thread
 from typing import Annotated, Literal
 
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
@@ -11,7 +13,7 @@ from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from . import analyst_followup
 from . import news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api, news_v19_api
-from . import analyst_core, analyst_coverage, analyst_export, analyst_note, briefs, coverage_export, driver_lab, tw_workbench
+from . import analyst_core, analyst_coverage, analyst_export, analyst_note, brief_checks, briefs, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
 from .hypothesis_automation import AutomationConflict, AutomationRequest, execute_run, get_run, start_run
@@ -96,7 +98,16 @@ def apply_search_defaults(event):
 
 
 def create_app(store=None, adapter=None):
-    app = FastAPI(title="事件驅動交易假說研究系統")
+    @asynccontextmanager
+    async def lifespan(app):
+        """While the service runs, look up what the saved briefs said would be known by now."""
+        stop = Signal()
+        if os.getenv("RESEARCH_AUTO_CHECKS", "on") != "off" and os.getenv("RESEARCH_MODE") == "codex":
+            Thread(target=brief_checks.watch, args=(storage, generator, stop), daemon=True).start()
+        yield
+        stop.set()
+
+    app = FastAPI(title="事件驅動交易假說研究系統", lifespan=lifespan)
     app.mount("/workbench-assets", StaticFiles(directory=PACKAGE / "web"), name="workbench-assets")
 
     def storage():
@@ -216,6 +227,13 @@ def create_app(store=None, adapter=None):
     @app.get("/briefs/{id}")
     def read_brief(id: str, db=Depends(storage)):
         return briefs.read(db, id)
+
+    @app.post("/briefs/{id}/checks", status_code=202)
+    def check_brief(id: str, background: BackgroundTasks, db=Depends(storage), engine=Depends(generator)):
+        """Note what the brief says to look at later if that has not been done, or look up what is due by now."""
+        row = briefs.read(db, id)
+        background.add_task(briefs.follow_up, db, id, engine)
+        return row
 
     @app.post("/events/deep", deprecated=True)
     def deep_create(payload: DeepInput, engine=Depends(generator)):

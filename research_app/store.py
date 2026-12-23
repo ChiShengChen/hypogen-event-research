@@ -106,6 +106,9 @@ class Store:
                     id TEXT PRIMARY KEY, created_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
                     title TEXT NOT NULL, error TEXT, request TEXT NOT NULL, lease_until REAL NOT NULL, answer TEXT
                 );
+                CREATE TABLE IF NOT EXISTS brief_checks (
+                    brief_id TEXT PRIMARY KEY REFERENCES briefs(id), next_try TEXT, lease_until REAL NOT NULL, state TEXT NOT NULL
+                );
             """)
             # Existing reports have no trusted insertion time. Never backdate them to report.as_of.
             db.execute(
