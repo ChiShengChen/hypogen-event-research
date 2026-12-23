@@ -1,0 +1,1948 @@
+{
+ "Y01": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "代表染整移出或收入推估有誤。",
+      "value": 1300.0
+     }
+    ],
+    "due": "2027-02-10",
+    "next_try": "2027-02-10",
+    "quote": "超過1,300萬元且無建案→染整移出或收入推估有誤",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "強盛新（1463）2027年1月合併營收（不含建案認列）",
+    "where": "公開資訊觀測站 月營收申報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "轉向價金與損益大幅偏離的劇本D。",
+      "value": 1000.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "減損超過1,000萬元→劇本D",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "強盛新（1463）2026年年報中與強盛染整相關的減損金額",
+    "where": "公開資訊觀測站 強盛新2026年年報（停業單位、待出售資產）"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持主假說（虧損代工換成房東收益）。",
+      "value": 2400.0
+     },
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "否定主假說。",
+      "value": 2000.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "宜盛營收≥2,400萬且扣建案營業利益>0支持H；≤2,000萬或仍虧則否定",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "宜盛資產管理（強盛新 1463 子公司）2027年第1季營收（租賃收入）",
+    "where": "公開資訊觀測站 強盛新2027年第1季財報（分部資訊）"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "支持主假說，本業轉正。",
+      "value": 0.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "否定主假說。",
+      "value": 0.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "宜盛營收≥2,400萬且扣建案營業利益>0支持H；≤2,000萬或仍虧則否定",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "強盛新（1463）2027年第1季扣除建案損益後的營業利益",
+    "where": "公開資訊觀測站 強盛新2027年第1季財報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "改以建案與轉投資主導的劇本C為主軸。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "單季建案營收超過1億元→以劇本C為主軸",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "強盛新（1463）2027年第1季建案營收",
+    "where": "公開資訊觀測站 強盛新2027年第1季財報、重大訊息與法說"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "推翻主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-05-16",
+    "next_try": "2027-05-16",
+    "quote": "出現對染整的保證、借款、虧損補貼或買回條款",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-05-15，強盛新（1463）是否公告或在財報揭露對強盛染整的保證、借款、虧損補貼或買回條款",
+    "where": "公開資訊觀測站 重大訊息與2027年第1季財報附註"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 2
+ },
+ "Y02": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "視為價量轉弱訊號。",
+      "value": 50.0
+     }
+    ],
+    "due": "2027-02-10",
+    "next_try": "2027-02-10",
+    "quote": "連兩月低於 50 億元：價量轉弱訊號",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "台玻（1802）2026年12月與2027年1月合併營收兩個月中較高的那一個月",
+    "where": "公開資訊觀測站月營收"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "下修既有玻纖事業的看法。",
+      "value": 35.0
+     },
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "偏向劇本A。",
+      "value": 45.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "低於 35%：下修既有事業；高於 45%：偏劇本 A",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "台玻（1802）2026年全年玻纖部門營業利益率",
+    "where": "年報部門資訊、法說會"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "融資風險升高。",
+      "value": 50.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "營業現金流／營業利益持續低於 50%，或負債比超過 50%：融資風險升高",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "台玻（1802）2026年第4季與2027年第1季的營業現金流除以營業利益，兩期中較高的那一期",
+    "where": "季報現金流量表與損益表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "投產時程視為延後。",
+      "value": 1.0
+     },
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "蚌埠按期開工支持主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "2027/6 前未見主體施工：投產延後",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-06-30，台玻蚌埠（台嘉）冷修擴充工程是否已見主體施工",
+    "where": "公司公告、蚌埠當地政府與媒體"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "看法轉向劇本B（供給潮先到）。",
+      "value": 4.5
+     },
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "看法轉向劇本A（缺貨延續到投產之後）。",
+      "value": 6.0
+     }
+    ],
+    "due": "2027-12-10",
+    "next_try": "2027-12-10",
+    "quote": "低於 4.5 元人民幣：轉向劇本 B；2027 下半年仍高於 6 元：轉向 A",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "元人民幣",
+    "what": "中國7628電子布2027年7月至12月各月初調價後報價中的最低價",
+    "where": "卓創等報價、財聯社"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "以一般電子布為主、2028下半年後才進損益的主假說被推翻。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "推翻：蚌埠改做高階紗布並取得認證；或台灣部分提早於 2027 年放量且占本案效益過半。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-12-31，台玻（1802）蚌埠廠是否改做高階玻纖紗布並取得客戶認證，或台玻台灣窯爐增建部分是否已在2027年放量且占整個兩岸擴建案效益過半（任一發生即記1）",
+    "where": "公開資訊觀測站公告、台玻法說會與年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "轉向劇本C（建得起來、織不出或認證不過）。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "2027 年底仍無涵蓋多數布產能的到貨安排：劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-12-31，台玻是否已有涵蓋蚌埠多數布產能的織布機到貨安排",
+    "where": "法說會問答、財報預付設備款"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 1
+ },
+ "Y03": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "代表積亞缺錢壓力緩解。",
+      "value": 4.0
+     }
+    ],
+    "due": "2027-01-10",
+    "next_try": "2027-01-10",
+    "quote": "餘額增加或限額放寬：缺錢升高；降到 4 億以下：緩解",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "台亞對積亞的資金貸與餘額（最新月申報或重大訊息）",
+    "where": "公開資訊觀測站資金貸與每月申報與重大訊息"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "需求回升的劇本 A 降權。",
+      "value": 4.5
+     }
+    ],
+    "due": "2027-02-10",
+    "next_try": "2027-02-10",
+    "quote": "連兩月低於 4.5 億：劇本 A 降權",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "台亞（2340）2026 年 12 月與 2027 年 1 月合併營收兩期中較高的那一期",
+    "where": "公開資訊觀測站月營收公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "處分利益明顯高於底價下緣情境。",
+      "value": 2.2
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "≥2.2 億：利益明顯高於下緣；6 月底仍無：轉向劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "積亞出售苗栗縣竹南鎮廣源段 1211-2 地號土地的簽約成交總價",
+    "where": "公開資訊觀測站重大訊息（台亞 2340）"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "轉向資金壓力升高、減損或稀釋的劇本 B。",
+      "value": 1.8
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "減損 >1.8 億：轉向 B；積亞營業現金流轉正：推翻主假說",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "積亞 2026 年度認列的資產減損金額",
+    "where": "台亞 2026 年報、合併財報附註"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<=",
+      "then": "轉向賣不掉或拖延的劇本 C。",
+      "value": 0.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "≥2.2 億：利益明顯高於下緣；6 月底仍無：轉向劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "積亞是否在 2027-06-30 前公告簽約出售竹南鎮廣源段 1211-2 地號土地",
+    "where": "公開資訊觀測站重大訊息（台亞 2340）"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "若同時足額募足，推翻資金壓力劇本 B；折價或不足額則支持 B。",
+      "value": 30.0
+     }
+    ],
+    "due": "2027-12-31",
+    "next_try": "2027-12-31",
+    "quote": "足額且 ≥30 元：推翻 B；折價或不足額：支持 B",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "元",
+    "what": "積亞 2027 年內現金增資的每股發行價格",
+    "where": "公開資訊觀測站重大訊息（台亞 2340）"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持過渡資金的判斷。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "積亞再公告現增、借款或處分資產",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "積亞（台亞子公司）是否在 2027-12-31 前公告新的現金增資、引資、借款或處分資產（不含 2026-12-18 已公告的竹南土地處分與母公司續貸）",
+    "where": "公開資訊觀測站重大訊息（台亞 2340）"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 1
+ },
+ "Y04": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "劇本 C（價格與景氣下修）權重上升。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-02-01",
+    "next_try": "2027-02-01",
+    "quote": "| CoWoS 與晶圓廠支出 | 台積電法說 | 2027-01 中（背景） | 資本支出指引低於今年→劇本 C 權重上升 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "台積電在 2027 年 1 月法說給出的 2027 年資本支出指引是否低於 2026 年實際資本支出（截至 2027-01-31）",
+    "where": "台積電法說會資料"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "完工晚於 2029 年，營收時點後移。",
+      "value": 2029.0
+     }
+    ],
+    "due": "2027-03-01",
+    "next_try": "2027-03-01",
+    "quote": "| 地點、樓地板面積、完工日 | 彰化縣建照資料、公司法說、年報 | 2027 年 3–4 月年報（背景時程） | 非花壇→改寫備援敘事；完工晚於 2029→營收時點後移 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "年",
+    "what": "家登（3680）2026-11-11 董事會通過的 14.23 億元自地委建案，公司或建照資料所載的預計完工年份",
+    "where": "彰化縣建照資料、家登法說、年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "總額超過 25 億元則偏向劇本 A（產能解鎖）。",
+      "value": 25.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "| 花壇總投資與設備額 | 3 月法說、董事會重訊 | 約 2027-03 | 總額超過 25 億→偏向劇本 A；只有土建→偏向 B |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "家登（3680）花壇廠總投資額（土建加設備）",
+    "where": "家登法說、董事會重大訊息"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "重新評估資金面判斷。",
+      "value": 60.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "| 負債比與可轉債轉換 | 財報 | 每季 | 負債比超過 60% 或再募資→重估 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "家登（3680）2026 年底合併負債占資產比率",
+    "where": "公開資訊觀測站 2026 年財報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "若非花壇，改寫中部備援敘事。",
+      "value": 0.0
+     }
+    ],
+    "due": "2027-05-01",
+    "next_try": "2027-05-01",
+    "quote": "| 地點、樓地板面積、完工日 | 彰化縣建照資料、公司法說、年報 | 2027 年 3–4 月年報（背景時程） | 非花壇→改寫備援敘事；完工晚於 2029→營收時點後移 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "家登（3680）2026-11-11 董事會通過、營造費 14.23 億元的自地委建案，截至 2027-04-30 揭露的地點是否為彰化花壇",
+    "where": "彰化縣建照資料、家登法說、年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "連兩季低於 40% 則轉向劇本 C（價格與景氣下修）。",
+      "value": 40.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "| 毛利率 | 財報 | 每季 | 連兩季低於 40%→劇本 C |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "家登（3680）2026 年第四季與 2027 年第一季合併毛利率，兩期中較高的那一期",
+    "where": "公開資訊觀測站財報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "成長敘事降級。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-07-10",
+    "next_try": "2027-07-10",
+    "quote": "| 月營收 | 公開資訊觀測站 | 每月 10 日前（背景） | 2027 上半年年增低於 10%→成長敘事降級 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "家登（3680）2027 年 1–6 月累計合併營收年增率",
+    "where": "公開資訊觀測站月營收"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "公司稱 2027 年就大量貢獻，即推翻主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "推翻訊號：公司稱 2027 年就大量貢獻；或完工後只作倉儲；或工程停滯超過兩季。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "家登（3680）是否於 2027-12-31 前公開表示 14.23 億元建廠案（花壇大樓）在 2027 年就大量貢獻營收",
+    "where": "家登法說、重大訊息、新聞"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 0
+ },
+ "Y05": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "支持會計與資本配置劇本（權益縮水）。",
+      "value": 3.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "2026 年報出現「共同控制」「重編」、資本公積或保留盈餘減少約 3–4 億元",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "崑鼎 2026 年度財報中，因向中鼎取得榮鼎股權而減少的資本公積與保留盈餘合計金額",
+    "where": "崑鼎 2026 年度財報附註與權益變動表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "看好，偏向營運上行劇本。",
+      "value": 9500.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": ">9,500 萬→看好",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "榮鼎綠能 2027 年第一季單季淨利",
+    "where": "崑鼎 2027 年第一季財報轉投資附表或長榮鋼附表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "連兩季偏低則看壞。",
+      "value": 5000.0
+     }
+    ],
+    "due": "2027-08-14",
+    "next_try": "2027-08-14",
+    "quote": "單季 <5,000 萬連兩季→看壞",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬元",
+    "what": "榮鼎綠能 2027 年第一季與第二季單季淨利，兩期中較高的那一期",
+    "where": "崑鼎 2027 年第一、二季財報轉投資附表或長榮鋼附表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "支持集團資產調度開端的劇本。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-12-23",
+    "next_try": "2027-12-23",
+    "quote": "**支持**：12 個月內再有向中鼎取得股權或資產的公告",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "崑鼎是否在 2027-12-22 前再公告向中鼎取得股權或資產",
+    "where": "公開資訊觀測站崑鼎重大訊息"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "營收會改變，主假說失效。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "或崑鼎取得控制力而併表（那營收會變，主假說失效）",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "崑鼎是否在 2027-12-31 前取得榮鼎綠能控制力並將其併入合併報表",
+    "where": "公開資訊觀測站崑鼎重大訊息與財報附註"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "主假說被推翻。",
+      "value": 2.0
+     }
+    ],
+    "due": "2028-03-31",
+    "next_try": "2028-03-31",
+    "quote": "**推翻**：榮鼎全年淨利低於 2 億元",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "榮鼎綠能 2027 年全年本期淨利",
+    "where": "崑鼎（6803）2027 年度財報轉投資附表或長榮鋼附表（公開資訊觀測站）"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 2
+ },
+ "Y06": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "才符合公司2026年營收年增11%的說法，影響對管理層數字的折扣。",
+      "value": 3.39
+     }
+    ],
+    "due": "2027-01-10",
+    "next_try": "2027-01-10",
+    "quote": "≥3.39 億才符合 +11%",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "茂生農經（1240）2026年12月合併營收",
+    "where": "公開資訊觀測站 月營收"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "供給增加，屬景氣反轉的風險訊號。",
+      "value": 5.0
+     }
+    ],
+    "due": "2027-01-31",
+    "next_try": "2027-01-31",
+    "quote": "全國在養年增 >5%",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "台灣全國毛豬在養頭數年增率（2026年11月底養豬頭數調查）",
+    "where": "農業部養豬頭數調查"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "列為改變看法的訊號，反映舉債投入的規模。",
+      "value": 2.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "借款增加 >2 億；養殖部門利潤率",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "茂生農經（1240）2026年年報所示借款較前一年度增加金額",
+    "where": "公開資訊觀測站 茂生2026年年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持2027年貢獻有限、2028年起接近滿載的主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "管理層稱 2028 才滿載",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-03-31，茂生農經（1240）管理層是否表示本次畜牧場案2028年才滿載",
+    "where": "茂生法說、櫃買中心、重大訊息"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "看法轉負面。",
+      "value": 85.0
+     },
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "若成本穩定，看法轉正面。",
+      "value": 100.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "季均 <85 元轉負面；>100 元且成本穩轉正面",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "元/公斤",
+    "what": "台灣毛豬拍賣2027年第1季季均價",
+    "where": "中央畜產會、肉品市場行情"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "支持買到現成營運場、快速放量的劇本A。",
+      "value": 16.0
+     }
+    ],
+    "due": "2027-08-14",
+    "next_try": "2027-08-14",
+    "quote": "養殖占比從 13% 升到 16% 以上",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "茂生農經（1240）2027年上半年畜禽養殖營收占合併營收比重",
+    "where": "公開資訊觀測站 茂生2027年第2季財報、法說"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持分期建置、慢熱的主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-08-15",
+    "next_try": "2027-08-15",
+    "quote": "**支持**：公告分期付款；固定資產與預付款逐季增加",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-08-14，茂生農經（1240）固定資產與預付款是否在2027年第1季與第2季財報逐季增加",
+    "where": "公開資訊觀測站 茂生2027年第1、2季財報"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 1
+ },
+ "Y07": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "若NGK同時提及受影響，看法轉向劇本D（稀土斷供）。",
+      "value": 20.0
+     }
+    ],
+    "due": "2027-04-20",
+    "next_try": "2027-04-20",
+    "quote": "連續兩季維持去年量的 20% 以下且公司提及影響→劇本D",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "中國對日本氧化釔出口量占前一年同季的比率，2026年第4季與2027年第1季兩季中較高的那一季",
+    "where": "中國海關、日本貿易統計"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "主假說的推翻訊號出現。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-04-30",
+    "next_try": "2027-04-30",
+    "quote": "SPE 半年營收較前一半年下滑逾 10%",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "NGK（5333）FY2026下半年（2026年10月至2027年3月）SPE營收相對FY2026上半年的下滑幅度（成長則記負值）",
+    "where": "NGK IR 決算資料"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "視為需求警訊。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-06-30",
+    "next_try": "2027-06-30",
+    "quote": "DS 接單/營收 <1.0 警訊",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "倍",
+    "what": "NGK（5333）FY2026數位社會（DS）部門接單額除以營收",
+    "where": "有價證券報告書"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "需求前景看法下修。",
+      "value": 2200.0
+     }
+    ],
+    "due": "2027-07-15",
+    "next_try": "2027-07-15",
+    "quote": "2028 WFE 低於 2,200億美元（較現值約−8%）",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億美元",
+    "what": "SEMI 2027年年中預測中的2028年全球晶圓廠設備（WFE）金額",
+    "where": "SEMI 新聞稿"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "主假說的推翻訊號出現。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "石川時程延後或金額縮減",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-12-31，NGK是否公告石川（能美）感受器新廠時程延後或投資金額縮減",
+    "where": "NGK 公司公告"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 3
+ },
+ "Y08": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<=",
+      "then": "若磁材許可同時受阻，下修毛利假設。",
+      "value": 0.0
+     }
+    ],
+    "due": "2027-01-11",
+    "next_try": "2027-01-11",
+    "quote": "| 中國稀土管制 | 中國商務部公告 | 2027-01-10 前後 [E14] | 暫停未延且磁材許可受阻 → 毛利假設下修 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "中國是否在 2027-01-10 前宣布延長 2025 年稀土相關管制措施的暫停期",
+    "where": "中國商務部公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "本案經濟性轉為負面。",
+      "value": 100.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "專用投資 >100 億 → 本案經濟性轉負面",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億韓元",
+    "what": "지엠비코리아（013870）為供應한국지엠電動水泵所揭露的專用投資金額（截至 2026 年度事業報告書）",
+    "where": "DART 2026 事業報告書"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "資金越緊的劇本 C 權重上升。",
+      "value": 2.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "單季營益率連兩季 <2% → 劇本 C 權重上升",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "지엠비코리아（013870）2026 年第三季與第四季合併營業利益率兩期中較高的那一期",
+    "where": "DART 季報與事業報告書"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">",
+      "then": "若短期借款占比同時仍逾 90%，轉向資金越緊的劇本 C。",
+      "value": 2500.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "短期占比仍 >90% 且總借款 >2,500 億 → 劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億韓元",
+    "what": "지엠비코리아（013870）2026 年底合併總借款",
+    "where": "DART 2026 事業報告書財務附註"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持主假說；若車型含引擎，轉向量能延續或追加的劇本 A。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-10-01",
+    "next_try": "2027-10-01",
+    "quote": "GM 在 2027Q3 前確定韓國下一代車型 [E17][E18]",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "GM 是否在 2027-09-30 前正式確定韓國工廠下一代車型（9BXX-2 等）的生產配置",
+    "where": "GM 韓國新聞稿、勞資協議、KDB 公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<=",
+      "then": "延後超過 2027 年底則轉向韓國生產縮水或延後的劇本 B。",
+      "value": 0.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "確定且含引擎 → 劇本 A；延後超過 2027 年底 → 劇本 B",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "GM 韓國下一代車型配置是否在 2027-12-31 前確定",
+    "where": "GM 韓國新聞稿、勞資協議、KDB 公告"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 2
+ },
+ "Y09": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "主假說失敗。",
+      "value": 320.0
+     },
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "偏向劇本 B（打開新市場）。",
+      "value": 400.0
+     }
+    ],
+    "due": "2027-03-17",
+    "next_try": "2027-03-17",
+    "quote": "| 2026 初步數字與 2027 指引 | EQS | 約 2027 年 3 月（去年 3 月 17 日 [E18]） | 營收指引 ≥400 萬偏劇本 B；<320 萬則主假說失敗 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬歐元",
+    "what": "artec technologies（A6T）公布的 2027 年全年營收指引",
+    "where": "EQS 公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "3 月底仍無預付款則轉向劇本 A（再延期或卡關）。",
+      "value": 0.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "| 預付款是否到帳、金額 | EQS 公告、直接問 IR | 2027 年 1–2 月 | 3 月底仍無 → 轉向劇本 A；低於訂單 30% → 提高劇本 C 權重 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "artec technologies（A6T）是否於 2027-03-31 前收到中東 XENTAURIX 訂單的預付款",
+    "where": "EQS 公告、公司 IR"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "提高劇本 C（接得到、賺不到、缺錢）權重。",
+      "value": 30.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "| 預付款是否到帳、金額 | EQS 公告、直接問 IR | 2027 年 1–2 月 | 3 月底仍無 → 轉向劇本 A；低於訂單 30% → 提高劇本 C 權重 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "artec technologies（A6T）中東 XENTAURIX 訂單實收預付款占訂單金額的比例",
+    "where": "EQS 公告、公司 IR"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "下修 BOS 訂單假設。",
+      "value": 50.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "| BOS 訂單簽約 | EQS 公告 | 2027 年 Q1 | 3 月底累計不足 50 萬 → 下修 BOS 假設 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬歐元",
+    "what": "artec technologies（A6T）截至 2027-03-31 公告簽約的 BOS（公共安全機關）訂單累計金額（2027 年初起預期的訂單）",
+    "where": "EQS 公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "年底現金偏低，現金面看法轉差。",
+      "value": 20.0
+     }
+    ],
+    "due": "2027-04-30",
+    "next_try": "2027-04-30",
+    "quote": "| 2026 年報：現金、應收、預收、遞延稅、貸款 | 年報 | 約 2027 年 4–6 月 | 年底現金 <20 萬，或出現增資、新借款 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬歐元",
+    "what": "artec technologies（A6T）2026 年底帳上現金",
+    "where": "2026 年年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "上半年完成驗收並收款，推翻再延期劇本。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "推翻：上半年完成驗收並收款。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "artec technologies（A6T）是否於 2027-06-30 前完成中東 XENTAURIX 訂單的驗收並收款",
+    "where": "EQS 公告、公司 IR"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "若同時沒有交貨說明，全年主假說難達成。",
+      "value": 170.0
+     }
+    ],
+    "due": "2027-09-30",
+    "next_try": "2027-09-30",
+    "quote": "| 2027 半年報 | artec.de、EQS | 約 2027 年 9 月底 | 營收 <170 萬且無交貨說明 → 全年主假說難達成 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬歐元",
+    "what": "artec technologies（A6T）2027 年上半年營收",
+    "where": "artec.de、EQS 半年報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "偏向劇本 C（接得到、賺不到、缺錢）。",
+      "value": 40.0
+     }
+    ],
+    "due": "2027-09-30",
+    "next_try": "2027-09-30",
+    "quote": "| 材料費率 | 半年報、年報 | 同上 | >40% 偏劇本 C |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "artec technologies（A6T）2027 年上半年材料費占營收比率",
+    "where": "artec.de、EQS 半年報"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 0
+ },
+ "Y10": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "支持時點滑移引發流動性事件的劇本。",
+      "value": 20.0
+     }
+    ],
+    "due": "2027-02-25",
+    "next_try": "2027-02-25",
+    "quote": "支持：年底應收仍 >20",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech 2026 年底應收帳款",
+    "where": "Serstech 2026 年年末報告資產負債表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "表示回款明顯落後。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-02-25",
+    "next_try": "2027-02-25",
+    "quote": "Q4 單季 <+10 表示回款明顯落後（我的門檻）",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech 2026 年第四季單季營業現金流",
+    "where": "Serstech 2026 年年末報告現金流量表"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "推翻主假說。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-04-30",
+    "next_try": "2027-04-30",
+    "quote": "推翻：Q4 2026 <15；Q1 2027 <10",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech 2027 年第一季淨銷售",
+    "where": "Serstech 2027 年第一季報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "本單如期在上半年認列，符合主假說。",
+      "value": 1.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "本單延到下半年，推翻主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "**內容（推論）**：本單如期在 2027 H1 認列",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "Serstech 是否在 2027-06-30 前交付並認列 2026-12-18 公告的印度 Kapri 4.5 MSEK 訂單",
+    "where": "Serstech 2027 年第一、二季報告 CEO 說明與公司新聞稿"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "需要增資即推翻主假說，並須重算每股數字。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "推翻：Q4 2026 <15；Q1 2027 <10；本單延到 H2；需要增資。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "Serstech 是否在 2027-12-31 前公告任何股權募資",
+    "where": "Serstech 新聞稿與股東會通知"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "上修看法。",
+      "value": 10.0
+     },
+     {
+      "effect": "against",
+      "op": "<=",
+      "then": "偏向印度在地化或本土品牌替代的劇本。",
+      "value": 0.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "2027 年公告 ≥10→上修；全年 0→D",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech 於 2027 年全年公告的印度新訂單合計金額",
+    "where": "Serstech 公司新聞稿"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 2
+ },
+ "Y11": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "第一年增厚大致消失。",
+      "value": 6.5
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "SOFR＋利差使總利率 >6.5%：第一年增厚大致消失",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "Core & Main（CNM）為收購Harrington所發新債的總利率",
+    "where": "CNM 交割前後8-K、信貸協議"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "看法轉差（原文並列利息與股利後無增厚）。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "Harrington 指引營收 <10 億年化、利息與股利後無增厚",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億美元",
+    "what": "Core & Main（CNM）FY2027指引中Harrington的年化營收",
+    "where": "CNM FY2026全年法說與10-K"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持主假說。",
+      "value": 13.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "推翻主假說，轉向利潤率被擠壓的劇本C。",
+      "value": 12.0
+     }
+    ],
+    "due": "2027-06-10",
+    "next_try": "2027-06-10",
+    "quote": "**支持**：首次併表季 Harrington EBITDA 率 ≥13%；合併毛利率年增 ≥10 個基點；12 個月內槓桿 <3.0 倍。\n- **推翻**：年化營收 <9.5 億或 EBITDA 率 <12%；公司改口延後增厚。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "Core & Main（CNM）首個併表Harrington的財季中，Harrington調整後EBITDA率",
+    "where": "CNM 10-Q與季度簡報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "推翻主假說。",
+      "value": 9.5
+     }
+    ],
+    "due": "2027-06-10",
+    "next_try": "2027-06-10",
+    "quote": "**支持**：首次併表季 Harrington EBITDA 率 ≥13%；合併毛利率年增 ≥10 個基點；12 個月內槓桿 <3.0 倍。\n- **推翻**：年化營收 <9.5 億或 EBITDA 率 <12%；公司改口延後增厚。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億美元",
+    "what": "Core & Main（CNM）首個併表財季的Harrington營收年化值",
+    "where": "CNM 10-Q與季度簡報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持主假說。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-06-10",
+    "next_try": "2027-06-10",
+    "quote": "**支持**：首次併表季 Harrington EBITDA 率 ≥13%；合併毛利率年增 ≥10 個基點；12 個月內槓桿 <3.0 倍。\n- **推翻**：年化營收 <9.5 億或 EBITDA 率 <12%；公司改口延後增厚。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "基點",
+    "what": "Core & Main（CNM）首個併表Harrington的財季合併毛利率年增幅",
+    "where": "CNM 10-Q"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "推翻主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-06-11",
+    "next_try": "2027-06-11",
+    "quote": "**支持**：首次併表季 Harrington EBITDA 率 ≥13%；合併毛利率年增 ≥10 個基點；12 個月內槓桿 <3.0 倍。\n- **推翻**：年化營收 <9.5 億或 EBITDA 率 <12%；公司改口延後增厚。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-06-10，Core & Main（CNM）是否改口延後Harrington併購的增厚時點",
+    "where": "CNM 法說、8-K與季度簡報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "本業成長不足，對主假說不利。",
+      "value": 8.0
+     }
+    ],
+    "due": "2027-06-15",
+    "next_try": "2027-06-15",
+    "quote": "2025→2026 有機成長 <8%",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "Harrington Process Solutions 2025年至2026年有機營收成長率",
+    "where": "CNM 8-K/A（Harrington歷史財報與備考資料）及法說"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": "<",
+      "then": "支持主假說。",
+      "value": 3.0
+     },
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "去槓桿未達標，看法轉差。",
+      "value": 3.0
+     }
+    ],
+    "due": "2028-06-10",
+    "next_try": "2028-06-10",
+    "quote": "**支持**：首次併表季 Harrington EBITDA 率 ≥13%；合併毛利率年增 ≥10 個基點；12 個月內槓桿 <3.0 倍。\n- **推翻**：年化營收 <9.5 億或 EBITDA 率 <12%；公司改口延後增厚。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "倍",
+    "what": "Core & Main（CNM）收購Harrington交割滿12個月時的淨負債槓桿倍數",
+    "where": "CNM 每季簡報與10-Q"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 0
+ },
+ "Y12": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "客供料代工的主假說獲支持。",
+      "value": 1.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "若客供料不成立，轉向劇本A（買斷再回售）。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "客供料不成立→轉劇本 A",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-03-31，NeoVolta（NEOV）公開的合約或財報是否寫明NVP與SK Battery America電池包協議的電芯由客戶供應、不入NVP存貨",
+    "where": "SEC 8-K、定期報告及附件"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "大幅降低劇本C（量沒有出來）的可能。",
+      "value": 50.0
+     }
+    ],
+    "due": "2027-04-01",
+    "next_try": "2027-04-01",
+    "quote": "照付不議覆蓋≥50% 量→大幅降低劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "NVP與SK Battery America 9 GWh電池包協議中，照付不議條款覆蓋的數量占9 GWh的比例（依2027年第1季前後公開的合約文件）",
+    "where": "SEC 8-K／定期報告附件"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">",
+      "then": "不含45X時難以回本。",
+      "value": 2500.0
+     }
+    ],
+    "due": "2027-05-15",
+    "next_try": "2027-05-15",
+    "quote": "資本支出>2,500 萬→不含 45X 難回本",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬美元",
+    "what": "NeoVolta pouch電池包產線的資本支出金額",
+    "where": "法說會、10-Q 在建工程"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "提高劇本C（量沒有出來）的可能。",
+      "value": 2500.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "2027 年中前未籌到≥2,500 萬非稀釋或股權資金→提高劇本 C",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "萬美元",
+    "what": "NeoVolta（NEOV）自2026-12-23起至2027-06-30籌得的非稀釋或股權資金總額",
+    "where": "8-K、10-Q、ATM 使用揭露"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "2028年交貨存疑。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "2027 年中未下單→2028 交貨存疑",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-06-30，NeoVolta的pouch電池包產線是否已下單訂購設備",
+    "where": "法說會、10-Q"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "客供料代工的主假說被推翻。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "公司指引這份合約年營收超過 2 億美元。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "截至2027-12-31，NeoVolta是否指引SK On電池包協議的年營收超過2億美元",
+    "where": "公司法說會、8-K、定期報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "支持SK On有足夠終端訂單消化此協議數量。",
+      "value": 5.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "新增確定訂單≥5 GWh→支持足量",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "GWh",
+    "what": "SK On自2026-12-23起至2027-12-31公布的美國儲能新增確定訂單合計容量",
+    "where": "SK Innovation 財報、韓媒"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 1
+ },
+ "Z1": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "視為動能轉弱。",
+      "value": 52.0
+     },
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "上修看法。",
+      "value": 60.0
+     }
+    ],
+    "due": "2027-01-10",
+    "next_try": "2027-01-10",
+    "quote": "低於 52 億＝動能轉弱；高於 60 億＝上修",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "億元",
+    "what": "台玻（1802）2026 年 12 月合併營收",
+    "where": "公開資訊觀測站月營收公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "推翻價格支撐的論點。",
+      "value": 31.6
+     },
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "上修看法。",
+      "value": 38.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "<31.6% 推翻價格論；>38% 上修",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "台玻（1802）2026 年第四季合併毛利率",
+    "where": "公開資訊觀測站 2026 年報／財報"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<",
+      "then": "轉向織機卡住、純價格行情的劇本 B。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-03-31",
+    "next_try": "2027-03-31",
+    "quote": "2027 產能增幅低於 10%→轉劇本 B",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "台玻（1802）2027 年高階玻纖布產能相對 2026 年的增幅",
+    "where": "台玻法說會"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "轉向材料路線改變的劇本 D。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "| 材料定案 | 輝達平台資訊、CCL 法說 | 2027 上半年（假設） | 主力料號改無布→轉劇本 D |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "輝達 AI 平台的主力高階 CCL 料號是否在 2027-06-30 前定案改用無玻纖布材料",
+    "where": "輝達平台資訊、CCL 廠法說會"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "支持供給追上、價格戰的下行劇本 C。",
+      "value": 24500.0
+     }
+    ],
+    "due": "2027-12-31",
+    "next_try": "2027-12-31",
+    "quote": "G75 從約 28,800 元跌逾 15%（低於約 24,500 元）",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "元人民幣",
+    "what": "中國市場 G75 電子紗 2027 年內最低每噸價格",
+    "where": "卓創資訊、中國財經媒體"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": ">=",
+      "then": "高階布降價推翻缺貨延續的主假說。",
+      "value": 1.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "**推翻：** 第四季毛利率低於第三季的 31.6%；排除農曆年因素後連兩月營收低於 52 億；高階布出現降價。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "富喬或南亞是否在 2027-12-31 前宣布或於法說揭露 Low-Dk2 玻纖布降價",
+    "where": "富喬、南亞法說會與公告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": "<=",
+      "then": "工程晚於預期，改變蚌埠新產能的貢獻時程。",
+      "value": 0.0
+     }
+    ],
+    "due": "2028-10-01",
+    "next_try": "2028-10-01",
+    "quote": "投產晚於 2028 Q3；或舊窯停用（淨增只剩 3 萬噸）",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "台玻蚌埠年產 6 萬噸玻纖紗新窯是否在 2028-09-30 前投產",
+    "where": "公開資訊觀測站重大訊息、財報在建工程科目"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 1
+ },
+ "Z2": {
+  "checks": [
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "調高劇本 A 的可能性。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-01-01",
+    "next_try": "2027-01-01",
+    "quote": "| 持續至 12-31 | MFN／公司新聞稿 [E5] | Q4 新單 | 再有 ≥10 的單→調高 A；全無→調低 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech（SERT）2026-12-24 至 2026-12-31 公告的最大單筆新訂單金額（無公告記 0）",
+    "where": "MFN／Serstech 新聞稿"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "達到 EBIT 打平水準，視為佳。",
+      "value": 18.3
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "轉向劇本 B 或 C。",
+      "value": 14.5
+     }
+    ],
+    "due": "2027-02-26",
+    "next_try": "2027-02-26",
+    "quote": "| 2027-02-26 [E5] | 年終報告 | Q4 營收 | ≥18.3（EBIT 打平）佳；<14.5 轉向 B/C |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech（SERT）2026 年第四季營收",
+    "where": "Serstech 2025/2026 年終報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "劇本 B（資產負債表擠壓）成為主軸。",
+      "value": 10.0
+     },
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "劇本 B 降級。",
+      "value": 15.0
+     }
+    ],
+    "due": "2027-02-26",
+    "next_try": "2027-02-26",
+    "quote": "| 同上 | 年終報告 | 年末現金、透支、應收 | 現金＋未用額度 <10→B 為主；>15→B 降級 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech（SERT）2026 年底現金加未動用信用額度",
+    "where": "Serstech 年終報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "半年現金打平門檻降到約 44 MSEK 以下。",
+      "value": 10.0
+     }
+    ],
+    "due": "2027-02-26",
+    "next_try": "2027-02-26",
+    "quote": "| 同上 | 年終報告 | 2027 固定成本金額、訂單存量 | 降幅 ≥10% 則半年現金門檻降到約 44 以下 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "Serstech（SERT）公布的 2027 年固定成本預算相對 2026 年的降幅",
+    "where": "Serstech 年終報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "轉向劇本 B（成本與營運資金擠壓）。",
+      "value": 55.0
+     },
+     {
+      "effect": "supports",
+      "op": ">",
+      "then": "成本疑慮解除。",
+      "value": 65.0
+     }
+    ],
+    "due": "2027-04-27",
+    "next_try": "2027-04-27",
+    "quote": "| 2027-04-27 [E5] | Q1 報告與年會 | 印度是否出貨、毛利率、增資授權 | 毛利率 <55%→B；>65%→成本疑慮解除 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "%",
+    "what": "Serstech（SERT）2027 年第一季毛利率（營收減原料商品成本，占營收）",
+    "where": "Serstech 2027 年 Q1 報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "確認出貨支持主假說（重複性通路採購）。",
+      "value": 1.0
+     }
+    ],
+    "due": "2027-07-01",
+    "next_try": "2027-07-01",
+    "quote": "- **支持**：Q1 或 Q2 報告確認出貨；2027 年中前後再出現約 4–5 的印度單；毛利率維持 58–65%。",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "是否",
+    "what": "Serstech（SERT）2026-12-18 公告的印度 Kapri Corp 4.5 MSEK 訂單，是否於 2027-06-30 前交貨開票（以 Q1 或 Q2 報告確認）",
+    "where": "Serstech 2027 年 Q1、Q2 報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "轉向劇本 A（印度推廣加大單落地）。",
+      "value": 35.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "轉向劇本 C（客戶端時程滑移）。",
+      "value": 20.0
+     }
+    ],
+    "due": "2027-07-20",
+    "next_try": "2027-07-20",
+    "quote": "| 約 2027-07（假設，依 2026 年時程） | Q2 報告 | H1 營收 | ≥35→A；<20→C |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech（SERT）2027 年上半年營收",
+    "where": "Serstech 2027 年 Q2 報告"
+   },
+   {
+    "branches": [
+     {
+      "effect": "supports",
+      "op": ">=",
+      "then": "維持主假說。",
+      "value": 13.0
+     },
+     {
+      "effect": "other",
+      "op": ">=",
+      "then": "轉向劇本 A（印度成為計畫型市場）。",
+      "value": 20.0
+     },
+     {
+      "effect": "against",
+      "op": "<",
+      "then": "印度重複性假說失效。",
+      "value": 5.0
+     }
+    ],
+    "due": "2028-01-01",
+    "next_try": "2028-01-01",
+    "quote": "| 2027 全年 | 公司公告 | 印度累計訂單 | ≥13 維持主假說；≥20→A；<5→印度重複性假說失效 |",
+    "status": "waiting",
+    "tries": 0,
+    "unit": "MSEK",
+    "what": "Serstech（SERT）2027 年全年公告的印度訂單累計金額",
+    "where": "Serstech 公司公告（MFN）"
+   }
+  ],
+  "doing": null,
+  "error": null,
+  "left_out": 0
+ }
+}
