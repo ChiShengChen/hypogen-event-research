@@ -12,3 +12,7 @@ What is done about it, decided before any result is known:
 - The answers stay as they are. The protocol allows no second draw, and it leaves out an event only when an agent hangs twice. Taking out just these sources would favour `figures`, which has the income statement from the official table anyway, while `current` has it only from these reports.
 - The decision rule is also reported without W03.
 - The agents of the second half (W07 to W12, both versions) get one more sentence when they are started: a refused page must not be opened under another host name or an edited address.
+
+## 2026-12-23 17:19, before the results are put together
+
+**One reader of passages (`a83768bb04d`) answered 15 minutes and 16 seconds after its start**, 16 seconds past the limit and before it had been stopped. Its answer is kept, because a second start would be a second draw.
