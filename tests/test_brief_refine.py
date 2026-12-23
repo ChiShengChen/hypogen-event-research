@@ -10,8 +10,8 @@ from test_deep_brief import Searching, brief
 GAP = dict(question="甲公司封裝營收占比是多少？", source="10-Q 附註", metric="封裝營收", period="2026 年第三季", changes="決定影響大小")
 
 
-def page(url, text, covers=None, read=True):
-    return dict(url=url, published_on=None if covers else "2026-12-01", covers=covers, summary=text, read=read)
+def page(url, text, covers=None, read=True, headline=None):
+    return dict(url=url, published_on=None if covers else "2026-12-01", covers=covers, summary=text, read=read, headline=headline)
 
 
 class Refining(Searching):
@@ -111,7 +111,7 @@ def test_either_side_alone_is_enough_to_go_on(tmp_path):
 def test_a_page_without_a_date_is_used_and_never_shown_as_current(tmp_path):
     engine = Refining([[("https://issuer.test/annual", "營收 80 億元，現金 21 億元。", "2025 年度")]])
     got = ask(tmp_path, engine).json()
-    assert got["refinement"]["questions"][0]["sources"] == [{"url": "https://issuer.test/annual", "published_on": None, "reread": False}]
+    assert got["refinement"]["questions"][0]["sources"] == [{"url": "https://issuer.test/annual", "published_on": None, "reread": False, "title_only": False}]
     assert engine.prompts[0][1] == db.PROMPT  # The first three pages are dated.
     _, instruction, data = engine.prompts[-1]
     assert instruction == db.PROMPT + br.REVISE_PROMPT + db.UNDATED
@@ -131,7 +131,7 @@ def test_a_listing_page_or_a_file_that_would_not_open_is_no_answer(tmp_path):
     assert (row["status"], row["answer"], row["sources"]) == ("not_found", None, [])
     assert row["unread"] == [{"url": listing, "what": "財報下載頁"}, {"url": report, "what": "第三季財報"}]
     assert not {listing, report} & {s["source"] for s in got["sources"]}
-    assert "（沒有查到）" in got["markdown"] and f"  - 沒有讀到內容，可自行打開　{listing}　財報下載頁" in got["markdown"]
+    assert "（沒有查到）" in got["markdown"] and f"\n- {listing}　財報下載頁\n- {report}　第三季財報\n" in got["markdown"].split("## 沒有讀到內容的文件")[1]
 
 
 def test_part_of_an_answer_and_a_related_page_are_told_apart(tmp_path):
@@ -159,8 +159,24 @@ def test_the_writer_hears_of_unread_files_apart_from_the_evidence(tmp_path):
     _, instruction, data = engine.prompts[-1]
     # The report was read for the other question, so only the annual report is still unread.
     assert data["unread"] == [{"url": annual, "what": "年報", "question": GAP["question"]}]
-    assert instruction == db.PROMPT + br.REVISE_PROMPT + br.UNREAD
+    assert instruction == db.PROMPT + br.REVISE_PROMPT + db.UNREAD
     assert not any(annual in r["source"] for r in data["evidence"]) and got["refinement"]["status"] == "rewritten"
+    listed = got["markdown"].split("## 沒有讀到內容的文件")[1].split("## 資料來源")[0]
+    assert annual in listed and report not in listed
+
+
+def test_a_title_can_settle_a_question_and_is_shown_as_a_title(tmp_path):
+    news = "https://issuer.test/news"
+    rows = [page(news, "新廠新聞稿", read=False, headline="新廠預計 2029 年完工")]
+    engine = Refining([(rows, "標題稱 2029 年完工", True)] * 2, plan=[GAP, GAP | {"question": "何時完工？"}])
+    got = ask(tmp_path, engine).json()
+    first, second = got["refinement"]["questions"]
+    assert (first["status"], first["sources"][0]["title_only"], second["status"], second["sources"]) == ("found", True, "found", [])
+    _, instruction, data = engine.prompts[-1]
+    assert instruction == db.PROMPT + br.REVISE_PROMPT + db.TITLED and "unread" not in data
+    assert [r["quote"] for r in data["evidence"] if r["id"] in data["new_evidence_ids"]] == ["〔只讀到標題〕新廠預計 2029 年完工"]
+    assert "- 何時完工？（查到）\n  - 標題稱 2029 年完工" in got["markdown"]
+    assert got["markdown"].count(f"- {news}　新廠新聞稿　標題稱：新廠預計 2029 年完工") == 1
 
 
 def test_the_draft_survives_every_dead_end(tmp_path):

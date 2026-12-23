@@ -5,8 +5,8 @@ on. The draft does know. This asks for the few open points that would change the
 public document should settle, looks each one up once, and has the whole brief rewritten with what
 was found. Nothing found means the draft stands.
 
-A question counts as answered only when a document was read and says something that settles it. A
-listing page, or a file that would not open, is shown as a place to look and never as evidence.
+A question counts as answered only when a document says something that settles it. A listing page, or
+a file that would not open, is shown as a place to look. Only a fact that its title states is evidence.
 
 The questions come from two sides: what the draft needs to size the event, and which published fact
 would most likely prove it wrong. Two sets of questions seldom lead to the same pages.
@@ -18,7 +18,7 @@ from typing import ClassVar
 from pydantic import Field
 
 from .adapters import AdapterError
-from .discovery import collect, source_key
+from .discovery import TITLE_ONLY, collect, source_key
 from .schema import Nonempty, Schema
 
 MAX_QUESTIONS = 3
@@ -57,11 +57,6 @@ REVISE_PROMPT = """
 用新證據改正被推翻的說法，補上缺的數字並重算受影響的結果；沒有受影響而且仍然成立的內容保留。新證據不相干就不要用。
 draft_estimates 是程式對初稿推估的計算結果與問題。正文和它不同時以它為準，並重新想結論是否仍成立；新證據已揭露的數字要取代原本的假設。
 寫「未揭露」或「缺少」之前，先確認 evidence 裡真的沒有。"""
-
-# Added only when a search met such a document.
-UNREAD = """
-
-unread 列的是已知存在、但這次沒有讀到內容的文件。它們不是證據：不可引用，也不可推測內容。它們可能載有的事寫「沒有讀到」，不可寫成公司未揭露；值得查的，在 decisive_checks 寫明要打開哪一份。"""
 
 
 class _Keep:
@@ -122,7 +117,8 @@ def look_up(event, questions, engine, *, live_now):
             known_text.add(text)
             docs.append(doc.model_copy(update={"id": name}))
             published_on = None if doc.availability_basis == "search_undated" else doc.published_at.date().isoformat()
-            row["sources"].append({"url": doc.source, "published_on": published_on, "reread": source_key(doc.source) in known_urls})
+            row["sources"].append({"url": doc.source, "published_on": published_on, "reread": source_key(doc.source) in known_urls,
+                                   "title_only": TITLE_ONLY in text})
         said = detail["rounds"][-1]
         row["unread"] = said.get("unread", [])
         if live_now and found and said["answer"]:
