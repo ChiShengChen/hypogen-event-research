@@ -18,7 +18,7 @@ from uuid import uuid4
 
 from pydantic import Field, model_validator
 
-from . import product_revenue, tw_open_data
+from . import brief_checks, product_revenue, tw_open_data
 from .adapters import AdapterError
 from .auto_intake import MAX_TEXT, Ticker
 from .schema import Event, Nonempty, Schema
@@ -108,7 +108,7 @@ def official(request, now):
     return rows, [audit["reason"] + audit.get("problem", "") for audit in (taiwan, filings) if audit]
 
 
-def _place(url):
+def place(url):
     """An address without what a tool may add to it or drop from it."""
     try:
         parts = urlsplit(url)
@@ -118,12 +118,17 @@ def _place(url):
     return parts.netloc.lower().removeprefix("www."), unquote(parts.path).rstrip("/"), query
 
 
+def addresses(trace):
+    """Every address that the search tool reported."""
+    return [place(url) for url in re.findall(r"https?://[^\s\"\\<>]+", json.dumps(trace, ensure_ascii=False))]
+
+
 def doubts(text, sources, given, trace):
     """Citations without a source, and sources whose address the search tool never reported."""
     cited = [one for group in CITATION.findall(text) for one in re.findall(r"[ET]\d+", group)]
     known = {row["id"] for row in sources + given}
-    met = [_place(url) for url in re.findall(r"https?://[^\s\"\\<>]+", json.dumps(trace, ensure_ascii=False))]
-    unmet = [row["id"] for row in sources if met and _place(row["url"]) not in met]
+    met = addresses(trace)
+    unmet = [row["id"] for row in sources if met and place(row["url"]) not in met]
     return {"no_source": [one for one in dict.fromkeys(cited) if one not in known], "not_searched": list(dict.fromkeys(unmet))}
 
 
@@ -200,12 +205,27 @@ def run(store, brief_id, adapter):
     with store.connection() as db:
         db.execute("UPDATE briefs SET status = ?, finished_at = ?, error = ?, title = COALESCE(?, title), answer = ? WHERE id = ?",
                    ("failed" if error else "done", _now(), error, title, encode(answer) if answer else None, brief_id))
+    if answer:
+        follow_up(store, brief_id, adapter)
+
+
+def follow_up(store, brief_id, adapter):
+    """Note what a finished brief says to look at later, or look up what is due by now."""
+    row = read(store, brief_id)
+    if row["status"] != "done" or not callable(getattr(adapter, "_generate", None)):
+        return
+    if row["checks"] and row["checks"]["checks"]:
+        brief_checks.look(store, brief_id, adapter)
+    else:
+        brief_checks.note(store, brief_id, row["brief"], adapter)
 
 
 def listing(store, limit):
     with store.connection() as db:
         rows = db.execute(f"SELECT {COLUMNS} FROM briefs ORDER BY rowid DESC LIMIT ?", (limit,)).fetchall()
-    return [{key: value for key, value in _shown(row).items() if key != "request"} for row in rows]
+    checks = brief_checks.read(store)
+    return [{**{key: value for key, value in _shown(row).items() if key != "request"},
+             "checks": brief_checks.tally(checks[row[0]]) if row[0] in checks else None} for row in rows]
 
 
 def read(store, brief_id):
@@ -215,7 +235,7 @@ def read(store, brief_id):
     if row is None:
         raise MissingReport("找不到這份假說")
     out, answer = _shown(row), json.loads(row[8]) if row[8] else {}
-    return {**out, **answer, **({"markdown": markdown(answer)} if answer else {})}
+    return {**out, **answer, "checks": brief_checks.read(store).get(brief_id), **({"markdown": markdown(answer)} if answer else {})}
 
 
 def markdown(answer):
