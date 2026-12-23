@@ -38,7 +38,7 @@ The noting call was changed once before the judging, after a first run in which 
 
 ## Limits
 
-- **The whole way has not been walked.** The lookup was tested with questions worded by the author. The first real checks of these briefs are due in January 2027, five of them.
+- **The whole way has not been walked.** The lookup was tested with questions worded by the author. The first real checks of these briefs are due in January 2027, five of them. `settle.py` looks them up. It was fixed on 2026-12-24, before any of these numbers was out.
 - The known numbers were weeks old and copied by many news sites. A number that came out the same day may be harder to find.
 - Claude noted, searched and judged. Nothing here says how well Codex does it.
 - The fourteen briefs were in view when the noting call was changed. New briefs may do worse.
