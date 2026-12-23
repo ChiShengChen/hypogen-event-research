@@ -18,7 +18,7 @@ from typing import ClassVar
 
 from pydantic import Field
 
-from . import auto_questions, estimates, native_check
+from . import auto_questions, estimates, native_check, tw_open_data
 from .discovery import TITLE_ONLY, source_key
 from .estimates import Estimate
 from .schema import Nonempty, Schema
@@ -247,6 +247,10 @@ def markdown(out):
         read = "、".join(f"{r['form']} 至 {r['period_end']}" for r in filings.get("reports", ()))
         detail = f"{filings['ticker']}，{read}" if read else filings.get("problem", "")
         page += [f"財報營收拆分　{filings['reason']}" + (f"（{detail}）" if detail else ""), ""]
+    if taiwan := out.get("taiwan"):
+        rows = [f"{r['name']} {r['code']}，" + (f"營收到 {r['month']}" if r["month"] else "沒有取得月營收") for r in taiwan["companies"]]
+        detail = "；".join(rows + ([taiwan["problem"]] if "problem" in taiwan else []))
+        page += [f"台灣月營收與股數　{taiwan['reason']}" + (f"（{detail}）" if detail else ""), ""]
     if refinement:
         page += [f"缺口補查　{refinement['reason']}{_tally(refinement['questions'])}", ""]
     proof = out.get("proofread")
@@ -283,7 +287,8 @@ def markdown(out):
     if out["sources"]:
         page += ["", "## 資料來源", ""]
         for row in out["sources"]:
-            note = "，程式讀取財報標記" if row["availability_basis"] == "vendor_point_in_time" else "，只讀到標題，須打開全文" if row["title_only"] else (
+            by_program = "公開資料表" if row["source"].startswith(tw_open_data.SITE) else "財報標記"
+            note = f"，程式讀取{by_program}" if row["availability_basis"] == "vendor_point_in_time" else "，只讀到標題，須打開全文" if row["title_only"] else (
                 "，搜尋摘要，須回查原文" if row["text_format"] == "summary" else "")
             day = "日期不明" if row["availability_basis"] == "search_undated" else (row["published_at"] or "")[:10]
             page.append(f"- [{row['id']}] {row['source']}（{day}{note}）")
@@ -304,7 +309,7 @@ def present(out, **outcome):
     return {**out, "markdown": markdown(out)}
 
 
-def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=(), refinement=None):
+def generate(report, adapter, *, search=None, filings=None, taiwan=None, draft=None, new_ids=(), refinement=None):
     """Write one brief from the cutoff-safe report context. A finding never removes text.
 
     With ``draft`` the model rewrites it; ``new_ids`` are the documents added since.
@@ -328,5 +333,6 @@ def generate(report, adapter, *, search=None, filings=None, draft=None, new_ids=
     brief = adapter._generate(DeepBrief, instruction, data).model_dump()
     worked = estimates.compute(brief["estimates"], packet)
     out = {"brief": brief, "estimates": worked, "audit": audit(brief, packet, worked), "verified_sources": bool(packet["evidence"]),
-           "sources": sources(packet), "search": search, "filings": filings, "refinement": refinement, "adapter": getattr(adapter, "identity", {})}
+           "sources": sources(packet), "search": search, "filings": filings, "taiwan": taiwan, "refinement": refinement,
+           "adapter": getattr(adapter, "identity", {})}
     return {**out, "markdown": markdown(out)}

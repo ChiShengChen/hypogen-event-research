@@ -32,7 +32,8 @@ HOSTS = frozenset("""
 """.split())
 
 
-Ticker = Annotated[str, Field(pattern=r"^[A-Za-z]{1,5}(?:[.\-][A-Za-z])?$")]
+# A US ticker, or a Taiwanese code such as 2330, 2330.TW or 8069.TWO.
+Ticker = Annotated[str, Field(pattern=r"^(?:[A-Za-z]{1,5}(?:[.\-][A-Za-z])?|[0-9]{4}(?:[.\-][Tt][Ww][Oo]?)?)$")]
 PublicDomain = Annotated[
     str, Field(pattern=r"^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$", max_length=253)
 ]
@@ -66,7 +67,7 @@ class AutoInput(Schema):
 
 
 class DeepInput(AutoInput):
-    """A long brief may also name the issuer, so its latest SEC report can be read."""
+    """A long brief may also name the issuer, so its latest SEC report or its Taiwanese open data can be read."""
 
     ticker: Ticker | None = None
     # Search again for the draft's own gaps and rewrite, up to nine more model calls. Left out, it follows ``public_domains``.

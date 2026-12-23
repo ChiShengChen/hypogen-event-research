@@ -258,6 +258,7 @@ def test_an_undated_official_document_is_admitted_with_its_period(tmp_path):
     # A page that states neither a date nor a period cannot be placed in time.
     assert detail["rounds"][0]["accepted"] == 2 and detail["rounds"][0]["undated"] == 1
     assert engine.schema is discovery.AnswerSearchPass and discovery.UNDATED in engine.instruction and "no cover date" not in engine.instruction
+    assert discovery.TAIWAN not in engine.instruction and "taiwan_companies" not in detail["rounds"][0]
 
 
 def test_a_later_round_may_add_to_an_undated_report_but_not_repeat_it():
@@ -266,13 +267,15 @@ def test_a_later_round_may_add_to_an_undated_report_but_not_repeat_it():
 
         def search(self, schema, instruction, context):
             url = "https://issuer.example/annual"
-            assert discovery.READING in instruction and discovery.ANSWER not in instruction and "three page opens" in instruction
+            assert discovery.READING + discovery.TAIWAN in instruction and discovery.ANSWER not in instruction and "three page opens" in instruction
             rows = [dict(url=url, published_on=None, covers="2023 年度", summary=next(self.texts))]
             rows += [dict(url="https://issuer.example/q3", published_on="2024-10-15", covers=None, summary=f"第三季，第 {len(context['accepted_urls'])} 次。")]
             rows = [row | dict(read=True, headline=None) for row in rows]
-            return schema.model_validate({"sources": rows, "gaps": []}), [{"results": [{"url": r["url"]} for r in rows]}]
+            return schema.model_validate({"sources": rows, "gaps": [], "taiwan_companies": [{"code": "2330", "name": "台積電"}]}), [
+                {"results": [{"url": r["url"]} for r in rows]}]
 
     docs, detail = discovery.collect(live(), Rounds(), linkages=False, live_now=True, undated=True)
+    assert all(row["taiwan_companies"] == [{"code": "2330", "name": "台積電"}] for row in detail["rounds"])
     assert [d.paragraphs["summary"].split("〕")[-1] for d in docs] == ["全年營收 30 億元。", "第三季，第 0 次。", "前兩大供應商占進貨 80%。"]
     assert len({d.id for d in docs}) == 3 and [r["duplicate"] for r in detail["rounds"]] == [0, 2, 1]
 

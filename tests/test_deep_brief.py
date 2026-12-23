@@ -108,7 +108,7 @@ class Searching(Saved):
         url = f"https://issuer.test/{self.rounds}"
         rows = [dict(url=url, published_on="2026-12-01", covers=None, read=True, headline=None, summary=f"第 {self.rounds} 份：訂單金額 {self.rounds}.5 億美元。")]
         rows += self.unread if self.rounds == 1 else []
-        return schema(sources=rows, gaps=[]), [{"results": [{"url": row["url"]} for row in rows]}]
+        return schema(sources=rows, gaps=[], taiwan_companies=[]), [{"results": [{"url": row["url"]} for row in rows]}]
 
 
 def collected(tmp_path, engine, **extra):
