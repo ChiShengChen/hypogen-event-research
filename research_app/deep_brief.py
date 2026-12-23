@@ -208,6 +208,7 @@ def _finding(row, worked):
 
 
 RESULTS = {"found": "查到", "partly": "查到一部分", "not_found": "沒有查到", "failed": "搜尋失敗"}
+ASKED_BY = {"challenge": "反方查核　", "quarter": "固定追問　"}
 
 
 def _tally(questions):
@@ -230,7 +231,7 @@ def _searched(questions):
     """What came of each question of the second search."""
     for row in questions:
         count = sum(not doc["title_only"] for doc in row["sources"])
-        yield f"- {'反方查核　' * (row['side'] == 'challenge')}{row['question']}（{RESULTS[row['status']]}{f'，讀了 {count} 份' * bool(count)}）"
+        yield f"- {ASKED_BY.get(row['side'], '')}{row['question']}（{RESULTS[row['status']]}{f'，讀了 {count} 份' * bool(count)}）"
         if row["answer"]:
             yield f"  - {row['answer']}"
 

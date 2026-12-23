@@ -294,6 +294,30 @@ def enrich(event, ticker, proposed, get, *, live):
     return event.model_copy(update={"documents": [*event.documents, *docs]}), result("added", companies=rows, **trouble)
 
 
+def quarter_alone(audit):
+    """What the tables leave open about the first company, as a question for the second search.
+
+    They give the year to date, and an average over several quarters hides a turn in the last one. So the
+    latest quarter is looked up on its own, with the one before it and the same quarter a year ago.
+    """
+    row = next(iter((audit or {}).get("companies", ())), None)
+    if not row or not row["period"]:
+        return None
+    year, period = row["period"].split(" 年")
+    year, number = int(year), next(int(n) for n, (name, _) in PERIODS.items() if name == period)
+    latest, last, before = (f"{y} 年第{'一二三四'[n - 1]}季" for y, n in ((year, number), (year, number - 1) if number > 1 else (year - 1, 4), (year - 1, number)))
+    figures = "營業收入、毛利率、營業利益與歸屬母公司淨利"
+    if number == 1:
+        question, wanted = f"{last}與 {before}單季的{figures}各是多少？{latest}的數字已經有了。", (last, before)
+    else:
+        question = (f"{latest}單季（不是累計）的{figures}各是多少，和 {last}、{before}的單季相比如何？{year} 年{period}的累計數已經有了；"
+                    f"查不到單季時，改找 {year} 年{PERIODS[str(number - 1)][0]}的累計數，兩者相減就是單季。")
+        wanted = (latest, last, before)
+    return {"question": f"{row['name']}（{row['code']}）{question}", "metric": f"單季的{figures}", "period": "、".join(wanted),
+            "source": "合併財務報告的綜合損益表（列有單季與去年同期）、法人說明會簡報、季度業績新聞稿",
+            "changes": "累計數會蓋住最近一季的轉折。單季利潤率和累計數差很多時，主假說、影響大小與劇本都要改以單季為準。"}
+
+
 def problem(exc):
     """What stopped the download, in words an analyst can act on."""
     if isinstance(exc, HTTPError):

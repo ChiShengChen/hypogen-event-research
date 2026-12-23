@@ -206,9 +206,10 @@ def create_app(store=None, adapter=None):
         by product and segment. For Taiwanese companies, found by their code or by the collection, the
         official tables add monthly revenue, the share count, and margins and earnings per share of the
         year so far. With ``public_domains`` the draft's own gaps are then searched for and the brief is
-        written again. A file that neither search could read is listed, and is evidence only for what
-        its title states. Last, every passage with a figure is checked against the evidence and the
-        worked-out estimates. ``refine: false`` skips the rewrite and this check. None of these steps
+        written again. That search also asks for the latest quarter alone if the first Taiwanese company
+        has a report in the tables. A file that neither search could read is listed, and is evidence only
+        for what its title states. Last, every passage with a figure is checked against the evidence and
+        the worked-out estimates. ``refine: false`` skips the rewrite and this check. None of these steps
         can stop the brief.
         """
         from . import deep_brief, product_revenue, tw_open_data

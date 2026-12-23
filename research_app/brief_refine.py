@@ -9,7 +9,9 @@ A question counts as answered only when a document says something that settles i
 a file that would not open, is shown as a place to look. Only a fact that its title states is evidence.
 
 The questions come from two sides: what the draft needs to size the event, and which published fact
-would most likely prove it wrong. Two sets of questions seldom lead to the same pages.
+would most likely prove it wrong. Two sets of questions seldom lead to the same pages. One more is not
+left to the model: the official Taiwanese tables hold only the year to date, so the latest quarter of
+the company is always looked up on its own.
 """
 
 from datetime import datetime, timezone
@@ -20,6 +22,7 @@ from pydantic import Field
 from .adapters import AdapterError
 from .discovery import TITLE_ONLY, collect, source_key
 from .schema import Nonempty, Schema
+from .tw_open_data import quarter_alone
 
 MAX_QUESTIONS = 3
 
@@ -95,13 +98,16 @@ def look_up(event, questions, engine, *, live_now):
     known_urls = {source_key(doc.source) for doc in event.documents}
     # A filing already cited may be opened again: one summary seldom covers all of it.
     blank = event.model_copy(update={"documents": [], "industry": False})
+    # The latest quarter often stands in a report that is at hand, summarized without it. In a rehearsal this list changed nothing
+    # for the planner's questions, so only the fixed one gets it.
+    known = [{"url": doc.source, "summary": doc.paragraphs["summary"][:120]} for doc in event.documents if "summary" in doc.paragraphs]
     docs, log = [], []
     for side, gap in questions:
         row, searcher = {"side": side, **gap.model_dump(), "status": "not_found", "answer": None, "sources": [], "unread": [], "missing": []}, _Keep(engine)
         log.append(row)
         try:
             found, detail = collect(blank, searcher, question=gap.question, unanswered=[f"{gap.source} · {gap.period} · {gap.metric}"],
-                                    live_now=live_now, linkages=False, undated=live_now)
+                                    known=known if side == "quarter" else (), live_now=live_now, linkages=False, undated=live_now)
         except AdapterError as exc:
             row.update(status="failed", problem=str(exc))
             continue
@@ -147,6 +153,8 @@ def refine(event, out, engine, *, live_now=True):
         return keep("unavailable")
     try:
         questions = ask(deep_brief.packet_for(build_context(event))[1] | {"draft": out["brief"]}, engine)
+        if gap := quarter_alone(out["taiwan"]):
+            questions.append(("quarter", Gap(**gap)))
         if not questions:
             return keep("nothing_to_ask")
         docs, log = look_up(event, questions, engine, live_now=live_now)
