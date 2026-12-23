@@ -1,0 +1,236 @@
+// The text of a brief comes from a model that read the open web. It is only ever added as text, never as HTML.
+const $ = id => document.getElementById(id);
+const STATUS = { running: "寫作中", done: "完成", failed: "失敗", interrupted: "中斷" };
+const DOUBTS = {
+  no_source: "引用了，但沒有列出來源：",
+  not_searched: "來源網址沒有出現在這次的搜尋紀錄，請先打開確認：",
+};
+let timer, sources = new Map();
+
+function el(tag, cls, ...children) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.append(...children);
+  return node;
+}
+function button(text, action, cls) {
+  const node = el("button", cls, text);
+  node.type = "button";
+  node.addEventListener("click", action);
+  return node;
+}
+function link(url, text) {
+  if (!/^https?:\/\//.test(url)) return text;
+  const node = el("a", "", text);
+  Object.assign(node, { href: url, target: "_blank", rel: "noopener noreferrer" });
+  return node;
+}
+const host = url => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; } };
+const time = iso => new Date(iso).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const minutes = (from, to) => Math.max(1, Math.round((new Date(to || Date.now()) - new Date(from)) / 60000)) + " 分鐘";
+
+// Markdown, as far as the briefs use it.
+const INLINE = /(\*\*.+?\*\*|`[^`]+`|\[[ET]\d{1,3}(?:\s*[,，、]\s*[ET]\d{1,3})*\]|\[[^\]]+\]\(https?:\/\/[^\s)]+\)|https?:\/\/[^\s<>"'）)，。；、」]+)/;
+const ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+const RULE = /^\s*([-*_])(\s*\1){2,}\s*$/;
+const numbered = line => /\d/.test(line.match(ITEM)[2]);
+
+function inline(text) {
+  return text.split(INLINE).filter(Boolean).flatMap(part => {
+    let found;
+    if (/^\*\*.+\*\*$/.test(part)) return el("strong", "", ...inline(part.slice(2, -2)));
+    if (/^`[^`]+`$/.test(part)) return el("code", "", part.slice(1, -1));
+    if (/^\[[ET]\d[\dET\s,，、]*\]$/.test(part)) return part.match(/[ET]\d+/g).map(cite);
+    if ((found = part.match(/^\[([^\]]+)\]\((https?:.+)\)$/))) return link(found[2], found[1]);
+    return /^https?:\/\/\S+$/.test(part) ? link(part, part) : part;
+  });
+}
+function cite(id) {
+  // A link and not a button, so that a line never starts with the full stop behind it.
+  const known = sources.has(id), node = el("a", known ? "cite" : "cite none", id);
+  Object.assign(node, { href: location.hash, title: known ? "看來源" : "沒有列出來源" });
+  node.addEventListener("click", event => { event.preventDefault(); peek(id); });
+  return node;
+}
+function table(rows) {
+  const cells = row => row.trim().replace(/^\||\|$/g, "").split("|").map(cell => cell.trim());
+  const titled = rows.length > 1 && /^[\s|:-]+$/.test(rows[1]), body = rows.slice(titled ? 2 : 0).map(cells);
+  // A column that is mostly numbers is set flush right, together with its heading.
+  const number = cell => /^[-−+~約]*\d[\d,.]*\s?(%|倍|x)?$/.test(cell ?? "");
+  const right = at => body.filter(row => number(row[at])).length * 2 > body.length;
+  const line = (row, tag) => el("tr", "", ...row.map((cell, at) => el(tag, right(at) ? "num" : "", ...inline(cell))));
+  return el("div", "table", el("table", "", ...(titled ? [el("thead", "", line(cells(rows[0]), "th"))] : []),
+    el("tbody", "", ...body.map(row => line(row, "td")))));
+}
+function list(lines) {
+  const depth = lines[0].match(ITEM)[1].length, node = el(numbered(lines[0]) ? "ol" : "ul");
+  if (node.tagName === "OL") node.start = parseInt(lines[0].trim(), 10);
+  let item, inner = [];
+  const close = () => { item?.append(...render(inner.join("\n")).childNodes); inner = []; };
+  for (const line of lines) {
+    const found = line.match(ITEM);
+    if (found && found[1].length <= depth) {
+      close();
+      node.append(item = el("li", "", ...inline(found[3])));
+    } else inner.push(line.replace(new RegExp(`^\\s{0,${depth + 3}}`), ""));
+  }
+  close();
+  return node;
+}
+function render(text) {
+  const out = document.createDocumentFragment(), lines = text.replace(/\r/g, "").split("\n");
+  let i = 0;
+  const take = keep => { const from = i++; while (i < lines.length && keep(lines[i])) i++; return lines.slice(from, i); };
+  const plain = line => line.trim() && !/^(#{1,6}\s|\s*\||>)/.test(line) && !ITEM.test(line) && !RULE.test(line);
+  while (i < lines.length) {
+    const line = lines[i], heading = line.match(/^(#{1,6})\s+(.*)$/);
+    if (!line.trim()) i++;
+    else if (heading) { out.append(el("h" + Math.min(heading[1].length, 4), "", ...inline(heading[2]))); i++; }
+    else if (RULE.test(line)) { out.append(el("hr")); i++; }
+    else if (/^\s*\|/.test(line)) out.append(table(take(next => /^\s*\|/.test(next))));
+    else if (line.startsWith(">")) out.append(el("blockquote", "", render(take(next => next.startsWith(">")).map(row => row.replace(/^>\s?/, "")).join("\n"))));
+    else if (ITEM.test(line)) {
+      const depth = line.match(ITEM)[1].length, kind = numbered(line);
+      out.append(list(take(next => {
+        const found = next.match(ITEM);
+        // A blank line ends a list only when no further item or indented line follows it.
+        if (!next.trim()) return i + 1 < lines.length && (ITEM.test(lines[i + 1]) || /^\s{2,}\S/.test(lines[i + 1]));
+        return found ? found[1].length > depth || numbered(next) === kind : /^\s{2,}\S/.test(next);
+      })));
+    } else {
+      const words = take(plain).join("\n");
+      out.append(/^\*[^*]+\*$/.test(words) ? el("p", "", el("em", "", ...inline(words.slice(1, -1)))) : el("p", "", ...inline(words)));
+    }
+  }
+  return out;
+}
+
+function described(row) {
+  return [el("div", "", el("b", "", row.id + " "), link(row.url, host(row.url) + " ↗"), el("small", "", "　" + (row.published_on || "日期不明") + (row.id[0] === "T" ? "，程式讀取" : ""))),
+    el("p", "", row.summary)];
+}
+function peek(id) {
+  const row = sources.get(id);
+  $("peek-body").replaceChildren(...(row ? described(row) : [el("p", "", id + " 沒有列在來源裡，這裡引用的內容要自己查證。")]));
+  $("peek").hidden = false;
+  $("peek").scrollTop = 0;
+}
+const unpeek = () => { $("peek").hidden = true; };
+
+async function call(path, body) {
+  let answer;
+  try {
+    answer = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  } catch {
+    throw new Error("連不到服務，請確認它還開著。");
+  }
+  const data = await answer.json().catch(() => ({}));
+  if (answer.ok) return data;
+  const detail = Array.isArray(data.detail) ? data.detail.map(row => row.msg.replace(/^Value error, /, "")).join("；") : data.detail;
+  throw Object.assign(new Error(detail || "服務回傳錯誤 " + answer.status), { final: true });
+}
+async function ask(request) {
+  const row = await call("/briefs", request);
+  location.hash = row.id;
+}
+
+async function home() {
+  const { briefs } = await call("/briefs");
+  $("list").replaceChildren(...briefs.map(row => {
+    const node = el("a", "", el("strong", "", row.title),
+      el("small", "", time(row.created_at) + "　"), el("small", row.status, STATUS[row.status] + (row.status === "running" ? "，" + minutes(row.created_at) : "")));
+    node.href = "#" + row.id;
+    return el("li", "", node);
+  }));
+  if (!briefs.length) $("list").append(el("p", "muted", "還沒有。"));
+  return briefs.some(row => row.status === "running");
+}
+
+function save(row) {
+  const node = el("a");
+  node.href = URL.createObjectURL(new Blob([row.markdown], { type: "text/markdown;charset=utf-8" }));
+  node.download = row.title.replace(/[\\/:*?"<>|\s]+/g, " ").trim().slice(0, 60) + ".md";
+  node.click();
+  URL.revokeObjectURL(node.href);
+}
+function again(row) {
+  return button("再寫一次", async event => {
+    if (row.status === "done" && !confirm("會重新上網查一次，要用掉一次模型用量。要開始嗎？")) return;
+    event.target.disabled = true;
+    try { await ask(row.request); } catch (error) { $("status").textContent = error.message; event.target.disabled = false; }
+  });
+}
+function given(row) {
+  const { text, url, ticker } = row.request;
+  return el("details", "", el("summary", "", "你給的公告"), ...(text ? [el("p", "", text)] : []),
+    ...(url ? [el("p", "", link(url, url))] : []), ...(ticker ? [el("p", "", "股票代號 " + ticker)] : []));
+}
+async function brief(id) {
+  const row = await call("/briefs/" + id);
+  if (location.hash.slice(1) !== id) return false;
+  document.title = row.title + " · Hypogen";
+  if (row.status !== "done") {
+    $("brief").replaceChildren(el("h1", "", row.title), row.status === "running"
+      ? el("p", "muted", "寫作中，已經 " + minutes(row.created_at) + "。頁面可以先關掉，寫完會存著。")
+      : el("p", "note", STATUS[row.status] + "：" + row.error),
+      ...(row.status === "running" ? [] : [el("div", "tools", again(row))]), given(row));
+    return row.status === "running";
+  }
+  sources = new Map([...row.sources, ...row.official].reverse().map(source => [source.id, source]));
+  const text = el("div", "text", render(row.brief)), title = text.querySelector("h1"), parts = [...text.querySelectorAll("h2")];
+  const meta = [time(row.finished_at) + " 寫完，花了 " + minutes(row.created_at, row.finished_at), `搜尋 ${row.searches} 次，開 ${row.opens} 頁`, row.adapter.model].filter(Boolean).join(" · ");
+  title?.remove();
+  const doubts = Object.entries(DOUBTS).filter(([key]) => row.doubts[key].length)
+    .map(([key, words]) => el("p", "note", words, ...row.doubts[key].map(cite)));
+  $("brief").replaceChildren(title || el("h1", "", row.title), el("p", "muted", meta),
+    el("div", "tools", button("下載 Markdown", () => save(row)), again(row)), ...doubts,
+    ...row.notes.map(note => el("p", "muted", note)),
+    el("details", "toc", el("summary", "", "目錄"), el("ol", "", ...parts.map(part =>
+      el("li", "", button(part.textContent, () => part.scrollIntoView({ behavior: "smooth" })))))),
+    text,
+    el("h2", "", `資料來源（${sources.size}）`), el("ul", "sources", ...[...row.official, ...row.sources].map(source => el("li", "", ...described(source)))),
+    ...(row.unread.length ? [el("h2", "", "沒有讀到內容的文件"), el("ul", "sources", ...row.unread.map(file => el("li", "", link(file.url, host(file.url) + " ↗"), el("p", "", file.what))))] : []),
+    given(row));
+  return false;
+}
+
+async function show() {
+  clearTimeout(timer);
+  const id = location.hash.slice(1);
+  $("home").hidden = Boolean(id);
+  $("brief").hidden = $("all").hidden = !id;
+  let waiting = true;
+  try {
+    waiting = await (id ? brief(id) : home());
+    $("status").textContent = "";
+  } catch (error) {
+    $("status").textContent = error.message;
+    waiting = !error.final;
+  }
+  if (waiting && location.hash.slice(1) === id) timer = setTimeout(show, 5000);
+}
+
+$("ask").addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.target, go = form.querySelector(".go");
+  const value = name => form.elements[name].value.trim() || null;
+  go.disabled = true;
+  $("problem").textContent = "";
+  try {
+    await ask({ text: value("text"), url: value("url"), ticker: value("ticker") });
+    form.reset();
+  } catch (error) {
+    $("problem").textContent = error.message;
+  }
+  go.disabled = false;
+});
+$("peek-close").addEventListener("click", unpeek);
+addEventListener("keydown", event => { if (event.key === "Escape") unpeek(); });
+addEventListener("hashchange", () => {
+  unpeek();
+  $("brief").replaceChildren();
+  document.title = "長篇假說 · Hypogen";
+  scrollTo(0, 0);
+  show();
+});
+show();

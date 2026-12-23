@@ -1,0 +1,78 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:system-ui,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;color:#1b362f;background:#f3f5f0;line-height:1.75;font-variant-numeric:tabular-nums}
+body{margin:0}
+header{background:#18382e}
+header div,main{width:min(820px,100% - 32px);margin:auto}
+header div{display:flex;justify-content:space-between;gap:12px;padding:14px 0;font-size:.95rem}
+header a{color:#fff;font-weight:650;text-decoration:none}
+main{padding:24px 0 120px}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+h1{font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.4}
+h2{font-size:1.2rem;margin-top:34px}
+h3,h4{font-size:1.04rem;margin-top:24px}
+p{margin-top:10px}
+a{color:#17634d;text-underline-offset:3px;overflow-wrap:anywhere}
+.muted,small{color:#52675c;font-size:.92rem}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #b6c7bd;border-radius:9px;background:#fff;padding:9px 13px;max-width:100%}
+button{cursor:pointer;font-size:.95rem}
+button:hover{border-color:#20745e}
+.go{background:#195342;color:#fff;border-color:#195342;font-weight:650;padding:10px 22px}
+.go:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #6fa05a;outline-offset:2px}
+
+form{background:#fff;border:1px solid #dce3db;border-radius:14px;padding:18px;margin-top:18px}
+label{display:grid;gap:5px;font-weight:600;font-size:.95rem}
+label input,label textarea{font-weight:400;font-size:1rem;width:100%}
+textarea{resize:vertical;line-height:1.6}
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+form .go{margin-top:14px}
+#problem:not(:empty),.note{background:#fff5df;color:#734a14;border-radius:10px;padding:10px 14px;margin-top:14px;overflow-wrap:anywhere}
+
+#list{list-style:none;padding:0}
+#list li{background:#fff;border:1px solid #dce3db;border-radius:12px;margin-top:10px}
+#list a{display:block;padding:13px 16px;text-decoration:none;color:inherit}
+#list a:hover strong{text-decoration:underline;text-underline-offset:3px}
+#list strong{display:block;line-height:1.5}
+.running{color:#8a5a00}
+.failed,.interrupted{color:#a22532}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#brief details{margin-top:16px;border:1px solid #dce3db;border-radius:12px;background:#fff;padding:10px 16px}
+summary{cursor:pointer;font-weight:650;font-size:.95rem}
+.toc ol{list-style:none;padding:0;margin-top:6px}
+.toc button{border:0;background:none;padding:5px 0;text-align:left;color:#17634d}
+.text{margin-top:22px}
+.text>*:first-child{margin-top:0}
+.text p{white-space:pre-line}
+.text ul,.text ol{padding-left:1.35em;margin-top:8px}
+.text li{margin-top:6px}
+.text blockquote{margin:14px 0 0;padding:2px 0 2px 14px;border-left:3px solid #9bb8a7}
+.text code{background:#e8eee8;border-radius:5px;padding:1px 5px;font-size:.92em}
+.text hr{border:0;border-top:1px solid #d3ddd4;margin:26px 0}
+.table{overflow-x:auto;margin-top:12px;border:1px solid #dce3db;border-radius:10px;background:#fff}
+table{border-collapse:collapse;min-width:100%;font-size:.92rem;line-height:1.55}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-top:1px solid #e6ece6;min-width:5.5em}
+thead th{border-top:0;background:#eef3ed;font-weight:650}
+.num{text-align:right}
+.cite{border-radius:5px;background:#e2ede4;padding:1px 5px;margin:0 1px;font-size:.8em;vertical-align:.08em;text-decoration:none}
+.cite.none{background:#fbe3d6;color:#a22532}
+.sources{list-style:none;padding:0}
+.sources li{margin-top:14px}
+.sources p{margin-top:2px;font-size:.94rem;white-space:pre-line}
+
+#peek{position:fixed;inset:auto 0 0;margin:auto;width:min(820px,100%);max-height:46vh;overflow:auto;background:#fff;border:1px solid #c9d6cc;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px #18382e33;padding:14px 18px 22px}
+#peek-close{float:right;border:0;padding:4px 10px;margin:-4px -8px 0 8px}
+#peek p{white-space:pre-line}
+
+@media(max-width:560px){
+  .pair{grid-template-columns:1fr}
+  form{padding:15px}
+  th,td{padding:7px 9px}
+}
+@media print{
+  header,.tools,.toc,#peek{display:none!important}
+  :root{background:#fff}
+  main{width:100%;padding:0}
+  .table{overflow:visible}
+}

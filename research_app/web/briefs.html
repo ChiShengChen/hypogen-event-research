@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>長篇假說 · Hypogen</title>
+  <link rel="stylesheet" href="/workbench-assets/briefs.css">
+  <script type="module" src="/workbench-assets/briefs.js"></script>
+</head>
+<body>
+  <header><div><a href="/">← Hypogen 工作台</a><a href="#" id="all" hidden>全部假說</a></div></header>
+  <main>
+    <div id="home">
+      <h1>長篇假說</h1>
+      <p class="muted">貼上公告，模型會自己上網查資料，寫成一份假說。要等幾分鐘到幾十分鐘，頁面可以先關掉，寫完會存在下面。</p>
+      <form id="ask">
+        <label>公告標題或內文
+          <textarea name="text" rows="5" placeholder="例如：茂生農經 公告本公司擬購買畜牧場及現有廠房增購設備"></textarea></label>
+        <div class="pair">
+          <label>公告或新聞網址
+            <input name="url" type="url" placeholder="https://"></label>
+          <label>股票代號
+            <input name="ticker" placeholder="2330 或 NVDA" autocapitalize="characters" autocomplete="off"
+              pattern="[A-Za-z]{1,5}([.\-][A-Za-z])?|[0-9]{4}([.\-][Tt][Ww][Oo]?)?" title="台股四碼，或美股代號"></label>
+        </div>
+        <p class="muted">標題和網址填一個就能開始，建議兩個都填。台股填代號，會附上官方的月營收和損益。</p>
+        <button class="go">開始寫</button>
+      </form>
+      <p role="alert" id="problem"></p>
+      <h2>存下來的假說</h2>
+      <ul id="list"></ul>
+    </div>
+    <article id="brief" hidden></article>
+    <p role="status" id="status"></p>
+  </main>
+  <aside id="peek" aria-label="引用的來源" hidden>
+    <button type="button" id="peek-close" aria-label="關閉">✕</button>
+    <div id="peek-body"></div>
+  </aside>
+</body>
+</html>

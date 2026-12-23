@@ -102,6 +102,10 @@ class Store:
                     UNIQUE (report_id, revision, run_id),
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
+                CREATE TABLE IF NOT EXISTS briefs (
+                    id TEXT PRIMARY KEY, created_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
+                    title TEXT NOT NULL, error TEXT, request TEXT NOT NULL, lease_until REAL NOT NULL, answer TEXT
+                );
             """)
             # Existing reports have no trusted insertion time. Never backdate them to report.as_of.
             db.execute(
