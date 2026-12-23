@@ -5,7 +5,7 @@ const DOUBTS = {
   no_source: "引用了，但沒有列出來源：",
   not_searched: "來源網址沒有出現在這次的搜尋紀錄，請先打開確認：",
 };
-const OUTCOMES = { supports: "支持主假說", against: "不利主假說", other: "改變大小或別的劇本", none: "沒碰到門檻", unsure: "待確認", lost: "查不到", waiting: "還沒到期" };
+const OUTCOMES = { supports: "支持主假說", against: "不利主假說", other: "看法要調整", none: "沒碰到門檻", unsure: "待確認", lost: "查不到", waiting: "還沒到期" };
 const SIGNS = { ">=": "≥", ">": ">", "<=": "≤", "<": "<" };
 let timer, shown, sources = new Map();
 
@@ -190,13 +190,17 @@ function given(row) {
     ...(url ? [el("p", "", link(url, url))] : []), ...(ticker ? [el("p", "", "股票代號 " + ticker)] : []));
 }
 function check(row) {
-  const unit = row.unit === "是否" ? "" : " " + row.unit, answer = value => row.unit === "是否" ? (value ? "有" : "沒有") : value + unit;
-  const branches = row.branches.map(branch => el("li", "",
-    row.unit === "是否" ? (branch.op.startsWith(">") ? "發生" : "沒發生") : `${SIGNS[branch.op]} ${branch.value}${unit}`, "：", el("span", branch.effect, OUTCOMES[branch.effect]), `，${branch.then}`));
-  const result = row.settled_on ? [el("p", "", "實際 ", el("b", "", answer(row.value)), "，", el("b", row.doubts.length ? "unsure" : row.status, OUTCOMES[row.status]), "。" + row.said + "　", row.url ? link(row.url, host(row.url) + " ↗") : ""),
+  const amount = value => value.toLocaleString("en-US", { maximumFractionDigits: 4 }) + (row.unit.startsWith("%") ? "" : " ") + row.unit;
+  const branches = row.branches.map(branch => el("li", branch.met ? "met" : "",
+    row.unit !== "是否" ? SIGNS[branch.op] + " " + amount(branch.value) : branch.op.startsWith(">") ? "發生" : "沒發生", "：", el("span", branch.effect, OUTCOMES[branch.effect]),
+    branch.then && !branch.then.includes(OUTCOMES[branch.effect]) ? "，" + branch.then : ""));
+  const result = row.settled_on ? [el("p", "", "實際 ", el("b", "", row.unit !== "是否" ? amount(row.value) : row.value ? "發生" : "沒發生"), "，",
+    el("b", row.doubts.length ? "unsure" : row.status, OUTCOMES[row.status]), "。" + row.said + "　", row.url ? link(row.url, host(row.url) + " ↗") : ""),
     ...row.doubts.map(doubt => el("p", "note", "待確認：" + doubt + "。"))] : [];
   return el("li", "", el("b", "", row.what), el("br"),
-    el("small", "", row.settled_on ? row.settled_on + " 查到" : row.status === "lost" ? "查了幾次都查不到" : `${row.next_try} 查，${row.where}`), ...result, el("ul", "", ...branches));
+    el("small", "", row.settled_on ? row.settled_on + " 查到" : row.status === "lost" ? "查了幾次都查不到"
+      : row.not_seen_on ? `${row.not_seen_on} 還沒看到發生，${row.next_try} 再確認一次` : `${row.next_try} 查，${row.where}`), ...result, el("ul", "", ...branches),
+    el("details", "", el("summary", "", "假說原句"), ...[...new Set(row.branches.map(branch => branch.quote.replace(/^\s*[-*+]\s+|^[\s|]+|[\s|]+$/g, "").replace(/\s*\|\s*/g, "　")))].filter(Boolean).map(quote => el("p", "muted", ...inline(quote)))));
 }
 function checks(row) {
   const state = row.checks, box = el("details", "checks");
@@ -209,7 +213,7 @@ function checks(row) {
   box.append(el("summary", "", "對答案：" + words));
   if (state?.error) box.append(el("p", "note", "沒有做完：" + state.error));
   if (!state?.doing && (!state?.checks.length || due)) box.append(el("div", "tools", go(due ? "現在查到期的數字" : "整理查核點")));
-  if (state?.checks.length) box.append(el("p", "muted", "這些是假說寫好的門檻。到期後由模型上網查實際數字，支不支持由程式比大小。"), el("ul", "", ...state.checks.map(check)));
+  if (state?.checks.length) box.append(el("p", "muted", "門檻是從假說整理出來的，偶爾會整理錯，可以點「假說原句」核對。到期後由模型上網查實際數字，支不支持由程式比大小。"), el("ul", "", ...[...state.checks].sort((a, b) => Boolean(b.settled_on) - Boolean(a.settled_on)).map(check)));
   return box;
 }
 function count(state) {

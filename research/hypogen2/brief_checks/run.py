@@ -220,6 +220,18 @@ def verify():
          "第一位說": r["why"]} for r in rows], ensure_ascii=False, indent=1) + f"\n\n=== 假說 ===\n{texts[i]}" for i, rows in by.items()))
 
 
+def tested_outcome(check, value):
+    """The rule at the time of the test: any threshold that is met counts, not only the further one."""
+    effects = {b["effect"] for b in check["branches"] if product.OPS[b["op"]](value, b["value"])}
+    return next((effect for effect in ("against", "supports", "other") if effect in effects), "none")
+
+
+def changed_by_the_further_threshold(states):
+    """Checks for which some value comes out differently since the rule was changed, tried just below, at and just above each threshold."""
+    return sorted(f"{i}-{k}" for i, s in states.items() for k, c in enumerate(s["checks"], 1)
+                  if any(product.outcome({**c, "value": value}) != tested_outcome(c, value) for b in c["branches"] for value in (b["value"] - 1e-6, b["value"], b["value"] + 1e-6)))
+
+
 def close(value, truth): return value is not None and abs(value - truth) <= max(abs(truth) * 0.005, 0.0051)
 
 
@@ -233,18 +245,22 @@ def summarize():
     real = {r["id"] for r in answer("second") if r["real"]} if read(HERE / "doubted.json") else set()
     a = {"briefs": len(states), "checks": len(ids), "left_out_by_program": sum(s["left_out"] for s in states.values()), "per_brief": round(len(ids) / len(states), 1), "fewest": min(len(s["checks"]) for s in states.values()),
          "called_unfaithful": len(read(HERE / "doubted.json")), "unfaithful": sorted(real), "faithful_share": round(1 - len(real) / len(ids), 3),
-         "due_wrong": sorted(i for i, r in judged.items() if not r["due"]), "not_clear_alone": sorted(i for i, r in judged.items() if not r["alone"]), "missed": sum(sum(x["missed"].values()) for x in audits)}
+         "due_wrong": sorted(i for i, r in judged.items() if not r["due"]), "not_clear_alone": sorted(i for i, r in judged.items() if not r["alone"]), "missed": sum(sum(x["missed"].values()) for x in audits), "yes_or_no": sum(c["unit"] == product.YES_NO for s in states.values() for c in s["checks"]),
+         "further_threshold_matters": changed_by_the_further_threshold(states)}
     looked, _ = asked()
     rows, at = read(HERE / "questions.json"), Counter()
     out = []
     for r in rows:
         at[r["group"]] += 1
         got = looked[f"ask{r['group']}"]["checks"][at[r["group"]] - 1]
-        out.append({"what": r["what"], "unit": r["unit"], "truth": r["truth"], "value": got.get("value"), "status": got["status"], "doubts": got.get("doubts", []), "said": got.get("said"), "url": got.get("url"),
+        held = bool(got.get("not_seen_on"))  # Since the test, a "did not happen" waits for a second look: see DEVIATIONS.md.
+        got = {**got, "value": 0.0} if held else got
+        out.append({"what": r["what"], "unit": r["unit"], "truth": r["truth"], "value": got.get("value"), "status": got["status"], "held": held, "doubts": got.get("doubts", []), "said": got.get("said"), "url": got.get("url"),
                     "right": (got.get("value") is None and got["status"] == "waiting") if r["truth"] is None else close(got.get("value"), r["truth"]),
                     "outcome_right": None if r["truth"] is None else got["status"] == product.outcome({**r, "value": r["truth"]})})
     known, ahead = [r for r in out if r["truth"] is not None], [r for r in out if r["truth"] is None]
-    b = {"known": len(known), "right": sum(r["right"] for r in known), "outcome_right": sum(r["outcome_right"] for r in known), "not_found": sum(r["value"] is None for r in known),
+    b = {"known": len(known), "right": sum(r["right"] for r in known), "outcome_right_at_once": sum(r["outcome_right"] for r in known), "held_for_a_second_look": sum(r["held"] for r in known),
+         "not_found": sum(r["value"] is None for r in known),
          "right_but_doubted": sum(r["right"] and bool(r["doubts"]) for r in known), "wrong_and_not_doubted": sum(not r["right"] and r["value"] is not None and not r["doubts"] for r in known),
          "ahead": len(ahead), "ahead_left_open": sum(r["right"] for r in ahead)}
     rule = {"at least 90% of the checks are faithful": a["faithful_share"] >= 0.9, "at least four checks for each brief on average": a["per_brief"] >= 4, "at least 22 of 24 known numbers are right": b["right"] >= 22,

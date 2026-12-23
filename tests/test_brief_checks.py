@@ -104,6 +104,7 @@ def test_the_finder_does_not_see_the_thresholds_and_the_program_decides(store, c
     assert instruction == checks.LOOK and data == {"今天": "2027-01-10", "題目": [{"number": 1, "what": "甲公司 2026 年 12 月營收", "unit": "億元", "where": "公開資訊觀測站"}]}
     first, second = state(store, brief_id)["checks"]
     assert (first["status"], first["value"], first["settled_on"], first["doubts"]) == ("against", 3.5, "2027-01-10", []) and second["status"] == "waiting"
+    assert [b["met"] for b in first["branches"]] == [True, True] and "met" not in second["branches"][0]
     checks.look_due(store, engine)
     assert len(engine.calls) == 2  # What is settled is not asked again.
 
@@ -118,7 +119,10 @@ def test_a_threshold_must_stand_in_its_sentence(quote, value, unit, stated):
 
 @pytest.mark.parametrize("value, branches, came_out", [
     (3.39, [branch(">=", 3.39)], "supports"), (3.38, [branch(">=", 3.39)], "none"), (5, [branch("<=", 5, "against")], "against"), (5, [branch("<", 5, "against")], "none"),
-    (7, [branch(">", 5), branch(">", 6, "against")], "against"), (7, [branch(">", 6, "other"), branch(">", 5)], "supports"), (0, [branch("<", 1, "against")], "against")])
+    (7, [branch(">", 5), branch(">", 6, "against")], "against"), (0, [branch("<", 1, "against")], "against"),
+    (26, [branch(">=", 20), branch("<", 15, "against"), branch(">=", 25, "other")], "other"), (22, [branch(">=", 20), branch(">=", 25, "other")], "supports"),
+    (3, [branch("<", 5, "against"), branch("<", 6, "other")], "against"), (5.5, [branch("<", 5, "against"), branch("<", 6, "other")], "other"),
+    (7, [branch(">", 5, "other"), branch("<", 9)], "supports"), (16, [branch(">", 15, "other"), branch(">", 15, "against")], "against")])
 def test_how_a_number_comes_out(value, branches, came_out):
     assert checks.outcome({"value": value, "branches": branches}) == came_out
 
@@ -154,6 +158,20 @@ def test_what_is_not_out_yet_is_asked_again_later_and_not_for_ever(store, clock)
         checks.look_due(store, engine)
         assert state(store, brief_id)["checks"][0]["tries"] == tries
     assert state(store, brief_id)["checks"][0]["status"] == "lost" and checks.look_due(store, engine) == []
+
+
+def test_what_did_not_happen_is_looked_up_once_more_before_it_counts(store, clock):
+    plant = one(what="甲公司新廠 2027-03-31 前是否動工", unit="是否", due="2027-04-01", branches=[branch("<", 1, "against", "仍未動工就轉向劇本 B")])
+    engine = Model([plant], [found(value=0, said="沒有找到動工的消息", url=None)])
+    brief_id = written(store, engine)
+    clock("2027-04-01")
+    checks.look_due(store, engine)
+    check, = state(store, brief_id)["checks"]
+    assert (check["status"], check["not_seen_on"], check["next_try"], check["said"]) == ("waiting", "2027-04-01", "2027-07-10", "沒有找到動工的消息") and "value" not in check
+    clock("2027-07-10")
+    checks.look_due(store, engine)
+    check, = state(store, brief_id)["checks"]
+    assert (check["status"], check["value"], check["settled_on"]) == ("against", 0, "2027-07-10")
 
 
 def test_a_failure_is_shown_and_waits_until_tomorrow(store, clock):
