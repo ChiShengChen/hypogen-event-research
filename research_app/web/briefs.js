@@ -189,17 +189,29 @@ function given(row) {
   return el("details", "", el("summary", "", "你給的公告"), ...(text ? [el("p", "", text)] : []),
     ...(url ? [el("p", "", link(url, url))] : []), ...(ticker ? [el("p", "", "股票代號 " + ticker)] : []));
 }
+function execution(row) {
+  const run = row.execution;
+  if (!run) return [];
+  const number = value => Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString("en-US") : "未回報";
+  const usage = run.usage || {}, web = run.web || {};
+  return [el("details", "", el("summary", "", "本次執行紀錄"),
+    el("p", "", "要求的模型：" + (run.requested_model || "CLI 預設") + "；執行紀錄回報的模型：" + (run.observed_model || "未回報")),
+    el("p", "", "回報用量：輸入 " + number(usage.input_tokens) + " tokens，輸出 " + number(usage.output_tokens) + " tokens；快取輸入 " + number(usage.cached_input_tokens) + " tokens。未回報的欄位不代表零用量。"),
+    el("p", "", "工具紀錄：搜尋 " + number(web.observed_searches) + " 次、開頁 " + number(web.observed_opens) + " 次。網址出現在紀錄裡，仍不代表內容已核對。"),
+    ...(run.failure ? [el("p", "note", run.failure.message)] : []))];
+}
 function check(row) {
+  const doubts = row.doubts || [];
   const amount = value => value.toLocaleString("en-US", { maximumFractionDigits: 4 }) + (row.unit.startsWith("%") ? "" : " ") + row.unit;
   const branches = row.branches.map(branch => el("li", branch.met ? "met" : "",
     row.unit !== "是否" ? SIGNS[branch.op] + " " + amount(branch.value) : branch.op.startsWith(">") ? "發生" : "沒發生", "：", el("span", branch.effect, OUTCOMES[branch.effect]),
     branch.then && !branch.then.includes(OUTCOMES[branch.effect]) ? "，" + branch.then : ""));
   const result = row.settled_on ? [el("p", "", "實際 ", el("b", "", row.unit !== "是否" ? amount(row.value) : row.value ? "發生" : "沒發生"), "，",
-    el("b", row.doubts.length ? "unsure" : row.status, OUTCOMES[row.status]), "。" + row.said + "　", row.url ? link(row.url, host(row.url) + " ↗") : ""),
-    ...row.doubts.map(doubt => el("p", "note", "待確認：" + doubt + "。"))] : [];
+    el("b", doubts.length ? "unsure" : row.status, OUTCOMES[doubts.length ? "unsure" : row.status]), "。" + row.said + "　", row.url ? link(row.url, host(row.url) + " ↗") : "")] : [];
   return el("li", "", el("b", "", row.what), el("br"),
     el("small", "", row.settled_on ? row.settled_on + " 查到" : row.status === "lost" ? "查了幾次都查不到"
-      : row.not_seen_on ? `${row.not_seen_on} 還沒看到發生，${row.next_try} 再確認一次` : `${row.next_try} 查，${row.where}`), ...result, el("ul", "", ...branches),
+      : row.not_seen_on ? `${row.not_seen_on} 還沒看到發生，${row.next_try} 再確認一次` : `${row.next_try} 查，${row.where}`), ...result,
+    ...doubts.map(doubt => el("p", "note", "待確認：" + doubt + "。")), el("ul", "", ...branches),
     el("details", "", el("summary", "", "假說原句"), ...[...new Set(row.branches.map(branch => (branch.quote || "").replace(/^\s*[-*+]\s+|^[\s|]+|[\s|]+$/g, "").replace(/\s*\|\s*/g, "　")))].filter(Boolean).map(quote => el("p", "muted", ...inline(quote)))));
 }
 function checks(row) {
@@ -236,17 +248,21 @@ async function brief(id) {
     $("brief").replaceChildren(el("h1", "", row.title), row.status === "running"
       ? el("p", "muted", "寫作中，已經 " + minutes(row.created_at) + "。頁面可以先關掉，寫完會存著。")
       : el("p", "note", STATUS[row.status] + "：" + row.error),
-      ...(row.status === "running" ? [] : [el("div", "tools", again(row))]), given(row));
+      ...(row.status === "running" ? [] : [el("div", "tools", again(row))]), ...execution(row), given(row));
     return row.status === "running";
   }
   sources = new Map([...row.sources, ...row.official].reverse().map(source => [source.id, source]));
   const text = el("div", "text", render(row.brief)), title = text.querySelector("h1"), parts = [...text.querySelectorAll("h2")];
-  const meta = [time(row.finished_at) + " 寫完，花了 " + minutes(row.created_at, row.finished_at), `搜尋 ${row.searches} 次，開 ${row.opens} 頁`, row.adapter.model].filter(Boolean).join(" · ");
+  const model = row.execution?.observed_model || (row.adapter.model && row.adapter.model + "（設定值）");
+  const meta = [time(row.finished_at) + " 寫完，花了 " + minutes(row.created_at, row.finished_at), `模型自報搜尋 ${row.searches} 次，開 ${row.opens} 頁`, model].filter(Boolean).join(" · ");
   title?.remove();
   const doubts = Object.entries(DOUBTS).filter(([key]) => row.doubts[key].length)
     .map(([key, words]) => el("p", "note", words, ...row.doubts[key].map(cite)));
+  if (row.sources.length && row.doubts.source_verification !== "available") {
+    doubts.push(el("p", "note", "缺少可對帳的搜尋網址紀錄，這份報告的引用是否出現在搜尋結果中尚未確認。請打開關鍵來源核對。"));
+  }
   $("brief").replaceChildren(title || el("h1", "", row.title), el("p", "muted", meta),
-    el("div", "tools", button("下載 Markdown", () => save(row)), again(row)), ...doubts,
+    el("div", "tools", button("下載 Markdown", () => save(row)), again(row)), ...doubts, ...execution(row),
     ...row.notes.map(note => el("p", "muted", note)), checks(row),
     el("details", "toc", el("summary", "", "目錄"), el("ol", "", ...parts.map(part =>
       el("li", "", button(part.textContent, () => part.scrollIntoView({ behavior: "smooth" })))))),

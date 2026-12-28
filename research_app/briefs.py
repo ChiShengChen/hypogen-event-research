@@ -18,8 +18,8 @@ from uuid import uuid4
 
 from pydantic import Field, model_validator
 
-from . import brief_checks, product_revenue, tw_open_data
-from .adapters import AdapterError
+from . import brief_checks, codex_receipts, product_revenue, tw_open_data
+from .adapters import AdapterError, with_call_receipts
 from .auto_intake import MAX_TEXT, Ticker
 from .schema import Event, Nonempty, Schema
 from .store import MissingReport, encode
@@ -61,6 +61,7 @@ OFFICIAL = """
 輸入的「官方資料」是程式剛從公開資訊觀測站或 SEC 讀到的數字，編號是 T1、T2 等。可以直接引用，例如 [T1]，不必再查，也不要列進 sources。"""
 
 CITATION = re.compile(r"\[([ET]\d{1,3}(?:\s*[,，、]\s*[ET]\d{1,3})*)\]")
+SOURCE_UNVERIFIED = "搜尋紀錄沒有可核對的網址，無法確認來源是否出現在本次搜尋；空清單不代表已通過。"
 
 
 class BriefInput(Schema):
@@ -119,8 +120,8 @@ def place(url):
 
 
 def addresses(trace):
-    """Every address that the search tool reported."""
-    return [place(url) for url in re.findall(r"https?://[^\s\"\\<>]+", json.dumps(trace, ensure_ascii=False))]
+    """Explicit web URL fields; a URL merely mentioned in a query proves nothing."""
+    return [place(url) for url in codex_receipts.trace_urls(trace)]
 
 
 def doubts(text, sources, given, trace):
@@ -129,7 +130,9 @@ def doubts(text, sources, given, trace):
     known = {row["id"] for row in sources + given}
     met = addresses(trace)
     unmet = [row["id"] for row in sources if met and place(row["url"]) not in met]
-    return {"no_source": [one for one in dict.fromkeys(cited) if one not in known], "not_searched": list(dict.fromkeys(unmet))}
+    return {"no_source": [one for one in dict.fromkeys(cited) if one not in known], "not_searched": list(dict.fromkeys(unmet)),
+            "source_verification": "available" if met else "unavailable",
+            "source_verification_reason": None if met else SOURCE_UNVERIFIED}
 
 
 def write(request, adapter):
@@ -140,11 +143,14 @@ def write(request, adapter):
     data = {name: request[key] for key, name in names.items() if request[key]} | {"今天": now.astimezone(tw_open_data.TAIPEI).date().isoformat()}
     if rows:
         data["官方資料"] = [{"id": row["id"], "來源": row["url"], "內容": row["summary"]} for row in rows]
-    found, trace = adapter.search(DirectBrief, PROMPT + OFFICIAL * bool(rows), data)
+    scoped = with_call_receipts(adapter)
+    found, trace = scoped.search(DirectBrief, PROMPT + OFFICIAL * bool(rows), data)
     answer = found.model_dump(mode="json")
     answer["sources"] = [{**row, "id": row["id"].strip("[] ")} for row in answer["sources"]]
+    receipts = getattr(scoped, "call_receipts", [])
     return {**answer, "official": rows, "notes": notes, "doubts": doubts(answer["brief"], answer["sources"], rows, trace),
-            "version": VERSION, "adapter": getattr(adapter, "identity", {})}
+            "version": VERSION, "adapter": getattr(adapter, "identity", {}),
+            **({"execution": receipts[-1]} if receipts else {})}
 
 
 def _title(text):
@@ -197,6 +203,8 @@ def run(store, brief_id, adapter):
         title = _title(answer["brief"])
     except AdapterError as exc:
         error = str(exc)
+        if exc.execution is not None:
+            answer = {"execution": exc.execution}
     except Exception:
         logger.exception("brief %s failed", brief_id)
         error = "程式發生沒有預期到的錯誤，細節在伺服器的紀錄裡。"
@@ -205,7 +213,7 @@ def run(store, brief_id, adapter):
     with store.connection() as db:
         db.execute("UPDATE briefs SET status = ?, finished_at = ?, error = ?, title = COALESCE(?, title), answer = ? WHERE id = ?",
                    ("failed" if error else "done", _now(), error, title, encode(answer) if answer else None, brief_id))
-    if answer:
+    if answer and not error:
         follow_up(store, brief_id, adapter)
 
 
@@ -235,18 +243,24 @@ def read(store, brief_id):
     if row is None:
         raise MissingReport("找不到這份假說")
     out, answer = _shown(row), json.loads(row[8]) if row[8] else {}
-    return {**out, **answer, "checks": brief_checks.read(store).get(brief_id), **({"markdown": markdown(answer)} if answer else {})}
+    return {**out, **answer, "checks": brief_checks.read(store).get(brief_id), **({"markdown": markdown(answer)} if answer.get("brief") else {})}
 
 
 def markdown(answer):
     """The brief as one file, with its sources and what the program noticed."""
+    if not answer.get("brief"):
+        return ""
     page = [answer["brief"], "", "## 資料來源", ""]
     page += [f"- [{row['id']}] {row['url']}（{row['published_on'] or '日期不明'}{'，程式讀取' * (row in answer['official'])}）" for row in answer["official"] + answer["sources"]]
     if answer["unread"]:
         page += ["", "## 沒有讀到內容的文件", "", *(f"- {row['url']}　{row['what']}" for row in answer["unread"])]
-    if any(answer["doubts"].values()):
+    unverified = bool(answer["sources"]) and answer["doubts"].get("source_verification") != "available"
+    if unverified or any(answer["doubts"].get(key) for key in DOUBTS):
         page += ["", "## 程式核對", ""]
-        page += [f"- {text}：{'、'.join(answer['doubts'][key])}" for key, text in DOUBTS.items() if answer["doubts"][key]]
+        page += [f"- {text}：{'、'.join(answer['doubts'][key])}" for key, text in DOUBTS.items() if answer["doubts"].get(key)]
+        if unverified:
+            reason = answer["doubts"].get("source_verification_reason")
+            page += ["- " + (reason if isinstance(reason, str) and reason else SOURCE_UNVERIFIED)]
     return "\n".join(page) + "\n"
 
 
