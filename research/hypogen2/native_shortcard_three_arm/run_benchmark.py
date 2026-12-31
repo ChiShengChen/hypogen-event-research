@@ -20,11 +20,13 @@ def snap():
  def pyfiles(root):return {str(p.relative_to(root)):sha(p) for p in sorted((root/'research_app').rglob('*')) if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pyo')}
  return {'events':sha(EVENTS),'protocol':sha(HERE/'PROTOCOL.md'),'worker':sha(WORKER),'runner':sha(Path(__file__)),'summarizer':sha(HERE/'summarize.py'),'test_protocol':sha(HERE/'test_protocol.py'),'source_audit':sha(HERE/'SOURCE_AUDIT.md'),'packets':sha(HERE/'frozen_packets.json'),'collection':sha(HERE/'collection.json'),'old_source':pyfiles(OLD),'new_source':pyfiles(ROOT)}
 def runtime():
- keys=('RESEARCH_CODEX_MODEL','RESEARCH_TOKEN_EFFICIENCY','RESEARCH_TOKEN_EXTRA_BUDGET','RESEARCH_TOKEN_VALUE_CHARS','RESEARCH_TOKEN_COST_PER_100','RESEARCH_TOKEN_CACHE_DISCOUNT','RESEARCH_TOKEN_OMISSION_CHARS','RESEARCH_SEARCH_MODE')
+ keys=('RESEARCH_CODEX_MODEL','RESEARCH_TOKEN_EFFICIENCY','RESEARCH_TOKEN_EXTRA_BUDGET','RESEARCH_TOKEN_VALUE_CHARS','RESEARCH_TOKEN_COST_PER_100','RESEARCH_TOKEN_CACHE_DISCOUNT','RESEARCH_TOKEN_OMISSION_CHARS','RESEARCH_SEARCH_MODE','RESEARCH_MODE','RESEARCH_HYPOTHESIS_VERSION','RESEARCH_EVIDENCE_VERIFICATION','RESEARCH_EVIDENCE_REPAIR','RESEARCH_REPAIR_EXTERNAL_SEARCH','RESEARCH_REPAIR_NUMERICAL_VERIFICATION','RESEARCH_REPAIR_MAX_ROUNDS','RESEARCH_REPAIR_TOKEN_BUDGET','RESEARCH_REPAIR_LOCAL_RETRIEVAL','RESEARCH_REPAIR_REWRITE')
  values={k:os.environ.get(k) for k in keys}
  if values['RESEARCH_CODEX_MODEL']!='gpt-6.2-astra':raise RuntimeError('explicit gpt-6.2-astra required')
  if any(v is not None and (len(v)>100 or not re.fullmatch(r'[A-Za-z0-9_.+-]+',v)) for v in values.values()):raise RuntimeError('unsupported execution setting')
- return {'settings':values,'python':sys.version,'platform':platform.platform(),'codex_binary_sha256':sha(Path('/opt/codex/bin/codex')),'launcher_sha256':sha(Path(shutil.which('codex'))),'codex_version':subprocess.check_output(['codex','--version'],text=True).strip()}
+ config=Path(os.environ.get('CODEX_HOME',str(Path.home()/'.codex')))/'config.toml'
+ config_sha=sha(config) if config.is_file() else None
+ return {'settings':values,'config_sha256':config_sha,'python':sys.version,'platform':platform.platform(),'codex_binary_sha256':sha(Path('/opt/codex/bin/codex')),'launcher_sha256':sha(Path(shutil.which('codex'))),'codex_version':subprocess.check_output(['codex','--version'],text=True).strip()}
 def assert_freeze():
  frozen=read(HERE/'freeze.json')
  if frozen['hashes']!=snap():raise RuntimeError('Frozen data or code changed; comparison invalid')
@@ -188,7 +190,7 @@ def judge():
  write(HERE/'judge_freeze.json',{'pairs':private,'prompt_sha256':{f'{k}_{i}':sha(HERE/f'judge_prompt_{k}_{i}.txt') for k,i,_ in tasks},'seed':SEED})
  def go(t):
   key,rep,prompt=t;r=judge_call(prompt);write(HERE/f'judge_{key}_{rep}.json',r);print('judge',key,rep,flush=True);return (key,rep,r)
- with ThreadPoolExecutor(3) as ex:results=list(ex.map(go,tasks))
+ with ThreadPoolExecutor(1) as ex:results=list(ex.map(go,tasks))
  result_map={(k,i):r for k,i,r in results};summaries={}
  for key,info in private.items():
   left,right=info['left'],info['right'];ids=list(info['mapping_first']);votes=[]
@@ -218,7 +220,7 @@ if __name__=='__main__':
  if mode=='freeze':freeze()
  elif mode=='generate':
   assert_freeze();assert_published();cases=read(EVENTS)
-  with ThreadPoolExecutor(4) as ex:list(ex.map(generate_one,[(e,a) for e in cases for a in ARMS]))
+  with ThreadPoolExecutor(1) as ex:list(ex.map(generate_one,[(e,a) for e in cases for a in ARMS]))
   assert_freeze()
  elif mode=='budget':budget()
  elif mode=='judge':judge()
