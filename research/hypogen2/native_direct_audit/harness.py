@@ -19,7 +19,7 @@ import subprocess
 from typing import ClassVar, Literal
 from urllib.parse import parse_qsl, urlsplit
 
-from research_app import adapters, briefs, codex_receipts
+from research_app import adapters, briefs, codex_receipts, product_revenue, tw_open_data
 from research_app.schema import Schema
 
 HERE = Path(__file__).resolve().parent
@@ -58,6 +58,7 @@ def digest(path):
 
 def current_code_hashes():
     return {"briefs": digest(briefs.__file__), "adapters": digest(adapters.__file__), "codex_receipts": digest(codex_receipts.__file__),
+            "product_revenue": digest(product_revenue.__file__), "tw_open_data": digest(tw_open_data.__file__),
             "harness": digest(__file__), "protocol": digest(HERE / "PROTOCOL.md")}
 
 
