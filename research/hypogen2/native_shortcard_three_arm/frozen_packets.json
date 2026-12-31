@@ -1,0 +1,427 @@
+{
+  "U01": {
+    "event_text": "MGM RESORTS INTERNATIONAL ANNOUNCES AGREEMENT TO SELL OPERATIONS OF MGM NORTHFIELD PARK FOR $546 MILLION\n[Curator paraphrase, not a quotation]: MGM Resorts announced an agreement to sell the operations of MGM Northfield Park for $546 million in cash, subject to adjustments.",
+    "target": "MGM Resorts",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "for $546 million in cash, subject to customary purchase price adjustments.",
+        "source": "https://investors.mgmresorts.com/2025-10-16-MGM-RESORTS-INTERNATIONAL-ANNOUNCES-AGREEMENT-TO-SELL-OPERATIONS-OF-MGM-NORTHFIELD-PARK-FOR-546-MILLION",
+        "published_at": "2025-10-16T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U02": {
+    "event_text": "AutoNation Expands Maryland Footprint with Toyota Store in Baltimore\n[Curator paraphrase, not a quotation]: AutoNation announced the acquisition of Jerry’s Toyota effective December 8, 2025; the release states the acquired dealership represents approximately $123 million in annual revenue.",
+    "target": "AutoNation",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The acquisition represents approximately $123 million in annual revenue",
+        "source": "https://investors.autonation.com/press-releases/news-details/2025/AutoNation-Expands-Maryland-Footprint-with-Toyota-Store-in-Baltimore/default.aspx",
+        "published_at": "2025-12-11T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      },
+      {
+        "id": "E2",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "AutoNation, Inc. (NYSE: AN) today reported third quarter 2025 revenue of $7.0 billion, an increase of 7% compared to the same period a year ago.",
+        "source": "https://www.sec.gov/Archives/edgar/data/350698/000162828025045973/anearningsrelease93025ex991.htm",
+        "published_at": "2025-10-23T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment_distinct_source"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E2",
+        "source": "https://www.sec.gov/Archives/edgar/data/350698/000162828025045973/anearningsrelease93025ex991.htm",
+        "metric_label": "營收",
+        "excerpt": "(NYSE: AN) today reported third quarter 2025 revenue of $7.0 billion, an increase of 7% compared to the same period a year ago",
+        "published_at": "2025-10-23T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.07 billion",
+          "formula": "7.0 × 1%",
+          "assumption": "「(NYSE: AN) today reported third quarter 2025 revenue of $7.0 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E2"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U03": {
+    "event_text": "KBR Awarded $476M Base Operations Support Contract in Djibouti\n[Curator paraphrase, not a quotation]: KBR announced a firm fixed-price $476 million base operations support contract in Djibouti.",
+    "target": "KBR",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "awarded a firm fixed price, $476M contract",
+        "source": "https://investors.kbr.com/news-and-events/news/news-details/2025/KBR-Awarded-476M-Base-Operations-Support-Contract-in-Djibouti/default.aspx",
+        "published_at": "2025-05-27T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U04": {
+    "event_text": "Huhtamaki expands European molded fiber footprint with the acquisition of Grupo Celulosas Moldeadas\n[Curator paraphrase, not a quotation]: Huhtamaki announced a binding agreement to acquire Cemosa; the issuer said Cemosa’s last-twelve-month net sales were approximately EUR 95 million.",
+    "target": "Huhtamaki",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Cemosa’s net sales are approximately EUR 95 million for last twelve months",
+        "source": "https://www.huhtamaki.com/en/media/media/press-release/2026/huhtamaki-expands-european-molded-fiber-footprint-with-the-acquisition-of-grupo-celulosas-moldeadas/",
+        "published_at": "2026-12-30T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U05": {
+    "event_text": "Silgan Announces Strategic Portfolio Acceleration; Establishes Partnership to Acquire Trivium\n[Curator paraphrase, not a quotation]: Silgan announced a proposed partnership transaction to combine its metal packaging businesses with Trivium. The announced all-cash acquisition values Trivium at about $3.4 billion enterprise value.",
+    "target": "Silgan Holdings",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The all-cash acquisition values Trivium at an enterprise value of approximately $3.4 billion",
+        "source": "https://www.silganholdings.com/news/news-details/2026/Silgan-Announces-Strategic-Portfolio-Acceleration-Establishes-Partnership-to-Acquire-Trivium/default.aspx",
+        "published_at": "2026-10-19T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U06": {
+    "event_text": "Danaher To Acquire Masimo Corporation\n[Curator paraphrase, not a quotation]: Danaher announced an agreement to acquire Masimo for $180 per share in cash, with an approximately $9.9 billion enterprise value including specified adjustments.",
+    "target": "Danaher",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "$180 per share in cash, or a total enterprise value of approximately $9.9 billion",
+        "source": "https://investors.danaher.com/2026-02-17-Danaher-To-Acquire-Masimo-Corporation",
+        "published_at": "2026-02-17T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U07": {
+    "event_text": "Gap Inc. Reports Fourth Quarter and Fiscal 2024 Results; Provides Fiscal 2025 Outlook\n[Curator paraphrase, not a quotation]: Gap reported fourth-quarter net sales of $4.1 billion, down 3%, for the fiscal year ending February 1, 2025.",
+    "target": "Gap Inc.",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net sales of $4.1 billion were down 3% compared to last year",
+        "source": "https://investors.gapinc.com/press-releases/news-details/2025/Gap-Inc.-Reports-Fourth-Quarter-and-Fiscal-2024-Results-Provides-Fiscal-2025-Outlook/default.aspx",
+        "published_at": "2025-03-06T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U08": {
+    "event_text": "Constellation To Acquire Calpine; Creates America’s Leading Producer of Clean and Reliable Energy to Meet Growing Demand for Customers and Communities\n[Curator paraphrase, not a quotation]: Constellation announced a cash-and-stock agreement to acquire Calpine for approximately $16.4 billion equity value, plus assumption of approximately $12.7 billion net debt.",
+    "target": "Constellation Energy",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "an equity purchase price of approximately $16.4 billion",
+        "source": "https://investors.constellationenergy.com/news-releases/news-release-details/constellation-acquire-calpine-creates-americas-leading-producer",
+        "published_at": "2025-01-10T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U09": {
+    "event_text": "Merck to Acquire Verona Pharma\n[Curator paraphrase, not a quotation]: Merck announced an agreement to acquire Verona Pharma for $107 per American depositary share, for a total transaction value of approximately $10 billion.",
+    "target": "Merck",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "for a total transaction value of approximately $10 billion.",
+        "source": "https://www.merck.com/news/merck-to-acquire-verona-pharma-expanding-its-portfolio-to-include-ohtuvayre-ensifentrine-a-first-in-class-copd-maintenance-treatment-for-adults-and-expected-to-drive-growth-into-the-next-dec/",
+        "published_at": "2025-07-09T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U10": {
+    "event_text": "ServiceNow to extend leading agentic AI to every employee for every corner of the business with acquisition of Moveworks\n[Curator paraphrase, not a quotation]: ServiceNow announced it had signed a definitive agreement to acquire Moveworks.",
+    "target": "ServiceNow",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced it has signed a definitive agreement to acquire Moveworks.",
+        "source": "https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-to-extend-leading-agentic-AI-to-every-employee-for-every-corner-of-the-business-with-acquisition-of-Moveworks-03-10-2025-traffic/default.aspx",
+        "published_at": "2025-03-10T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U11": {
+    "event_text": "Salesforce Completes Acquisition of Informatica\n[Curator paraphrase, not a quotation]: Salesforce announced it had completed its acquisition of Informatica.",
+    "target": "Salesforce",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "today announced it has completed its acquisition of Informatica",
+        "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000207/ex991-infaclosingpressrele.htm",
+        "published_at": "2025-11-18T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "U12": {
+    "event_text": "Fresh Del Monte Completes Acquisition of Select Del Monte Foods Assets\n[Curator paraphrase, not a quotation]: Fresh Del Monte announced that it had completed the acquisition of select Del Monte Foods assets for approximately $285 million.",
+    "target": "Fresh Del Monte Produce",
+    "as_of": "2026-12-31T14:31:27+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "has completed the acquisition of select assets",
+        "source": "https://www.sec.gov/Archives/edgar/data/1047340/000119312526124060/d101697dex991.htm",
+        "published_at": "2026-03-19T23:59:59+00:00",
+        "obtained_at": "2026-12-31T14:31:27+00:00",
+        "text_normalization": "verbatim_short_fragment"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  }
+}
