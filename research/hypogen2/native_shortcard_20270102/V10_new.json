@@ -1,0 +1,189 @@
+{
+  "id": "V10",
+  "arm": "new",
+  "packet": {
+    "event_text": "Zoetis Announces First Quarter 2025 Results",
+    "target": "Zoetis",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.022 billion",
+          "formula": "2.2 × 1%",
+          "assumption": "「The company reported revenue of $2.2 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "季度財報公告",
+    "target": "Zoetis",
+    "horizon": "2025 年 5 月 6 日公告後一年。以公告當日可得資料判讀起點，不採用後續實績。",
+    "summary": "Zoetis 揭露 2025 年第一季營收約 22 億美元、成長 1%。要判斷這對未來一年的獲利意味著什麼，一小時內優先查兩件事：營收成長是否有銷量支撐，以及這筆營收帶來的毛利是否高於可比季度。兩者可以同時成立，也可能方向相反。財報公告揭露的是已發生的營運結果，公告本身造成的利潤變化無法由季度比較識別。",
+    "candidates": [
+      {
+        "stance": "查明營收成長是否有銷量支撐",
+        "axis": "volume",
+        "driver": "銷量變化對營收成長率的貢獻",
+        "metric": "公司歸因於銷量的第一季合併營收年增率貢獻，單位為百分點",
+        "scope": "Zoetis 合併業務。須核對價格、銷量及其他調整項能否銜接至公告的營收成長率。",
+        "period": "2025 年第一季對 2024 年第一季，先確認公告中 1% 的比較期。",
+        "source": "查 Zoetis 投資人關係網站 2025 年 5 月 6 日第一季業績公告全文的營收變動說明。核對是否單列合併銷量貢獻及其計算口徑。E1 節錄僅含總營收與成長率。",
+        "baseline": "以去年同季為營運比較基準，以銷量貢獻 0 個百分點區分銷量是否支持成長。公告的 1% 是整體營收增幅。",
+        "question": "若公告分列合併價量，在與列報營收可銜接的口徑下，銷量對第一季營收年增率貢獻了多少個百分點？",
+        "counter_question": "公司是否把產品組合併入銷量，或僅對部分業務說明價量？這兩種情形都會限制對全公司實際銷量的判讀。",
+        "mechanism": "若既有產品多售且每單位貢獻為正，銷量成長可增加支付固定費用後的利潤。",
+        "rival": "價格上升也能使營收成長，且可與銷量成長並存。若只列剔除匯率後的營收增幅，價格與銷量仍無法區分。",
+        "expected": "> 0 個百分點（2025 年第一季合併銷量對營收年增率的貢獻）。",
+        "alternative": "≤ 0 個百分點（2025 年第一季合併銷量對營收年增率的貢獻）。",
+        "update": "把銷量列入第一季成長來源。後續年度推估需檢驗這部分能否持續，以及多售產品的單位貢獻。",
+        "alternative_update": "移除以第一季銷量擴張支持年度成長的依據，改查價格及其他已揭露項目能否延續。",
+        "profit_flip": "在售價、組合及單位變動成本固定下，銷量帶來的營業利益增量為各產品銷量變化乘以單位貢獻的加總，再扣新增固定費用。加總高於新增固定費用才有正增益。E1 缺少這些分項，無法從銷量貢獻百分點換算利潤。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "檢驗營收成長是否轉為毛利成長",
+        "axis": "unit_cost",
+        "driver": "銷貨成本相對營收的變化",
+        "metric": "合併毛利年增額，即兩季各自的營收減銷貨成本後相減，單位為百萬美元",
+        "scope": "Zoetis 合併損益，兩期採相同列報口徑。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 Zoetis 2025 年 5 月 6 日第一季業績公告所附合併損益表，核對兩季營收與銷貨成本的期間、單位及費用分類。若未列齊，僅憑 E1 無法完成計算。",
+        "baseline": "以去年同季實際毛利為比較基準，記兩季營收為 R₀、R₁，去年及本季毛利率為 m₀、m₁。",
+        "question": "以損益表兩季各自的營收扣除同口徑銷貨成本後，第一季合併毛利年增額是否為正？",
+        "counter_question": "即使毛利增加，是否僅因營收基數擴大，而每一美元營收留下的毛利反而下降？同一張表可用各季毛利除以當季營收查核。",
+        "mechanism": "營收增加時，毛利率即使略降，毛利仍可能增加。當毛利率降至損益翻轉門檻以下，營收成長便無法抵銷成本占比上升。",
+        "rival": "價格、產品組合及單位生產成本都可能改變毛利率，也可能互相抵銷。合併損益表可驗證毛利方向，無法單獨辨識各因素。",
+        "expected": "> 0 百萬美元（2025 年第一季合併毛利年增額）。",
+        "alternative": "≤ 0 百萬美元（2025 年第一季合併毛利年增額）。",
+        "update": "確認本季有更多毛利可支付營業費用，再以實際毛利率判斷年度估算中可延用的毛利水準。",
+        "alternative_update": "取消依營收正成長直接上修毛利的假設。若年度營業利益仍要增加，須有後續毛利改善或營業費用下降。",
+        "profit_flip": "> m₀ × R₀ / R₁ 時，本季毛利率 m₁ 才足以使毛利高於去年同季。按 E1 約 22 億美元營收固定試算，毛利率每變動 1 個百分點，單季毛利同方向變動約 2,200 萬美元。實際門檻須用兩期同口徑金額計算。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 未列 1% 的比較期、完整精度或價量拆分。若公告只有地區敘述，或將銷量與組合合列，應保留合併銷量貢獻未知。",
+      "E1 未列同期銷貨成本、營業費用及可比期金額，無法直接判定毛利或營業利益方向。單季敏感度也不足以推算全年實績。",
+      "缺少公告前同口徑市場共識、股價與估值假設，無法判斷預期差或反推市場隱含獲利。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "若公告分列合併價量，在與列報營收可銜接的口徑下，銷量對第一季營收年增率貢獻了多少個百分點？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "以損益表兩季各自的營收扣除同口徑銷貨成本後，第一季合併毛利年增額是否為正？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Zoetis",
+    "horizon": "公告後一年",
+    "event_type": "季度財報公告",
+    "summary": "Zoetis 揭露 2025 年第一季營收約 22 億美元、成長 1%。要判斷這對未來一年的獲利意味著什麼，一小時內優先查兩件事：營收成長是否有銷量支撐，以及這筆營收帶來的毛利是否高於可比季度。兩者可以同時成立，也可能方向相反。財報公告揭露的是已發生的營運結果，公告本身造成的利潤變化無法由季度比較識別。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.022 billion",
+          "formula": "2.2 × 1%",
+          "assumption": "「The company reported revenue of $2.2 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 未列 1% 的比較期、完整精度或價量拆分。若公告只有地區敘述，或將銷量與組合合列，應保留合併銷量貢獻未知。",
+      "E1 未列同期銷貨成本、營業費用及可比期金額，無法直接判定毛利或營業利益方向。單季敏感度也不足以推算全年實績。",
+      "缺少公告前同口徑市場共識、股價與估值假設，無法判斷預期差或反推市場隱含獲利。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 44.81,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16249,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1887
+    }
+  ],
+  "session_hashes": [
+    "68dba689f7801578c71b11c8f301cc0b958352f197b78810ba6b5169c780c29f"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V10_new",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

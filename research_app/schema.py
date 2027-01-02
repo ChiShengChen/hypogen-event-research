@@ -19,7 +19,8 @@ class Document(Schema):
     source: Nonempty
     kind: Literal["disclosure", "scenario", "unspecified"] = "unspecified"
     text_format: Literal["excerpt", "summary"] = "excerpt"
-    availability_basis: Literal["recorded", "replay_day_end", "search_observed", "vendor_point_in_time"] = "recorded"
+    # "search_undated": the document shows no publication date, so both times are when the search returned it.
+    availability_basis: Literal["recorded", "replay_day_end", "search_observed", "search_undated", "vendor_point_in_time"] = "recorded"
     synthetic: bool = False
     published_at: AwareDatetime
     obtained_at: AwareDatetime

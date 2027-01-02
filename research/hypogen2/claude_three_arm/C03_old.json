@@ -1,0 +1,123 @@
+{
+  "id": "C03",
+  "arm": "old",
+  "prompt_sha256": "9ac84f5556be38a60e73424745f4a518c8dcc6af6146c4a1d9a2ce0e4a150d2e",
+  "response_sha256": "b5a7d6ec322c98248704f403b26d45867860e5ff86a9ef0ac3108e335e421dd0",
+  "response_characters": 1384,
+  "packet": {
+    "event_text": "First Mid Bancshares, Inc. Announces Acquisition of Evergreen Bancshares, Inc.",
+    "target": "First Mid Bancshares",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "0.4081 shares of FMBH common stock plus $5.20 in cash",
+        "source": "https://www.globenewswire.com/news-release/2026/10/29/3391084/0/en/first-mid-bancshares-inc-announces-acquisition-of-evergreen-bancshares-inc.html",
+        "published_at": "2026-10-29T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "每股增厚待驗",
+        "axis": "financing",
+        "driver": "對價股數、現金與併入獲利",
+        "metric": "預估交割首年EPS增減率",
+        "scope": "FMBH合併備考",
+        "period": "交割首年預估",
+        "source": "併購簡報、S-4",
+        "baseline": "同口徑不併購EPS；未揭露則缺",
+        "question": "公司揭露的首年EPS增減（排除一次性費用）是否>0？",
+        "counter_question": "若>0主要靠成本節省或購買會計增益，結論還成立嗎？",
+        "mechanism": "併入獲利須抵過新增股份與現金的資金成本",
+        "rival": "增厚來自會計增益，非營運改善；兩者可並存",
+        "expected": ">0%",
+        "alternative": "<=0%",
+        "update": "公司預估支持增厚，仍須拆來源",
+        "alternative_update": "公司預估不支持首年增厚",
+        "profit_flip": "併入淨利＋稅後節省＋會計影響－資金成本，除以新股數後低於基準EPS即轉負",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 100,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "Evergreen核心存款年變動率減同業中位數是否>=0？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "First Mid Bancshares",
+    "horizon": "公告後一年",
+    "event_type": "銀行控股併購（股票加現金）",
+    "summary": "引文僅見0.4081股FMBH加現金5.20美元；關鍵未知是併入獲利能否抵過稀釋與資金成本，以及存款能否留住。現無法判定增厚。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "引文未明示對價的每股基礎；須核原文、流通股數與交割條件。",
+      "缺雙方獲利、存款、節省、整合費用及市場共識，無法試算敏感度。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "公司揭露的首年EPS增減（排除一次性費用）是否>0？",
+    "mechanism": "併入獲利須抵過新增股份與現金的資金成本",
+    "rival": "增厚來自會計增益，非營運改善；兩者可並存",
+    "expected": ">0%",
+    "alternative": "<=0%",
+    "check": "FMBH合併備考／預估交割首年EPS增減率；併購簡報、S-4；交割首年預估"
+  },
+  "model_messages": [
+    "{\"event_type\":\"銀行控股併購（股票加現金）\",\"target\":\"First Mid Bancshares\",\"horizon\":\"公告後一年\",\"summary\":\"引文僅見0.4081股FMBH加現金5.20美元；關鍵未知是併入獲利能否抵過稀釋與資金成本，以及存款能否留住。現無法判定增厚。\",\"candidates\":[{\"stance\":\"每股增厚待驗\",\"axis\":\"financing\",\"driver\":\"對價股數、現金與併入獲利\",\"metric\":\"預估交割首年EPS增減率\",\"scope\":\"FMBH合併備考\",\"period\":\"交割首年預估\",\"source\":\"併購簡報、S-4\",\"baseline\":\"同口徑不併購EPS；未揭露則缺\",\"question\":\"公司揭露的首年EPS增減（排除一次性費用）是否>0？\",\"counter_question\":\"若>0主要靠成本節省或購買會計增益，結論還成立嗎？\",\"mechanism\":\"併入獲利須抵過新增股份與現金的資金成本\",\"rival\":\"增厚來自會計增益，非營運改善；兩者可並存\",\"expected\":\">0%\",\"alternative\":\"<=0%\",\"update\":\"公司預估支持增厚，仍須拆來源\",\"alternative_update\":\"公司預估不支持首年增厚\",\"profit_flip\":\"併入淨利＋稅後節省＋會計影響－資金成本，除以新股數後低於基準EPS即轉負\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\"},{\"stance\":\"存款留存待驗\",\"axis\":\"substitution\",\"driver\":\"客戶流失與高息留客\",\"metric\":\"核心存款變動率（公司定義）\",\"scope\":\"Evergreen銀行業務（待核）\",\"period\":\"公告後至一年內最新季\",\"source\":\"監管財報、雙方公告\",\"baseline\":\"併購前同季變動及同區同業；非嚴格反事實\",\"question\":\"Evergreen核心存款年變動率減同業中位數是否>=0？\",\"counter_question\":\"若存款持平靠提高利率，仍算留住價值嗎？\",\"mechanism\":\"流失或高息留客會推高資金成本、壓低利差\",\"rival\":\"利率週期、季節或併購前趨勢；併表後或無法分拆\",\"expected\":\">=0個百分點\",\"alternative\":\"<0個百分點\",\"update\":\"未見相對流失，續查存款成本\",\"alternative_update\":\"流失疑慮升高，但不能單獨歸因併購\",\"profit_flip\":\"利差減少＋替代資金成本超過節省時，併購利潤貢獻轉負\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"medium\"}],\"gaps\":[\"引文未明示對價的每股基礎；須核原文、流通股數與交割條件。\",\"缺雙方獲利、存款、節省、整合費用及市場共識，無法試算敏感度。\"]}"
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "id": "V12",
+  "arm": "old",
+  "packet": {
+    "event_text": "Verizon delivered strong financial growth with industry-leading wireless service revenue in 1Q 2025",
+    "target": "Verizon",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Total Verizon Consumer revenue in first-quarter 2025 was $25.6 billion, an increase of 2.2 percent year over year",
+        "source": "https://www.verizon.com/about/news/verizon-delivered-strong-financial-growth-industry-leading-wireless-service-revenue-1q-2025",
+        "published_at": "2025-04-22T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://www.verizon.com/about/news/verizon-delivered-strong-financial-growth-industry-leading-wireless-service-revenue-1q-2025",
+        "metric_label": "營收",
+        "excerpt": "Total Verizon Consumer revenue in first-quarter 2025 was $25.6 billion, an increase of 2.2 percent year over year",
+        "published_at": "2025-04-22T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "2025 年第一季財報公告",
+    "target": "Verizon",
+    "horizon": "2025 年 4 月 22 日公告後一年，以下以公告當時可核對的第一季資料判斷成長來源與獲利轉化。",
+    "summary": "Verizon Consumer 第一季營收為 256 億美元，年增 2.2%（E1）。這是消費者部門總營收。判斷其成長能否支撐未來一年獲利，先查無線服務占部門營收的比重是否上升，再查部門是否將新增營收轉成營業利益。公告標題所稱的業界領先程度仍缺同業比較。",
+    "candidates": [
+      {
+        "stance": "無線服務在消費者部門的營收占比上升",
+        "axis": "mix",
+        "driver": "消費者部門的無線服務收入相對於其他收入的成長速度",
+        "metric": "Consumer 無線服務營收年增率，以兩季同口徑美元營收計算，與部門總營收年增率比較",
+        "scope": "Verizon Consumer，分子限該部門無線服務營收，分母為該部門總營收",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "當下查 E1 所列 Verizon 第一季業績公告的 Consumer 營收明細，核對兩季無線服務與部門總營收。引文只列本季總額及其年增率，仍須確認原表是否提供相同分類與足夠精度。",
+        "baseline": "若服務占比持平，服務營收與部門總營收的成長率相同。後者公告值為 2.2%（E1），接近門檻時須用原表金額核對。這是組合比較基準，公告本身未構成營運介入。",
+        "question": "Consumer 無線服務營收年增率是否高於部門總營收的 2.2%，使服務收入占比上升？",
+        "counter_question": "即使服務占比上升，是否也可能是其他收入走弱，使服務收入的占比被動提高？",
+        "mechanism": "服務營收成長快於部門總額，就會提高服務占比。若服務的貢獻率較高，相同總營收可帶來較多利潤。",
+        "rival": "其他類別收入疲弱也能拉高服務占比，並可與服務本身成長並存。分類營收即使齊備，仍無法區分服務提價、客戶數變化與方案組合。",
+        "expected": "＞部門總營收年增率（公告值 2.2%）：Consumer 無線服務營收年增率，2025 年第一季對上年同期。",
+        "alternative": "≤部門總營收年增率（公告值 2.2%）：Consumer 無線服務營收年增率，2025 年第一季對上年同期。",
+        "update": "提高對服務收入占比的判斷。須另有分類貢獻率，才能上修組合帶來的獲利。",
+        "alternative_update": "以持平或下降的服務占比評估本季營收結構，撤去服務占比提升所帶來的獲利假設。",
+        "profit_flip": "以本季總營收固定、上年同期占比不變為基準，令 R 為本季總營收、Δs 為服務占比變化、m服 與 m其 為兩類收入的貢獻率。其餘條件固定時，組合損益差為 R × Δs ×（m服 − m其）。服務占比上升時，兩類貢獻率相等是損益方向的翻轉點。引文未提供貢獻率。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "營收成長轉為部門營業利益成長",
+        "axis": "other",
+        "driver": "部門整體營業成本與費用的增加額是否吸收全部營收增額",
+        "metric": "Consumer 部門營業利益年增額，美元",
+        "scope": "Verizon Consumer 部門整體，沿用兩期一致的部門營業利益定義",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "當下查 Verizon 2025 年第一季 Form 10-Q 的 Consumer 部門業績表，核對本季與上年同期營業利益、營收及口徑。輸入未附該表，須先確認兩期均有可比數字。",
+        "baseline": "以上年同期 Consumer 營業利益為獲利持平基準。同季同比可降低季節差異，無法單獨識別任何一項營運措施的效果。",
+        "question": "在部門營收年增 2.2% 的同一季，Consumer 部門營業利益較上年同期增加了多少美元，是否高於零？",
+        "counter_question": "即使營業利益增加，是否可能主要來自費用下降，與無線服務收入的成長來源不同？",
+        "mechanism": "在同一部門會計口徑下，新增營收超過新增營業成本與費用，營業利益就會增加。",
+        "rival": "分類業務的貢獻變化、費用節省及費用認列時點都能改變部門營業利益。它們可以同時發生，部門合計數無法判斷哪一項可延續一年。",
+        "expected": "＞0 美元：Consumer 部門營業利益年增額，2025 年第一季對上年同期。",
+        "alternative": "≤0 美元：Consumer 部門營業利益年增額，2025 年第一季對上年同期。",
+        "update": "確認本季部門營業利益已成長，以核得的利益增額衡量本季營收成長的獲利轉化。",
+        "alternative_update": "將本季判為營收增加而營業利益持平或下降，調低以本季營收成長支持全年獲利成長的判斷。",
+        "profit_flip": "令 ΔR 為部門營收年增額，ΔC 為同口徑營業成本與費用年增額。相對上年同期，ΔC 低於 ΔR 時營業利益增加，兩者相等時持平，高於時下降。E1 只有營收端資料。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "公告標題無法確定「業界領先」是指無線服務營收規模還是成長率。缺少相同公司範圍、服務定義及季度的同業數據。",
+      "若分類營收只有四捨五入後的金額，且誤差足以跨過占比持平門檻，服務占比方向應保留未定。若缺可比的部門利益數字，營收增幅也無法代答獲利問題。",
+      "缺少配對的平均付費客戶數、每戶服務收入及分類成本，無法拆出價量、確認服務組合的利潤效果，或將單季變化外推至公告後一年。",
+      "缺少公告前同口徑市場共識與估值基準，無法判斷預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "Consumer 無線服務營收年增率是否高於部門總營收的 2.2%，使服務收入占比上升？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "在部門營收年增 2.2% 的同一季，Consumer 部門營業利益較上年同期增加了多少美元，是否高於零？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Verizon",
+    "horizon": "公告後一年",
+    "event_type": "2025 年第一季財報公告",
+    "summary": "Verizon Consumer 第一季營收為 256 億美元，年增 2.2%（E1）。這是消費者部門總營收。判斷其成長能否支撐未來一年獲利，先查無線服務占部門營收的比重是否上升，再查部門是否將新增營收轉成營業利益。公告標題所稱的業界領先程度仍缺同業比較。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "公告標題無法確定「業界領先」是指無線服務營收規模還是成長率。缺少相同公司範圍、服務定義及季度的同業數據。",
+      "若分類營收只有四捨五入後的金額，且誤差足以跨過占比持平門檻，服務占比方向應保留未定。若缺可比的部門利益數字，營收增幅也無法代答獲利問題。",
+      "缺少配對的平均付費客戶數、每戶服務收入及分類成本，無法拆出價量、確認服務組合的利潤效果，或將單季變化外推至公告後一年。",
+      "缺少公告前同口徑市場共識與估值基準，無法判斷預期差。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 42.892,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16195,
+      "cached_input_tokens": 0,
+      "output_tokens": 1871
+    }
+  ],
+  "session_hashes": [
+    "21ccbc530a26fe3623115eac6c5e8a0c1bf35d67ceb1c9d36ffd2412e74b06fc"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V12_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

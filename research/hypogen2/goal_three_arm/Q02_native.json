@@ -1,0 +1,62 @@
+{
+  "id": "Q02",
+  "arm": "native",
+  "packet": {
+    "event_text": "Alnylam Announces FDA Approval of AMVUTTRA® (vutrisiran)",
+    "target": "Alnylam Pharmaceuticals",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Food and Drug Administration (FDA) approval of the supplemental New Drug Application (sNDA)",
+        "source": "https://investors.alnylam.com/press-release?id=04a38e19-c685-48d4-bba6-e6f7f0d3c62b",
+        "published_at": "2025-03-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "2025 年 3 月 20 日 AMVUTTRA 補充新藥申請獲 FDA 核准後一年內，AMVUTTRA 若在美國增加用藥患者，主要是為 Alnylam 帶來新患者，還是既有患者從公司其他療法轉用？答案會影響公司能否把這次核准視為擴大美國患者基礎的成長來源。",
+    "mechanism": "若核准內容使原先未使用公司相關療法的患者開始使用 AMVUTTRA，則公司可擴大患者基礎。E1 僅確認補充申請獲准，未載明核准變更內容，這項機制仍待查核。",
+    "rival": "若核准主要改變既有患者與醫師的用藥選擇，AMVUTTRA 可因患者從公司其他療法轉入而成長，公司整體患者數的增幅則有限。",
+    "expected": "在與核准變更相關的美國患者群中，首次使用公司相關療法者占 AMVUTTRA 新開始用藥者的多數，且公司相關療法合計的不重複用藥患者數較核准前增加。",
+    "alternative": "在同一患者群中，從公司其他療法轉入者占 AMVUTTRA 新開始用藥者的多數，且原療法的患者減少大致抵銷 AMVUTTRA 的患者增加。此結果支持將成長判為產品組合轉移。",
+    "check": "以 E1 公司公告定錨事件日，先查 FDA 核准函與核准前後的美國標籤，界定此次變更涵蓋的患者群。再查 Alnylam 季報、年報及公開法說材料，比較核准前與公告後一年內同口徑的美國用藥人數，核對新開始用藥者的前次療法及跨產品去重方式。若公開資料僅揭露產品淨營收，價格與產品組合均可能影響金額，無法據此判定患者來源。所附資料缺少上述患者數、轉用明細及可比價格與營收，兩種解釋目前無法區分。"
+  },
+  "elapsed_seconds": 16.192,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13817,
+      "cached_input_tokens": 13056,
+      "output_tokens": 546
+    }
+  ],
+  "session_hashes": [
+    "8542da3ee7172be0a41f01e39f9c423629058e394358c37879e3f46e7d271c8f"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"2025 年 3 月 20 日 AMVUTTRA 補充新藥申請獲 FDA 核准後一年內，AMVUTTRA 若在美國增加用藥患者，主要是為 Alnylam 帶來新患者，還是既有患者從公司其他療法轉用？答案會影響公司能否把這次核准視為擴大美國患者基礎的成長來源。\",\n  \"mechanism\": \"若核准內容使原先未使用公司相關療法的患者開始使用 AMVUTTRA，則公司可擴大患者基礎。E1 僅確認補充申請獲准，未載明核准變更內容，這項機制仍待查核。\",\n  \"rival\": \"若核准主要改變既有患者與醫師的用藥選擇，AMVUTTRA 可因患者從公司其他療法轉入而成長，公司整體患者數的增幅則有限。\",\n  \"expected\": \"在與核准變更相關的美國患者群中，首次使用公司相關療法者占 AMVUTTRA 新開始用藥者的多數，且公司相關療法合計的不重複用藥患者數較核准前增加。\",\n  \"alternative\": \"在同一患者群中，從公司其他療法轉入者占 AMVUTTRA 新開始用藥者的多數，且原療法的患者減少大致抵銷 AMVUTTRA 的患者增加。此結果支持將成長判為產品組合轉移。\",\n  \"check\": \"以 E1 公司公告定錨事件日，先查 FDA 核准函與核准前後的美國標籤，界定此次變更涵蓋的患者群。再查 Alnylam 季報、年報及公開法說材料，比較核准前與公告後一年內同口徑的美國用藥人數，核對新開始用藥者的前次療法及跨產品去重方式。若公開資料僅揭露產品淨營收，價格與產品組合均可能影響金額，無法據此判定患者來源。所附資料缺少上述患者數、轉用明細及可比價格與營收，兩種解釋目前無法區分。\"\n}"
+  ],
+  "model_turn_count": 1
+}

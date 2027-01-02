@@ -1,0 +1,175 @@
+{
+  "id": "V01",
+  "arm": "old",
+  "packet": {
+    "event_text": "Owens Corning to Sell Glass Reinforcements Business to Praana Group",
+    "target": "Owens Corning",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The business generated revenue of approximately $1.1 billion in 2024",
+        "source": "https://investor.owenscorning.com/investors/stock-performance-and-earnings/press-releases/press-release-details/2025/Owens-Corning-to-Sell-Glass-Reinforcements-Business-to-Praana-Group/default.aspx",
+        "published_at": "2025-02-14T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.owenscorning.com/investors/stock-performance-and-earnings/press-releases/press-release-details/2025/Owens-Corning-to-Sell-Glass-Reinforcements-Business-to-Praana-Group/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "The business generated revenue of approximately $1.1 billion in 2024",
+        "published_at": "2025-02-14T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "擬出售玻璃增強材料業務",
+    "target": "Owens Corning",
+    "horizon": "公告後一年，2025-02-14 至 2026-02-14",
+    "summary": "Owens Corning 擬將玻璃增強材料業務出售給 Praana Group。該業務 2024 年銷售收入約 11 億美元（E1）。一年內的營業利益影響取決於何時停止合併、若繼續持有該業務會賺或虧多少，以及哪些成本仍由賣方承擔。11 億美元可衡量歷史營收規模，無法直接換算為出售造成的營收或利益差額。",
+    "candidates": [
+      {
+        "stance": "失去控制的日期決定營收移出合併報表的期間",
+        "axis": "timing",
+        "driver": "出售公告與實際失去控制之間的時間差",
+        "metric": "研究期間內，公告所指整項業務因出售而不再納入 Owens Corning 合併範圍的日數（天）",
+        "scope": "Owens Corning 合併報表，限公告所指玻璃增強材料業務",
+        "period": "2025-02-14 至 2026-02-14",
+        "source": "查 Owens Corning 在研究期限內公開的 SEC 申報，以載有本案交割狀態的最新一份為準。核對出售範圍及生效日；目前輸入只有出售公告標題與歷史營收節錄。",
+        "baseline": "若繼續持有並控制該業務，因本次出售而停止合併的日數為 0 天。2024 年約 11 億美元是歷史全年營收，研究期間若續持的銷售額仍未知。",
+        "question": "截至 2026-02-14，申報所載的交易範圍及控制移轉日，能否確認整項業務在研究期內已有多少天移出合併範圍？",
+        "counter_question": "若報表中持續營業收入已下降，是否只是改列停業單位並重列比較期，而當時公司仍控制該業務？",
+        "mechanism": "失去控制後，該業務後續銷售才因出售移出集團合併範圍。移出期間越長，受影響的銷售期間越長。",
+        "rival": "列報重分類可早於交割，也可與其後的實際出售並存。單看持續營業收入無法區分兩者。",
+        "expected": "> 0 天：在 2025-02-14 至 2026-02-14 內，整項業務已有可依控制移轉日確認的停止合併日數。",
+        "alternative": "= 0 天：申報明確證實整項業務截至 2026-02-14 仍由公司控制，期內停止合併日數為零。",
+        "update": "將交割後期間納入出售影響估算，以同期銷售及獲利為待估數，不直接按天數攤分歷史全年營收。",
+        "alternative_update": "期內因失去控制而移出的營收與經常性營業利益均為零，另行辨認可能已發生的交易費用或重分類。",
+        "profit_flip": "若交割後原本可賺取的營業貢獻為正，失去該貢獻會拉低相對續持的利益；若原本會虧損且虧損隨出售消失，方向相反。日期只能界定計算期間。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "出售可能移出獲利，也可能終止虧損",
+        "axis": "mix",
+        "driver": "售出業務本身的營業利益，以及已分攤成本是否隨交易移除",
+        "metric": "出售範圍內業務的 2024 全年營業利益（美元），須與 E1 的業務範圍一致",
+        "scope": "限出售給 Praana Group 的玻璃增強材料業務，不以較大部門的獲利代替",
+        "period": "2024 全年作為歷史基準，用於評估公告後一年內交割後的影響",
+        "source": "查 Owens Corning 於研究期限內公開、載有本案處分附註的定期財報，核對其 2024 全年比較欄是否同列出售業務的營收及營業損益。若只有稅後損益、較大部門數字或不同期間，該項查核無法定案。",
+        "baseline": "E1 披露 2024 全年營收約 11 億美元。同期同範圍營業利益若可取得，可作為續持獲利能力的歷史參照；研究期的無出售結果仍須估算。",
+        "question": "財報能否將 2024 全年營收與 E1 的約 11 億美元核對到同一出售範圍，並確認該範圍的同期營業利益是否大於零？",
+        "counter_question": "若售出業務當年帳列虧損，其中有多少來自交割後仍由 Owens Corning 負擔的總部費用？",
+        "mechanism": "若歷史獲利能延續，出售會移出該業務的營業利益；若歷史虧損能隨業務移轉，出售可改善集團獲利。",
+        "rival": "帳列虧損與出售後集團利益下降可以並存，例如該業務原先有正的營業貢獻，卻因分攤總部費用而列虧。歷史損益也無法排除交割後需求改變。",
+        "expected": "> 0 美元：2024 全年同一出售範圍的營業利益為正。",
+        "alternative": "≤ 0 美元：2024 全年同一出售範圍的營業利益為零或負值。",
+        "update": "續持基準納入正的歷史獲利，優先評估交割後放棄這項獲利的幅度。",
+        "alternative_update": "將放棄正獲利改為損益兩平或止虧情境；止虧幅度取決於原先分攤的成本能否一併移除。",
+        "profit_flip": "設 P 為交割後同期間若續持的業務營業利益（已扣分攤成本），S 為該等分攤成本中出售後仍由賣方負擔的金額。其他條件相同、排除一次性項目時，出售相對續持的營業利益差為 −P−S。只有原可避免的帳列虧損幅度足以超過留存成本，即 P < −S，出售才改善經常性營業利益。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "尚未核對交割申報或處分附註。若期限內最後一份申報只確認更早日期的狀態，或僅部分業務交割，整項業務的停止合併日數待核，不把未披露視為零天。",
+      "輸入缺少出售業務同口徑營業利益、交割後留存成本及可比的同期需求基準。即使取得歷史損益，也無法直接觀察續持情境或判定實際利益增減。",
+      "缺少售價、淨收款、處分帳面價值、稅費及資金用途，無法估計一次性處分損益或收款後的利息影響。",
+      "缺少事前同口徑市場預期與估值基準，無法衡量預期差或反推隱含 EPS。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "截至 2026-02-14，申報所載的交易範圍及控制移轉日，能否確認整項業務在研究期內已有多少天移出合併範圍？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "財報能否將 2024 全年營收與 E1 的約 11 億美元核對到同一出售範圍，並確認該範圍的同期營業利益是否大於零？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Owens Corning",
+    "horizon": "公告後一年",
+    "event_type": "擬出售玻璃增強材料業務",
+    "summary": "Owens Corning 擬將玻璃增強材料業務出售給 Praana Group。該業務 2024 年銷售收入約 11 億美元（E1）。一年內的營業利益影響取決於何時停止合併、若繼續持有該業務會賺或虧多少，以及哪些成本仍由賣方承擔。11 億美元可衡量歷史營收規模，無法直接換算為出售造成的營收或利益差額。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "尚未核對交割申報或處分附註。若期限內最後一份申報只確認更早日期的狀態，或僅部分業務交割，整項業務的停止合併日數待核，不把未披露視為零天。",
+      "輸入缺少出售業務同口徑營業利益、交割後留存成本及可比的同期需求基準。即使取得歷史損益，也無法直接觀察續持情境或判定實際利益增減。",
+      "缺少售價、淨收款、處分帳面價值、稅費及資金用途，無法估計一次性處分損益或收款後的利息影響。",
+      "缺少事前同口徑市場預期與估值基準，無法衡量預期差或反推隱含 EPS。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 48.543,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15865,
+      "cached_input_tokens": 0,
+      "output_tokens": 2010
+    }
+  ],
+  "session_hashes": [
+    "c849ccf1524c13b8f80db108fd7b712848dfd2fd67f45ee7a4bcd2184e3ff99a"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V01_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

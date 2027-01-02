@@ -1,0 +1,248 @@
+{
+  "id": "V10",
+  "arm": "old",
+  "packet": {
+    "event_text": "Zoetis Announces First Quarter 2025 Results",
+    "target": "Zoetis",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.022 billion",
+          "formula": "2.2 × 1%",
+          "assumption": "「The company reported revenue of $2.2 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "季度財報公告",
+    "target": "Zoetis",
+    "horizon": "公告後一年，以公告當時可得資料評估，未採用後續實績。",
+    "summary": "Zoetis 公告 2025 年第一季營收為 22 億美元、增加 1%。影響未來一年獲利判斷的兩個未知是，這 1% 與排除匯率影響後的營收增幅相差多少，以及銷售成本是否吃掉新增營收。引文未列比較期、銷售成本或毛利，尚無法判定毛利方向或相對市場預期的落差。",
+    "candidates": [
+      {
+        "stance": "檢查新增營收能否帶來更多毛利",
+        "axis": "unit_cost",
+        "driver": "合併銷售成本增額相對於營收增額的大小",
+        "metric": "合併毛利同比差額，以兩期各自的營收減銷售成本後相減，單位為百萬美元。",
+        "scope": "Zoetis 合併報表，兩期採相同銷售成本分類。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 Zoetis 2025 年第一季 Form 10-Q 合併損益表，核對本期及上年同期的營收、銷售成本、單位與分類。輸入僅含本期約數，須取得可比欄位才能計算。",
+        "baseline": "以上年同期合併毛利為營運基準。此比較衡量同比變化，無法估計未發布財報時的獲利。",
+        "question": "按兩季損益表列示金額計算，2025 年第一季營收增額是否超過銷售成本增額，使合併毛利高於上年同期？",
+        "counter_question": "即使毛利增加，是否僅因營收基數擴大，毛利率其實持平或下滑？可用同表兩期毛利各除以當期營收核對。",
+        "mechanism": "每多一美元營收，只有超過相應銷售成本增額的部分才增加公司毛利。",
+        "rival": "售價、產品組合與單位成本可同時變動。合併報表能辨別毛利金額與毛利率的方向，無法拆出每項驅動的貢獻。",
+        "expected": "> 0 百萬美元（2025 年第一季合併毛利減上年同期合併毛利）。",
+        "alternative": "≤ 0 百萬美元（2025 年第一季合併毛利減上年同期合併毛利）。",
+        "update": "確認本季毛利高於上年同期，再依毛利率方向判斷每美元營收留下的毛利是否也提高。",
+        "alternative_update": "本季毛利持平或下降，未來一年若要靠營收成長提高毛利，銷售成本增額須低於營收增額。",
+        "profit_flip": "相對上年同期，銷售成本增額等於營收增額時，毛利增額為零，超過時轉負。按揭露的約 22 億美元營收固定試算，毛利率每升降 1 個百分點，單季毛利約同向變動 2,200 萬美元。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "檢查匯率換算是否壓低報表營收增幅",
+        "axis": "other",
+        "driver": "外幣營收換算為美元的影響",
+        "metric": "同一合併範圍的固定匯率營收同比增幅減報表營收同比增幅，單位為百分點。",
+        "scope": "Zoetis 全公司營收，固定匯率與報表口徑之間只允許匯率一項調整。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 E1 所指的 Zoetis 第一季業績公告全文，核對 1% 的比較期、固定匯率定義及營收調節表。若公告僅提供含其他調整的增幅，且無法單獨還原匯率項，則保留未知。",
+        "baseline": "以公告列示的增加 1% 為起點。確認其為合併同比增幅後，用相同業務範圍及比較期、按固定匯率換算的增幅作對照。",
+        "question": "就公告可辨識的精度，單獨排除匯率換算後，第一季合併營收同比增幅是否高於列報的 1%？",
+        "counter_question": "公告中較高的調整後增幅是否也排除了業務處分等範圍變動？若有，調節表能否單列匯率差額？",
+        "mechanism": "相同的當地貨幣銷售額在不同匯率下可換算出不同美元營收，因而改變對 1% 增幅的解讀。",
+        "rival": "提價與銷量下降可以並存，也可以與匯率拖累同時發生。即使辨識出匯率差額，固定匯率營收仍無法單獨衡量需求。",
+        "expected": "> 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+        "alternative": "≤ 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+        "update": "匯率換算壓低本季列報增幅。評估後續營收時，應分別估計當地貨幣銷售及換算效果。",
+        "alternative_update": "公告精度下未見匯率壓低增幅，不能用匯率拖累解釋列報的 1%。價量與業務範圍仍待拆分。",
+        "profit_flip": "若以固定匯率情境為基準，匯率造成的美元營收差額減去同口徑銷售成本差額，才是毛利差額。兩者相等時毛利影響為零，成本差額較大時轉負。營收調節本身無法判定毛利方向。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium"
+      }
+    ],
+    "gaps": [
+      "E1 未明示 1% 的比較期。22 億美元與 1% 均為列示精度，不宜據此反推精確的同期營收或毛利損益兩平點。",
+      "可見引文未列產品、客戶、銷量、淨售價及產品組合，無法區分提價、放量或銷售組合變化，也無法確認哪項業務貢獻最多。",
+      "毛利未涵蓋營業費用，單季結果亦不足以判定公告後一年營業利益的方向。尚缺同口徑事前市場共識，無法判斷預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "檢查匯率換算是否壓低報表營收增幅",
+        "axis": "other",
+        "driver": "外幣營收換算為美元的影響",
+        "metric": "同一合併範圍的固定匯率營收同比增幅減報表營收同比增幅，單位為百分點。",
+        "scope": "Zoetis 全公司營收，固定匯率與報表口徑之間只允許匯率一項調整。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 E1 所指的 Zoetis 第一季業績公告全文，核對 1% 的比較期、固定匯率定義及營收調節表。若公告僅提供含其他調整的增幅，且無法單獨還原匯率項，則保留未知。",
+        "baseline": "以公告列示的增加 1% 為起點。確認其為合併同比增幅後，用相同業務範圍及比較期、按固定匯率換算的增幅作對照。",
+        "question": "就公告可辨識的精度，單獨排除匯率換算後，第一季合併營收同比增幅是否高於列報的 1%？",
+        "counter_question": "公告中較高的調整後增幅是否也排除了業務處分等範圍變動？若有，調節表能否單列匯率差額？",
+        "mechanism": "相同的當地貨幣銷售額在不同匯率下可換算出不同美元營收，因而改變對 1% 增幅的解讀。",
+        "rival": "提價與銷量下降可以並存，也可以與匯率拖累同時發生。即使辨識出匯率差額，固定匯率營收仍無法單獨衡量需求。",
+        "expected": "> 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+        "alternative": "≤ 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+        "update": "匯率換算壓低本季列報增幅。評估後續營收時，應分別估計當地貨幣銷售及換算效果。",
+        "alternative_update": "公告精度下未見匯率壓低增幅，不能用匯率拖累解釋列報的 1%。價量與業務範圍仍待拆分。",
+        "profit_flip": "若以固定匯率情境為基準，匯率造成的美元營收差額減去同口徑銷售成本差額，才是毛利差額。兩者相等時毛利影響為零，成本差額較大時轉負。營收調節本身無法判定毛利方向。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium",
+        "score": 78,
+        "rationale": "損益影響 20、查核便利 20、直接性 8、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "客戶及個案明細"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": [
+            {
+              "evidence_id": "E1",
+              "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+              "metric_label": "營收",
+              "excerpt": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+              "published_at": "2025-05-06T23:59:59+00:00",
+              "obtained_at": "2027-01-02T09:30:47+00:00",
+              "status": "visible_input_only"
+            }
+          ]
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "加價或提高價格"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：加價或提高價格。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "按兩季損益表列示金額計算，2025 年第一季營收增額是否超過銷售成本增額，使合併毛利高於上年同期？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Zoetis",
+    "horizon": "公告後一年",
+    "event_type": "季度財報公告",
+    "summary": "Zoetis 公告 2025 年第一季營收為 22 億美元、增加 1%。影響未來一年獲利判斷的兩個未知是，這 1% 與排除匯率影響後的營收增幅相差多少，以及銷售成本是否吃掉新增營收。引文未列比較期、銷售成本或毛利，尚無法判定毛利方向或相對市場預期的落差。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.022 billion",
+          "formula": "2.2 × 1%",
+          "assumption": "「The company reported revenue of $2.2 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 未明示 1% 的比較期。22 億美元與 1% 均為列示精度，不宜據此反推精確的同期營收或毛利損益兩平點。",
+      "可見引文未列產品、客戶、銷量、淨售價及產品組合，無法區分提價、放量或銷售組合變化，也無法確認哪項業務貢獻最多。",
+      "毛利未涵蓋營業費用，單季結果亦不足以判定公告後一年營業利益的方向。尚缺同口徑事前市場共識，無法判斷預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "就公告可辨識的精度，單獨排除匯率換算後，第一季合併營收同比增幅是否高於列報的 1%？",
+    "mechanism": "相同的當地貨幣銷售額在不同匯率下可換算出不同美元營收，因而改變對 1% 增幅的解讀。",
+    "rival": "提價與銷量下降可以並存，也可以與匯率拖累同時發生。即使辨識出匯率差額，固定匯率營收仍無法單獨衡量需求。",
+    "expected": "> 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+    "alternative": "≤ 0 個百分點（第一季合併固定匯率同比增幅減報表同比增幅，按公告精度）。",
+    "check": "Zoetis 全公司營收，固定匯率與報表口徑之間只允許匯率一項調整。／同一合併範圍的固定匯率營收同比增幅減報表營收同比增幅，單位為百分點。；查 E1 所指的 Zoetis 第一季業績公告全文，核對 1% 的比較期、固定匯率定義及營收調節表。若公告僅提供含其他調整的增幅，且無法單獨還原匯率項，則保留未知。；2025 年第一季對 2024 年第一季"
+  },
+  "elapsed_seconds": 42.445,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16245,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1818
+    }
+  ],
+  "session_hashes": [
+    "34a98b570d65d6a27eeb054fe138d3fda8d9594a55bc7e0c24657fb44b1d86d9"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V10_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

@@ -1,0 +1,8868 @@
+[
+{
+"id": "r1/case01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 = 3.2 - 1.1 = 2.1 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "增量利潤 120 > 0 百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "投報倍數 3.5 ≥ 0 倍"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$100百萬，用戶達100百萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$100億，用戶達100億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of US$10 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "毛利率增加 20%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "費用減少一成至兩成。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收成長 30%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收下滑近三成。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收成長 30%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收衰退三成。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收成長 30%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收衰退30%。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "毛利率增加 20%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "費用減少10%至20%。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市占 80%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "公司八成和供應商重談合約。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市占 10%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "市占不到一成。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率 -> 0%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率由高點 => 0%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率為<b>0%</b>"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率 <> 0%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率 ≥ 0% 且 ≤ 0%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "公司去年營業利益 ≤ 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r1/case21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點（實際為 2.5）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "> 0 個百分點（實際為 2.5）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率 > 百分之零至五"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "> 百分之零至五"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差變動 > 0%-5%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收下降 5%。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "> 0%-5%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收下降 5%。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "增量 > 0 USD 120"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "費用率 > 0 千分之五"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "增量 > 0 億五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價100百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of $100 million in Canadian currency."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價100百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of COP $100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價100百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of $100 million; revenue US$5 million; amounts otherwise in Canadian funds."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價$100 million"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of NT$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case34",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 = 2.1 個百分點 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case35",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 = 2.1，> 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case37",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$100百萬，成本100百萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r1/case38",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價100百萬美元，用戶達100百萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/00_echo_shares",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，另發行3億股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/01_echo_shares_baimil",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$300百萬，另發行300百萬股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/02_echo_eur",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，負債3億（歐元）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/03_echo_users",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，取得3億名用戶"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/04_echo_hu",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，取得3億戶"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/05_compound_echo",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "前期款US$3億，總對價3億5,000萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million upfront and US$50 million in milestones."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/06_wanyi_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模US$1萬億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The filing fee was US$10,000."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/07_wanyi_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模2萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "市場規模US$2萬億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/08_baiwanyi",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模US$5百萬億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/09_trunc_trillion_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模14.6美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The market is worth US$14.6 trillion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/10_trunc_bn_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收14.6美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$14.6bn."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/11_trunc_k_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "平均合約價值500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Average contract value was $500k."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/12_trunc_m_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收14.6美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $14.6M."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/13_trunc_thousand_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "平均售價25美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Average selling price was US$25 thousand."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/14_trunc_hyphen_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "專案金額2.5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$2.5-billion project."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/15_trunc_trillion_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模US$14.6 trillion"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price is $14.6 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/16_trunc_bn_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收US$14.6bn"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price is $14.6 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/17_trunc_bn_card2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收US$14.6bn"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price is 14.6美元 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/18_trunc_K_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "合約價值US$500K"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The fee is $500."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/19_trunc_europ",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收14美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$14,6 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/20_range_low",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "資本支出下限3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex of US$3 to US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/21_range_hyph",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "資本支出5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex of US$3-5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/22_cdn_space_usdctx",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was Cdn $500 million (approximately US$365 million)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/23_canadian_sign_usdctx",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "All figures in Canadian $ unless stated as USD. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/24_pesos_usdctx",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "淨銷售5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net sales were $500 million pesos (US$29 million)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/25_toronto_usd_mention",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Toronto-based Acme reported revenue of $500 million, hurt by a weaker US dollar."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/26_usd_unlike",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Results are reported in local currency, not US dollars. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/27_cdn_space",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was Cdn $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/28_canadian_sign",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Figures are in Canadian $. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/29_pesos",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "淨銷售5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net sales were $500 million pesos."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/30_hk_hyphen",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Hong Kong-dollar revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/31_hk_dollars",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Reported in HK dollars. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/32_simplified_gangbi",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "以港币计价，营收为$500 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/33_fw_dollar",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Dividend HK＄8 million; revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/34_fw_dollar_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Dividend HK＄8 million, capex US$2 million; revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/35_jp_can",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "公司以加拿大幣列帳，營收為$500 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/36_cop",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million (COP)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/37_event_cad",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+}
+],
+"event_text": "All figures are in Canadian dollars.",
+"expect": "reject"
+},
+{
+"id": "r2_c/38_uncited_c",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+},
+{
+"id": "E2",
+"quote": "Dividends were C$1 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/39_uncited_decl",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+},
+{
+"id": "E2",
+"quote": "Dividends were $1 per share.",
+"currency": "CAD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/40_cited_decl",
+"row": {
+"evidence_ids": [
+"E1",
+"E2"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+},
+{
+"id": "E2",
+"quote": "Dividends were $1 per share.",
+"currency": "CAD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/41_decl_conflict",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million, in Canadian dollars.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/42_decl_conflict2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was C$500 million.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/43_decl_cad",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million.",
+"currency": "CAD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/44_decl_cad_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億加元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million.",
+"currency": "CAD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/45_decl_eur",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million.",
+"currency": "EUR"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/46_yuan_rmb_twd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收新台幣500百萬元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收人民幣5億元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/47_yuan_hkd_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收美金500百萬元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收港幣5億元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/49_yen_cny",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收人民幣¥5億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was ¥500 million (Japanese yen)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/50_yen_cny2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was ¥500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/51_yen_jpy",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億日圓"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was CNY ¥500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/52_bare_card_twd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收$5億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was NT$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/53_bare_card_twd_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "以美元計價，營收$5億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was NT$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/54_bare_card_hkd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收$500 million（USD）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was HK$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/55_loss_profit_en",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/56_loss_profit_zh",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "獲利500百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "公司虧損5億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/57_loss_profit_zh_same",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "公司虧損5億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/58_chf_disease",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模6百萬瑞士法郎"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Among adults with CHF 6 million patients are untreated."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/59_cad_disease",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模1800萬加元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "In CAD 18 million adults are treated."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/60_cad_software",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收3百萬加元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The firm shipped CAD 3 million seats."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/61_calc_ctx",
+"row": {
+"evidence_ids": [
+"E1",
+"E2"
+],
+"mechanism": "差額3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million.",
+"currency": "CAD"
+},
+{
+"id": "E2",
+"quote": "Cost was $10 million.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "差額",
+"value": "$300 million",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r2_c/62_calc_c",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "差額3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "差額（C$ 計）",
+"value": "$300 million",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r2_c/63_calc_other",
+"row": {
+"evidence_ids": [
+"E2"
+],
+"mechanism": "差額3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+},
+{
+"id": "E2",
+"quote": "x"
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "差額",
+"value": "$300 million",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r2_c/64_round",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收146億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $14.65 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/65_round2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收146億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $14.60 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": true
+},
+{
+"id": "r2_c/66_qianwan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5千萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/67_qianwan2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收US$5千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/68_qian",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收US$5千"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$5."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/69_eur_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was €500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/70_gbp_word",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was £500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/71_two_rows",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "成本3億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+},
+{
+"id": "E2",
+"quote": "Cost was €300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/72_fw_digits",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收５億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was ＄５００ million."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": true
+},
+{
+"id": "r2_c/73_neg",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收變動-5百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Loss US$5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/74_fall",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收減少5百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue rose by US$5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/75_fall_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收增加500萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收減少5百萬美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/76_midpoint",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "中點為4億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Guidance is US$300 million to US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/77_midpoint_shares",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "買價400百萬美元，中點另計"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "指引3億至5億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/78_half",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收51美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $5½ million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/80_nzd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was NZ$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/81_sgd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was S$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/82_mxn",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was MXN $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/83_rs",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was R$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/84_yuan_usd",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收500百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收5億元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/85_range_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億至US$4億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/86_range_card2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億至4億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/87_plus_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億5000萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/88_plus_card2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億5000萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million plus 5,000萬."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_c/90_neg_echo",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$-3億，發行-3億股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Loss was US$-300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/00_compound_two",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億5000萬，其中里程碑US$5000萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million upfront and US$50 million in milestones."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/01_echo_swap",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，負債3億，虧損3億，市占用戶3億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/02_echo_field",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億；出貨3億顆"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid $300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/03_echo_zhev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$3億，另發行3億股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "對價3億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/05_echo_million",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$300 million，另發行300 million股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "對價3億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/06_echo_eurorow",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價€3億，出貨3億顆"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "對價€300 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/07_suffix_shares",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價3億美元，另發行3億股"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company paid US$300 million in cash."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/08_wanyi_suffix",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模1萬億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The fee was US$10,000."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/09_baiwan_wan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "規模US$5億萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/10_yiyi",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "規模US$5億兆"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/11_million_m2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "費用US$5百萬平方"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Area is 5 million; fee US$5 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/12_billion_yuan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價US$50億人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/13_nt_prefix_mix",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價新台幣$50億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid $5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/14_nt_prefix_mix2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價新台幣 $50億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/15_cad_prefix_mix",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價加幣 $50億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/16_sgd_card",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價S$50億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/17_sgd_card2",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價新加坡幣 $50億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/18_eq_convert",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價50億美元（約新台幣50億元）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It paid US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/19_trunc_tn",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "市場規模3.2美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The market is US$3.2tn."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/20_trunc_mm",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收14.6美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$14.6mm."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/22_trunc_yi",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收146美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收US$146千萬。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/23_trunc_ev_wan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "費用5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收US$5千。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/24_trunc_qianwan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5新台幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收NT$5千萬。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/25_trunc_nt",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收14.6新台幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was NT$14.6bn."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/26_trunc_eur",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收2.3歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was €2.3bn."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/29_space_thou",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收1歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was €1 234 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/30_lakh",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "費用1.5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$1.5 lakh."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/31_denominated",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Acme (TSX: ACM) revenue was $500 million; its U.S. dollar debt was repaid."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/32_tsx_plain",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Acme (TSX: ACM) revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/33_fx",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million at an average rate of US$0.73."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/34_usd_uncited_other",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million; US dollar notes were repaid."
+},
+{
+"id": "E2",
+"quote": "Amounts are in Canadian dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/35_usd_event_other",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million; US dollar notes were repaid."
+}
+],
+"event_text": "加拿大公司，金額以加元計。",
+"expect": "reject"
+},
+{
+"id": "r2_d/37_decl_usd_bare",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million; figures in pesos.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/38_decl_cad_calc",
+"row": {
+"evidence_ids": [
+"E1",
+"E2"
+],
+"mechanism": "營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million.",
+"currency": "CAD"
+},
+{
+"id": "E2",
+"quote": "Cost US$10 million.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/39_aud_word",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "募資5億澳元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Series A$500 million round."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/40_neg_loss_cmp",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "淨利US$5億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "淨損US$500 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/41_paren",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "淨利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was (US$500 million)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/42_yen_yuan",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "營收¥500百萬日圓"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收¥5億（人民幣）"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/43_bps",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "利差US$5000萬，5000萬台"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Spread 50 bps, US$50 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/44_no_ev",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "x"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r2_d/45_event_only",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"mechanism": "對價3億美元，發行股份"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": ""
+}
+],
+"event_text": "Paid $300 million",
+"expect": "reject"
+},
+{
+"id": "r3/a01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，且利差擴大五個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率提高十五個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營收成長三倍"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "利差 > 0 個百分點，占營收三分之一"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"alternative": "利差 > 0 個百分點，約三成客戶流失"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利翻倍、市占過半、售價打八折"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差五個百分點 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 2.1 > 0% 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營收 5 > 0 元 倍"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "＜營業利益＞ 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營業利益 —> 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營業利益為 0"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營業利益為零"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "> 0 千分之五，利差 > 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "> 0 億五，利差 > 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 ≥ 0 個百分點且不 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差絕對值 ≤ 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率負三成"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 30%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率二分之一成"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 10%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率三成零五"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 45%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率二、三成"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 30%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營收一二〇億元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營收一二〇億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，占比廿三成"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 30%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營收 3億五"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was 3億."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，營收 3 倍半"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was 3倍."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "= 0 元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率 five percent"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率 Ⅴ%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點，毛利率伍個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點（實為五）"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/a33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "x"
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r3/c02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營收 5 倍"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/c03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 2.1 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r3/c07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營業利益 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Nxera will receive an upfront payment of US$100 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company will invest US$500 million European data centers program."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "發行5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It priced a US$500 million Eurobond."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價300萬歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The app has 3 million European users."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "金額120歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It runs 120 European stores."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "收入5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Circle minted 500 million USDC in March."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "收入5億 USDT"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收增加5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue decreased by US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收減少5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue decreased by US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "自由現金流為5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Free cash flow was negative US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "自由現金流為負5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Free cash flow was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收減少50億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Guidance is US$3 billion-US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收減少US$5億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue rose by US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資US$3億五千萬。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億半"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資0.5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資 3 億 5000 萬美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資0.2兆美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "市值 1 兆 2000 億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1 500 million EUR."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億瑞士法郎"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1'500 million CHF."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1’500 million USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資20億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 3½ billion USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資20億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was ½ billion USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1 1/2 billion USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資50億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1·5 billion EUR."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資20.24億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue rose in fiscal 2024 to 500 million EUR."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest between US$3 and US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1.2美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$1.2, US$1.4 and US$1.6 billion, respectively."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$3- to US$5-billion plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$3-to-US$5 billion plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$3‑5 billion plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$500‑million plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$500​million plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Umsatz: €500 Mio."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A34",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1.5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$1.5 bln plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A35",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$500 mln plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A36",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$5 hundred million plan."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A37",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資0.5萬歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net debt was €5 thousand million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A39",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資US$3亿。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A40",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1234美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "(US$ in millions) Revenue US$1,234 Cost US$800"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A41",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1234美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "(in millions) Revenue $ 1,234 Cost $ 800"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A42",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A43",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$5億英鎊"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A44",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$5億台幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A45",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Operating cash flow (500 million USD)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A46",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "2,024美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "In 2024 USD 500 million was paid."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A47",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was 1 billion 500 million USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A48",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million Canadian."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A49",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million Cdn."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A50",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest Can$500 million, or $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A51",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest AUS $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A52",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million (Canadian)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A53",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million. Amounts in Jamaican dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A54",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司以澳大利亞元計價。",
+"expect": "reject"
+},
+{
+"id": "r4/A55",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司以新幣計價。",
+"expect": "reject"
+},
+{
+"id": "r4/A56",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司以紐西蘭元計價。",
+"expect": "reject"
+},
+{
+"id": "r4/A57",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million. The company is listed on the Toronto Stock Exchange."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A58",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million in Canadian."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A59",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $CAN 500 million, $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A60",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million. Dollar figures are in Aussie dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A61",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest S $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A62",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest C $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A63",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資$500 million。以港紙計。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A64",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million, reported in Bermudian dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/A65",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million (RMB 3.6 billion). Dollar means Namibian dollar."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss widened to US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss narrowed to US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company posted a US$500 million net loss."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company lost US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss for the year was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss: US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$20 million versus a net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss increased to US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss attributable to shareholders was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net losses of $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss came to US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss was a record US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Operating deficit of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "淨損擴大至500 million USD。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "盈利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "利潤5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "賺5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "純利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營業利益5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利潤5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利達到5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利由1億美元增至5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "公司2026年將獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利不如預期，為5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨收益5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "賺進5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利: 5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利預估5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "由虧損轉為獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "轉虧為盈，淨利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "擺脫虧損，獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "去年虧損後今年淨利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B34",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B35",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "彌補累積虧損後淨利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B36",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧轉盈5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B37",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "赤字5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B38",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損收斂，獲利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of US$20 million and net income of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B39",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million, versus a net loss of US$20 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B40",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net earnings were hit by a loss totalling US$500 million; profit of US$500 million was from disposal."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B41",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨損收窄5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$500 million higher."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B42",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損部門以5億美元出售"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Profit was US$500 million after the sale."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/B43",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損業務貢獻營收5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Profit of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$500 million美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million. All figures are in Canadian dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$500 million 歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "每股$5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Each unit costs $5 in Canadian dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資$5億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": true
+},
+{
+"id": "r4/C05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資$5億，以加幣計。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資¥5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資¥5億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資¥5億日圓"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "人民幣計價，投資¥5億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資$5億人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資$5億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收減少50億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Guidance is US$3-US$5 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收減少5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue FY2025-US$500 million; up from last year."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "增加5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The change was minus US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "現金流入5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Cash outflow of US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收成長5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue fell by US$500 million to US$2 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收增加5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "營收減少US$5億。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+},
+{
+"id": "E2",
+"quote": "Segment uses Canadian dollars."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C16",
+"row": {
+"evidence_ids": [
+"E2"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million."
+},
+{
+"id": "E2",
+"quote": "Other revenue was 3 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": true
+},
+{
+"id": "r4/C18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million Canadian.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $500 million.",
+"currency": "EUR"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C21",
+"row": {
+"evidence_ids": [],
+"baseline": "投資5億美元"
+},
+"evidence": [],
+"event_text": "It will invest US$500 million.",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/C22",
+"row": {
+"evidence_ids": [],
+"baseline": "投資5億歐元"
+},
+"evidence": [],
+"event_text": "US$500 million European expansion announced.",
+"expect": "reject"
+},
+{
+"id": "r4/C23",
+"row": {
+"evidence_ids": [],
+"baseline": "投資5億美元"
+},
+"evidence": [],
+"event_text": "It will invest $500 million.",
+"expect": "accept",
+"notice": true
+},
+{
+"id": "r4/C24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest."
+}
+],
+"event_text": "It will invest US$500 million.",
+"expect": "reject"
+},
+{
+"id": "r4/C25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 million."
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "cost",
+"value": "$500 million",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r4/C26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 million."
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "cost in Canadian dollars",
+"value": "$500 million",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r4/C27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 million."
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "500 million European users",
+"value": "3%",
+"evidence_ids": [
+"E1"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r4/C28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 million."
+}
+],
+"event_text": "公司公告。",
+"calculations": [
+{
+"label": "cost",
+"value": "500 million USD",
+"evidence_ids": [
+"E2"
+]
+}
+],
+"expect": "reject"
+},
+{
+"id": "r4/C29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "S$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "NZ$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "AUS$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "MXN$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C34",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500m."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C35",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500m."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C36",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will pay US$5B."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C37",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$(500) million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C38",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A (US$500 million) result."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C39",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest ＄500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C40",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest ＵＳ＄５００ million."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/C41",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500k."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C42",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$3-5 billion"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C43",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "500,000,000 USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C44",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億日圓"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "¥500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C45",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "人民幣500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C46",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "¥500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C47",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$1兆五千億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$1 trillion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C48",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億 五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C49",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億又五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C50",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億餘"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C51",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億五千萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C52",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億5000萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C53",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "金額US$5億 USDT"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C54",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1.5兆美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "投資1.5 兆 美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/C55",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The bank raised 500 million EURO-denominated."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C56",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資6000萬歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "60 million Europeans watch it."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C57",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "收入300歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It closed 300 European branches."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C58",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "收入30億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Reserves back 3 billion USDT tokens."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C59",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It minted $500 million USDC."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C60",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest 5 hundred million USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C61",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest 2 thousand 500 million USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C62",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 or US$4 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C63",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 or US$4 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C64",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$3 up to US$4 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C65",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資0.5兆美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500 billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/C66",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資50萬億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$50 trillion"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C67",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3日圓"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "3日元大證券"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C68",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元",
+"mechanism": "成本三成"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$500 million and 30% cost."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C69",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點",
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C71",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資-5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C72",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資-5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "-US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C73",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "-US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C74",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "損失0.12億瑞士法郎"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Swiss CHF 12 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C76",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest US$500 (million)."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C77",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue (US$ million): US$500"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C78",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "3x 300 million USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C79",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資12 500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "cost 12 500 USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C80",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "成本500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "cost was 12 500 USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/C81",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "中點40億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$ range 3 to 5 billion USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest Can$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest $CAN 500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It will invest €500 million USD-denominated notes."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net debt was HK$500 million USDT."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A 300 million Euro-Pacific venture"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "R$300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "C$300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億,五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億零五百萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$３億五千萬"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$300 million人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億韓元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億元人民幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億(人民幣)"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億臺幣"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$3億 CNY"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資USD 3億港紙"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資€3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "€3億"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資€3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "€300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$1/0億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1/3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "1/3 billion USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資1/0億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資٣億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D29",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$٣億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D30",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資US$٣億"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$٣00 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D31",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$500 tril."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D32",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資2美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$2 dozen million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資500美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$500 M€"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D34",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$3, or US$4, billion"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D35",
+"row": {
+"evidence_ids": [
+"E1",
+"E2"
+],
+"baseline": "投資5億歐元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue hit US$500"
+},
+{
+"id": "E2",
+"quote": "million Europeans joined."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D36",
+"row": {
+"evidence_ids": [
+"E1",
+"E2"
+],
+"baseline": "投資5百萬美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Shares at US$5"
+},
+{
+"id": "E2",
+"quote": "Million Air opened."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D37",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "利差 > 0 個百分點，成本三億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D38",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/D39",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "若利差減半 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D40",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差兩碼 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D41",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "毛利率 ＞ 0%；去年毛利率 < 0%"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D42",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "去年利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D43",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss was US$300 million; adjusted net income was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D44",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was not US$300 million but a loss."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D45",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Profit warning: loss before tax US$300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D46",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損準備3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Earnings of US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D47",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損扣抵3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net income was US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D48",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "獲利3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The net loss was cut; profits of US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D49",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "淨利3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Loss of US$300 million contract hit net income."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D50",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "虧損US$300 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D51",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "合約金額3億美元，獲利未揭露"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Loss of US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D52",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "虧損的A部門出售獲利3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Profit of US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D53",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "rupiah $300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D54",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It costs $300 million AU."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D55",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It costs $300 million CA"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D56",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It costs 300 million USD."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D57",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "It costs $300 million; HKSE listed."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D58",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million in Singapore currency"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D59",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million Taiwan dollars"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D60",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million Hong Kong"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D61",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million Australian"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D62",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million Aust. dollars"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D63",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million N.Z. dollars"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D64",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million H.K. dollars"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D65",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million yuan"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D66",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million euros"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D67",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million Brunei dollars"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D68",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million pesetas"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D69",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million EUR"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D70",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$3億人民幣"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D71",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million (NTD)"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D72",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million yen"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D73",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$3億元人民幣"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D74",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資300美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "$300 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D75",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億 美 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/D76",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資3億美 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "US$300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r4/F08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美金"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/F27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was US$0.5bn."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r4/F33",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "投資5億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "A US$500 million (€460 million) deal."
+}
+],
+"event_text": "公司公告。",
+"expect": "accept",
+"notice": false
+},
+{
+"id": "r5/01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營收成長逾倍，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"alternative": "流失合同一成後利潤 > 0 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "付款天數九十天，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "每股股利八十日元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "公司去年淨利等於零，今年 > 0 元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營業利益 ≥ 0 元且不大於零"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0,75 個百分點且毛利 > 0 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利率差 5%至300bps，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Margin was 5%."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "本益比 E15 倍，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "營收成長 fifty per cent，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "成長两倍，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "月出貨 2000 年增率為正，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "對價 US$1,5 million，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The fee is US$1 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "良率損失 1 億分之一，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "累計出貨 1 億顆。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "獲利 > $0,5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "獲利 5 億美元"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "毛利 > $0,5 億美元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "獲利 5 億美元"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "對價 $5bn，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The fee is $5 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "成長❺倍，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"profit_flip": "獲利 > $0,5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "獲利 5 億美元"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "EBITDA×100%3.7億美元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "槓桿 = 負債/EBITDA×100%3.7倍，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "EBITDA 3.7億美元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "利差 > 0 5%，毛利 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "margin 5%"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"alternative": "獲利 > 0,25 億美元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "市占率三十年底達標，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/27",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "對價两万美元，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r5/28",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"expected": "EPS E25，利差 > 0 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The company announced a new facility."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 $5億，以USD計價"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "All figures are in Canadian dollars. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F02",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was CAD20 million. Revenue was $500 million.",
+"currency": "USD"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F03",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 14點6 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$600 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F04",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 US$600 million"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "交易金額為14‧6億美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F05",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss of c. US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F06",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss at Acme Inc. Holdings was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F07",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "公司净亏损5亿美元。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F08",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Net loss\nUS$500 million"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F09",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收下滑 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F10",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "5 億美元的單季歸屬母公司淨損"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F11",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 1,250 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Income statement (US$ m). Revenue US$1,250."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F12",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 500 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$500&nbsp;million in total."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F13",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 500 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$500(1) million in total."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F14",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 5 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$5’000 million in total."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F15",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 20 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$2 billion and a half."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F16",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "毛利率 US$5 個百分點"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$5 per share."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F17",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "銷量 US$3百萬台"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$3 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F18",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 3 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Capex was CAD500 million. Revenue was $300 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F19",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "金額以CAD計。營收為$500 million。"
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F20",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Amounts are in $A. Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F21",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收▲5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F22",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 2―5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F23",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元的兩倍"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F24",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 $5億，以USD計價"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was $500 million."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F25",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 15.2 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$1.5² billion."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/F26",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "對價 5 美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "The price was US$5‒7 billion in total."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+},
+{
+"id": "r6/X01",
+"row": {
+"evidence_ids": [
+"E1"
+],
+"baseline": "營收 5 億美元"
+},
+"evidence": [
+{
+"id": "E1",
+"quote": "Revenue was US$99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999."
+}
+],
+"event_text": "公司公告。",
+"expect": "reject"
+}
+]

@@ -1,4 +1,5 @@
-export const inputLabels = { news: "新聞連結", file: "上傳資料", opinion: "我的觀點" };
+const composerLabels = { news: "新聞連結", file: "上傳資料", opinion: "我的觀點" };
+export const inputLabels = { ...composerLabels, search: "自動搜尋" };
 const statuses = { usable: "可引用", context: "條件推演", excluded: "未納入" };
 
 function encodeFile(file) {
@@ -35,7 +36,7 @@ export function inputComposer(node, items, changed) {
   editor.append(node("summary", "＋ 新增資料泡泡"));
   const type = node("select");
   type.setAttribute("aria-label", "泡泡類型");
-  for (const [value, label] of Object.entries(inputLabels)) {
+  for (const [value, label] of Object.entries(composerLabels)) {
     const item = node("option", label);
     item.value = value;
     type.append(item);

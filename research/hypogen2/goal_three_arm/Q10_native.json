@@ -1,0 +1,62 @@
+{
+  "id": "Q10",
+  "arm": "native",
+  "packet": {
+    "event_text": "Johnson & Johnson Strengthens Neuroscience Leadership with Acquisition of Intra-Cellular Therapies, Inc.",
+    "target": "Johnson & Johnson",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "for $132.00 per share in cash for a total equity value of approximately $14.6 billion.",
+        "source": "https://www.investor.jnj.com/investor-news/news-details/2025/Johnson--Johnson-Strengthens-Neuroscience-Leadership-with-Acquisition-of-Intra-Cellular-Therapies-Inc/default.aspx",
+        "published_at": "2025-01-13T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "在 2025 年 1 月 13 日公告收購 Intra-Cellular Therapies 後一年內，該公司原有產品的銷售量是否在交割後較收購前趨勢加速，足以支持 Johnson & Johnson（嬌生）已開始改善這些產品的營運表現？",
+    "mechanism": "假說是嬌生整合銷售通路後，原有產品能觸及更多原先未開立處方的醫師，帶動銷量加速。若成立，這筆公告股權價值約 146 億美元的交易，除取得既有收入外，還可能帶來額外成長。",
+    "rival": "競爭解釋是標的產品原本就在成長。即使交割後銷售表現延續原有趨勢，嬌生自交割日起認列其收入，仍可使神經科學業務的帳面營收增加。",
+    "expected": "若通路整合有效，應先見公司揭露擴大醫師覆蓋的時間與範圍，隨後在相同市場及適應症，看到開方醫師數增加、原有產品銷量增速高於交割前趨勢。若新增覆蓋的地區加速最明顯，對此機制的支持更強。",
+    "alternative": "若主要來自併表，應見嬌生開始認列標的產品銷售額，但把標的獨立經營期與併表後的同產品銷量接起來比較，增速仍接近原有趨勢。此時應將營收增加判為取得既有業務，調低對首年通路整合效益的評估。",
+    "check": "E1 為嬌生 2025 年 1 月 13 日公告，摘錄僅提供每股現金 132 美元及約 146 億美元股權價值。公開查核時，先以交割公告確認併表起日，再比對標的交割前季報、年報與嬌生交割後財報及法說資料，只採公告後一年內已公開的資訊。按同產品、同市場及同適應症，比較交割前後完整季度的銷量年增率，並核對開方醫師數及通路擴張時點。目前缺少交割日、可配對銷量與醫師覆蓋資料。若只揭露銷售額，仍無法區分銷量與淨售價變動，兩種解釋尚無法判定。"
+  },
+  "elapsed_seconds": 24.88,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13830,
+      "cached_input_tokens": 0,
+      "output_tokens": 637
+    }
+  ],
+  "session_hashes": [
+    "580e8415e9549f611c8c33cecac1f910390776c5fa13c25b68b6749e3c662756"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"在 2025 年 1 月 13 日公告收購 Intra-Cellular Therapies 後一年內，該公司原有產品的銷售量是否在交割後較收購前趨勢加速，足以支持 Johnson & Johnson（嬌生）已開始改善這些產品的營運表現？\",\n  \"mechanism\": \"假說是嬌生整合銷售通路後，原有產品能觸及更多原先未開立處方的醫師，帶動銷量加速。若成立，這筆公告股權價值約 146 億美元的交易，除取得既有收入外，還可能帶來額外成長。\",\n  \"rival\": \"競爭解釋是標的產品原本就在成長。即使交割後銷售表現延續原有趨勢，嬌生自交割日起認列其收入，仍可使神經科學業務的帳面營收增加。\",\n  \"expected\": \"若通路整合有效，應先見公司揭露擴大醫師覆蓋的時間與範圍，隨後在相同市場及適應症，看到開方醫師數增加、原有產品銷量增速高於交割前趨勢。若新增覆蓋的地區加速最明顯，對此機制的支持更強。\",\n  \"alternative\": \"若主要來自併表，應見嬌生開始認列標的產品銷售額，但把標的獨立經營期與併表後的同產品銷量接起來比較，增速仍接近原有趨勢。此時應將營收增加判為取得既有業務，調低對首年通路整合效益的評估。\",\n  \"check\": \"E1 為嬌生 2025 年 1 月 13 日公告，摘錄僅提供每股現金 132 美元及約 146 億美元股權價值。公開查核時，先以交割公告確認併表起日，再比對標的交割前季報、年報與嬌生交割後財報及法說資料，只採公告後一年內已公開的資訊。按同產品、同市場及同適應症，比較交割前後完整季度的銷量年增率，並核對開方醫師數及通路擴張時點。目前缺少交割日、可配對銷量與醫師覆蓋資料。若只揭露銷售額，仍無法區分銷量與淨售價變動，兩種解釋尚無法判定。\"\n}"
+  ],
+  "model_turn_count": 1
+}

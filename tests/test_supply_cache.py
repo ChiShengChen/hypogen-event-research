@@ -126,7 +126,7 @@ def test_concurrent_lease_and_stale_worker(db):
             assert started.wait(5)
             assert get("x", never)[1]["status"] == "in_flight"
             assert get("y", lambda: ([], {}))[1]["status"] == "empty"
-            now += timedelta(minutes=6)
+            now += timedelta(minutes=13)
             assert get("x", lambda: ([disclosure("new", now)], {}))[1]["status"] == "searched"
         finally:
             release.set()

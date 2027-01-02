@@ -1,0 +1,231 @@
+{
+  "id": "V07",
+  "arm": "old",
+  "packet": {
+    "event_text": "Mondelēz International Reports Q1 2025 Results",
+    "target": "Mondelēz International",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net Revenues +0.2%, Organic Net Revenues",
+        "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/",
+        "published_at": "2025-04-29T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/",
+        "metric_label": "營收",
+        "excerpt": "Net Revenues +0.2%, Organic Net Revenues",
+        "published_at": "2025-04-29T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "季度財報公告",
+    "target": "Mondelēz International",
+    "horizon": "2025 年 4 月 29 日公告後一年，以公告當時可得資料評估",
+    "summary": "E1 顯示第一季淨營收成長 0.2%，但引文在有機淨營收的數字前截斷。判斷這一季對後續一年獲利的意義，先查實現售價與銷量／組合各自對營收的貢獻，再查每一元營收留下的毛利。兩者可以同時走弱，也可能方向相反。",
+    "candidates": [
+      {
+        "stance": "售價能否掩蓋銷量或組合轉弱",
+        "axis": "volume",
+        "driver": "實現售價與銷量／組合對有機淨營收的貢獻",
+        "metric": "公司營收成長調節表中的銷量／組合貢獻（百分點），並讀同表的定價貢獻",
+        "scope": "公司整體有機淨營收，依公司調節表定義",
+        "period": "2025 年第一季對 2024 年第一季，先核對原表比較期",
+        "source": "查 E1 所指的公司第一季業績公告全文，在合併營收調節表核對比較期、單位、定價與銷量／組合欄，以及有機成長如何調節至報告成長 0.2%。片段未顯示這些欄位的數值。",
+        "baseline": "以去年同期為營運比較基準，以銷量／組合貢獻零個百分點為判斷界線。公告揭露的是已結束季度，去年同期不能代表未調價時本季會有的銷量。",
+        "question": "公司整體第一季銷量／組合對有機淨營收年增率的貢獻是否為負？若為負，同表的定價貢獻是否為正且足以抵銷該拖累？",
+        "counter_question": "若定價為正而銷量／組合為負，合併欄位能否區分實體銷量下降與銷售組合轉移？",
+        "mechanism": "若售價上升，較少的銷量也可能帶來相近的營收，但流失銷量原可賺取的毛利會抵銷部分調價收益。",
+        "rival": "組合轉移也可能使合併貢獻為負，且可與銷量下降並存。報告營收另受有機口徑調節項影響，僅憑 0.2% 無法區分。",
+        "expected": "< 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+        "alternative": "≥ 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+        "update": "將銷量／組合列為當季營收拖累。若定價足以抵銷，後續一年營收維持成長便更依賴售價能否守住。",
+        "alternative_update": "排除銷量／組合合計拖累當季有機成長的解釋，改依定價與有機至報告口徑的調節項解讀 0.2%。",
+        "profit_flip": "相對維持基期售價、銷量、組合與單位成本的假設，若留存銷量的調價收益超過流失銷量的基期貢獻毛利及不利組合損失，價量變動才增加利潤。成長貢獻百分點缺少單位毛利，無法驗證此門檻。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "每元營收的毛利是否下降",
+        "axis": "unit_cost",
+        "driver": "銷貨成本相對淨營收的變化",
+        "metric": "合併報告毛利率年變動（百分點），兩期均以淨營收減銷貨成本後除以淨營收",
+        "scope": "公司整體報告口徑，與 E1 的淨營收口徑配對",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 E1 所指的第一季業績公告所附合併損益表，核對兩期淨營收與銷貨成本的金額、期間及單位，再分別計算毛利率。現有片段僅見淨營收增幅。",
+        "baseline": "以去年同期報告毛利率乘本季淨營收，作為毛利率維持不變時的本季毛利額。",
+        "question": "以合併損益表兩期相同口徑重算，第一季每一元淨營收留下的毛利是否少於去年同期？",
+        "counter_question": "即使毛利率下降，營收成長 0.2% 是否仍足以令毛利額高於去年同期？",
+        "mechanism": "若成本增幅高於售價可吸收的幅度，每元營收留下的毛利會下降，削弱相同營收規模所能支持的獲利。",
+        "rival": "較低毛利產品占比上升也能壓低合併毛利率，且可能與單位成本上升並存。合併損益表可確認毛利結果，無法單獨辨識其成因。",
+        "expected": "< 0 個百分點（2025 年第一季公司整體報告毛利率年變動）。",
+        "alternative": "≥ 0 個百分點（2025 年第一季公司整體報告毛利率年變動）。",
+        "update": "下修以去年同期毛利率估算的本季毛利，並以實際毛利額檢查營收成長是否補足差額。",
+        "alternative_update": "維持或上修以去年同期毛利率估算的本季毛利。若營業利益仍走弱，應從毛利以下的費用查起。",
+        "profit_flip": "相對毛利率持平基準，本季毛利差額等於本季淨營收乘毛利率年變動（以小數表示）。若另與去年毛利額比較，在 0.2% 確為同口徑年增率時，本季毛利率低於去年毛利率除以 1.002，毛利額才會年減。精算應採原表金額，避免公告增幅四捨五入的影響。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 未提供完整有機成長率、價量拆分或兩期損益表金額。若公告未列對應欄位，該項判斷維持未知。",
+      "缺少同產品實體銷量、單位成本與未調價的可比對照，因此即使取得合併數字，也無法估計調價造成的銷量變化或其淨利潤效果。",
+      "缺少公告前同口徑市場共識、可比股價與估值假設，無法判定預期差或反推隱含 EPS。單季結果的持續期間亦待核。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "售價能否掩蓋銷量或組合轉弱",
+        "axis": "volume",
+        "driver": "實現售價與銷量／組合對有機淨營收的貢獻",
+        "metric": "公司營收成長調節表中的銷量／組合貢獻（百分點），並讀同表的定價貢獻",
+        "scope": "公司整體有機淨營收，依公司調節表定義",
+        "period": "2025 年第一季對 2024 年第一季，先核對原表比較期",
+        "source": "查 E1 所指的公司第一季業績公告全文，在合併營收調節表核對比較期、單位、定價與銷量／組合欄，以及有機成長如何調節至報告成長 0.2%。片段未顯示這些欄位的數值。",
+        "baseline": "以去年同期為營運比較基準，以銷量／組合貢獻零個百分點為判斷界線。公告揭露的是已結束季度，去年同期不能代表未調價時本季會有的銷量。",
+        "question": "公司整體第一季銷量／組合對有機淨營收年增率的貢獻是否為負？若為負，同表的定價貢獻是否為正且足以抵銷該拖累？",
+        "counter_question": "若定價為正而銷量／組合為負，合併欄位能否區分實體銷量下降與銷售組合轉移？",
+        "mechanism": "若售價上升，較少的銷量也可能帶來相近的營收，但流失銷量原可賺取的毛利會抵銷部分調價收益。",
+        "rival": "組合轉移也可能使合併貢獻為負，且可與銷量下降並存。報告營收另受有機口徑調節項影響，僅憑 0.2% 無法區分。",
+        "expected": "< 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+        "alternative": "≥ 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+        "update": "將銷量／組合列為當季營收拖累。若定價足以抵銷，後續一年營收維持成長便更依賴售價能否守住。",
+        "alternative_update": "排除銷量／組合合計拖累當季有機成長的解釋，改依定價與有機至報告口徑的調節項解讀 0.2%。",
+        "profit_flip": "相對維持基期售價、銷量、組合與單位成本的假設，若留存銷量的調價收益超過流失銷量的基期貢獻毛利及不利組合損失，價量變動才增加利潤。成長貢獻百分點缺少單位毛利，無法驗證此門檻。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 88,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": [
+            {
+              "evidence_id": "E1",
+              "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/",
+              "metric_label": "營收",
+              "excerpt": "Net Revenues +0.2%, Organic Net Revenues",
+              "published_at": "2025-04-29T23:59:59+00:00",
+              "obtained_at": "2027-01-02T09:30:47+00:00",
+              "status": "visible_input_only"
+            }
+          ]
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "加價或提高價格"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：加價或提高價格。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "以合併損益表兩期相同口徑重算，第一季每一元淨營收留下的毛利是否少於去年同期？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Mondelēz International",
+    "horizon": "公告後一年",
+    "event_type": "季度財報公告",
+    "summary": "E1 顯示第一季淨營收成長 0.2%，但引文在有機淨營收的數字前截斷。判斷這一季對後續一年獲利的意義，先查實現售價與銷量／組合各自對營收的貢獻，再查每一元營收留下的毛利。兩者可以同時走弱，也可能方向相反。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 未提供完整有機成長率、價量拆分或兩期損益表金額。若公告未列對應欄位，該項判斷維持未知。",
+      "缺少同產品實體銷量、單位成本與未調價的可比對照，因此即使取得合併數字，也無法估計調價造成的銷量變化或其淨利潤效果。",
+      "缺少公告前同口徑市場共識、可比股價與估值假設，無法判定預期差或反推隱含 EPS。單季結果的持續期間亦待核。",
+      "「公司整體第一季銷量／組合對有機淨營收年增率的貢獻是否為負？若為負，同表的定價貢獻是否為正且足以抵銷該拖累？」須區分整體新增與既有活動轉移：新渠道或產品增加本身仍可能只是替代。查同一群體與期間的新舊活動合計，並尋找可比的未受事件影響基準；若資料未公開或基準不可信，兩種解釋仍可能同時成立，前後差異不能直接視為因果效果。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "公司整體第一季銷量／組合對有機淨營收年增率的貢獻是否為負？若為負，同表的定價貢獻是否為正且足以抵銷該拖累？",
+    "mechanism": "若售價上升，較少的銷量也可能帶來相近的營收，但流失銷量原可賺取的毛利會抵銷部分調價收益。",
+    "rival": "組合轉移也可能使合併貢獻為負，且可與銷量下降並存。報告營收另受有機口徑調節項影響，僅憑 0.2% 無法區分。",
+    "expected": "< 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+    "alternative": "≥ 0 個百分點（2025 年第一季公司整體銷量／組合對有機淨營收年增率的貢獻）。",
+    "check": "公司整體有機淨營收，依公司調節表定義／公司營收成長調節表中的銷量／組合貢獻（百分點），並讀同表的定價貢獻；查 E1 所指的公司第一季業績公告全文，在合併營收調節表核對比較期、單位、定價與銷量／組合欄，以及有機成長如何調節至報告成長 0.2%。片段未顯示這些欄位的數值。；2025 年第一季對 2024 年第一季，先核對原表比較期"
+  },
+  "elapsed_seconds": 43.905,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16153,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1906
+    }
+  ],
+  "session_hashes": [
+    "8c1d84ec4f1bbe66cbc61ae6f113d057827f3075f0939abfca4f0c3e43406d68"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V07_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

@@ -32,6 +32,8 @@ HOSTS = frozenset("""
 """.split())
 
 
+# A US ticker, or a Taiwanese code such as 2330, 2330.TW or 8069.TWO.
+Ticker = Annotated[str, Field(pattern=r"^(?:[A-Za-z]{1,5}(?:[.\-][A-Za-z])?|[0-9]{4}(?:[.\-][Tt][Ww][Oo]?)?)$")]
 PublicDomain = Annotated[
     str, Field(pattern=r"^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}$", max_length=253)
 ]
@@ -61,6 +63,22 @@ class AutoInput(Schema):
             raise ValueError("檔名只適用於 PDF。")
         if self.url and self.as_of is not None:
             raise ValueError("即時讀取網址以實際取得時間為準。歷史回放請提供當時的文字或 PDF。")
+        return self
+
+
+class DeepInput(AutoInput):
+    """A long brief may also name the issuer, so its latest SEC report or its Taiwanese open data can be read."""
+
+    ticker: Ticker | None = None
+    # Search again for the draft's own gaps and rewrite, up to nine more model calls. Left out, it follows ``public_domains``.
+    refine: bool | None = Field(default=None, strict=True)
+
+    @model_validator(mode="after")
+    def refine_is_public(self):
+        if self.refine and not self.public_domains:
+            raise ValueError("補查重寫需要指定可查的公開網域。")
+        if self.refine is None:
+            self.refine = bool(self.public_domains)
         return self
 
 

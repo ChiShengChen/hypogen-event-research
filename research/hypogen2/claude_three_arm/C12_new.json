@@ -1,0 +1,124 @@
+{
+  "id": "C12",
+  "arm": "new",
+  "prompt_sha256": "aa73f1f4af6adf96ef011a3b7ac1395eb2bc5dc2a4a0e2ea54cf1da293433936",
+  "response_sha256": "37db1fed01c7eeb123e3e84a9074051a46f190dfed891f2c36a2a3851f4454ad",
+  "response_characters": 1400,
+  "packet": {
+    "event_text": "One Liberty Properties Signs Agreement to Purchase Four-Building Industrial Portfolio in Milwaukee for $34 Million",
+    "target": "One Liberty Properties",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "a four-building industrial portfolio totaling 277,117 square feet on approximately 25 acres",
+        "source": "https://www.globenewswire.com/news-release/2026/11/2/3393754/0/en/one-liberty-properties-signs-agreement-to-purchase-four-building-industrial-portfolio-in-milwaukee-for-34-million.html",
+        "published_at": "2026-11-02T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "收入耐久性",
+        "axis": "timing",
+        "driver": "出租與租約到期",
+        "metric": "一年內到期或空置面積÷277,117平方呎；併看租戶集中度、續租租金",
+        "scope": "本組合四棟",
+        "period": "交割起12個月",
+        "source": "收購公告、後續申報與法說；逐租戶資料可能未披露",
+        "baseline": "交割時在租面積與租金",
+        "question": "現有租金在首年有多少面臨中斷或重定價風險？",
+        "counter_question": "到期若能漲租續約，是否反而是上行來源？",
+        "mechanism": "空置、免租與招租支出壓低NOI；續租價差可抵銷",
+        "rival": "短租期代表漲租機會，而非收入流失",
+        "expected": "= 0%（到期或空置占比）",
+        "alternative": "> 0%（到期或空置占比）",
+        "update": "首年收入中斷風險較低，仍須核租戶信用",
+        "alternative_update": "依續租、空置結果重估NOI",
+        "profit_flip": "續租增額 < 空置損失＋免租及招租成本時，轉為不利",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "medium",
+        "score": 90,
+        "rationale": "損益影響 20、查核便利 20、直接性 20、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "本案現金收益率能否高於實際資金成本？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "One Liberty Properties",
+    "horizon": "公告後一年",
+    "event_type": "簽約收購工業物業",
+    "summary": "關鍵未知：扣除資金成本後是否增益，以及租金收入能否延續。簽約不等於交割。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "是否及何時交割待核",
+      "E1僅揭露棟數與面積；3400萬美元來自事件標題",
+      "缺NOI、租約、資金來源與成本、同期處分資料及市場預期"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "現有租金在首年有多少面臨中斷或重定價風險？",
+    "mechanism": "空置、免租與招租支出壓低NOI；續租價差可抵銷",
+    "rival": "短租期代表漲租機會，而非收入流失",
+    "expected": "= 0%（到期或空置占比）",
+    "alternative": "> 0%（到期或空置占比）",
+    "check": "本組合四棟／一年內到期或空置面積÷277,117平方呎；併看租戶集中度、續租租金；收購公告、後續申報與法說；逐租戶資料可能未披露；交割起12個月"
+  },
+  "model_messages": [
+    "{\"event_type\":\"簽約收購工業物業\",\"target\":\"One Liberty Properties\",\"horizon\":\"公告後一年\",\"summary\":\"關鍵未知：扣除資金成本後是否增益，以及租金收入能否延續。簽約不等於交割。\",\"candidates\":[\n{\"stance\":\"利差檢驗\",\"axis\":\"financing\",\"driver\":\"物業NOI與增量資金成本\",\"metric\":\"年化現金NOI÷總投資－加權資金年成本\",\"scope\":\"本組合四棟\",\"period\":\"交割後首年\",\"source\":\"公司交割公告、10-Q/10-K附註、法說；NOI若未單列即缺口\",\"baseline\":\"不收購；資金原用途的報酬（待核）\",\"question\":\"本案現金收益率能否高於實際資金成本？\",\"counter_question\":\"若資金來自出售物業，公司整體NOI是否反而沒有淨增？\",\"mechanism\":\"租金扣物業費用後，須覆蓋債息及權益或出售資產的機會成本\",\"rival\":\"帳面租金收入增加，但利息、股本稀釋或處分損失NOI抵銷\",\"expected\":\"> 0個百分點\",\"alternative\":\"≤ 0個百分點\",\"update\":\"物業層級現金利差為正；每股增益仍須核股數與費用\",\"alternative_update\":\"下修增益判斷\",\"profit_flip\":\"NOI/總投資 = 資金成本；未扣資本支出\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"medium\",\"impact\":\"high\"},\n{\"stance\":\"收入耐久性\",\"axis\":\"timing\",\"driver\":\"出租與租約到期\",\"metric\":\"一年內到期或空置面積÷277,117平方呎；併看租戶集中度、續租租金\",\"scope\":\"本組合四棟\",\"period\":\"交割起12個月\",\"source\":\"收購公告、後續申報與法說；逐租戶資料可能未披露\",\"baseline\":\"交割時在租面積與租金\",\"question\":\"現有租金在首年有多少面臨中斷或重定價風險？\",\"counter_question\":\"到期若能漲租續約，是否反而是上行來源？\",\"mechanism\":\"空置、免租與招租支出壓低NOI；續租價差可抵銷\",\"rival\":\"短租期代表漲租機會，而非收入流失\",\"expected\":\"= 0%（到期或空置占比）\",\"alternative\":\"> 0%（到期或空置占比）\",\"update\":\"首年收入中斷風險較低，仍須核租戶信用\",\"alternative_update\":\"依續租、空置結果重估NOI\",\"profit_flip\":\"續租增額 < 空置損失＋免租及招租成本時，轉為不利\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"medium\"}],\n\"gaps\":[\"是否及何時交割待核\",\"E1僅揭露棟數與面積；3400萬美元來自事件標題\",\"缺NOI、租約、資金來源與成本、同期處分資料及市場預期\"]}\n"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "Q05",
+  "arm": "native",
+  "packet": {
+    "event_text": "Kimberly-Clark announces plans to invest over $2 Billion to Expand US Manufacturing",
+    "target": "Kimberly-Clark",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "plans to invest over $2 billion over the next 5 years in its North America business",
+        "source": "https://www.investor.kimberly-clark.com/news-releases/news-release-details/kimberly-clark-announces-plans-invest-over-2-billion-expand-us",
+        "published_at": "2025-05-01T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Kimberly-Clark 的五年北美投資計畫，在 2025 年 5 月 1 日公告後一年內，是否已有美國製造專案投產，並在扣除被取代的舊產能後，實際提高同類產品的可供貨量？答案會影響是否將新增供貨能力納入短期營運判斷。",
+    "mechanism": "若新產線投入生產，且新增的可用產能高於同期退出的舊產能，公司便有能力承接更多訂單。E1 所述逾 20 億美元是五年北美業務的計畫投資額，首年美國製造專案的金額與進度均未披露。",
+    "rival": "首年投產可能主要是以新線替換舊線。即使設備更新、資本支出增加，營運效益也可能來自減少停機或降低成本，整體可供貨量仍大致持平。",
+    "expected": "若已實現淨擴產，應可查得新線在期限內開始商業生產，且同產品新線爬坡後的可用產能超過被取代產線的可用產能。這支持上修供貨能力，營收能否增加仍取決於需求。",
+    "alternative": "若以汰換為主，應可查得新線投產伴隨原有產線停用或轉產，同產品可用產能大致持平；若另有停機時間縮短或單位製造成本下降的揭露，則更支持效率改善的解釋。",
+    "check": "以公司投資人關係網站的 2025 年 5 月 1 日公告（E1）為起點，查核截至 2026 年 5 月 1 日已公開的公司季報、年報及廠區投產公告。按廠區與產品配對商業投產日、舊線退出日及同單位可用產能，並區分設計滿載與首年實際可用水準。若只見動工，可確認的進度止於建設；若已投產但缺少舊線或爬坡資料，淨增量仍未知。所給資料僅有 E1，無法判定首年結果或量化損益。"
+  },
+  "elapsed_seconds": 18.06,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13815,
+      "cached_input_tokens": 13056,
+      "output_tokens": 568
+    }
+  ],
+  "session_hashes": [
+    "f098465e88cb41ea0878f29141f59c8912d538b58f0c0acfe7d60fa16e211430"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Kimberly-Clark 的五年北美投資計畫，在 2025 年 5 月 1 日公告後一年內，是否已有美國製造專案投產，並在扣除被取代的舊產能後，實際提高同類產品的可供貨量？答案會影響是否將新增供貨能力納入短期營運判斷。\",\n  \"mechanism\": \"若新產線投入生產，且新增的可用產能高於同期退出的舊產能，公司便有能力承接更多訂單。E1 所述逾 20 億美元是五年北美業務的計畫投資額，首年美國製造專案的金額與進度均未披露。\",\n  \"rival\": \"首年投產可能主要是以新線替換舊線。即使設備更新、資本支出增加，營運效益也可能來自減少停機或降低成本，整體可供貨量仍大致持平。\",\n  \"expected\": \"若已實現淨擴產，應可查得新線在期限內開始商業生產，且同產品新線爬坡後的可用產能超過被取代產線的可用產能。這支持上修供貨能力，營收能否增加仍取決於需求。\",\n  \"alternative\": \"若以汰換為主，應可查得新線投產伴隨原有產線停用或轉產，同產品可用產能大致持平；若另有停機時間縮短或單位製造成本下降的揭露，則更支持效率改善的解釋。\",\n  \"check\": \"以公司投資人關係網站的 2025 年 5 月 1 日公告（E1）為起點，查核截至 2026 年 5 月 1 日已公開的公司季報、年報及廠區投產公告。按廠區與產品配對商業投產日、舊線退出日及同單位可用產能，並區分設計滿載與首年實際可用水準。若只見動工，可確認的進度止於建設；若已投產但缺少舊線或爬坡資料，淨增量仍未知。所給資料僅有 E1，無法判定首年結果或量化損益。\"\n}"
+  ],
+  "model_turn_count": 1
+}

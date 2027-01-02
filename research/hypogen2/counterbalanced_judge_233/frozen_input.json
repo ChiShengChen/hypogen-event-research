@@ -1,0 +1,53 @@
+{
+  "model": "gpt-6.2-astra",
+  "source_sha256": {
+    "cases": "4efe1e768a9143a7497f6a031ade7e749b46c6d471640002f1a844d4cd609c8d",
+    "S01_native.json": "7e1eb32acc9b603feb9f10ea2540a7bf54c9387961a40ba8ce452a3bf69e7f88",
+    "S01_hypogen.json": "9ca5d3d06ebf93bafbc2daad94f92f5fb6d5499f42251f2d97ad499510e5823d",
+    "S02_native.json": "06407d0001e150105e0bc63a770172805d0db9848ea5826357658b102d63ee05",
+    "S02_hypogen.json": "64d5300053d665346a2ca1df398b3da3d44ddc18a4b2b96ac497b4f7bf4e1be9",
+    "S03_native.json": "250d83a22178a868f342ba0400b709d2642128a260c69814534ccd5a3593ca51",
+    "S03_hypogen.json": "5b18ead5f2fc053844a8b23ac72cbed904e2860626ebd010d7bbbd939297373c",
+    "S04_native.json": "08866996c30d131efec6d74df00c6b629770ec897ec2743761c521dd986d039d",
+    "S04_hypogen.json": "c2628b925f4751ab0d9a62fe09e2ebd6ff22462fe67bf41ff9fcfb4247e39841",
+    "S05_native.json": "07e2e8a428251772efc24d95dccaff44bd24ce46e7bc60a9cacb75a89dfac86c",
+    "S05_hypogen.json": "1203e1caee02053f230bde92458725a0d9a78ab65aa619a95e8bc367cf082249",
+    "S06_native.json": "4991453cde23854e37e72241082592ce316b6544983d7077b505cd96ca8cc54f",
+    "S06_hypogen.json": "df373683e6335195d5267421586a4cd267e180eb075f8c1df872a7fd766c7cf5",
+    "S07_native.json": "508ce73ff4f9a59d83bfe90a7939dca3ebd0cd3edd001327bbfc0a4c065833b6",
+    "S07_hypogen.json": "f3530b4726522759e7871124ca26917d611ac8468729b9b1253966c6651728fb",
+    "S08_native.json": "b48478f6e1da56648c5231e31dae6dafb17787bc708351ba73c85fbed41309b4",
+    "S08_hypogen.json": "ae4082e15462087498d6099d4d7b866253c622cf3685db4368c5bfd21e0184ed"
+  },
+  "seed": 271923,
+  "case_order": [
+    "S01",
+    "S02",
+    "S03",
+    "S05",
+    "S06",
+    "S08"
+  ],
+  "missing": [
+    {
+      "id": "S04",
+      "native_available": true,
+      "hypogen_available": false
+    },
+    {
+      "id": "S07",
+      "native_available": true,
+      "hypogen_available": false
+    }
+  ],
+  "metric": "two judges agree on a method, otherwise undecided; failures excluded from quality only and reported as availability",
+  "blinding": "only event and A/B cards provided; second order is exact reverse; same model is judge in fresh sessions; this is not expert review or an accuracy test",
+  "first_map": {
+    "S01": 1,
+    "S02": 0,
+    "S03": 0,
+    "S05": 1,
+    "S06": 1,
+    "S08": 1
+  }
+}

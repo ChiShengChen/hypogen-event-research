@@ -92,6 +92,23 @@ class Store:
                     UNIQUE (report_id, revision, node_id),
                     FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
                 );
+                CREATE TABLE IF NOT EXISTS hypothesis_automation_runs (
+                    sequence INTEGER PRIMARY KEY,
+                    report_id TEXT NOT NULL,
+                    revision INTEGER NOT NULL,
+                    run_id TEXT NOT NULL,
+                    lease_until REAL NOT NULL,
+                    payload TEXT NOT NULL,
+                    UNIQUE (report_id, revision, run_id),
+                    FOREIGN KEY (report_id, revision) REFERENCES revisions(report_id, revision)
+                );
+                CREATE TABLE IF NOT EXISTS briefs (
+                    id TEXT PRIMARY KEY, created_at TEXT NOT NULL, finished_at TEXT, status TEXT NOT NULL,
+                    title TEXT NOT NULL, error TEXT, request TEXT NOT NULL, lease_until REAL NOT NULL, answer TEXT
+                );
+                CREATE TABLE IF NOT EXISTS brief_checks (
+                    brief_id TEXT PRIMARY KEY REFERENCES briefs(id), next_try TEXT, lease_until REAL NOT NULL, state TEXT NOT NULL
+                );
             """)
             # Existing reports have no trusted insertion time. Never backdate them to report.as_of.
             db.execute(
@@ -127,7 +144,7 @@ class Store:
         active_key = f"v{active.get('version', 22)}" if active else "v22"
         supply_mode = adapter.identity.get("prompt_version") == 20
         if supply_mode:
-            from .supply_search import POLICY, enrich
+            from .supply_search import policy, enrich
 
         if live_now and (not supply_mode or event.search_mode != "live" or event.documents):
             raise ValueError("浮動截止時間僅用於 V20 公開文字補查")
@@ -162,7 +179,7 @@ class Store:
             **({"memory": memory.cache_key(event.research_target)} if memory else {}),
             **({"v25_mode": v25} if v25 != "off" else {}),
             **({active_key: active} if active else {}),
-            **({"supply_policy": POLICY, "live_now": live_now} if supply_mode else {}),
+            **({"supply_policy": policy(), "live_now": live_now} if supply_mode else {}),
             **({"baseline_candidates": candidates, "cutoff": cutoff.isoformat(),
                 "explicit_event": baseline_event_at is not None} if candidates or baseline_event_at else {}),
             "event": payload, "adapter": adapter.identity, "formula_version": FORMULA_VERSION,
@@ -262,6 +279,12 @@ class Store:
             payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
         return Event.model_validate_json(payload)
 
+    def search_domains(self, report_id):
+        """Domains the analyst already allowed for this event, offered as a default only."""
+        with self.connection() as db:
+            payload = db.execute("SELECT event FROM runs WHERE report_id = ?", (report_id,)).fetchone()[0]
+        return json.loads(payload).get("search_domains", [])
+
     def _hypothesis_nodes(self, report, connection=None):
         if connection is None:
             with self.connection() as db:
@@ -315,6 +338,12 @@ class Store:
             path = branch_path(self._hypothesis_nodes(report), query.parent_id)
         except KeyError as exc:
             raise MissingReport("此版本找不到指定的假說節點") from exc
+        nodes = self._draft_hypothesis_branch(report, path, query, adapter)
+        with self.connection() as db:
+            self._insert_hypothesis_nodes(db, report_id, revision, nodes)
+        return {"nodes": nodes, "selected_id": nodes[0]["id"]}
+
+    def _draft_hypothesis_branch(self, report, path, query, adapter, found=()):
         generate = getattr(adapter, "branch_hypotheses", None)
         if not callable(generate):
             raise AdapterError("產生假說分支需要 Codex CLI 或模型 API 模式")
@@ -327,16 +356,17 @@ class Store:
             except AdapterError:
                 # The user may continue with the parent and other available inputs.
                 findings = {}
-        inputs = prepare_inputs(query, report["as_of"], findings)
+        inputs = [*prepare_inputs(query, report["as_of"], findings), *found]
         context = branch_context(report, path, query, inputs)
         draft = generate(context)
-        nodes = result_nodes(report, path, query, draft, context, company_key, inputs)
-        with self.connection() as db:
-            db.executemany(
-                "INSERT INTO hypothesis_nodes (report_id, revision, node_id, payload) VALUES (?, ?, ?, ?)",
-                [(report_id, revision, item["id"], encode(item)) for item in nodes],
-            )
-        return {"nodes": nodes, "selected_id": nodes[0]["id"]}
+        return result_nodes(report, path, query, draft, context, company_key, inputs)
+
+    @staticmethod
+    def _insert_hypothesis_nodes(db, report_id, revision, nodes):
+        db.executemany(
+            "INSERT INTO hypothesis_nodes (report_id, revision, node_id, payload) VALUES (?, ?, ?, ?)",
+            [(report_id, revision, item["id"], encode(item)) for item in nodes],
+        )
 
     def save_child(self, report_id, parent_revision, report, *, check=None):
         data = {key: value for key, value in report.items() if key not in {"report_id", "revision", "parent_revision"}}
@@ -646,8 +676,15 @@ class Store:
                 f"{operand['label']} {'約' if operand['approximate'] else ''}{Decimal(operand['value']):,f} {operand['unit']}"
                 for operand in (left, right)
             )
-            relation = "≈" if item["unit"] == "%" or item["approximate"] else "="
+            from .calculation_rounding import was_rounded
+
+            rounded = was_rounded(item)
+            relation = "≈" if item["approximate"] or rounded is not False else "="
             approx = "（來源金額為約數）" if item["approximate"] else ""
+            if rounded is True:
+                approx += "（計算結果四捨五入至小數點後兩位）"
+            elif rounded is None:
+                approx += "（計算精確度未確認）"
             data["answer"] += (
                 f"\n\n{item['label']}：{numbers}；"
                 f"{item['formula']} {relation} {item['value']}{item['unit']}{approx}。"

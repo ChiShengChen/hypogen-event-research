@@ -88,8 +88,9 @@ class Citation(Schema):
 
     def require_number(self, value):
         # Require an explicit number, without inferring units, scale or fiscal identity.
-        quoted = re.findall(r"(?<![0-9.])[+−-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?![0-9])", self.quote)
-        if not any(D(v.replace(",", "").replace("−", "-")) == value for v in quoted):
+        from .contrast import quoted
+
+        if not quoted(self.quote, value):
             raise EarningsError("原文須包含所填數字，請確認正負號及單位")
 
     @model_validator(mode="after")
@@ -312,9 +313,21 @@ def _evaluate(plan, findings):
         )
     primary = [r for r, n in zip(stats, nodes) if n.role == "main"]
     states = {x["status"] for x in primary}
-    competing = any(
-        r["status"] in ("support", "conflicting") for r, n in zip(stats, nodes) if n.role == "alternative"
-    )
+    statuses = {r["id"]: r["status"] for r in stats}
+    by_id = {n.id: n for n in nodes}
+
+    def supported_path(node, allow_conflict=False):
+        accepted = ("support", "conflicting") if allow_conflict else ("support",)
+        return statuses[node.id] in accepted and all(
+            supported_path(by_id[parent], allow_conflict) for parent in node.parents
+        )
+
+    alternative_parents = {
+        parent for n in nodes if n.role == "alternative" for parent in n.parents
+    }
+    leaves = [n for n in nodes if n.role == "alternative" and n.id not in alternative_parents]
+    competing = any(supported_path(n, allow_conflict=True) for n in leaves)
+    confirmed_alternative = any(supported_path(n) for n in leaves)
     if "contradict" in states:
         mechanism = "refuted"
     elif "conflicting" in states:
@@ -344,7 +357,7 @@ def _evaluate(plan, findings):
         "attribution": attribution,
         "nodes": stats,
         "mechanism": mechanism,
-        "alternative_supported": competing,
+        "alternative_supported": confirmed_alternative,
         "alternative_quantified": any(
             any(plan.assumptions[key].effects.values()) for key in set(ids) - main
         ),

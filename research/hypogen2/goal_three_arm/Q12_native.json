@@ -1,0 +1,91 @@
+{
+  "id": "Q12",
+  "arm": "native",
+  "packet": {
+    "event_text": "LOWE'S ANNOUNCES AGREEMENT TO ACQUIRE FOUNDATION BUILDING MATERIALS",
+    "target": "Lowe's",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Pro forma 2024 revenue of $6.5 billion and adjusted EBITDA of $635 million are unaudited",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      },
+      {
+        "id": "E2",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "FBM generated approximately $6.5 billion in revenue",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "metric_label": "營收",
+        "excerpt": "Pro forma 2024 revenue of $6.5 billion and adjusted EBITDA of $635 million are unaudited",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.065 billion",
+          "formula": "6.5 × 1%",
+          "assumption": "「Pro forma 2024 revenue of $6.5 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "公告後一年內，若交易完成，Lowe’s 與 Foundation Building Materials（FBM）合併採購所節省的成本，能否在扣除整合費用後，提高 FBM 既有業務每一美元營收的營業利益？",
+    "mechanism": "若合併採購使同品項進貨成本下降，且售價降幅小於成本降幅，FBM 即可在銷量持平時增加毛利。以公告列示、未經查核的 2024 年擬制營收 65 億美元估算，營收固定時，毛利率每提高 1 個百分點，全年毛利約增加 6,500 萬美元。這是敏感度估算，實際營業利益增量還須扣除整合等新增費用。",
+    "rival": "即使採購成本下降，FBM 也可能為留住客戶而同步降價。此時 Lowe’s 的合併營業利益仍可能因納入 FBM 原有獲利而增加，但 FBM 每一美元營收所賺取的營業利益可能持平或下降。",
+    "expected": "在相同據點、品項及可比期間內，單位進貨成本降幅大於單位售價降幅，每單位毛利增加。若可歸因於採購的新增毛利足以抵銷新增費用，且 FBM 既有業務營業利益率上升，才支持收購改善其獲利能力。",
+    "alternative": "若每單位售價降幅接近成本降幅，每單位毛利持平，且計入整合費用後 FBM 營業利益率未升，即使 Lowe’s 合併獲利增加，也應將營運判斷定為規模擴大，尚無證據支持採購帶來淨效益。",
+    "check": "以 Lowe’s 2025 年 8 月 20 日收購公告（E1、E2）為起點。兩段摘錄出自同一公告，E1 的 6.35 億美元是未經查核的擬制調整後 EBITDA，不能當作營業利益。查核來源為公告後一年內 Lowe’s 公開的交割公告、季報、年報及財報說明資料。先確認交割日，再就實際併入期間比對上年同期，核對 FBM 同品項進貨成本、售價、毛利、整合費用及營業利益率，並排除銷量與品項組合變動。所給資料缺少交割日與上述可比數據，目前無法判定；若公開資料僅列合併數字，也無法分辨兩種解釋。"
+  },
+  "elapsed_seconds": 20.325,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 14186,
+      "cached_input_tokens": 13056,
+      "output_tokens": 660
+    }
+  ],
+  "session_hashes": [
+    "b7717fbfde5d4462d76457775f3696a92af6a570d1310b5cfe62a495e2ecf1e6"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"公告後一年內，若交易完成，Lowe’s 與 Foundation Building Materials（FBM）合併採購所節省的成本，能否在扣除整合費用後，提高 FBM 既有業務每一美元營收的營業利益？\",\n  \"mechanism\": \"若合併採購使同品項進貨成本下降，且售價降幅小於成本降幅，FBM 即可在銷量持平時增加毛利。以公告列示、未經查核的 2024 年擬制營收 65 億美元估算，營收固定時，毛利率每提高 1 個百分點，全年毛利約增加 6,500 萬美元。這是敏感度估算，實際營業利益增量還須扣除整合等新增費用。\",\n  \"rival\": \"即使採購成本下降，FBM 也可能為留住客戶而同步降價。此時 Lowe’s 的合併營業利益仍可能因納入 FBM 原有獲利而增加，但 FBM 每一美元營收所賺取的營業利益可能持平或下降。\",\n  \"expected\": \"在相同據點、品項及可比期間內，單位進貨成本降幅大於單位售價降幅，每單位毛利增加。若可歸因於採購的新增毛利足以抵銷新增費用，且 FBM 既有業務營業利益率上升，才支持收購改善其獲利能力。\",\n  \"alternative\": \"若每單位售價降幅接近成本降幅，每單位毛利持平，且計入整合費用後 FBM 營業利益率未升，即使 Lowe’s 合併獲利增加，也應將營運判斷定為規模擴大，尚無證據支持採購帶來淨效益。\",\n  \"check\": \"以 Lowe’s 2025 年 8 月 20 日收購公告（E1、E2）為起點。兩段摘錄出自同一公告，E1 的 6.35 億美元是未經查核的擬制調整後 EBITDA，不能當作營業利益。查核來源為公告後一年內 Lowe’s 公開的交割公告、季報、年報及財報說明資料。先確認交割日，再就實際併入期間比對上年同期，核對 FBM 同品項進貨成本、售價、毛利、整合費用及營業利益率，並排除銷量與品項組合變動。所給資料缺少交割日與上述可比數據，目前無法判定；若公開資料僅列合併數字，也無法分辨兩種解釋。\"\n}"
+  ],
+  "model_turn_count": 1
+}

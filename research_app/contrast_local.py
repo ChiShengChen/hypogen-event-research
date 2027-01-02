@@ -212,7 +212,7 @@ _RULES = (
     ),
     (
         "air_volume",
-        r"客運量|收益旅客英里|付費旅客里程|載客里程|載運量|\brpms?\b|revenue passenger miles?",
+        r"客運量|收益旅客英里|付費旅客里程|載客里程|\brpms?\b|revenue passenger miles?",
     ),
     ("air_fuel", r"燃油(?:成本|費用|支出|開支)|航油|fuel (?:expense|cost)"),
     (
@@ -249,6 +249,7 @@ _RULES = (
         "volume",
         r"銷量|銷售量|出貨量|出貨台數|認列量|交貨量|銷貨量|sales volume|unit sales",
     ),
+    ("cargo", r"(?:貨運|貨載|貨郵|cargo|freight).{0,8}(?:載運量|運量|噸|量|volume|tonnage)"),
 )
 
 

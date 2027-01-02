@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-28T08:05:07+00:00",
+  "status": "blocked_native_access",
+  "reason": "read_only_filesystem",
+  "planned_cases": 12,
+  "selected_cases": 0,
+  "research_attempts": 0,
+  "probe_attempts": 1,
+  "native": {
+    "status": "ready_local_checks",
+    "mode": "codex",
+    "requested_model": "gpt-6.2-astra",
+    "model_calls": 0,
+    "provider_access": "not_tested",
+    "cli_version": "codex-cli 0.172.0-alpha.2",
+    "executable_sha256": "b8c20a7af7f4608bd02dea61981fa42de10e49101ae19bfa9bff1ed6bc400ec0",
+    "authenticated": true,
+    "checks": [
+      {
+        "check": "version",
+        "returncode": 0,
+        "status": "passed"
+      },
+      {
+        "check": "login_status",
+        "returncode": 0,
+        "status": "passed"
+      },
+      {
+        "check": "exec_help",
+        "returncode": 0,
+        "status": "passed"
+      }
+    ],
+    "reason": null
+  },
+  "runtime_probe": {
+    "status": "failed",
+    "attempts": 1,
+    "execution": {
+      "schema_version": 1,
+      "status": "failed",
+      "requested_model": "gpt-6.2-astra",
+      "observed_model": null,
+      "cli_version": "codex-cli 0.172.0-alpha.2",
+      "returncode": 1,
+      "answer_present": false,
+      "usage": {
+        "input_tokens": null,
+        "cached_input_tokens": null,
+        "output_tokens": null
+      },
+      "self_reported": {
+        "searches": null,
+        "opens": null
+      },
+      "web": {
+        "enabled": false,
+        "trace_status": "not_requested",
+        "observed_searches": null,
+        "observed_opens": null,
+        "urls": []
+      },
+      "final_output": null,
+      "failure": {
+        "category": "read_only_filesystem"
+      }
+    },
+    "reason": "read_only_filesystem"
+  }
+}

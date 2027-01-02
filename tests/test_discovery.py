@@ -1,5 +1,6 @@
 import pytest
 
+from research_app import discovery
 from research_app.adapters import AdapterError, Fixture
 from research_app.api import apply_search_defaults
 from research_app.schema import Answer, CompanyExposure, Event, PublicCheck, Question
@@ -227,3 +228,115 @@ def test_unsuccessful_question_search_returns_original_without_revision(tmp_path
     assert "child_revision" not in result
     with store.connection() as db:
         assert db.execute("SELECT count(*) FROM revisions").fetchone()[0] == 1
+
+
+class Undated:
+    """One page with a date, one without that states its period, one that states neither."""
+
+    def search(self, schema, instruction, context):
+        self.schema, self.instruction = schema, instruction
+        rows = [("https://issuer.example/q3", "2024-10-15", None, "第三季營收 9 億元。"),
+                ("https://issuer.example/annual", None, "2023 年度", "全年營收 30 億元。"),
+                ("https://issuer.example/about", None, None, "年產能 2 萬噸。")]
+        keep = [r for r in rows if r[1]] if schema is discovery.SearchPass else rows
+        said = {"answer": None, "complete": False} if schema is discovery.AnswerSearchPass else {}
+        extra = (lambda covers: {}) if schema is discovery.SearchPass else (lambda covers: {"covers": covers, "read": True, "headline": None})
+        found = [dict(url=u, published_on=day, summary=text, **extra(covers)) for u, day, covers, text in keep]
+        return schema.model_validate({"sources": found, "gaps": [], **said}), [{"results": [{"url": r[0]} for r in rows]}]
+
+
+def live():
+    return Event.model_validate({"event_text": "公司公告", "as_of": "2024-10-20T00:00:00Z", "search_mode": "live", "search_domains": ["issuer.example"]})
+
+
+def test_an_undated_official_document_is_admitted_with_its_period(tmp_path):
+    engine = Undated()
+    docs, detail = discovery.collect(live(), engine, question="全年營收？", live_now=True, undated=True)
+    assert [(d.source[-6:], d.availability_basis) for d in docs] == [("ple/q3", "search_observed"), ("annual", "search_undated")]
+    assert docs[1].paragraphs["summary"] == "〔文件未標示發布日期，內容期間：2023 年度〕全年營收 30 億元。"
+    assert docs[1].published_at == docs[1].obtained_at
+    # A page that states neither a date nor a period cannot be placed in time.
+    assert detail["rounds"][0]["accepted"] == 2 and detail["rounds"][0]["undated"] == 1
+    assert engine.schema is discovery.AnswerSearchPass and discovery.UNDATED in engine.instruction and "no cover date" not in engine.instruction
+    assert discovery.TAIWAN not in engine.instruction and "taiwan_companies" not in detail["rounds"][0]
+
+
+def test_a_later_round_may_add_to_an_undated_report_but_not_repeat_it():
+    class Rounds:
+        texts = iter(["全年營收 30 億元。", "全年營收 30 億元。", "前兩大供應商占進貨 80%。"])
+
+        def search(self, schema, instruction, context):
+            url = "https://issuer.example/annual"
+            assert discovery.READING + discovery.TAIWAN in instruction and discovery.ANSWER not in instruction and "three page opens" in instruction
+            rows = [dict(url=url, published_on=None, covers="2023 年度", summary=next(self.texts))]
+            rows += [dict(url="https://issuer.example/q3", published_on="2024-10-15", covers=None, summary=f"第三季，第 {len(context['accepted_urls'])} 次。")]
+            rows = [row | dict(read=True, headline=None) for row in rows]
+            return schema.model_validate({"sources": rows, "gaps": [], "taiwan_companies": [{"code": "2330", "name": "台積電"}]}), [
+                {"results": [{"url": r["url"]} for r in rows]}]
+
+    docs, detail = discovery.collect(live(), Rounds(), linkages=False, live_now=True, undated=True)
+    assert all(row["taiwan_companies"] == [{"code": "2330", "name": "台積電"}] for row in detail["rounds"])
+    assert [d.paragraphs["summary"].split("〕")[-1] for d in docs] == ["全年營收 30 億元。", "第三季，第 0 次。", "前兩大供應商占進貨 80%。"]
+    assert len({d.id for d in docs}) == 3 and [r["duplicate"] for r in detail["rounds"]] == [0, 2, 1]
+
+
+def test_every_other_collection_still_asks_for_a_date(tmp_path):
+    engine = Undated()
+    docs, detail = discovery.collect(live(), engine, question="全年營收？", live_now=True)
+    assert len(docs) == 1 and "undated" not in detail["rounds"][0]
+    assert engine.schema is discovery.SearchPass and discovery.DATED in engine.instruction and "no cover date" in engine.instruction
+    for source, kwargs in ((live(), {}), (event(), {})):
+        with pytest.raises(ValueError, match="僅限公開即時事件"):
+            discovery.collect(source, engine, undated=True, **kwargs)
+
+
+class Tool:
+    """One answer to a question, with the record of the search tool that goes with it."""
+
+    def __init__(self, rows, trace):
+        self.rows, self.trace = rows, trace
+
+    def search(self, schema, instruction, context):
+        self.instruction = instruction
+        asked = schema is discovery.AnswerSearchPass
+        plain = dict(published_on="2024-10-15", summary="營收 9 億元。") | (dict(covers=None, read=True, headline=None) if asked else {})
+        rows = [plain | {k: v for k, v in row.items() if asked or k != "read"} for row in self.rows]
+        return schema.model_validate({"sources": rows, "gaps": [], **(dict(answer="9 億元", complete=True) if asked else {})}), self.trace
+
+
+def hit(name, **extra):
+    return {"url": f"https://issuer.example/{name}", **extra}
+
+
+def test_a_question_keeps_what_was_read_apart_from_what_is_only_known_to_exist():
+    engine = Tool([hit("q3"), hit("list", read=False, summary="財報下載頁")], [{"results": [hit("q3"), hit("list")]}])
+    docs, detail = discovery.collect(live(), engine, question="營收？", live_now=True, undated=True)
+    log = detail["rounds"][0]
+    assert [d.source for d in docs] == [hit("q3")["url"]] and log["unread"] == [{"url": hit("list")["url"], "what": "財報下載頁"}]
+    assert (log["accepted"], log["answer"], log["complete"]) == (1, "9 億元", True)
+    assert discovery.ANSWER in engine.instruction and "three page opens" in engine.instruction
+
+
+def test_a_title_is_evidence_only_for_the_fact_that_it_states():
+    news = hit("news", read=False, summary="新聞稿")
+    rows = [news | dict(headline="新廠預計 2026 年完工"), news | dict(headline="新廠預計 2026 年完工"), news | dict(headline="十月營收 3 億元"), news]
+    docs, detail = discovery.collect(live(), Tool(rows, [{"results": [hit("news")]}]), question="何時完工？", live_now=True, undated=True)
+    # Two titles on one page are two facts; the same one twice is not.
+    assert [d.paragraphs["summary"] for d in docs] == ["〔只讀到標題〕新廠預計 2026 年完工", "〔只讀到標題〕十月營收 3 億元"]
+    assert len({d.id for d in docs}) == 2 and detail["rounds"][0]["duplicate"] == 1 and len(detail["rounds"][0]["unread"]) == 4
+    late = [news | dict(headline="新廠完工", published_on="2099-01-01"), news | dict(headline="新廠完工", published_on=None)]
+    docs, detail = discovery.collect(live(), Tool(late, [{"results": [hit("news")]}]), question="何時完工？", live_now=True, undated=True)
+    assert docs == [] and (detail["rounds"][0]["after_cutoff"], detail["rounds"][0]["undated"]) == (1, 1)
+
+
+def test_an_address_that_only_gave_an_error_is_not_evidence():
+    failed, opened = [{"results": [hit("q3", error={"status": 403})]}], [{"action": {"type": "open_page", **hit("q3")}}]
+    question = dict(question="營收？", live_now=True, undated=True)
+    for trace, plain, asked in ((failed, 0, 0), (opened, 0, 1), ([{"results": [hit("q3")]}, *failed], 1, 1), ([{"results": None}], 0, 0)):
+        # Only a question may follow a link from a listing page to an address that no search returned.
+        assert len(discovery.collect(live(), Tool([hit("q3")], trace), question="營收？", live_now=True)[0]) == plain
+        assert len(discovery.collect(live(), Tool([hit("q3")], trace), **question)[0]) == asked
+    # A file that would not open may still be named as a place to look, but not one the tool never met.
+    for trace, named in ((failed, 1), ([{"results": [hit("other")]}], 0)):
+        docs, detail = discovery.collect(live(), Tool([hit("q3", read=False)], trace), **question)
+        assert docs == [] and len(detail["rounds"][0]["unread"]) == named

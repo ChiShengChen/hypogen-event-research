@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import Field, model_validator
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .. import analyst_core, analyst_followup
+from .. import analyst_core, analyst_followup, news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api, news_v19_api
 from ..schema import Schema
 from . import intake
 from .examples import (
@@ -25,11 +25,20 @@ from .examples import (
     reaction_example,
     strategy_example,
 )
-from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, require
+from .workflow import Actor, Decision, Failure, Ledger, Settlement, Submission, check_url, require
 
 WEB = Path(__file__).resolve().parent / "web"
 ROLES = ("analyst", "reviewer", "reader")
 ALLOWED = {
+    "www.wantgoo.com",
+    "www.cbc.gov.tw",
+    "ieknet.iek.org.tw",
+    "www.ttet.com.tw",
+    "tw.stock.yahoo.com",
+    "money.udn.com",
+    "histock.tw",
+    "www.moneydj.com",
+    "news.cnyes.com",
     "investor.tsmc.com",
     "pr.tsmc.com",
     "www.nanya.com",
@@ -38,6 +47,58 @@ ALLOWED = {
     "www.auo.com",
     "www.mxic.com.tw",
     "www.twse.com.tw",
+}
+
+
+V10_DEMO_SOURCES = {
+    "tw.stock.yahoo.com",
+    "dimerco.com",
+    "www.iata.org",
+    "anuenews.cnyes.com",
+    "financialfilings.com",
+    "gfemobile.cnyes.com",
+    "github.com",
+    "histock.tw",
+    "money.udn.com",
+    "news.cnyes.com",
+    "toalpha.tw",
+    "webassets2.starlux-airlines.com",
+    "www.evaair.com",
+    "www.mediatek.com",
+    "www.trendforce.com",
+    "www.wantgoo.com",
+}
+
+V9_DEMO_SOURCES = {
+    "blog.jesselin.com",
+    "focustaiwan.tw",
+    "strapi-assets.tigerairtw.com",
+    "webassets2.starlux-airlines.com",
+    "www.esunsec.com.tw",
+    "www.pocket.tw",
+    "6ix.com",
+    "anuenews.cnyes.com",
+    "blog.fugle.tw",
+    "cms-externalcontent-prod.s3.ap-northeast-1.amazonaws.com",
+    "ec.ltn.com.tw",
+    "financialfilings.com",
+    "finmoconf.diveinvest.net",
+    "gfe-desktop.cnyes.com",
+    "manuals.plus",
+    "news.cnyes.com",
+    "stockanalysis.com",
+    "udn.com",
+    "www.cna.com.tw",
+    "www.evaair.com",
+    "www.largan.com.tw",
+    "www.marketscreener.com",
+    "www.mediatek.com",
+    "www.moneydj.com",
+    "www.nanya.com",
+    "www.quantatw.com",
+    "www.roic.ai",
+    "www.winbond.com",
+    "www.wiwynn.com",
 }
 
 
@@ -52,6 +113,8 @@ class Account(Schema):
 class Settings(Schema):
     accounts: list[Account] = Field(min_length=1, max_length=500)
     domains: dict[str, set[str]]
+    v10_domains: dict[str, set[str]] = Field(default_factory=dict)
+    v9_domains: dict[str, set[str]] = Field(default_factory=dict)
     audit_key: str = Field(pattern=r"^[a-f0-9]{64}$", repr=False)
     hosts: list[str] = Field(
         default_factory=lambda: ["127.0.0.1", "localhost"], min_length=1
@@ -83,6 +146,8 @@ def initialize(folder):
     cfg = {
         "audit_key": secrets.token_hex(32),
         "domains": {"pilot": sorted(ALLOWED)},
+        "v10_domains": {"pilot": sorted(V10_DEMO_SOURCES - ALLOWED)},
+        "v9_domains": {"pilot": sorted(V9_DEMO_SOURCES - ALLOWED)},
         "accounts": [
             {
                 "name": r,
@@ -302,6 +367,134 @@ def create_app(config: Settings, db_path):
         check_analyst_request(payload, user)
         return analyst_core.endpoint(payload, response)
 
+    @app.post(news_v19_api.PATH)
+    def news_shrink_scenarios(payload: news_v19_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v19_api.forecast(payload)
+
+    @app.post(news_v18_api.PATH)
+    def news_joint_scenarios(payload: news_v18_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v18_api.forecast(payload)
+
+    @app.post(news_v17_api.PATH)
+    def news_continuous_scenarios(payload: news_v17_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v17_api.forecast(payload)
+
+    @app.post(news_v16_api.PATH)
+    def news_accounting_scenarios(payload: news_v16_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v16_api.forecast(payload)
+
+    @app.post(news_v15_api.PATH)
+    def news_adaptive_evidence(payload: news_v15_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v15_api.forecast(payload)
+
+    @app.post(news_v14_api.PATH)
+    def news_hybrid_distribution(payload: news_v14_api.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v14_api.forecast(payload)
+
+    @app.post(news_v13.PATH)
+    def news_generated_distribution(payload: news_v13.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v13.forecast(payload)
+
+    @app.post(news_v12.PATH)
+    def news_adaptive_distribution(payload: news_v12.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v12.forecast(payload)
+
+    @app.post(news_v11.PATH)
+    def news_distribution(payload: news_v11.Request, response: Response, user=USER):
+        require(user, "analyst")
+        response.headers["Cache-Control"] = "no-store"
+        return news_v11.forecast(payload)
+
+    @app.post(news_v10.PATH)
+    def news_outlook(payload: news_v10.Request, response: Response, user=USER):
+        require(user, "analyst")
+        allowed = config.domains[user.tenant] | config.v10_domains.get(user.tenant, set())
+        for url in news_v10.sources(payload):
+            check_url(url, allowed)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v10.forecast(payload)
+
+    @app.post(news_v9.PATH)
+    def news_autonomous(payload: news_v9.Request, response: Response, user=USER):
+        require(user, "analyst")
+        allowed = config.domains[user.tenant] | config.v9_domains.get(user.tenant, set())
+        for url in news_v9.sources(payload):
+            check_url(url, allowed)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v9.forecast(payload)
+
+    @app.post(news_v8.PATH)
+    def news_counterfactual(payload: news_v8.Request, response: Response, user=USER):
+        require(user, "analyst")
+        for obj in [*payload.panel.actors, *payload.panel.factors.values()]:
+            for url in obj.sources:
+                store._validate_source(user, "research", url)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v8.forecast(payload)
+
+    @app.post(news_v7.PATH)
+    def open_news(payload: news_v7.OpenQuestion, response: Response, user=USER):
+        for req in payload.universe:
+            check_analyst_request(req, user)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v7.prepare(payload)
+
+    @app.post(news_v6.PATH)
+    def news_semantic(payload: news_v6.Event, response: Response, user=USER):
+        require(user, "analyst")
+        for article in [payload.current, *payload.previous]:
+            store._validate_source(user, "research", "https://news.cnyes.com/news/id/"+article.key)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v6.packet(payload)
+
+    @app.post(news_v5.PATH)
+    def news_arbitration(payload: news_v5.Request, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.context.news.source)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v5.arbitrate(payload)
+
+    @app.post(news_v4.PATH)
+    def news_context(payload: news_v4.Context, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.news.source)
+        response.headers["Cache-Control"] = "no-store"
+        return news_v4.rank(payload)
+
+    @app.post(news_gap.MECHANISM_PATH)
+    def news_mechanism(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.mechanism_endpoint(payload, response)
+
+    @app.post(news_gap.DIAGNOSTIC_PATH)
+    def news_diagnostic(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.diagnostic_endpoint(payload, response)
+
+    @app.post(news_gap.PATH)
+    def news(payload: news_gap.News, response: Response, user=USER):
+        require(user, "analyst")
+        store._validate_source(user, "research", payload.source)
+        return news_gap.endpoint(payload, response)
+
     @app.post(analyst_core.reaction.PATH)
     def post_release(
         payload: analyst_core.reaction.ReactionRequest, response: Response, user=USER
@@ -340,3 +533,4 @@ def create_app(config: Settings, db_path):
         return store.settle(user, ticket, payload)
 
     return app
+

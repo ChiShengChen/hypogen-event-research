@@ -2,11 +2,15 @@
 
 from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from research_app import discovery, supply_cache, supply_search
+
+# This simulation describes the original keyword rule, not the three-round default of 2026-12-22.
+os.environ["RESEARCH_V20_COLLECTION"] = "gap"
 from research_app.schema import Document, Event
 from research_app.store import Store
 
