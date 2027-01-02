@@ -70,7 +70,7 @@ Input includes common CLI context and cached input is a subset. Sum of per-call 
 
 ## Judge environment deviation
 
-The original generation freeze is unchanged. Before judging, a separately published judge-stage freeze registered a different isolated configuration hash, runtime, 36 outputs and journal entries, and this ledger. Thus the judge environment deviated from the original preregistration; the new environment was applied uniformly to all six judge calls. Both remote gates verified commit `cd2ec9a37d5fd22a360294d4ccd3f1ad14c9bc43`; all judge calls completed once, and the post-judging judge freeze check succeeded. No configuration or authentication content is retained in this report.
+The original generation freeze is unchanged. Before judging, a separately published judge-stage freeze registered a different isolated configuration hash, runtime, 36 outputs and journal entries, and this ledger. Thus the judge environment deviated from the original preregistration; the six judge calls used the same specified isolated configuration path, with matching configuration hashes at the beginning and end; no per-call hash was recorded, so brief intermediate changes cannot be excluded. Both remote gates verified commit `cd2ec9a37d5fd22a360294d4ccd3f1ad14c9bc43`; all judge calls completed once, and the post-judging judge freeze check succeeded. No configuration or authentication content is retained in this report.
 
 ## Verification
 
@@ -78,3 +78,5 @@ The original generation freeze is unchanged. Before judging, a separately publis
 - The judge program verified both published freezes against the same remote HEAD, and its final `assert_judge_freeze()` passed after all six calls; exit status was zero. The isolated judge authentication and config copies were removed after judging.
 - All 36 generation records were checked against their attempt/result journal, case and arm identity, and frozen packet; all 36 showed exactly one completed turn. Judge attempts used a separate journal bound to the judge-stage freeze.
 - Before study generation, 17 local state/protocol mock tests and 3 independent runner mock tests passed. Before judging, one deviation-wrapper mock and two independent deviation mocks passed; these tests did not call the study model.
+
+If the entire local journal is lost, its state cannot be automatically reconstructed; unknown calls must not be redrawn.
