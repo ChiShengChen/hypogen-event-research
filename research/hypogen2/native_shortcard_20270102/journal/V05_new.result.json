@@ -1,0 +1,209 @@
+{
+  "id": "V05",
+  "arm": "new",
+  "packet": {
+    "event_text": "CVS HEALTH CORPORATION REPORTS SECOND QUARTER 2025 RESULTS AND UPDATES FULL-YEAR 2025 GUIDANCE",
+    "target": "CVS Health",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "2025 年第二季財報暨全年指引更新",
+    "target": "CVS Health",
+    "horizon": "2025 年 7 月 31 日公告後一年，以公告當時可得資訊為準",
+    "summary": "CVS Health 第二季合併營收為 989 億美元，年增 8.4%（E1）。一小時內優先查兩件事：新增營收是否足以覆蓋增加的營業成本與費用，以及公司是否改變對全年每股盈餘的估計。前者檢驗已實現的營業獲利，後者檢驗管理層對全年的判斷，兩者方向可以不同。",
+    "candidates": [
+      {
+        "stance": "營收成長能否帶動營業利益",
+        "axis": "other",
+        "driver": "合併營業成本與費用的年增額，相對於營收年增額",
+        "metric": "2025 年第二季合併 GAAP 營業利益減去 2024 年第二季同項金額，單位為百萬美元",
+        "scope": "CVS Health 合併全公司，採相同 GAAP 口徑",
+        "period": "2025 年第二季對 2024 年第二季，均為單季",
+        "source": "查 E1 所指的 CVS Health 第二季業績公告全文，核對合併損益表是否並列兩年單季的營收及營業利益，再以兩期營業利益相減。可見摘錄僅有本季營收與營收年增率。",
+        "baseline": "以去年同季合併營業利益為營運比較基準。兩季均為已實現結果，差額無法衡量公告本身的影響。",
+        "question": "在營收年增 8.4% 的這一季，合併 GAAP 營業利益比去年同季增加多少，或減少多少？",
+        "counter_question": "若營業利益增加，是否仍可能是既有業務費用下降，而新增營收本身的獲利很薄？",
+        "mechanism": "設 ΔR 為營收年增額，ΔC 為同口徑全部營業成本與費用淨增額，則營業利益年變動為 ΔR−ΔC。直接比較兩期營業利益即可查核總額方向。",
+        "rival": "既有業務節省費用與低利潤業務擴張可以同時發生。合併數可區分整體利益增減，無法辨識新增業務的單位貢獻。",
+        "expected": "> 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+        "alternative": "≤ 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+        "update": "上修對本季已實現營業獲利的判斷。若利益增幅低於營收增幅，仍須保留營業利益率下降的判斷。",
+        "alternative_update": "本季營收成長未帶來合併營業利益增加，調降對本季營收成長轉化為獲利的評估。",
+        "profit_flip": "ΔC < ΔR 時，營業利益高於去年同季。兩者相等時利益持平，ΔC > ΔR 時利益下降。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "全年獲利預估是否上移",
+        "axis": "expectations",
+        "driver": "管理層對 2025 全年每股獲利的修訂",
+        "metric": "若公告列有可比區間，計算新、舊全年調整後每股盈餘指引中點之差，單位為美元／股",
+        "scope": "CVS Health 合併全公司，限調整項目與每股計算基礎一致的指引",
+        "period": "2025 全年度，對照本次公告與公告前最近一次有效指引",
+        "source": "查 CVS Health 本次業績公告的全年指引段落或對照表，核對是否同列本次及前次調整後每股盈餘區間、適用年度與定義。若僅列新值，單靠這份公告不能判定修訂方向。",
+        "baseline": "公告前最近一次有效的公司全年指引中點，是衡量管理層修訂幅度的基準。市場事前預期另缺資料。",
+        "question": "若本次公告列出同口徑的新舊全年調整後每股盈餘區間，兩端平均所得的中點是否高於前次？",
+        "counter_question": "若全年中點上移，是否可能只反映上半年已實現結果，而管理層對下半年獲利的估計仍持平或下降？",
+        "mechanism": "全年指引納入已實現與尚待實現的獲利。中點變動可查核全年每股獲利估計的方向，無法單獨辨識剩餘期間的修訂幅度。",
+        "rival": "本季利益改善與下半年成本壓力可以並存。股數或稅負假設改變也可能影響每股盈餘，指引中點不足以區分這些來源。",
+        "expected": "> 0 美元／股（2025 全年合併調整後每股盈餘指引新中點減前次中點）",
+        "alternative": "≤ 0 美元／股（2025 全年合併調整後每股盈餘指引新中點減前次中點）",
+        "update": "提高以公司指引中點為基礎的全年每股獲利估計，下半年改善幅度仍待拆解。",
+        "alternative_update": "維持或下修以公司指引中點為基礎的全年每股獲利估計，依實際差額區分持平與下修。",
+        "profit_flip": "在調整定義與稀釋股數假設一致時，中點差額跨過零才改變全年預估調整後獲利相對前次的增減方向。股數假設有變時，每股差額不能直接換算總獲利修訂額。",
+        "action": "ask",
+        "evidence_ids": [],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 僅揭露合併營收，缺少兩期營業利益及可配對的價格、業務量與單位成本，無從判定哪項業務帶動成長或賺得多少。",
+      "事件標題提及全年指引更新，摘錄未列更新項目、新舊區間或上下半年獲利拆解。若指引項目或定義無法配對，修訂方向應保留未知。",
+      "缺少公告前同口徑市場共識與估值基準，無法由公司指引判定市場預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "營收成長能否帶動營業利益",
+        "axis": "other",
+        "driver": "合併營業成本與費用的年增額，相對於營收年增額",
+        "metric": "2025 年第二季合併 GAAP 營業利益減去 2024 年第二季同項金額，單位為百萬美元",
+        "scope": "CVS Health 合併全公司，採相同 GAAP 口徑",
+        "period": "2025 年第二季對 2024 年第二季，均為單季",
+        "source": "查 E1 所指的 CVS Health 第二季業績公告全文，核對合併損益表是否並列兩年單季的營收及營業利益，再以兩期營業利益相減。可見摘錄僅有本季營收與營收年增率。",
+        "baseline": "以去年同季合併營業利益為營運比較基準。兩季均為已實現結果，差額無法衡量公告本身的影響。",
+        "question": "在營收年增 8.4% 的這一季，合併 GAAP 營業利益比去年同季增加多少，或減少多少？",
+        "counter_question": "若營業利益增加，是否仍可能是既有業務費用下降，而新增營收本身的獲利很薄？",
+        "mechanism": "設 ΔR 為營收年增額，ΔC 為同口徑全部營業成本與費用淨增額，則營業利益年變動為 ΔR−ΔC。直接比較兩期營業利益即可查核總額方向。",
+        "rival": "既有業務節省費用與低利潤業務擴張可以同時發生。合併數可區分整體利益增減，無法辨識新增業務的單位貢獻。",
+        "expected": "> 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+        "alternative": "≤ 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+        "update": "上修對本季已實現營業獲利的判斷。若利益增幅低於營收增幅，仍須保留營業利益率下降的判斷。",
+        "alternative_update": "本季營收成長未帶來合併營業利益增加，調降對本季營收成長轉化為獲利的評估。",
+        "profit_flip": "ΔC < ΔR 時，營業利益高於去年同季。兩者相等時利益持平，ΔC > ΔR 時利益下降。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 100,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若本次公告列出同口徑的新舊全年調整後每股盈餘區間，兩端平均所得的中點是否高於前次？",
+        "reason": "引文缺漏、重複或超過可見範圍"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "CVS Health",
+    "horizon": "公告後一年",
+    "event_type": "2025 年第二季財報暨全年指引更新",
+    "summary": "CVS Health 第二季合併營收為 989 億美元，年增 8.4%（E1）。一小時內優先查兩件事：新增營收是否足以覆蓋增加的營業成本與費用，以及公司是否改變對全年每股盈餘的估計。前者檢驗已實現的營業獲利，後者檢驗管理層對全年的判斷，兩者方向可以不同。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅揭露合併營收，缺少兩期營業利益及可配對的價格、業務量與單位成本，無從判定哪項業務帶動成長或賺得多少。",
+      "事件標題提及全年指引更新，摘錄未列更新項目、新舊區間或上下半年獲利拆解。若指引項目或定義無法配對，修訂方向應保留未知。",
+      "缺少公告前同口徑市場共識與估值基準，無法由公司指引判定市場預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "在營收年增 8.4% 的這一季，合併 GAAP 營業利益比去年同季增加多少，或減少多少？",
+    "mechanism": "設 ΔR 為營收年增額，ΔC 為同口徑全部營業成本與費用淨增額，則營業利益年變動為 ΔR−ΔC。直接比較兩期營業利益即可查核總額方向。",
+    "rival": "既有業務節省費用與低利潤業務擴張可以同時發生。合併數可區分整體利益增減，無法辨識新增業務的單位貢獻。",
+    "expected": "> 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+    "alternative": "≤ 0 百萬美元（2025 年第二季相對去年同季的合併 GAAP 營業利益差額）",
+    "check": "CVS Health 合併全公司，採相同 GAAP 口徑／2025 年第二季合併 GAAP 營業利益減去 2024 年第二季同項金額，單位為百萬美元；查 E1 所指的 CVS Health 第二季業績公告全文，核對合併損益表是否並列兩年單季的營收及營業利益，再以兩期營業利益相減。可見摘錄僅有本季營收與營收年增率。；2025 年第二季對 2024 年第二季，均為單季"
+  },
+  "elapsed_seconds": 40.93,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16237,
+      "cached_input_tokens": 0,
+      "output_tokens": 1766
+    }
+  ],
+  "session_hashes": [
+    "c82892feb9ba977142d05ea8384dc88cb5205554fd01791f14c92c3d0da652d9"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V05_new",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

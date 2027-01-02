@@ -1,0 +1,173 @@
+{
+  "id": "V11",
+  "arm": "new",
+  "packet": {
+    "event_text": "Marriott International Reports First Quarter 2025 Results",
+    "target": "Marriott International",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Marriott's reported operating income totaled $948 million in the 2025 first quarter",
+        "source": "https://marriott.gcs-web.com/node/36081",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://marriott.gcs-web.com/node/36081",
+        "metric_label": "營業利益",
+        "excerpt": "Marriott's reported operating income totaled $948 million in the 2025 first quarter",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "2025 年第一季財報公告",
+    "target": "Marriott International",
+    "horizon": "公告後一年（2025 年 5 月 6 日至 2026 年 5 月 6 日）",
+    "summary": "Marriott 揭露 2025 年第一季營業利益為 948 百萬美元。關鍵未知是這個數字較去年同期增加或減少，以及管理與加盟收費若有成長，是否足以解釋整體獲利變化。公告揭露的是已結束季度的結果，不能把同期差額歸因於公告本身。",
+    "candidates": [
+      {
+        "stance": "先確認整體獲利變化的方向",
+        "axis": "other",
+        "driver": "公司整體營業收入與營業成本費用的淨變化",
+        "metric": "2024 年第一季報告營業利益，單位為百萬美元，與已揭露的 2025 年第一季 948 百萬美元比較",
+        "scope": "Marriott International 公司整體，兩期均採報告營業利益",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 2025 年 5 月 6 日 Marriott 第一季業績公告全文的損益比較表，核對兩欄期間、單位及 operating income 列。現有引文只涵蓋本期。",
+        "baseline": "以 2024 年第一季同口徑營業利益 B 作為同季歷史基準。它可衡量年變化，無法代表事前市場預期。",
+        "question": "公告比較表中的 2024 年第一季報告營業利益是多少？與 948 百萬美元相比，本期營業利益年變動多少？",
+        "counter_question": "即使營業利益年增，是否可能來自費用下降或單季項目，使這個增幅不足以作為未來一年的獲利基準？",
+        "mechanism": "兩期同口徑利益可直接衡量已實現的獲利變化，是判斷後續哪些收入或費用項目值得追查的起點。",
+        "rival": "收費收入增加與營業費用下降可以同時發生。即使查到兩期利益，單憑合計數仍無法區分兩者。",
+        "expected": "< 948 百萬美元（2024 年第一季公司整體報告營業利益 B）。",
+        "alternative": "≥ 948 百萬美元（2024 年第一季公司整體報告營業利益 B）。",
+        "update": "確認本期營業利益年增，增額為 948 − B 百萬美元。後續判斷轉向增額來源及可持續性。",
+        "alternative_update": "本期營業利益持平或年減。即使個別收入項目增加，也須檢查哪些項目抵銷其貢獻。",
+        "profit_flip": "以百萬美元計，營業利益年變動為 948 − B。B 等於 948 時持平，B 高於 948 時轉為年減。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "檢驗管理與加盟收費是否帶動收入",
+        "axis": "mix",
+        "driver": "管理與加盟業務的收費收入變動",
+        "metric": "兩期同口徑管理費與加盟費收入合計的年差額 ΔF，單位為百萬美元",
+        "scope": "Marriott International 公司整體。若公告分列基本管理費、獎勵管理費與加盟費，兩期各加總相同且互不重疊的項目。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查同一份 Marriott 2025 年第一季業績公告全文的收入分項比較表。須核對兩期欄名、收費類別及單位，現有引文未提供這些列項。",
+        "baseline": "以 2024 年第一季相同收費項目合計 F₀ 為歷史基準，以 2025 年第一季合計 F₁ 計算 ΔF = F₁ − F₀。",
+        "question": "若公告列出可配對的管理費與加盟費，兩期合計收入相差多少百萬美元？這組收費業務是否為本期收入提供正向年增額？",
+        "counter_question": "若收費增加，會不會同時有相關成本上升或其他業務獲利下降，使公司整體營業利益仍持平或下降？",
+        "mechanism": "若 Marriott 對管理或加盟服務認列費用收入，在其他項目相同時，該收入每增加一百萬美元，營業利益亦增加一百萬美元。實際淨貢獻取決於成本。",
+        "rival": "即使收費收入持平，其他收入增加或費用下降仍可推升整體利益。收費成長與費用改善也可並存，收費合計無法區分房價、住宿量、飯店數或合約條款各自的作用。",
+        "expected": "> 0 百萬美元（2025 年第一季相對 2024 年第一季的公司整體同口徑收費收入差額 ΔF）。",
+        "alternative": "≤ 0 百萬美元（2025 年第一季相對 2024 年第一季的公司整體同口徑收費收入差額 ΔF）。",
+        "update": "將收費收入列為營業利益變動的一項正向因素。相關成本仍待核，無法據此認定收費業務的淨利潤增加。",
+        "alternative_update": "排除這組收費收入合計成長帶動獲利的解釋。若整體營業利益年增，增額須由其他收入或成本費用變化解釋。",
+        "profit_flip": "令 R 為其他營業收入年變動減全部營業成本費用年變動，均以百萬美元計。整體營業利益年變動為 ΔF + R，當 R 低於 −ΔF 時轉為年減。收費分項本身無法量得 R 或歸屬成本。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 只確認本期報告營業利益。去年同期利益、兩期收費分項與可比性均待查原公告。若無可配對分項，收費變化應保留未知。",
+      "缺少付款方、計費基礎、費率、業務量及相關成本，無法由收費收入反推提價、需求成長或單位利潤。",
+      "缺少事前同口徑市場預期及可用估值參數，無法判定財報預期差或估值影響。單季利益也不足以推定公告後一年的獲利。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "公告比較表中的 2024 年第一季報告營業利益是多少？與 948 百萬美元相比，本期營業利益年變動多少？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "若公告列出可配對的管理費與加盟費，兩期合計收入相差多少百萬美元？這組收費業務是否為本期收入提供正向年增額？",
+        "reason": "中文數字寫法不明確，請改用明確數字"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Marriott International",
+    "horizon": "公告後一年",
+    "event_type": "2025 年第一季財報公告",
+    "summary": "Marriott 揭露 2025 年第一季營業利益為 948 百萬美元。關鍵未知是這個數字較去年同期增加或減少，以及管理與加盟收費若有成長，是否足以解釋整體獲利變化。公告揭露的是已結束季度的結果，不能把同期差額歸因於公告本身。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 只確認本期報告營業利益。去年同期利益、兩期收費分項與可比性均待查原公告。若無可配對分項，收費變化應保留未知。",
+      "缺少付款方、計費基礎、費率、業務量及相關成本，無法由收費收入反推提價、需求成長或單位利潤。",
+      "缺少事前同口徑市場預期及可用估值參數，無法判定財報預期差或估值影響。單季利益也不足以推定公告後一年的獲利。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 42.328,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16128,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1729
+    }
+  ],
+  "session_hashes": [
+    "c9a03d917bc83f7ea0cf4d3d2cc4537ddcf913a3cdb5211c479bfe693fca1f56"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V11_new",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

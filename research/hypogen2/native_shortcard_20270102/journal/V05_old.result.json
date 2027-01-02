@@ -1,0 +1,213 @@
+{
+  "id": "V05",
+  "arm": "old",
+  "packet": {
+    "event_text": "CVS HEALTH CORPORATION REPORTS SECOND QUARTER 2025 RESULTS AND UPDATES FULL-YEAR 2025 GUIDANCE",
+    "target": "CVS Health",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "2025 年第二季財報與全年指引更新",
+    "target": "CVS Health",
+    "horizon": "公告後一年，以公告時可得資訊為限",
+    "summary": "CVS Health 第二季合併營收為 989 億美元，年增 8.4%（E1）。營運判斷取決於兩點：營收成長是否帶動合併營業利益增加，以及扣除已實現的上半年業績後，公司是否也調整了下半年的獲利展望。可見引文只涵蓋營收，兩項答案均待核。",
+    "candidates": [
+      {
+        "stance": "營收成長能否轉為營業利益",
+        "axis": "other",
+        "driver": "合併營業成本與費用的增加額，相對於營收增加額的大小",
+        "metric": "2025 年第二季減 2024 年第二季的合併營業利益差額，百萬美元，採 GAAP 口徑",
+        "scope": "CVS Health 合併損益，兩期均取單季",
+        "period": "2025 年第二季對 2024 年第二季",
+        "source": "當下查 CVS Health 2025 年第二季業績公告的合併損益表，核對兩個第二季的總營收與營業利益欄。E1 僅提供營收摘要，仍須確認原表比較欄及單位。",
+        "baseline": "以上年同季已實現營業利益作同比基準。財報公告揭露已發生的業績，這項比較不估算公告本身的因果效果。",
+        "question": "在合併營收年增 8.4% 的同一季，GAAP 營業利益較上年同季增加了多少，或減少了多少？",
+        "counter_question": "即使營業利益增加，其增幅是否低於營收增幅，使每美元營收留下的營業利益仍低於上年同季？",
+        "mechanism": "營收增加額超過營業成本與費用增加額時，營業利益上升。用同表兩期的營業利益分別除以各期營收，可再核對營業利益率。",
+        "rival": "低利潤率業務占比增加與既有業務成本上升，都可能壓低合併利益率，兩者也可並存。合併表可判斷總利益與利益率的方向，無法區分這兩項成因。",
+        "expected": "> 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+        "alternative": "≤ 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+        "update": "確認當季營收成長伴隨營業利益增加，再以兩期利益率判斷每美元營收的獲利能力是否改善。",
+        "alternative_update": "當季營業利益持平或下降，應下修僅依營收增幅推估的獲利成長判斷。",
+        "profit_flip": "設兩季營收差額為 ΔR，營業利益以上的成本費用淨額差額為 ΔC，則營業利益差額為 ΔR－ΔC。當 ΔC 由低於 ΔR 升至等於或高於 ΔR，營業利益即由同比增加轉為持平或下降。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "全年指引是否反映下半年獲利展望改變",
+        "axis": "expectations",
+        "driver": "全年指引變動來自上半年實績，或來自公司對剩餘期間的重新估計",
+        "metric": "若公告提供可加總的全年獲利金額指引及必要橋接資料，計算新舊指引中點隱含的下半年獲利差額，百萬美元",
+        "scope": "CVS Health 合併層級，同一獲利定義及調整項目",
+        "period": "比較本次與更新前兩版展望所對應的 2025 年下半年",
+        "source": "當下查 CVS Health 2025 年第二季業績公告的全年指引比較表與管理層說明，確認是否列出同口徑新舊全年獲利金額、上半年實績及舊指引所含上半年估計，或直接量化下半年修訂額。可見片段未包含這些數值。",
+        "baseline": "沿用更新前公司指引所隱含的下半年獲利估計。這是公司展望的比較基準，事前市場共識另缺。",
+        "question": "若公告提供同口徑的上下半年獲利橋接，扣除上半年實績相對原估計的差額後，新指引隱含的下半年獲利金額是否高於原估計？",
+        "counter_question": "若只能看到新舊全年區間與上半年實績，公告是否另有明文量化下半年變動，可排除全年修訂全數來自上半年的解釋？",
+        "mechanism": "全年獲利修訂額扣除上半年實績相對舊估計的差額，才是下半年獲利展望的修訂額。",
+        "rival": "上半年優於原估與下半年展望改善可同時發生。若欠缺舊估計或直接橋接，同一全年修訂額可以對應不同方向的下半年修訂，須暫停歸因。",
+        "expected": "> 0 百萬美元（新估減舊估的 2025 年下半年合併獲利金額，同口徑）",
+        "alternative": "≤ 0 百萬美元（新估減舊估的 2025 年下半年合併獲利金額，同口徑）",
+        "update": "上調以舊指引為基礎的下半年獲利估計，後續再核對實現程度。",
+        "alternative_update": "依差額維持或下調下半年獲利估計，全年更新本身不足以支持提高下半年獲利假設。",
+        "profit_flip": "若全年獲利中點修訂額為 ΔF，上半年實績相對舊估計的差額為 ΔH，則下半年相對原估的翻轉點為 ΔF＝ΔH。只有 ΔF 大於 ΔH 才代表下半年預估獲利提高。",
+        "action": "ask",
+        "evidence_ids": [],
+        "proxy": true,
+        "effort": "medium",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 未列兩季營業利益、分部獲利、業務量或單位成本，無法將 8.4% 的營收成長拆成價格、數量與組合效果。",
+      "指引更新僅見於輸入標題，指標、方向、區間及期間橋接均待核。若公告只有全年 EPS，須另有可比獲利金額或足以處理加權平均股數差異的資料，才能估算下半年獲利金額。",
+      "若原公告欠缺上下半年橋接，僅能記錄公告明示的全年指標與修訂方向，不能將未披露視為下半年展望持平或下降。",
+      "缺同口徑事前市場共識，無法判定業績或指引相對市場預期的差額。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "營收成長能否轉為營業利益",
+        "axis": "other",
+        "driver": "合併營業成本與費用的增加額，相對於營收增加額的大小",
+        "metric": "2025 年第二季減 2024 年第二季的合併營業利益差額，百萬美元，採 GAAP 口徑",
+        "scope": "CVS Health 合併損益，兩期均取單季",
+        "period": "2025 年第二季對 2024 年第二季",
+        "source": "當下查 CVS Health 2025 年第二季業績公告的合併損益表，核對兩個第二季的總營收與營業利益欄。E1 僅提供營收摘要，仍須確認原表比較欄及單位。",
+        "baseline": "以上年同季已實現營業利益作同比基準。財報公告揭露已發生的業績，這項比較不估算公告本身的因果效果。",
+        "question": "在合併營收年增 8.4% 的同一季，GAAP 營業利益較上年同季增加了多少，或減少了多少？",
+        "counter_question": "即使營業利益增加，其增幅是否低於營收增幅，使每美元營收留下的營業利益仍低於上年同季？",
+        "mechanism": "營收增加額超過營業成本與費用增加額時，營業利益上升。用同表兩期的營業利益分別除以各期營收，可再核對營業利益率。",
+        "rival": "低利潤率業務占比增加與既有業務成本上升，都可能壓低合併利益率，兩者也可並存。合併表可判斷總利益與利益率的方向，無法區分這兩項成因。",
+        "expected": "> 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+        "alternative": "≤ 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+        "update": "確認當季營收成長伴隨營業利益增加，再以兩期利益率判斷每美元營收的獲利能力是否改善。",
+        "alternative_update": "當季營業利益持平或下降，應下修僅依營收增幅推估的獲利成長判斷。",
+        "profit_flip": "設兩季營收差額為 ΔR，營業利益以上的成本費用淨額差額為 ΔC，則營業利益差額為 ΔR－ΔC。當 ΔC 由低於 ΔR 升至等於或高於 ΔR，營業利益即由同比增加轉為持平或下降。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 100,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 10、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [
+            "專案或合約細項"
+          ],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若公告提供同口徑的上下半年獲利橋接，扣除上半年實績相對原估計的差額後，新指引隱含的下半年獲利金額是否高於原估計？",
+        "reason": "引文缺漏、重複或超過可見範圍"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "CVS Health",
+    "horizon": "公告後一年",
+    "event_type": "2025 年第二季財報與全年指引更新",
+    "summary": "CVS Health 第二季合併營收為 989 億美元，年增 8.4%（E1）。營運判斷取決於兩點：營收成長是否帶動合併營業利益增加，以及扣除已實現的上半年業績後，公司是否也調整了下半年的獲利展望。可見引文只涵蓋營收，兩項答案均待核。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 未列兩季營業利益、分部獲利、業務量或單位成本，無法將 8.4% 的營收成長拆成價格、數量與組合效果。",
+      "指引更新僅見於輸入標題，指標、方向、區間及期間橋接均待核。若公告只有全年 EPS，須另有可比獲利金額或足以處理加權平均股數差異的資料，才能估算下半年獲利金額。",
+      "若原公告欠缺上下半年橋接，僅能記錄公告明示的全年指標與修訂方向，不能將未披露視為下半年展望持平或下降。",
+      "缺同口徑事前市場共識，無法判定業績或指引相對市場預期的差額。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "在合併營收年增 8.4% 的同一季，GAAP 營業利益較上年同季增加了多少，或減少了多少？",
+    "mechanism": "營收增加額超過營業成本與費用增加額時，營業利益上升。用同表兩期的營業利益分別除以各期營收，可再核對營業利益率。",
+    "rival": "低利潤率業務占比增加與既有業務成本上升，都可能壓低合併利益率，兩者也可並存。合併表可判斷總利益與利益率的方向，無法區分這兩項成因。",
+    "expected": "> 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+    "alternative": "≤ 0 百萬美元（2025 年第二季合併 GAAP 營業利益減上年同季）",
+    "check": "CVS Health 合併損益，兩期均取單季／2025 年第二季減 2024 年第二季的合併營業利益差額，百萬美元，採 GAAP 口徑；當下查 CVS Health 2025 年第二季業績公告的合併損益表，核對兩個第二季的總營收與營業利益欄。E1 僅提供營收摘要，仍須確認原表比較欄及單位。；2025 年第二季對 2024 年第二季"
+  },
+  "elapsed_seconds": 42.612,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16237,
+      "cached_input_tokens": 0,
+      "output_tokens": 1861
+    }
+  ],
+  "session_hashes": [
+    "5fa2fcf92070173f28aa25e730ce76df987986999fc2c5a9d6882ebb3710ecc1"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V05_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

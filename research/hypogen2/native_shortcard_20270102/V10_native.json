@@ -1,0 +1,90 @@
+{
+  "id": "V10",
+  "arm": "native",
+  "packet": {
+    "event_text": "Zoetis Announces First Quarter 2025 Results",
+    "target": "Zoetis",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.zoetis.com/news/news-details/2025/Zoetis-Announces-First-Quarter-2025-Results/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "The company reported revenue of $2.2 billion for the first quarter of 2025, an increase of 1%",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.022 billion",
+          "formula": "2.2 × 1%",
+          "assumption": "「The company reported revenue of $2.2 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Zoetis 2025 年第一季營收為 22 億美元，年增 1%。公告後一年內，同口徑營收成長能否由銷量增加支撐，還是主要仰賴提價？答案會影響對成長持續性的判斷，尤其是提價幅度縮小時，公司能否靠多賣產品維持成長。",
+    "mechanism": "若客戶持續增加採購量，即使平均售價漲幅收窄，銷量仍可對營收成長作出正貢獻。",
+    "rival": "若客戶採購量持平或下降，公司仍可能靠提高同一產品的售價帶動營收。此時，提價幅度一旦縮小，營收成長便較難維持。",
+    "expected": "若銷量支撐成長，後續多季應可觀察到正向銷量貢獻。若期間出現提價貢獻縮小，同口徑營收仍由銷量帶動成長，會進一步支持此解釋。",
+    "alternative": "若提價主導成長，後續多季應可觀察到價格貢獻為正、銷量貢獻接近零或為負。若提價貢獻縮小且銷量未改善，同口徑營收增幅應隨之收窄。",
+    "check": "以 E1（Zoetis 2025 年 5 月 6 日第一季業績公告）為起點，查核公告後一年內公司公開的季度業績公告及定期財報。按季對照價格與銷量對營收年增率的貢獻，統一匯率與業務範圍口徑，並確認公司是否將產品組合變動併入銷量。E1 僅揭露營收總額及增幅，缺少量價拆分。若後續也僅揭露營收總額，或無法區分銷量與產品組合效果，則無法判定採購量是否增加。"
+  },
+  "card": {
+    "question": "Zoetis 2025 年第一季營收為 22 億美元，年增 1%。公告後一年內，同口徑營收成長能否由銷量增加支撐，還是主要仰賴提價？答案會影響對成長持續性的判斷，尤其是提價幅度縮小時，公司能否靠多賣產品維持成長。",
+    "mechanism": "若客戶持續增加採購量，即使平均售價漲幅收窄，銷量仍可對營收成長作出正貢獻。",
+    "rival": "若客戶採購量持平或下降，公司仍可能靠提高同一產品的售價帶動營收。此時，提價幅度一旦縮小，營收成長便較難維持。",
+    "expected": "若銷量支撐成長，後續多季應可觀察到正向銷量貢獻。若期間出現提價貢獻縮小，同口徑營收仍由銷量帶動成長，會進一步支持此解釋。",
+    "alternative": "若提價主導成長，後續多季應可觀察到價格貢獻為正、銷量貢獻接近零或為負。若提價貢獻縮小且銷量未改善，同口徑營收增幅應隨之收窄。",
+    "check": "以 E1（Zoetis 2025 年 5 月 6 日第一季業績公告）為起點，查核公告後一年內公司公開的季度業績公告及定期財報。按季對照價格與銷量對營收年增率的貢獻，統一匯率與業務範圍口徑，並確認公司是否將產品組合變動併入銷量。E1 僅揭露營收總額及增幅，缺少量價拆分。若後續也僅揭露營收總額，或無法區分銷量與產品組合效果，則無法判定採購量是否增加。"
+  },
+  "elapsed_seconds": 15.97,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 14054,
+      "cached_input_tokens": 0,
+      "output_tokens": 520
+    }
+  ],
+  "session_hashes": [
+    "e418ed5eff8479fb237c579d42f606308ba393069a626c4d3bd78d6d113022a4"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V10_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

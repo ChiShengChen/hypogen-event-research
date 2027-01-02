@@ -1,0 +1,82 @@
+{
+  "id": "V07",
+  "arm": "native",
+  "packet": {
+    "event_text": "Mondelēz International Reports Q1 2025 Results",
+    "target": "Mondelēz International",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net Revenues +0.2%, Organic Net Revenues",
+        "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/",
+        "published_at": "2025-04-29T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/",
+        "metric_label": "營收",
+        "excerpt": "Net Revenues +0.2%, Organic Net Revenues",
+        "published_at": "2025-04-29T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Mondelēz 2025 年第一季淨營收僅年增 0.2%。公告後一年內，公司能否在售價提高時維持銷量，還是營收成長將依賴提價抵銷銷量下滑？答案會改變對公司定價能力及營收成長可持續性的判斷。",
+    "mechanism": "若消費者對旗下產品的價格敏感度低，公司提高售價後仍可維持銷量。此時定價可帶動有機營收成長，即使匯率換算等因素使報表淨營收增幅較小。",
+    "rival": "若消費者對價格敏感，提價後可能減少購買或轉向較便宜的產品。即使有機營收仍成長，銷量流失也會限制公司繼續靠提價維持成長的空間。",
+    "expected": "在定價對有機營收年增率有正貢獻的地區，若後續數季銷量持平或增加，支持公司能守住銷量的假說。若報表營收持續弱於有機營收，兩者差距應可由公司揭露的調節項目解釋。",
+    "alternative": "若同一地區連續數季定價貢獻為正、實體銷量卻年減，且銷量下滑抵銷部分價格貢獻，則較支持成長依賴提價。若只有產品組合轉弱，仍須區分消費者轉買低價品與購買數量減少。",
+    "check": "以公司投資人關係網站的 2025 年第一季業績公告為起點，查核公告後一年內發布的季度業績及有機營收調節表。逐季按相同地區、年比口徑對照定價、銷量／組合、有機營收與報表淨營收，並核對匯率及併購處分影響。所給摘錄僅確認淨營收增加 0.2%，未提供有機增幅或價格、銷量拆分，尚無法判定哪個解釋成立。若後續僅揭露銷量／組合合計，該指標無法單獨證實銷量流失。來源：https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/"
+  },
+  "card": {
+    "question": "Mondelēz 2025 年第一季淨營收僅年增 0.2%。公告後一年內，公司能否在售價提高時維持銷量，還是營收成長將依賴提價抵銷銷量下滑？答案會改變對公司定價能力及營收成長可持續性的判斷。",
+    "mechanism": "若消費者對旗下產品的價格敏感度低，公司提高售價後仍可維持銷量。此時定價可帶動有機營收成長，即使匯率換算等因素使報表淨營收增幅較小。",
+    "rival": "若消費者對價格敏感，提價後可能減少購買或轉向較便宜的產品。即使有機營收仍成長，銷量流失也會限制公司繼續靠提價維持成長的空間。",
+    "expected": "在定價對有機營收年增率有正貢獻的地區，若後續數季銷量持平或增加，支持公司能守住銷量的假說。若報表營收持續弱於有機營收，兩者差距應可由公司揭露的調節項目解釋。",
+    "alternative": "若同一地區連續數季定價貢獻為正、實體銷量卻年減，且銷量下滑抵銷部分價格貢獻，則較支持成長依賴提價。若只有產品組合轉弱，仍須區分消費者轉買低價品與購買數量減少。",
+    "check": "以公司投資人關係網站的 2025 年第一季業績公告為起點，查核公告後一年內發布的季度業績及有機營收調節表。逐季按相同地區、年比口徑對照定價、銷量／組合、有機營收與報表淨營收，並核對匯率及併購處分影響。所給摘錄僅確認淨營收增加 0.2%，未提供有機增幅或價格、銷量拆分，尚無法判定哪個解釋成立。若後續僅揭露銷量／組合合計，該指標無法單獨證實銷量流失。來源：https://ir.mondelezinternational.com/news-releases/news-release-details/mondelez-international-reports-q1-2025-results/"
+  },
+  "elapsed_seconds": 20.86,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13958,
+      "cached_input_tokens": 0,
+      "output_tokens": 609
+    }
+  ],
+  "session_hashes": [
+    "bbd7a7a9b6b228bd840730a21cba2abcdc39387af57eeaa207612a0253fe8bcc"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V07_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

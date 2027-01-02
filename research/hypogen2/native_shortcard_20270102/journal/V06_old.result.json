@@ -1,0 +1,253 @@
+{
+  "id": "V06",
+  "arm": "old",
+  "packet": {
+    "event_text": "Hasbro Reports First Quarter 2025 Financial Results",
+    "target": "Hasbro",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Hasbro, Inc. first quarter revenue increased 17% driven by 46% growth in the Wizards and Digital Gaming segment.",
+        "source": "https://investor.hasbro.com/news-releases/news-release-details/hasbro-reports-first-quarter-2025-financial-results",
+        "published_at": "2025-04-24T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.hasbro.com/news-releases/news-release-details/hasbro-reports-first-quarter-2025-financial-results",
+        "metric_label": "營收",
+        "excerpt": "first quarter revenue increased 17% driven by 46% growth in the Wizards and Digital Gaming segment",
+        "published_at": "2025-04-24T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "季度財報公告",
+    "target": "Hasbro",
+    "horizon": "2025 年 4 月 24 日公告後一年，以公告當時可見資訊為起點",
+    "summary": "Hasbro 公告第一季公司營收成長 17%，Wizards and Digital Gaming 部門營收成長 46%（E1）。這兩個成長率留下三個會改變營運判斷的未知數：其餘業務合計是否也有成長、遊戲部門增加的營收能否按原有利潤率轉為營業利益，以及首季增額是否被後續季度的減額抵銷。財報公告揭露的是已發生的營運結果，因此採去年同期作為比較基準，無法據此估計公告本身造成的利潤變化。",
+    "candidates": [
+      {
+        "stance": "公司成長是否集中於遊戲部門",
+        "axis": "mix",
+        "driver": "遊戲部門以外業務對合併營收增額的貢獻",
+        "metric": "合併外部營收減去 Wizards and Digital Gaming 外部營收後的年增額，單位為百萬美元。",
+        "scope": "Hasbro 合併範圍扣除 Wizards and Digital Gaming，兩期採相同部門分類與沖銷口徑。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 Hasbro〈Hasbro Reports First Quarter 2025 Financial Results〉完整營收表，核對兩期合併與遊戲部門營收金額及部門加總調節。E1 僅提供成長率，仍須確認原表是否足以計算。",
+        "baseline": "以去年同期非遊戲業務合計營收持平為門檻。17% 與 46% 的分母不同，兩者之差不能當作其餘業務的成長率。",
+        "question": "扣除遊戲部門的美元營收增額後，第一季公司營收增額還剩多少？",
+        "counter_question": "若剩餘增額為正，是否仍可能是一個部門的成長掩蓋另一個部門的衰退？",
+        "mechanism": "若遊戲部門增額達到或超過全公司增額，公司在該季的淨成長便集中於遊戲部門，年度營運判斷會更依賴其獲利表現。",
+        "rival": "其餘業務合計也可能成長，只因增速較低而拉低合併成長率。這與遊戲部門仍是最大成長來源可以同時成立。",
+        "expected": "> 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為正。",
+        "alternative": "≤ 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為零或負。",
+        "update": "將本季營收成長來源擴及其餘業務合計，仍須逐部門確認成長廣度。",
+        "alternative_update": "將本季公司淨營收成長全數歸於遊戲部門；若其餘業務合計衰退，遊戲部門另抵銷了該減額。",
+        "profit_flip": "相對去年同期，只有遊戲部門營業利益增額足以覆蓋其餘部門與未分攤項目的合計利益減額時，公司營業利益才會增加。營收增額本身無法驗證這個門檻。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "遊戲部門的增收能否維持原有獲利率",
+        "axis": "other",
+        "driver": "遊戲部門每增加一美元營收所增加的營業利益",
+        "metric": "遊戲部門實際營業利益減去「本季部門營收 × 去年同期部門營業利益率」，單位為百萬美元。",
+        "scope": "僅限 Wizards and Digital Gaming，兩期使用相同的部門營業利益定義。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 Hasbro 2025 年第一季財報公告的部門業績表，核對兩季部門營收及營業利益共四個金額。若只列其中一季利益或混用調整前後口徑，便無法完成比較。",
+        "baseline": "固定 2025 年第一季實際部門營收，假設每美元營收保留的營業利益與去年同期相同。這是獲利敏感度基準。",
+        "question": "在已披露的 46% 營收成長下，遊戲部門實際營業利益比維持去年同期利潤率所對應的金額高或低多少？",
+        "counter_question": "若營業利益高於基準，較高利潤率的產品占比上升，是否也能解釋結果，而無須假設固定成本攤薄？",
+        "mechanism": "若營收增加而部分費用未同比例增加，部門可從每美元營收保留更多營業利益。",
+        "rival": "產品組合變化與費用認列時點也會改變部門利潤率，且可與固定成本攤薄並存。部門總額只能辨識淨效果。",
+        "expected": "> 0 百萬美元：2025 年第一季遊戲部門實際營業利益與固定去年同期利潤率基準的差額為正。",
+        "alternative": "≤ 0 百萬美元：2025 年第一季遊戲部門實際營業利益與固定去年同期利潤率基準的差額為零或負。",
+        "update": "本季每美元部門營收的獲利改善，可上修本季相對固定利潤率試算的利益貢獻。能否延續仍取決於改善來源。",
+        "alternative_update": "不給予利潤率擴張帶來的額外利益。若差額為負，沿用去年同期利潤率會高估本季營業利益，即使利益金額仍可能年增。",
+        "profit_flip": "令 R 為部門營收、m 為部門營業利益率，1、0 分別代表本季與去年同期。相對固定利潤率基準的利益差為 R₁ ×（m₁ − m₀）；相對去年同期的利益增減則在 R₁m₁ = R₀m₀ 時翻轉。E1 缺利益及營收金額，故保留符號試算。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "首季遊戲營收增額能否留到全年",
+        "axis": "timing",
+        "driver": "同一年度後三季是否出現足以抵銷首季增額的營收減額",
+        "metric": "Wizards and Digital Gaming 2025 全年對 2024 全年的營收增額，單位為百萬美元；以全年增額減去首季增額辨識後三季的合計貢獻。",
+        "scope": "Wizards and Digital Gaming 部門全部營收，兩個年度使用可比部門範圍。",
+        "period": "2025 財年對 2024 財年，於公告後一年內檢查全年揭露",
+        "source": "等待 Hasbro 2025 全年財報公告的部門營收表，核對 2025 與 2024 全年部門營收。兩期全年金額足以判斷首季增額是否被完全抵銷；量化後三季抵銷金額另需首季原表的兩期金額。",
+        "baseline": "以 2024 全年部門營收為比較基準。若只有同一財年內的認列前移，且其他營收因素不變，全年增額為零。",
+        "question": "第一季部門營收成長 46% 後，到全年結算時，部門營收是否仍高於上年，足以排除首季增額已被後三季完全抵銷？",
+        "counter_question": "若全年仍成長，是否可能同時存在首季認列前移，以及其他產品在下半年帶來的新增營收？",
+        "mechanism": "若部分營收從同年後續季度提前認列，首季增速會高估可延續的增速，全年合計可消除同一財年內移轉的影響。",
+        "rival": "需求、價格或產品組合改變也會影響全年總額。全年持平可由獨立的後續衰退造成，全年成長也容許部分營收前移。",
+        "expected": "> 0 百萬美元：遊戲部門 2025 全年營收相對 2024 全年的增額為正。",
+        "alternative": "≤ 0 百萬美元：遊戲部門 2025 全年營收相對 2024 全年的增額為零或負。",
+        "update": "排除首季增額在全年部門總額中被完全抵銷，但仍無法識別首季需求有多少可延續。",
+        "alternative_update": "後三季合計至少抵銷全部首季營收增額，應撤除依首季增速外推的全年營收增益。認列前移與後續需求走弱仍無法區分。",
+        "profit_flip": "相對 2024 全年，部門年度營業利益在全年營收增額超過同口徑營業成本及費用增額時才上升。即使首季增額全被抵銷，成本下降仍可使利益增加。",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 僅披露兩個營收成長率。完整公告的比較期、部門金額、外部營收調節及營業利益欄位均待核；缺項時保留該項判斷。",
+      "遊戲部門的收入如何在產品、數位服務或其他交易之間分配，以及付款方、計價條件、銷量與單位成本，片段均未交代，無法拆解 46% 成長的價量來源。",
+      "缺少逐產品銷售與可比發行時程，全年部門總額只能衡量首季增額是否被抵銷，無法直接估計認列前移或新增需求。",
+      "缺少同口徑事前市場共識與估值基準，無法判定盈餘預期差或市場已反映的成長幅度。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "公司成長是否集中於遊戲部門",
+        "axis": "mix",
+        "driver": "遊戲部門以外業務對合併營收增額的貢獻",
+        "metric": "合併外部營收減去 Wizards and Digital Gaming 外部營收後的年增額，單位為百萬美元。",
+        "scope": "Hasbro 合併範圍扣除 Wizards and Digital Gaming，兩期採相同部門分類與沖銷口徑。",
+        "period": "2025 年第一季對 2024 年第一季",
+        "source": "查 Hasbro〈Hasbro Reports First Quarter 2025 Financial Results〉完整營收表，核對兩期合併與遊戲部門營收金額及部門加總調節。E1 僅提供成長率，仍須確認原表是否足以計算。",
+        "baseline": "以去年同期非遊戲業務合計營收持平為門檻。17% 與 46% 的分母不同，兩者之差不能當作其餘業務的成長率。",
+        "question": "扣除遊戲部門的美元營收增額後，第一季公司營收增額還剩多少？",
+        "counter_question": "若剩餘增額為正，是否仍可能是一個部門的成長掩蓋另一個部門的衰退？",
+        "mechanism": "若遊戲部門增額達到或超過全公司增額，公司在該季的淨成長便集中於遊戲部門，年度營運判斷會更依賴其獲利表現。",
+        "rival": "其餘業務合計也可能成長，只因增速較低而拉低合併成長率。這與遊戲部門仍是最大成長來源可以同時成立。",
+        "expected": "> 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為正。",
+        "alternative": "≤ 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為零或負。",
+        "update": "將本季營收成長來源擴及其餘業務合計，仍須逐部門確認成長廣度。",
+        "alternative_update": "將本季公司淨營收成長全數歸於遊戲部門；若其餘業務合計衰退，遊戲部門另抵銷了該減額。",
+        "profit_flip": "相對去年同期，只有遊戲部門營業利益增額足以覆蓋其餘部門與未分攤項目的合計利益減額時，公司營業利益才會增加。營收增額本身無法驗證這個門檻。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 94,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": [
+            {
+              "evidence_id": "E1",
+              "source": "https://investor.hasbro.com/news-releases/news-release-details/hasbro-reports-first-quarter-2025-financial-results",
+              "metric_label": "營收",
+              "excerpt": "first quarter revenue increased 17% driven by 46% growth in the Wizards and Digital Gaming segment",
+              "published_at": "2025-04-24T23:59:59+00:00",
+              "obtained_at": "2027-01-02T09:30:47+00:00",
+              "status": "visible_input_only"
+            }
+          ]
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "第一季部門營收成長 46% 後，到全年結算時，部門營收是否仍高於上年，足以排除首季增額已被後三季完全抵銷？",
+        "reason": "超出顯示上限"
+      },
+      {
+        "question": "在已披露的 46% 營收成長下，遊戲部門實際營業利益比維持去年同期利潤率所對應的金額高或低多少？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Hasbro",
+    "horizon": "公告後一年",
+    "event_type": "季度財報公告",
+    "summary": "Hasbro 公告第一季公司營收成長 17%，Wizards and Digital Gaming 部門營收成長 46%（E1）。這兩個成長率留下三個會改變營運判斷的未知數：其餘業務合計是否也有成長、遊戲部門增加的營收能否按原有利潤率轉為營業利益，以及首季增額是否被後續季度的減額抵銷。財報公告揭露的是已發生的營運結果，因此採去年同期作為比較基準，無法據此估計公告本身造成的利潤變化。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅披露兩個營收成長率。完整公告的比較期、部門金額、外部營收調節及營業利益欄位均待核；缺項時保留該項判斷。",
+      "遊戲部門的收入如何在產品、數位服務或其他交易之間分配，以及付款方、計價條件、銷量與單位成本，片段均未交代，無法拆解 46% 成長的價量來源。",
+      "缺少逐產品銷售與可比發行時程，全年部門總額只能衡量首季增額是否被抵銷，無法直接估計認列前移或新增需求。",
+      "缺少同口徑事前市場共識與估值基準，無法判定盈餘預期差或市場已反映的成長幅度。"
+    ],
+    "candidate_count": 3,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "扣除遊戲部門的美元營收增額後，第一季公司營收增額還剩多少？",
+    "mechanism": "若遊戲部門增額達到或超過全公司增額，公司在該季的淨成長便集中於遊戲部門，年度營運判斷會更依賴其獲利表現。",
+    "rival": "其餘業務合計也可能成長，只因增速較低而拉低合併成長率。這與遊戲部門仍是最大成長來源可以同時成立。",
+    "expected": "> 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為正。",
+    "alternative": "≤ 0 百萬美元：2025 年第一季非遊戲業務合計營收年增額為零或負。",
+    "check": "Hasbro 合併範圍扣除 Wizards and Digital Gaming，兩期採相同部門分類與沖銷口徑。／合併外部營收減去 Wizards and Digital Gaming 外部營收後的年增額，單位為百萬美元。；查 Hasbro〈Hasbro Reports First Quarter 2025 Financial Results〉完整營收表，核對兩期合併與遊戲部門營收金額及部門加總調節。E1 僅提供成長率，仍須確認原表是否足以計算。；2025 年第一季對 2024 年第一季"
+  },
+  "elapsed_seconds": 58.649,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16163,
+      "cached_input_tokens": 0,
+      "output_tokens": 2675
+    }
+  ],
+  "session_hashes": [
+    "aa767ebeb1aa6d668623fbe235325fcbf6208067e13bfeb879fae9ba56b5f9ba"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V06_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

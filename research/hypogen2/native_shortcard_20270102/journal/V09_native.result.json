@@ -1,0 +1,72 @@
+{
+  "id": "V09",
+  "arm": "native",
+  "packet": {
+    "event_text": "Clorox Reports Q1 Fiscal Year 2025 Results, Updates Outlook",
+    "target": "Clorox",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net sales increased 27% to $1.76 billion compared to a 20% net sales decrease in the year-ago quarter.",
+        "source": "https://investors.thecloroxcompany.com/news/news-details/2024/Clorox-Reports-Q1-Fiscal-Year-2025-Results-Updates-Outlook/",
+        "published_at": "2024-10-30T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Clorox 在 2025 會計年度第一季的淨銷售額年增 27%，前一年同季則年減 20%。公告後一年，當比較基期回到本季的 17.6 億美元時，銷量能否繼續成長，足以把營運判斷從「銷售回補」改為「需求持續擴張」？",
+    "mechanism": "若終端顧客持續增加購買，零售商補貨後仍需追加訂單。即使前一年基期已回升，Clorox 的銷量仍有成長動力。",
+    "rival": "若本季增幅主要來自前一年低基期，加上通路一次性補貨，公司出貨可在終端需求持平時大幅回升。庫存補足後，這項成長動力便會消退。",
+    "expected": "若需求持續擴張，後續季度應可見終端銷量與公司出貨量同步成長。下一會計年度第一季若以本季為基期，銷量仍對淨銷售額年增率有正貢獻，會支持上修對持續成長能力的判斷。",
+    "alternative": "若主要是回補，終端銷量增幅應落後於出貨，補貨結束後公司的銷量貢獻應趨近於零或轉負。屆時即使調價仍推升淨銷售額，也應維持「銷售回補」的判斷。",
+    "check": "基準取自 Clorox 於 2024 年 10 月 30 日發布的第一季財報（E1）。查核時，以公告後一年內公開的公司季報及業績公告，逐季核對同口徑淨銷售額年增率、銷量與價格／組合各自的貢獻，並比對公司如有揭露的零售端銷量及通路庫存變化。E1 僅提供淨銷售額與年增減幅，尚無法判定機制。若缺少終端銷量或庫存資料，出貨成長本身不足以確認需求擴張。"
+  },
+  "card": {
+    "question": "Clorox 在 2025 會計年度第一季的淨銷售額年增 27%，前一年同季則年減 20%。公告後一年，當比較基期回到本季的 17.6 億美元時，銷量能否繼續成長，足以把營運判斷從「銷售回補」改為「需求持續擴張」？",
+    "mechanism": "若終端顧客持續增加購買，零售商補貨後仍需追加訂單。即使前一年基期已回升，Clorox 的銷量仍有成長動力。",
+    "rival": "若本季增幅主要來自前一年低基期，加上通路一次性補貨，公司出貨可在終端需求持平時大幅回升。庫存補足後，這項成長動力便會消退。",
+    "expected": "若需求持續擴張，後續季度應可見終端銷量與公司出貨量同步成長。下一會計年度第一季若以本季為基期，銷量仍對淨銷售額年增率有正貢獻，會支持上修對持續成長能力的判斷。",
+    "alternative": "若主要是回補，終端銷量增幅應落後於出貨，補貨結束後公司的銷量貢獻應趨近於零或轉負。屆時即使調價仍推升淨銷售額，也應維持「銷售回補」的判斷。",
+    "check": "基準取自 Clorox 於 2024 年 10 月 30 日發布的第一季財報（E1）。查核時，以公告後一年內公開的公司季報及業績公告，逐季核對同口徑淨銷售額年增率、銷量與價格／組合各自的貢獻，並比對公司如有揭露的零售端銷量及通路庫存變化。E1 僅提供淨銷售額與年增減幅，尚無法判定機制。若缺少終端銷量或庫存資料，出貨成長本身不足以確認需求擴張。"
+  },
+  "elapsed_seconds": 16.314,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13868,
+      "cached_input_tokens": 11008,
+      "output_tokens": 553
+    }
+  ],
+  "session_hashes": [
+    "bc75d4460204f551e2c52662d49adfe63d147f6b27ef02fbf53d16f0d1d43a95"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V09_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}
