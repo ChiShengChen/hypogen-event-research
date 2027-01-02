@@ -1,0 +1,82 @@
+{
+  "id": "V12",
+  "arm": "native",
+  "packet": {
+    "event_text": "Verizon delivered strong financial growth with industry-leading wireless service revenue in 1Q 2025",
+    "target": "Verizon",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Total Verizon Consumer revenue in first-quarter 2025 was $25.6 billion, an increase of 2.2 percent year over year",
+        "source": "https://www.verizon.com/about/news/verizon-delivered-strong-financial-growth-industry-leading-wireless-service-revenue-1q-2025",
+        "published_at": "2025-04-22T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://www.verizon.com/about/news/verizon-delivered-strong-financial-growth-industry-leading-wireless-service-revenue-1q-2025",
+        "metric_label": "營收",
+        "excerpt": "Total Verizon Consumer revenue in first-quarter 2025 was $25.6 billion, an increase of 2.2 percent year over year",
+        "published_at": "2025-04-22T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Verizon 消費者事業 2025 年第一季營收為 256 億美元，年增 2.2%。這筆增量主要來自可持續的無線服務收入，還是集中於當季的設備銷售？答案會影響這一季能否作為判斷未來一年營收成長的基準。",
+    "mechanism": "若付費連線增加，或既有客戶持續採用月費較高的方案，新增服務收入可隨後續帳期延續。即使設備銷售轉弱，服務收入仍可能支撐消費者事業營收。",
+    "rival": "若客戶集中在當季換機，設備銷售可在月費收入變動有限時推高總營收。換機需求若提前實現，後續季度的設備收入及總營收增幅便可能回落。",
+    "expected": "服務收入假說預期，第一季消費者無線服務收入的年增金額占該事業營收增量過半，且公告後四季合計的服務收入仍較上年同期增加。若設備收入回落的季度仍見總營收年增，則更支持服務收入能支撐成長。",
+    "alternative": "換機假說預期，第一季設備銷售收入的年增金額占該事業營收增量過半，其後換機率或設備銷量回落時，設備收入與總營收的年增幅也隨之收窄。若設備收入主要因單機售價上升，則僅能確認設備收入的貢獻，尚不足以判定換機需求提前。",
+    "check": "以 E1 所引 Verizon 2025 年第一季業績公告為基準，查核來源為 Verizon 該季及其後四季的公開業績補充表與季報、年報。逐季按消費者事業同口徑，將無線服務、設備銷售及其他收入各自減去上年同季金額，與總營收增量核對。若有揭露，再以付費連線數、每帳戶服務收入及換機率辨別驅動因素。E1 僅提供消費者事業總營收及其年增率，未提供分項或後續季度數值，目前無法判定哪項解釋成立。"
+  },
+  "card": {
+    "question": "Verizon 消費者事業 2025 年第一季營收為 256 億美元，年增 2.2%。這筆增量主要來自可持續的無線服務收入，還是集中於當季的設備銷售？答案會影響這一季能否作為判斷未來一年營收成長的基準。",
+    "mechanism": "若付費連線增加，或既有客戶持續採用月費較高的方案，新增服務收入可隨後續帳期延續。即使設備銷售轉弱，服務收入仍可能支撐消費者事業營收。",
+    "rival": "若客戶集中在當季換機，設備銷售可在月費收入變動有限時推高總營收。換機需求若提前實現，後續季度的設備收入及總營收增幅便可能回落。",
+    "expected": "服務收入假說預期，第一季消費者無線服務收入的年增金額占該事業營收增量過半，且公告後四季合計的服務收入仍較上年同期增加。若設備收入回落的季度仍見總營收年增，則更支持服務收入能支撐成長。",
+    "alternative": "換機假說預期，第一季設備銷售收入的年增金額占該事業營收增量過半，其後換機率或設備銷量回落時，設備收入與總營收的年增幅也隨之收窄。若設備收入主要因單機售價上升，則僅能確認設備收入的貢獻，尚不足以判定換機需求提前。",
+    "check": "以 E1 所引 Verizon 2025 年第一季業績公告為基準，查核來源為 Verizon 該季及其後四季的公開業績補充表與季報、年報。逐季按消費者事業同口徑，將無線服務、設備銷售及其他收入各自減去上年同季金額，與總營收增量核對。若有揭露，再以付費連線數、每帳戶服務收入及換機率辨別驅動因素。E1 僅提供消費者事業總營收及其年增率，未提供分項或後續季度數值，目前無法判定哪項解釋成立。"
+  },
+  "elapsed_seconds": 16.358,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 14002,
+      "cached_input_tokens": 0,
+      "output_tokens": 576
+    }
+  ],
+  "session_hashes": [
+    "53c0e5d623843104a78567814f1f94d5a9f54b8ad3009b12863e51b9758ee2c2"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V12_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

@@ -1,0 +1,72 @@
+{
+  "id": "V04",
+  "arm": "native",
+  "packet": {
+    "event_text": "SOUTHWEST AIRLINES ANNOUNCES REIMAGINED FARE PRODUCTS, NEW BENEFITS FOR RAPID REWARDS CREDIT CARDMEMBERS AND TIER MEMBER CUSTOMERS",
+    "target": "Southwest Airlines",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The new fare products, Choice Extra, Choice Preferred, and Choice",
+        "source": "https://investors.southwest.com/news-events/press-releases/detail/1868/southwest-airlines-announces-reimagined-fare-products-new-benefits-for-rapid-rewards-credit-cardmembers-and-tier-member-customers",
+        "published_at": "2025-04-28T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "公告後一年內，Southwest Airlines 的 Choice、Choice Preferred 與 Choice Extra 是否讓原本會買較低票價的旅客願意加價，並在相近航線與運能下提高每可用座位英里的客運收入？",
+    "mechanism": "若不同票種的權益對旅客有不同價值，部分旅客會付費升級。只要增加的票款足以抵銷因新票制流失的訂位收入，相同運能就能產生更多客運收入，支持新票制改善定價能力的判斷。",
+    "rival": "較高票種可能主要承接原本就會買高價票的旅客。若同期需求轉強，各票種都可能漲價，即使平均票價上升，也可能高估新票制的貢獻。",
+    "expected": "在相同航線、出發期間與提前訂位天數下，原購較低票價的旅客改買較高票種，實付票款增加。若載客率大致持平，每可用座位英里的客運收入也應提高。",
+    "alternative": "較高票種的銷售主要來自原高價票客群，原低價票客群的實付票款變化有限。若各票種普遍漲價，或單位客運收入的增幅主要來自載客率上升，則應優先檢視需求變化。",
+    "check": "以公司 2025 年 4 月 28 日公告（E1）為起點。片段僅列出票種名稱，實施日待確認。可查公司公開財報、營運統計及法說資料，核對公告後一年內實施期間與上年同期的客運收入、可用座位英里及載客率，並查公司是否揭露原票種客群的付費升級比例與實付價差。現有資料缺少同口徑數值。若公開資料僅有全公司總額，只能判斷單位收入變化，無法確認升級貢獻或推算損益。"
+  },
+  "card": {
+    "question": "公告後一年內，Southwest Airlines 的 Choice、Choice Preferred 與 Choice Extra 是否讓原本會買較低票價的旅客願意加價，並在相近航線與運能下提高每可用座位英里的客運收入？",
+    "mechanism": "若不同票種的權益對旅客有不同價值，部分旅客會付費升級。只要增加的票款足以抵銷因新票制流失的訂位收入，相同運能就能產生更多客運收入，支持新票制改善定價能力的判斷。",
+    "rival": "較高票種可能主要承接原本就會買高價票的旅客。若同期需求轉強，各票種都可能漲價，即使平均票價上升，也可能高估新票制的貢獻。",
+    "expected": "在相同航線、出發期間與提前訂位天數下，原購較低票價的旅客改買較高票種，實付票款增加。若載客率大致持平，每可用座位英里的客運收入也應提高。",
+    "alternative": "較高票種的銷售主要來自原高價票客群，原低價票客群的實付票款變化有限。若各票種普遍漲價，或單位客運收入的增幅主要來自載客率上升，則應優先檢視需求變化。",
+    "check": "以公司 2025 年 4 月 28 日公告（E1）為起點。片段僅列出票種名稱，實施日待確認。可查公司公開財報、營運統計及法說資料，核對公告後一年內實施期間與上年同期的客運收入、可用座位英里及載客率，並查公司是否揭露原票種客群的付費升級比例與實付價差。現有資料缺少同口徑數值。若公開資料僅有全公司總額，只能判斷單位收入變化，無法確認升級貢獻或推算損益。"
+  },
+  "elapsed_seconds": 15.372,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13880,
+      "cached_input_tokens": 0,
+      "output_tokens": 513
+    }
+  ],
+  "session_hashes": [
+    "99f0101a8c6a27b4fe9540e802a07a33f20253ca828a31f6662c729ebc1a9652"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V04_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

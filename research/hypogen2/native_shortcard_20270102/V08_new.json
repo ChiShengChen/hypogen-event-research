@@ -1,0 +1,163 @@
+{
+  "id": "V08",
+  "arm": "new",
+  "packet": {
+    "event_text": "General Mills Reports Fiscal 2026 First-quarter Results and Reaffirms Full-year Outlook",
+    "target": "General Mills",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net sales of $4.5 billion decreased 7 percent",
+        "source": "https://investors.generalmills.com/press-releases/press-release-details/2025/General-Mills-Reports-Fiscal-2026-First-quarter-Results-and-Reaffirms-Full-year-Outlook/",
+        "published_at": "2025-09-17T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "2026 財年第一季財報公告，標題載明重申全年展望",
+    "target": "General Mills",
+    "horizon": "自 2025 年 9 月 17 日公告起一年，以公告當時可得資訊為起點",
+    "summary": "General Mills 第一季合併淨銷售額為 45 億美元，下降 7%（E1）。影響後續獲利判斷的兩個未知，是可比業務的銷售降幅有多大，以及每一美元銷售保留的毛利是否下降。兩者可以同時發生。公司重申展望屬標題資訊，事前市場預期仍未知。",
+    "candidates": [
+      {
+        "stance": "可比業務的銷售壓力",
+        "axis": "volume",
+        "driver": "可比業務的銷量及淨售價／組合，以及合併範圍或匯率對報表銷售額的影響",
+        "metric": "公司整體有機淨銷售額年增率與已公布淨銷售額變動率的比較，單位為百分比",
+        "scope": "General Mills 合併整體，依公司當季有機銷售額定義調節",
+        "period": "2026 財年第一季對上年同期",
+        "source": "查 2025 年 9 月 17 日 General Mills 第一季財報新聞稿的淨銷售額調節表，核對比較期、有機定義、合併範圍及匯率項目。現有引文只含報表銷售額與降幅。",
+        "baseline": "先確認 E1 的下降 7% 是對上年同期，再以該降幅為比較線。有機口徑可用來估計可比業務表現，上年同期無法直接代表本季未發生業務變動時的銷售額。",
+        "question": "同一季、同一公司整體的有機淨銷售額年增率是否高於 −7%，使可比業務的銷售表現優於報表數字？",
+        "counter_question": "即使有機降幅較小，調節表能否區分銷量與淨售價／組合？提價可能抵銷部分銷量流失。",
+        "mechanism": "若報表降幅包含合併範圍縮小或匯率換算影響，將全部 7% 延伸為既有產品的需求降幅，會低估可比業務的銷售基期。",
+        "rival": "有機銷售也可能同幅或更快下降。即使報表與有機數字相近，範圍與匯率影響仍可能互相抵銷。",
+        "expected": "> −7%（2026 財年第一季公司整體有機淨銷售額年增率，依公告精度）",
+        "alternative": "≤ −7%（2026 財年第一季公司整體有機淨銷售額年增率，依公告精度）",
+        "update": "以較高的有機增速評估可比業務，另按調節項解釋報表落差。若有機增速仍為負，保留既有業務收縮的判斷。",
+        "alternative_update": "可比口徑未呈現較輕的銷售壓力，後續獲利估算須檢視銷量及淨售價／組合各自的貢獻。",
+        "profit_flip": "若有機銷量低於上年同期且每單位貢獻為正，淨售價、組合與成本改善帶來的利益須超過流失銷量的貢獻，才足以使可比業務營業利益高於同期。兩個銷售增速之差無法量出這個門檻。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "每美元銷售的毛利承壓",
+        "axis": "unit_cost",
+        "driver": "售價與銷售成本的相對變動，以及銷量下降時固定製造成本的分攤",
+        "metric": "合併報表毛利率年變動，單位為百分點。各期以淨銷售額減銷售成本，再除以同期間淨銷售額",
+        "scope": "General Mills 合併整體，兩期均採報表口徑",
+        "period": "2026 財年第一季對上年同期",
+        "source": "查同日 General Mills 第一季財報新聞稿所附合併損益表，核對兩期淨銷售額與銷售成本的期間及單位。E1 未提供兩期成本，亦未提供上年同期精確銷售額。",
+        "baseline": "以去年同期毛利率套用本季實際銷售額，估算毛利率持平時的本季毛利，藉此拆出銷售額下降以外的毛利變動。",
+        "question": "依兩期合併損益表計算，第一季每一美元淨銷售額所保留的毛利是否較上年同期減少？",
+        "counter_question": "若毛利率下降，較低毛利產品占比上升也能造成相同結果。合併數字能否區分產品組合、投入成本與固定成本分攤？",
+        "mechanism": "若成本上升或銷量下降使每單位分攤的製造費用增加，而淨售價未能抵銷，每美元銷售的毛利便會減少。",
+        "rival": "產品或業務組合變動也會改變毛利率，且可與成本壓力並存。合併損益表只能辨認淨效果。",
+        "expected": "< 0 個百分點（2026 財年第一季合併報表毛利率較上年同期的變動）",
+        "alternative": "≥ 0 個百分點（2026 財年第一季合併報表毛利率較上年同期的變動）",
+        "update": "本季毛利低於毛利率持平基準，估算全年毛利時須同時考量銷售基期與毛利率壓力。",
+        "alternative_update": "本季毛利達到或高於毛利率持平基準。要判斷毛利總額能否維持上年水準，仍須檢驗毛利率改善幅度。",
+        "profit_flip": "設兩期淨銷售額為 S₁、S₀，毛利率為 m₁、m₀。相對毛利率持平基準，毛利差為 S₁ ×（m₁ − m₀）。要使毛利總額高於上年同期，須滿足 m₁ > m₀ × S₀／S₁。以公布降幅 7% 粗估，門檻約為上年同期毛利率除以 0.93，精算須用兩期報表金額。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 僅揭露淨銷售額及降幅。比較期、有機調節、價量拆分及兩期銷售成本均待核對公告全文。若缺分項，應保留歸因未知。",
+      "若公告只合併揭露淨售價與產品組合，便無法單獨估計提價效果。合併毛利率也無法還原個別產品的單位成本或貢獻。",
+      "全年指引的指標、區間、前次指引與事前市場共識均缺，無法量化重申展望所隱含的後續季度要求或預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "同一季、同一公司整體的有機淨銷售額年增率是否高於 −7%，使可比業務的銷售表現優於報表數字？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "依兩期合併損益表計算，第一季每一美元淨銷售額所保留的毛利是否較上年同期減少？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "General Mills",
+    "horizon": "公告後一年",
+    "event_type": "2026 財年第一季財報公告，標題載明重申全年展望",
+    "summary": "General Mills 第一季合併淨銷售額為 45 億美元，下降 7%（E1）。影響後續獲利判斷的兩個未知，是可比業務的銷售降幅有多大，以及每一美元銷售保留的毛利是否下降。兩者可以同時發生。公司重申展望屬標題資訊，事前市場預期仍未知。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅揭露淨銷售額及降幅。比較期、有機調節、價量拆分及兩期銷售成本均待核對公告全文。若缺分項，應保留歸因未知。",
+      "若公告只合併揭露淨售價與產品組合，便無法單獨估計提價效果。合併毛利率也無法還原個別產品的單位成本或貢獻。",
+      "全年指引的指標、區間、前次指引與事前市場共識均缺，無法量化重申展望所隱含的後續季度要求或預期差。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 45.005,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16053,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1971
+    }
+  ],
+  "session_hashes": [
+    "157e7faeb646513ab41c1e3b14a61c68ec2852477ac46dcdd164a0a2769cf157"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V08_new",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

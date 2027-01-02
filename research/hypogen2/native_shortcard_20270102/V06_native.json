@@ -1,0 +1,82 @@
+{
+  "id": "V06",
+  "arm": "native",
+  "packet": {
+    "event_text": "Hasbro Reports First Quarter 2025 Financial Results",
+    "target": "Hasbro",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Hasbro, Inc. first quarter revenue increased 17% driven by 46% growth in the Wizards and Digital Gaming segment.",
+        "source": "https://investor.hasbro.com/news-releases/news-release-details/hasbro-reports-first-quarter-2025-financial-results",
+        "published_at": "2025-04-24T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.hasbro.com/news-releases/news-release-details/hasbro-reports-first-quarter-2025-financial-results",
+        "metric_label": "營收",
+        "excerpt": "first quarter revenue increased 17% driven by 46% growth in the Wizards and Digital Gaming segment",
+        "published_at": "2025-04-24T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Hasbro 於 2025 年 4 月 24 日公告，第一季集團營收年增 17%，主要由營收年增 46% 的 Wizards and Digital Gaming 部門帶動。公告後一年內的財報，能否顯示該部門持續為集團帶來新增營收，足以將其視為經常性的成長來源？",
+    "mechanism": "若既有產品在新作上市後仍能吸引玩家持續購買，部門營收就能在不同季度累積增量。此機制成立時，即使後續增速低於 46%，對集團營收仍可有持續貢獻。",
+    "rival": "若發售或出貨時程將原應在後續季度實現的營收集中到第一季，單季增幅便會高估需求改善程度。此時，營運預測對發售檔期的依賴較高。",
+    "expected": "後續多季的部門營收均高於上年同期，第一季以外的季度合計也有正增量，且公司揭露既有產品持續銷售。這些結果支持將部門成長納入集團營運基準。",
+    "alternative": "若後續季度的部門營收年減，抵銷第一季部分或全部增量，且公司揭露對應的發售或出貨時程差異，則應按檔期估計營收。僅見年增率放緩，仍不足以判定需求提前。",
+    "check": "以 E1 的 Hasbro 第一季財報新聞稿為起點，查核公告後一年內公開的 Hasbro 季度及年度財報、部門營收表與業績說明。逐季計算部門及集團營收較上年同期的金額差，分別加總第一季以外各季的增量，再用集團增量減去部門增量，辨別其他業務的影響。將結果與公司揭露的產品銷售及檔期變動對照。E1 僅提供兩項增幅，缺少可配對金額、後續季度及產品資料，目前無法判定哪一機制成立。"
+  },
+  "card": {
+    "question": "Hasbro 於 2025 年 4 月 24 日公告，第一季集團營收年增 17%，主要由營收年增 46% 的 Wizards and Digital Gaming 部門帶動。公告後一年內的財報，能否顯示該部門持續為集團帶來新增營收，足以將其視為經常性的成長來源？",
+    "mechanism": "若既有產品在新作上市後仍能吸引玩家持續購買，部門營收就能在不同季度累積增量。此機制成立時，即使後續增速低於 46%，對集團營收仍可有持續貢獻。",
+    "rival": "若發售或出貨時程將原應在後續季度實現的營收集中到第一季，單季增幅便會高估需求改善程度。此時，營運預測對發售檔期的依賴較高。",
+    "expected": "後續多季的部門營收均高於上年同期，第一季以外的季度合計也有正增量，且公司揭露既有產品持續銷售。這些結果支持將部門成長納入集團營運基準。",
+    "alternative": "若後續季度的部門營收年減，抵銷第一季部分或全部增量，且公司揭露對應的發售或出貨時程差異，則應按檔期估計營收。僅見年增率放緩，仍不足以判定需求提前。",
+    "check": "以 E1 的 Hasbro 第一季財報新聞稿為起點，查核公告後一年內公開的 Hasbro 季度及年度財報、部門營收表與業績說明。逐季計算部門及集團營收較上年同期的金額差，分別加總第一季以外各季的增量，再用集團增量減去部門增量，辨別其他業務的影響。將結果與公司揭露的產品銷售及檔期變動對照。E1 僅提供兩項增幅，缺少可配對金額、後續季度及產品資料，目前無法判定哪一機制成立。"
+  },
+  "elapsed_seconds": 15.932,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13972,
+      "cached_input_tokens": 0,
+      "output_tokens": 540
+    }
+  ],
+  "session_hashes": [
+    "54a2e346863fdc2984c6bf54021d2c7a77bc45ffe492bd7904094ebc51dfd0c5"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V06_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

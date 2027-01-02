@@ -1,0 +1,212 @@
+{
+  "id": "V04",
+  "arm": "new",
+  "packet": {
+    "event_text": "SOUTHWEST AIRLINES ANNOUNCES REIMAGINED FARE PRODUCTS, NEW BENEFITS FOR RAPID REWARDS CREDIT CARDMEMBERS AND TIER MEMBER CUSTOMERS",
+    "target": "Southwest Airlines",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The new fare products, Choice Extra, Choice Preferred, and Choice",
+        "source": "https://investors.southwest.com/news-events/press-releases/detail/1868/southwest-airlines-announces-reimagined-fare-products-new-benefits-for-rapid-rewards-credit-cardmembers-and-tier-member-customers",
+        "published_at": "2025-04-28T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "票價產品改版及會員權益調整公告",
+    "target": "Southwest Airlines",
+    "horizon": "2025-04-28 公告後一年，至 2026-04-28",
+    "summary": "E1 僅列出 Choice Extra、Choice Preferred 與 Choice 三個票種名稱。影響客運收入的兩個關鍵未知，是原本被替換的票種已包含哪些權益，以及持卡人或分級會員能否透過較低票種取得相同權益。兩者都會改變旅客加價選票的理由。現有片段不足以判定實收票價、升等人數或利潤變化。",
+    "candidates": [
+      {
+        "stance": "票價分級是否新增加價理由",
+        "axis": "mix",
+        "driver": "把原低階票種已含的權益移至較高票種，可能使重視該權益的旅客多付票款。",
+        "metric": "可配對的原低階票種內含權益中，改版後一般旅客須選較高票種才能取得的項數",
+        "scope": "Southwest 一般旅客，限新舊規則均適用的航線、搭乘日期條件及可配對票種，排除持卡或會籍另給的權益。",
+        "period": "比較改版生效前最後一版與公告後一年內首版生效規則，須區分開票日與搭乘日。",
+        "source": "查 Southwest 投資人關係網站 2025-04-28 該則新聞稿全文的新舊票種對照與生效條款。若只列新制，便無法由該次查核計數。",
+        "baseline": "以生效前原低階票種的內含權益作規則基準。估算利潤另需假設無改版時，同一批旅客在原票種的選購分布。",
+        "question": "若公告可配對新舊票種，原低階票種的哪些內含權益在生效後須購買較高票種才能取得，共有幾項？",
+        "counter_question": "若旅客仍能在低階票種單買同一權益，或新版較高票種承接的是原有高階產品，還有多少項符合「須換票種」的定義？",
+        "mechanism": "若旅客為保留權益而選較高票種，Southwest 可能從該旅客收取較高票款。規則可辨認加價誘因，實際收入取決於成交選擇與價差。",
+        "rival": "既有高階旅客可能只是轉入對應的新票種。即使確有權益上移，原客轉入與新增升等仍可並存。",
+        "expected": "≥1 項，按上述範圍與兩版生效規則逐項配對。",
+        "alternative": "=0 項，按上述範圍與兩版生效規則完整配對。",
+        "update": "將保留原有權益所帶動的升等列入收入敏感度，升等人數仍待核。",
+        "alternative_update": "移除由原低階權益上移所帶動的升等假設。新增加的權益仍可能吸引旅客加價。",
+        "profit_flip": "相對延續舊制，若新增升等人次 × 每次實收票款差額，大於流失訂位的貢獻、被取代的單購貢獻及新增履約成本之和，此機制才提高利潤。權益項數無法代入升等人次。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      },
+      {
+        "stance": "會員權益是否取代付費升等",
+        "axis": "substitution",
+        "driver": "持卡或會籍若能在較低票種提供原須購買高階票種的同等權益，符合資格者可能降低購票支出。",
+        "metric": "相對舊制新增、且能讓合資格旅客在較低票種取得同等高階待遇的權益項數，按資格類別分列",
+        "scope": "同一持卡級別或同一會籍級別內比較，限相同航班適用條件、權益取得時點及保障程度。",
+        "period": "比較資格權益變更前最後一版與公告後一年內首版生效條款。",
+        "source": "查 Southwest 2025-04-28 該則新聞稿全文的持卡人與分級會員條款，逐類核對原待遇、新待遇、適用票種及生效時點。E1 片段僅提供票種名稱。",
+        "baseline": "原有持卡或會籍待遇已能取得的權益不列入新增替代項目。無事件下本來就會買高階票的合資格人數仍待估。",
+        "question": "若全文列明新舊待遇，對每一資格類別，有幾項新增權益讓旅客購買較低票種也能以相同條件取得高階待遇？",
+        "counter_question": "條款是否只給較晚的選擇權、須視供應情況，或延續原有待遇，使表面重疊的權益無法視為新增的同等替代？",
+        "mechanism": "若原會購買高階票的合資格旅客改買低階票，航空公司可能少收票款。若權益促成原會流失的訂位，也可能增加留客貢獻。",
+        "rival": "待遇相同仍可能同時出現降買與留客。資格條款能辨認誰有替代選項，無法區分哪些人原本會升等、留下或離開。",
+        "expected": "≥1 項，對同一資格類別按上述期間及同等待遇口徑計算。",
+        "alternative": "=0 項，對同一資格類別按上述期間及同等待遇口徑完整核對。",
+        "update": "將該類別原高階票客的降買列入票款敏感度，並另估留客效果。",
+        "alternative_update": "降低該類別因新增同等待遇而降買的疑慮，部分重疊待遇的影響仍待核。",
+        "profit_flip": "相對延續舊待遇，若新增留客貢獻大於降買人次 × 每次少收票款加上新增履約成本，會員待遇才提高利潤。未有合約證據前，試算不計發卡方付款。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "medium"
+      }
+    ],
+    "gaps": [
+      "尚未核對新聞稿全文。實際生效日期、新舊票種對應、會員資格限制或原待遇任一項缺漏，相關項數即列未知，不能記為零。",
+      "判定整體淨增量，需觀察同一客群、航線及期間的新舊票種合計訂位、實收票款與履約成本，並以需求走勢可比且未受改版影響的群體估算無事件結果。輸入未提供這些分項或對照，無法拆出原客轉入、升等與留客。",
+      "缺少可配對的成交價差、權益使用成本，以及發卡方是否向 Southwest 付款、付款條件與期間。無法據此量化獲利。",
+      "缺少同口徑事前市場共識及估值基準，無法判定預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [
+      {
+        "stance": "票價分級是否新增加價理由",
+        "axis": "mix",
+        "driver": "把原低階票種已含的權益移至較高票種，可能使重視該權益的旅客多付票款。",
+        "metric": "可配對的原低階票種內含權益中，改版後一般旅客須選較高票種才能取得的項數",
+        "scope": "Southwest 一般旅客，限新舊規則均適用的航線、搭乘日期條件及可配對票種，排除持卡或會籍另給的權益。",
+        "period": "比較改版生效前最後一版與公告後一年內首版生效規則，須區分開票日與搭乘日。",
+        "source": "查 Southwest 投資人關係網站 2025-04-28 該則新聞稿全文的新舊票種對照與生效條款。若只列新制，便無法由該次查核計數。",
+        "baseline": "以生效前原低階票種的內含權益作規則基準。估算利潤另需假設無改版時，同一批旅客在原票種的選購分布。",
+        "question": "若公告可配對新舊票種，原低階票種的哪些內含權益在生效後須購買較高票種才能取得，共有幾項？",
+        "counter_question": "若旅客仍能在低階票種單買同一權益，或新版較高票種承接的是原有高階產品，還有多少項符合「須換票種」的定義？",
+        "mechanism": "若旅客為保留權益而選較高票種，Southwest 可能從該旅客收取較高票款。規則可辨認加價誘因，實際收入取決於成交選擇與價差。",
+        "rival": "既有高階旅客可能只是轉入對應的新票種。即使確有權益上移，原客轉入與新增升等仍可並存。",
+        "expected": "≥1 項，按上述範圍與兩版生效規則逐項配對。",
+        "alternative": "=0 項，按上述範圍與兩版生效規則完整配對。",
+        "update": "將保留原有權益所帶動的升等列入收入敏感度，升等人數仍待核。",
+        "alternative_update": "移除由原低階權益上移所帶動的升等假設。新增加的權益仍可能吸引旅客加價。",
+        "profit_flip": "相對延續舊制，若新增升等人次 × 每次實收票款差額，大於流失訂位的貢獻、被取代的單購貢獻及新增履約成本之和，此機制才提高利潤。權益項數無法代入升等人次。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "加價或提高價格"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：加價或提高價格。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若全文列明新舊待遇，對每一資格類別，有幾項新增權益讓旅客購買較低票種也能以相同條件取得高階待遇？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Southwest Airlines",
+    "horizon": "公告後一年",
+    "event_type": "票價產品改版及會員權益調整公告",
+    "summary": "E1 僅列出 Choice Extra、Choice Preferred 與 Choice 三個票種名稱。影響客運收入的兩個關鍵未知，是原本被替換的票種已包含哪些權益，以及持卡人或分級會員能否透過較低票種取得相同權益。兩者都會改變旅客加價選票的理由。現有片段不足以判定實收票價、升等人數或利潤變化。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "尚未核對新聞稿全文。實際生效日期、新舊票種對應、會員資格限制或原待遇任一項缺漏，相關項數即列未知，不能記為零。",
+      "判定整體淨增量，需觀察同一客群、航線及期間的新舊票種合計訂位、實收票款與履約成本，並以需求走勢可比且未受改版影響的群體估算無事件結果。輸入未提供這些分項或對照，無法拆出原客轉入、升等與留客。",
+      "缺少可配對的成交價差、權益使用成本，以及發卡方是否向 Southwest 付款、付款條件與期間。無法據此量化獲利。",
+      "缺少同口徑事前市場共識及估值基準，無法判定預期差。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "若公告可配對新舊票種，原低階票種的哪些內含權益在生效後須購買較高票種才能取得，共有幾項？",
+    "mechanism": "若旅客為保留權益而選較高票種，Southwest 可能從該旅客收取較高票款。規則可辨認加價誘因，實際收入取決於成交選擇與價差。",
+    "rival": "既有高階旅客可能只是轉入對應的新票種。即使確有權益上移，原客轉入與新增升等仍可並存。",
+    "expected": "≥1 項，按上述範圍與兩版生效規則逐項配對。",
+    "alternative": "=0 項，按上述範圍與兩版生效規則完整配對。",
+    "check": "Southwest 一般旅客，限新舊規則均適用的航線、搭乘日期條件及可配對票種，排除持卡或會籍另給的權益。／可配對的原低階票種內含權益中，改版後一般旅客須選較高票種才能取得的項數；查 Southwest 投資人關係網站 2025-04-28 該則新聞稿全文的新舊票種對照與生效條款。若只列新制，便無法由該次查核計數。；比較改版生效前最後一版與公告後一年內首版生效規則，須區分開票日與搭乘日。"
+  },
+  "elapsed_seconds": 42.946,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16075,
+      "cached_input_tokens": 13568,
+      "output_tokens": 1883
+    }
+  ],
+  "session_hashes": [
+    "adb6c0cd65ed18b54978f376227d393fa1e1d8e67cc11b85f599a135a38f4007"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V04_new",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}
