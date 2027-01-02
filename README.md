@@ -1554,4 +1554,6 @@ python -m benchmarks.earnings_execution --phase holdout
 | `research_app/examples/`、`web/` | 真實歷史事件及瀏覽器工作台 |
 | `benchmarks/`、`docs/` | Astra 比較腳本、架構 PDF 與評分紀錄 |
 
-本機執行產物寫入 `output/`。\n\n[2026-12-21 研究證據週報](docs/research-weekly/2026-12-21.md) · [週報索引](docs/research-weekly/README.md)。R6–R10 盲評與 R11 截止後補記。\n
+本機執行產物寫入 `output/`。
+
+[2026-12-21 研究證據週報](docs/research-weekly/2026-12-21.md) · [週報索引](docs/research-weekly/README.md)。R6–R10 盲評與 R11 截止後補記。
