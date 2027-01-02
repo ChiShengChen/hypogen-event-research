@@ -5,11 +5,15 @@ from pathlib import Path
 from unittest.mock import patch
 
 from research.verification_v21 import replay as frozen
+from research_app import evidence_repair
 from research_app.evidence_repair import configure
 from research.quality_cost_v1.design import ARMS, events, client
 from research.quality_cost_v1.judge import load
 
 
+# Replay uses the historical terminology because it affects the token budget.
+# Keep live reports on the current accounting terminology.
+@patch.object(evidence_repair, "IMPLIED_COST_LABEL", "隱含營業費用")
 def evaluate():
     groups, cases, stops = {}, {}, Counter()
     unique, seen = Counter(), set()

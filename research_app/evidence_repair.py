@@ -86,6 +86,9 @@ def clarify(text):
                   r"\s*(\d+(?:\.\d+)?)(?=[）)]\s*[×*/÷／])", r"\1（\2）", text)
 
 
+IMPLIED_COST_LABEL = "隱含營業總成本及費用"
+
+
 def bridge(refs, sources):
     """Only derive the implied expense from an explicitly paired comparative baseline."""
     for ref in refs:
@@ -95,7 +98,7 @@ def bridge(refs, sources):
             with localcontext() as ctx:
                 ctx.prec = 80
                 cost = Decimal(m[2]) - Decimal(m[3])
-            return f"。依 {ref} 核算{m[1]}隱含營業總成本及費用（合併營收減營業利益） {m[2]}－（{m[3]}）＝{cost:f}。"
+            return f"。依 {ref} 核算{m[1]}{IMPLIED_COST_LABEL}（合併營收減營業利益） {m[2]}－（{m[3]}）＝{cost:f}。"
     return ""
 
 

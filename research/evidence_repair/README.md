@@ -66,3 +66,7 @@ V7 觀望卡原先用第一季資料檢查成本，但第二季營收門檻 14,0
 python -m research.evidence_repair.replay
 python -m pytest -q tests/test_evidence_repair.py tests/test_evidence_verification.py tests/test_competing.py
 ```
+
+## 封存重播的版本差異
+
+原始重播使用「隱含營業費用」。目前線上報告使用「隱含營業總成本及費用」，離線比對相差 12 個 token。兩次均為 286 張、62 → 67 張通過。獨立執行的 replay.evaluate() 固定原始名稱，仍逐案比對原封存 results.json，未修改原始評分或預期值。
