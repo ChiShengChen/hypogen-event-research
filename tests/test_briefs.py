@@ -78,12 +78,16 @@ def test_a_brief_is_written_in_the_background_and_saved(store, site):
 
 def test_what_leads_nowhere_is_listed_and_the_text_is_left_alone(store):
     got = made(store, Web())
-    assert got["doubts"] == {"no_source": ["E9"], "not_searched": ["E2"]}
+    assert got["doubts"] == {"no_source": ["E9"], "not_searched": ["E2"],
+                             "source_verification": "available", "source_verification_reason": None}
     page = got["markdown"]
     assert page.startswith(ANSWER["brief"] + "\n\n## 資料來源\n\n- [E1] https://www.news.test/a/?utm_source=x（2026-12-01）\n- [E2] https://made.up.test/b（日期不明）")
     assert "- 引用了，但沒有列出來源：E9\n" in page and "請先打開確認：E2\n" in page and "https://news.test/report.pdf　第三季財報" in page
     # A tool that reports no address at all proves nothing about the sources.
-    assert made(store, Web(trace=()))["doubts"]["not_searched"] == []
+    unverified = made(store, Web(trace=()))
+    assert unverified["doubts"]["not_searched"] == []
+    assert unverified["doubts"]["source_verification"] == "unavailable"
+    assert "空清單不代表已通過" in unverified["markdown"]
 
 
 def test_a_careless_source_does_not_cost_the_brief(store):
@@ -111,6 +115,27 @@ def test_an_american_company_without_access_to_the_sec_still_gets_a_brief(store,
 def test_a_failure_is_saved_with_its_reason(store, error, words):
     got = made(store, Web(error=error))
     assert got["status"] == "failed" and words in got["error"] and "secret" not in got["error"] and "brief" not in got and got["title"] == EVENT["text"]
+
+
+def test_a_failed_execution_is_readable_and_does_not_trigger_follow_up(store, monkeypatch):
+    receipt = {"schema_version": 1, "status": "failed", "answer_present": False, "final_output": None,
+               "failure": {"category": "read_only_filesystem", "message": "Codex CLI 初始化遇到唯讀檔案系統。"}}
+    followed = []
+    monkeypatch.setattr(briefs, "follow_up", lambda *args: followed.append(args))
+    got = made(store, Web(error=AdapterError(receipt["failure"]["message"], execution=receipt)))
+    assert got["status"] == "failed" and got["execution"] == receipt
+    assert "brief" not in got and "markdown" not in got and not followed
+    assert briefs.read(Store(store.path), got["id"]) == got
+    assert briefs.markdown({"execution": receipt}) == ""
+
+
+def test_old_saved_sources_are_unverified_until_trace_coverage_is_explicit():
+    answer = ANSWER | {"official": [], "doubts": {"no_source": [], "not_searched": []}}
+    assert briefs.SOURCE_UNVERIFIED in briefs.markdown(answer)
+    assert briefs.SOURCE_UNVERIFIED not in briefs.markdown(answer | {"sources": []})
+    assert briefs.SOURCE_UNVERIFIED not in briefs.markdown(answer | {
+        "doubts": answer["doubts"] | {"source_verification": "available"},
+    })
 
 
 def test_the_same_request_is_not_written_twice_at_once(store):
@@ -156,7 +181,9 @@ def test_the_twelve_tested_answers_pass_through_the_product(store):
     for name in json.loads((TEST / "direct_files.json").read_text()).values():
         answer = json.loads((TEST / "responses" / f"{name}.json").read_text(encoding="utf-8"))
         got = made(store, Web(answer, [row["url"] for row in answer["sources"]]))
-        assert got["status"] == "done" and got["doubts"] == {"no_source": [], "not_searched": []} and got["title"].strip("# ")
+        assert got["status"] == "done" and got["doubts"] == {
+            "no_source": [], "not_searched": [], "source_verification": "available", "source_verification_reason": None,
+        } and got["title"].strip("# ")
     assert len(briefs.listing(store, 500)) == 12
 
 

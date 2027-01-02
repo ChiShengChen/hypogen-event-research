@@ -1,0 +1,539 @@
+{
+  "kind": "historical_regression",
+  "baseline_commit": "fc4fe52e2427b8c08141d40f479734c0003e26c5",
+  "scope": "封存抽取結果與既有單位測試的確定性回歸；不是 native 新盲評。",
+  "model_calls": 0,
+  "web_searches": 0,
+  "boundary_values_are_synthetic": true,
+  "historical_fidelity_result_reestimated": false,
+  "historical_fidelity_result_preserved": "102/112",
+  "method": "before 的純函式從固定 baseline commit 以 AST 載入，after 直接呼叫目前程式；兩側使用相同人工指定數值及測試來源紀錄。",
+  "range_case": {
+    "source": "research/hypogen2/brief_checks/noted.json",
+    "id": "Y05-8",
+    "original_quote": "- **支持**：榮鼎單季淨利平均 6,000–8,000 萬元；2027 年股利不低於 1.9 億元；崑鼎營業外收入年化增加與表中相符。",
+    "original_branch": {
+      "op": ">=",
+      "value": 6000.0,
+      "effect": "supports"
+    },
+    "results": [
+      {
+        "value": 5999,
+        "unit": "萬元",
+        "before": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "none",
+          "display_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "none",
+          "display_status": "unsure",
+          "doubts": [
+            "原句有數值區間，單側門檻可能漏掉另一個界線，需核對原句"
+          ],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 0,
+            "unsure": 1
+          }
+        }
+      },
+      {
+        "value": 6000,
+        "unit": "萬元",
+        "before": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "unsure",
+          "doubts": [
+            "原句有數值區間，單側門檻可能漏掉另一個界線，需核對原句"
+          ],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 0,
+            "unsure": 1
+          }
+        }
+      },
+      {
+        "value": 8000,
+        "unit": "萬元",
+        "before": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "unsure",
+          "doubts": [
+            "原句有數值區間，單側門檻可能漏掉另一個界線，需核對原句"
+          ],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 0,
+            "unsure": 1
+          }
+        }
+      },
+      {
+        "value": 8001,
+        "unit": "萬元",
+        "before": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "unsure",
+          "doubts": [
+            "原句有數值區間，單側門檻可能漏掉另一個界線，需核對原句"
+          ],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 0,
+            "unsure": 1
+          }
+        }
+      },
+      {
+        "value": 9500,
+        "unit": "萬元",
+        "before": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained": true,
+          "retained_branches": 1,
+          "raw_status": "supports",
+          "display_status": "unsure",
+          "doubts": [
+            "原句有數值區間，單側門檻可能漏掉另一個界線，需核對原句"
+          ],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 0,
+            "unsure": 1
+          }
+        }
+      }
+    ]
+  },
+  "scale_cases": [
+    {
+      "case": "copied_2900_in_yiyuan_existing_test",
+      "value": 3.5,
+      "unit": "億元",
+      "before": {
+        "retained": true,
+        "retained_branches": 2,
+        "raw_status": "against",
+        "display_status": "against",
+        "doubts": [],
+        "counts": {
+          "supports": 0,
+          "against": 1,
+          "none": 0,
+          "unsure": 0
+        }
+      },
+      "after": {
+        "retained": true,
+        "retained_branches": 2,
+        "raw_status": "against",
+        "display_status": "unsure",
+        "doubts": [
+          "門檻數字沿用原句，但原句與查核單位的數值尺度不同，需核對原句"
+        ],
+        "counts": {
+          "supports": 0,
+          "against": 0,
+          "none": 0,
+          "unsure": 1
+        }
+      }
+    },
+    {
+      "case": "explicit_normalization_to_0_29_yiyuan",
+      "value": 3.5,
+      "unit": "億元",
+      "before": {
+        "retained": false
+      },
+      "after": {
+        "retained": true,
+        "retained_branches": 1,
+        "raw_status": "none",
+        "display_status": "none",
+        "doubts": [],
+        "counts": {
+          "supports": 0,
+          "against": 0,
+          "none": 1,
+          "unsure": 0
+        }
+      }
+    },
+    {
+      "case": "unchanged_2900_wanyuan",
+      "value": 35000,
+      "unit": "萬元",
+      "before": {
+        "retained": true,
+        "retained_branches": 1,
+        "raw_status": "none",
+        "display_status": "none",
+        "doubts": [],
+        "counts": {
+          "supports": 0,
+          "against": 0,
+          "none": 1,
+          "unsure": 0
+        }
+      },
+      "after": {
+        "retained": true,
+        "retained_branches": 1,
+        "raw_status": "none",
+        "display_status": "none",
+        "doubts": [],
+        "counts": {
+          "supports": 0,
+          "against": 0,
+          "none": 1,
+          "unsure": 0
+        }
+      }
+    },
+    {
+      "case": "normalized_threshold_still_detects_below_bound",
+      "value": 0.28,
+      "unit": "億元",
+      "before": {
+        "retained": false
+      },
+      "after": {
+        "retained": true,
+        "retained_branches": 1,
+        "raw_status": "against",
+        "display_status": "against",
+        "doubts": [],
+        "counts": {
+          "supports": 0,
+          "against": 1,
+          "none": 0,
+          "unsure": 0
+        }
+      }
+    }
+  ],
+  "missing_trace_case": {
+    "before": {
+      "retained": true,
+      "retained_branches": 1,
+      "raw_status": "against",
+      "display_status": "against",
+      "doubts": [],
+      "counts": {
+        "supports": 0,
+        "against": 1,
+        "none": 0,
+        "unsure": 0
+      }
+    },
+    "after": {
+      "retained": true,
+      "retained_branches": 1,
+      "raw_status": "against",
+      "display_status": "unsure",
+      "doubts": [
+        "缺少可核對搜尋紀錄"
+      ],
+      "counts": {
+        "supports": 0,
+        "against": 0,
+        "none": 0,
+        "unsure": 1
+      }
+    }
+  },
+  "historical_flags": {
+    "checked": 112,
+    "range_only_ids": [
+      "Y01-1",
+      "Y04-4",
+      "Y05-1",
+      "Y05-8"
+    ],
+    "unit_only_ids": [],
+    "combined_ids": [
+      "Y01-1",
+      "Y04-4",
+      "Y05-1",
+      "Y05-8"
+    ],
+    "unit_guard_added_flags": 0,
+    "interpretation": "這些是保守待核對標記，不是新增錯誤真值或重估語義忠實度。"
+  },
+  "validation": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_brief_checks.py tests/test_briefs.py",
+    "passed": 114,
+    "warnings": 2
+  },
+  "limits": [
+    "保留原門檻與原比較結果，對外以疑義歸待確認；不自動補成區間 AND。",
+    "僅對明確同名單位與尺度作可追溯換算，不換匯、不推測隱含表頭。",
+    "日期錯誤、複合條件與漏查核點仍待另行驗證；未重測原 102/112。"
+  ],
+  "compound_conversion_regression": {
+    "before_version": "本分支新增單位換算、尚未排除複合金額尾段的工作版本；此處 before 不是原始 baseline commit。",
+    "method": "修改前實際執行並保存結果，修改後用相同人工指定輸入重跑 _kept → _settled → tally；沒有模型或搜尋呼叫。",
+    "actual_value": 1.0,
+    "unit": "億元",
+    "fix": "保守排除緊接另一尺度之後的換算尾段，涵蓋空白與零連接；不解析或改寫完整複合金額。",
+    "results": [
+      {
+        "quote": "營收 ≥1億2,900萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.2
+          ],
+          "raw_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        }
+      },
+      {
+        "quote": "營收 ≥1 億 2,900 萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.2
+          ],
+          "raw_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        }
+      },
+      {
+        "quote": "營收 ≥一億 2,900 萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.2
+          ],
+          "raw_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        }
+      },
+      {
+        "quote": "營收 ≥1億零2,900萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.2
+          ],
+          "raw_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        }
+      },
+      {
+        "quote": "營收 ≥1兆2億2,900萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.2
+          ],
+          "raw_status": "none",
+          "doubts": [],
+          "counts": {
+            "supports": 0,
+            "against": 0,
+            "none": 1,
+            "unsure": 0
+          }
+        }
+      },
+      {
+        "quote": "營收 ≥2,900萬元才支持假說",
+        "before": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        },
+        "after": {
+          "retained_thresholds": [
+            0.29,
+            0.2
+          ],
+          "raw_status": "supports",
+          "doubts": [],
+          "counts": {
+            "supports": 1,
+            "against": 0,
+            "none": 0,
+            "unsure": 0
+          }
+        }
+      }
+    ]
+  }
+}

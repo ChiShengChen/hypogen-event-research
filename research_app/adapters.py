@@ -1,4 +1,5 @@
 from copy import copy
+import errno
 import json
 import os
 import subprocess
@@ -8,7 +9,7 @@ from tempfile import TemporaryDirectory
 import httpx
 from pydantic import ValidationError
 
-from . import token_efficiency, evidence_verification, evidence_repair
+from . import codex_receipts, token_efficiency, evidence_verification, evidence_repair
 from .business_linkage import (
     BusinessLinkageGeneration, LinkedAnswer, LinkedHypotheses, RankedBusinessLinkageGeneration, linkage_fields,
 )
@@ -24,7 +25,9 @@ EARNINGS_DRIVER_VERSION = 4
 
 
 class AdapterError(Exception):
-    pass
+    def __init__(self, message, *, execution=None):
+        super().__init__(message)
+        self.execution = execution
 
 
 class Fixture:
@@ -484,11 +487,16 @@ class Codex(ModelAdapter):
         )
 
     def _call(self, schema, instruction, data, *, search=False):
-        prompt = self._prompt(instruction, data, search=search)
-        timeout = self.call_timeout or (120 if search else 90)
-        if self.call_timeout is None:
-            timeout = _timeout(schema, timeout)
+        tracked = hasattr(self, "call_receipts")
+        events, malformed, version, returncode, present = [], 0, None, None, None
+        problem, error, cause = None, None, None
         try:
+            prompt = self._prompt(instruction, data, search=search)
+            timeout = self.call_timeout or (120 if search else 90)
+            if self.call_timeout is None:
+                timeout = _timeout(schema, timeout)
+            if tracked:
+                version = codex_receipts.cli_version()
             with TemporaryDirectory(prefix="research-codex-") as directory:
                 workdir = Path(directory)
                 schema_path = workdir / "schema.json"
@@ -506,7 +514,7 @@ class Codex(ModelAdapter):
                     "--disable", "shell_tool", "--disable", "multi_agent",
                     "--output-schema", str(schema_path), "--output-last-message", str(result_path),
                 ]
-                capture = search or self.audit or hasattr(self, "token_receipts")
+                capture = search or self.audit or hasattr(self, "token_receipts") or tracked
                 if capture:
                     command.append("--json")
                 if not search:
@@ -515,12 +523,21 @@ class Codex(ModelAdapter):
                     command += ["-c", f'model_reasoning_effort="{self.reasoning_effort}"']
                 if self.model:
                     command.extend(["--model", self.model])
-                result = subprocess.run(
-                    [*command, "-"], cwd=workdir, input=prompt, encoding="utf-8",
-                    capture_output=True, timeout=timeout,
-                )
-                events = [json.loads(line) for line in result.stdout.splitlines()
-                          if line.strip()] if capture else []
+                try:
+                    result = subprocess.run(
+                        [*command, "-"], cwd=workdir, input=prompt, encoding="utf-8",
+                        capture_output=True, timeout=timeout,
+                    )
+                    returncode = result.returncode
+                    if capture:
+                        events, malformed = codex_receipts.events(result.stdout)
+                except subprocess.TimeoutExpired as exc:
+                    events, malformed = codex_receipts.events(exc.stdout)
+                    raise
+                finally:
+                    # Inspect while the temporary directory still exists. Presence is
+                    # separate from schema validity so a bad answer is not retried.
+                    present = codex_receipts.answer_present(result_path, events, malformed)
                 if hasattr(self, "token_receipts"):
                     turns = [event.get("usage") for event in events if event.get("type") == "turn.completed"]
                     for usage in turns or [None]:
@@ -528,33 +545,62 @@ class Codex(ModelAdapter):
                 if self.audit:
                     self.audit(events)
                 if result.returncode:
-                    raise AdapterError(
-                        f"Codex CLI 執行失敗（結束碼 {result.returncode}）。請檢查 codex login status 與模型設定。"
-                    )
+                    problem = codex_receipts.exit_failure(getattr(result, "stderr", None))
+                    raise AdapterError(problem["message"])
                 items = [event["item"] for event in events
                          if event.get("type") == "item.completed"
-                         and event.get("item", {}).get("type") == "web_search"]
-                return schema.model_validate_json(result_path.read_text(encoding="utf-8")), items
+                         and isinstance(event.get("item"), dict)
+                         and event["item"].get("type") == "web_search"]
+                found = schema.model_validate_json(result_path.read_text(encoding="utf-8"))
+        except AdapterError as exc:
+            problem = problem or codex_receipts.failure("unexpected_error")
+            error, cause = AdapterError(problem["message"]), exc
         except subprocess.TimeoutExpired as exc:
-            if self.audit and exc.stdout:
-                output = exc.stdout.decode("utf-8", errors="replace")
-                events = []
-                for line in output.splitlines():
-                    try:
-                        events.append(json.loads(line))
-                    except json.JSONDecodeError:
-                        # The final event may have been interrupted mid-write.
-                        continue
+            if self.audit and events:
                 self.audit(events)
-            raise AdapterError("Codex CLI 請求逾時") from exc
+            problem, cause = codex_receipts.failure("timeout"), exc
         except FileNotFoundError as exc:
-            if exc.filename == "codex":
-                raise AdapterError("找不到本機 Codex CLI。請確認 codex 在 PATH 中。") from exc
-            raise AdapterError("Codex CLI 未產生回應檔") from exc
+            problem, cause = codex_receipts.failure("cli_not_found" if exc.filename == "codex" else "missing_output"), exc
         except OSError as exc:
-            raise AdapterError("無法啟動 Codex CLI 或讀寫其暫存檔") from exc
+            problem, cause = codex_receipts.failure("read_only_filesystem" if exc.errno == errno.EROFS else "io_error"), exc
         except ValueError as exc:
-            raise AdapterError("Codex CLI 回應無法解析或不符合資料結構") from exc
+            problem, cause = codex_receipts.failure("invalid_output"), exc
+        except Exception as exc:
+            problem, cause = codex_receipts.failure("unexpected_error"), exc
+        if problem and error is None:
+            error = AdapterError(problem["message"])
+        if tracked:
+            execution = codex_receipts.receipt(
+                requested_model=self.model, version=version, returncode=returncode,
+                rows=events, malformed=malformed, search=search, present=present,
+                final_output=found.model_dump(mode="json") if error is None else None, problem=problem,
+            )
+            self.call_receipts.append(execution)
+            if error is not None:
+                error.execution = execution
+            else:
+                # The opt-in receipt path returns only projected web fields, too.
+                items = [{"type": "web_search", "action": {k: v for k, v in action.items() if k != "result_urls"},
+                          "results": [{"url": url} for url in action.get("result_urls", [])]}
+                         for action in execution["web"]["actions"]]
+        if error is not None:
+            if cause is error:
+                raise error
+            raise error from cause
+        return found, items
+
+
+def with_call_receipts(adapter):
+    """Isolate one direct call's public receipts from shared adapters and raw audits."""
+    if not isinstance(adapter, Codex):
+        return adapter
+    scoped = copy(adapter)
+    scoped.identity = dict(adapter.identity)
+    scoped.call_receipts = []
+    scoped.audit = None
+    if hasattr(adapter, "token_receipts"):
+        scoped.token_receipts = []
+    return scoped
 
 
 class LinkedLive(BusinessLinkageGeneration, Live):
