@@ -9,6 +9,7 @@ import pytest
 
 from research.hypogen2.native_direct_audit import harness as h
 from research_app import adapters, briefs
+from research_app import product_revenue, tw_open_data
 
 
 FINAL = {"brief": "A synthetic unit-test final, not an observed native answer.", "sources": [], "unread": [], "searches": 0, "opens": 0}
@@ -389,3 +390,21 @@ def test_existing_study_without_code_freeze_cannot_produce_a_gate(manifest, tmp_
     result = h.summarize(output=output)
     assert result["status"] == "blocked_code_protocol" and result["native_completed"] == 12
     assert result["gate"] is result["material_errors"] is result["affected_cases"] is None
+
+
+@pytest.mark.parametrize("module", [tw_open_data, product_revenue])
+def test_source_reader_change_blocks_audit_and_resume(manifest, tmp_path, writes, monkeypatch, module):
+    """Changes in official-data readers can change the next model's input."""
+    output = tmp_path / "out"
+    generated(manifest, output)
+    h.put(output / "audits.json", audits_for(output))
+    assert h.summarize(output=output)["gate"]["decision"] == "stop_checker_expansion"
+    replacement = tmp_path / (module.__name__.split(".")[-1] + ".py")
+    replacement.write_text("# modified source reader\n", encoding="utf-8")
+    monkeypatch.setattr(module, "__file__", str(replacement))
+    summary = h.summarize(output=output)
+    assert summary["status"] == "blocked_code_protocol"
+    assert summary["gate"] is summary["material_errors"] is None
+    monkeypatch.setattr(h, "probe_native_runtime", lambda *args: pytest.fail("changed reader must block before runtime probe"))
+    with pytest.raises(h.AuditInputError, match="product_or_protocol_changed_since_run_started"):
+        h.run(manifest, output=output, probe=ready, adapter=adapters.Codex())
