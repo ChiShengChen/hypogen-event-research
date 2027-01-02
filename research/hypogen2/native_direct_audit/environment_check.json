@@ -1,0 +1,47 @@
+{
+  "record_type": "environment_diagnostic",
+  "date": "2026-12-28",
+  "timezone": "Asia/Taipei",
+  "base_commit": "fc4fe52e2427b8c08141d40f479734c0003e26c5",
+  "cli_version": "codex-cli 0.172.0-alpha.2",
+  "login_status": "chatgpt_logged_in",
+  "requested_model": "gpt-6.2-astra",
+  "attempts": [
+    {
+      "attempt": "standard_read_only",
+      "returncode": 1,
+      "observed_json_events": 0,
+      "answer_bytes": 0,
+      "failure_category": "read_only_filesystem",
+      "failure_stage": "app_server_initialization",
+      "usage": null,
+      "observed_model": null
+    },
+    {
+      "attempt": "writable_sqlite_and_log_dirs",
+      "returncode": 1,
+      "observed_json_events": 0,
+      "answer_bytes": 0,
+      "failure_category": "read_only_filesystem",
+      "failure_stage": "app_server_initialization",
+      "usage": null,
+      "observed_model": null
+    },
+    {
+      "attempt": "product_isolation_with_writable_sqlite_and_logs",
+      "returncode": 1,
+      "observed_json_events": 0,
+      "answer_bytes": 0,
+      "failure_category": "read_only_filesystem",
+      "failure_stage": "app_server_initialization",
+      "usage": null,
+      "observed_model": null
+    }
+  ],
+  "native_research_answers": 0,
+  "quality_metrics": null,
+  "notes": [
+    "These are startup diagnostics, not the twelve research cases.",
+    "No raw stderr, credentials, private reasoning, or private runtime logs are included."
+  ]
+}

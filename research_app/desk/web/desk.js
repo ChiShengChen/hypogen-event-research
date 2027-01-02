@@ -41,7 +41,162 @@ function cleanReaction(){
   $("reaction-save").disabled=true;
   $("reaction-save").onclick=null;
 }
+$("gap-file").onchange=()=>run(async()=>{
+  const file=$("gap-file").files[0];
+  if(!file||file.size>262144)throw Error("請選擇 256 KiB 以內的股鏡輸入");
+  const data=JSON.parse(await file.text());
+  if(!key)return;
+  $("gap-body").value=pretty(data.request||data);
+  $("gap-out").textContent="";
+});
+$("gap-body").oninput=()=>{$("gap-out").textContent=""};
+$("gap-run").onclick=()=>run(async()=>{
+  const raw=$("gap-body").value;
+  const input=JSON.parse(raw);
+  if(Array.isArray(input.filings) && Array.isArray(input.scenarios)){
+    const info=await api("hypogen/v12/scenarios",input);
+    if(!key||raw!==$("gap-body").value)return;
+    $("gap-out").textContent=["V12　下季營收期望 "+fmt(info.mean)+"，相對指引 "+fmt(info.gap)+"，高於指引機率 "+fmt(info.above*100,1)+"%。",...info.paths.map(x=>fmt(x.probability*100,1)+"%　"+fmt(x.sales)+"　"+x.reason)].join("\n");
+    return;
+  }
+  if(Array.isArray(input.scenarios) && Array.isArray(input.history)){
+    const info=await api("hypogen/v11/scenarios",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent="V11　下季營收期望 "+fmt(info.mean)+"，高於指引機率 "+fmt(info.above*100,0)+"%。本季營收為 100。";
+    for(const [p,a,b,route,reason] of info.scenarios){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=p+"%　"+route+"　營收 "+fmt(a+b)+"　核心 "+fmt(a)+"、其他 "+fmt(b);
+      const body=document.createElement("p");
+      body.textContent=reason;
+      item.append(title,body);
+      view.append(item);
+    }
+    return;
+  }
+  if(Array.isArray(input.firms) && input.as_of){
+    const info=await api("hypogen/v10/outlook",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out"), money=n=>fmt(n/100)+" 億元";
+    view.textContent=info.target+" · "+info.question+"　"+(info.measure||"");
+    for(const c of info.cards){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.name+"　原估 "+money(c.history.baseline)+(c.point_m!=null?
+        " → "+money(c.point_m):c.status==="watch"?"　間接受惠待驗證":"　資料不足以量化");
+      item.append(title);
+      const line=text=>{if(text){const p=document.createElement("p");p.textContent=text;item.append(p)}};
+      line(c.link);
+      line(c.basis);
+      if(c.point_m!=null)line("因子變化 "+fmt(c.driver_pct)+"%　事件影響 "+money(c.increment_m)+"。");
+      if(c.status==="watch")line("營收增加 1% 所需淨增額 "+money(c.hurdle_m)+"，實際受惠程度待驗證。");
+      if(c.expectation){
+        const e=c.expectation;
+        line("同季外部預估 "+money(e.published_m)+"，原先就差 "+money(e.preexisting_m)+
+          (e.gap_m==null?"":"，事件後差 "+money(e.gap_m))+"。尚不清楚外部預估已反映多少。");
+      }
+      if(c.market)line("截至 "+c.market.close+"，假設股價營收比固定，近二十日及五日相對股價反推 "+
+        money(c.market.implied_m)+"、"+money(c.market.alternate_m)+"。僅供敏感度分析。");
+      line(c.rival);
+      line(c.check);
+      view.append(item);
+    }
+    return;
+  }
+  if(input.factor && Array.isArray(input.candidates) && input.observed){
+    const info=await api("hypogen/v9/event",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · "+info.as_of+" 截止。"+info.convention;
+    if(!info.cards.length)view.textContent+=" "+info.text;
+    for(const c of info.cards){
+      const item=document.createElement("details"),title=document.createElement("summary");
+      const body=document.createElement("p"),lines=c.thesis.split("\n");
+      title.textContent=lines.slice(0,2).join("　");
+      body.textContent=lines.slice(2).join(" ");
+      item.append(title,body);
+      for(const r of c.transmission||[]){
+        const row=document.createElement("div");
+        row.textContent="影響 "+r.affected_pct+"%　"+c.metric+" "+[...new Set(r.range_m.map(x=>fmt(x/100)))].join(" 至 ")+" 億元";
+        item.append(row);
+      }
+      const sources=document.createElement("p");
+      sources.textContent="查證來源　"+[...new Set(Object.values(c.evidence).flat().map(r=>new URL(r.url).hostname))].join("、");
+      item.append(sources);
+      view.append(item);
+    }
+    return;
+  }
+  if(input.panel && input.driver){
+    const info=await api("hypogen/v8/event",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · 截至 "+info.as_of+"，比較 "+info.target+" 同季兩種情境。僅供研究。";
+    for(const c of info.cards){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.thesis;
+      const detail=document.createElement("p");
+      const unit=c.primary==="margin"?"%":c.primary==="revenue"?" 百萬元":c.details.unit;
+      detail.textContent=info.last_reported+" 已公告 "+c.details.account+" "+fmt(c.actual[c.primary])+unit+"。其他可能原因包括 "+c.rival+" 查證方式為 "+c.check;
+      item.append(title,detail);view.append(item);
+    }
+    for(const m of info.missing){
+      const p=document.createElement("p");
+      p.textContent=(m.actor||"待補資料")+" · "+m.reason;
+      view.append(p);
+    }
+    return;
+  }
+  if(input.question && Array.isArray(input.universe)){
+    const info=await api("hypogen/v7/open",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const view=$("gap-out");
+    view.textContent=info.question+" · "+info.candidates[0].as_of+" 截止，以下為情境試算，非查證結論";
+    for(const c of info.candidates){
+      const item=document.createElement("details"), title=document.createElement("summary");
+      title.textContent=c.name+" · "+c.target+" · 營收 "+fmt(c.point[0])+" 百萬 · EPS "+fmt(c.point[3])+" 元";
+      const detail=document.createElement("span");
+      detail.textContent="毛利率 "+fmt(c.point[1])+"%，營業利益 "+fmt(c.point[2])+" 百萬。已公告 "+c.months_seen+" 個月，尚需 "+fmt(c.remaining_m)+" 百萬。"+
+        (c.alternate_last_month_m==null?"":"依過去 "+c.completion_n+" 季末月比例推估 "+fmt(c.alternate_last_month_m)+" 百萬。")+
+        (c.checks[0]?.check||"")+" "+(c.worlds?.counterexample?.test||"");
+      item.append(title,detail);view.append(item);
+    }
+    return;
+  }
+  if(input.current && input.market){
+    const v=await api("hypogen/v6/news",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const t=v.payload, h=t.估值倍數變化與所需獲利變化百分比;
+    const words=[input.current.code+" → "+v.peer+"（待驗證）",t.假設路徑,t.注意,
+      "前案 "+(v.memory.join("、")||"尚無"),
+      "相對本益比 −5%、持平、+5% 時，所需獲利變化依序為 "+
+        ["-5","0","5"].map(k=>fmt(h[k])+"%").join("、"),
+      "固定相對倍數所需 EPS "+(t.固定相對倍數所需EPS==null?"缺少適用共識":fmt(t.固定相對倍數所需EPS,3)+" 元")];
+    $("gap-out").textContent=words.join("。");
+    return;
+  }
+  if(input.context){
+    const v=await api("hypogen/v5/news-gap",input);
+    if(!key||raw!==$("gap-body").value)return;
+    const side=n=>n===1?"跑贏":n===-1?"落後":"觀望";
+    const reason={agree:"兩者一致",cold:"歷史不足",keep:"不足以改判",veto:"撤銷方向",flip:"翻轉方向",add:"新增方向"};
+    $("gap-out").textContent=input.context.news.code+" · V5 "+side(v.direction)+"（"+reason[v.action]+"）。原生 "+side(v.raw)+"，規則 "+side(v.rule)+"。可比歷史 "+v.n+" 筆，收縮分數分別為 "+fmt(v.raw_score*100,3)+"% 和 "+fmt(v.rule_score*100,3)+"%。";
+    return;
+  }
+  const v4=input.news?await api("hypogen/v4/news-gap",input):null;
+  const m=v4?v4.v3:await api("hypogen/v3/news-gap",input), d=m.diagnostic, r=d.baseline;
+  if(!key||raw!==$("gap-body").value)return;
+  const context=v4?"V4 "+v4.label+" · "+({1:"跑贏",0:"觀望","-1":"落後"})[v4.direction]+
+    " ｜ 事件反應 "+fmt(v4.z)+" 倍日波動，法人淨買占比 "+(input.flow==null?"缺資料":fmt(100*input.flow)+"%")+
+    "，同業本益比溢價 "+(v4.premium==null?"缺資料":fmt(100*v4.premium)+"%")+"。"+v4.check+"　":"";
+  $("gap-out").textContent=context+r.code+" · "+r.fy+" 年 EPS 調整 "+fmt(100*r.revision)+
+    "%，事前相對走勢 "+fmt(100*r.runup)+"%，事件反應 "+fmt(100*r.reaction)+
+    "%，剩餘差距 "+fmt(100*r.gap)+"%（對數）。"+
+    " V3 暫判「"+m.label+"」，"+m.action+"，"+m.outlook+"。"+m.reason+"。"+m.check+
+    " V1 對照："+r.hypothesis+
+    " 修正與事件反應"+d.label+"。若全由相對本益比變化解釋，需變動 "+fmt(100*d.relative_pe_change)+"%。"+d.question;
+});
 function resetReaction(){
+  $("gap").open=false;$("gap-body").value=$("gap-file").value=$("gap-out").textContent="";
   $("reaction").open=false;$("reaction-input").value="";cleanReaction();
 }
 $("reaction-demo").onclick=()=>{

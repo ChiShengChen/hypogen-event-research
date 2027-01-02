@@ -1,0 +1,72 @@
+{
+  "id": "V08",
+  "arm": "native",
+  "packet": {
+    "event_text": "General Mills Reports Fiscal 2026 First-quarter Results and Reaffirms Full-year Outlook",
+    "target": "General Mills",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Net sales of $4.5 billion decreased 7 percent",
+        "source": "https://investors.generalmills.com/press-releases/press-release-details/2025/General-Mills-Reports-Fiscal-2026-First-quarter-Results-and-Reaffirms-Full-year-Outlook/",
+        "published_at": "2025-09-17T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "General Mills 2026 財年第一季淨銷售額為 45 億美元、年減 7%。公告後一年內的公開揭露，能否釐清這次下滑主要來自既有業務銷量走弱，還是合併範圍縮小？這會改變對公司是否需要優先恢復銷量的判斷。",
+    "mechanism": "假說是既有業務銷量下降。若在相同業務範圍內，公司售出的產品減少，銷量就會拖累淨銷售額。若此情形持續，恢復既有產品的銷量應是營運重點。",
+    "rival": "競爭解釋是業務處分縮小了合併範圍。若上年同期計入的部分業務本季已不再併入，即使保留業務銷量穩定，合併淨銷售額仍可能下降。現有摘錄未證實公司有此類處分。",
+    "expected": "若銷量假說成立，第一季營收年增率拆解中，有機銷量應是最大的負向貢獻，且足以解釋大部分跌幅。若後續可比季度的有機銷量仍下滑，則支持銷量問題持續的判斷。",
+    "alternative": "若範圍變動解釋成立，第一季業務處分應能解釋大部分跌幅，而保留業務的銷量應大致持平或成長。待比較的兩期均不再納入已處分業務，該項拖累應消退，即使銷量未加速，合併營收年增率也可能改善。",
+    "check": "以公司投資人關係網站的第一季業績公告（E1）為起點，查核完整公告及公告後一年內公開的季報、年報與業績簡報。先比對第一季同一比較期間、同一公司層級的營收年增率拆解，按百分點核對有機銷量、價格與組合、匯率及收購與處分的貢獻，再用後續季度檢查持續性。若價格與組合或匯率才是主因，兩個解釋均須修正。E1 僅提供合併營收與跌幅，缺少上述拆解，目前無法歸因或推估獲利影響。"
+  },
+  "card": {
+    "question": "General Mills 2026 財年第一季淨銷售額為 45 億美元、年減 7%。公告後一年內的公開揭露，能否釐清這次下滑主要來自既有業務銷量走弱，還是合併範圍縮小？這會改變對公司是否需要優先恢復銷量的判斷。",
+    "mechanism": "假說是既有業務銷量下降。若在相同業務範圍內，公司售出的產品減少，銷量就會拖累淨銷售額。若此情形持續，恢復既有產品的銷量應是營運重點。",
+    "rival": "競爭解釋是業務處分縮小了合併範圍。若上年同期計入的部分業務本季已不再併入，即使保留業務銷量穩定，合併淨銷售額仍可能下降。現有摘錄未證實公司有此類處分。",
+    "expected": "若銷量假說成立，第一季營收年增率拆解中，有機銷量應是最大的負向貢獻，且足以解釋大部分跌幅。若後續可比季度的有機銷量仍下滑，則支持銷量問題持續的判斷。",
+    "alternative": "若範圍變動解釋成立，第一季業務處分應能解釋大部分跌幅，而保留業務的銷量應大致持平或成長。待比較的兩期均不再納入已處分業務，該項拖累應消退，即使銷量未加速，合併營收年增率也可能改善。",
+    "check": "以公司投資人關係網站的第一季業績公告（E1）為起點，查核完整公告及公告後一年內公開的季報、年報與業績簡報。先比對第一季同一比較期間、同一公司層級的營收年增率拆解，按百分點核對有機銷量、價格與組合、匯率及收購與處分的貢獻，再用後續季度檢查持續性。若價格與組合或匯率才是主因，兩個解釋均須修正。E1 僅提供合併營收與跌幅，缺少上述拆解，目前無法歸因或推估獲利影響。"
+  },
+  "elapsed_seconds": 18.668,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13860,
+      "cached_input_tokens": 11008,
+      "output_tokens": 615
+    }
+  ],
+  "session_hashes": [
+    "24eb0b9377addac74ec63cdc012fc703ae3ff6b43ffc17e7ef9f7a95a5684153"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V08_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

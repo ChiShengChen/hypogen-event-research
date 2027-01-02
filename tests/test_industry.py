@@ -246,7 +246,23 @@ def test_extra_search_round_and_source_controls(fail):
 
 def test_frozen_results():
     result = [compare(k) for k in NAMES]
-    assert result == json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    frozen = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    # The archived outputs stay immutable. Exact fraction checking now rejects
+    # one Costco candidate that was supported only by a rounded calculation.
+    assert result[:-1] == frozen[:-1]
+    old, current = frozen[-1], result[-1]
+    assert old["case"] == current["case"] == "Costco"
+    removed = "若調價成立，首輪續約率的相對降幅是否已耗盡全部年費漲幅？"
+    assert removed in {q["question"] for q in old["before"]}
+    assert removed not in {q["question"] for q in current["before"]}
+    # Equal-ranked candidates may change display order under the lookup-plan tie-break.
+    key = lambda q: (q["rank"], q["question"])
+    assert sorted(current["after"], key=key) == sorted(old["after"], key=key)
+    assert current["routes"] == old["routes"]
+    assert current["dropped"] == [q for q in old["dropped"] if q != removed]
+    old_before = [{k: v for k, v in q.items() if k != "rank"} for q in old["before"] if q["question"] != removed]
+    new_before = [{k: v for k, v in q.items() if k != "rank"} for q in current["before"]]
+    assert sorted(new_before, key=lambda q: q["question"]) == sorted(old_before, key=lambda q: q["question"])
     for r in result:
         assert len(r["after"]) <= r["limit"]
         assert r["before"][0]["question"] in {x["question"] for x in r["after"]}

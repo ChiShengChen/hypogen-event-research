@@ -1,0 +1,135 @@
+{
+  "id": "V03",
+  "arm": "old",
+  "packet": {
+    "event_text": "Nucor Towers & Structures Expanding Nationwide Footprint",
+    "target": "Nucor",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The new $200 million Utah facility will be located on Nucor's existing Brigham City campus",
+        "source": "https://investors.nucor.com/news/news-details/2025/Nucor-Towers--Structures-Expanding-Nationwide-Footprint/default.aspx",
+        "published_at": "2025-01-09T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "parsed_model_output": {
+    "event_type": "既有園區新設廠房的投資公告",
+    "target": "Nucor（Nucor Towers & Structures 猶他州 Brigham City 新廠）",
+    "horizon": "公告後一年，截至 2026-01-09",
+    "summary": "E1 披露 Nucor 規劃在既有園區設立一座 2 億美元的新廠。一年內最值得釐清的是，新廠何時可能透過產品出貨影響營業利益，以及這些出貨有多少原可由既有廠供應。公告金額是投資規模，單憑該數字無法判斷當期支出、費用或獲利。",
+    "candidates": [
+      {
+        "stance": "先界定新廠可貢獻出貨的期間",
+        "axis": "timing",
+        "driver": "猶他州新廠從建設進入商業出貨的時間",
+        "metric": "公開紀錄明確歸屬於 Brigham City 新廠的首批商業出貨日期",
+        "scope": "Nucor Towers & Structures 在 Brigham City 新設的廠房，須能與同園區既有作業區分",
+        "period": "2025-01-09 公告後至 2026-01-09，只採計截至期末已公開的資訊",
+        "source": "以 Nucor 投資人關係網站新聞稿庫作一次查核，從 E1 所列公告起查至期末，定位明載該新廠首次商業出貨日期，或明載截至期末仍未開始商業出貨的原文。動土、落成及預定投產日期均不足以判定。",
+        "baseline": "無此投資時，該新廠的出貨量為零。既有廠在同期間仍可能承接相同訂單，其無事件出貨量未知。",
+        "question": "截至 2026-01-09，Nucor 當時公開的紀錄能否確認 Brigham City 新廠已首次商業出貨，或確認它到期末仍未開始商業出貨？",
+        "counter_question": "若已出貨，原文能否區分新廠取得的新增訂單與既有廠移轉的訂單？兩者可以同時存在，也會留下相同的首批出貨紀錄。",
+        "mechanism": "首次商業出貨的時間界定了公告後一年內，新廠有多少時間可能透過交貨貢獻產品銷售利益。實際認列仍取決於交貨條款。",
+        "rival": "公司可能把原可由其他廠交付的訂單轉給新廠。即使公司總銷量與無事件情境相同，轉廠仍可能改變製造或配送成本。",
+        "expected": "≤ 2026-01-09：截至期末的公開紀錄確認該新廠首次商業出貨已發生，且日期落在公告後一年內。",
+        "alternative": "> 2026-01-09：截至期末的公開紀錄明確確認該新廠當時尚未首次商業出貨，若有首批出貨只能落在期末之後。",
+        "update": "將首批出貨至期末列為可能有出貨貢獻的期間。公司淨新增銷量、認列日期與毛利仍待辨識。",
+        "alternative_update": "將該年度透過新廠商業出貨取得的貢獻設為零。另查實際發生並列入當期的籌備費用，才能判斷營業利益影響。",
+        "profit_flip": "設 Q 為相對無事件情境的公司淨新增銷量，m 為其單位貢獻，S 為移轉既有訂單的製造及配送淨節省，F 為新增且認列於當期的固定與啟動費用。相對基準的營業利益變動為 Q×m＋S−F，當 Q×m＋S 超過 F 時轉正。E1 的 2 億美元不能代入 F。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high"
+      }
+    ],
+    "gaps": [
+      "E1 僅提供設廠計畫、地點及投資規模。尚未核對新聞稿庫是否披露商業出貨狀態。若只有預定時程、期間中某日的施工進度或沒有後續公告，兩種結果均無法判定。",
+      "辨識公司淨新增銷量，需要同一客群、同一產品、同一期間及單位的新舊廠合計出貨量，並以未受新廠影響、事件前走勢可比的客群估算無事件基準。輸入未提供這些分項或可定位的對照組，故無法區分需求成長、訂單移轉及新廠帶來的增量。",
+      "輸入缺少成交價、單位變動成本、轉廠前後配送成本、當期固定與啟動費用及收入認列條款。符號試算只能界定損益翻轉方向。",
+      "缺少同口徑的事前市場共識與估值參數，無法衡量預期差。"
+    ]
+  },
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "截至 2026-01-09，Nucor 當時公開的紀錄能否確認 Brigham City 新廠已首次商業出貨，或確認它到期末仍未開始商業出貨？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Nucor",
+    "horizon": "公告後一年",
+    "event_type": "既有園區新設廠房的投資公告",
+    "summary": "E1 披露 Nucor 規劃在既有園區設立一座 2 億美元的新廠。一年內最值得釐清的是，新廠何時可能透過產品出貨影響營業利益，以及這些出貨有多少原可由既有廠供應。公告金額是投資規模，單憑該數字無法判斷當期支出、費用或獲利。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅提供設廠計畫、地點及投資規模。尚未核對新聞稿庫是否披露商業出貨狀態。若只有預定時程、期間中某日的施工進度或沒有後續公告，兩種結果均無法判定。",
+      "辨識公司淨新增銷量，需要同一客群、同一產品、同一期間及單位的新舊廠合計出貨量，並以未受新廠影響、事件前走勢可比的客群估算無事件基準。輸入未提供這些分項或可定位的對照組，故無法區分需求成長、訂單移轉及新廠帶來的增量。",
+      "輸入缺少成交價、單位變動成本、轉廠前後配送成本、當期固定與啟動費用及收入認列條款。符號試算只能界定損益翻轉方向。",
+      "缺少同口徑的事前市場共識與估值參數，無法衡量預期差。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 31.743,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16043,
+      "cached_input_tokens": 0,
+      "output_tokens": 1320
+    }
+  ],
+  "session_hashes": [
+    "b1bd38dbd669148d1c0ca010b5d3a9240c381ff1735620ca581aaeb943004c51"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V03_old",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

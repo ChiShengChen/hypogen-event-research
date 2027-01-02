@@ -1,0 +1,92 @@
+{
+  "id": "Q03",
+  "arm": "old",
+  "packet": {
+    "event_text": "Crocs, Inc. Promotes Rupert Campbell to EVP and President of HEYDUDE",
+    "target": "Crocs",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "promoted Rupert Campbell to Executive Vice President and President of the HEYDUDE brand.",
+        "source": "https://investors.crocs.com/news-and-events/press-releases/press-release-details/2025/Crocs-Inc--Promotes-Rupert-Campbell-to-EVP-and-President-of-HEYDUDE-from-SVP-and-Chief-Commercial-Officer/default.aspx",
+        "published_at": "2025-11-17T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "把兩期都換算成每百元品牌營收，HEYDUDE 在觀察期留下的營業利益是否高於上年同期？差額乘回本期營收後，是否足以抵銷營收變動對品牌營業利益的影響？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Crocs",
+    "horizon": "公告後一年",
+    "event_type": "品牌主管內部升任",
+    "summary": "E1 確認 Rupert Campbell 升任執行副總裁兼 HEYDUDE 品牌總裁。對 Crocs 而言，營運問題是 HEYDUDE 的商品銷售能否帶來超過既有趨勢的營業利益。公告片段未交代因升任而改變的商業決策，也未提供銷售或成本數字。一小時內優先查品牌營業利益率，以區分營收變動與每元營收獲利變動對損益的影響。升任本身的效果仍需獨立基準。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "完整季度口徑會略去公告後一年兩端的部分季度。若季度公告缺少同口徑品牌營業利益或比較數，營收只能描述銷售規模，利益率與損益翻轉門檻均無法驗算。",
+      "輸入缺少升任後新增決策、實施日期及可比未受影響群體的同期表現。品牌同比改善與原有趨勢延續可同時成立，應暫停對人事事件的因果判斷。",
+      "缺少同口徑事前市場共識與估值參數，無法判定營運結果相對市場預期的差額。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 1,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 31.259,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15740,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1257
+    }
+  ],
+  "session_hashes": [
+    "4ae9e6e7d1845eed8f6b8e2b6a596ef3d657f12a75c2884c15ee8c603517bd82"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"品牌主管內部升任\",\n  \"target\": \"Crocs, Inc.（HEYDUDE 品牌）\",\n  \"horizon\": \"2025-11-17 公告後一年，至 2026-11-17\",\n  \"summary\": \"E1 確認 Rupert Campbell 升任執行副總裁兼 HEYDUDE 品牌總裁。對 Crocs 而言，營運問題是 HEYDUDE 的商品銷售能否帶來超過既有趨勢的營業利益。公告片段未交代因升任而改變的商業決策，也未提供銷售或成本數字。一小時內優先查品牌營業利益率，以區分營收變動與每元營收獲利變動對損益的影響。升任本身的效果仍需獨立基準。\",\n  \"candidates\": [\n    {\n      \"stance\": \"品牌銷售的獲利能力待核\",\n      \"axis\": \"other\",\n      \"driver\": \"每元 HEYDUDE 營收扣除品牌營業成本與費用後留下的利益\",\n      \"metric\": \"HEYDUDE 營業利益率同比差，單位為百分點。各期以合計品牌營業利益除以合計品牌營收。\",\n      \"scope\": \"Crocs 的 HEYDUDE 整體品牌，兩期須採相同分部範圍及費用分攤口徑\",\n      \"period\": \"公告後一年內完整落入觀察窗口的會計季度，合併計算後與上年相同季度比較\",\n      \"source\": \"一小時內先查 Crocs 投資人關係網站的季度業績公告系列，核對截至研究時點已發布的分部表是否同列 HEYDUDE 營收、營業利益與上年同期數，再核對分部費用定義。輸入未附這些表格，欄位可得性待核。\",\n      \"baseline\": \"以上年同季合計利益率作季節性參照。即使主管未升任，既有定價、促銷或成本措施也可能改變利益率，故此參照只能衡量同比表現。\",\n      \"question\": \"把兩期都換算成每百元品牌營收，HEYDUDE 在觀察期留下的營業利益是否高於上年同期？差額乘回本期營收後，是否足以抵銷營收變動對品牌營業利益的影響？\",\n      \"counter_question\": \"若升任前已啟動的措施在本期生效，或本期改變品牌費用分攤，同樣的利益率差額還能辨識哪一部分來自 Campbell 升任後的決策？\",\n      \"mechanism\": \"營收與利益率可朝不同方向移動。以品牌營業利益衡量，可以檢查每元營收獲利改善的金額是否足以改變整體品牌損益方向。\",\n      \"rival\": \"既有措施的延遲效果、產品組合及費用分攤都可能改變利益率，也可能與新任主管的措施同時發生。僅憑品牌合計數無法拆分。\",\n      \"expected\": \"> 0 個百分點（觀察期 HEYDUDE 合計營業利益率減上年相同季度合計營業利益率）\",\n      \"alternative\": \"≤ 0 個百分點（觀察期 HEYDUDE 合計營業利益率減上年相同季度合計營業利益率）\",\n      \"update\": \"上修相對去年同期的每元銷售獲利判斷，再檢查這項改善能否抵銷可能的營收下滑。\",\n      \"alternative_update\": \"每元銷售獲利持平或下降。若品牌營業利益仍增加，在可比口徑下須由營收變動的正貢獻解釋。\",\n      \"profit_flip\": \"設 R 為品牌營收、m 為以小數表示的品牌營業利益率，0 為比較期、1 為觀察期。同比營業利益轉為增加的門檻為 R₁(m₁−m₀) > −m₀(R₁−R₀)。若要判定升任帶來增益，還須本期營業利益高於未升任情境的同期利益，後者未披露。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"完整季度口徑會略去公告後一年兩端的部分季度。若季度公告缺少同口徑品牌營業利益或比較數，營收只能描述銷售規模，利益率與損益翻轉門檻均無法驗算。\",\n    \"輸入缺少升任後新增決策、實施日期及可比未受影響群體的同期表現。品牌同比改善與原有趨勢延續可同時成立，應暫停對人事事件的因果判斷。\",\n    \"缺少同口徑事前市場共識與估值參數，無法判定營運結果相對市場預期的差額。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

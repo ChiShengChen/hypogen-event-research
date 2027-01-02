@@ -1,0 +1,123 @@
+{
+  "id": "C04",
+  "arm": "new",
+  "prompt_sha256": "9b507a38a05d17dd250cb230f435fb1f147cf67ab892ae2d1ef089e5cfe5b026",
+  "response_sha256": "29298f723b76e0f72d967da39cd2d13e3c50dc0d7246491c822c68d4e54d441c",
+  "response_characters": 1503,
+  "packet": {
+    "event_text": "Nxera Pharma Enters into Global License Agreement with AbbVie for NXE0033744, a Novel EP4 Receptor Agonist for Inflammatory Bowel Disease",
+    "target": "Nxera Pharma",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Nxera will receive an upfront payment of US$100 million.",
+        "source": "https://www.globenewswire.com/news-release/2026/11/04/3395033/0/en/nxera-pharma-enters-into-global-license-agreement-with-abbvie-for-nxe0033744-a-novel-ep4-receptor-agonist-for-inflammatory-bowel-disease.html",
+        "published_at": "2026-11-04T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "剩餘負擔",
+        "axis": "fixed_cost",
+        "driver": "授權後開發義務與費用分擔",
+        "metric": "Nxera自付本案開發義務比例；公司研發費用指引變動",
+        "scope": "NXE0033744；研發總額僅為代理",
+        "period": "公告後一年",
+        "source": "公司公告全文、法說問答、財報研發費用與指引；逐案費用可能不公開",
+        "baseline": "授權前本案研發計畫；若未揭露，節省額不可算",
+        "question": "授權後Nxera是否仍須自付NXE0033744開發費用？",
+        "counter_question": "研發總額下降是否可能來自其他專案，而非本授權？",
+        "mechanism": "義務移轉可降低支出；保留工作且無補償則抵減簽約金效益",
+        "rival": "其他管線增減或費用報銷會混淆總額；兩機制可並存",
+        "expected": "= 0%自付開發費用",
+        "alternative": "> 0%自付開發費用",
+        "update": "不計本案後續自付負擔；節省額仍待基準",
+        "alternative_update": "納入持續支出，下修授權淨貢獻",
+        "profit_flip": "相對零自付，利潤減少=未獲補償的本案費用；金額缺漏時不量化",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "medium",
+        "impact": "medium",
+        "score": 76,
+        "rationale": "損益影響 20、查核便利 12、直接性 20、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "US$100M有多少在簽約當年度認列為營收，多少遞延？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Nxera Pharma",
+    "horizon": "公告後一年",
+    "event_type": "藥物全球授權",
+    "summary": "摘錄僅揭露Nxera將收US$100M簽約金。關鍵未知是認列時點及授權後仍須承擔的成本；尚不能推定淨利增幅。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "摘錄未載里程碑、權利金、付款與生效條件、第三方分成；一年內額外收入無法估計。",
+      "缺市場共識與無授權情境，預期差及淨增量未知。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "授權後Nxera是否仍須自付NXE0033744開發費用？",
+    "mechanism": "義務移轉可降低支出；保留工作且無補償則抵減簽約金效益",
+    "rival": "其他管線增減或費用報銷會混淆總額；兩機制可並存",
+    "expected": "= 0%自付開發費用",
+    "alternative": "> 0%自付開發費用",
+    "check": "NXE0033744；研發總額僅為代理／Nxera自付本案開發義務比例；公司研發費用指引變動；公司公告全文、法說問答、財報研發費用與指引；逐案費用可能不公開；公告後一年"
+  },
+  "model_messages": [
+    "{\"event_type\":\"藥物全球授權\",\"target\":\"Nxera Pharma\",\"horizon\":\"公告後一年\",\"summary\":\"摘錄僅揭露Nxera將收US$100M簽約金。關鍵未知是認列時點及授權後仍須承擔的成本；尚不能推定淨利增幅。\",\"candidates\":[{\"stance\":\"認列時點\",\"axis\":\"timing\",\"driver\":\"簽約金的會計認列\",\"metric\":\"本案簽約金認列額；遞延餘額；收款額\",\"scope\":\"Nxera合併報表、本案US$100M\",\"period\":\"公告日起一年內各期財報\",\"source\":\"Nxera財報的營收與合約負債附註、法說資料；若未單列本案則無法拆分\",\"baseline\":\"全額US$100M；換匯採公司口徑\",\"question\":\"US$100M有多少在簽約當年度認列為營收，多少遞延？\",\"counter_question\":\"收到現金是否就代表當期獲利同額增加？\",\"mechanism\":\"若授權已移轉且無重大剩餘義務，可較早認列；否則可能分期\",\"rival\":\"付款或生效條件未完成也會延後認列，單看營收無法區分\",\"expected\":\"= US$100M於簽約當年度認列\",\"alternative\":\"< US$100M於簽約當年度認列\",\"update\":\"視為以當期一次性收益為主\",\"alternative_update\":\"下修當期認列，餘額依揭露移至後期\",\"profit_flip\":\"相對全額認列，營收差額=認列額−US$100M；淨利另須扣分成、成本與稅，未揭露\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\"},{\"stance\":\"剩餘負擔\",\"axis\":\"fixed_cost\",\"driver\":\"授權後開發義務與費用分擔\",\"metric\":\"Nxera自付本案開發義務比例；公司研發費用指引變動\",\"scope\":\"NXE0033744；研發總額僅為代理\",\"period\":\"公告後一年\",\"source\":\"公司公告全文、法說問答、財報研發費用與指引；逐案費用可能不公開\",\"baseline\":\"授權前本案研發計畫；若未揭露，節省額不可算\",\"question\":\"授權後Nxera是否仍須自付NXE0033744開發費用？\",\"counter_question\":\"研發總額下降是否可能來自其他專案，而非本授權？\",\"mechanism\":\"義務移轉可降低支出；保留工作且無補償則抵減簽約金效益\",\"rival\":\"其他管線增減或費用報銷會混淆總額；兩機制可並存\",\"expected\":\"= 0%自付開發費用\",\"alternative\":\"> 0%自付開發費用\",\"update\":\"不計本案後續自付負擔；節省額仍待基準\",\"alternative_update\":\"納入持續支出，下修授權淨貢獻\",\"profit_flip\":\"相對零自付，利潤減少=未獲補償的本案費用；金額缺漏時不量化\",\"action\":\"ask\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"medium\",\"impact\":\"medium\"}],\"gaps\":[\"摘錄未載里程碑、權利金、付款與生效條件、第三方分成；一年內額外收入無法估計。\",\"缺市場共識與無授權情境，預期差及淨增量未知。\"]}"
+  ]
+}

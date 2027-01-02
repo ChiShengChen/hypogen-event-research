@@ -1,0 +1,97 @@
+{
+  "id": "Q01",
+  "arm": "old",
+  "packet": {
+    "event_text": "GXO Accelerates Expansion in Healthcare Logistics",
+    "target": "GXO Logistics",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Ten-year $2.5 billion contract with UK’s National Health Service",
+        "source": "https://investors.gxo.com/news-releases/news-release-details/gxo-accelerates-expansion-healthcare-logistics",
+        "published_at": "2025-05-06T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "將續作計零並扣除轉出後，GXO 首年承作的可比工作包數是否淨增加，足以提高對其 NHS 業務量的估計？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "截至首年期末，是否已有任何一天符合合約所定的物流服務履約及對價條件，足以在首年模型中納入該批服務收入？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "GXO Logistics",
+    "horizon": "公告後一年",
+    "event_type": "醫療物流合約公告",
+    "summary": "GXO 公告列出與英國 NHS 的十年期、25 億美元合約（E1）。首年損益的關鍵未知，是 GXO 相對於原本會承作的業務，多承接了哪些物流服務、何時開始履約，以及新增服務的貢獻能否覆蓋啟動成本。合約總值本身無法回答這三點。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅揭露交易對象、十年期與 25 億美元總值。公開採購案號、完整合約、前後任工作包及實際起算日尚未核對。缺件時，淨轉入數與履約日數均應保留未知。",
+      "判斷事件造成的淨新增，仍缺同一 NHS 業務群體在同一期間、同一口徑下的新舊服務總量，以及可比且未受本案影響的業務基準。",
+      "缺少付款條件、年度服務量、單位收入與成本、啟動費用及其認列期間。無法估計項目毛利，也無法判定十年總值中有多少屬於首年。",
+      "缺少公告前同口徑市場共識與估值基準，無法量化預期差。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 43.784,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 17211,
+      "cached_input_tokens": 14592,
+      "output_tokens": 1861
+    }
+  ],
+  "session_hashes": [
+    "85eaf2da7705e07c7eca5cf24fca02ae238d3335aae644c0dc92225338138354"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"醫療物流合約公告\",\n  \"target\": \"GXO Logistics\",\n  \"horizon\": \"2025-05-06 公告後一年，截至 2026-05-06\",\n  \"summary\": \"GXO 公告列出與英國 NHS 的十年期、25 億美元合約（E1）。首年損益的關鍵未知，是 GXO 相對於原本會承作的業務，多承接了哪些物流服務、何時開始履約，以及新增服務的貢獻能否覆蓋啟動成本。合約總值本身無法回答這三點。\",\n  \"candidates\": [\n    {\n      \"stance\": \"承作範圍可能擴大，也可能延續既有業務\",\n      \"axis\": \"substitution\",\n      \"driver\": \"同一 NHS 服務範圍內，GXO 新取得與退出的工作包\",\n      \"metric\": \"淨轉入工作包數：前任非 GXO 而轉由 GXO 承作的包數，減去同期由 GXO 轉出的包數。續作計零，僅比較可一對一配對的工作包。\",\n      \"scope\": \"同一 NHS 採購範圍，涵蓋新舊合約，按一致的服務內容及承作實體配對\",\n      \"period\": \"公告後一年內生效的承作變更，逐包對照生效前的承作方\",\n      \"source\": \"單一查核：以 GXO 公告中的客戶、年期與金額定位英國 Find a Tender 的 NHS 決標紀錄，核對其工作包、承作方、生效日與所連結的前期案號。須先確認能唯一配對本案，且紀錄涵蓋轉入與轉出兩端。\",\n      \"baseline\": \"以前一期同範圍由 GXO 承作的工作包作觀察起點。無本案時哪些服務原本就會轉給 GXO，仍需獨立基準。\",\n      \"question\": \"將續作計零並扣除轉出後，GXO 首年承作的可比工作包數是否淨增加，足以提高對其 NHS 業務量的估計？\",\n      \"counter_question\": \"若一個大包拆成數個小包，或既定移交原本就會發生，表面上的新增有多少仍代表 GXO 多做了工作？\",\n      \"mechanism\": \"接手其他業者的工作可能擴大服務量。續作既有服務則可能保住原有貢獻，兩者可以發生在同一份合約。\",\n      \"rival\": \"包數增加可與實際處理量持平同時發生。若工作包拆併無法還原，或缺少前任承作方，兩種解釋無法區分。\",\n      \"expected\": \"> 0 個（公告後一年，同範圍可比工作包淨轉入數）\",\n      \"alternative\": \"≤ 0 個（公告後一年，同範圍可比工作包淨轉入數）\",\n      \"update\": \"提高對 GXO 取得額外服務範圍的判斷。仍須知道各包規模及無事件下的移交安排，才能上修淨新增收入。\",\n      \"alternative_update\": \"撤去由承作包數擴張帶動首年成長的假設。既有包內的處理量、價格與續約價值仍待核。\",\n      \"profit_flip\": \"> 0 美元才有相對無事件基準的首年營業利益增量：各包實際服務貢獻減去無事件下同範圍的服務貢獻，再扣新增固定與啟動費用。包數無法代入金額公式。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"履約起點可能限制首年收入\",\n      \"axis\": \"timing\",\n      \"driver\": \"首批有對價的物流服務何時開始履行\",\n      \"metric\": \"首批可辨識的有對價物流服務在研究期內已履行的日數（日）\",\n      \"scope\": \"GXO 與英國 NHS 本案的首批物流服務，費用負擔方及付款條件待核\",\n      \"period\": \"公告後一年，截至 2026-05-06\",\n      \"source\": \"單一查核：核對本案 NHS 公開合約的履約時程與對價條款，找出首批服務起算條件及日期。若只有預定日期，只能估計排定的履約日數，實際日數仍待核。\",\n      \"baseline\": \"以公告後一年為固定觀察窗。十年總值未提供年度分配，也未揭露無本案時 GXO 同期原有的 NHS 收入。\",\n      \"question\": \"截至首年期末，是否已有任何一天符合合約所定的物流服務履約及對價條件，足以在首年模型中納入該批服務收入？\",\n      \"counter_question\": \"文件中的開始日是簽約、動員，還是已有對價的作業起點？若動員本身另有對價，是否應按另一項履約義務評估？\",\n      \"mechanism\": \"若對價隨服務履行取得，較晚起跑會縮短首年可貢獻收入的期間，即使最終承作範圍相同。\",\n      \"rival\": \"分批接手可與既有服務續作並存。即使首批已履行，也可能規模很小，或取代原合約收入。\",\n      \"expected\": \"> 0 日（公告後一年，本案首批有對價物流服務已履行日數）\",\n      \"alternative\": \"= 0 日（公告後一年，本案首批有對價物流服務已履行日數，須有明確履約紀錄支持）\",\n      \"update\": \"依已確認的起點建立首批服務收入期間。認列金額仍取決於實際服務量、對價及認列條款。\",\n      \"alternative_update\": \"將該批物流作業的收入移出首年模型。另有對價的動員服務若存在，須獨立核算。\",\n      \"profit_flip\": \"> 0 美元才上修首年營業利益。若每履約日貢獻為 m、日數為 d、首年新增啟動及固定費用為 F、無事件下同範圍貢獻為 B，則差額為 d×m−F−B。當 m 為正，損益兩平日數為 (F+B)/m。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 僅揭露交易對象、十年期與 25 億美元總值。公開採購案號、完整合約、前後任工作包及實際起算日尚未核對。缺件時，淨轉入數與履約日數均應保留未知。\",\n    \"判斷事件造成的淨新增，仍缺同一 NHS 業務群體在同一期間、同一口徑下的新舊服務總量，以及可比且未受本案影響的業務基準。\",\n    \"缺少付款條件、年度服務量、單位收入與成本、啟動費用及其認列期間。無法估計項目毛利，也無法判定十年總值中有多少屬於首年。\",\n    \"缺少公告前同口徑市場共識與估值基準，無法量化預期差。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

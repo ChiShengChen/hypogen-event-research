@@ -1,0 +1,173 @@
+{
+  "id": "Q12",
+  "arm": "new",
+  "packet": {
+    "event_text": "LOWE'S ANNOUNCES AGREEMENT TO ACQUIRE FOUNDATION BUILDING MATERIALS",
+    "target": "Lowe's",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Pro forma 2024 revenue of $6.5 billion and adjusted EBITDA of $635 million are unaudited",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      },
+      {
+        "id": "E2",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "FBM generated approximately $6.5 billion in revenue",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://corporate.lowes.com/newsroom/press-releases/lowes-announces-agreement-acquire-foundation-building-materials-leading-north-american-distributor-interior-building-products-08-20-25",
+        "metric_label": "營收",
+        "excerpt": "Pro forma 2024 revenue of $6.5 billion and adjusted EBITDA of $635 million are unaudited",
+        "published_at": "2025-08-20T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.065 billion",
+          "formula": "6.5 × 1%",
+          "assumption": "「Pro forma 2024 revenue of $6.5 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "首年可認列期間",
+        "axis": "timing",
+        "driver": "Lowe’s 取得 FBM 控制權的日期決定何時開始合併其損益。",
+        "metric": "公告後一年內可合併 FBM 損益的日數，以控制權取得日及一年期末計算",
+        "scope": "Lowe’s 合併報表中的 FBM",
+        "period": "2025-08-21 至 2026-08-20，含首尾日",
+        "source": "查 Lowe’s 在 SEC EDGAR 於期間截止前提交的 Form 8-K，定位 Item 2.01 中明載 FBM 收購完成的日期。以原文明載的交易日期計算，不以申報日代替。若文件顯示交割與控制權取得日期不同，以控制權取得日為準。",
+        "baseline": "假設未收購且 Lowe’s 未以其他方式取得控制權，同期因合併 FBM 而認列的日數為 0。",
+        "question": "截至 2026-08-20，Lowe’s 的交易申報能否確定取得 FBM 控制權的日期，據此算出首年可合併損益的日數？",
+        "counter_question": "申報所載的是取得控制權的生效日，還是簽約日、預計完成日或申報日？若只有後三者，日數仍未知。",
+        "mechanism": "取得控制權後，FBM 既有業務的損益即可進入 Lowe’s 合併報表。即使銷量及單位獲利不變，認列期間也會影響首年報表。",
+        "rival": "較長認列期間與 FBM 本身銷售成長可以同時發生。交割日期可以界定前者，無法區分既有銷售、通路移轉與真正新增的訂單。",
+        "expected": "> 0 日：有明確生效日期，可算出期間內的合併日數。",
+        "alternative": "= 0 日：須有明確紀錄證實至期末仍未取得控制權。找不到完成公告時，日數列未知。",
+        "update": "把首年估算限於實際可認列期間。銷售若有季節性，仍需同期資料才能估計該期間獲利。",
+        "alternative_update": "首年估算移除 FBM 合併營業損益，另保留 Lowe’s 可能已發生的交易費用。",
+        "profit_flip": "相對未收購情境，只有當認列期間的 FBM 營業利益加上同期可歸因綜效，超過整合費、交易費、增量收購會計費用與融資成本時，首年稅前利潤影響才轉正。各項須避免重複扣計，日數本身無法驗證此條件。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若收購附件列有可比全年數，FBM 的 2025 年調整後 EBITDA 率是否高於 2024 年約 9.77%？比較時用原始分子與分母計算，並核對調整項目。",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Lowe's",
+    "horizon": "公告後一年",
+    "event_type": "簽訂收購協議",
+    "summary": "FBM 靠分銷室內建材取得銷售收入，售價扣除採購與履約成本後的餘額用來支應營業費用。判斷這筆收購對 Lowe’s 首年獲利的影響，先要知道有多少天可認列 FBM 損益，再看這段期間取得的獲利能否覆蓋交易帶來的成本。公告提供 FBM 的 2024 年備考規模，首年認列期間與可歸屬於收購的淨利仍待核。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [
+        {
+          "label": "毛利率上升 1 個百分點的毛利增量",
+          "value": "+$0.065 billion",
+          "formula": "6.5 × 1%",
+          "assumption": "「Pro forma 2024 revenue of $6.5 billion」以列示營收為基準。營收與其他條件固定，下調同幅時影響反向。",
+          "evidence_ids": [
+            "E1"
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E2 的約 65 億美元營收片段未列期間或備考口徑，不能當作第二年度數字計算成長率。",
+      "未提供實際交易對價、資金來源、利息、收購會計攤銷及整合費用，無法由 FBM 的調整後 EBITDA 推得 Lowe’s 首年淨利或投資報酬。",
+      "缺少同一客群在 Lowe’s 原通路與 FBM 的合計銷量，以及同期未受收購影響的可比客群。即使 FBM 銷售增加，也無法區分通路移轉、自然成長與收購帶來的淨新增。",
+      "缺少同口徑的事前市場共識與估值基準，無法判斷交易結果相對市場預期的差額。",
+      "「截至 2026-08-20，Lowe’s 的交易申報能否確定取得 FBM 控制權的日期，據此算出首年可合併損益的日數？」須區分整體新增與既有活動轉移：新渠道或產品增加本身仍可能只是替代。查同一群體與期間的新舊活動合計，並尋找可比的未受事件影響基準；若資料未公開或基準不可信，兩種解釋仍可能同時成立，前後差異不能直接視為因果效果。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "截至 2026-08-20，Lowe’s 的交易申報能否確定取得 FBM 控制權的日期，據此算出首年可合併損益的日數？",
+    "mechanism": "取得控制權後，FBM 既有業務的損益即可進入 Lowe’s 合併報表。即使銷量及單位獲利不變，認列期間也會影響首年報表。",
+    "rival": "較長認列期間與 FBM 本身銷售成長可以同時發生。交割日期可以界定前者，無法區分既有銷售、通路移轉與真正新增的訂單。",
+    "expected": "> 0 日：有明確生效日期，可算出期間內的合併日數。",
+    "alternative": "= 0 日：須有明確紀錄證實至期末仍未取得控制權。找不到完成公告時，日數列未知。",
+    "check": "Lowe’s 合併報表中的 FBM／公告後一年內可合併 FBM 損益的日數，以控制權取得日及一年期末計算；查 Lowe’s 在 SEC EDGAR 於期間截止前提交的 Form 8-K，定位 Item 2.01 中明載 FBM 收購完成的日期。以原文明載的交易日期計算，不以申報日代替。若文件顯示交割與控制權取得日期不同，以控制權取得日為準。；2025-08-21 至 2026-08-20，含首尾日"
+  },
+  "elapsed_seconds": 48.396,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16381,
+      "cached_input_tokens": 11648,
+      "output_tokens": 2085
+    }
+  ],
+  "session_hashes": [
+    "d68c43c6a6ac1d3bb8aa0498a4b1ba9d0ab333de43af274e1dec212dc55a1dec"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"簽訂收購協議\",\n  \"target\": \"Lowe’s 擬收購 Foundation Building Materials（FBM）\",\n  \"horizon\": \"2025-08-20 公告後一年，截至 2026-08-20\",\n  \"summary\": \"FBM 靠分銷室內建材取得銷售收入，售價扣除採購與履約成本後的餘額用來支應營業費用。判斷這筆收購對 Lowe’s 首年獲利的影響，先要知道有多少天可認列 FBM 損益，再看這段期間取得的獲利能否覆蓋交易帶來的成本。公告提供 FBM 的 2024 年備考規模，首年認列期間與可歸屬於收購的淨利仍待核。\",\n  \"candidates\": [\n    {\n      \"stance\": \"首年可認列期間\",\n      \"axis\": \"timing\",\n      \"driver\": \"Lowe’s 取得 FBM 控制權的日期決定何時開始合併其損益。\",\n      \"metric\": \"公告後一年內可合併 FBM 損益的日數，以控制權取得日及一年期末計算\",\n      \"scope\": \"Lowe’s 合併報表中的 FBM\",\n      \"period\": \"2025-08-21 至 2026-08-20，含首尾日\",\n      \"source\": \"查 Lowe’s 在 SEC EDGAR 於期間截止前提交的 Form 8-K，定位 Item 2.01 中明載 FBM 收購完成的日期。以原文明載的交易日期計算，不以申報日代替。若文件顯示交割與控制權取得日期不同，以控制權取得日為準。\",\n      \"baseline\": \"假設未收購且 Lowe’s 未以其他方式取得控制權，同期因合併 FBM 而認列的日數為 0。\",\n      \"question\": \"截至 2026-08-20，Lowe’s 的交易申報能否確定取得 FBM 控制權的日期，據此算出首年可合併損益的日數？\",\n      \"counter_question\": \"申報所載的是取得控制權的生效日，還是簽約日、預計完成日或申報日？若只有後三者，日數仍未知。\",\n      \"mechanism\": \"取得控制權後，FBM 既有業務的損益即可進入 Lowe’s 合併報表。即使銷量及單位獲利不變，認列期間也會影響首年報表。\",\n      \"rival\": \"較長認列期間與 FBM 本身銷售成長可以同時發生。交割日期可以界定前者，無法區分既有銷售、通路移轉與真正新增的訂單。\",\n      \"expected\": \"> 0 日：有明確生效日期，可算出期間內的合併日數。\",\n      \"alternative\": \"= 0 日：須有明確紀錄證實至期末仍未取得控制權。找不到完成公告時，日數列未知。\",\n      \"update\": \"把首年估算限於實際可認列期間。銷售若有季節性，仍需同期資料才能估計該期間獲利。\",\n      \"alternative_update\": \"首年估算移除 FBM 合併營業損益，另保留 Lowe’s 可能已發生的交易費用。\",\n      \"profit_flip\": \"相對未收購情境，只有當認列期間的 FBM 營業利益加上同期可歸因綜效，超過整合費、交易費、增量收購會計費用與融資成本時，首年稅前利潤影響才轉正。各項須避免重複扣計，日數本身無法驗證此條件。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"FBM 既有業務的獲利能力\",\n      \"axis\": \"mix\",\n      \"driver\": \"FBM 的銷售組合、採購價差及營業費用共同決定每美元營收留下多少調整後 EBITDA。\",\n      \"metric\": \"FBM 同業務範圍、全年備考調整後 EBITDA 除以全年備考營收，與 2024 年比率之差，單位為百分點\",\n      \"scope\": \"僅 FBM，分子與分母均須涵蓋相同業務，並沿用 2024 年備考範圍及調整定義\",\n      \"period\": \"以公告後一年內已公開的 2025 全年數比較 2024 全年數\",\n      \"source\": \"查截至 2026-08-20 已公開的 Lowe’s SEC Form 8-K/A 收購財務附件，核對 FBM 全年營收、調整後 EBITDA 調節表及備考範圍。輸入只含 2024 年分子與分母，尚未確認附件有可比的 2025 年分項。\",\n      \"baseline\": \"2024 年未經審計的備考調整後 EBITDA 率約為 9.77%（6.35 億美元 ÷ 65 億美元）。這是歷史獲利率參照，未收購情境下的 2025 年獲利率仍未知。\",\n      \"question\": \"若收購附件列有可比全年數，FBM 的 2025 年調整後 EBITDA 率是否高於 2024 年約 9.77%？比較時用原始分子與分母計算，並核對調整項目。\",\n      \"counter_question\": \"若只有交割後數月、合併後的 Lowe’s 數字，或兩年納入的業務不同，表面上的比率變動能否完全由期間或範圍差異解釋？\",\n      \"mechanism\": \"在可比銷售規模下，較高的調整後 EBITDA 率會提高 FBM 既有業務可提供的獲利基礎。\",\n      \"rival\": \"較有利的產品組合、採購條件改善及固定費用攤薄可同時抬高比率。即使觀察到改善，也無法單憑全年比率辨認原因或歸功於收購。\",\n      \"expected\": \"> 0 個百分點：FBM 的 2025 年可比全年備考調整後 EBITDA 率高於 2024 年。\",\n      \"alternative\": \"≤ 0 個百分點：FBM 的 2025 年可比全年備考調整後 EBITDA 率持平或低於 2024 年。若披露精度不足以區分，保留未知。\",\n      \"update\": \"在相同營收假設下，上修以 2024 年比率推估的 FBM 調整後 EBITDA。增幅暫不列為交易綜效。\",\n      \"alternative_update\": \"持平時保留歷史比率，下降時下修 FBM 獲利估算。若缺任一可比分項，兩種更新均暫緩。\",\n      \"profit_flip\": \"以 65 億美元營收固定試算，毛利率每提高 1 個百分點，全年毛利約增加 6,500 萬美元，下降同幅則反向。相對未收購情境，須將實際認列期的既有營業利益與可歸因的額外毛利加總，再扣除增量費用及融資成本，餘額大於零才增加 Lowe’s 稅前利潤。9.77% 是調整後 EBITDA 率，不能代入作為毛利率。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E2 的約 65 億美元營收片段未列期間或備考口徑，不能當作第二年度數字計算成長率。\",\n    \"未提供實際交易對價、資金來源、利息、收購會計攤銷及整合費用，無法由 FBM 的調整後 EBITDA 推得 Lowe’s 首年淨利或投資報酬。\",\n    \"缺少同一客群在 Lowe’s 原通路與 FBM 的合計銷量，以及同期未受收購影響的可比客群。即使 FBM 銷售增加，也無法區分通路移轉、自然成長與收購帶來的淨新增。\",\n    \"缺少同口徑的事前市場共識與估值基準，無法判斷交易結果相對市場預期的差額。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

@@ -1,0 +1,96 @@
+{
+  "id": "Q10",
+  "arm": "new",
+  "packet": {
+    "event_text": "Johnson & Johnson Strengthens Neuroscience Leadership with Acquisition of Intra-Cellular Therapies, Inc.",
+    "target": "Johnson & Johnson",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "for $132.00 per share in cash for a total equity value of approximately $14.6 billion.",
+        "source": "https://www.investor.jnj.com/investor-news/news-details/2025/Johnson--Johnson-Strengthens-Neuroscience-Leadership-with-Acquisition-of-Intra-Cellular-Therapies-Inc/default.aspx",
+        "published_at": "2025-01-13T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "J&J 的交易狀態公告能否確認研究期內已取得控制？依生效日計算，首年實際可併表幾天？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "若期內已支付交割款，融資文件是否列明其中有多少美元由本案新增借款支付？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Johnson & Johnson",
+    "horizon": "公告後一年",
+    "event_type": "現金收購公告",
+    "summary": "公告列出每股 132 美元現金對價，總股權價值約 146 億美元。這兩個數字衡量收購價格。首年能否增加 J&J 獲利，先取決於何時取得控制、能認列多久的標的業務損益，以及期間內須負擔多少交易與資金成本。輸入未提供交割日、標的產品收入或費用，亦無法從對價判定收購報酬。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅提供對價片段。尚未核對交割與融資原文，亦缺標的產品、付款方、銷售額、單位成本及收購會計費用，無法量化首年損益。",
+      "若要判斷收購是否帶來銷售綜效，須取得同一市場、客群及期間內標的與 J&J 既有可替代產品的合計淨銷售，並找到可比且未受收購影響的對照。目前無法定位這組資料，併表收入本身無法區分既有銷售移入、產品間替代與真正新增需求。",
+      "缺少公告前同口徑市場共識及可比估值基準，無法判斷預期差。首年獲利即使增加，也不足以判定整筆對價是否能由未來現金流回收。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 44.223,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 16021,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1920
+    }
+  ],
+  "session_hashes": [
+    "9e89c55884de29a9b3ae4d54bb883fa0177ca1bfe57171df321a81bbc3c704ba"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"現金收購公告\",\n  \"target\": \"Johnson & Johnson（J&J）\",\n  \"horizon\": \"公告後一年，以 2025 年 1 月 13 日為起點，至 2026 年 1 月 13 日屆滿。\",\n  \"summary\": \"公告列出每股 132 美元現金對價，總股權價值約 146 億美元。這兩個數字衡量收購價格。首年能否增加 J&J 獲利，先取決於何時取得控制、能認列多久的標的業務損益，以及期間內須負擔多少交易與資金成本。輸入未提供交割日、標的產品收入或費用，亦無法從對價判定收購報酬。\",\n  \"candidates\": [\n    {\n      \"stance\": \"首年可認列期間\",\n      \"axis\": \"timing\",\n      \"driver\": \"取得控制的日期決定標的業務有多少天可納入 J&J 首年合併損益。\",\n      \"metric\": \"D＝自取得控制日起至研究期末的可併表日數，僅計研究期間內的日曆日。若有明確紀錄證實期末仍未取得控制，D＝0。\",\n      \"scope\": \"J&J 對 Intra-Cellular Therapies 的合併範圍\",\n      \"period\": \"2025 年 1 月 13 日公告後一年\",\n      \"source\": \"查 J&J 官網投資人新聞中本案的交易狀態公告，核對原文所載完成收購的生效日。若只找到預計交割日、公告發布日，或無法確認完成日與控制移轉日一致，日數保留待核。\",\n      \"baseline\": \"若未收購，J&J 透過本交易認列標的業務損益的日數為零。標的原有業務仍可能自行產生收入。\",\n      \"question\": \"J&J 的交易狀態公告能否確認研究期內已取得控制？依生效日計算，首年實際可併表幾天？\",\n      \"counter_question\": \"即使確認有可併表日數，標的在這段期間是否可能虧損，或其收益不足以覆蓋收購相關費用？\",\n      \"mechanism\": \"控制移轉越早，納入首年合併報表的標的營運期間越長。該期間可以帶來利潤，也可以帶來虧損。\",\n      \"rival\": \"併表後收入增加可以完全來自標的原有銷售，也可能同時有收購促成的新增銷售。交割日無法區分兩者。\",\n      \"expected\": \"> 0 天。交易紀錄確認公告後一年內有可併表日數。\",\n      \"alternative\": \"= 0 天。交易紀錄明確確認截至同一期間末仍未取得控制，或控制移轉日在期末之後。\",\n      \"update\": \"按確認的日數限定首年獲利估算範圍，再核對該期間標的實際損益。\",\n      \"alternative_update\": \"首年估算中，標的併表營運損益計為零，仍須保留已發生交易費用的可能性。\",\n      \"profit_flip\": \"> 0 美元才代表首年稅前獲利高於無交易基準。比較式為可併表期間標的稅前損益，加上 J&J 原有業務相對無收購情境的損益變動，再扣除尚未計入的收購會計、交易及資金成本。D 只界定第一項的期間。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"現金對價的利息負擔\",\n      \"axis\": \"financing\",\n      \"driver\": \"若為收購新增有息負債，借款本金、利率及存續期間會影響首年稅前獲利。\",\n      \"metric\": \"B＝公告後一年內，J&J 融資文件明確歸屬本案交割付款的新增借款本金，單位為美元。\",\n      \"scope\": \"J&J 為支付 Intra-Cellular Therapies 現金對價所新增的借款\",\n      \"period\": \"2025 年 1 月 13 日公告後一年\",\n      \"source\": \"查 J&J 向美國 SEC 提交的本案融資文件，核對資金用途、借款金額與日期。若文件僅列一般企業用途、借款額度或多項用途合計，無法據此量出 B。\",\n      \"baseline\": \"無交易情境下，本案專用借款為零。J&J 原本也可能為其他用途融資，不能把同期公司借款總額全數歸因於本案。\",\n      \"question\": \"若期內已支付交割款，融資文件是否列明其中有多少美元由本案新增借款支付？\",\n      \"counter_question\": \"文件列的是已借入並用於交割的金額，還是可動用額度或包含其他用途的發債總額？\",\n      \"mechanism\": \"若有本案專用新增借款，首年直接利息取決於實際本金、適用利率與期內計息天數。每股現金對價本身沒有揭露這些條件。\",\n      \"rival\": \"J&J 也可能動用既有現金，且兩種資金來源可並存。即使文件確認全數使用既有現金，仍可能損失原可取得的利息收入。\",\n      \"expected\": \"> 0 美元。文件明列同一研究期間內用於交割的新增借款本金，可開始估算該部分利息。\",\n      \"alternative\": \"= 0 美元。文件完整交代同一研究期間的交割資金來源，並確認其中無新增借款。\",\n      \"update\": \"將已辨認本金納入首年利息敏感度試算。若缺利率或計息期間，保留符號估算。\",\n      \"alternative_update\": \"將本案新增借款的直接利息設為零，另保留動用現金對利息收入的影響。若文件僅未提及借款，兩種判斷均暫緩。\",\n      \"profit_flip\": \"> 0 美元才有首年稅前獲利增益。令 P 為相對無收購基準、已扣除非融資交易影響的首年增益，則須滿足 P－Σ（各筆本金 × 年利率 × 期內計息年數）－動用現金減少的利息收入 > 0。約 146 億美元的總股權價值不能直接代入借款本金。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    }\n  ],\n  \"gaps\": [\n    \"E1 僅提供對價片段。尚未核對交割與融資原文，亦缺標的產品、付款方、銷售額、單位成本及收購會計費用，無法量化首年損益。\",\n    \"若要判斷收購是否帶來銷售綜效，須取得同一市場、客群及期間內標的與 J&J 既有可替代產品的合計淨銷售，並找到可比且未受收購影響的對照。目前無法定位這組資料，併表收入本身無法區分既有銷售移入、產品間替代與真正新增需求。\",\n    \"缺少公告前同口徑市場共識及可比估值基準，無法判斷預期差。首年獲利即使增加，也不足以判定整筆對價是否能由未來現金流回收。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

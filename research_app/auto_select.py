@@ -155,6 +155,20 @@ def _display(row):
             tuple(sorted(row["evidence_ids"])), tuple(row[k] for k in (*fields, "scope", "metric", "period")))
 
 
+def _unreferenced_lookup_risk(row):
+    """A display cue, not a finding about source availability or value.
+
+    The lexical screen may miss risks and citations may establish only an event.
+    Do not penalize cited candidates: this selector cannot inspect whether the
+    citation contains the requested metric. The review notice remains necessary.
+    """
+    if row.get("evidence_ids"):
+        return 0
+    from .question_audit import public_lookup_review
+
+    return len(public_lookup_review(row)["risks"])
+
+
 def select(rows, limit=6):
     """Choose up to limit checks. Higher-scoring rounds consume mechanism coverage.
 
@@ -163,6 +177,8 @@ def select(rows, limit=6):
     """
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 6:
         raise ValueError("問題上限須為 1 至 6")
+    from .question_audit import missing_lookup_components, thin_observable
+
     selected, rejected, pool = [], [], []
     seen, axes, drivers = set(), set(), set()
     top_tied = cutoff_tied = False
@@ -211,10 +227,21 @@ def select(rows, limit=6):
         if 0 < limit - len(selected) < len(tier):
             cutoff_tied = True
         while tier:
-            # Stable diversity-first display when priorities are identical.
+            # A limited display cannot show every tied item. Preserve diversity,
+            # then show unreferenced items with fewer lexical lookup-risk cues
+            # first. This cannot verify access or establish factual correctness.
             i = min(range(len(tier)), key=lambda j: (tier[j]["axis"] in axes,
-                                                     _key(tier[j]["driver"]) in drivers))
+                                                     _key(tier[j]["driver"]) in drivers,
+                                                     _unreferenced_lookup_risk(tier[j]),
+                                                     bool(missing_lookup_components(tier[j])),
+                                                     thin_observable(tier[j])))
             item = tier.pop(i)
+            if missing_lookup_components(item):
+                item["rationale"] += "；主問所需資料的查核描述待補（字面檢查）"
+            if thin_observable(item):
+                item["rationale"] += "；查核只確認事件發生、時點或數量（字面檢查）"
+            if _unreferenced_lookup_risk(item):
+                item["rationale"] += "；查核可能需細項或反事實資料，是否公開仍須核實"
             if len(selected) == limit:
                 reject(item, "同分超出顯示上限" if rank <= limit else "超出顯示上限")
                 continue

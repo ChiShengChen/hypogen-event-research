@@ -1,0 +1,60 @@
+{
+  "id": "P08",
+  "arm": "native",
+  "packet": {
+    "event_text": "Sonos Reports First Quarter Fiscal 2025 Results",
+    "target": "Sonos",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "The company announced a reorganization and reduction in force involving approximately 12% of its employees",
+        "source": "https://investors.sonos.com/news-and-events/investor-news/latest-news/2025/Sonos-Reports-First-Quarter-Fiscal-2025-Results/default.aspx",
+        "published_at": "2025-02-06",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "Sonos 於 2025 年 2 月 6 日宣布重組及裁員，涉及約 12% 員工。公告後一年內，經常性營業費用的節省，是否足以抵銷毛利額的減少，使本業損益改善？",
+    "mechanism": "若重組主要精簡重複職能，人事成本可持續下降，而產品開發與銷售能力得以維持。即使營收承壓，只要費用節省超過毛利額減幅，排除一次性重組費用後的營業損益仍可改善。",
+    "rival": "裁員也可能是因應需求持續疲弱的防守措施。若銷量下降或折扣加深，流失的毛利可能吃掉全部費用節省。",
+    "expected": "若精簡奏效，重組執行後應可在多個季度看到經常性營業費用年減。若毛利額也下降，同期費用節省金額應大於毛利額減少金額。",
+    "alternative": "若防守性縮編的解釋較符合資料，應可看到營收與毛利額持續年減，且毛利額減幅等於或大於費用節省額。即使費用下降，也應將營運判斷改為縮編僅能緩衝需求壓力。",
+    "check": "起點為 Sonos 的 2025 財年第一季公告（E1）。查核時取公告後一年內發布的季度業績、10-Q 與 10-K，逐季對照上年同期的營收、毛利額、營業費用及營業損益，以金額比較毛利變化與費用節省。依重組附註按列報科目剔除兩期可辨認的一次性費用，並核對管理層對人事成本、銷量及折扣的說明。現有資料只有重組公告，沒有同口徑季度數值或職能別裁減資料，無法估算節省額或判定哪項解釋成立。"
+  },
+  "elapsed_seconds": 16.074,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13753,
+      "cached_input_tokens": 13056,
+      "output_tokens": 520
+    }
+  ],
+  "session_hashes": [
+    "0b1270cd5be177436a17bf5be459c4635300c41bf2cd1b5f86d09876745fb7b4"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"Sonos 於 2025 年 2 月 6 日宣布重組及裁員，涉及約 12% 員工。公告後一年內，經常性營業費用的節省，是否足以抵銷毛利額的減少，使本業損益改善？\",\n  \"mechanism\": \"若重組主要精簡重複職能，人事成本可持續下降，而產品開發與銷售能力得以維持。即使營收承壓，只要費用節省超過毛利額減幅，排除一次性重組費用後的營業損益仍可改善。\",\n  \"rival\": \"裁員也可能是因應需求持續疲弱的防守措施。若銷量下降或折扣加深，流失的毛利可能吃掉全部費用節省。\",\n  \"expected\": \"若精簡奏效，重組執行後應可在多個季度看到經常性營業費用年減。若毛利額也下降，同期費用節省金額應大於毛利額減少金額。\",\n  \"alternative\": \"若防守性縮編的解釋較符合資料，應可看到營收與毛利額持續年減，且毛利額減幅等於或大於費用節省額。即使費用下降，也應將營運判斷改為縮編僅能緩衝需求壓力。\",\n  \"check\": \"起點為 Sonos 的 2025 財年第一季公告（E1）。查核時取公告後一年內發布的季度業績、10-Q 與 10-K，逐季對照上年同期的營收、毛利額、營業費用及營業損益，以金額比較毛利變化與費用節省。依重組附註按列報科目剔除兩期可辨認的一次性費用，並核對管理層對人事成本、銷量及折扣的說明。現有資料只有重組公告，沒有同口徑季度數值或職能別裁減資料，無法估算節省額或判定哪項解釋成立。\"\n}"
+  ],
+  "model_turn_count": 1
+}

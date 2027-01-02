@@ -1,0 +1,60 @@
+{
+  "id": "P10",
+  "arm": "native",
+  "packet": {
+    "event_text": "Chewy Launches “Get Real™,” A New Healthy Fresh Food for Dogs",
+    "target": "Chewy",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "a new line of minimally processed, fresh dog food available only at Chewy.",
+        "source": "https://investor.chewy.com/news-and-events/news/news-details/2025/Chewy-Launches-Get-Real-A-New-Healthy-Fresh-Food-for-Dogs/default.aspx",
+        "published_at": "2025-09-10",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "公告後一年內（2025 年 9 月 10 日至 2026 年 9 月 10 日），Get Real 是否為 Chewy 帶來原本會流向其他通路的狗糧消費，足以提高狗糧總銷售額，或其銷售主要來自既有客戶改買新品？",
+    "mechanism": "公告指出 Get Real 是僅在 Chewy 販售的微加工鮮食狗糧（E1）。若原先在其他通路購買鮮食的飼主為了這款產品轉向 Chewy 並持續回購，獨家供應就可能提高 Chewy 在這些家庭狗糧支出中的占比。",
+    "rival": "既有客戶也可能用 Get Real 取代原本就在 Chewy 購買的狗糧。如此一來，即使新品持續收到訂單，也可能只是改變站內商品組合。",
+    "expected": "若跨通路轉單是主因，應可觀察到首次在 Chewy 買狗糧的 Get Real 買家持續回購，且其新增消費在扣除既有買家減購其他狗糧的金額後，仍對狗糧總銷售額有正貢獻。購買來源調查若顯示這些家庭原在其他通路買狗糧，會進一步支持此解釋。",
+    "alternative": "若站內替代是主因，Get Real 買家應多為既有狗糧客戶，其在 Chewy 減少購買其他狗糧的金額接近新品支出。即使新品回購率高，這種結果仍會使營運判斷偏向商品組合調整。",
+    "check": "以 E1 的 Chewy 投資人關係新聞稿核對上市日期與獨家性。可查核的後續來源為 Chewy 公開財報、法說會資料或公開買家調查。優先找按首次與既有狗糧買家分組的回購率，以及各組在 Chewy 的新品、其他狗糧與狗糧合計支出；以去年同期及上市前購買趨勢相近的未購新品客群作對照。所給資料僅有上市公告，缺少上述分組數據、同口徑價格與品類營收，目前無法區分兩種解釋或外推獲利。"
+  },
+  "elapsed_seconds": 18.092,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13759,
+      "cached_input_tokens": 13056,
+      "output_tokens": 588
+    }
+  ],
+  "session_hashes": [
+    "57b64f0f37daf29f2f71a214891ba775d6d4014702839d365588ac5a17e58fad"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"公告後一年內（2025 年 9 月 10 日至 2026 年 9 月 10 日），Get Real 是否為 Chewy 帶來原本會流向其他通路的狗糧消費，足以提高狗糧總銷售額，或其銷售主要來自既有客戶改買新品？\",\n  \"mechanism\": \"公告指出 Get Real 是僅在 Chewy 販售的微加工鮮食狗糧（E1）。若原先在其他通路購買鮮食的飼主為了這款產品轉向 Chewy 並持續回購，獨家供應就可能提高 Chewy 在這些家庭狗糧支出中的占比。\",\n  \"rival\": \"既有客戶也可能用 Get Real 取代原本就在 Chewy 購買的狗糧。如此一來，即使新品持續收到訂單，也可能只是改變站內商品組合。\",\n  \"expected\": \"若跨通路轉單是主因，應可觀察到首次在 Chewy 買狗糧的 Get Real 買家持續回購，且其新增消費在扣除既有買家減購其他狗糧的金額後，仍對狗糧總銷售額有正貢獻。購買來源調查若顯示這些家庭原在其他通路買狗糧，會進一步支持此解釋。\",\n  \"alternative\": \"若站內替代是主因，Get Real 買家應多為既有狗糧客戶，其在 Chewy 減少購買其他狗糧的金額接近新品支出。即使新品回購率高，這種結果仍會使營運判斷偏向商品組合調整。\",\n  \"check\": \"以 E1 的 Chewy 投資人關係新聞稿核對上市日期與獨家性。可查核的後續來源為 Chewy 公開財報、法說會資料或公開買家調查。優先找按首次與既有狗糧買家分組的回購率，以及各組在 Chewy 的新品、其他狗糧與狗糧合計支出；以去年同期及上市前購買趨勢相近的未購新品客群作對照。所給資料僅有上市公告，缺少上述分組數據、同口徑價格與品類營收，目前無法區分兩種解釋或外推獲利。\"\n}"
+  ],
+  "model_turn_count": 1
+}

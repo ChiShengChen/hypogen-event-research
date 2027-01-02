@@ -61,7 +61,8 @@ def test_earnings_replay_keeps_guidance_separate_from_consensus(workbench):
     assert margin["delta"] == "-3 個百分點"
     assert all(not row["consensus"] for row in note["observed"])
     assert any("市場共識" in g for g in note["gaps"])
-    assert [x["value"] for x in note["metrics"]] == ["-52.70%", "約 53.17%"]
+    # The first source numbers are exact, but their ratio is rounded.
+    assert [x["value"] for x in note["metrics"]] == ["約 -52.70%", "約 53.17%"]
     sources = {x["tag"]: x for x in note["sources"]}
     assert all("asml-q4:actual" != x["id"] for x in sources.values())
     for group in ("observed", "scenarios", "angles", "metrics", "edges"):

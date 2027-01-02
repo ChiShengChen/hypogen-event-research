@@ -1,0 +1,86 @@
+{
+  "id": "C12",
+  "arm": "old",
+  "prompt_sha256": "c1370df88ae1dce13526f1e3cdb4ba2311d70035566a5bcda8bed0dd25c5c9af",
+  "response_sha256": "51d0d25c1f2c480eb7d0cffbbd6b4f18d6739bdb3fc1c0f24cec2bee90f94678",
+  "response_characters": 1574,
+  "packet": {
+    "event_text": "One Liberty Properties Signs Agreement to Purchase Four-Building Industrial Portfolio in Milwaukee for $34 Million",
+    "target": "One Liberty Properties",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "a four-building industrial portfolio totaling 277,117 square feet on approximately 25 acres",
+        "source": "https://www.globenewswire.com/news-release/2026/11/2/3393754/0/en/one-liberty-properties-signs-agreement-to-purchase-four-building-industrial-portfolio-in-milwaukee-for-34-million.html",
+        "published_at": "2026-11-02T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "交割是否完成？揭露的首年 NOI 收益率是否高於本案資金成本？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "交割起一年內到期（含現有空置）面積占比是否低於 20%？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "One Liberty Properties",
+    "horizon": "公告後一年",
+    "event_type": "工業不動產組合收購（簽約）",
+    "summary": "關鍵未知：是否及何時交割、收益率與資金成本之差、租約到期與租金。標題價 $34M 除以 277,117 平方英尺約 $123/平方英尺（含土地），缺可比基準，不能判定貴或便宜。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "E1 僅揭露棟數、建物與土地面積；$34M 來自事件標題。",
+      "輸入未含 NOI、出租率、租約、資金來源、交割條件與日期；來源全文能否提供待核。",
+      "缺市場共識、股價與每股基準，不推估預期差或每股影響。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "model_messages": [
+    "{\"event_type\":\"工業不動產組合收購（簽約）\",\"target\":\"One Liberty Properties\",\"horizon\":\"公告後一年\",\"summary\":\"關鍵未知：是否及何時交割、收益率與資金成本之差、租約到期與租金。標題價 $34M 除以 277,117 平方英尺約 $123/平方英尺（含土地），缺可比基準，不能判定貴或便宜。\",\"candidates\":[{\"stance\":\"利差能否支撐增益\",\"axis\":\"financing\",\"driver\":\"收購收益率與增量資金成本之差\",\"metric\":\"年化 NOI/總收購成本 − 加權資金年成本（百分點）\",\"scope\":\"Milwaukee 四棟組合\",\"period\":\"交割後首個完整年度\",\"source\":\"公司交割公告、8-K、10-Q、法說\",\"baseline\":\"不收購；資金用途的替代報酬未知\",\"question\":\"交割是否完成？揭露的首年 NOI 收益率是否高於本案資金成本？\",\"counter_question\":\"即使高於借款利率，計入權益、出售資產的放棄收益與費用後仍增益嗎？\",\"mechanism\":\"利差決定每股現金流貢獻；簽約不等於交割。\",\"rival\":\"資金來自出售資產，總 NOI 增加大部分僅是替換。\",\"expected\":\"利差 >0 個百分點\",\"alternative\":\"利差 ≤0 個百分點\",\"update\":\"本案層面具正利差，仍待每股與淨增量驗證。\",\"alternative_update\":\"首年增益假設下修。\",\"profit_flip\":\"NOI − 資金年成本 =0 為分界；另扣資本支出才近似現金貢獻。缺資金成本則不判定。\",\"action\":\"wait\",\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\",\"evidence_ids\":[\"E1\"]},{\"stance\":\"租約品質與重訂價\",\"axis\":\"timing\",\"driver\":\"出租率、租約到期與現租金\",\"metric\":\"一年內到期面積/277,117 平方英尺\",\"scope\":\"同四棟可出租面積\",\"period\":\"交割起 12 個月\",\"source\":\"收購公告全文、公司補充資料、10-Q/10-K\",\"baseline\":\"門檻 20% 為分析假設，非市場共識\",\"question\":\"交割起一年內到期（含現有空置）面積占比是否低於 20%？\",\"counter_question\":\"到期集中若伴隨低於市場的現租金，會否反成上行來源？\",\"mechanism\":\"空置與到期影響收租連續性、租賃佣金及改裝支出。\",\"rival\":\"高到期占比可由續租加價抵銷；兩者可並存，單看占比無法定損益。\",\"expected\":\"占比 <20%\",\"alternative\":\"占比 ≥20%\",\"update\":\"首年收入中斷風險較低。\",\"alternative_update\":\"須查續租、租金差與停租期，暫不認定獲利受損。\",\"profit_flip\":\"續租租金增額 − 停租損失 − 租賃與改裝成本 <0 時轉負；目前缺值。\",\"action\":\"ask\",\"proxy\":false,\"effort\":\"medium\",\"impact\":\"medium\",\"evidence_ids\":[\"E1\"]}],\"gaps\":[\"E1 僅揭露棟數、建物與土地面積；$34M 來自事件標題。\",\"輸入未含 NOI、出租率、租約、資金來源、交割條件與日期；來源全文能否提供待核。\",\"缺市場共識、股價與每股基準，不推估預期差或每股影響。\"]}"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "V01",
+  "arm": "native",
+  "packet": {
+    "event_text": "Owens Corning to Sell Glass Reinforcements Business to Praana Group",
+    "target": "Owens Corning",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The business generated revenue of approximately $1.1 billion in 2024",
+        "source": "https://investor.owenscorning.com/investors/stock-performance-and-earnings/press-releases/press-release-details/2025/Owens-Corning-to-Sell-Glass-Reinforcements-Business-to-Praana-Group/default.aspx",
+        "published_at": "2025-02-14T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investor.owenscorning.com/investors/stock-performance-and-earnings/press-releases/press-release-details/2025/Owens-Corning-to-Sell-Glass-Reinforcements-Business-to-Praana-Group/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "The business generated revenue of approximately $1.1 billion in 2024",
+        "published_at": "2025-02-14T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "Owens Corning 擬將玻璃增強材料業務出售予 Praana Group。公告後一年內，若交易完成，公司能否隨業務移轉而削減共用成本，使保留業務的營業利益率維持在出售前的同口徑水準？",
+    "mechanism": "該業務 2024 年營收約 11 億美元（E1）。若支援該業務的人員與設施隨交易移轉，或公司能在交割後縮減相關支出，保留業務就能在較小的營收規模下維持獲利效率。",
+    "rival": "該業務原先分攤的總部或共用設施成本可能在交割後繼續發生。即使相關營收已移出，保留業務仍須負擔這些支出，營業利益率因而承壓。",
+    "expected": "若成本同步移出，交割後可比季度的經常性共用費用應較上年同期減少。扣除處分損益與一次性分拆費用後，在售價、銷量及產品組合影響可比的條件下，保留業務營業利益率應接近或高於出售前基準。",
+    "alternative": "若成本滯留，公司揭露的未移轉支出應延續至交割後，且能解釋保留業務同口徑營業利益率的降幅。若降幅主要來自售價或銷量下降，則不足以支持成本滯留的解釋。",
+    "check": "E1 為公司 2025 年 2 月 14 日出售公告，所附摘錄僅提供該業務營收，缺少其營業利益、共用成本及交割日期。可查核公告後一年內公開的公司交割公告、季報、年報及財報簡報，先確認交割日，再以相同業務範圍及費用歸屬計算交割後與上年同期的營業利益率（保留業務營業利益除以其營收），並核對共用費用變動與管理層揭露的價量影響。若期間內尚未交割，或揭露不足以重建基準，則無法判定。"
+  },
+  "card": {
+    "question": "Owens Corning 擬將玻璃增強材料業務出售予 Praana Group。公告後一年內，若交易完成，公司能否隨業務移轉而削減共用成本，使保留業務的營業利益率維持在出售前的同口徑水準？",
+    "mechanism": "該業務 2024 年營收約 11 億美元（E1）。若支援該業務的人員與設施隨交易移轉，或公司能在交割後縮減相關支出，保留業務就能在較小的營收規模下維持獲利效率。",
+    "rival": "該業務原先分攤的總部或共用設施成本可能在交割後繼續發生。即使相關營收已移出，保留業務仍須負擔這些支出，營業利益率因而承壓。",
+    "expected": "若成本同步移出，交割後可比季度的經常性共用費用應較上年同期減少。扣除處分損益與一次性分拆費用後，在售價、銷量及產品組合影響可比的條件下，保留業務營業利益率應接近或高於出售前基準。",
+    "alternative": "若成本滯留，公司揭露的未移轉支出應延續至交割後，且能解釋保留業務同口徑營業利益率的降幅。若降幅主要來自售價或銷量下降，則不足以支持成本滯留的解釋。",
+    "check": "E1 為公司 2025 年 2 月 14 日出售公告，所附摘錄僅提供該業務營收，缺少其營業利益、共用成本及交割日期。可查核公告後一年內公開的公司交割公告、季報、年報及財報簡報，先確認交割日，再以相同業務範圍及費用歸屬計算交割後與上年同期的營業利益率（保留業務營業利益除以其營收），並核對共用費用變動與管理層揭露的價量影響。若期間內尚未交割，或揭露不足以重建基準，則無法判定。"
+  },
+  "elapsed_seconds": 16.589,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 14022,
+      "cached_input_tokens": 0,
+      "output_tokens": 566
+    }
+  ],
+  "session_hashes": [
+    "1bdc3280fc051c3f8f97e63fe8a62a79f351c846a4b64cb73453e8176988689d"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V01_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

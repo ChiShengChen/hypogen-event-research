@@ -1,0 +1,125 @@
+{
+  "id": "C06",
+  "arm": "new",
+  "prompt_sha256": "f1a33c8cffc7f3100acb84db105b419b44df4db48e8a9480d5c0f49b2d9c0272",
+  "response_sha256": "6bed2caf20e7e5b73e868c9700d8e8846331fac837322dffceca3ac2fb9e7a16",
+  "response_characters": 1648,
+  "packet": {
+    "event_text": "Vistra, Amazon, and X-energy Partner to Advance Development of 1-Gigawatt Advanced Nuclear Project in PJM",
+    "target": "Vistra",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The companies are targeting 960 MW of new, carbon-free capacity for the PJM regional grid",
+        "source": "https://www.prnewswire.com/news-releases/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm-302972446.html",
+        "published_at": "2026-12-21T21:01:38+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_rendered_page"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "收入可實現性",
+        "axis": "price",
+        "driver": "約束性購電與價格保障",
+        "metric": "已簽購電約的容量、定價與成本轉嫁、解約條件",
+        "scope": "本案目標 960 MW 中歸 Vistra 的售電",
+        "period": "公告日起一年",
+        "source": "三方公告、Vistra 申報與法說；價格可能保密",
+        "baseline": "無本案合約的市場售電；缺同口徑價格",
+        "question": "Vistra 能否取得足以支持投資回收的約束性售電安排？",
+        "counter_question": "若只是合作開發意向，目標容量為何能視為未來收入？",
+        "mechanism": "長約若涵蓋價格與成本風險，可改善可融資性",
+        "rival": "僅屬開發合作，收入仍暴露於市場價格與建設結果",
+        "expected": "> 0 MW：一年內揭露歸 Vistra 的約束性售電容量",
+        "alternative": "≤ 0 MW：同期明確揭露尚無約束性售電容量",
+        "update": "進一步估價格、成本與投產時點",
+        "alternative_update": "暫不將 960 MW 納入合約收入",
+        "profit_flip": "每 MWh 實現收入 < 含資本回收的全成本時利潤為負；兩者未揭露",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 89,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 5、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "Vistra 是否須以自有資本承擔本案開發風險？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Vistra",
+    "horizon": "公告後一年",
+    "event_type": "先進核能開發合作",
+    "summary": "引文僅揭露各公司目標為 PJM 新增 960 MW 無碳容量。Vistra 的出資、風險、售電條件與投產時點待核；目標容量不等於已簽約或營收。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "輸入僅一段引文；標題的合作關係與各方角色、付款方向須核對原文。",
+      "許可、燃料、併網與建設時程未揭露；一年內未必能判定 960 MW 能否如期供電。",
+      "缺價格、成本、資本支出與市場預期，無法試算損益或預期差。",
+      "是否取代 Vistra 其他投資或既有售電未知，不能把目標容量全視為公司淨增量。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "Vistra 能否取得足以支持投資回收的約束性售電安排？",
+    "mechanism": "長約若涵蓋價格與成本風險，可改善可融資性",
+    "rival": "僅屬開發合作，收入仍暴露於市場價格與建設結果",
+    "expected": "> 0 MW：一年內揭露歸 Vistra 的約束性售電容量",
+    "alternative": "≤ 0 MW：同期明確揭露尚無約束性售電容量",
+    "check": "本案目標 960 MW 中歸 Vistra 的售電／已簽購電約的容量、定價與成本轉嫁、解約條件；三方公告、Vistra 申報與法說；價格可能保密；公告日起一年"
+  },
+  "model_messages": [
+    "{\"event_type\":\"先進核能開發合作\",\"target\":\"Vistra\",\"horizon\":\"公告後一年\",\"summary\":\"引文僅揭露各公司目標為 PJM 新增 960 MW 無碳容量。Vistra 的出資、風險、售電條件與投產時點待核；目標容量不等於已簽約或營收。\",\"candidates\":[{\"stance\":\"資本風險歸屬\",\"axis\":\"financing\",\"driver\":\"Vistra 承擔的開發支出\",\"metric\":\"Vistra 具約束力的專案出資承諾額；他方分擔或償付條款\",\"scope\":\"Vistra 就本案的份額\",\"period\":\"公告日起一年\",\"source\":\"Vistra 的 8-K、10-Q、10-K 承諾附註與法說；可能未拆分本案\",\"baseline\":\"公告前無本案承諾；須以申報核對\",\"question\":\"Vistra 是否須以自有資本承擔本案開發風險？\",\"counter_question\":\"若由他方出資，Vistra 是否仍承擔超支或停案損失？\",\"mechanism\":\"自有出資先於收入；回收取決於完工與合約\",\"rival\":\"他方出資或償付，Vistra 風險有限；也可能分階段共擔\",\"expected\":\"> 0 美元：一年內揭露的 Vistra 約束性出資淨額\",\"alternative\":\"≤ 0 美元：同期明文揭露 Vistra 約束性出資淨額為零\",\"update\":\"納入資本占用與減損風險\",\"alternative_update\":\"下修近期資本風險；另查或有責任\",\"profit_flip\":\"淨現值轉正需：風險調整後現金流現值 > Vistra 淨投資現值；目前無法計算\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"medium\"},{\"stance\":\"收入可實現性\",\"axis\":\"price\",\"driver\":\"約束性購電與價格保障\",\"metric\":\"已簽購電約的容量、定價與成本轉嫁、解約條件\",\"scope\":\"本案目標 960 MW 中歸 Vistra 的售電\",\"period\":\"公告日起一年\",\"source\":\"三方公告、Vistra 申報與法說；價格可能保密\",\"baseline\":\"無本案合約的市場售電；缺同口徑價格\",\"question\":\"Vistra 能否取得足以支持投資回收的約束性售電安排？\",\"counter_question\":\"若只是合作開發意向，目標容量為何能視為未來收入？\",\"mechanism\":\"長約若涵蓋價格與成本風險，可改善可融資性\",\"rival\":\"僅屬開發合作，收入仍暴露於市場價格與建設結果\",\"expected\":\"> 0 MW：一年內揭露歸 Vistra 的約束性售電容量\",\"alternative\":\"≤ 0 MW：同期明確揭露尚無約束性售電容量\",\"update\":\"進一步估價格、成本與投產時點\",\"alternative_update\":\"暫不將 960 MW 納入合約收入\",\"profit_flip\":\"每 MWh 實現收入 < 含資本回收的全成本時利潤為負；兩者未揭露\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\"}],\"gaps\":[\"輸入僅一段引文；標題的合作關係與各方角色、付款方向須核對原文。\",\"許可、燃料、併網與建設時程未揭露；一年內未必能判定 960 MW 能否如期供電。\",\"缺價格、成本、資本支出與市場預期，無法試算損益或預期差。\",\"是否取代 Vistra 其他投資或既有售電未知，不能把目標容量全視為公司淨增量。\"]}"
+  ]
+}

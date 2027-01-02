@@ -1,0 +1,54 @@
+You carry out three search rounds, in order, for one company announcement. Each round has its own instruction and budget, given below; the budgets are strict. In rounds 2 and 3 treat the URLs and gaps of earlier rounds as already known.
+This file holds 2 independent events: K01, K02; each has its own budget. Output one JSON object whose keys are the event ids, each value: {"rounds":[{"sources":[{"url","published_on":"YYYY-MM-DD","summary"}],"gaps":["..."]}, x3],"seen_urls":[every URL returned by a search or opened, in any round]}. At most 5 sources and 3 gaps per round. Summaries in Traditional Chinese, in your own words.
+
+
+
+######## K01
+{
+ "event": "【使用者貼上文字，來源待核對。】\nRIBER RECEIVES AN ORDER FROM A EUROPEAN LEADER IN PHOTONIC QUANTUM COMPUTING FOR AN MBE 412 CLUSTER SYSTEM",
+ "target": "RIBER",
+ "horizon": null,
+ "allowed_domains": [
+  "sec.gov",
+  "globenewswire.com",
+  "businesswire.com",
+  "prnewswire.com",
+  "riber.com"
+ ],
+ "announcement_url": "https://www.globenewswire.com/news-release/2026/12/21/3424860/0/en/riber-receives-an-order-from-a-european-leader-in-photonic-quantum-computing-for-an-mbe-412-cluster-system.html",
+ "today": "2026-12-22"
+}
+
+ROUND 1
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Find the issuer's original release or filing, the disclosed figures and relevant outlook. List missing publication timing, corrections or public follow-up indicators as gaps.
+
+ROUND 2
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search specifically for a separate early release, timing clarification, correction or supplemental notice. If none exists, check the most important unresolved gap, such as a comparable publicly disclosed indicator from the issuer. Find distinct documents; do not repeat already accepted URLs.
+
+ROUND 3
+Use native web search. Search the allowed official domains only and use at most three search queries and three page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search proactively for named upstream suppliers and constrained inputs, named downstream customers or end-market proxies, and competing firms or alternative suppliers, even though the input did not ask about supply chain. Prefer dated issuer disclosures or annual reports with actual counterparty names and specific products. Where available report the direction of the link, concentration or operational dependence, timing, relevant publicly disclosed metrics, and a listing venue and ticker only when the primary disclosure explicitly identifies them. Distinguish a peer from a qualified substitute, and general relationships from event exposure. Search separately for the upstream, downstream and alternatives angles. Use up to three search queries and three page opens in this round.
+
+######## K02
+{
+ "event": "【使用者貼上文字，來源待核對。】\nGovernor Ivey Announces $97.3 Million HL Mando Investment",
+ "target": "HL Mando",
+ "horizon": null,
+ "allowed_domains": [
+  "sec.gov",
+  "globenewswire.com",
+  "businesswire.com",
+  "prnewswire.com",
+  "hlmando.com"
+ ],
+ "announcement_url": "https://governor.alabama.gov/?p=18906",
+ "today": "2026-12-22"
+}
+
+ROUND 1
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Find the issuer's original release or filing, the disclosed figures and relevant outlook. List missing publication timing, corrections or public follow-up indicators as gaps.
+
+ROUND 2
+Use native web search. Search the allowed official domains only and use at most two search queries and two page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search specifically for a separate early release, timing clarification, correction or supplemental notice. If none exists, check the most important unresolved gap, such as a comparable publicly disclosed indicator from the issuer. Find distinct documents; do not repeat already accepted URLs.
+
+ROUND 3
+Use native web search. Search the allowed official domains only and use at most three search queries and three page opens per round. Cite the exact HTTPS URLs returned by the tool. Include only authoritative primary sources with an explicit publication date shown in the official disclosure. Do not use crawl, file, updated or inferred dates. Prefer documents public on or before the cutoff date. Summarize in Traditional Chinese, including any disclosed public metrics and their periods; avoid verbatim copying. Search proactively for named upstream suppliers and constrained inputs, named downstream customers or end-market proxies, and competing firms or alternative suppliers, even though the input did not ask about supply chain. Prefer dated issuer disclosures or annual reports with actual counterparty names and specific products. Where available report the direction of the link, concentration or operational dependence, timing, relevant publicly disclosed metrics, and a listing venue and ticker only when the primary disclosure explicitly identifies them. Distinguish a peer from a qualified substitute, and general relationships from event exposure. Search separately for the upstream, downstream and alternatives angles. Use up to three search queries and three page opens in this round.

@@ -1,0 +1,144 @@
+{
+  "id": "Q11",
+  "arm": "new",
+  "packet": {
+    "event_text": "Getty Images and Shutterstock to Merge, Creating a Premier Visual Content Company",
+    "target": "Shutterstock",
+    "as_of": "2026-12-21T19:46:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "they entered into a definitive merger agreement to combine in a merger of equals transaction",
+        "source": "https://investor.shutterstock.com/static-files/3397e78d-ff27-4eec-8d46-877e974169a0#page=1",
+        "published_at": "2025-01-07T23:59:59+00:00",
+        "obtained_at": "2026-12-21T19:46:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "交割時點限制整合效益可實現的期間",
+        "axis": "timing",
+        "driver": "交割生效日至研究期末的營運時間",
+        "metric": "交割生效日後至研究期末的完整日數。若有明確紀錄證實截至期末仍未交割，計為零日。",
+        "scope": "Getty Images 與 Shutterstock 的本次合併",
+        "period": "2025 年 1 月 7 日公告後至 2026 年 1 月 7 日止",
+        "source": "單一查核為 Shutterstock 投資人關係網站的本案交易進度公告，核對截至研究期末已發布的交割生效日期或明確交易狀態。E1 所載日期是簽約公告日。",
+        "baseline": "若未發生本案，兩家公司在整個研究期內各自營運。本案交割後的共同營運日數為零，各自可達成的成本改善仍未知。",
+        "question": "依公司在研究期內明確公布的交易狀態，交割生效後至期末有幾個完整營運日曆日？",
+        "counter_question": "即使期內已交割，是否仍需一段時間才能整合營運？若部分降本在兩家公司獨立經營時也會發生，交割日能排除多少原有降本計畫？",
+        "mechanism": "需要共同控制才能執行的整合措施，最早可自交割生效後開始影響營運。生效日可界定效益實現的最長期間。",
+        "rival": "公司可在簽約後先支付交易費用，也可繼續原有降本計畫。兩者都能與期內交割並存。",
+        "expected": "> 0 日｜本案交割後至 2026 年 1 月 7 日有完整日曆日。",
+        "alternative": "= 0 日｜截至 2026 年 1 月 7 日，本案交割後的完整日曆日為零，須由期末狀態或生效日期確認。",
+        "update": "將需要共同控制的整合效益估算期間縮至實際交割後天數，實現金額仍待查。",
+        "alternative_update": "移除以完整交割後營運日為基礎的期內節省額，另保留簽約後費用及可能的交割日影響。",
+        "profit_flip": "若只考慮成本面，歸屬 Shutterstock 同一經濟範圍的期內實現節省，須超過相對獨立營運新增的交易與整合成本，損益影響才轉正。交割日期只限制節省可累積的時間。",
+        "action": "ask",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": true,
+        "effort": "low",
+        "impact": "high",
+        "score": 82,
+        "rationale": "損益影響 30、查核便利 20、直接性 8、時效 10、引文 10、條件區分 4（文字條件待核）",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        },
+        "business_model_review": {
+          "status": "conditional",
+          "topics": [
+            "直接收費或付款"
+          ],
+          "notice": "下列可能的獲利路徑屬待核條件，不代表已確認實際收費、付款方或價格：直接收費或付款。請核對誰付給誰、適用條款及期間；資料不足時保留未知。",
+          "cited_text_mentions_free": false,
+          "cited_literal_leads": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "若有符合期間的獨立申報季度，該季 Form 10-Q 是否將本案已列入損益的交易費用單列為正額，或明確揭露為零？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Shutterstock",
+    "horizon": "公告後一年",
+    "event_type": "簽訂對等合併協議",
+    "summary": "E1 確認 Getty Images 與 Shutterstock 已簽訂合併協議。判斷 Shutterstock 公告後一年的損益，先要釐清兩件事：雙方在期內有多少時間能以合併後的公司營運，以及 Shutterstock 是否已在交割前承擔交易費用。引文未交代交割狀態、費用或實際節省額，也未披露兩家公司如何向視覺內容客戶收費。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "尚未核對期內交易進度公告及季度申報。若缺乏可確定期末狀態的紀錄，交割後天數應留白；若沒有符合條件的季度或費用分項，交易費用也應留白。",
+      "E1 未披露客戶付款條件、同口徑授權價格、銷量、產品組合或毛利。若客戶在兩家公司間移轉，須有同一客群、同一期間的兩家公司合計業務量及可比未受影響客群，才能估算淨新增。",
+      "缺少獨立營運成本計畫、實際整合節省與交易效益歸屬。合併公司的總節省額即使日後可見，仍需核對 Shutterstock 的經濟權益與比較範圍。",
+      "缺少同口徑事前市場預期及估值參數，無從判斷預期差或反推隱含獲利。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "依公司在研究期內明確公布的交易狀態，交割生效後至期末有幾個完整營運日曆日？",
+    "mechanism": "需要共同控制才能執行的整合措施，最早可自交割生效後開始影響營運。生效日可界定效益實現的最長期間。",
+    "rival": "公司可在簽約後先支付交易費用，也可繼續原有降本計畫。兩者都能與期內交割並存。",
+    "expected": "> 0 日｜本案交割後至 2026 年 1 月 7 日有完整日曆日。",
+    "alternative": "= 0 日｜截至 2026 年 1 月 7 日，本案交割後的完整日曆日為零，須由期末狀態或生效日期確認。",
+    "check": "Getty Images 與 Shutterstock 的本次合併／交割生效日後至研究期末的完整日數。若有明確紀錄證實截至期末仍未交割，計為零日。；單一查核為 Shutterstock 投資人關係網站的本案交易進度公告，核對截至研究期末已發布的交割生效日期或明確交易狀態。E1 所載日期是簽約公告日。；2025 年 1 月 7 日公告後至 2026 年 1 月 7 日止"
+  },
+  "elapsed_seconds": 46.924,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15994,
+      "cached_input_tokens": 11648,
+      "output_tokens": 1926
+    }
+  ],
+  "session_hashes": [
+    "d90a6c8dddefd1b77243c7547c6108a51e78faa02d494b406409a77c54a5550d"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"簽訂對等合併協議\",\n  \"target\": \"Shutterstock\",\n  \"horizon\": \"2025 年 1 月 7 日公告後一年，截至 2026 年 1 月 7 日\",\n  \"summary\": \"E1 確認 Getty Images 與 Shutterstock 已簽訂合併協議。判斷 Shutterstock 公告後一年的損益，先要釐清兩件事：雙方在期內有多少時間能以合併後的公司營運，以及 Shutterstock 是否已在交割前承擔交易費用。引文未交代交割狀態、費用或實際節省額，也未披露兩家公司如何向視覺內容客戶收費。\",\n  \"candidates\": [\n    {\n      \"stance\": \"交割時點限制整合效益可實現的期間\",\n      \"axis\": \"timing\",\n      \"driver\": \"交割生效日至研究期末的營運時間\",\n      \"metric\": \"交割生效日後至研究期末的完整日數。若有明確紀錄證實截至期末仍未交割，計為零日。\",\n      \"scope\": \"Getty Images 與 Shutterstock 的本次合併\",\n      \"period\": \"2025 年 1 月 7 日公告後至 2026 年 1 月 7 日止\",\n      \"source\": \"單一查核為 Shutterstock 投資人關係網站的本案交易進度公告，核對截至研究期末已發布的交割生效日期或明確交易狀態。E1 所載日期是簽約公告日。\",\n      \"baseline\": \"若未發生本案，兩家公司在整個研究期內各自營運。本案交割後的共同營運日數為零，各自可達成的成本改善仍未知。\",\n      \"question\": \"依公司在研究期內明確公布的交易狀態，交割生效後至期末有幾個完整營運日曆日？\",\n      \"counter_question\": \"即使期內已交割，是否仍需一段時間才能整合營運？若部分降本在兩家公司獨立經營時也會發生，交割日能排除多少原有降本計畫？\",\n      \"mechanism\": \"需要共同控制才能執行的整合措施，最早可自交割生效後開始影響營運。生效日可界定效益實現的最長期間。\",\n      \"rival\": \"公司可在簽約後先支付交易費用，也可繼續原有降本計畫。兩者都能與期內交割並存。\",\n      \"expected\": \"> 0 日｜本案交割後至 2026 年 1 月 7 日有完整日曆日。\",\n      \"alternative\": \"= 0 日｜截至 2026 年 1 月 7 日，本案交割後的完整日曆日為零，須由期末狀態或生效日期確認。\",\n      \"update\": \"將需要共同控制的整合效益估算期間縮至實際交割後天數，實現金額仍待查。\",\n      \"alternative_update\": \"移除以完整交割後營運日為基礎的期內節省額，另保留簽約後費用及可能的交割日影響。\",\n      \"profit_flip\": \"若只考慮成本面，歸屬 Shutterstock 同一經濟範圍的期內實現節省，須超過相對獨立營運新增的交易與整合成本，損益影響才轉正。交割日期只限制節省可累積的時間。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"low\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"交易費用可能早於整合效益入帳\",\n      \"axis\": \"fixed_cost\",\n      \"driver\": \"Shutterstock 為本案認列的一次性交易費用\",\n      \"metric\": \"Shutterstock 在可完整落入研究期的申報季度中，明確歸屬本案並已列入當期損益的交易費用，以申報幣別計。\",\n      \"scope\": \"Shutterstock 自身申報範圍，限交割前費用，剔除 Getty Images 的費用及其他收購案\",\n      \"period\": \"公告後首個完整落在研究期內、且全季仍由 Shutterstock 獨立申報的季度，以該季起訖日為準\",\n      \"source\": \"單一查核為 Shutterstock 該季 Form 10-Q 的交易費用揭露。核對費用歸屬、列入損益的期間、幣別及金額；若僅有多案合計或年初至今金額且無法拆季，保留未知。\",\n      \"baseline\": \"無本案時，專為本案新增的交易費用為零。公司原有人事、法律及顧問支出仍會發生。\",\n      \"question\": \"若有符合期間的獨立申報季度，該季 Form 10-Q 是否將本案已列入損益的交易費用單列為正額，或明確揭露為零？\",\n      \"counter_question\": \"歸入本案的費用是否包含原本就會支付的人事或顧問費？若有，單列金額中有多少能視為相對獨立營運真正增加的成本？\",\n      \"mechanism\": \"若外部顧問等費用由 Shutterstock 因本案額外承擔並於當季認列，即使尚未交割，也會壓低當季稅前利潤。\",\n      \"rival\": \"既有支出的重新歸類也可能形成正額，且可與真正新增的交易費用同時存在。\",\n      \"expected\": \"> 0 申報幣別單位｜該完整季度 Shutterstock 明確歸屬本案並列入損益的交易費用。\",\n      \"alternative\": \"= 0 申報幣別單位｜該完整季度 Shutterstock 明確歸屬本案並列入損益的交易費用，須有明示零額的揭露。\",\n      \"update\": \"將已確認的正額納入該季已報稅前利潤的解讀。估算相對獨立營運的影響時，僅扣除其中真正新增的部分。\",\n      \"alternative_update\": \"以零計入該季此項已認列費用。其他季度及其他整合成本仍須另行判斷。\",\n      \"profit_flip\": \"若同季其他可歸因本案的稅前淨效益為 B，真正新增且當季費用化的成本為 C，則相對獨立營運的利潤差為 B−C，在 C 超過 B 時轉負。單列費用無法單獨識別 B 或 C。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"medium\"\n    }\n  ],\n  \"gaps\": [\n    \"尚未核對期內交易進度公告及季度申報。若缺乏可確定期末狀態的紀錄，交割後天數應留白；若沒有符合條件的季度或費用分項，交易費用也應留白。\",\n    \"E1 未披露客戶付款條件、同口徑授權價格、銷量、產品組合或毛利。若客戶在兩家公司間移轉，須有同一客群、同一期間的兩家公司合計業務量及可比未受影響客群，才能估算淨新增。\",\n    \"缺少獨立營運成本計畫、實際整合節省與交易效益歸屬。合併公司的總節省額即使日後可見，仍需核對 Shutterstock 的經濟權益與比較範圍。\",\n    \"缺少同口徑事前市場預期及估值參數，無從判斷預期差或反推隱含獲利。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

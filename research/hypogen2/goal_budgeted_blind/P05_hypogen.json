@@ -1,0 +1,95 @@
+{
+  "id": "P05",
+  "arm": "hypogen",
+  "packet": {
+    "event_text": "April 22, 2025 - 8-K: Current report",
+    "target": "Etsy",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "entered into an agreement to sell Reverb Holdings, Inc.",
+        "source": "https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-25-000027/etsy-20250421.htm",
+        "published_at": "2025-04-22",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach",
+  "compiled": {
+    "selected": [],
+    "rejected": [
+      {
+        "question": "若期內完成交割，Etsy 因出售可免除的成本，扣除交割後新增的經常性支出，是否足以彌補放棄的 Reverb 營收？",
+        "reason": "金額或比例未能對應引文或試算"
+      },
+      {
+        "question": "若 Etsy 在期內完成交割，認列對價經處分相關調整後，是否高於移出淨資產的帳面金額，因而增加當期稅前利益？",
+        "reason": "金額或比例未能對應引文或試算"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Etsy",
+    "horizon": "公告後一年",
+    "event_type": "簽署出售協議",
+    "summary": "E1 僅確認 Etsy 已簽署出售 Reverb 的協議。影響 Etsy 經常性營業利益的關鍵，是何時失去控制，以及交割後可省下的成本能否超過出售所放棄的營收。另須區分一次性處分損益與持續營運效果，兩者可能方向相反。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "輸入未提供交割或終止協議的披露。須先確認期內是否失去控制及日期，不能從簽約推定已交割。",
+      "E1 未披露 Reverb 的收費對象、費率、收入構成、獨立營業損益或出售後留存成本。若財報未列可比期間分項，應保留經常性獲利方向未知。",
+      "輸入未提供實際對價、淨資產帳面金額、交易費用或單筆處分損益，無法量化交割影響。兩項查核所指的後續財報內容均待核。",
+      "缺少同口徑事前市場共識及估值基準，無法判斷事件相對市場預期的差額。",
+      "暫停推論。未找到可用公開證據區分的問題，請補充原始公告或比較基準。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "stop"
+  },
+  "error": "production screening returned no card",
+  "elapsed_seconds": 44.478,
+  "usage": [
+    {
+      "stage": "AutoBatch",
+      "input_tokens": 15654,
+      "cached_input_tokens": 0,
+      "output_tokens": 1913
+    }
+  ],
+  "session_hashes": [
+    "fbab89be389f47dcc769bb078a73285a8aaede859a97816f2224f8668a541cfa"
+  ],
+  "model_messages": [
+    "{\n  \"event_type\": \"簽署出售協議\",\n  \"target\": \"Etsy（擬出售 Reverb Holdings, Inc.）\",\n  \"horizon\": \"公告後一年，以 2026-04-22 為觀察截止日\",\n  \"summary\": \"E1 僅確認 Etsy 已簽署出售 Reverb 的協議。影響 Etsy 經常性營業利益的關鍵，是何時失去控制，以及交割後可省下的成本能否超過出售所放棄的營收。另須區分一次性處分損益與持續營運效果，兩者可能方向相反。\",\n  \"candidates\": [\n    {\n      \"stance\": \"出售可能改善或稀釋經常性營業利益\",\n      \"axis\": \"fixed_cost\",\n      \"driver\": \"停止認列 Reverb 營收後，Etsy 實際能省下多少營運成本\",\n      \"metric\": \"交割日至觀察截止日的 Reverb 處分前可比營業損益，按相同日曆區間的上年數值作代理，以美元計\",\n      \"scope\": \"僅限 Reverb。須核對營業損益是否含 Etsy 分攤費用，並排除處分損益\",\n      \"period\": \"若期內失去控制，以失控日至 2026-04-22 為影響期間，代理值取上年相同日曆區間\",\n      \"source\": \"在一小時內優先查 Etsy 筆截至 2026-04-22 已公開、涵蓋交割的 Form 10-Q 或 Form 10-K 處分附註，核對失控日及是否單列可比期間的 Reverb 營業損益。若僅列營收、稅前損益或不同期間，代理值即無法判讀。\",\n      \"baseline\": \"若未出售，Etsy 在同期間會繼續認列 Reverb 的營收與相關成本。上年同期損益只能近似該基準。\",\n      \"question\": \"若期內完成交割，Etsy 因出售可免除的成本，扣除交割後新增的經常性支出，是否足以彌補放棄的 Reverb 營收？\",\n      \"counter_question\": \"若 Reverb 帳面虧損包含交割後仍由 Etsy 承擔的總部費用，或其本來就會轉盈，出售仍能改善 Etsy 的營業利益嗎？\",\n      \"mechanism\": \"令 R 為未出售時的 Reverb 營收，A 為出售後可免除的成本，T 為新增的經常性支出。相對未出售基準，交割後營業利益差額為 A−R−T，三項均按同一期間計量。\",\n      \"rival\": \"歷史虧損與成本留存可以同時成立。若未拆出可避免成本，或缺乏當期未出售基準，單憑歷史損益無法區分退出虧損業務與放棄正貢獻。\",\n      \"expected\": \"< 0 美元：Reverb 上年相同日曆區間的可比營業損益。\",\n      \"alternative\": \"≥ 0 美元：Reverb 上年相同日曆區間的可比營業損益。\",\n      \"update\": \"將消除歷史虧損納入改善情境，改善幅度仍取決於費用能否隨出售而消失。\",\n      \"alternative_update\": \"按歷史口徑，移出 Reverb 至多對營業利益中性；若要上修持續獲利，須另有可辨認的節省或未出售時獲利惡化的依據。\",\n      \"profit_flip\": \"> 0 美元時，A−R−T 使 Etsy 經常性營業利益高於未出售基準。等於零為損益兩平，小於零則稀釋獲利。若期內未失去控制，期內沒有停止合併帶來的效果。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": true,\n      \"effort\": \"medium\",\n      \"impact\": \"high\"\n    },\n    {\n      \"stance\": \"交割可能產生一次性處分利益或損失\",\n      \"axis\": \"other\",\n      \"driver\": \"實際認列的處分對價與所移出淨資產帳面金額之差\",\n      \"metric\": \"Etsy 就 Reverb 出售在公告後一年內認列的稅前處分損益，美元\",\n      \"scope\": \"Etsy 合併報表中可單獨歸屬於 Reverb 出售的處分損益\",\n      \"period\": \"2025-04-22 公告後至 2026-04-22，按認列日歸期\",\n      \"source\": \"查 Etsy 截至觀察截止日已公開且涵蓋交割期的 Form 10-Q 或 Form 10-K 處分附註，核對認列日與 Reverb 單筆稅前處分損益。若只列售價或多筆處分合計，便無法判定。\",\n      \"baseline\": \"未出售情境下，這筆出售的處分損益為零。\",\n      \"question\": \"若 Etsy 在期內完成交割，認列對價經處分相關調整後，是否高於移出淨資產的帳面金額，因而增加當期稅前利益？\",\n      \"counter_question\": \"即使收到現金，所收對價是否僅足以回收部分資產帳面金額？\",\n      \"mechanism\": \"處分損益取決於認列對價減去移出淨資產帳面金額，再計入附註所列處分調整。若附註直接列出單筆處分損益，即可判讀其方向。\",\n      \"rival\": \"處分利益可以和交割後營業利益下降並存。若只見 Etsy 合併稅前利益變動，持續營運表現也可解釋該變動。\",\n      \"expected\": \"> 0 美元：Etsy 在公告後一年內認列的 Reverb 稅前處分損益。\",\n      \"alternative\": \"≤ 0 美元：Etsy 在公告後一年內認列的 Reverb 稅前處分損益，須有明確金額或可核實的零值。\",\n      \"update\": \"依已認列金額上修相對未出售基準的一次性稅前利益，經常性獲利另行估計。\",\n      \"alternative_update\": \"零值代表該項對期內稅前利益中性，負值則依認列金額下修一次性稅前利益。\",\n      \"profit_flip\": \"> 0 美元時，經調整對價減移出淨資產帳面金額使稅前利益高於未出售基準。差額轉負即形成處分損失。\",\n      \"action\": \"ask\",\n      \"evidence_ids\": [\"E1\"],\n      \"proxy\": false,\n      \"effort\": \"low\",\n      \"impact\": \"medium\"\n    }\n  ],\n  \"gaps\": [\n    \"輸入未提供交割或終止協議的披露。須先確認期內是否失去控制及日期，不能從簽約推定已交割。\",\n    \"E1 未披露 Reverb 的收費對象、費率、收入構成、獨立營業損益或出售後留存成本。若財報未列可比期間分項，應保留經常性獲利方向未知。\",\n    \"輸入未提供實際對價、淨資產帳面金額、交易費用或單筆處分損益，無法量化交割影響。兩項查核所指的後續財報內容均待核。\",\n    \"缺少同口徑事前市場共識及估值基準，無法判斷事件相對市場預期的差額。\"\n  ]\n}"
+  ],
+  "model_turn_count": 1
+}

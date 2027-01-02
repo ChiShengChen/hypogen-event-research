@@ -131,9 +131,12 @@ def test_lookup_scoping_live_cutoff_and_no_followup_search(app):
     _, db, engine = app
     key, first = create(app, PUBLIC)
     audit = first["supply_research"]["search"]
-    assert audit["status"] == "searched" and audit["calls"] == 1 and audit["accepted"] == 1
-    assert audit["web_actions"] == 3
-    assert engine.searches[0]["operating_question"] == audit["focus"]
+    assert audit["status"] == "searched" and audit["calls"] == 3 and audit["accepted"] == 1
+    assert audit["web_actions"] == 9 and not audit["partial"]
+    assert [r["stage"] for r in audit["rounds"]] == ["initial", "follow_up", "supply_chain"]
+    assert [r["accepted"] for r in audit["rounds"]] == [1, 0, 0]  # the same page is not admitted twice
+    assert "operating_question" not in engine.searches[0]
+    assert "各輪採用" in first["markdown"]
     (evidence,) = first["evidence"]
     assert audit["source_ids"] == [evidence["id"]]
     assert evidence["source"] == "https://issuer.test/notice" and evidence["text_format"] == "summary"
@@ -142,7 +145,7 @@ def test_lookup_scoping_live_cutoff_and_no_followup_search(app):
     result = db.answer_question(
         key, first, Question(parent_revision=1, question="有備援嗎？"), with_generation(engine, "v20")
     )
-    assert result["gaps"] and len(engine.searches) == 1
+    assert result["gaps"] and len(engine.searches) == 3
     key2, second = create(app, PUBLIC)
     assert key != key2 and second["evidence"] == first["evidence"]
     cached = second["supply_research"]["search"]
@@ -155,9 +158,9 @@ def test_lookup_scoping_live_cutoff_and_no_followup_search(app):
     assert not third["evidence"] and third["supply_research"]["search"]["status"] == "empty"
     _, fourth = create(app, PUBLIC | {"public_domains": ["different.test"]})
     assert fourth["supply_research"]["search"]["status"] == "negative_hit"
-    assert len(engine.searches) == 2
+    assert len(engine.searches) == 6
     _, private = create(app, {"text": EVENT})
-    assert not private["evidence"] and len(engine.searches) == 2
+    assert not private["evidence"] and len(engine.searches) == 6
 
 
 def test_failure_does_not_poison_cache(app):
@@ -167,7 +170,7 @@ def test_failure_does_not_poison_cache(app):
     assert failed["supply_research"]["search"]["status"] == "failed" and not failed["evidence"]
     engine.fail = False
     assert create(app, PUBLIC)[1]["supply_research"]["search"]["status"] == "searched"
-    assert len(engine.searches) == 2
+    assert len(engine.searches) == 4  # one failed call, then three rounds
 
 
 def test_fixed_history_and_cache_are_separate(app):
@@ -181,7 +184,7 @@ def test_fixed_history_and_cache_are_separate(app):
             "/events?generation=v20",
         )
         assert report["supply_research"]["search"]["status"] == status and not report["evidence"]
-    assert len(app[2].searches) == 1
+    assert len(app[2].searches) == 3
 
 
 @pytest.mark.parametrize(
@@ -295,7 +298,7 @@ def test_mcp_auto_once_and_compact_snapshot(tmp_path):
     result = asyncio.run(call())
     assert result["report"]["supply_research"]["search"]["status"] == "searched"
     assert asyncio.run(call())["report_id"] == result["report_id"]
-    assert len(engine.searches) == 1
+    assert len(engine.searches) == 3
 
 
 def test_disallow_mixed_search_policies(app):
@@ -306,3 +309,68 @@ def test_disallow_mixed_search_policies(app):
     structured = event(industry=True).model_dump(mode="json")
     assert client.post("/events?generation=v20", json=structured).status_code == 422
     assert not engine.searches and not engine.generations
+
+
+def test_every_opted_in_event_is_collected_without_a_keyword(app):
+    assert supply_search.plan(event("Acme Opens a Restaurant"))["status"] == "quiet"
+    _, report = create(app, {"text": "Acme Opens a Restaurant", "public_domains": ["issuer.test"]})
+    audit = report["supply_research"]["search"]
+    assert audit["status"] == "searched" and audit["accepted"] == 1 and len(app[2].searches) == 3
+
+
+def test_production_uses_the_tested_follow_up_instruction(app, monkeypatch):
+    seen = []
+    original = Provider.search
+    monkeypatch.setattr(Provider, "search", lambda self, schema, instruction, context: (
+        seen.append(instruction), original(self, schema, instruction, context))[1])
+    assert Provider.supports_business_linkages
+    create(app, PUBLIC)
+    assert "another named business" not in seen[1] and "supplemental notice" in seen[1]
+
+
+def test_gap_rule_can_be_restored_and_does_not_share_results(app, monkeypatch):
+    create(app, PUBLIC)
+    monkeypatch.setenv("RESEARCH_V20_COLLECTION", "gap")
+    _, report = create(app, PUBLIC)
+    audit = report["supply_research"]["search"]
+    assert audit["status"] == "searched" and audit["calls"] == 1 and "rounds" not in audit
+    assert app[2].searches[-1]["operating_question"] == audit["focus"] and len(app[2].searches) == 4
+    _, quiet = create(app, {"text": "Acme Opens a Restaurant", "public_domains": ["issuer.test"]})
+    assert quiet["supply_research"]["search"]["status"] == "quiet" and len(app[2].searches) == 4
+
+
+def test_unknown_collection_mode_is_reported(app, monkeypatch):
+    monkeypatch.setenv("RESEARCH_V20_COLLECTION", "always")
+    assert app[0].post(API, json=PUBLIC).status_code == 502 and not app[2].searches
+
+
+def test_a_late_failure_keeps_earlier_sources_and_is_retried_soon(app, monkeypatch):
+    from datetime import timedelta
+    from research_app import supply_cache
+
+    original = Provider.search
+
+    def second_round_fails(self, schema, instruction, context):
+        if len(self.searches) == 1:
+            self.searches.append(context)
+            raise AdapterError("offline")
+        return original(self, schema, instruction, context)
+
+    monkeypatch.setattr(Provider, "search", second_round_fails)
+    _, report = create(app, PUBLIC)
+    audit = report["supply_research"]["search"]
+    assert audit["partial"] and audit["accepted"] == 1 and len(report["evidence"]) == 1
+    assert [r.get("status") for r in audit["rounds"]] == [None, "failed"] and "中途失敗" in audit["reason"]
+    kept = datetime.fromisoformat(audit["expires_at"]) - datetime.fromisoformat(audit["cached_at"])
+    assert kept == supply_cache.NEGATIVE_TTL and supply_cache.LEASE > timedelta(seconds=3 * 120)
+
+
+def test_present_cutoff_no_longer_drops_every_source():
+    from datetime import timezone
+    from research_app import discovery
+
+    now = event(as_of=datetime.now(timezone.utc).isoformat())
+    assert discovery.collect(now, Provider())[0] == []  # a fixed cutoff still holds
+    assert len(discovery.collect(now, Provider(), live_now=True)[0]) == 1
+    with pytest.raises(ValueError):
+        discovery.collect(now.model_copy(update={"search_mode": "historical_replay"}), Provider(), live_now=True)

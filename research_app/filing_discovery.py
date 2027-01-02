@@ -44,7 +44,7 @@ class _Exhibits(HTMLParser):
             self.in_row = False
 
 
-def sec_reader():
+def sec_reader(limit=LIMIT):
     agent = os.environ.get("SEC_USER_AGENT", "").strip()
     if not agent:
         raise ValueError("set SEC_USER_AGENT to identify your organization and contact")
@@ -57,7 +57,10 @@ def sec_reader():
         ) as response:
             if response.geturl() != url or response.status != 200:
                 raise ValueError("unexpected response")
-            return response.read(LIMIT + 1)
+            data = response.read(limit + 1)
+            if limit > LIMIT and len(data) > limit:
+                raise ValueError("invalid response size")
+            return data
 
     return get
 

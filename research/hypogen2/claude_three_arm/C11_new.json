@@ -1,0 +1,125 @@
+{
+  "id": "C11",
+  "arm": "new",
+  "prompt_sha256": "cc65c2471967c27f20dd0fcb8ae37c25b6a535871805ee0f3fd4e19690a44868",
+  "response_sha256": "c9da6160579e1604b78998734f8d5d81a4dd6d95de710d90dcba1f69c459cb7d",
+  "response_characters": 1522,
+  "packet": {
+    "event_text": "Dana and PACCAR Announce Formation of Joint Venture for Commercial Vehicle Axle and Driveline Manufacturing",
+    "target": "Dana Incorporated",
+    "as_of": "2026-12-21T21:01:38+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "will provide vertical integration and captive supply of axles and driveline systems for Kenworth and Peterbilt",
+        "source": "https://prnewswire.com/news-releases/dana-and-paccar-announce-formation-of-joint-venture-for-commercial-vehicle-axle-and-driveline-manufacturing-302968296.html",
+        "published_at": "2026-12-15T23:59:59+00:00",
+        "obtained_at": "2026-12-21T21:01:38+00:00",
+        "text_normalization": "verbatim_fragment_two_fetch_passes"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "auto_questions.attach on the saved response",
+  "compiled": {
+    "selected": [
+      {
+        "stance": "資本回收待證",
+        "axis": "financing",
+        "driver": "交易對價與出資",
+        "metric": "Dana收取現金−現金出資－承諾資本支出；持股與併表方式",
+        "scope": "Dana與本合資",
+        "period": "公告至一年後",
+        "source": "Dana的8-K、10-Q、10-K及交易協議；資本承諾可能揭露不全",
+        "baseline": "交易前Dana持有的相關資產與現金流",
+        "question": "Dana能藉合資淨回收資金，還是須淨投入以換取供貨？",
+        "counter_question": "若淨收現來自讓出高獲利資產，是否反而損害價值？",
+        "mechanism": "對價可降資金需求；出資擴產增加負擔；併表影響認列",
+        "rival": "移轉資產收現與長期投入可並存，一年現金流未必反映全期",
+        "expected": "淨現金收支 > 0",
+        "alternative": "淨現金收支 ≤ 0",
+        "update": "短期資金面較有利，再比讓出利益",
+        "alternative_update": "需以增量利益檢驗投入回收",
+        "profit_flip": "保留及新增利益的現值＋淨現金收支 < 讓出利益現值，價值判斷轉負",
+        "action": "wait",
+        "evidence_ids": [
+          "E1"
+        ],
+        "proxy": false,
+        "effort": "low",
+        "impact": "high",
+        "score": 95,
+        "rationale": "損益影響 30、查核便利 20、直接性 20、時效 5、引文 10、條件區分 10",
+        "rank": 1,
+        "public_lookup": {
+          "status": "unverified",
+          "risks": [],
+          "notice": "查核來源及所需指標是否公開尚未核實；事件引文本身不代表已披露查核所需數據。",
+          "visible_metric_candidates": []
+        }
+      }
+    ],
+    "rejected": [
+      {
+        "question": "合資使Dana可歸屬的PACCAR供貨淨增，還是只把原業務改為共享？",
+        "reason": "超出顯示上限"
+      }
+    ],
+    "top_tied": false,
+    "cutoff_tied": false,
+    "target": "Dana Incorporated",
+    "horizon": "公告後一年",
+    "event_type": "合資成立公告",
+    "summary": "關鍵未知：合資對Dana是淨增業務或既有業務移轉，以及讓出與保留的經濟利益、資金收支如何。",
+    "verified_sources": true,
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "gaps": [
+      "僅有一則摘錄；持股、對價、出資、併表、生效日與供貨期限待核。",
+      "Dana原有PACCAR營收、利潤及無合資情境未提供。",
+      "缺市場預期與同口徑財務數據。",
+      "「Dana能藉合資淨回收資金，還是須淨投入以換取供貨？」須區分整體新增與既有活動轉移：新渠道或產品增加本身仍可能只是替代。查同一群體與期間的新舊活動合計，並尋找可比的未受事件影響基準；若資料未公開或基準不可信，兩種解釋仍可能同時成立，前後差異不能直接視為因果效果。"
+    ],
+    "candidate_count": 2,
+    "reviewed_count": 0,
+    "limit": 1,
+    "action": "research"
+  },
+  "card": {
+    "question": "Dana能藉合資淨回收資金，還是須淨投入以換取供貨？",
+    "mechanism": "對價可降資金需求；出資擴產增加負擔；併表影響認列",
+    "rival": "移轉資產收現與長期投入可並存，一年現金流未必反映全期",
+    "expected": "淨現金收支 > 0",
+    "alternative": "淨現金收支 ≤ 0",
+    "check": "Dana與本合資／Dana收取現金−現金出資－承諾資本支出；持股與併表方式；Dana的8-K、10-Q、10-K及交易協議；資本承諾可能揭露不全；公告至一年後"
+  },
+  "model_messages": [
+    "{\"event_type\":\"合資成立公告\",\"target\":\"Dana Incorporated\",\"horizon\":\"公告後一年\",\"summary\":\"關鍵未知：合資對Dana是淨增業務或既有業務移轉，以及讓出與保留的經濟利益、資金收支如何。\",\"candidates\":[\n{\"stance\":\"供貨淨增待證\",\"axis\":\"substitution\",\"driver\":\"專屬供貨是新增或移轉\",\"metric\":\"PACCAR車橋傳動的Dana直接營收＋合資營收按持股份額；原有營收；卡車產量\",\"scope\":\"Kenworth、Peterbilt車橋傳動\",\"period\":\"公告前一年對公告後一年\",\"source\":\"SEC申報、法說、合資公告；客戶別營收可能未揭露\",\"baseline\":\"無合資時的營收未知；以原營收按卡車產量調整作代理\",\"question\":\"合資使Dana可歸屬的PACCAR供貨淨增，還是只把原業務改為共享？\",\"counter_question\":\"若專屬供貨鞏固原會流失的訂單，營收未增是否仍有利？\",\"mechanism\":\"新增供貨品項提高銷量；移轉既有訂單則可能分走利益\",\"rival\":\"卡車景氣或原訂專案帶動；可與移轉並存\",\"expected\":\"可歸屬營收 > 調整後基準\",\"alternative\":\"可歸屬營收 ≤ 調整後基準\",\"update\":\"淨增假設獲支持，仍須排除其他原因\",\"alternative_update\":\"下修淨增假設；另查是否防止流失\",\"profit_flip\":\"可歸屬利益增減＝合資份額＋直接利益−原利益；轉負即稀釋。缺利潤率不能算\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":true,\"effort\":\"medium\",\"impact\":\"high\"},\n{\"stance\":\"資本回收待證\",\"axis\":\"financing\",\"driver\":\"交易對價與出資\",\"metric\":\"Dana收取現金−現金出資－承諾資本支出；持股與併表方式\",\"scope\":\"Dana與本合資\",\"period\":\"公告至一年後\",\"source\":\"Dana的8-K、10-Q、10-K及交易協議；資本承諾可能揭露不全\",\"baseline\":\"交易前Dana持有的相關資產與現金流\",\"question\":\"Dana能藉合資淨回收資金，還是須淨投入以換取供貨？\",\"counter_question\":\"若淨收現來自讓出高獲利資產，是否反而損害價值？\",\"mechanism\":\"對價可降資金需求；出資擴產增加負擔；併表影響認列\",\"rival\":\"移轉資產收現與長期投入可並存，一年現金流未必反映全期\",\"expected\":\"淨現金收支 > 0\",\"alternative\":\"淨現金收支 ≤ 0\",\"update\":\"短期資金面較有利，再比讓出利益\",\"alternative_update\":\"需以增量利益檢驗投入回收\",\"profit_flip\":\"保留及新增利益的現值＋淨現金收支 < 讓出利益現值，價值判斷轉負\",\"action\":\"wait\",\"evidence_ids\":[\"E1\"],\"proxy\":false,\"effort\":\"low\",\"impact\":\"high\"}\n],\"gaps\":[\"僅有一則摘錄；持股、對價、出資、併表、生效日與供貨期限待核。\",\"Dana原有PACCAR營收、利潤及無合資情境未提供。\",\"缺市場預期與同口徑財務數據。\"]}\n"
+  ]
+}

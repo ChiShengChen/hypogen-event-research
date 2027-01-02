@@ -1,0 +1,60 @@
+{
+  "id": "P12",
+  "arm": "native",
+  "packet": {
+    "event_text": "Marqeta to Power New Klarna Debit Card in the U.S.",
+    "target": "Marqeta",
+    "as_of": "2026-12-22",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "quote": "a new debit card powered by Visa Flexible Credential (VFC) that allows access to built-in flexible payment options.",
+        "source": "https://investors.marqeta.com/news-releases/news-release-details/marqeta-power-new-klarna-debit-card-us",
+        "published_at": "2025-06-12",
+        "obtained_at": "2026-12-22"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "card": {
+    "question": "公告後一年內，Klarna 美國新簽帳卡是否為 Marqeta 帶來新增交易，足以把這次合作判為處理量的成長來源？",
+    "mechanism": "E1 指出，新卡透過 Visa Flexible Credential 提供內建的彈性付款選項。若持卡人因此把原由其他處理商承接的消費移到新卡，Marqeta 即可從既有的 Klarna 客戶關係取得新增處理量。",
+    "rival": "持卡人也可能把原已由 Marqeta 處理的 Klarna 交易移到新卡。如此一來，新卡使用量可以上升，但合作的主要作用是留住既有交易。",
+    "expected": "若新增交易機制成立，應可見新卡交易筆數增加，Marqeta 為 Klarna 處理的美國交易總筆數也高於可比基期，且公司披露能將部分淨增量歸因於新卡承接了原由其他處理商處理的消費。",
+    "alternative": "若主要是交易移轉，應可見新卡交易筆數上升的同時，Marqeta 為 Klarna 處理的其他美國產品交易筆數出現相近減量，合計筆數大致持平。這會使營運判斷轉向客戶留存。",
+    "check": "以 Marqeta 的 E1 投資人公告（2025 年 6 月 12 日）確認產品功能。查核時，檢視涵蓋公告後一年營運期間的 Marqeta 公開財報、股東信及法說資料，尋找相同期間、地區與交易定義下的新卡筆數、其他 Klarna 產品筆數及兩者合計，並與上年同期比較，核對管理層對交易來源的說明。所給資料僅證實產品功能，缺少上述分項、基期及單位經濟數據，無法判定淨增量或外推損益。"
+  },
+  "elapsed_seconds": 16.082,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13751,
+      "cached_input_tokens": 13056,
+      "output_tokens": 495
+    }
+  ],
+  "session_hashes": [
+    "7f30f6c9487c2eae1cb31e9f768ceeffcdd695ef23feb487a470cfd0b1fe19db"
+  ],
+  "model_messages": [
+    "{\n  \"question\": \"公告後一年內，Klarna 美國新簽帳卡是否為 Marqeta 帶來新增交易，足以把這次合作判為處理量的成長來源？\",\n  \"mechanism\": \"E1 指出，新卡透過 Visa Flexible Credential 提供內建的彈性付款選項。若持卡人因此把原由其他處理商承接的消費移到新卡，Marqeta 即可從既有的 Klarna 客戶關係取得新增處理量。\",\n  \"rival\": \"持卡人也可能把原已由 Marqeta 處理的 Klarna 交易移到新卡。如此一來，新卡使用量可以上升，但合作的主要作用是留住既有交易。\",\n  \"expected\": \"若新增交易機制成立，應可見新卡交易筆數增加，Marqeta 為 Klarna 處理的美國交易總筆數也高於可比基期，且公司披露能將部分淨增量歸因於新卡承接了原由其他處理商處理的消費。\",\n  \"alternative\": \"若主要是交易移轉，應可見新卡交易筆數上升的同時，Marqeta 為 Klarna 處理的其他美國產品交易筆數出現相近減量，合計筆數大致持平。這會使營運判斷轉向客戶留存。\",\n  \"check\": \"以 Marqeta 的 E1 投資人公告（2025 年 6 月 12 日）確認產品功能。查核時，檢視涵蓋公告後一年營運期間的 Marqeta 公開財報、股東信及法說資料，尋找相同期間、地區與交易定義下的新卡筆數、其他 Klarna 產品筆數及兩者合計，並與上年同期比較，核對管理層對交易來源的說明。所給資料僅證實產品功能，缺少上述分項、基期及單位經濟數據，無法判定淨增量或外推損益。\"\n}"
+  ],
+  "model_turn_count": 1
+}

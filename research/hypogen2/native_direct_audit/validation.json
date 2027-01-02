@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "timezone": "Asia/Taipei",
+  "base_commit": "fc4fe52e2427b8c08141d40f479734c0003e26c5",
+  "python_version": "3.12.16",
+  "targeted_final": {
+    "status": "passed",
+    "command": "python -m pytest -q tests/test_brief_checks.py tests/test_briefs.py tests/test_codex_receipts.py tests/test_native_direct_audit.py tests/test_token_efficiency.py tests/test_research.py",
+    "summary": "193 passed, 2 warnings in 19.87s",
+    "passed": 193,
+    "failed": 0,
+    "warnings": 2,
+    "elapsed_seconds": 19.87,
+    "exit_code": 0,
+    "provider_calls": 0
+  },
+  "full_repository": {
+    "status": "passed",
+    "command": "python -m pytest -q tests",
+    "summary": "5766 passed, 9 skipped, 3 warnings, 288 subtests passed in 743.29s (0:12:23)",
+    "exit_code": 0,
+    "note": "Started before the final harness freeze changes; the final six-file targeted suite above independently covers those changes.",
+    "passed": 5766,
+    "failed": 0,
+    "skipped": 9,
+    "deselected": 0,
+    "warnings": 3,
+    "subtests_passed": 288,
+    "elapsed_seconds": 743.29
+  },
+  "static_checks": {
+    "javascript_syntax": "passed",
+    "git_diff_check": "passed"
+  },
+  "independent_review": {
+    "kind": "software_correctness_review_by_independent_subagent",
+    "confirmed_findings": 4,
+    "unresolved_confirmed_findings": 0,
+    "verified_fixes": [
+      "receipt query/fragment credential filtering",
+      "compound amount tail cannot become a newly accepted threshold",
+      "resume freezes model and public execution settings before side effects",
+      "changed frozen code/protocol blocks the audit gate"
+    ],
+    "targeted_product_cases_passed": 14,
+    "targeted_harness_cases_passed": 12,
+    "research_blind_scores": null
+  },
+  "native_research": {
+    "status": "blocked_native_access",
+    "research_answers": 0,
+    "selected_cases": 0,
+    "quality_metrics": null,
+    "details": "native_preflight.json and study_status.json"
+  },
+  "source_sha256": {
+    "research_app/adapters.py": "01ad62af7c68a766e4ee3939ad89e0e15bbe2d993a7d15e3217f0bccfa7bb2c9",
+    "research_app/briefs.py": "d8265b9ac01534fe0e179fbc00eb7f4879e8f079bbc678619e8eb5174d318317",
+    "research_app/brief_checks.py": "8f38c489498ab7182fefea6252cfd7c25216dd26fa9d3af58861eec8a603169e",
+    "research_app/codex_receipts.py": "55b8637396b8b195456223054023e194b20188647931cf5289438501368e7b9a",
+    "research_app/web/briefs.js": "f4e2b99ee58458ebe84e595af967f63875bc22801446b8933aedd3f8433ebf5c",
+    "research/hypogen2/native_direct_audit/harness.py": "512a845d5c979aa15ec6ceb8849207c55fea10e38e2b40fde210ac6bbba2996b",
+    "research/hypogen2/native_direct_audit/PROTOCOL.md": "f384f148383f4617af7a98d0dd6166b93e768a554e1f40dba7cac7ca83f1a231"
+  },
+  "limits": [
+    "Synthetic tests and archived regressions are engineering checks, not new native research observations.",
+    "Existing 102/112 fidelity was not re-estimated."
+  ]
+}

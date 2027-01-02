@@ -1,0 +1,72 @@
+{
+  "id": "V03",
+  "arm": "native",
+  "packet": {
+    "event_text": "Nucor Towers & Structures Expanding Nationwide Footprint",
+    "target": "Nucor",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "The new $200 million Utah facility will be located on Nucor's existing Brigham City campus",
+        "source": "https://investors.nucor.com/news/news-details/2025/Nucor-Towers--Structures-Expanding-Nationwide-Footprint/default.aspx",
+        "published_at": "2025-01-09T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "公告後一年內，猶他州 Brigham City 新設施是否已為 Nucor 創造西部塔架與結構產品的新增出貨，還是主要承接原由其他廠區供應的訂單？答案會影響這筆 2 億美元投資應被視為已開始帶動銷量成長，或主要改善既有訂單的履約效率。",
+    "mechanism": "若運距與交期曾限制 Nucor 承接西部專案，在既有園區增設生產據點可能縮短交付時間，使公司取得原先難以服務的訂單，並在投產後轉為新增出貨。",
+    "rival": "西部客戶原已由 Nucor 其他廠區供應。即使猶他設施更靠近客戶，初期效益也可能來自縮短運距，同一筆訂單改由猶他出貨，公司銷量未因此增加。",
+    "expected": "若新增出貨機制成立，應能查到猶他設施在期限內投產及交貨，且公司或客戶將可辨識的新專案授標與在地供應或較短交期連結。同產品、同地區的 Nucor 各廠合計出貨量也應增加。",
+    "alternative": "若主要是轉單，應可追溯到同一客戶、同一專案的供貨地由其他廠區改為猶他，原廠對該專案的出貨相應減少。即使交期縮短，該專案向 Nucor 採購的總量仍大致持平。",
+    "check": "E1（Nucor 於 2025 年 1 月 9 日發布的擴建公告）僅確認計畫投資額與選址。以 2026 年 1 月 9 日為查核截止日，查對屆時已公開的公司營運更新、定期報告及客戶授標或驗收文件，依序核對投產日、首次交貨日、專案原供貨廠與各廠合計出貨量。若截至期限仍在建設，應判為營運效益尚待驗證。目前資料缺少投產、訂單與出貨紀錄，無法判定新增或轉單，也無法量化損益。"
+  },
+  "card": {
+    "question": "公告後一年內，猶他州 Brigham City 新設施是否已為 Nucor 創造西部塔架與結構產品的新增出貨，還是主要承接原由其他廠區供應的訂單？答案會影響這筆 2 億美元投資應被視為已開始帶動銷量成長，或主要改善既有訂單的履約效率。",
+    "mechanism": "若運距與交期曾限制 Nucor 承接西部專案，在既有園區增設生產據點可能縮短交付時間，使公司取得原先難以服務的訂單，並在投產後轉為新增出貨。",
+    "rival": "西部客戶原已由 Nucor 其他廠區供應。即使猶他設施更靠近客戶，初期效益也可能來自縮短運距，同一筆訂單改由猶他出貨，公司銷量未因此增加。",
+    "expected": "若新增出貨機制成立，應能查到猶他設施在期限內投產及交貨，且公司或客戶將可辨識的新專案授標與在地供應或較短交期連結。同產品、同地區的 Nucor 各廠合計出貨量也應增加。",
+    "alternative": "若主要是轉單，應可追溯到同一客戶、同一專案的供貨地由其他廠區改為猶他，原廠對該專案的出貨相應減少。即使交期縮短，該專案向 Nucor 採購的總量仍大致持平。",
+    "check": "E1（Nucor 於 2025 年 1 月 9 日發布的擴建公告）僅確認計畫投資額與選址。以 2026 年 1 月 9 日為查核截止日，查對屆時已公開的公司營運更新、定期報告及客戶授標或驗收文件，依序核對投產日、首次交貨日、專案原供貨廠與各廠合計出貨量。若截至期限仍在建設，應判為營運效益尚待驗證。目前資料缺少投產、訂單與出貨紀錄，無法判定新增或轉單，也無法量化損益。"
+  },
+  "elapsed_seconds": 17.363,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 13848,
+      "cached_input_tokens": 0,
+      "output_tokens": 576
+    }
+  ],
+  "session_hashes": [
+    "c54c42bfd688ab47675698821a2e3569f920e6a5165bb4fda6cbb6b4bdc9669f"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V03_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}

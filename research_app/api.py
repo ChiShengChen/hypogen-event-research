@@ -1,28 +1,32 @@
 import os
+from contextlib import asynccontextmanager
 from datetime import date, datetime
 from functools import lru_cache
 from pathlib import Path
+from threading import Event as Signal, Thread
 from typing import Annotated, Literal
 
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from . import analyst_followup
-from . import analyst_core, analyst_coverage, analyst_export, analyst_note, coverage_export, driver_lab, tw_workbench
+from . import news_gap, news_v4, news_v5, news_v6, news_v7, news_v8, news_v9, news_v10, news_v11, news_v12, news_v13, news_v14_api, news_v15_api, news_v16_api, news_v17_api, news_v18_api, news_v19_api
+from . import analyst_core, analyst_coverage, analyst_export, analyst_note, brief_checks, briefs, coverage_export, driver_lab, tw_workbench
 from .adapters import AdapterError, configured_adapter, with_generation
 from .earnings import EarningsError
+from .hypothesis_automation import AutomationConflict, AutomationRequest, execute_run, get_run, start_run
 from .hypothesis_questions import SuggestionRequest
 from .hypothesis_tree import TreeQuestion
 from .joint_session import Conflict, Record, Regenerate, Start, regenerate, session_view
 from . import observations, forecast_translation, earnings_baseline, active_forecast, hypothesis_route
-from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight
+from . import mechanism_compiler, receipt_alternatives, receipt_discovery, receipt_inquiry, receipt_preflight, receipt_generation_v2
 from . import receipt_challenge, receipt_clarification, receipt_hybrid, settlement, settlement_math
 from . import receipt_free_rebuild, receipt_induction, receipt_probe, receipt_rebuild, receipt_recheck, receipt_rival, receipt_stress
 from . import adaptive_calibration, adaptive_selection, economic_focus, unified_pool, unified_session
 from . import causal_graph, causal_model, causal_session, historical_session, contrast, contrast_session, mechanism_discovery
-from .auto_intake import AutoInput, to_event
+from .auto_intake import AutoInput, DeepInput, to_event
 from .memo_export import printable, workbook
 from .memo_workflow import MemoSignoff, freeze, identity, load, sign
 from .objective import ReviewRequest, review
@@ -94,7 +98,16 @@ def apply_search_defaults(event):
 
 
 def create_app(store=None, adapter=None):
-    app = FastAPI(title="事件驅動交易假說研究系統")
+    @asynccontextmanager
+    async def lifespan(app):
+        """While the service runs, look up what the saved briefs said would be known by now."""
+        stop = Signal()
+        if os.getenv("RESEARCH_AUTO_CHECKS", "on") != "off" and os.getenv("RESEARCH_MODE") == "codex":
+            Thread(target=brief_checks.watch, args=(storage, generator, stop), daemon=True).start()
+        yield
+        stop.set()
+
+    app = FastAPI(title="事件驅動交易假說研究系統", lifespan=lifespan)
     app.mount("/workbench-assets", StaticFiles(directory=PACKAGE / "web"), name="workbench-assets")
 
     def storage():
@@ -122,6 +135,25 @@ def create_app(store=None, adapter=None):
     def workbench():
         return FileResponse(PACKAGE / "web" / "index.html")
 
+    app.post(news_v17_api.PATH, tags=["Hypogen Core"])(news_v17_api.forecast)
+    app.post(news_v18_api.PATH, tags=["Hypogen Core"])(news_v18_api.forecast)
+    app.post(news_v19_api.PATH, tags=["Hypogen Core"])(news_v19_api.forecast)
+    app.post(news_v16_api.PATH, tags=["Hypogen Core"])(news_v16_api.forecast)
+    app.post(news_v15_api.PATH, tags=["Hypogen Core"])(news_v15_api.forecast)
+    app.post(news_v14_api.PATH, tags=["Hypogen Core"])(news_v14_api.forecast)
+    app.post(news_v13.PATH, tags=["Hypogen Core"])(news_v13.forecast)
+    app.post(news_v12.PATH, tags=["Hypogen Core"])(news_v12.forecast)
+    app.post(news_v11.PATH, tags=["Hypogen Core"])(news_v11.forecast)
+    app.post(news_v10.PATH, tags=["Hypogen Core"])(news_v10.forecast)
+    app.post(news_v9.PATH, tags=["Hypogen Core"])(news_v9.forecast)
+    app.post(news_v8.PATH, tags=["Hypogen Core"])(news_v8.forecast)
+    app.post(news_v7.PATH, tags=["Hypogen Core"])(news_v7.prepare)
+    app.post(news_v6.PATH, tags=["Hypogen Core"])(news_v6.packet)
+    app.post(news_v5.PATH, tags=["Hypogen Core"])(news_v5.arbitrate)
+    app.post(news_v4.PATH, tags=["Hypogen Core"])(news_v4.rank)
+    app.post(news_gap.MECHANISM_PATH, tags=["Hypogen Core"])(news_gap.mechanism_endpoint)
+    app.post(news_gap.DIAGNOSTIC_PATH, tags=["Hypogen Core"])(news_gap.diagnostic_endpoint)
+    app.post(news_gap.PATH, tags=["Hypogen Core"])(news_gap.endpoint)
     app.post(analyst_core.reaction.PATH, tags=["Hypogen Core"])(analyst_core.reaction.endpoint)
     app.post(analyst_followup.PATH, tags=["Hypogen Core"])(analyst_followup.endpoint)
     app.post(analyst_core.PATH, tags=["Hypogen Core"])(analyst_core.endpoint)
@@ -175,6 +207,80 @@ def create_app(store=None, adapter=None):
         if payload.public_domains:
             return db.create(event, selected, live_now=True, baseline_event_at=payload.baseline_event_at)
         return db.create(event, selected, baseline_event_at=payload.baseline_event_at)
+
+    @app.get("/workbench/briefs", include_in_schema=False)
+    def briefs_workbench():
+        return FileResponse(PACKAGE / "web" / "briefs.html")
+
+    @app.post("/briefs", status_code=202)
+    def start_brief(payload: briefs.BriefInput, background: BackgroundTasks, db=Depends(storage), engine=Depends(generator)):
+        """Ask for one long brief on a live event. It is written in the background and saved."""
+        row, new = briefs.start(db, payload, engine)
+        if new:
+            background.add_task(briefs.run, db, row["id"], engine)
+        return row
+
+    @app.get("/briefs")
+    def list_briefs(limit: int = Query(default=100, ge=1, le=500), db=Depends(storage)):
+        return {"briefs": briefs.listing(db, limit)}
+
+    @app.get("/briefs/{id}")
+    def read_brief(id: str, db=Depends(storage)):
+        return briefs.read(db, id)
+
+    @app.post("/briefs/{id}/checks", status_code=202)
+    def check_brief(id: str, background: BackgroundTasks, db=Depends(storage), engine=Depends(generator)):
+        """Note what the brief says to look at later if that has not been done, or look up what is due by now."""
+        row = briefs.read(db, id)
+        background.add_task(briefs.follow_up, db, id, engine)
+        return row
+
+    @app.post("/events/deep", deprecated=True)
+    def deep_create(payload: DeepInput, engine=Depends(generator)):
+        """The older pipeline, kept for comparison. ``POST /briefs`` won all twelve events of a blind test against it.
+
+        One uncapped brief. Unsupported figures are annotated, never a reason to drop it. Not stored.
+        With ``public_domains`` the public text is first sent through the three collection rounds.
+        With a ``ticker``, or one printed in a public text, the issuer's latest SEC report adds revenue
+        by product and segment. For Taiwanese companies, found by their code or by the collection, the
+        official tables add monthly revenue, the share count, and margins and earnings per share of the
+        year so far. With ``public_domains`` the draft's own gaps are then searched for and the brief is
+        written again. That search also asks for the latest quarter alone if the first Taiwanese company
+        has a report in the tables. A file that neither search could read is listed, and is evidence only
+        for what its title states. Last, every passage with a figure is checked against the evidence and
+        the worked-out estimates. ``refine: false`` skips the rewrite and this check. None of these steps
+        can stop the brief.
+        """
+        from . import deep_brief, product_revenue, tw_open_data
+        from .research import build_context
+        try:
+            if not hasattr(engine, "_generate"):
+                raise ValueError("長篇假說需要 codex 或 live 模式。")
+            if payload.industry and payload.public_domains:
+                raise ValueError("長篇假說的資料蒐集已含供應鏈，不需另開產業關係選項。")
+            event = to_event(payload)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        search = None
+        if payload.public_domains:
+            from .supply_search import enrich
+            # A failed or unavailable search still leaves a brief; its status is in the answer.
+            event, search = enrich(storage(), event, engine, live_now=True, undated=True)
+        ticker, filings, taiwan, live = payload.ticker, None, None, payload.as_of is None
+        public = payload.public_domains or payload.url
+        if public or tw_open_data.is_code(ticker):
+            met = [company for done in (search or {}).get("rounds", ()) for company in done.get("taiwan_companies", ())]
+            event, taiwan = tw_open_data.enrich(event, ticker, met, tw_open_data.reader(), live=live)
+        ticker = None if tw_open_data.is_code(ticker) else ticker
+        if not ticker and public:
+            ticker = product_revenue.find_ticker(payload.text or " ".join(t for d in event.documents for t in d.paragraphs.values()))
+        if ticker or (payload.public_domains and not taiwan):
+            event, filings = product_revenue.enrich(event, ticker, product_revenue.reader(), live=live)
+        out = deep_brief.generate(build_context(event), engine, search=search, filings=filings, taiwan=taiwan)
+        if payload.refine:
+            from .brief_refine import refine
+            out = refine(event, out, engine)
+        return out
 
     @app.post("/events")
     def create(event: Event, generation: Literal["v12", "v16", "v17", "v18", "v19", "v20"] | None = None,
@@ -263,6 +369,22 @@ def create_app(store=None, adapter=None):
                                     db=Depends(storage), engine=Depends(generator)):
         return db.suggest_hypothesis_question(id, v, body.parent_id, engine)
 
+    @app.get("/reports/{id}/revisions/{v}/hypothesis-tree/automation")
+    def get_hypothesis_automation(id: str, v: int, run_id: str | None = Query(default=None, max_length=80),
+                                  db=Depends(storage)):
+        return {"automation": get_run(db, id, v, run_id), "search_domains": db.search_domains(id)}
+
+    @app.post("/reports/{id}/revisions/{v}/hypothesis-tree/automation", status_code=202)
+    def start_hypothesis_automation(id: str, v: int, body: AutomationRequest, background: BackgroundTasks,
+                                    db=Depends(storage), engine=Depends(generator)):
+        try:
+            state, created = start_run(db, id, v, body, engine)
+        except AutomationConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        if created:
+            background.add_task(execute_run, db, engine, id, v, state["run_id"])
+        return {"automation": state}
+
     @app.get("/reports/{id}/revisions/{v}/earnings")
     def earnings_status(id: str, v: int, db=Depends(storage)):
         return db.earnings_status(id, v)
@@ -297,7 +419,7 @@ def create_app(store=None, adapter=None):
     @app.post(unified_path + "/receipts/generate")
     def receipt_generate(id: str, v: int, body: receipt_inquiry.Generate,
                          db: Annotated[Store, Depends(storage)], engine: Annotated[object, Depends(generator)]):
-        return receipt_inquiry.generate(db.revision(id, v), engine)
+        return receipt_generation_v2.generate(db.revision(id, v), engine)
 
     @app.post(unified_path + "/receipts/preview")
     def receipt_preview(id: str, v: int, body: receipt_alternatives.Candidates, db: Annotated[Store, Depends(storage)]):
@@ -721,3 +843,4 @@ def create_app(store=None, adapter=None):
 
 
 app = create_app()
+

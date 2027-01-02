@@ -1,0 +1,82 @@
+{
+  "id": "V05",
+  "arm": "native",
+  "packet": {
+    "event_text": "CVS HEALTH CORPORATION REPORTS SECOND QUARTER 2025 RESULTS AND UPDATES FULL-YEAR 2025 GUIDANCE",
+    "target": "CVS Health",
+    "as_of": "2027-01-02T09:30:47+00:00",
+    "horizon": "公告後一年",
+    "evidence": [
+      {
+        "id": "E1",
+        "kind": "disclosure",
+        "synthetic": false,
+        "text_format": "excerpt",
+        "quote": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "text_normalization": "verbatim_fragment_whitespace_normalized"
+      }
+    ],
+    "visible_metric_candidates": [
+      {
+        "evidence_id": "E1",
+        "source": "https://investors.cvshealth.com/news/news-details/2025/CVS-HEALTH-CORPORATION-REPORTS-SECOND-QUARTER-2025-RESULTS-AND-UPDATES-FULL-YEAR-2025-GUIDANCE/default.aspx",
+        "metric_label": "營收",
+        "excerpt": "Second quarter total revenues increased to $98.9 billion, up 8.4% compared to prior year",
+        "published_at": "2025-07-31T23:59:59+00:00",
+        "obtained_at": "2027-01-02T09:30:47+00:00",
+        "status": "visible_input_only"
+      }
+    ],
+    "reviewed": [],
+    "finance": {
+      "calculations": [],
+      "gaps": [
+        "缺少可配對的同口徑價格、營收或兩季數值，暫不外推損益。"
+      ]
+    },
+    "market": [
+      "缺少同口徑事前市場共識與事件數值，預期差未知。",
+      "缺少可比股價或年度本益比假設，無法反推隱含 EPS。",
+      "缺少對應單位經濟參數，保留文字翻轉條件。"
+    ],
+    "candidate_limit": 3
+  },
+  "method": "ScenarioCodex._call",
+  "parsed_model_output": {
+    "question": "CVS Health 2025 年第二季合併營收達 989 億美元、年增 8.4%；公告後一年，新增營收能否持續提高合併營業利益率，顯示公司每賺取一美元營收可保留更多營業利益？",
+    "mechanism": "若既有營運量增加，而人員、設施等固定成本無須同比例增加，費用占營收比重就會下降。在直接成本占比穩定時，營業利益率應隨之提高。",
+    "rival": "另一種解釋是投入成本上升，公司將成本轉嫁至售價。這會推高營收，但每單位交易所賺取的利益可能持平，即使費用占營收比重下降，營業利益率仍可能受壓。",
+    "expected": "若規模效益主導，後續數季應同時看到業務量年增、營業費用占營收比重下降，以及合併營業利益率高於上年同期。若全年亦呈現相同方向，可提高對營收成長能改善獲利能力的信心。",
+    "alternative": "若成本轉嫁主導，應可見營收成長集中於售價或成本上升的業務，業務量變化有限，直接成本占營收比重上升，合併營業利益率持平或下降。此時，僅憑營收成長判斷獲利能力改善，會高估營運表現。",
+    "check": "以題供 CVS 投資人關係網站的 2025 年第二季業績公告（E1）為起點。查核時，取公告後一年內公司公開的季度業績公告及財報，以同口徑合併營業利益除以營收，逐季與上年同期比較，並比較連續四季合計值算出的利益率。再依分部揭露的業務量、價格與成本變動說明，核對利益率變化的原因。E1 僅提供合併營收與年增率，缺少營業利益、成本及量價拆分，目前無法判定哪個機制主導。"
+  },
+  "card": {
+    "question": "CVS Health 2025 年第二季合併營收達 989 億美元、年增 8.4%；公告後一年，新增營收能否持續提高合併營業利益率，顯示公司每賺取一美元營收可保留更多營業利益？",
+    "mechanism": "若既有營運量增加，而人員、設施等固定成本無須同比例增加，費用占營收比重就會下降。在直接成本占比穩定時，營業利益率應隨之提高。",
+    "rival": "另一種解釋是投入成本上升，公司將成本轉嫁至售價。這會推高營收，但每單位交易所賺取的利益可能持平，即使費用占營收比重下降，營業利益率仍可能受壓。",
+    "expected": "若規模效益主導，後續數季應同時看到業務量年增、營業費用占營收比重下降，以及合併營業利益率高於上年同期。若全年亦呈現相同方向，可提高對營收成長能改善獲利能力的信心。",
+    "alternative": "若成本轉嫁主導，應可見營收成長集中於售價或成本上升的業務，業務量變化有限，直接成本占營收比重上升，合併營業利益率持平或下降。此時，僅憑營收成長判斷獲利能力改善，會高估營運表現。",
+    "check": "以題供 CVS 投資人關係網站的 2025 年第二季業績公告（E1）為起點。查核時，取公告後一年內公司公開的季度業績公告及財報，以同口徑合併營業利益除以營收，逐季與上年同期比較，並比較連續四季合計值算出的利益率。再依分部揭露的業務量、價格與成本變動說明，核對利益率變化的原因。E1 僅提供合併營收與年增率，缺少營業利益、成本及量價拆分，目前無法判定哪個機制主導。"
+  },
+  "elapsed_seconds": 15.998,
+  "usage": [
+    {
+      "stage": "NativeCard",
+      "input_tokens": 14042,
+      "cached_input_tokens": 11008,
+      "output_tokens": 533
+    }
+  ],
+  "session_hashes": [
+    "dffd6c32ae77e34a10627a4873f80e205326bd76b0e1cc8cf484757e9d6e613b"
+  ],
+  "model_turn_count": 1,
+  "answer_presence": "yes",
+  "attempt_key": "V05_native",
+  "attempt_phase": "generation",
+  "attempt_freeze_sha256": "8620fdb103ebc41233f14da5eb46ed4a205c4588775b47cbad0195393ec490fd",
+  "attempt_run_id": null
+}
