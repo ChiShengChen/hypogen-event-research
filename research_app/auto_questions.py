@@ -435,6 +435,30 @@ def currency_notes(row, data):
     ]
 
 
+_DENIED_GROUNDED_NUMBER = re.compile(
+    r"(?P<period>[0-9]{4}年(?:第[一二三四]季)?)"
+    r"(?P<subject>營收|營業收入|淨利|毛利|營業利益|營業成本)"
+    r"不是(?P<amount>[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?(?:百萬|千萬|億|萬|千)?"
+    r"(?:美元|新臺幣|新台幣|港元|歐元|日圓|人民幣|元))[。.]?"
+)
+
+
+def _clearly_denied_amount(row, excerpts):
+    """Match only direct same-subject/same-amount denial and assertion.
+
+    This narrow surface check does not establish meaning or check arbitrary
+    negation; qualified periods and conditional assertions are left alone.
+    """
+    baseline = re.sub(r"\s+", "", normalize("NFKC", row.get("baseline", "")))
+    for source in excerpts:
+        source = re.sub(r"\s+", "", normalize("NFKC", source))
+        match = _DENIED_GROUNDED_NUMBER.fullmatch(source)
+        assertion = (match["period"] + match["subject"] + "是" + match["amount"]) if match else None
+        if match and baseline in (assertion, assertion + "。", assertion + "."):
+            return True
+    return False
+
+
 def _amount_check(row, data):
     """Return ``(rejection reason or None, True if an amount was accepted as assumed US dollars)``."""
     sources = {r["id"]: r["quote"] for r in data["evidence"]}
@@ -445,6 +469,8 @@ def _amount_check(row, data):
     from .observation_direction import has_direction_conflict
 
     excerpts = [sources[x] for x in ids] if sources else [data["event_text"]]
+    if _clearly_denied_amount(row, excerpts):
+        return "基準數字可能與引文中的明確否定不一致，請人工核對主體、期間與口徑", False
     if has_direction_conflict(row, excerpts):
         return "數字方向與引文可能矛盾，請人工核對", False
     derived = " ".join(
